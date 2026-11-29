@@ -350,11 +350,23 @@ class TestPromo:
         if 'href' in promo:
             assert promo['href'].startswith('https://')
             return
+        if 'path' not in promo:
+            return  # a teaser, linking nowhere
         assert promo['path'].startswith('/')
         if promo['path'].startswith('/quarterly/'):
             data = json.loads((swe.Path(__file__).resolve().parents[2] / 'frontend/public/data/quarterly.json').read_text())
             keys = {q['url_key'] for q in data['quarters']}
             assert promo['path'].removeprefix('/quarterly/') in keys
+
+
+    def test_teaser_promo_has_no_link_or_call_to_action(self):
+        promo = {'title': 'Coming soon', 'description': 'Something on its way.'}
+        html = swe.build_promo(promo)
+        assert 'Coming soon' in html and 'Something on its way.' in html
+        assert 'href=' not in html
+        assert 'Read more' not in html
+        text = swe.build_text_email(_digest(), promo=promo)
+        assert 'Coming soon\nSomething on its way.\n\n' in text
 
 
 class TestWholeCardLinks:
