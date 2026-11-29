@@ -156,3 +156,62 @@ def test_writing_quarter_cards_prunes_and_leaves_unchanged_files_alone(tmp_path)
     mtime = (tmp_path / "26q1.png").stat().st_mtime_ns
     og_cards.write_quarter_cards(payload, tmp_path)
     assert (tmp_path / "26q1.png").stat().st_mtime_ns == mtime
+
+
+# --------------------------------------------------------------------------
+# the /merged card, drawn in the deck's own shapes
+# --------------------------------------------------------------------------
+
+def test_the_merged_card_is_drawn_and_is_a_png():
+    from scripts.generate import merged_og
+
+    png = merged_og.render()
+    assert png is not None, "no usable font found"
+    assert png.startswith(b"\x89PNG")
+
+
+def test_every_piece_of_the_scatter_lands_on_the_card():
+    """A piece centred past the edge by its own radius draws nothing at all."""
+    from scripts.generate import merged_og
+
+    for shape, colour, cx, cy, size, _turn in merged_og.PIECES:
+        assert colour in merged_og.CONFETTI, colour
+        assert shape in merged_og.SHAPES, shape
+        assert cx - size < merged_og.WIDTH and cx + size > 0, (shape, cx)
+        assert cy - size < merged_og.HEIGHT and cy + size > 0, (shape, cy)
+
+
+def test_the_scatter_keeps_clear_of_the_text_column():
+    """The left half below the rule is type all the way to the footer."""
+    from scripts.generate import merged_og
+
+    for shape, _colour, cx, cy, size, _turn in merged_og.PIECES:
+        overlaps_x = cx - size < 700
+        overlaps_y = cy + size > 240 and cy - size < merged_og.HEIGHT
+        assert not (overlaps_x and overlaps_y), f"{shape} sits under the text"
+
+
+def test_the_shapes_are_the_ones_the_deck_wears():
+    """Same names as frontend/src/utils/materialShapes.js, same silhouettes."""
+    import math
+    import pathlib
+
+    from scripts.generate import merged_og
+
+    js = (
+        pathlib.Path(__file__).resolve().parents[2]
+        / "frontend" / "src" / "utils" / "materialShapes.js"
+    ).read_text(encoding="utf-8")
+    for name in merged_og.SHAPES:
+        assert f"  {name}:" in js, f"{name} is not a shape the deck has"
+
+    # The sunny seal is the one with a closed form on both sides, so it can be
+    # checked outright rather than by name: 1 + 0.07cos(8(t + pi/2)).
+    for t in (0.0, 0.7, 2.1, 4.9):
+        assert merged_og.SHAPES["sunny"](t) == pytest.approx(
+            1 + 0.07 * math.cos(8 * (t + math.pi / 2))
+        )
+    # And every shape stays near the unit circle, or it is not a tile.
+    for name, radius in merged_og.SHAPES.items():
+        values = [radius(i / 48 * 2 * math.pi) for i in range(48)]
+        assert 0.4 < min(values) <= max(values) < 1.2, name

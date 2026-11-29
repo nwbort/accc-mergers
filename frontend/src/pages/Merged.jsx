@@ -180,7 +180,7 @@ function usableAnswers(stored, cards) {
   return out;
 }
 
-function ScoreTile({ label, score, total, line, pending }) {
+function ScoreTile({ label, score, total, line }) {
   if (!total) return null;
   return (
     <div className="mb-4">
@@ -194,16 +194,11 @@ function ScoreTile({ label, score, total, line, pending }) {
           {score} / {total}
         </span>
       </div>
-      {line ? (
+      {line && (
         <p className="mt-3 max-w-prose text-lg font-medium">
           <ReactMarkdown components={PROSE_LINK}>{line}</ReactMarkdown>
         </p>
-      ) : pending ? (
-        // Without this a deck nobody played reads "0 / 4" and nothing else,
-        // which is the same thing it says to a reader who got every question
-        // wrong. They are not the same thing.
-        <p className="mt-3 max-w-prose text-lg font-medium opacity-80">{pending}</p>
-      ) : null}
+      )}
     </div>
   );
 }
@@ -351,9 +346,6 @@ export default function Merged() {
   // Counted off the deck's own quiz cards rather than off the stored keys,
   // which can hold answers to questions this deck no longer asks.
   const total = quizzes.length;
-  const answered = quizzes.filter((card) => picked[card.id] != null).length;
-  const answeredAll = total > 0 && answered === total;
-  const remaining = total - answered;
   const shareText = (data.share_text || '')
     .replace('{matters}', data.facts?.volume?.matters ?? '')
     .replace('{refused}', data.facts?.outcomes?.refused?.length ?? '')
@@ -423,15 +415,10 @@ export default function Merged() {
                     label={card.score_label}
                     score={score}
                     total={total}
-                    line={answeredAll ? data.score_lines?.[String(score)] : null}
-                    pending={
-                      answeredAll
-                        ? null
-                        : (card.score_pending || '').replace(
-                            '{remaining}',
-                            `${remaining} ${remaining === 1 ? 'question' : 'questions'}`,
-                          )
-                    }
+                    // From the start, answered or not: a question skipped is
+                    // a question not got right, so there is nothing to wait
+                    // for before the line can be read.
+                    line={data.score_lines?.[String(score)]}
                   />
                   {/* One button, not two: copying the result is the first
                       item in the site's own share menu, beside LinkedIn,

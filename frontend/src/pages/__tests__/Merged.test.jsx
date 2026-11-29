@@ -143,7 +143,6 @@ const fixture = {
       lede: 'See you in 2027.',
       share_label: 'Share your result',
       copy_label: 'Copy your result',
-      score_pending: '{remaining} still to answer.',
     },
   ],
 };
@@ -405,13 +404,13 @@ describe('Australia Merged', () => {
     expect(screen.getByRole('img', { name: 'Score: 0 of 3' })).toBeInTheDocument();
   });
 
-  it('withholds the closing line until every question is answered', async () => {
+  it('moves the closing line as the score moves', async () => {
     renderMerged();
     await screen.findByText('Australia Merged');
 
     await userEvent.click(screen.getByRole('button', { name: 'Ampol' }));
     await userEvent.click(screen.getByRole('button', { name: 'Blackstone' }));
-    expect(screen.queryByText('One of three.')).not.toBeInTheDocument();
+    expect(screen.getByText('One of three.')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
     expect(screen.getByText('Two of three.')).toBeInTheDocument();
@@ -450,20 +449,19 @@ describe('Australia Merged', () => {
     expect(within(menu).getByRole('link', { name: /Bluesky/ })).toBeInTheDocument();
   });
 
-  it('says what is left rather than showing nothing, or a bare zero', async () => {
+  it('reads the score line from the start, answered or not', async () => {
     renderMerged();
     await screen.findByText('Australia Merged');
-    // Nobody has played: "0 / 3" alone reads as a score of nothing.
-    expect(screen.getByText('3 questions still to answer.')).toBeInTheDocument();
+    // A question skipped is a question not got right, so there is nothing to
+    // wait for: the line reads over an untouched deck as over a finished one.
+    expect(screen.getByText(/None of them\./)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Coles' }));
-    expect(screen.getByText('1 question still to answer.')).toBeInTheDocument();
+    expect(screen.getByText(/One of three\./)).toBeInTheDocument();
 
+    await userEvent.click(screen.getByRole('button', { name: 'Ampol' }));
     await userEvent.click(screen.getByRole('button', { name: 'Coles Group' }));
-    // Finished, so the line is the score's own.
-    expect(screen.queryByText(/still to answer/)).not.toBeInTheDocument();
-    expect(screen.getByText(/Two of three\./)).toBeInTheDocument();
+    expect(screen.getByText(/All three\./)).toBeInTheDocument();
   });
 
   it('remembers the answers for a reader who comes back', async () => {
@@ -490,7 +488,6 @@ describe('Australia Merged', () => {
     renderMerged();
     await screen.findByText('Australia Merged');
     expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
-    expect(screen.getByText('2 questions still to answer.')).toBeInTheDocument();
     // The one whose option is gone is askable again.
     expect(screen.getByRole('button', { name: 'Ampol' })).toBeEnabled();
   });
