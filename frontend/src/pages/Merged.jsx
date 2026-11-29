@@ -190,7 +190,7 @@ const PROSE_LINK = {
  */
 function StartHint({ coarse }) {
   return (
-    <p className="mt-7 flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant">
+    <p className="mt-7 inline-flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant">
       <FaArrowDown
         aria-hidden="true"
         className={coarse ? 'animate-m3-nudge motion-reduce:animate-none' : ''}
