@@ -63,17 +63,28 @@ def banner_choice() -> str:
 # PromoStack banners (frontend/src/constants/promo.js). Nothing about a
 # particular campaign lives in build_promo; point it at something new by
 # editing this, or set it to None to run none. A campaign links either inside
-# the site (`path`, relative to SITE_BASE) or out of it (`href`, absolute).
-# A campaign looks like:
+# the site (`path`, relative to SITE_BASE) or out of it (`href`, absolute), or,
+# for a teaser with nothing to point at yet, neither: the card then has no link
+# and no call to action. A campaign looks like:
 #   {"path": "/quarterly/26Q3", "title": "The Q3 2026 merger report is out",
 #    "description": "Volumes, clearance rates, timing and Tribunal reviews in our quarterly report.",
 #    "cta": "Read the report"}
-PROMO: dict | None = None
+PROMO: dict | None = {
+    "path": "/merged",
+    "title": "Coming soon: Australia Merged — 2026 year in review",
+    "description": "One year of the new regime, wrapped",
+    "cta": "Take a look",
+}
 
 
-def promo_url(promo: dict) -> str:
-    """Where a promo links: its `href` as given, else its `path` on the site."""
-    return promo.get("href") or f"{SITE_BASE}{promo['path']}"
+def promo_url(promo: dict) -> str | None:
+    """Where a promo links: its `href` as given, else its `path` on the site,
+    else nowhere (a teaser for something not yet published)."""
+    if promo.get("href"):
+        return promo["href"]
+    if promo.get("path"):
+        return f"{SITE_BASE}{promo['path']}"
+    return None
 
 RESEND_API_BASE = "https://api.resend.com"
 SEND_FROM = os.environ.get("SEND_FROM", "Australian Merger Tracker <digest@mergers.fyi>")
@@ -343,7 +354,10 @@ def build_text_email(digest: dict, banner: str | None = None, promo: dict | None
     lines.append("")
 
     if promo:
-        lines += [promo["title"], promo.get("description", ""), promo_url(promo), ""]
+        lines += [promo["title"], promo.get("description", "")]
+        if promo_url(promo):
+            lines.append(promo_url(promo))
+        lines.append("")
 
     new_rows = [
         [m.get("merger_name", m["merger_id"]), format_date(m.get("effective_notification_datetime"))]
@@ -1157,11 +1171,18 @@ def build_promo(promo: dict | None) -> str:
     """
     if not promo:
         return ""
-    href = esc(promo_url(promo))
+    url = promo_url(promo)
     title = esc(promo["title"])
     description = esc(promo.get("description", ""))
-    cta = esc(promo.get("cta", "Read more"))
     title_style = "font-size:16px;line-height:22px;font-weight:700;color:#ffffff;text-decoration:none;"
+    if not url:
+        inner = f'<span style="{title_style}">{title}</span>' + (
+            f'<div style="font-size:14px;line-height:21px;color:{FOOTER_TEXT};padding-top:4px;">{description}</div>' if description else ""
+        )
+        cell = f'<td bgcolor="{GREEN}" style="background-color:{GREEN};padding:20px 24px;font-family:{FONT};">{inner}</td>'
+        return _promo_row(cell)
+    href = esc(url)
+    cta = esc(promo.get("cta", "Read more"))
     cta_style = "color:#ffffff;font-weight:700;text-decoration:underline;"
     inner = (
         mso_link(href, f'<span style="{title_style}">{title}</span>', title_style)
@@ -1170,13 +1191,18 @@ def build_promo(promo: dict | None) -> str:
         + mso_link(href, f'<span style="{cta_style}">{cta}&nbsp;&rarr;</span>', cta_style)
         + "</div>"
     )
+    return _promo_row(f"""<td bgcolor="{GREEN}" style="background-color:{GREEN};padding:0;mso-padding-alt:20px 24px;font-family:{FONT};">
+                  {block_link(href, inner, "20px 24px")}
+                </td>""")
+
+
+def _promo_row(cell: str) -> str:
+    """The promo's green cell, in the white gutter row it sits in."""
     return f"""<tr>
           <td class="gutter" bgcolor="#ffffff" style="background-color:#ffffff;padding-left:40px;padding-right:40px;padding-top:28px;">
             <table {FULL_TABLE}>
               <tr>
-                <td bgcolor="{GREEN}" style="background-color:{GREEN};padding:0;mso-padding-alt:20px 24px;font-family:{FONT};">
-                  {block_link(href, inner, "20px 24px")}
-                </td>
+                {cell}
               </tr>
             </table>
           </td>
