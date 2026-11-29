@@ -3,36 +3,6 @@
     {
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
-      "date": "2026-11-27T12:00:00Z",
-      "merger_id": "MN-20048",
-      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-19T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-11-27T12:00:00Z",
-      "merger_id": "MN-80056",
-      "merger_name": "Cognizant \u2013 DyFlex",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-20T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-11-27T12:00:00Z",
-      "merger_id": "MN-85069",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-20T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
       "date": "2026-11-30T12:00:00Z",
       "merger_id": "MN-10042",
       "merger_name": "Endeavour Group \u2013 retail liquor site in Forster, NSW",
@@ -401,6 +371,46 @@
       "effective_notification_datetime": "2026-11-25T12:00:00Z"
     },
     {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-01-27T12:00:00Z",
+      "merger_id": "MN-05013",
+      "merger_name": "Zoetis \u2013 Neogen Genomics Business",
+      "status": "Under assessment",
+      "stage": "Phase 2 - detailed assessment",
+      "effective_notification_datetime": "2026-05-12T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-01-27T12:00:00Z",
+      "merger_id": "MN-40054",
+      "merger_name": "Herron Todd White - Valuation Services (Qld)",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-11-26T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-01-27T12:00:00Z",
+      "merger_id": "MN-55045",
+      "merger_name": "Coles \u2013 supermarket site in Salisbury South, SA",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-11-26T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-01-27T12:00:00Z",
+      "merger_id": "MN-85068",
+      "merger_name": "Galderma - ZO Skin Health",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-11-26T12:00:00Z"
+    },
+    {
       "type": "tribunal_hearing",
       "event_type_display": "Tribunal hearing",
       "date": "2027-03-30T12:00:00Z",
@@ -413,6 +423,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 41,
+  "count": 42,
   "days_ahead": 60
 }
