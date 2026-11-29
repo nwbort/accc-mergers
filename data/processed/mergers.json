@@ -22508,6 +22508,77 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/coles-supermarket-site-in-narangba-east-qld",
+    "merger_name": "Coles - supermarket site in Narangba East, QLD",
+    "status": "Under assessment",
+    "merger_id": "MN-40056",
+    "effective_notification_datetime": "2026-11-27T12:00:00Z",
+    "original_notification_datetime": "2026-11-27T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-01-28T12:00:00Z",
+    "page_modified_datetime": "2026-11-30T10:02:52+11:00",
+    "consultation_response_due_date": "2026-12-04T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "COLES SUPERMARKETS AUSTRALIA PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "45 004 189 708"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Optionco Pty Ltd",
+        "identifier_type": "ABN",
+        "identifier": "97 135 909 723"
+      }
+    ],
+    "other_parties": [],
+    "anzsic_codes": [
+      {
+        "code": "3020",
+        "name": "Non-Residential Building Construction"
+      },
+      {
+        "code": "3211",
+        "name": "Land Development and Subdivision"
+      },
+      {
+        "code": "4110",
+        "name": "Supermarket and Grocery Stores"
+      },
+      {
+        "code": "4122",
+        "name": "Fruit and Vegetable Retailing"
+      },
+      {
+        "code": "4279",
+        "name": "Other Store-Based Retailing n.e.c."
+      },
+      {
+        "code": "6712",
+        "name": "Non-Residential Property Operators"
+      }
+    ],
+    "merger_description": "Coles Supermarkets Australia Pty Ltd, a subsidiary of Coles Group Limited (**Coles**), is proposing to enter into a leasehold interest for a supermarket site located at 433 Burpengary Road, Narangba QLD 4504 (the\u00a0**Target Site**) from OptionCo Pty Ltd (the\u00a0**Lessor**)\u00a0(the **Acquisition**).\n\nColes is an Australian public company (ASX:COL) that primarily operates:\n\n* supermarkets nationwide through its subsidiary, Coles Supermarkets Australia Pty Ltd (**CSA**)\n* retail liquor stores nationwide, trading under the Liquorland, Liquorland Warehouse and Liquorland Cellars brands, and\n* a property development arm, Coles Group Property Developments Ltd, that buys land and constructs shopping centres, standalone supermarkets and/or liquor outlets and then sells these completed sites to third party buyers.\n\nThe Lessor is a wholly owned subsidiary of Consolidated Properties Group Pty Ltd, an Australian development company with experience developing residential, commercial and retail projects.\n\nCSA has signed a letter of offer with the Lessor. The Target Site is currently vacant and will be developed by the Lessor.",
+    "events": [
+      {
+        "date": "2026-11-27T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Coles%20-%20Narangba%20East%2C%20QLD%20-%20Third-party%20questionnaire_0.docx",
+        "url_gh": "/mergers/MN-40056/Coles - Narangba East, QLD - Third-party questionnaire_0.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-11-27T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ebay-depop",
     "merger_name": "eBay - Depop",
     "status": "Assessment completed",

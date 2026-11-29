@@ -16,7 +16,8 @@
         "MN-75042",
         "MN-40049",
         "MN-25062",
-        "MN-55045"
+        "MN-55045",
+        "MN-40056"
       ],
       "dates": [
         "2025-11-27T12:00:00Z",
@@ -29,9 +30,10 @@
         "2026-09-30T12:00:00Z",
         "2026-10-30T12:00:00Z",
         "2026-11-10T12:00:00Z",
-        "2026-11-26T12:00:00Z"
+        "2026-11-26T12:00:00Z",
+        "2026-11-27T12:00:00Z"
       ],
-      "count": 11
+      "count": 12
     },
     {
       "acquirer_name": "Endeavour Group",
@@ -59,6 +61,77 @@
         "2026-11-20T12:00:00Z"
       ],
       "count": 8
+    },
+    {
+      "acquirer_name": "Coles Group",
+      "canonical_id": "coles",
+      "anzsic_code": "671",
+      "anzsic_name": "Property Operators",
+      "merger_ids": [
+        "MN-01068",
+        "MN-01090",
+        "MN-05046",
+        "MN-75042",
+        "MN-40049",
+        "MN-25062",
+        "MN-40056"
+      ],
+      "dates": [
+        "2025-11-27T12:00:00Z",
+        "2026-03-12T12:00:00Z",
+        "2026-08-19T12:00:00Z",
+        "2026-09-30T12:00:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-11-10T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 7
+    },
+    {
+      "acquirer_name": "Coles Group",
+      "canonical_id": "coles",
+      "anzsic_code": "412",
+      "anzsic_name": "Specialised Food Retailing",
+      "merger_ids": [
+        "MN-01068",
+        "MN-05046",
+        "MN-75042",
+        "MN-40049",
+        "MN-25062",
+        "MN-40056"
+      ],
+      "dates": [
+        "2025-11-27T12:00:00Z",
+        "2026-08-19T12:00:00Z",
+        "2026-09-30T12:00:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-11-10T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 6
+    },
+    {
+      "acquirer_name": "Coles Group",
+      "canonical_id": "coles",
+      "anzsic_code": "427",
+      "anzsic_name": "Pharmaceutical and Other Store-Based Retailing",
+      "merger_ids": [
+        "MN-65028",
+        "MN-05046",
+        "MN-75042",
+        "MN-40049",
+        "MN-25062",
+        "MN-40056"
+      ],
+      "dates": [
+        "2026-07-09T12:00:00Z",
+        "2026-08-19T12:00:00Z",
+        "2026-09-30T12:00:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-11-10T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 6
     },
     {
       "acquirer_name": "Endeavour Group",
@@ -151,71 +224,6 @@
         "2026-11-20T12:00:00Z"
       ],
       "count": 6
-    },
-    {
-      "acquirer_name": "Coles Group",
-      "canonical_id": "coles",
-      "anzsic_code": "671",
-      "anzsic_name": "Property Operators",
-      "merger_ids": [
-        "MN-01068",
-        "MN-01090",
-        "MN-05046",
-        "MN-75042",
-        "MN-40049",
-        "MN-25062"
-      ],
-      "dates": [
-        "2025-11-27T12:00:00Z",
-        "2026-03-12T12:00:00Z",
-        "2026-08-19T12:00:00Z",
-        "2026-09-30T12:00:00Z",
-        "2026-10-30T12:00:00Z",
-        "2026-11-10T12:00:00Z"
-      ],
-      "count": 6
-    },
-    {
-      "acquirer_name": "Coles Group",
-      "canonical_id": "coles",
-      "anzsic_code": "412",
-      "anzsic_name": "Specialised Food Retailing",
-      "merger_ids": [
-        "MN-01068",
-        "MN-05046",
-        "MN-75042",
-        "MN-40049",
-        "MN-25062"
-      ],
-      "dates": [
-        "2025-11-27T12:00:00Z",
-        "2026-08-19T12:00:00Z",
-        "2026-09-30T12:00:00Z",
-        "2026-10-30T12:00:00Z",
-        "2026-11-10T12:00:00Z"
-      ],
-      "count": 5
-    },
-    {
-      "acquirer_name": "Coles Group",
-      "canonical_id": "coles",
-      "anzsic_code": "427",
-      "anzsic_name": "Pharmaceutical and Other Store-Based Retailing",
-      "merger_ids": [
-        "MN-65028",
-        "MN-05046",
-        "MN-75042",
-        "MN-40049",
-        "MN-25062"
-      ],
-      "dates": [
-        "2026-07-09T12:00:00Z",
-        "2026-08-19T12:00:00Z",
-        "2026-09-30T12:00:00Z",
-        "2026-10-30T12:00:00Z",
-        "2026-11-10T12:00:00Z"
-      ],
-      "count": 5
     },
     {
       "acquirer_name": "Australian Venue Co",
@@ -338,6 +346,40 @@
         "2026-08-12T12:00:00Z"
       ],
       "count": 4
+    },
+    {
+      "acquirer_name": "Coles Group",
+      "canonical_id": "coles",
+      "anzsic_code": "302",
+      "anzsic_name": "Non-Residential Building Construction",
+      "merger_ids": [
+        "MN-05046",
+        "MN-40049",
+        "MN-40056"
+      ],
+      "dates": [
+        "2026-08-19T12:00:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 3
+    },
+    {
+      "acquirer_name": "Coles Group",
+      "canonical_id": "coles",
+      "anzsic_code": "321",
+      "anzsic_name": "Land Development and Site Preparation Services",
+      "merger_ids": [
+        "MN-05046",
+        "MN-40049",
+        "MN-40056"
+      ],
+      "dates": [
+        "2026-08-19T12:00:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 3
     },
     {
       "acquirer_name": "Calvary",
@@ -556,36 +598,6 @@
       "dates": [
         "2026-11-02T12:00:00Z",
         "2026-11-02T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "Coles Group",
-      "canonical_id": "coles",
-      "anzsic_code": "302",
-      "anzsic_name": "Non-Residential Building Construction",
-      "merger_ids": [
-        "MN-05046",
-        "MN-40049"
-      ],
-      "dates": [
-        "2026-08-19T12:00:00Z",
-        "2026-10-30T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "Coles Group",
-      "canonical_id": "coles",
-      "anzsic_code": "321",
-      "anzsic_name": "Land Development and Site Preparation Services",
-      "merger_ids": [
-        "MN-05046",
-        "MN-40049"
-      ],
-      "dates": [
-        "2026-08-19T12:00:00Z",
-        "2026-10-30T12:00:00Z"
       ],
       "count": 2
     },

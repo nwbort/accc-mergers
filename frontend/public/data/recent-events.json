@@ -1,6 +1,25 @@
 {
   "events": [
     {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-11-27T12:00:00Z",
+      "merger_id": "MN-40056",
+      "merger_name": "Coles - supermarket site in Narangba East, QLD",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-11-27T12:00:00Z",
+      "merger_id": "MN-40056",
+      "merger_name": "Coles - supermarket site in Narangba East, QLD",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-40056/Coles - Narangba East, QLD - Third-party questionnaire_0.pdf"
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-11-26T12:00:00Z",
@@ -975,6 +994,6 @@
       "url_gh": "/mergers/WA-95047/Gold Fields \u2013 BHP Nickel West (Kambalda nickel concentrator) (WA-95047) - Notification waiver determination - 12 November 2026.pdf"
     }
   ],
-  "count": 99,
+  "count": 101,
   "days_back": 14
 }
