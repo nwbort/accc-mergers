@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { FaArrowDown, FaArrowUp, FaRedo } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
-import MergedCard from '../components/MergedCard';
+import MergedCard, { DeckLink } from '../components/MergedCard';
 import SEO from '../components/SEO';
 import ShareButton from '../components/ShareButton';
 import { useFetchData } from '../hooks/useFetchData';
@@ -170,12 +170,12 @@ function ScoreTile({ label, score, total, line }) {
 const PROSE_LINK = {
   p: ({ children }) => <>{children}</>,
   a: ({ href, children }) => (
-    <Link
-      to={href}
+    <DeckLink
+      href={href}
       className="underline decoration-current/40 underline-offset-2 hover:decoration-current"
     >
       {children}
-    </Link>
+    </DeckLink>
   ),
 };
 
@@ -242,7 +242,7 @@ function YourYear({ card }) {
 
 const PILL_BUTTON =
   'inline-flex items-center gap-2.5 rounded-m3-lg px-6 py-4 text-base font-bold ' +
-  'transition-[border-radius] duration-[350ms] ease-m3-spring active:rounded-full ' +
+  'transition-[border-radius] duration-[350ms] ease-m3-emphasized active:rounded-full ' +
   'motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 ' +
   'focus-visible:ring-current focus-visible:ring-offset-2';
 
@@ -405,7 +405,7 @@ export default function Merged() {
           onClick={() => go(current - 1)}
           disabled={current === 0}
           aria-label="Previous card"
-          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-spring hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
+          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
           <FaArrowUp aria-hidden="true" />
         </button>
@@ -421,7 +421,7 @@ export default function Merged() {
           onClick={() => go(current + 1)}
           disabled={current === cards.length - 1}
           aria-label="Next card"
-          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-spring hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
+          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
           <FaArrowDown aria-hidden="true" />
         </button>

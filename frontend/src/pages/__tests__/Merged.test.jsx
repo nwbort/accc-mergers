@@ -234,16 +234,32 @@ describe('Australia Merged', () => {
   it('links a matter named in a sentence to its page', async () => {
     renderMerged();
     await screen.findByText('Australia Merged');
-    expect(screen.getByRole('link', { name: 'Alpha' })).toHaveAttribute(
+    // The name carries the new-tab note, so match the start of it.
+    expect(screen.getByRole('link', { name: /^Alpha/ })).toHaveAttribute(
       'href',
       '/mergers/MN-00001',
     );
   });
 
+  it('opens every link beside the deck rather than over it', async () => {
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    const links = screen.getAllByRole('link');
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      // A reader is partway through a deck that is not in the URL: answers
+      // are state and the card number is written with replaceState, so
+      // leaving the page spends all of it and Back cannot bring it back.
+      expect(link, link.textContent).toHaveAttribute('target', '_blank');
+      expect(link, link.textContent).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link.textContent).toMatch(/\(opens in a new tab\)$/);
+    }
+  });
+
   it('links a coda that names a matter', async () => {
     renderMerged();
     await screen.findByText('Australia Merged');
-    expect(screen.getByRole('link', { name: 'But 1 came back.' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^But 1 came back\./ })).toHaveAttribute(
       'href',
       '/mergers/MN-00002',
     );
@@ -450,7 +466,7 @@ describe('Australia Merged', () => {
     expect(await screen.findByText("You didn't follow any matters this year.")).toBeInTheDocument();
     // The line links out, so it renders as markdown rather than as its source.
     expect(screen.getByText(/There's always next year/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'learn how here' })).toHaveAttribute('href', '/faq');
+    expect(screen.getByRole('link', { name: /^learn how here/ })).toHaveAttribute('href', '/faq');
   });
 
   it('counts the follows this browser already holds', async () => {

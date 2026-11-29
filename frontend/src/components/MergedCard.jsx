@@ -1,5 +1,4 @@
 import ReactMarkdown from 'react-markdown';
-import { Link } from 'react-router';
 import MaterialShape from './MaterialShape';
 import { sheetTone } from '../constants/mergedTones';
 import { useCountUp, useEntrance, useRailFill } from '../hooks/useEntrance';
@@ -17,22 +16,38 @@ import { formatDateMedium } from '../utils/dates';
  */
 
 /**
+ * Every link in the deck opens in a new tab, the ones to this site included.
+ *
+ * A reader is partway through: a quiz half answered, a score counted up,
+ * fourteen cards of scrolling behind them. None of that is in the URL — the
+ * answers are component state and the card number is written with
+ * replaceState — so leaving the deck spends it and Back does not bring it
+ * home. The matter opens beside the deck instead.
+ */
+export function DeckLink({ href, className = '', children }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/**
  * Markdown inline, so `**bold**` in a generated sentence stays one line, and
- * a matter named in that sentence is a link to its page rather than a page
- * load. The generator writes those as plain markdown links to /mergers/{id}.
+ * a matter named in that sentence is a link to its page. The generator writes
+ * those as plain markdown links to /mergers/{id}.
  */
 const INLINE = {
   p: ({ children }) => <>{children}</>,
-  a: ({ href, children }) =>
-    href?.startsWith('/') ? (
-      <Link to={href} className="underline decoration-current/40 underline-offset-2 hover:decoration-current">
-        {children}
-      </Link>
-    ) : (
-      <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-        {children}
-      </a>
-    ),
+  a: ({ href, children }) => (
+    <DeckLink
+      href={href}
+      className="underline decoration-current/40 underline-offset-2 hover:decoration-current"
+    >
+      {children}
+    </DeckLink>
+  ),
 };
 
 function Prose({ children, className = '' }) {
@@ -130,12 +145,12 @@ function Body({ card }) {
 function MergerLink({ id, children }) {
   if (!id) return children;
   return (
-    <Link
-      to={`/mergers/${id}`}
+    <DeckLink
+      href={`/mergers/${id}`}
       className="decoration-current/40 underline-offset-4 hover:underline"
     >
       {children}
-    </Link>
+    </DeckLink>
   );
 }
 
@@ -426,10 +441,15 @@ function Rail({ rail }) {
 }
 
 /** The M3 pill button that squares off under the finger and springs back. */
+// The shape morph uses the emphasized curve, not the spring: a spring
+// overshoots its target, and overshooting a border-radius on its way from
+// 9999px down to 24px lands below zero, so the pill squared off into a sharp
+// rectangle mid-answer and came back. Springs are for things that can pass
+// their target and look better for it, like a bar's height.
 const PILL =
   'w-full rounded-full px-5 py-3.5 text-left text-base font-semibold ' +
   'transition-[border-radius,background-color,color,opacity] duration-[350ms] ' +
-  'ease-m3-spring active:rounded-m3-sm motion-reduce:transition-none ' +
+  'ease-m3-emphasized active:rounded-m3-sm motion-reduce:transition-none ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary focus-visible:ring-offset-2';
 
 // A quiz marks right and wrong in the outcome palette, because most of these

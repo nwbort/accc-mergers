@@ -1358,11 +1358,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 }
                 for decision in appeals["decisions"]
             ],
-            "body": (
-                [f"The next hearing starts **{_fmt_full(appeals['next_hearing'])}**. "
-                 f"Year one ends with the hard questions all still open."]
-                if appeals["next_hearing"] else []
-            ),
+            "body": [],
         })
 
     if pre["longest"]:
@@ -1370,7 +1366,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "id": "pre-notification",
             "kind": "stat",
             "tone": "secondary-container",
-            "eyebrow": "Before the clock starts",
+            "eyebrow": "Before the clock even starts",
             "stat": pre["median_days"],
             "heading": "estimated median days in pre-notification, before day one",
             "body": [
