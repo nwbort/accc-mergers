@@ -187,7 +187,9 @@
         "merger_id": "WA-10054",
         "merger_name": "Kiwa - CSA Group",
         "business_days": 1,
-        "determination": "Approved"
+        "determination": "Approved",
+        "ceased": false,
+        "refiled_as": null
       },
       "fastest_waiver_filed": "2026-11-23",
       "fastest_waiver_decided": "2026-11-24",
@@ -196,25 +198,33 @@
           "merger_id": "MN-01019",
           "merger_name": "Ampol \u2013 EG Australia",
           "business_days": 147,
-          "determination": "Approved"
+          "determination": "Approved",
+          "ceased": false,
+          "refiled_as": null
         },
         {
           "merger_id": "MN-01068",
           "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
           "business_days": 133,
-          "determination": "Not approved"
+          "determination": "Not approved",
+          "ceased": false,
+          "refiled_as": null
         },
         {
           "merger_id": "MN-30003",
           "merger_name": "MicroStar Logistics - Konvoy",
           "business_days": 114,
-          "determination": "Not approved"
+          "determination": "Not approved",
+          "ceased": false,
+          "refiled_as": null
         },
         {
           "merger_id": "MN-30002",
           "merger_name": "Peter Warren - Wakeling Automotive",
           "business_days": 66,
-          "determination": null
+          "determination": null,
+          "ceased": true,
+          "refiled_as": "MN-90028"
         }
       ],
       "longest_cleared_phase_1": {
@@ -870,7 +880,7 @@
       "answer": "MN-01019",
       "body": [
         "**[Ampol \u2013 EG Australia](/mergers/MN-01019): 147 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
-        "Runners-up: [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133, [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114 and [Peter Warren - Wakeling Automotive](/mergers/MN-30002) at 66."
+        "Runners-up: [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133, [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114 and [Peter Warren - Wakeling Automotive](/mergers/MN-30002) at 66, before the parties withdrew and [refiled](/mergers/MN-90028)."
       ],
       "index": 9
     },

@@ -589,3 +589,42 @@ def test_a_withdrawn_review_can_be_the_longest_of_the_year(register, questionnai
     )["facts"]["durations"]["longest_concluded"]
     assert longest[0]["merger_id"] == "MN-00013"
     assert longest[0]["determination"] is None
+
+
+def test_a_withdrawn_runner_up_says_so_and_links_its_second_go(register, questionnaires):
+    """It is in the list because it ran that long, not because it was decided."""
+    register.append(_matter(
+        "MN-00014", "Omega – Psi", filed="2026-01-02",
+        status=merger_status.ASSESSMENT_CEASED, ceased_date="2026-06-02T12:00:00Z",
+        related_merger={"merger_id": "MN-00015", "merger_name": "Omega – Psi",
+                        "relationship": "suspended_refiled_as"},
+    ))
+    body = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+                "quiz-longest")["body"][1]
+    assert "before the parties withdrew and [refiled](/mergers/MN-00015)" in body
+
+
+def test_a_withdrawal_with_no_second_go_stops_at_the_withdrawal(register, questionnaires):
+    register.append(_matter(
+        "MN-00016", "Omega – Psi", filed="2026-01-02",
+        status=merger_status.ASSESSMENT_CEASED, ceased_date="2026-06-02T12:00:00Z",
+    ))
+    body = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+                "quiz-longest")["body"][1]
+    assert "before the parties withdrew;" in body
+    assert "refiled" not in body
+
+
+def test_a_determined_runner_up_carries_no_clause(payload):
+    body = card(payload, "quiz-longest")["body"][1]
+    assert "withdrew" not in body
+
+
+def test_a_list_whose_item_carries_a_clause_stays_readable():
+    """A trailing clause is fine after the final "and"; mid-list it is not."""
+    assert merged._join(["a at 1", "b at 2", "c at 3, before it stopped"]) == (
+        "a at 1, b at 2 and c at 3, before it stopped"
+    )
+    assert merged._join(["a at 1, before it stopped", "b at 2", "c at 3"]) == (
+        "a at 1, before it stopped; b at 2; and c at 3"
+    )

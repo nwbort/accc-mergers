@@ -238,8 +238,18 @@ def _durations(notifications: list, waivers: list, all_matters: list, year: int)
         for m in matters:
             days = calculate_business_days(_filed(m), end(m))
             if days is not None:
-                out.append({**_ref(m), "business_days": days,
-                            "determination": m.get("accc_determination")})
+                related = m.get("related_merger") or {}
+                out.append({
+                    **_ref(m),
+                    "business_days": days,
+                    "determination": m.get("accc_determination"),
+                    "ceased": m.get("status") == merger_status.ASSESSMENT_CEASED,
+                    "refiled_as": (
+                        related.get("merger_id")
+                        if related.get("relationship") == "suspended_refiled_as"
+                        else None
+                    ),
+                })
         return sorted(out, key=lambda r: (r["business_days"], r["merger_id"] or ""))
 
     notification_runs = runs(notifications)
@@ -898,13 +908,39 @@ def _outcome_plural(outcome: str, count: int) -> str:
     return lower.replace("assessment ", "assessments ", 1)
 
 
+def _runner_up(run: dict) -> str:
+    """One entry in the longest-reviews list, and how it ended.
+
+    A matter the parties withdrew is in the list because it ran that long,
+    not because it was decided, so it says so rather than sitting beside
+    three determinations as if it were a fourth. The clause reads best in
+    last place, which is where a withdrawal lands: they stop early, so they
+    are short against the reviews that went the distance.
+    """
+    text = f"{_link(run['merger_id'], run['merger_name'])} at {run['business_days']}"
+    if not run.get("ceased"):
+        return text
+    if run.get("refiled_as"):
+        return f"{text}, before the parties withdrew and [refiled](/mergers/{run['refiled_as']})"
+    return f"{text}, before the parties withdrew"
+
+
 def _join(items: list[str]) -> str:
-    """"a, b and c" — a list as a sentence reads it."""
+    """"a, b and c" — a list as a sentence reads it.
+
+    An item can carry a clause of its own ("at 66, before the parties
+    withdrew"). After the final item the "and" has already closed the list,
+    so a comma there is unambiguous; anywhere else the clause reads as one
+    more item, and the list switches to semicolons, which is what they are
+    for.
+    """
     if not items:
         return ""
     if len(items) == 1:
         return items[0]
-    return ", ".join(items[:-1]) + " and " + items[-1]
+    separator = "; " if any("," in item for item in items[:-1]) else ", "
+    tail = "; and " if separator == "; " else " and "
+    return separator.join(items[:-1]) + tail + items[-1]
 
 
 def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.date) -> list[dict]:
@@ -1147,10 +1183,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 f"{_times(slowest['business_days'], d['notification_median_bd'])} "
                 f"the length for a typical phase 1.",
                 "Runners-up: "
-                + _join([
-                    f"{_link(r['merger_id'], r['merger_name'])} at {r['business_days']}"
-                    for r in longest[1:]
-                ])
+                + _join([_runner_up(r) for r in longest[1:]])
                 + ".",
             ],
         })
