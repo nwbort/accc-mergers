@@ -130,7 +130,7 @@ const fixture = {
       body: ['Keep it up.'],
       industries_line: 'You followed {industries}: {names}.',
       empty_heading: "You didn't follow any matters this year.",
-      empty_body: "There's always next year.",
+      empty_body: "There's always next year - [learn how here](/faq).",
     },
     {
       id: 'closing',
@@ -304,10 +304,10 @@ describe('Australia Merged', () => {
   it('scores a right answer and shows the reveal', async () => {
     renderMerged();
     await screen.findByText('Australia Merged');
-    expect(screen.getByText('0 / 3')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Score: 0 of 3' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Ampol' }));
-    expect(screen.getByText('1 / 3')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
     expect(screen.getByText('Correct')).toBeInTheDocument();
     expect(screen.getByText('Ampol: 147 business days.')).toBeInTheDocument();
   });
@@ -317,13 +317,13 @@ describe('Australia Merged', () => {
     await screen.findByText('Australia Merged');
 
     await userEvent.click(screen.getByRole('button', { name: 'Coles' }));
-    expect(screen.getByText('0 / 3')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Score: 0 of 3' })).toBeInTheDocument();
     expect(screen.getByText('Not quite')).toBeInTheDocument();
-    // The reveal still names the answer, so a wrong guess still teaches it.
+    // The card collapses to the pick, so what teaches the answer is the
+    // reveal, which names it in its first words.
     expect(screen.getByText('Ampol: 147 business days.')).toBeInTheDocument();
-    // A short list keeps every option on screen, the right one among them.
-    expect(screen.getByRole('button', { name: 'Ampol' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'MicroStar' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ampol' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'MicroStar' })).not.toBeInTheDocument();
   });
 
   it("collapses a long option list to the reader's own pick", async () => {
@@ -379,9 +379,13 @@ describe('Australia Merged', () => {
     await screen.findByText('Australia Merged');
 
     await userEvent.click(screen.getByRole('button', { name: 'Coles' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Ampol' }));
-    // The second click lands on a disabled button, so the score stays put.
-    expect(screen.getByText('0 / 3')).toBeInTheDocument();
+    // Answering collapses the card to the pick, and that pill is disabled,
+    // so there is nothing left to press and no way to improve the score.
+    const pick = screen.getByRole('button', { name: 'Coles' });
+    expect(pick).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Ampol' })).not.toBeInTheDocument();
+    await userEvent.click(pick);
+    expect(screen.getByRole('img', { name: 'Score: 0 of 3' })).toBeInTheDocument();
   });
 
   it('withholds the closing line until every question is answered', async () => {
@@ -431,10 +435,10 @@ describe('Australia Merged', () => {
     renderMerged();
     await screen.findByText('Australia Merged');
     await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
-    expect(screen.getByText('1 / 3')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: /Start again/ }));
-    expect(screen.getByText('0 / 3')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Score: 0 of 3' })).toBeInTheDocument();
     // The question is askable again.
     expect(screen.getByRole('button', { name: 'Friday' })).toBeEnabled();
   });
@@ -444,7 +448,9 @@ describe('Australia Merged', () => {
   it('has something to say to a reader who followed nothing', async () => {
     renderMerged();
     expect(await screen.findByText("You didn't follow any matters this year.")).toBeInTheDocument();
-    expect(screen.getByText("There's always next year.")).toBeInTheDocument();
+    // The line links out, so it renders as markdown rather than as its source.
+    expect(screen.getByText(/There's always next year/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'learn how here' })).toHaveAttribute('href', '/faq');
   });
 
   it('counts the follows this browser already holds', async () => {

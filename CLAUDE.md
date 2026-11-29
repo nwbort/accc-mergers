@@ -217,10 +217,22 @@ frontend/src/
 │                         #   scroll container (`.merged-snap` on <html> while the page is
 │                         #   mounted) because the page sits inside App's navbar/footer
 │                         #   layout; no auto-advance, since a timed deck of numbers is
-│                         #   both a WCAG 2.2.1 failure and unreadable
+│                         #   both a WCAG 2.2.1 failure and unreadable.
+│                         #   Counting cards are scoped to matters *filed* in the year and
+│                         #   narrative ones to what *happened* in it — except phase 2, which
+│                         #   counts what reached it during the year, or it drops the two
+│                         #   matters the deck talks about most and disagrees with the
+│                         #   refusals card. A quiz whose options arrive ranked has them
+│                         #   scrambled by a digest — stable across runs, so the pipeline
+│                         #   sees no diff — and never leads with its own answer
 │   ├── Phase2.jsx        # /phase-2
 │   ├── RefiledNotifications.jsx # /refiled-notifications
 │   ├── NickTwort.jsx     # /nick-twort
+│   ├── Faq.jsx           # /faq — questions about using the site, drawn from
+│                         #   data/processed/faq.json (hand-written; outputs/faq.py
+│                         #   checks and copies it). Not in the navbar: the command
+│                         #   palette and the footer reach it, and /merged's "your
+│                         #   year" card links to #follow-a-merger
 │   ├── PrivacyPolicy.jsx # /privacy
 │   ├── Copyright.jsx     # /copyright
 │   ├── Feedback.jsx      # /feedback
@@ -590,6 +602,11 @@ data/
 │                         #   Court judgment, not a file; the scrape follows those to the
 │                         #   judgment's Word document on fedcourt.gov.au and mirrors the DOCX
 │                         #   (converted to PDF by pipeline.yml like any other).
+│                         #   faq.json is the hand-written questions shown at /faq:
+│                         #   {questions: [{id, question, answer: [markdown, …]}]}.
+│                         #   The id is the page's anchor (/faq#follow-a-merger), so
+│                         #   outputs/faq.py fails the build on a duplicate or
+│                         #   malformed one. Edit and push; the pipeline regenerates.
 │                         #   quarterly_commentary.json is hand-written commentary
 │                         #   for the quarterly report, keyed by quarter as the page
 │                         #   URL names it (26Q3): a list of markdown points, each
@@ -905,6 +922,7 @@ exists rather than 404ing into the SPA's `index.html`.
 | `upcoming-events.json` | Future consultation/determination dates |
 | `recent-events.json` | Every register event dated in the last 14 days (Sydney), newest first, each tagged with a `type` by `outputs/recent_events.classify()` (title + event flags). Publishes every type; which ones the dashboard's "Recent events" timeline shows is the `shown` flag per type in `frontend/src/constants/recentEventTypes.js` |
 | `commentary.json` | Mergers with user commentary |
+| `faq.json` | The questions shown at `/faq`, hand-written in `data/processed/faq.json` and passed through by `outputs/faq.py`, which fails the build on a duplicate or unusable `id` (they are the page's anchors) or on an empty file. Each item is `{id, question, answer}`, the answer a list of markdown paragraphs |
 | `digest.json` | Weekly digest of merger activity (from `generate_weekly_digest.py`) |
 | `analysis.json` | Pre-computed analysis data. `current_status` (powering `/current-status`) re-cuts the same durations over rolling windows of recently *decided* matters (30/90 days), plus a per-decision-month series aligned index-for-index with `open_caseload`, so the filing-time question ("what is the ACCC turning around *now*") doesn't have to be answered from the all-time median. Each window's `notifications`/`waivers` block carries its own flat `duration_histogram` (business days → matters decided in exactly that many), the recent-window twin of the all-time histograms below, so the same ECDF can be drawn over just what was decided lately. Each window also carries `notifications_filed` and a `pre_notification` block (keyed by *filing* date, since that stage ends at filing rather than at a decision; the estimate is a calendar-day figure but is published here in business days, like every other duration on the page). Each window also carries `phase_1_speed` (the shape of `stats.json`'s `phase_duration.percentiles`) and `determinations` (`phase_1`/`phase_2`/`waivers` outcome counts for matters decided in the window), feeding the same cards as the dashboard. No waiver inflow is published, since a waiver only reaches the register once decided. `phase1_duration`/`waiver_duration` each carry a `duration_histogram`: a nested count map, business days → calendar days → number of completed reviews with that exact pair. It replaced a flat list holding one object per review — same distribution (the records are anonymous, so a multiset of pairs is exactly the list), a third of the file. Read business days by summing each inner map; read calendar days by folding the inner keys together (`frontend/src/utils/durationEcdf.js`) |
 | `merged.json` | Australia Merged, the `/merged` year in review (`outputs/merged.py`). One `cards` array holding every card of the deck — its figures *and* its wording — plus `facts` (every figure, computed once), the `quiz` answers, `as_at`, and `complete`/`coverage` saying whether the year has actually finished. The copy is built from `facts`, so a sentence cannot contradict the data behind it and the page has no arithmetic in it; rewriting a card means editing a string in the copy block of that module. A card's `lede` opens it and renders before the body, its `coda` closes it and renders after — a punchline ("Almost.") is a `coda` or it lands before the thing it is punching. Every matter the copy names in prose is a markdown link to its page (`_link`), except a quiz option, where a link would give the game away; `SHORT_NAMES` gives a handful of matters the name the deck says out loud, checked against the register at generation time. Scope is split on purpose: counting cards (how many matters, how fast, what share cleared) are scoped to matters *filed* in the year, narrative cards (refusals, appeals, records) to what *happened* in it — Coles – Kalgoorlie was notified in the 2025 voluntary window and is the central matter of 2026. `YEAR` is one constant; a 2027 edition changes that line |

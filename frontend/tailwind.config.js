@@ -164,8 +164,15 @@ export default {
         // /merged: a card's contents springing in as it lands.
         'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',
         'm3-pop': 'm3Pop 0.38s cubic-bezier(0.34, 1.45, 0.64, 1) both',
+        'm3-nudge': 'm3Nudge 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
       },
       keyframes: {
+        // The deck's "there is more below" nudge: a drift down and back, not
+        // a bounce, so it reads as direction rather than as an alert.
+        m3Nudge: {
+          '0%, 55%, 100%': { transform: 'translateY(0)' },
+          '28%': { transform: 'translateY(7px)' },
+        },
         gradient: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },

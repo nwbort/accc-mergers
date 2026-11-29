@@ -49,6 +49,10 @@ Intermediate JSON written by the extraction pipeline (mainly
   `scripts/generate/static_data/phase1_estimate.py`)
 - `commentary.json` — hand-authored commentary keyed by `merger_id`
   (edited via `scripts/tools/commentary.py`)
+- `faq.json` — hand-written questions shown at `/faq`. Each needs a unique
+  `id` (it becomes the page's anchor), a `question` and an `answer` as a list
+  of markdown paragraphs; `outputs/faq.py` fails the build on a duplicate or
+  malformed id, so a typo stops the deploy rather than breaking a link
 - `related_mergers.json` — pairs of matters where one was re-filed as
   another: a declined waiver re-filed as a notification (`waiver_refiled`),
   a suspended matter re-filed (`suspended_refiled`), or the same transaction

@@ -953,7 +953,10 @@ export default function prerenderMergers() {
       }
       const staticBodyFor = (path, meta) => {
         if (componentPages?.routes.includes(path)) {
-          const data = path === '/commentary' ? { commentary: hubData('commentary.json') } : {};
+          const data =
+            path === '/commentary' ? { commentary: hubData('commentary.json') }
+              : path === '/faq' ? { faq: hubData('faq.json') }
+                : {};
           try {
             const html = componentPages.render(path, data);
             if (html) return componentBody(html);

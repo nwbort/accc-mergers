@@ -90,6 +90,7 @@ STATIC_PAGES = [
     {"path": "/nick-twort",  "changefreq": "monthly", "priority": "0.8"},
     {"path": "/privacy",     "changefreq": "monthly", "priority": "0.8"},
     {"path": "/copyright",   "changefreq": "monthly", "priority": "0.5"},
+    {"path": "/faq",         "changefreq": "monthly", "priority": "0.5"},
 ]
 
 STATIC_COMMENTS = {
@@ -107,6 +108,7 @@ STATIC_COMMENTS = {
     "/nick-twort":  "About / Author Page",
     "/privacy":     "Privacy Policy",
     "/copyright":   "Copyright and Licensing",
+    "/faq":         "Questions",
 }
 
 

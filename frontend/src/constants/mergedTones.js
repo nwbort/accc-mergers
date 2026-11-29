@@ -14,7 +14,7 @@
  *
  * Full class strings throughout, so Tailwind's scanner keeps them.
  */
-import { FaRegClock } from 'react-icons/fa';
+import { FaGavel, FaRedo, FaRegClock } from 'react-icons/fa';
 import { MERGER_STATUS } from './mergerStatus';
 import { OUTCOME_ICONS } from './outcomeIcons';
 
@@ -39,6 +39,10 @@ export const DEFAULT_SHEET_TONE = SHEET_TONES.surface;
  * same here, on a merger card and on a phone.
  */
 export const GLYPH_TONES = {
+  // The two marks that are not outcomes wear the colour they already have
+  // everywhere else on the site: AppealBadge's indigo, RefiledBadge's amber.
+  Appeal: 'bg-indigo-700 text-white',
+  Refiled: 'bg-amber-700 text-white',
   [MERGER_STATUS.APPROVED]: 'bg-emerald-700 text-white',
   [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-700 text-white',
   [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-emerald-700 text-white',
@@ -75,4 +79,7 @@ export const GLYPH_ICONS = {
   ...OUTCOME_ICONS,
   [MERGER_STATUS.UNDER_ASSESSMENT]: FaRegClock,
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: FaRegClock,
+  // The gavel an appeal wears everywhere, and the arrow a re-filing does.
+  Appeal: FaGavel,
+  Refiled: FaRedo,
 };

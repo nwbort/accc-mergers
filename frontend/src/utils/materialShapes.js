@@ -167,6 +167,11 @@ export const LOADING_SEQUENCE = ['softBurst', 'cookie9', 'pentagon', 'oval', 'su
  * the same outcome on a phone and on the site.
  */
 const OUTCOME_SHAPES = {
+  // Not outcomes: an appeal and a re-filing are things that happen *to* a
+  // matter. The app gives an event the six-sided cookie, so they take that
+  // rather than borrowing the outline of a result they are not.
+  Appeal: 'cookie6',
+  Refiled: 'cookie6',
   [MERGER_STATUS.APPROVED]: 'sunny',
   [MERGER_STATUS.NOT_OPPOSED]: 'sunny',
   [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'sunny',

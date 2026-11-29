@@ -97,8 +97,7 @@ def _no_short_names(monkeypatch):
 
 
 @pytest.fixture
-def payload(register, questionnaires, monkeypatch):
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-00001", "MN-00002", "MN-00003"))
+def payload(register, questionnaires):
     return merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
 
 
@@ -118,8 +117,7 @@ def test_says_what_it_covers_and_that_the_year_is_not_over(payload):
     assert "not over" in payload["coverage"]
 
 
-def test_a_finished_year_says_so(register, questionnaires, monkeypatch):
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-00001",))
+def test_a_finished_year_says_so(register, questionnaires):
     done = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 31))
     assert done["complete"] is True
     assert "not over" not in done["coverage"]
@@ -153,7 +151,6 @@ def test_narrative_cards_reach_back_to_earlier_filings(register, questionnaires,
     This is the Coles – Kalgoorlie case: notified in the voluntary window, and
     then the most consequential matter of the regime's first year.
     """
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-00001",))
     register.append(_matter(
         "MN-09999", "Carryover – Matter", filed="2025-11-27", decided="2026-07-01",
         determination=merger_status.NOT_APPROVED, stage=merger_status.PHASE_2_STAGE,
@@ -191,8 +188,7 @@ def test_headline_copy_quotes_the_computed_total(payload):
     assert card(payload, "closing")["heading"] == "6 matters"
 
 
-def test_changing_the_data_changes_the_sentence(register, questionnaires, monkeypatch):
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-00001",))
+def test_changing_the_data_changes_the_sentence(register, questionnaires):
     before = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
     register.append(_matter("MN-00007", "Omicron – Pi", filed="2026-09-09",
                             decided="2026-10-09", determination=merger_status.APPROVED))
@@ -215,15 +211,13 @@ def test_months_stop_at_the_cut_off(payload):
 
 
 def test_the_refusals_card_does_not_claim_phase_2_without_checking(register,
-                                                                   questionnaires,
-                                                                   monkeypatch):
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-00001",))
+                                                                   questionnaires):
     register.append(_matter("MN-00008", "Rho – Sigma", filed="2026-05-05",
                             decided="2026-06-05", determination=merger_status.NOT_APPROVED))
     heading = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
                    "refusals")["heading"]
-    assert "Every one had been through phase 2" not in heading
-    assert "1 of them after phase 2" in heading
+    assert "declined at phase 2." not in heading
+    assert "1 of them at phase 2" in heading
 
 
 def test_lists_read_as_sentences():
@@ -266,27 +260,13 @@ def test_the_longest_review_quiz_answers_with_the_longest_review(payload):
     assert quiz["answer"] == longest[0]["merger_id"]
     assert str(longest[0]["business_days"]) in quiz["body"][0]
     # The decoys are the real runners-up, so elimination doesn't work.
-    assert [o["key"] for o in quiz["options"]] == [r["merger_id"] for r in longest]
+    assert sorted(o["key"] for o in quiz["options"]) == sorted(r["merger_id"] for r in longest)
+    # ...but they arrive ranked, so the order is scrambled before it is shown.
+    assert [o["key"] for o in quiz["options"]] != [r["merger_id"] for r in longest]
+    assert quiz["options"][0]["key"] != quiz["answer"]
 
 
-def test_the_refusal_quiz_decoys_must_really_have_been_cleared(register, monkeypatch):
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-00004",))  # a refusal
-    with pytest.raises(ValueError, match="cleared decoy"):
-        merged.generate(register, {}, year=YEAR, today=AS_AT)
 
-
-def test_the_refusal_quiz_decoys_must_exist(register, monkeypatch):
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-NOPE",))
-    with pytest.raises(ValueError, match="not .*on the register"):
-        merged.generate(register, {}, year=YEAR, today=AS_AT)
-
-
-def test_the_refusal_quiz_decoys_must_be_from_the_year(register, monkeypatch):
-    register.append(_matter("MN-00009", "Tau – Upsilon", filed="2025-01-05",
-                            decided="2025-02-05", determination=merger_status.APPROVED))
-    monkeypatch.setattr(merged, "FAMOUS_CLEARED_IDS", ("MN-00009",))
-    with pytest.raises(ValueError, match="not in 2026"):
-        merged.generate(register, {}, year=YEAR, today=AS_AT)
 
 
 def test_the_questionnaire_options_bracket_the_real_answer():
@@ -364,7 +344,7 @@ def test_a_closing_line_is_a_coda_not_a_lede(payload):
     assert "lede" not in verdict
 
     extensions = card(payload, "extensions")
-    assert "extended first" in extensions["coda"]
+    assert "extended in phase 1" in extensions["coda"]
     assert "lede" not in extensions
 
 
@@ -440,3 +420,116 @@ def test_no_card_is_left_without_something_to_show(payload):
              "weekdays", "ranking", "question", "figures")
         )
         assert has_content, f"card {c['id']} would render empty"
+
+
+# --------------------------------------------------------------------------
+# what the deck says about itself, and what it refuses to say twice
+# --------------------------------------------------------------------------
+
+def test_phase_2_counts_what_reached_it_not_what_was_filed(register, questionnaires):
+    """A matter referred in the year belongs to the year, whenever it was filed.
+
+    Scoping the card to the year's own filings dropped the two matters the
+    rest of the deck talks about most, so the phase 2 card counted fewer
+    refusals than the refusals card three cards earlier.
+    """
+    register.append(_matter(
+        "MN-00009", "Nu – Xi", filed="2025-11-03", decided="2026-05-05",
+        determination=merger_status.NOT_APPROVED,
+        stage=merger_status.PHASE_2_STAGE,
+        phase_1_determination=merger_status.REFERRED_TO_PHASE_2,
+        phase_1_determination_date="2026-01-20T12:00:00Z",
+        phase_2_determination=merger_status.NOT_APPROVED,
+    ))
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    phase_2 = payload["facts"]["phase_2"]
+    assert phase_2["referred"] == 2
+    assert phase_2["refused"] == 2
+    # And the two cards now agree about how many deals were turned down.
+    assert len(payload["facts"]["outcomes"]["refused"]) == phase_2["refused"]
+    # No denominator on the heading: the matters are not all from the intake.
+    assert "out of" not in card(payload, "phase-2")["heading"]
+
+
+def test_a_refusal_still_being_argued_says_so(register, questionnaires):
+    """The public benefit phase can clear a matter already refused."""
+    before = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+                  "refusals")
+    assert "(but not over)" not in before["rows"][0]["text"]
+
+    for m in register:
+        if m["merger_id"] == "MN-00004":
+            m["public_benefit_in_progress"] = True
+    after = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+                 "refusals")
+    assert "(but not over)" in after["rows"][0]["text"]
+
+
+def test_the_quiz_does_not_lead_with_its_own_answer(register, questionnaires):
+    """Options arrive ranked, and a ranked list gives the answer away.
+
+    Only the two whose options are a ranking: a day of the week and a bracket
+    of question counts both have an order a reader expects, and scrambling
+    those would read as a mistake rather than as a shuffle.
+    """
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    ranked = [c for c in payload["cards"] if c["id"] in ("quiz-longest", "quiz-parties")]
+    assert ranked
+    for quiz in ranked:
+        assert quiz["options"][0]["key"] != quiz["answer"], quiz["id"]
+
+
+def test_the_scramble_is_the_same_on_every_run(register, questionnaires):
+    """Or the pipeline commits a reordered file for no new data."""
+    runs = [
+        [o["key"] for o in card(
+            merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+            "quiz-longest")["options"]]
+        for _ in range(3)
+    ]
+    assert runs[0] == runs[1] == runs[2]
+
+
+@pytest.mark.parametrize("waiver_median, reads", [
+    (15, "a little shorter"),
+    (8, "much shorter"),
+    (18, "about the same length"),
+    (25, "much longer"),
+])
+def test_the_waiver_comparison_follows_the_data(waiver_median, reads):
+    assert merged._length_against(waiver_median, 18) == reads
+
+
+@pytest.mark.parametrize("days, baseline, reads", [
+    (147, 18, "more than 8 times"),
+    (147, 30, "nearly 5 times"),
+    (90, 30, "about 3 times"),
+])
+def test_a_multiple_is_qualified_rather_than_rounded(days, baseline, reads):
+    assert merged._times(days, baseline) == reads
+
+
+def test_a_wait_reads_as_a_wait(register, questionnaires):
+    assert merged._gap_phrase(3) == "3 business days later"
+    assert merged._gap_phrase(20) == "a few weeks later"
+    assert merged._gap_phrase(40) == "a few months later"
+    assert merged._gap_phrase(200) == "months later"
+
+
+def test_two_reviews_of_one_decision_read_as_one_run_of_numbers():
+    assert merged._join_case_numbers(["ACT 3 of 2026", "ACT 4 of 2026"]) == "ACT 3 and 4 of 2026"
+    assert merged._join_case_numbers(["ACT 1 of 2026"]) == "ACT 1 of 2026"
+    # Nothing shared to compress: left as a plain list.
+    assert merged._join_case_numbers(["ACT 1 of 2026", "NSD 9 of 2027"]) == (
+        "ACT 1 of 2026 and NSD 9 of 2027"
+    )
+
+
+def test_a_score_line_exists_for_every_score_and_links_somewhere(payload):
+    total = payload["quiz_total"]
+    lines = payload["score_lines"]
+    assert sorted(lines, key=int) == [str(n) for n in range(total + 1)]
+    assert all("of 6" not in line for line in lines.values())
+    assert f"all {total} questions" in lines[str(total)]
+    # Each line points the reader at somewhere to go next.
+    assert all("](/" in line for line in lines.values())

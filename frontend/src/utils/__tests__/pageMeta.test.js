@@ -390,6 +390,7 @@ describe('STATIC_PAGE_META', () => {
       '/nick-twort': 'NickTwort.jsx',
       '/privacy': 'PrivacyPolicy.jsx',
       '/copyright': 'Copyright.jsx',
+      '/faq': 'Faq.jsx',
     };
     expect(Object.keys(routeToFile).sort()).toEqual(Object.keys(STATIC_PAGE_META).sort());
 

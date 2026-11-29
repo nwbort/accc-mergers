@@ -274,7 +274,7 @@ function Months({ months, year }) {
  * ordinary one beside it — and the weekend bars are slivers on purpose,
  * because that is the finding.
  */
-function Weekdays({ weekdays, year }) {
+function Weekdays({ weekdays, year, fill }) {
   return (
     <Bars
       height="h-28"
@@ -285,7 +285,9 @@ function Weekdays({ weekdays, year }) {
         label: day.short,
         value: day.count,
         row: day.day,
-        fill: day.weekend ? 'bg-m3-outline' : undefined,
+        // The chart answers the question above it, so it is drawn in the
+        // colour that marked the answer rather than the deck's default.
+        fill: day.weekend ? 'bg-m3-outline' : fill,
       }))}
     />
   );
@@ -440,31 +442,30 @@ const ANSWER_FILLS = {
     pill: 'bg-emerald-700 text-white',
     onPill: '!bg-white !text-emerald-700',
     badge: '',
+    bar: undefined,
   },
   navy: {
     pill: 'bg-blue-900 text-white',
     onPill: '!bg-white !text-blue-900',
     badge: '!bg-blue-900 !text-white',
+    bar: 'bg-blue-900',
   },
 };
 const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red-700' };
 
-// Once answered, a long list collapses to the reader's own pick: the five
-// faded pills nobody can press again are noise, and on a phone they push the
-// reveal off the card. The reveal names the answer, so nothing is lost — but
-// a card with no reveal copy keeps the right option on screen as well, or a
-// wrong guess would never learn it. Four options or fewer stay as they are;
-// the whole set is the context there.
-const COLLAPSE_ABOVE = 4;
+// Once answered, the list collapses to the reader's own pick: the faded
+// pills nobody can press again are noise, and on a phone they push the reveal
+// off the card. The reveal names the answer, so nothing is lost — but a card
+// with no reveal copy keeps the right option on screen as well, or a wrong
+// guess would never learn it.
 
 function Quiz({ card, year, answered, onAnswer }) {
   const picked = answered;
   const done = picked != null;
   const correct = done && picked === card.answer;
   const right = ANSWER_FILLS[card.answer_fill] || ANSWER_FILLS.default;
-  const collapsed = done && card.options.length > COLLAPSE_ABOVE;
-  const keepAnswer = !card.body?.length;
-  const options = collapsed
+  const keepAnswer = !card.body?.length && !card.coda;
+  const options = done
     ? card.options.filter((o) => o.key === picked || (keepAnswer && o.key === card.answer))
     : card.options;
   return (
@@ -517,7 +518,7 @@ function Quiz({ card, year, answered, onAnswer }) {
         <div className="mt-4 animate-m3-rise rounded-m3-lg bg-m3-surface-container-lowest p-5 text-m3-on-surface motion-reduce:animate-none">
           <p
             className={`flex items-center gap-2.5 text-lg font-bold tracking-tight ${
-              card.body?.length || card.weekdays ? 'mb-2' : ''
+              card.body?.length || card.weekdays || card.coda ? 'mb-2' : ''
             }`}
           >
             <MaterialShape
@@ -529,7 +530,9 @@ function Quiz({ card, year, answered, onAnswer }) {
             {correct ? 'Correct' : 'Not quite'}
           </p>
           <Body card={card} />
-          {card.weekdays && <Weekdays weekdays={card.weekdays} year={year} />}
+          {card.weekdays && (
+            <Weekdays weekdays={card.weekdays} year={year} fill={right.bar} />
+          )}
         </div>
       )}
     </>

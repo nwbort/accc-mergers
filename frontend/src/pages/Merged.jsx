@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { FaArrowDown, FaArrowUp, FaRedo } from 'react-icons/fa';
+import ReactMarkdown from 'react-markdown';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 import MergedCard from '../components/MergedCard';
@@ -131,6 +132,84 @@ function useCurrentCard(count) {
  * the device: merged.json supplies the wording with `{followed}` and
  * `{industries}` left in it, and this fills them.
  */
+/**
+ * The closing card's one figure: the reader's own score, which no generated
+ * card can carry. It stands at 0 before anything is answered rather than
+ * hiding, so the card is never a heading over empty space, and the matching
+ * line appears underneath only once every question has been answered.
+ */
+function ScoreTile({ label, score, total, line }) {
+  if (!total) return null;
+  return (
+    <div className="mb-4">
+      <div className="inline-flex min-w-0 flex-col rounded-m3-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-5 py-3.5">
+        <span className="text-xs font-semibold uppercase tracking-wide opacity-80">{label}</span>
+        <span
+          role="img"
+          aria-label={`${score} out of ${total}`}
+          className="text-4xl font-extrabold leading-tight tracking-tight tabular-nums sm:text-5xl"
+        >
+          {score} / {total}
+        </span>
+      </div>
+      {line && (
+        <p className="mt-3 max-w-prose text-lg font-medium">
+          <ReactMarkdown components={PROSE_LINK}>{line}</ReactMarkdown>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The two lines the page writes rather than the generator — the score and the
+ * reader's own card — both point somewhere, so both render as markdown rather
+ * than as text. Their links are in-app, and both cards are a deep fill, so a
+ * link takes the colour of the ink around it.
+ */
+const PROSE_LINK = {
+  p: ({ children }) => <>{children}</>,
+  a: ({ href, children }) => (
+    <Link
+      to={href}
+      className="underline decoration-current/40 underline-offset-2 hover:decoration-current"
+    >
+      {children}
+    </Link>
+  ),
+};
+
+/**
+ * The nudge under the first card: a deck of 20 looks like one page until
+ * something says otherwise.
+ *
+ * A touch reader swipes and a desktop reader has a keyboard, so each is told
+ * the thing that applies to them. Only the touch arrow moves — on a desktop
+ * the sentence does the work and a looping animation beside a wall of text is
+ * just motion — and `motion-reduce` stops even that.
+ */
+function StartHint({ coarse }) {
+  return (
+    <p className="mt-7 flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant">
+      <FaArrowDown
+        aria-hidden="true"
+        className={coarse ? 'animate-m3-nudge motion-reduce:animate-none' : ''}
+      />
+      {coarse ? 'Swipe up to begin' : 'Scroll, or press the down arrow'}
+    </p>
+  );
+}
+
+/** "Retail, Mining and 18 others" — a follow list that stays a sentence. */
+function industryNames(list) {
+  const names = list.map((industry) => industry.name || industry.code);
+  if (names.length <= 3) return names.join(', ');
+  // Past a handful the names stop being information and start being a wall,
+  // so only the first two are read out and the rest are counted.
+  const rest = names.length - 2;
+  return `${names.slice(0, 2).join(', ')} and ${rest} others`;
+}
+
 function YourYear({ card }) {
   const { trackedMergerIds, trackedIndustries } = useTracking();
   const followed = trackedMergerIds?.length || 0;
@@ -147,17 +226,14 @@ function YourYear({ card }) {
       </h2>
       {lines.map((line) => (
         <p key={line} className="mb-3 text-lg font-medium">
-          {line}
+          <ReactMarkdown components={PROSE_LINK}>{line}</ReactMarkdown>
         </p>
       ))}
       {followed > 0 && industries > 0 && card.industries_line && (
         <p className="mb-3">
           {card.industries_line
             .replace('{industries}', `${industries} ${industries === 1 ? 'industry' : 'industries'}`)
-            .replace(
-              '{names}',
-              trackedIndustries.map((industry) => industry.name || industry.code).join(', '),
-            )}
+            .replace('{names}', industryNames(trackedIndustries))}
         </p>
       )}
     </>
@@ -174,6 +250,11 @@ export default function Merged() {
   const [cacheKey, url] = mergedFetch();
   const { data, loading, error } = useFetchData(url, { cacheKey });
   const [answers, setAnswers] = useState({});
+  // Decided once, as useEntrance does: a pointer does not change mid-visit,
+  // and reading it in an effect would re-render the whole deck to learn it.
+  const [coarse] = useState(
+    () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches,
+  );
 
   const cards = useMemo(() => data?.cards || [], [data]);
   const { current, go, deck } = useCurrentCard(cards.length);
@@ -272,9 +353,12 @@ export default function Merged() {
                 <YourYear card={card} />
               ) : card.kind === 'closing' ? (
                 <>
-                  {answeredAll && (
-                    <p className="mb-3 text-lg font-medium">{data.score_lines?.[String(score)]}</p>
-                  )}
+                  <ScoreTile
+                    label={card.score_label}
+                    score={score}
+                    total={total}
+                    line={answeredAll ? data.score_lines?.[String(score)] : null}
+                  />
                   {/* One button, not two: copying the result is the first
                       item in the site's own share menu, beside LinkedIn,
                       Bluesky and email — or the phone's share sheet, which
@@ -292,7 +376,11 @@ export default function Merged() {
               ) : null
             }
             after={
-              card.kind === 'closing' ? (
+              card.kind === 'opening' ? (
+                // Only while they are still on it: once the deck has moved,
+                // the reader has worked out how it goes.
+                current === 0 ? <StartHint coarse={coarse} /> : null
+              ) : card.kind === 'closing' ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -321,7 +409,11 @@ export default function Merged() {
         >
           <FaArrowUp aria-hidden="true" />
         </button>
-        <span className="grid h-10 place-items-center rounded-full bg-m3-primary-container px-4 text-sm font-bold tabular-nums text-m3-on-primary-container">
+        <span
+          role="img"
+          aria-label={`Score: ${score} of ${total}`}
+          className="grid h-10 place-items-center rounded-full bg-m3-primary-container px-4 text-sm font-bold tabular-nums text-m3-on-primary-container"
+        >
           {`${score} / ${total}`}
         </span>
         <button

@@ -29,6 +29,8 @@ appealed and litigated through 2026. Each fact below says which it uses.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
+import math
 from collections import Counter, defaultdict
 
 from scripts.constants import merger_status
@@ -63,6 +65,13 @@ GLYPH_REFUSED = merger_status.NOT_APPROVED
 GLYPH_LIVE = merger_status.UNDER_ASSESSMENT
 GLYPH_PHASE_2 = merger_status.REFERRED_TO_PHASE_2
 GLYPH_CEASED = merger_status.ASSESSMENT_CEASED
+
+# Two marks that are not determinations. An appeal and a re-filing are things
+# that happen *to* a matter rather than outcomes of one, so each gets its own
+# tile (frontend/src/constants/mergedTones.js) instead of wearing an outcome's
+# shape and colour for a card that is not about that outcome.
+GLYPH_APPEAL = "Appeal"
+GLYPH_REFILED = "Refiled"
 
 
 # --------------------------------------------------------------------------
@@ -303,7 +312,11 @@ def _outcomes(notifications: list, waivers: list, all_matters: list, year: int) 
         "waiver_grant_rate_pct": _pct(len(waivers_granted), len(waivers_decided)),
         "waivers_declined": len(waivers_decided) - len(waivers_granted),
         "refused": [
-            {**_ref(m), "date": _date(when).isoformat()} for when, m in refused
+            {**_ref(m), "date": _date(when).isoformat(),
+             # Still arguable: the public benefit phase can clear a matter the
+             # ACCC has already refused, so this refusal is not the last word.
+             "not_over": bool(m.get("public_benefit_in_progress"))}
+            for when, m in refused
         ],
         "refused_after_phase_2": sum(
             1 for _, m in refused if extensions_out._escalated_to_phase_2(m)
@@ -314,9 +327,20 @@ def _outcomes(notifications: list, waivers: list, all_matters: list, year: int) 
     }
 
 
-def _phase_2(notifications: list, year: int) -> dict:
-    """Phase 2: how many got there and how they ended."""
-    reached = [m for m in notifications if extensions_out._escalated_to_phase_2(m)]
+def _phase_2(all_matters: list, year: int) -> dict:
+    """Phase 2: how many got there and how they ended.
+
+    Scoped to what *reached* phase 2 during the year, not to the year's own
+    filings. The two matters referred in 2026 that were filed in the 2025
+    voluntary window — Ampol – EG and Coles – Kalgoorlie — are the two the
+    deck talks about most, and a card that left them out disagreed with the
+    refusals card three cards earlier.
+    """
+    reached = [
+        m for m in all_matters
+        if extensions_out._escalated_to_phase_2(m)
+        and _in_year(m.get("phase_1_determination_date") or _filed(m), year)
+    ]
     completed, current = [], []
     for m in reached:
         outcome = m.get("phase_2_determination")
@@ -634,7 +658,7 @@ def build_facts(mergers: list, questionnaire_data: dict | None,
         "volume": _volume(filed_this_year, notifications, waivers, year, as_at),
         "durations": _durations(notifications, waivers, mergers, year),
         "outcomes": _outcomes(notifications, waivers, mergers, year),
-        "phase_2": _phase_2(notifications, year),
+        "phase_2": _phase_2(mergers, year),
         "extensions": _extensions(notifications),
         "public_benefit": _public_benefit(mergers, year),
         "questionnaires": _questionnaires(notifications, questionnaire_data),
@@ -668,14 +692,9 @@ SHORT_NAMES = {
     "MN-01068": "Coles – Kalgoorlie",
     "MN-80005": "Kimberly-Clark / Kenvue",
     "MN-60027": "Amadeus / Idemia",
+    "MN-01072": "Saipem / Subsea7",
+    "MN-05013": "Zoetis / Neogen",
 }
-
-# Quiz 5 asks which of four well-known deals was refused. "Well known" is not
-# a thing the register records, so the three cleared decoys are named here by
-# hand — and checked at generation time (`_famous_cleared`), which fails the
-# build if one of them is not in fact a cleared matter of the year.
-# Google – Wiz, Amazon – Globalstar, Alcoa – South32 aluminium assets.
-FAMOUS_CLEARED_IDS = ("MN-15002", "MN-50025", "MN-25047")
 
 # A guess with one or two options is not a guess. A card that cannot field at
 # least this many real options is dropped rather than shown as a formality.
@@ -688,14 +707,27 @@ SHARE_TEXT = (
     "https://mergers.fyi/merged"
 )
 
-# Keyed by score. The generator fills a line in for every possible score, so
-# the table has to cover 0 to however many questions the deck ends up with.
-SCORE_LINES = {
-    "all": "You got all {total} questions right. You had your finger on the pulse.",
-    "most": "You got {score} of {total} right. Respectable.",
-    "some": "You got {score} of {total} right. The register is right there.",
-    "none": "You got none of them. Nobody saw this year coming either.",
+# One line per score, written out rather than bucketed, because each says
+# something different and points somewhere different. Markdown: the page
+# renders these through the same reader as a card's body, so the links work.
+# `{score}` and `{total}` are filled in, so no line can name a question count
+# that the deck has stopped having.
+SCORE_LINE_ALL = (
+    "You got all {total} questions right. You had your "
+    "[finger on the pulse](/digest) this year."
+)
+SCORE_LINES_BY_SCORE = {
+    0: ("You got none of them. Don't worry - nobody saw this year coming "
+        "either ([except us](/digest))."),
+    1: ("You got {score} of {total} right. Study up for next year - "
+        "[the register is right here](/mergers)."),
+    2: ("You got {score} of {total} right. Check out [our analysis](/analysis) "
+        "to help for next year."),
+    3: ("You got {score} of {total} right. Seriously impressive! But we've "
+        "always got [room for improvement](/quarterly)."),
 }
+# Only reached if the deck grows past the scores written above.
+SCORE_LINE_OTHER = "You got {score} of {total} right."
 
 
 def _score_lines(total: int) -> dict:
@@ -703,42 +735,11 @@ def _score_lines(total: int) -> dict:
     lines = {}
     for score in range(total + 1):
         if total and score == total:
-            key = "all"
-        elif score == 0:
-            key = "none"
-        elif score >= total / 2:
-            key = "most"
+            line = SCORE_LINE_ALL
         else:
-            key = "some"
-        lines[str(score)] = SCORE_LINES[key].format(score=score, total=total)
+            line = SCORE_LINES_BY_SCORE.get(score, SCORE_LINE_OTHER)
+        lines[str(score)] = line.format(score=score, total=total)
     return lines
-
-
-def _famous_cleared(mergers: list, year: int) -> list[dict]:
-    """The hand-named decoys for quiz 5, checked against the register."""
-    by_id = {m.get("merger_id"): m for m in mergers}
-    chosen = []
-    for merger_id in FAMOUS_CLEARED_IDS:
-        merger = by_id.get(merger_id)
-        if merger is None:
-            raise ValueError(
-                f"merged.json: FAMOUS_CLEARED_IDS names {merger_id}, which is not "
-                f"on the register. Name a matter that is, or drop the card."
-            )
-        if merger.get("accc_determination") not in merger_status.CLEARED_DETERMINATIONS:
-            raise ValueError(
-                f"merged.json: FAMOUS_CLEARED_IDS names {merger_id} "
-                f"({merger.get('merger_name')}) as a cleared decoy, but its "
-                f"determination is {merger.get('accc_determination')!r}. The quiz "
-                f"would be wrong — name a different matter."
-            )
-        if not _in_year(_decided(merger), year):
-            raise ValueError(
-                f"merged.json: FAMOUS_CLEARED_IDS names {merger_id}, decided "
-                f"{(_decided(merger) or '')[:10] or 'never'}, which is not in {year}."
-            )
-        chosen.append(_ref(merger))
-    return chosen
 
 
 def _check_short_names(mergers: list) -> None:
@@ -773,6 +774,98 @@ def _plural(n: int, one: str, many: str | None = None) -> str:
     return one if n == 1 else (many or one + "s")
 
 
+def _num(value) -> str:
+    """A figure as a sentence says it: 4, not 4.0; 4.3 stays 4.3."""
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def _ordinal(n: int) -> str:
+    """1 -> first. Only the small numbers a sentence ever spells out."""
+    words = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth",
+             6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth"}
+    return words.get(n, f"{n}th")
+
+
+def _times(value: int, baseline: int) -> str:
+    """"more than 8 times" — a multiple, qualified so it cannot overstate.
+
+    Written out rather than printed as 8.2, because the sentence is making a
+    point about scale and a decimal invites reading it as a measurement.
+    """
+    ratio = value / baseline
+    nearest = round(ratio)
+    if nearest <= 1:
+        return "about the same length"
+    if abs(ratio - nearest) <= 0.05:
+        return f"about {nearest} times"
+    if ratio > nearest:
+        return f"more than {int(ratio)} times"
+    return f"nearly {math.ceil(ratio)} times"
+
+
+def _length_against(value: int, baseline: int) -> str:
+    """How one median reads beside another.
+
+    The deck says waivers were "a little shorter" than notifications. That is
+    true of 15 against 18 and false the moment either moves far, so the phrase
+    is derived rather than typed.
+    """
+    if not baseline:
+        return "about the same length"
+    gap = (value - baseline) / baseline
+    if abs(gap) < 0.05:
+        return "about the same length"
+    direction = "longer" if gap > 0 else "shorter"
+    return f"{'much' if abs(gap) >= 0.25 else 'a little'} {direction}"
+
+
+def _gap_phrase(business_days: int) -> str:
+    """How long a wait reads in a sentence, from a business-day count."""
+    if business_days < 10:
+        return f"{business_days} business {_plural(business_days, 'day')} later"
+    if business_days < 30:
+        return "a few weeks later"
+    if business_days < 65:
+        return "a few months later"
+    return "months later"
+
+
+def _shuffled(options: list[dict], salt: str, answer: str | None = None) -> list[dict]:
+    """A quiz's options, scrambled the same way on every run.
+
+    The options arrive ranked, which puts the answer first every time. Sorted
+    by a digest rather than shuffled at random: the order has to be identical
+    on each run or the pipeline commits a reordered file for no new data, and
+    identical in any Python, which `random` does not promise across versions.
+
+    A fixed scramble still lands the answer in front once every few cards,
+    which reads as no scramble at all, so that one case is rotated away. It
+    costs a sliver of uniformity — an answer that would have led goes last
+    instead — and buys the thing the shuffle is here for.
+    """
+    out = sorted(
+        options,
+        key=lambda o: hashlib.sha256(f"{salt}:{o['key']}".encode()).hexdigest(),
+    )
+    if answer is not None and len(out) > 1 and out[0]["key"] == answer:
+        out = out[1:] + out[:1]
+    return out
+
+
+def _join_case_numbers(numbers: list[str]) -> str:
+    """"ACT 3 and 4 of 2026", where two numbers share everything but a digit."""
+    import re
+    parts = [re.fullmatch(r"(.*?)(\d+)( of \d{4})", n) for n in numbers]
+    if len(numbers) > 1 and all(parts):
+        heads = {m.group(1) for m in parts}
+        tails = {m.group(3) for m in parts}
+        if len(heads) == 1 and len(tails) == 1:
+            return (heads.pop() + _join([m.group(2) for m in parts]) + tails.pop())
+    return _join(numbers)
+
+
 def _outcome_plural(outcome: str, count: int) -> str:
     """"3 assessments ceased", not "3 assessment ceased"."""
     lower = (outcome or "").lower()
@@ -795,7 +888,6 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
     v, d, o = f["volume"], f["durations"], f["outcomes"]
     p2, ext, q = f["phase_2"], f["extensions"], f["questionnaires"]
     pre, parties, inds = f["pre_notification"], f["parties"], f["industries"]
-    benefit = f["public_benefit"]
     appeals, refiles = f["appeals"], f["refiles"]
 
     war = appeals["long_war"]
@@ -829,12 +921,15 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         "figures": [
             {"value": v["notifications"], "label": "notifications"},
             {"value": v["waivers"], "label": "waiver applications"},
-            {"value": v["per_business_day"], "label": "a business day"},
         ],
-        "body": [
+        # A rate is not a count, so it reads as a sentence rather than sitting
+        # in a third tile beside two things that were actually counted.
+        "body": ([
+            f"That's **{_num(v['per_business_day'])}** per business day."
+        ] if v["per_business_day"] else []) + ([
             f"Only **{v['quiet_business_days']}** of the year's "
             f"{v['business_days']} business days passed without a single filing."
-        ] if v["business_days"] else [],
+        ] if v["business_days"] else []),
     })
 
     if v["opening_month"] and v["busiest_month"] and v["opening_month"]["count"]:
@@ -849,10 +944,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 f"{v['busiest_month']['count']} matters a month."
             ),
             "months": v["months"],
-            "body": [
-                f"Around {round(v['busiest_month']['count'] / v['opening_month']['count'])} "
-                f"times the opening pace. It never went back."
-            ],
+            "body": [],
         })
 
     if v["busiest_day"]:
@@ -902,11 +994,12 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             filed = dt.date.fromisoformat(d["fastest_waiver_filed"])
             answered = dt.date.fromisoformat(d["fastest_waiver_decided"])
             body.append(
-                f"Waivers ran to a median of **{d['waiver_median_bd']}**. The fastest "
-                f"took only **{fastest_waiver['business_days']}**. "
+                f"Waivers were "
+                f"{_length_against(d['waiver_median_bd'], d['notification_median_bd'])} "
+                f"at **{d['waiver_median_bd']}**. The fastest took only "
+                f"**{fastest_waiver['business_days']}** - "
                 f"{_link(fastest_waiver['merger_id'], fastest_waiver['merger_name'])} "
-                f"filed on {filed.strftime('%A')} "
-                f"{_fmt_date(filed)} and had its answer on the "
+                f"filed on a {filed.strftime('%A')} and had its answer by "
                 f"{answered.strftime('%A')}."
             )
         cards.append({
@@ -927,12 +1020,36 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 "start_label": "Day 1",
                 "end_label": f"Day {d['statutory_phase_1_bd']}",
             },
-            "lede": (
-                f"Half of all phase 1 reviews were done with "
-                f"{d['statutory_phase_1_bd'] - d['notification_median_bd']} business "
-                f"days to spare."
-            ),
             "body": body,
+        })
+
+    if q["most"]:
+        cards.append({
+            "id": "quiz-questions",
+            "kind": "quiz",
+            "tone": "surface",
+            "eyebrow": "Guess",
+            "question": (
+                f"The ACCC published {q['published']} market questionnaires in {year}, "
+                f"asking {q['questions']:,} questions. The median asked {q['median']}. "
+                f"How many did the most-questioned deal get?"
+            ),
+            "options": _question_options(q["most"]["count"]),
+            "answer": str(q["most"]["count"]),
+            "body": [
+                f"**{q['most']['count']}**, for "
+                f"{_link(q['most']['merger_id'], q['most']['merger_name'])}. The shortest, "
+                f"{_link(q['fewest']['merger_id'], q['fewest']['merger_name'])}, "
+                f"got {q['fewest']['count']}.",
+                f"{q['at_median']} of the {q['published']} asked exactly {q['median']} "
+                f"questions, drawing on a standard set.",
+            ],
+            # The point of the card, so it lands last and in its own voice.
+            # One past the median, since that is what "standard set" means.
+            "coda": (
+                f"When the ACCC asks a {_ordinal(q['median'] + 1)} question, "
+                f"pay attention."
+            ),
         })
 
     if o["clearance_rate_pct"] is not None:
@@ -965,11 +1082,10 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "eyebrow": "The exceptions",
             "heading": (
                 f"{len(o['refused'])} {_plural(len(o['refused']), 'deal was', 'deals were')} "
-                f"refused"
                 + (
-                    ". Every one had been through phase 2."
+                    "declined at phase 2."
                     if o["refused_all_phase_2"] else
-                    f", {o['refused_after_phase_2']} of them after phase 2."
+                    f"declined, {o['refused_after_phase_2']} of them at phase 2."
                 )
             ),
             "rows": [
@@ -978,7 +1094,10 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                     "merger_id": r["merger_id"],
                     "text": (
                         f"**{_link(r['merger_id'], r['merger_name'])}**, "
-                        f"refused {_fmt_date(r['date'])}."
+                        f"declined {_fmt_date(r['date'])}"
+                        # A matter in the public benefit phase can still be
+                        # cleared, so its refusal is not the last word.
+                        + (" (but not over)." if r.get("not_over") else ".")
                     ),
                 }
                 for r in o["refused"]
@@ -992,17 +1111,18 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "tone": "surface",
             "eyebrow": "Guess",
             "question": f"Which review concluded in {year} took the longest?",
-            "options": [
-                {"key": r["merger_id"], "label": r["merger_name"]}
-                for r in longest
-            ],
+            "options": _shuffled(
+                [{"key": r["merger_id"], "label": r["merger_name"]} for r in longest],
+                "quiz-longest",
+                slowest["merger_id"],
+            ),
             "answer": slowest["merger_id"],
             "body": [
                 f"**{_link(slowest['merger_id'], slowest['merger_name'])}: "
                 f"{slowest['business_days']} business days**, "
-                f"notification to determination. That is "
-                f"{round(slowest['business_days'] / d['statutory_phase_1_bd'], 1)} times "
-                f"the statutory phase 1 clock.",
+                f"notification to determination. That's "
+                f"{_times(slowest['business_days'], d['notification_median_bd'])} "
+                f"the length for a typical phase 1.",
                 "Runners-up: "
                 + _join([
                     f"{_link(r['merger_id'], r['merger_name'])} at {r['business_days']}"
@@ -1022,9 +1142,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         "heading": f"business days of extra time, across {ext['events']} extensions",
         "body": [
             f"**{ext['matters_extended']} matters** had their clock extended in {year}, "
-            f"{ext['share_extended_pct']}% of notifications. The merger parties asked "
-            f"for {ext['by_parties']} of the {ext['events']}, the ACCC for "
-            f"{ext['by_accc']}, and {ext['for_remedy']} were to weigh a remedy.",
+            f"{ext['share_extended_pct']}% of notifications.",
         ],
         "figures": [
             {"value": ext["base_phase_2_rate_pct"], "suffix": "%",
@@ -1034,33 +1152,9 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         ],
         "coda": (
             f"{ext['phase_2_preceded_by_extension']} of the {ext['phase_2_total']} "
-            f"phase 2 referrals had been extended first."
+            f"phase 2 referrals had been extended in phase 1."
         ),
     })
-
-    if len(ext["top"]) >= MIN_QUIZ_OPTIONS:
-        winner = ext["top"][0]
-        cards.append({
-            "id": "quiz-extension",
-            "kind": "quiz",
-            "tone": "surface",
-            "eyebrow": "Guess",
-            "question": "Which deal ate the most of that extra time?",
-            "options": [
-                {"key": r["merger_id"], "label": r["merger_name"]} for r in ext["top"]
-            ],
-            "answer": winner["merger_id"],
-            "body": [
-                f"**{_link(winner['merger_id'], winner['merger_name'])}: "
-                f"{winner['business_days']} business days**, "
-                f"over {winner['count']} separate "
-                f"{_plural(winner['count'], 'extension')}.",
-                f"The single biggest one-off extension went to "
-                f"{_link(ext['longest_single_matter']['merger_id'], ext['longest_single_matter']['merger_name'])}: "
-                f"**{ext['longest_single_bd']} business days**, more extra time than "
-                f"the whole statutory clock allows.",
-            ],
-        })
 
     slow_p1 = d["longest_cleared_phase_1"]
     if slow_p1 and slow_p1["business_days"] > d["statutory_phase_1_bd"]:
@@ -1085,8 +1179,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 f"days in phase 1."
             ),
             "lede": (
-                f"The clock is {d['statutory_phase_1_bd']}. It had the longest phase 1 "
-                f"review of any deal the ACCC cleared all year."
+                "It was the longest review of any deal the ACCC cleared at phase 1."
             ),
         })
 
@@ -1097,9 +1190,11 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         "glyph": GLYPH_PHASE_2,
         "eyebrow": "Phase 2",
         "stat": p2["referred"],
+        # No denominator: the card counts what reached phase 2 during the
+        # year, two of which were filed in the 2025 voluntary window and so
+        # are not among the year's notifications.
         "heading": (
-            f"matters went to phase 2, out of {v['notifications']}. "
-            f"{p2['completed']} finished."
+            f"matters reached phase 2 in {year}. {p2['completed']} finished."
         ),
         "rows": (
             [
@@ -1166,48 +1261,12 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "body": ["Tribunal decision forthcoming."],
         })
 
-    if benefit["applications"]:
-        first = (benefit["live"] + benefit["decided"])[0]
-        cards.append({
-            "id": "public-benefit",
-            "kind": "timeline",
-            "tone": "phase-2",
-            "glyph": GLYPH_PHASE_2,
-            "eyebrow": "The stage nobody had reached",
-            "merger_id": first["merger_id"],
-            "heading": (
-                f"A refused merger gets one more argument: that it is good for "
-                f"the public anyway."
-            ),
-            "timeline": [
-                {"date": first["refused_date"], "label": "**Refused at phase 2**"},
-                {"date": first["applied_date"],
-                 "label": f"**{_link(first['merger_id'], first['merger_name'])} applied**"},
-                {"date": first["response_date"],
-                 "label": f"**Responses or a remedy due**, business day {benefit['response_bd']}"},
-                {"date": first["deadline"],
-                 "label": f"**Determination due**, business day {benefit['business_days']}"},
-            ],
-            "body": [
-                f"{_plural(benefit['applications'], 'One matter', 'Matters')} reached it "
-                f"in {year}, and the ACCC has {benefit['business_days']} business days "
-                f"to decide."
-                if benefit["applications"] == 1 else
-                f"{benefit['applications']} matters reached it in {year}, each with "
-                f"{benefit['business_days']} business days on the clock."
-            ],
-            "coda": (
-                "A merger refused in September could still be cleared."
-                if benefit["live"] else None
-            ),
-        })
-
     if appeals["lodged"]:
         cards.append({
             "id": "appeals",
             "kind": "rows",
             "tone": "appeal",
-            "glyph": GLYPH_REFUSED,
+            "glyph": GLYPH_APPEAL,
             "eyebrow": "Appeals",
             "stat": len(appeals["lodged"]),
             "heading": (
@@ -1228,14 +1287,17 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             # taking the same decision to the Tribunal is one dispute.
             "rows": [
                 {
-                    "glyph": GLYPH_REFUSED,
+                    "glyph": GLYPH_APPEAL,
                     "merger_id": decision["merger_id"],
+                    # The appellants are the matter's own parties, so naming
+                    # it again after them only repeats them: the link goes on
+                    # the verb instead.
                     "text": (
                         f"**{_join(decision['appellants'])}**"
                         + (" both" if len(decision["appellants"]) == 2 else "")
                         + (" each" if len(decision["appellants"]) > 2 else "")
-                        + f" appealed over {_link(decision['merger_id'], decision['merger_name'])}"
-                        + f" ({_join(decision['numbers'])})"
+                        + f" [appealed](/mergers/{decision['merger_id']})"
+                        + f" ({_join_case_numbers(decision['numbers'])})"
                     ),
                 }
                 for decision in appeals["decisions"]
@@ -1245,30 +1307,6 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                  f"Year one ends with the hard questions all still open."]
                 if appeals["next_hearing"] else []
             ),
-        })
-
-    if q["most"]:
-        cards.append({
-            "id": "quiz-questions",
-            "kind": "quiz",
-            "tone": "surface",
-            "eyebrow": "Guess",
-            "question": (
-                f"The ACCC published {q['published']} market questionnaires in {year}, "
-                f"asking {q['questions']:,} questions. The median asked {q['median']}. "
-                f"How many did the most-questioned deal get?"
-            ),
-            "options": _question_options(q["most"]["count"]),
-            "answer": str(q["most"]["count"]),
-            "body": [
-                f"**{q['most']['count']}**, for "
-                f"{_link(q['most']['merger_id'], q['most']['merger_name'])}. The shortest, "
-                f"{_link(q['fewest']['merger_id'], q['fewest']['merger_name'])}, "
-                f"got {q['fewest']['count']}.",
-                f"{q['at_median']} of the {q['published']} asked exactly {q['median']} "
-                f"questions, drawing on a standard set. When the ACCC asks a fourth "
-                f"question, pay attention.",
-            ],
         })
 
     if pre["longest"]:
@@ -1304,9 +1342,11 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 f"{parties['total']:,} different companies appeared on the register in "
                 f"{year}. Who turned up most?"
             ),
-            "options": [
-                {"key": r["id"], "label": r["name"]} for r in parties["top"]
-            ],
+            "options": _shuffled(
+                [{"key": r["id"], "label": r["name"]} for r in parties["top"]],
+                "quiz-parties",
+                top_party["id"],
+            ),
             "answer": top_party["id"],
             "body": [
                 f"**{top_party['name']}: {top_party['count']} matters.**"
@@ -1332,42 +1372,25 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "ranking_unit": "Industry",
         })
 
-    if o["refused"]:
-        decoys = _famous_cleared(mergers, year)
-        answer = o["refused"][0]
-        cards.append({
-            "id": "quiz-refused",
-            "kind": "quiz",
-            "tone": "surface",
-            "eyebrow": "Guess",
-            "question": "Last one. Which of these did the ACCC refuse?",
-            "options": [
-                {"key": r["merger_id"], "label": _short(r["merger_id"], r["merger_name"])}
-                for r in decoys + [answer]
-            ],
-            "answer": answer["merger_id"],
-            # No reveal: the answer is the whole joke, and explaining it
-            # would be explaining it.
-            "body": [],
-        })
-
     if first_refile:
         cards.append({
             "id": "comeback",
             "kind": "stat",
             "tone": "cleared",
-            "glyph": GLYPH_CLEARED,
-            "eyebrow": "The comeback",
+            # Not an outcome: a comeback is a matter going round again, so it
+            # takes the refiled mark rather than spending the cleared seal.
+            "glyph": GLYPH_REFILED,
+            "eyebrow": "The comeback kids",
             "lede": "Getting knocked back isn't the end.",
             "stat": refiles["refiled"],
             "heading": "deals were refused a waiver and came back as a full notification",
             "body": [
                 f"Of the {refiles['completed']} that have finished, "
-                f"**{refiles['cleared']} were cleared.**",
+                f"**{refiles['cleared']} were cleared at phase 1.**",
                 f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
                 f"the first knocked back, {first_refile['waiver_business_days']} business "
                 f"days after filing, only to come back stronger "
-                f"{first_refile['gap_business_days']} business days later.",
+                f"{_gap_phrase(first_refile['gap_business_days'])}.",
             ],
         })
 
@@ -1378,8 +1401,8 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
     cards.append({
         "id": "your-year",
         "kind": "personal",
-        "tone": "tertiary-container",
-        "eyebrow": "Your year",
+        "tone": "primary",
+        "eyebrow": "Your year on mergers.fyi",
         # {followed} and {industries} each carry their own noun, because the
         # count is the reader's and only their browser knows it: the page
         # writes "1 matter" or "8 matters" (pages/Merged.jsx, YourYear).
@@ -1387,7 +1410,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         "body": ["Keep it up."],
         "industries_line": "You followed {industries}: {names}.",
         "empty_heading": "You didn't follow any matters this year.",
-        "empty_body": "There's always next year.",
+        "empty_body": "There's always next year - [learn how here](/faq).",
     })
 
     cards.append({
@@ -1396,12 +1419,11 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         "tone": "primary",
         "eyebrow": "That was year one",
         "heading": f"{v['matters']} matters",
-        "figures": [
-            {"value": o["clearance_rate_pct"], "suffix": "%", "label": "cleared"},
-            {"value": len(o["refused"]), "label": "refused"},
-            {"value": len(appeals["lodged"]), "label": "in the Tribunal"},
-        ],
         "lede": f"See you in {year + 1}.",
+        # The card's one figure is the reader's own score, which only the page
+        # knows: it fills the tile in and reads the matching line out of
+        # `score_lines` below it.
+        "score_label": "Your quiz results:",
         # The one button the card ends on, and the first item in the menu it
         # opens: a reader who wants the result as text rather than a post.
         "share_label": "Share your result",
