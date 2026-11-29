@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+import { FaArrowLeft } from 'react-icons/fa';
 import SEO from '../components/SEO';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 
@@ -23,6 +25,14 @@ export default function Merged() {
             </p>
             <p className="mt-4 text-lg font-medium sm:text-xl">Coming soon</p>
           </article>
+          {/* Under the sheet, as the deck puts its own controls. */}
+          <Link
+            to="/"
+            className="mt-7 inline-flex items-center gap-2.5 text-sm font-semibold text-[#57615c] hover:text-[#2b3530]"
+          >
+            <FaArrowLeft aria-hidden="true" />
+            Back to the dashboard
+          </Link>
         </section>
       </div>
     </>
