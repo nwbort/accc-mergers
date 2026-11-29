@@ -792,6 +792,8 @@ export const STATIC_PAGE_META = {
     title: 'Australia Merged',
     description:
       "Australia's first year of mandatory merger control, as a year in review: how many deals the ACCC saw, how fast it decided them, the few it refused, and five things you probably can't guess.",
+    image: `${SITE_URL}/og/australia-merged.png`,
+    imageAlt: 'Australia Merged: 2026, the year in review',
   },
   '/quarterly': {
     title: 'Quarterly report',

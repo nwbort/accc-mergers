@@ -97,6 +97,12 @@ PAGE_CARDS: dict[str, dict[str, str | Path]] = {
         "headline": "How the ACCC reviews mergers, in numbers",
         "detail": "Decision times, clearance rates and trends",
     },
+    "australia-merged.png": {
+        "kind": "notified",
+        "kicker": "2026 year in review",
+        "headline": "Australia Merged",
+        "detail": "Year one of mandatory merger control",
+    },
     "nick-twort.png": {
         "kind": "notified",
         "kicker": "About the author",

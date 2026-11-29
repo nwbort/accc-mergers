@@ -138,7 +138,49 @@ function useCurrentCard(count) {
  * hiding, so the card is never a heading over empty space, and the matching
  * line appears underneath only once every question has been answered.
  */
-function ScoreTile({ label, score, total, line }) {
+// Where this browser remembers what the reader answered. Per-viewer and
+// losable by design: a cleared history or a private window starts the deck
+// fresh, which is the right failure. Every read and write is guarded, because
+// the accessor itself throws where site data is blocked.
+const ANSWERS_KEY = 'merged_quiz_answers';
+
+function readAnswers() {
+  try {
+    const raw = localStorage.getItem(ANSWERS_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeAnswers(answers) {
+  try {
+    if (Object.keys(answers).length) localStorage.setItem(ANSWERS_KEY, JSON.stringify(answers));
+    else localStorage.removeItem(ANSWERS_KEY);
+  } catch {
+    // Nothing to do: the deck plays the same, it just forgets.
+  }
+}
+
+/**
+ * The stored answers that still mean something.
+ *
+ * The deck is regenerated several times a day, so a stored answer can name a
+ * card that no longer exists or an option that has moved. Either would score
+ * a question the reader never saw, so both are dropped.
+ */
+function usableAnswers(stored, cards) {
+  const out = {};
+  for (const card of cards) {
+    const picked = stored[card.id];
+    if (picked == null || card.kind !== 'quiz') continue;
+    if ((card.options || []).some((option) => option.key === picked)) out[card.id] = picked;
+  }
+  return out;
+}
+
+function ScoreTile({ label, score, total, line, pending }) {
   if (!total) return null;
   return (
     <div className="mb-4">
@@ -152,11 +194,16 @@ function ScoreTile({ label, score, total, line }) {
           {score} / {total}
         </span>
       </div>
-      {line && (
+      {line ? (
         <p className="mt-3 max-w-prose text-lg font-medium">
           <ReactMarkdown components={PROSE_LINK}>{line}</ReactMarkdown>
         </p>
-      )}
+      ) : pending ? (
+        // Without this a deck nobody played reads "0 / 4" and nothing else,
+        // which is the same thing it says to a reader who got every question
+        // wrong. They are not the same thing.
+        <p className="mt-3 max-w-prose text-lg font-medium opacity-80">{pending}</p>
+      ) : null}
     </div>
   );
 }
@@ -249,7 +296,7 @@ const PILL_BUTTON =
 export default function Merged() {
   const [cacheKey, url] = mergedFetch();
   const { data, loading, error } = useFetchData(url, { cacheKey });
-  const [answers, setAnswers] = useState({});
+  const [answers, setAnswers] = useState(readAnswers);
   // Decided once, as useEntrance does: a pointer does not change mid-visit,
   // and reading it in an effect would re-render the whole deck to learn it.
   const [coarse] = useState(
@@ -259,11 +306,26 @@ export default function Merged() {
   const cards = useMemo(() => data?.cards || [], [data]);
   const { current, go, deck } = useCurrentCard(cards.length);
 
+  const quizzes = useMemo(() => cards.filter((card) => card.kind === 'quiz'), [cards]);
+  // What the reader answered, minus anything a regenerated deck has moved on
+  // from. Scoring and the count both read this rather than the raw store.
+  const picked = useMemo(() => usableAnswers(answers, cards), [answers, cards]);
   const score = useMemo(
-    () =>
-      cards.filter((card) => card.kind === 'quiz' && answers[card.id] === card.answer).length,
-    [cards, answers],
+    () => quizzes.filter((card) => picked[card.id] === card.answer).length,
+    [quizzes, picked],
   );
+
+  const answer = (id, key) => {
+    const next = { ...answers, [id]: key };
+    setAnswers(next);
+    writeAnswers(next);
+  };
+
+  const startAgain = () => {
+    setAnswers({});
+    writeAnswers({});
+    go(0);
+  };
 
   useEffect(() => {
     function onKey(event) {
@@ -286,8 +348,12 @@ export default function Merged() {
   if (error) return <ErrorMessage error={error} />;
   if (!cards.length) return <ErrorMessage error={new Error('No year in review to show yet.')} />;
 
-  const total = data.quiz_total || 0;
-  const answeredAll = Object.keys(answers).length >= total && total > 0;
+  // Counted off the deck's own quiz cards rather than off the stored keys,
+  // which can hold answers to questions this deck no longer asks.
+  const total = quizzes.length;
+  const answered = quizzes.filter((card) => picked[card.id] != null).length;
+  const answeredAll = total > 0 && answered === total;
+  const remaining = total - answered;
   const shareText = (data.share_text || '')
     .replace('{matters}', data.facts?.volume?.matters ?? '')
     .replace('{refused}', data.facts?.outcomes?.refused?.length ?? '')
@@ -346,8 +412,8 @@ export default function Merged() {
             key={card.id}
             card={card}
             year={data.year}
-            answer={answers[card.id]}
-            onAnswer={(key) => setAnswers((prev) => ({ ...prev, [card.id]: key }))}
+            answer={picked[card.id]}
+            onAnswer={(key) => answer(card.id, key)}
             slot={
               card.kind === 'personal' ? (
                 <YourYear card={card} />
@@ -358,6 +424,14 @@ export default function Merged() {
                     score={score}
                     total={total}
                     line={answeredAll ? data.score_lines?.[String(score)] : null}
+                    pending={
+                      answeredAll
+                        ? null
+                        : (card.score_pending || '').replace(
+                            '{remaining}',
+                            `${remaining} ${remaining === 1 ? 'question' : 'questions'}`,
+                          )
+                    }
                   />
                   {/* One button, not two: copying the result is the first
                       item in the site's own share menu, beside LinkedIn,
@@ -371,6 +445,7 @@ export default function Merged() {
                     label={card.share_label}
                     className={`${PILL_BUTTON} mt-2 bg-m3-surface-container-lowest text-m3-on-surface`}
                     copy={{ text: shareText, label: card.copy_label, done: 'Copied' }}
+                    copyOnOpen
                   />
                 </>
               ) : null
@@ -383,10 +458,7 @@ export default function Merged() {
               ) : card.kind === 'closing' ? (
                 <button
                   type="button"
-                  onClick={() => {
-                    setAnswers({});
-                    go(0);
-                  }}
+                  onClick={startAgain}
                   className={`${PILL_BUTTON} mt-6 border border-current/25 bg-transparent text-m3-on-surface`}
                 >
                   <FaRedo aria-hidden="true" />

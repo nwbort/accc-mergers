@@ -40,8 +40,13 @@ const ITEM_CLASS =
  *   copies the reader's score, which ends with the URL anyway. The field
  *   below the item stays the link: it is the by-hand fallback for when the
  *   clipboard is unreachable, and a single line can't hold more than one.
+ * @param {boolean} [copyOnOpen] Copy as the button is pressed, rather than
+ *   waiting for the menu item. For a page where copying is what most readers
+ *   came for, so the press does it and the menu becomes the other options
+ *   rather than a gate in front of the common one. The item still works, and
+ *   still shows the copied state, which is where the confirmation comes from.
  */
-function ShareButton({ path, title, onDark = false, label, className, copy }) {
+function ShareButton({ path, title, onDark = false, label, className, copy, copyOnOpen = false }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [position, setPosition] = useState(null);
@@ -104,11 +109,27 @@ function ShareButton({ path, title, onDark = false, label, className, copy }) {
     };
   }, [open, close]);
 
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(copyItem.text);
+      setCopied(true);
+    } catch {
+      // No clipboard access (insecure context, permission denied): select
+      // the visible link instead so the reader can copy it by hand.
+      const field = menuRef.current?.querySelector('input');
+      field?.focus();
+      field?.select();
+    }
+  };
+
   const handleClick = async () => {
     if (open) {
       close();
       return;
     }
+    // Before anything else, and without waiting on it: a refused clipboard
+    // must not keep the menu or the share sheet from opening.
+    if (copyOnOpen) copyLink();
     if (prefersNativeShare()) {
       try {
         // `text` as well as `title`, because most targets build the post
@@ -127,19 +148,6 @@ function ShareButton({ path, title, onDark = false, label, className, copy }) {
     }
     place();
     setOpen(true);
-  };
-
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(copyItem.text);
-      setCopied(true);
-    } catch {
-      // No clipboard access (insecure context, permission denied): select
-      // the visible link instead so the reader can copy it by hand.
-      const field = menuRef.current?.querySelector('input');
-      field?.focus();
-      field?.select();
-    }
   };
 
   // Leaving the menu by Tab closes it; the next element in the page's own

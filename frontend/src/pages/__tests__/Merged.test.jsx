@@ -143,6 +143,7 @@ const fixture = {
       lede: 'See you in 2027.',
       share_label: 'Share your result',
       copy_label: 'Copy your result',
+      score_pending: '{remaining} still to answer.',
     },
   ],
 };
@@ -425,11 +426,10 @@ describe('Australia Merged', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Coles Group' }));
 
     // Nothing is printed on the card; the text only exists on the clipboard,
-    // reached through the one button the card ends on.
+    // and the press that opens the menu is what puts it there.
     const writeText = vi.fn(() => Promise.resolve());
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     await userEvent.click(screen.getByRole('button', { name: /Share your result/ }));
-    await userEvent.click(screen.getByRole('button', { name: 'Copy your result' }));
     expect(writeText).toHaveBeenCalledWith(
       '896 mergers. 1 refused.\nI got 3 out of 3 on Australia Merged 2026\nhttps://mergers.fyi/merged',
     );
@@ -440,11 +440,74 @@ describe('Australia Merged', () => {
     await screen.findByText('Australia Merged');
 
     await userEvent.click(screen.getByRole('button', { name: /Share your result/ }));
-    // The menu it opens carries the copy, so the card needs no second pill.
+    // The press has already copied, so the item reads as done; either way it
+    // is still there, and the menu's point is the other ways to send it.
     const menu = screen.getByRole('dialog', { name: /Share/ });
-    expect(within(menu).getByRole('button', { name: 'Copy your result' })).toBeInTheDocument();
+    expect(
+      within(menu).getByRole('button', { name: /Copy your result|Copied/ }),
+    ).toBeInTheDocument();
     expect(within(menu).getByRole('link', { name: /LinkedIn/ })).toBeInTheDocument();
     expect(within(menu).getByRole('link', { name: /Bluesky/ })).toBeInTheDocument();
+  });
+
+  it('says what is left rather than showing nothing, or a bare zero', async () => {
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    // Nobody has played: "0 / 3" alone reads as a score of nothing.
+    expect(screen.getByText('3 questions still to answer.')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Coles' }));
+    expect(screen.getByText('1 question still to answer.')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Coles Group' }));
+    // Finished, so the line is the score's own.
+    expect(screen.queryByText(/still to answer/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Two of three\./)).toBeInTheDocument();
+  });
+
+  it('remembers the answers for a reader who comes back', async () => {
+    const first = renderMerged();
+    await screen.findByText('Australia Merged');
+    await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
+    expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
+
+    first.unmount();
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
+    // And the question it answered stays answered.
+    expect(screen.getByRole('button', { name: 'Friday' })).toBeDisabled();
+  });
+
+  it('forgets an answer to a question the deck no longer asks', async () => {
+    // A stored answer naming a card or an option this deck has moved on from
+    // would score a question the reader never saw.
+    localStorage.setItem(
+      'merged_quiz_answers',
+      JSON.stringify({ 'quiz-weekday': 'Friday', 'quiz-gone': 'whatever', 'quiz-one': 'MN-404' }),
+    );
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
+    expect(screen.getByText('2 questions still to answer.')).toBeInTheDocument();
+    // The one whose option is gone is askable again.
+    expect(screen.getByRole('button', { name: 'Ampol' })).toBeEnabled();
+  });
+
+  it('plays the same where this browser will not remember anything', async () => {
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
+    expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
+    getItem.mockRestore();
+    setItem.mockRestore();
   });
 
   it('starts the deck over without its answers', async () => {
@@ -457,6 +520,8 @@ describe('Australia Merged', () => {
     expect(screen.getByRole('img', { name: 'Score: 0 of 3' })).toBeInTheDocument();
     // The question is askable again.
     expect(screen.getByRole('button', { name: 'Friday' })).toBeEnabled();
+    // And it does not come back on the next visit either.
+    expect(localStorage.getItem('merged_quiz_answers')).toBeNull();
   });
 
   // --- the reader's own card ------------------------------------------------

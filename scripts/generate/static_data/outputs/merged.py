@@ -1474,8 +1474,13 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         "lede": f"See you in {year + 1}.",
         # The card's one figure is the reader's own score, which only the page
         # knows: it fills the tile in and reads the matching line out of
-        # `score_lines` below it.
+        # `score_lines` below it. Until every question has been answered there
+        # is no score to read, so it says what is left instead — a bare 0 over
+        # a deck nobody played reads as a result.
         "score_label": "Your quiz results:",
+        # {remaining} carries its own noun, as {followed} does: the count is
+        # the reader's and only their browser knows it.
+        "score_pending": "{remaining} still to answer.",
         # The one button the card ends on, and the first item in the menu it
         # opens: a reader who wants the result as text rather than a post.
         "share_label": "Share your result",
