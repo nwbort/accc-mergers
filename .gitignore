@@ -71,6 +71,11 @@ data/processed/advisors.json
 # run was most of the repository's growth. Run the generator locally for a copy.
 data/output/mergers.json
 
+# The /merged redraft page, rebuilt from the current deck by
+# `python -m scripts.tools.merged_redraft`. Generated, and stale the moment
+# the deck moves, so the generator is tracked and its output is not.
+data/output/merged-redraft.html
+
 # CLI build intermediates. The bundle is rebuilt by generate_static_data.py
 # (scripts/generate/cli_bundle.py) on every run and fed to build_cli_sqlite.py
 # in the same job to produce the cli.sqlite that ships on the orphan `cli-dist`

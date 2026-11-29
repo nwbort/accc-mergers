@@ -553,7 +553,9 @@ scripts/                  # A Python package — entry points run as `python -m 
 ├── constants/            # Shared Python literals (merger_status.py, site.py, tribunal.py,
 │                         #   judicial_review.py,
 │                         #   regime.py — mirrors frontend/src/constants/regime.js; keep in step)
-├── tools/                # Interactive admin web UIs (resolver, commentary, advisors, related_parties)
+├── tools/                # Admin web UIs (resolver, commentary, advisors, related_parties) and
+│                         #   merged_redraft.py, which builds a standalone page for redrafting
+│                         #   the /merged deck's copy and running order (writes nothing back)
 └── tests/                # Pytest suite covering the pipeline, generators, and CI checks
 
 data/

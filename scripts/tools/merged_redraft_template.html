@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Australia Merged — redraft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  /* Layout: one column of deck cards, collapsed by default so the whole
+     running order reads at a glance, each opening into its own copy desk. */
+  :root {
+    --bg: #f4f7f4;
+    --panel: #ffffff;
+    --panel-2: #eef3ef;
+    --ink: #1b2420;
+    --ink-2: #53605a;
+    --ink-3: #7b8781;
+    --line: #d8e2db;
+    --line-2: #c3d1c9;
+    --brand: #335145;
+    --brand-ink: #ffffff;
+    --accent: #0f7d5c;
+    --edited: #b45309;
+    --edited-bg: #fdf4e7;
+    --danger: #a3242b;
+    --focus: #0f7d5c;
+    --shadow: 0 1px 2px rgba(27, 36, 32, .06), 0 8px 24px rgba(27, 36, 32, .05);
+    --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101512;
+      --panel: #19201c;
+      --panel-2: #212a25;
+      --ink: #e7eee9;
+      --ink-2: #a8b5ae;
+      --ink-3: #7d8a84;
+      --line: #2c3731;
+      --line-2: #3b4941;
+      --brand: #9fd8c0;
+      --brand-ink: #10261e;
+      --accent: #5fd3a8;
+      --edited: #e8a74d;
+      --edited-bg: #2a2114;
+      --danger: #f08a8f;
+      --focus: #5fd3a8;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101512;
+    --panel: #19201c;
+    --panel-2: #212a25;
+    --ink: #e7eee9;
+    --ink-2: #a8b5ae;
+    --ink-3: #7d8a84;
+    --line: #2c3731;
+    --line-2: #3b4941;
+    --brand: #9fd8c0;
+    --brand-ink: #10261e;
+    --accent: #5fd3a8;
+    --edited: #e8a74d;
+    --edited-bg: #2a2114;
+    --danger: #f08a8f;
+    --focus: #5fd3a8;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--panel);
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ---- toolbar ---- */
+  .bar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 9;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding-block: 10px;
+  }
+  .brandmark {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -.01em;
+    margin-right: auto;
+    min-width: 0;
+  }
+  .brandmark span { color: var(--ink-3); font-weight: 500; }
+  .counts {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .counts b { color: var(--ink); font-weight: 600; }
+  .saved {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
+  .saved[data-s="dirty"] .dot { background: var(--edited); }
+  .saved[data-s="saved"] .dot { background: var(--accent); }
+  .saved[data-s="off"] .dot { background: var(--danger); }
+
+  button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 5px 11px;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--line-2); }
+  button:disabled { opacity: .35; cursor: default; }
+  button.primary { background: var(--brand); color: var(--brand-ink); border-color: transparent; font-weight: 600; }
+  button.quiet { background: transparent; border-color: transparent; color: var(--ink-2); padding: 4px 7px; }
+  button.quiet:hover:not(:disabled) { background: var(--panel-2); color: var(--ink); }
+
+  /* ---- intro ---- */
+  .intro { padding-block: 22px 8px; }
+  .intro h1 {
+    font-family: var(--display);
+    font-size: clamp(26px, 5vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  .intro p { margin: 0 0 6px; color: var(--ink-2); max-width: 62ch; }
+  .intro .asat { font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+
+  /* ---- deck list ---- */
+  .listbar { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; }
+  .listbar h2 {
+    font-family: var(--display);
+    font-size: 19px;
+    letter-spacing: -.01em;
+    margin: 0 auto 0 0;
+  }
+  ol.deck { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card[data-edited="1"] { border-color: var(--edited); }
+  .card[data-hidden="1"] { opacity: .55; }
+  .head {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px 9px 12px;
+  }
+  .pos {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    width: 2ch;
+    text-align: right;
+  }
+  /* A paint chip of the card's real colour on the site. These are literal,
+     not theme tokens: the deck is a light-mode design, so the chip keeps its
+     true colour in dark mode and takes a ring to read against the ground. */
+  .tone {
+    width: 20px; height: 20px; border-radius: 6px; flex: none;
+    box-shadow: inset 0 0 0 1px rgba(27, 36, 32, .18), 0 0 0 1px var(--line);
+  }
+  .titles { min-width: 0; cursor: pointer; text-align: left; background: none; border: 0; padding: 0; }
+  .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font-weight: 600;
+    color: var(--ink-3);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lead {
+    display: block;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card[data-hidden="1"] .lead { text-decoration: line-through; }
+  .ctrls { display: flex; align-items: center; gap: 2px; }
+  .ctrls .flag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--edited);
+    background: var(--edited-bg);
+    border: 1px solid var(--edited);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-right: 4px;
+  }
+
+  .body { border-top: 1px solid var(--line); padding: 14px 12px 16px; display: grid; gap: 16px; }
+  .kindline { font-size: 12px; color: var(--ink-2); margin: 0; }
+  .kindline code {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--panel-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--ink-2);
+  }
+
+  .field { display: grid; gap: 5px; }
+  .flabel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .flabel .aside {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .flabel .was { margin-left: auto; }
+  textarea {
+    font: inherit;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 11px;
+    width: 100%;
+    resize: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+  }
+  textarea:focus { background: var(--panel); border-color: var(--line-2); }
+  .field[data-edited="1"] textarea { border-color: var(--edited); background: var(--edited-bg); }
+  .preview {
+    font-size: 13px;
+    color: var(--ink-2);
+    padding-left: 11px;
+    border-left: 2px solid var(--line-2);
+  }
+  .preview strong { color: var(--ink); font-weight: 700; }
+  .preview a { color: var(--accent); }
+  .preview .mlink {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-3);
+    background: var(--panel-2);
+    border-radius: 3px;
+    padding: 0 3px;
+    margin-left: 3px;
+  }
+
+  .ctx { background: var(--panel-2); border-radius: 8px; padding: 10px 12px; }
+  .ctx h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--ink-3);
+  }
+  .ctx dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 12.5px; }
+  .ctx dt { color: var(--ink-3); white-space: nowrap; }
+  .ctx dd { margin: 0; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11.5px; }
+
+  .cardfoot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cardfoot .spacer { margin-left: auto; }
+
+  /* ---- deck-level section ---- */
+  .section { margin-top: 26px; }
+  .section > h2 {
+    font-family: var(--display);
+    font-size: 19px;
+    letter-spacing: -.01em;
+    margin: 0 0 4px;
+  }
+  .section > p.sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; max-width: 62ch; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 12px; display: grid; gap: 16px; box-shadow: var(--shadow); }
+
+  /* ---- changes ---- */
+  .changes ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; }
+  .changes li { color: var(--ink-2); }
+  .changes b { color: var(--ink); font-weight: 600; }
+  .none { color: var(--ink-3); font-size: 13.5px; margin: 0; }
+
+  footer { padding-block: 28px 40px; color: var(--ink-3); font-size: 12.5px; }
+  footer p { margin: 0 0 4px; max-width: 62ch; }
+
+  @media (max-width: 560px) {
+    .bar-in { gap: 7px 10px; padding-block: 8px; }
+    .brandmark { font-size: 15px; width: 100%; margin-right: 0; }
+    .counts { gap: 9px; margin-right: auto; }
+    .head { padding: 8px 6px 8px 10px; gap: 7px; }
+    .ctrls .flag { display: none; }
+    .ctx dl { grid-template-columns: 1fr; gap: 1px; }
+    .ctx dt { margin-top: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brandmark">Australia Merged <span>&middot; redraft</span></div>
+    <div class="counts" id="counts"></div>
+    <div class="saved" id="saved" data-s="idle"><span class="dot"></span><span id="savedtext">Loading</span></div>
+    <button type="button" id="importBtn" class="quiet">Open draft</button>
+    <button type="button" id="copyAll">Copy changes</button>
+    <button type="button" id="saveBtn" class="primary">Save draft</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Redraft the deck</h1>
+    <p>Every sentence on <strong>/merged</strong>, in the order a reader meets them. Rewrite any field,
+      drag the order about with the arrows, drop a card, and leave me a note where an instruction says it
+      better than a rewrite would.</p>
+    <p>Figures stay live: a number you type becomes a fixed number, so leave the data as it is and tell me
+      if you want it said differently.</p>
+    <p>Your draft is kept in this browser as you type. <strong>Save draft</strong> writes it out as a file
+      and <strong>Open draft</strong> reads one back, so a draft survives a new copy of this page, another
+      machine, or clearing your history — and that file is the thing to hand me.</p>
+    <p class="asat" id="asat"></p>
+  </div>
+
+  <div class="listbar">
+    <h2>The deck</h2>
+    <button type="button" id="collapseAll" class="quiet">Expand all</button>
+  </div>
+  <ol class="deck" id="deck"></ol>
+
+  <section class="section">
+    <h2>Across the deck</h2>
+    <p class="sub">Lines that aren't on any one card.</p>
+    <div class="panel" id="meta"></div>
+  </section>
+
+  <section class="section changes">
+    <h2>What's changed</h2>
+    <p class="sub">What I'll implement. Send it to me either way: <strong>Copy changes</strong> for a paste
+      into the chat, or <strong>Save draft</strong> for the file itself, which carries the running order
+      and every original alongside your version.</p>
+    <div class="panel" id="changes"></div>
+  </section>
+
+  <footer>
+    <p>Card copy lives in <code>scripts/generate/static_data/outputs/merged.py</code>, in the block marked
+      <code># copy</code>. This page is a drafting surface over what that file produced on the date above;
+      nothing here changes the site until I implement it. Rebuild it against the current deck with
+      <code>python -m scripts.tools.merged_redraft</code>, which keeps any draft already in this browser.</p>
+  </footer>
+</main>
+
+<script type="application/json" id="deckdata">__DECK_JSON__</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var DECK = JSON.parse(document.getElementById('deckdata').textContent);
+
+  // The card's real sheet colour on the site (constants/mergedTones.js), so
+  // the running order shows its colour rhythm as you shuffle it.
+  var TONE = {
+    'primary': '#335145',
+    'primary-container': '#aff0d5',
+    'secondary-container': '#cee9db',
+    'tertiary-container': '#b9f2fd',
+    'surface': '#e2eae4',
+    'cleared': '#e6f2ee',
+    'refused': '#f8e8e8',
+    'phase-2': '#fef5dc',
+    'appeal': '#ecebfa'
+  };
+
+  // ---- state -------------------------------------------------------------
+  // Only what differs from the generated deck is held, so "what's changed"
+  // is the state itself rather than a diff computed over it.
+  var order = DECK.cards.map(function (c) { return c.id; });
+  var hidden = {};                       // id -> true
+  var edits = {};                        // id -> {path -> value}
+  var notes = {};                        // id -> string
+  var meta = {};                         // key -> value (coverage, share_text, score_lines.N)
+  var deckNote = '';
+  var open = {};                         // id -> true
+  var byId = {};
+  DECK.cards.forEach(function (c) { byId[c.id] = c; });
+
+  var STORE_KEY = 'merged-redraft-v1';
+
+  function original(id, path) {
+    var f = byId[id].fields.filter(function (x) { return x.path === path; })[0];
+    return f ? f.value : '';
+  }
+  function current(id, path) {
+    return (edits[id] && path in edits[id]) ? edits[id][path] : original(id, path);
+  }
+  function cardEdited(id) {
+    return !!(hidden[id] || (notes[id] || '').trim() || (edits[id] && Object.keys(edits[id]).length));
+  }
+
+  // ---- markdown ----------------------------------------------------------
+  // The deck renders **bold** and [text](/path) links and nothing else, so
+  // the preview shows exactly that and leaves anything else as plain text.
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function md(s) {
+    var out = esc(s);
+    out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, text, href) {
+      return '<a>' + text + '</a><span class="mlink">' + href + '</span>';
+    });
+    out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return out;
+  }
+
+  // ---- persistence -------------------------------------------------------
+  // The draft lives in this browser, which is per copy of the file and can
+  // come back empty (a private window, cleared history, another machine), so
+  // every read and write is guarded. The file Save draft writes is the copy
+  // that actually travels.
+  var saveTimer = null;
+
+  function mark(s, text) {
+    var el = document.getElementById('saved');
+    el.setAttribute('data-s', s);
+    document.getElementById('savedtext').textContent = text;
+  }
+
+  function snapshot() {
+    var cards = {};
+    order.forEach(function (id) {
+      if (!cardEdited(id)) return;
+      cards[id] = {
+        fields: Object.keys(edits[id] || {}).map(function (path) {
+          return { path: path, was: original(id, path), now: edits[id][path] };
+        }),
+        notes: notes[id] || '',
+        dropped: !!hidden[id]
+      };
+    });
+    return {
+      format: 'australia-merged-redraft',
+      version: 1,
+      deck_as_at: DECK.as_at,
+      saved_at: new Date().toISOString(),
+      order: order,
+      cards: cards,
+      deck: { meta: meta, notes: deckNote }
+    };
+  }
+
+  function queue() {
+    mark('dirty', 'Saving…');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(snapshot()));
+        mark('saved', 'Kept in this browser');
+      } catch (e) {
+        mark('off', 'Not kept — save a draft file');
+      }
+    }, 600);
+  }
+
+  // Used for both a stored draft and an opened file, so a draft written
+  // against an older build drops only what this deck no longer has.
+  function apply(d) {
+    if (!d || d.format !== 'australia-merged-redraft') return false;
+    if (Array.isArray(d.order) && d.order.length === order.length
+        && d.order.every(function (id) { return byId[id]; })) {
+      order = d.order.slice();
+    }
+    hidden = {}; edits = {}; notes = {};
+    Object.keys(d.cards || {}).forEach(function (id) {
+      var c = byId[id];
+      if (!c) return;
+      var known = {};
+      c.fields.forEach(function (f) { known[f.path] = true; });
+      var saved = d.cards[id] || {};
+      if (saved.dropped) hidden[id] = true;
+      if (saved.notes) notes[id] = saved.notes;
+      (saved.fields || []).forEach(function (f) {
+        if (!known[f.path] || f.now === original(id, f.path)) return;
+        edits[id] = edits[id] || {};
+        edits[id][f.path] = f.now;
+      });
+    });
+    meta = (d.deck && d.deck.meta) || {};
+    deckNote = (d.deck && d.deck.notes) || '';
+    return true;
+  }
+
+  function restore() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    try { return apply(JSON.parse(raw)); } catch (e) { return false; }
+  }
+
+  // ---- rendering ---------------------------------------------------------
+  function grow(ta) {
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 2) + 'px';
+  }
+
+  function textField(opts) {
+    // opts: {label, aside, value, was, kind, onInput}
+    var wrap = document.createElement('div');
+    wrap.className = 'field';
+    var changed = opts.value !== opts.was;
+    wrap.setAttribute('data-edited', changed ? '1' : '0');
+
+    var lab = document.createElement('label');
+    lab.className = 'flabel';
+    var name = document.createElement('span');
+    name.textContent = opts.label;
+    lab.appendChild(name);
+    if (opts.aside) {
+      var a = document.createElement('span');
+      a.className = 'aside';
+      a.textContent = opts.aside;
+      lab.appendChild(a);
+    }
+    var revert = document.createElement('button');
+    revert.type = 'button';
+    revert.className = 'quiet was';
+    revert.textContent = 'Revert';
+    revert.hidden = !changed;
+    lab.appendChild(revert);
+
+    var ta = document.createElement('textarea');
+    ta.value = opts.value;
+    ta.rows = 1;
+    ta.spellcheck = true;
+    ta.id = opts.id;
+    lab.htmlFor = opts.id;
+
+    var pv = document.createElement('div');
+    pv.className = 'preview';
+    pv.hidden = opts.kind !== 'md';
+
+    function sync() {
+      var changedNow = ta.value !== opts.was;
+      wrap.setAttribute('data-edited', changedNow ? '1' : '0');
+      revert.hidden = !changedNow;
+      if (opts.kind === 'md') {
+        pv.innerHTML = md(ta.value);
+        pv.hidden = pv.textContent === ta.value;
+      }
+      grow(ta);
+    }
+    ta.addEventListener('input', function () { sync(); opts.onInput(ta.value); });
+    revert.addEventListener('click', function () {
+      ta.value = opts.was; sync(); opts.onInput(opts.was); ta.focus();
+    });
+
+    wrap.appendChild(lab);
+    wrap.appendChild(ta);
+    wrap.appendChild(pv);
+    requestAnimationFrame(sync);
+    return wrap;
+  }
+
+  function renderCard(id, pos) {
+    var c = byId[id];
+    var li = document.createElement('li');
+    li.className = 'card';
+    li.setAttribute('data-id', id);
+    li.setAttribute('data-edited', cardEdited(id) ? '1' : '0');
+    li.setAttribute('data-hidden', hidden[id] ? '1' : '0');
+
+    var head = document.createElement('div');
+    head.className = 'head';
+
+    var posEl = document.createElement('span');
+    posEl.className = 'pos';
+    posEl.textContent = String(pos + 1);
+    head.appendChild(posEl);
+
+    var tone = document.createElement('span');
+    tone.className = 'tone';
+    tone.style.background = TONE[c.tone] || '#e2eae4';
+    tone.title = c.tone;
+    head.appendChild(tone);
+
+    var titles = document.createElement('button');
+    titles.type = 'button';
+    titles.className = 'titles';
+    titles.setAttribute('aria-expanded', open[id] ? 'true' : 'false');
+    var eb = document.createElement('span');
+    eb.className = 'eyebrow';
+    eb.textContent = current(id, 'eyebrow') || c.kind;
+    var ld = document.createElement('span');
+    ld.className = 'lead';
+    var figure = c.context.filter(function (x) { return x.label === 'Figure'; })[0];
+    ld.textContent = (figure ? figure.value + ' \u00b7 ' : '')
+      + (current(id, 'heading') || current(id, 'question') || current(id, 'lede') || c.id)
+        .replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    titles.appendChild(eb);
+    titles.appendChild(ld);
+    titles.addEventListener('click', function () {
+      open[id] = !open[id];
+      render();
+      var el = document.querySelector('[data-id="' + id + '"] .titles');
+      if (el) el.focus();
+    });
+    head.appendChild(titles);
+
+    var ctrls = document.createElement('div');
+    ctrls.className = 'ctrls';
+    if (cardEdited(id)) {
+      var flag = document.createElement('span');
+      flag.className = 'flag';
+      flag.textContent = hidden[id] ? 'Dropped' : 'Edited';
+      ctrls.appendChild(flag);
+    }
+    [['↑', 'Move up', -1], ['↓', 'Move down', 1]].forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiet';
+      btn.textContent = b[0];
+      btn.title = b[1];
+      btn.setAttribute('aria-label', b[1] + ': ' + ld.textContent);
+      btn.disabled = (b[2] < 0 && pos === 0) || (b[2] > 0 && pos === order.length - 1);
+      btn.addEventListener('click', function () {
+        var i = order.indexOf(id);
+        order.splice(i, 1);
+        order.splice(i + b[2], 0, id);
+        queue();
+        render();
+        var el = document.querySelector('[data-id="' + id + '"] [aria-label^="' + b[1] + '"]');
+        if (el && !el.disabled) el.focus();
+      });
+      ctrls.appendChild(btn);
+    });
+    head.appendChild(ctrls);
+    li.appendChild(head);
+
+    if (!open[id]) return li;
+
+    var body = document.createElement('div');
+    body.className = 'body';
+
+    var kl = document.createElement('p');
+    kl.className = 'kindline';
+    kl.innerHTML = '<code>' + esc(c.id) + '</code> &middot; <code>' + esc(c.kind) + '</code> &middot; tone <code>'
+      + esc(c.tone) + '</code>' + (c.note ? ' &middot; ' + esc(c.note) : '');
+    body.appendChild(kl);
+
+    c.fields.forEach(function (f) {
+      body.appendChild(textField({
+        id: 'f-' + id + '-' + f.path.replace(/\./g, '_'),
+        label: f.label,
+        aside: f.aside || '',
+        kind: f.kind,
+        was: f.value,
+        value: current(id, f.path),
+        onInput: function (v) {
+          if (v === f.value) { if (edits[id]) { delete edits[id][f.path]; if (!Object.keys(edits[id]).length) delete edits[id]; } }
+          else { edits[id] = edits[id] || {}; edits[id][f.path] = v; }
+          li.setAttribute('data-edited', cardEdited(id) ? '1' : '0');
+          queue();
+          renderCounts();
+          renderChanges();
+        }
+      }));
+    });
+
+    if (c.context.length) {
+      var ctx = document.createElement('div');
+      ctx.className = 'ctx';
+      var h4 = document.createElement('h4');
+      h4.textContent = 'Drawn from the data';
+      ctx.appendChild(h4);
+      var dl = document.createElement('dl');
+      c.context.forEach(function (row) {
+        var dt = document.createElement('dt'); dt.textContent = row.label;
+        var dd = document.createElement('dd'); dd.textContent = row.value;
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+      ctx.appendChild(dl);
+      body.appendChild(ctx);
+    }
+
+    body.appendChild(textField({
+      id: 'n-' + id,
+      label: 'Note for Claude',
+      aside: 'an instruction, not copy',
+      kind: 'plain',
+      was: '',
+      value: notes[id] || '',
+      onInput: function (v) {
+        if (v.trim()) notes[id] = v; else delete notes[id];
+        li.setAttribute('data-edited', cardEdited(id) ? '1' : '0');
+        queue();
+        renderCounts();
+        renderChanges();
+      }
+    }));
+
+    var foot = document.createElement('div');
+    foot.className = 'cardfoot';
+    var drop = document.createElement('button');
+    drop.type = 'button';
+    drop.textContent = hidden[id] ? 'Keep this card' : 'Drop this card';
+    drop.addEventListener('click', function () {
+      if (hidden[id]) delete hidden[id]; else hidden[id] = true;
+      queue();
+      render();
+    });
+    foot.appendChild(drop);
+    var sp = document.createElement('span');
+    sp.className = 'spacer';
+    foot.appendChild(sp);
+    var reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'quiet';
+    reset.textContent = 'Revert whole card';
+    reset.disabled = !cardEdited(id);
+    reset.addEventListener('click', function () {
+      delete edits[id]; delete notes[id]; delete hidden[id];
+      queue(); queue();
+      render();
+    });
+    foot.appendChild(reset);
+    body.appendChild(foot);
+
+    li.appendChild(body);
+    return li;
+  }
+
+  function renderDeck() {
+    var ol = document.getElementById('deck');
+    ol.textContent = '';
+    order.forEach(function (id, i) { ol.appendChild(renderCard(id, i)); });
+  }
+
+  function renderMeta() {
+    var host = document.getElementById('meta');
+    host.textContent = '';
+    function field(key, label, aside, was, kind) {
+      host.appendChild(textField({
+        id: 'm-' + key.replace(/[^a-z0-9]/gi, '_'),
+        label: label, aside: aside, kind: kind || 'plain', was: was,
+        value: (key in meta) ? meta[key] : was,
+        onInput: function (v) {
+          if (v === was) delete meta[key]; else meta[key] = v;
+          queue(); renderCounts(); renderChanges();
+        }
+      }));
+    }
+    field('coverage', 'Coverage note', 'under the opening card', DECK.coverage, 'plain');
+    field('share_text', 'Share text', '{matters} {refused} {score} {total} {year} stay as they are',
+      DECK.share_text, 'plain');
+    Object.keys(DECK.score_lines).sort(function (a, b) { return a - b; }).forEach(function (k) {
+      field('score_lines.' + k, 'Score line — ' + k + ' right', '', DECK.score_lines[k], 'plain');
+    });
+    host.appendChild(textField({
+      id: 'deck-note',
+      label: 'Note for Claude about the deck',
+      aside: 'order, tone, anything that spans cards',
+      kind: 'plain', was: '', value: deckNote,
+      onInput: function (v) { deckNote = v; queue(); renderCounts(); renderChanges(); }
+    }));
+  }
+
+  function changeList() {
+    var out = [];
+    var moved = order.filter(function (id, i) { return DECK.cards[i] && DECK.cards[i].id !== id; });
+    if (moved.length) {
+      out.push({ k: 'Running order', v: order.map(function (id, i) { return (i + 1) + '. ' + id; }).join('  ') });
+    }
+    order.forEach(function (id) {
+      if (hidden[id]) out.push({ k: id, v: 'DROPPED' });
+      if (edits[id]) {
+        Object.keys(edits[id]).forEach(function (p) {
+          out.push({ k: id + ' · ' + p, v: '“' + edits[id][p] + '”' });
+        });
+      }
+      if (notes[id]) out.push({ k: id + ' · note', v: notes[id] });
+    });
+    Object.keys(meta).forEach(function (k) { out.push({ k: 'deck · ' + k, v: '“' + meta[k] + '”' }); });
+    if (deckNote.trim()) out.push({ k: 'deck · note', v: deckNote });
+    return out;
+  }
+
+  function renderChanges() {
+    var host = document.getElementById('changes');
+    host.textContent = '';
+    var list = changeList();
+    if (!list.length) {
+      var p = document.createElement('p');
+      p.className = 'none';
+      p.textContent = 'Nothing yet. Edit a field, move a card or leave a note and it shows up here.';
+      host.appendChild(p);
+      return;
+    }
+    var ul = document.createElement('ul');
+    list.forEach(function (row) {
+      var li = document.createElement('li');
+      var b = document.createElement('b');
+      b.textContent = row.k + ' ';
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(row.v));
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+
+  function renderCounts() {
+    var quizzes = order.filter(function (id) { return byId[id].kind === 'quiz' && !hidden[id]; }).length;
+    var live = order.filter(function (id) { return !hidden[id]; }).length;
+    var touched = order.filter(cardEdited).length;
+    document.getElementById('counts').innerHTML =
+      '<span><b>' + live + '</b> cards</span><span><b>' + quizzes + '</b> quiz</span>' +
+      '<span><b>' + touched + '</b> touched</span>';
+  }
+
+  function render() {
+    renderDeck();
+    renderMeta();
+    renderChanges();
+    renderCounts();
+  }
+
+  // ---- toolbar -----------------------------------------------------------
+  document.getElementById('collapseAll').addEventListener('click', function () {
+    var any = Object.keys(open).some(function (k) { return open[k]; });
+    open = {};
+    if (!any) order.forEach(function (id) { open[id] = true; });
+    this.textContent = any ? 'Expand all' : 'Collapse all';
+    render();
+  });
+
+  document.getElementById('copyAll').addEventListener('click', function () {
+    var btn = this;
+    var list = changeList();
+    var text = list.length
+      ? 'Australia Merged — redraft\n\n' + list.map(function (r) { return r.k + '\n  ' + r.v; }).join('\n\n')
+      : 'No changes yet.';
+    function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy changes'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:50%;left:50%;width:1px;height:1px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      done('Select and copy');
+      setTimeout(function () { ta.remove(); }, 60000);
+    }
+  });
+
+  function stamp(btn, msg) {
+    var was = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = was; }, 1800);
+  }
+
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(snapshot(), null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'merged-redraft-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+    stamp(this, 'Saved');
+  });
+
+  document.getElementById('importBtn').addEventListener('click', function () {
+    document.getElementById('importFile').click();
+  });
+
+  document.getElementById('importFile').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    this.value = '';
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var ok = false;
+      try { ok = apply(JSON.parse(reader.result)); } catch (e) { ok = false; }
+      if (!ok) {
+        mark('off', "That file isn't a saved draft");
+        return;
+      }
+      render();
+      queue();
+    };
+    reader.onerror = function () { mark('off', "That file couldn't be read"); };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('asat').textContent =
+    'Generated ' + DECK.as_at + ' · ' + DECK.cards.length + ' cards · '
+    + DECK.cards.reduce(function (n, c) { return n + c.fields.length; }, 0) + ' editable fields';
+
+  // Whatever this browser already holds, then the deck. Nothing is awaited,
+  // so the first frame is the finished page either way.
+  var had = restore();
+  render();
+  mark(had ? 'saved' : 'idle', had ? 'Draft restored' : 'No changes yet');
+
+  // Leaving with a write still queued would lose the last few keystrokes.
+  window.addEventListener('beforeunload', function () {
+    if (!saveTimer) return;
+    clearTimeout(saveTimer);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(snapshot())); } catch (e) { /* nothing to do */ }
+  });
+})();
+</script>
+</body>
+</html>
