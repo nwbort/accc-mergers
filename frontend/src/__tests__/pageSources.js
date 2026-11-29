@@ -3,11 +3,9 @@
 import nickTwort from '../pages/NickTwort.jsx?raw';
 import privacy from '../pages/PrivacyPolicy.jsx?raw';
 import copyright from '../pages/Copyright.jsx?raw';
-import merged from '../pages/Merged.jsx?raw';
 
 export default {
   '/nick-twort': nickTwort,
   '/privacy': privacy,
   '/copyright': copyright,
-  '/merged': merged,
 };

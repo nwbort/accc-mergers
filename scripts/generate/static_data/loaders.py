@@ -9,6 +9,7 @@ from scripts.paths import REPO_ROOT
 MERGERS_JSON = REPO_ROOT / "data" / "processed" / "mergers.json"
 COMMENTARY_JSON = REPO_ROOT / "data" / "processed" / "commentary.json"
 QUARTERLY_COMMENTARY_JSON = REPO_ROOT / "data" / "processed" / "quarterly_commentary.json"
+FAQ_JSON = REPO_ROOT / "data" / "processed" / "faq.json"
 QUESTIONNAIRE_JSON = REPO_ROOT / "data" / "processed" / "questionnaire_data.json"
 NOCC_JSON = REPO_ROOT / "data" / "processed" / "nocc_data.json"
 RELATED_MERGERS_JSON = REPO_ROOT / "data" / "processed" / "related_mergers.json"
@@ -221,6 +222,19 @@ def load_judicial_reviews() -> dict:
     except (json.JSONDecodeError, IOError) as e:
         print(f"Warning: Could not load judicial_reviews.json: {e}")
         return {}
+
+
+def load_faq() -> dict:
+    """Load the hand-written site questions shown at /faq.
+
+    Unlike the commentary overlays, a missing or broken file is not survivable
+    silence: /faq is a route in the sitemap and the deck links to it, so the
+    page has to have something on it. The output module does the checking; this
+    only reads.
+    """
+    with open(FAQ_JSON, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
 def load_commentary() -> dict:

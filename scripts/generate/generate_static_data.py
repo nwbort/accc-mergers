@@ -37,7 +37,10 @@ Output files:
   - upcoming-events.json        - Future consultation/determination dates
   - recent-events.json          - Register events from the last two weeks
   - commentary.json             - Mergers with user commentary
+  - faq.json                    - Hand-written site questions (/faq)
   - analysis.json               - Pre-computed analysis data
+  - merged.json                 - Australia Merged, the /merged year in review:
+                                  the deck's cards, their figures and their copy
   - quarterly.json              - Quarter-by-quarter volume, outcomes, timing and milestones
   (reports/mergers-fyi-quarterly-merger-report-*.pdf are drawn from quarterly.json by
    generate/quarterly_pdf.py, in quarterly-report.yml rather than here)
@@ -78,6 +81,7 @@ from scripts.generate.static_data.prenotification import attach_prenotification_
 from scripts.generate.static_data.quarterly_versions import apply_versions as apply_quarterly_versions
 from scripts.generate.static_data.loaders import (
     load_commentary,
+    load_faq,
     load_mergers,
     load_nocc_data,
     load_quarterly_commentary,
@@ -95,9 +99,11 @@ from scripts.generate.static_data.outputs import (
     api as api_out,
     commentary as commentary_out,
     extensions,
+    faq as faq_out,
     individual,
     industries,
     list as list_out,
+    merged as merged_out,
     parties,
     phase2,
     questionnaires,
@@ -255,6 +261,8 @@ def main(argv: list[str] | None = None):
         ("upcoming-events.json", upcoming_events.generate(enriched)),
         ("recent-events.json", recent_events.generate(enriched)),
         ("commentary.json", commentary_out.generate(enriched, commentary)),
+        # Hand-written, like the commentary: this only checks and copies.
+        ("faq.json", faq_out.generate(load_faq())),
         ("analysis.json", analysis.generate(enriched)),
         # Stamped with each quarter's report version (v1, v2, …), bumped when
         # its block changes; history in data/processed/quarterly_versions.json.
@@ -266,6 +274,9 @@ def main(argv: list[str] | None = None):
         ("phase2.json", phase2.generate(enriched)),
         ("refiled-notifications.json", refiled.generate(enriched)),
         ("extensions.json", extensions.generate(enriched)),
+        # Australia Merged, the /merged year in review: every card's figures
+        # and its wording, so no number is typed into the page by hand.
+        ("merged.json", merged_out.generate(enriched, questionnaire_data)),
         # P(Phase 2 referral | still undecided at business day N), read by the
         # detail page's press-and-hold odds (frontend Phase2OddsReveal.jsx).
         ("referral-probability-by-day.json", referral_probability_by_day(enriched)),

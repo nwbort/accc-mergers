@@ -80,6 +80,14 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Australia Merged: the year in review -->
+  <url>
+    <loc>https://mergers.fyi/merged</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- About / Author Page -->
   <url>
     <loc>https://mergers.fyi/nick-twort</loc>
@@ -100,6 +108,14 @@
   <url>
     <loc>https://mergers.fyi/copyright</loc>
     <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Questions -->
+  <url>
+    <loc>https://mergers.fyi/faq</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

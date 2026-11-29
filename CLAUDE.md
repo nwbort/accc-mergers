@@ -85,8 +85,14 @@ for the matter's latest milestone — 16 committed PNGs in `frontend/public/og/`
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
 `og_card` for the Pages Function, prerenderer and SPA to read. The same module
 draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,
-/analysis, and /nick-twort with its portrait from `scripts/generate/og_assets/`,
-named in `STATIC_PAGE_META`) and one per quarterly report
+/analysis, and /nick-twort with its portrait from
+`scripts/generate/og_assets/`, named in `STATIC_PAGE_META`). /merged is the
+one page card that is not a status card: it is a look rather than a page, so
+`scripts/generate/merged_og.py` draws it in the deck's own Material shapes —
+the same radius-by-angle functions as `frontend/src/utils/materialShapes.js`,
+over the opening card's green, with one refused red among the clearances. No
+figures on it, since the card is redrawn by hand and a number baked into a
+shared image goes stale where nobody is looking and one per quarterly report
 (`og/quarterly/26q3.png`, drawn with the PDFs by `quarterly-report.yml`). The links are
 sent by `linkedin-share-links.yml` after the pipeline finishes, once the live
 site serves that run's data, because LinkedIn caches whatever it scrapes first. See [`docs/linkedin.md`](docs/linkedin.md).
@@ -204,9 +210,35 @@ frontend/src/
 │                         #   with its canonical on that quarter's dated URL, and is
 │                         #   not in the sitemap. Each quarter links its PDF
 │                         #   (data/reports/, below)
+│   ├── Merged.jsx        # /merged and /merged/{n} — Australia Merged, the year in
+│                         #   review (not in the navbar; command palette and `g y`).
+│                         #   The card number in the path is written with
+│                         #   history.replaceState, never a router navigation: a
+│                         #   pathname change is what ScrollToTop answers by scrolling
+│                         #   to the top, which would walk the deck back to card 1.
+│                         #   A deck of tonal cards
+│                         #   in the Android app's Material 3 Expressive language, five
+│                         #   of them guess-the-answer. Draws whatever merged.json says:
+│                         #   no figures and no sentences of its own. The document is the
+│                         #   scroll container (`.merged-snap` on <html> while the page is
+│                         #   mounted) because the page sits inside App's navbar/footer
+│                         #   layout; no auto-advance, since a timed deck of numbers is
+│                         #   both a WCAG 2.2.1 failure and unreadable.
+│                         #   Counting cards are scoped to matters *filed* in the year and
+│                         #   narrative ones to what *happened* in it — except phase 2, which
+│                         #   counts what reached it during the year, or it drops the two
+│                         #   matters the deck talks about most and disagrees with the
+│                         #   refusals card. A quiz whose options arrive ranked has them
+│                         #   scrambled by a digest — stable across runs, so the pipeline
+│                         #   sees no diff — and never leads with its own answer
 │   ├── Phase2.jsx        # /phase-2
 │   ├── RefiledNotifications.jsx # /refiled-notifications
 │   ├── NickTwort.jsx     # /nick-twort
+│   ├── Faq.jsx           # /faq — questions about using the site, drawn from
+│                         #   data/processed/faq.json (hand-written; outputs/faq.py
+│                         #   checks and copies it). Not in the navbar: the command
+│                         #   palette and the footer reach it, and /merged's "your
+│                         #   year" card links to #follow-a-merger
 │   ├── PrivacyPolicy.jsx # /privacy
 │   ├── Copyright.jsx     # /copyright
 │   ├── Feedback.jsx      # /feedback
@@ -340,7 +372,13 @@ frontend/src/
 │                         #   whatever data is currently on screen — on regaining tab
 │                         #   visibility, plus a long fallback interval — via
 │                         #   dataCache.revalidate, so an open tab picks up freshly
-│                         #   published data without a full reload)
+│                         #   published data without a full reload),
+│                         #   useEntrance.js (useEntrance/useCountUp — entrance animations
+│                         #   that play as an element scrolls into view, used by /merged's
+│                         #   counting figures and growing bars. The *finished* state is the
+│                         #   default: reduced motion, no IntersectionObserver, the
+│                         #   prerender and jsdom all render the real figure and never a
+│                         #   zero, and the ramp plays once per value)
 ├── utils/                # chartSetup.js (the single Chart.js registration point — import it
 │                         #   from any module that draws a chart; registering per page instead
 │                         #   silently breaks a chart reused on a page that registered less,
@@ -571,6 +609,11 @@ data/
 │                         #   Court judgment, not a file; the scrape follows those to the
 │                         #   judgment's Word document on fedcourt.gov.au and mirrors the DOCX
 │                         #   (converted to PDF by pipeline.yml like any other).
+│                         #   faq.json is the hand-written questions shown at /faq:
+│                         #   {questions: [{id, question, answer: [markdown, …]}]}.
+│                         #   The id is the page's anchor (/faq#follow-a-merger), so
+│                         #   outputs/faq.py fails the build on a duplicate or
+│                         #   malformed one. Edit and push; the pipeline regenerates.
 │                         #   quarterly_commentary.json is hand-written commentary
 │                         #   for the quarterly report, keyed by quarter as the page
 │                         #   URL names it (26Q3): a list of markdown points, each
@@ -688,6 +731,16 @@ npm run tail         # stream live logs
 - **React**: Function components with hooks. PascalCase for components, camelCase for functions/utilities.
 - **State**: React Context (TrackingContext) for global tracking. localStorage for persistence. URL search params for filter state. Module-level in-memory cache (dataCache.js) to prevent refetch flicker.
 - **Styling**: Utility-first Tailwind. Custom colors: primary `#335145`, accent `#10b981`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
+- **Material 3, on `/merged` only**: that page wears the Android app's Material
+  3 Expressive language, so `tailwind.config.js` carries an `m3-*` colour
+  group, an `m3-*` shape scale and the two M3 easings, and
+  `utils/materialShapes.js` draws the Expressive shape set (an outcome's own
+  outline, as the app's `StatusGlyph`). All of it is **namespaced on purpose**:
+  the full redesign (PR #1138) replaces the site's colours, greys and radii
+  with these roles unprefixed, and landing that here would restyle every page.
+  `materialShapes.js` is a verbatim copy from that branch — reconcile the two
+  when it merges rather than keeping two copies. A Material shape marks an
+  *outcome*; don't spend it as decoration on a card that isn't about one.
 - **Python**: Type hints in function signatures. Docstrings for modules and functions. ProcessPoolExecutor for concurrent extraction in extract_mergers.py.
 - **ESLint**: Flat config (eslint.config.js). Unused vars ignore pattern `^[A-Z_]`.
 - **Accessibility**: WCAG 2.2 AA. Colour families in `tailwind.config.js` keep text on the `dark` shade (the `DEFAULT`s are fills and several fail as small text); badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.
@@ -876,8 +929,10 @@ exists rather than 404ing into the SPA's `index.html`.
 | `upcoming-events.json` | Future consultation/determination dates |
 | `recent-events.json` | Every register event dated in the last 14 days (Sydney), newest first, each tagged with a `type` by `outputs/recent_events.classify()` (title + event flags). Publishes every type; which ones the dashboard's "Recent events" timeline shows is the `shown` flag per type in `frontend/src/constants/recentEventTypes.js` |
 | `commentary.json` | Mergers with user commentary |
+| `faq.json` | The questions shown at `/faq`, hand-written in `data/processed/faq.json` and passed through by `outputs/faq.py`, which fails the build on a duplicate or unusable `id` (they are the page's anchors) or on an empty file. Each item is `{id, question, answer}`, the answer a list of markdown paragraphs |
 | `digest.json` | Weekly digest of merger activity (from `generate_weekly_digest.py`) |
 | `analysis.json` | Pre-computed analysis data. `current_status` (powering `/current-status`) re-cuts the same durations over rolling windows of recently *decided* matters (30/90 days), plus a per-decision-month series aligned index-for-index with `open_caseload`, so the filing-time question ("what is the ACCC turning around *now*") doesn't have to be answered from the all-time median. Each window's `notifications`/`waivers` block carries its own flat `duration_histogram` (business days → matters decided in exactly that many), the recent-window twin of the all-time histograms below, so the same ECDF can be drawn over just what was decided lately. Each window also carries `notifications_filed` and a `pre_notification` block (keyed by *filing* date, since that stage ends at filing rather than at a decision; the estimate is a calendar-day figure but is published here in business days, like every other duration on the page). Each window also carries `phase_1_speed` (the shape of `stats.json`'s `phase_duration.percentiles`) and `determinations` (`phase_1`/`phase_2`/`waivers` outcome counts for matters decided in the window), feeding the same cards as the dashboard. No waiver inflow is published, since a waiver only reaches the register once decided. `phase1_duration`/`waiver_duration` each carry a `duration_histogram`: a nested count map, business days → calendar days → number of completed reviews with that exact pair. It replaced a flat list holding one object per review — same distribution (the records are anonymous, so a multiset of pairs is exactly the list), a third of the file. Read business days by summing each inner map; read calendar days by folding the inner keys together (`frontend/src/utils/durationEcdf.js`) |
+| `merged.json` | Australia Merged, the `/merged` year in review (`outputs/merged.py`). One `cards` array holding every card of the deck — its figures *and* its wording — plus `facts` (every figure, computed once), the `quiz` answers, `as_at`, and `complete`/`coverage` saying whether the year has actually finished. The copy is built from `facts`, so a sentence cannot contradict the data behind it and the page has no arithmetic in it; rewriting a card means editing a string in the copy block of that module. A card's `lede` opens it and renders before the body, its `coda` closes it and renders after — a punchline ("Almost.") is a `coda` or it lands before the thing it is punching. Every matter the copy names in prose is a markdown link to its page (`_link`), except a quiz option, where a link would give the game away; `SHORT_NAMES` gives a handful of matters the name the deck says out loud, checked against the register at generation time. Scope is split on purpose: counting cards (how many matters, how fast, what share cleared) are scoped to matters *filed* in the year, narrative cards (refusals, appeals, records) to what *happened* in it — Coles – Kalgoorlie was notified in the 2025 voluntary window and is the central matter of 2026. `YEAR` is one constant; a 2027 edition changes that line |
 | `quarterly.json` | One block per calendar quarter since Q1 2026 (`outputs/quarterly.py`). Decisions are bucketed by decision date, notification inflow by filing date; waivers have no inflow (they reach the register only once decided). Each block: notification and waiver counts and outcomes, clearance rates, timing (median/average/p90 and a bucketed histogram, labels in `duration_buckets`), top ANZSIC divisions and the dated post-phase-1 `milestones` (each with the `label` the page and PDF show; a phase 2 outcome is labelled as the outcome itself, and a concluded Tribunal or Federal Court review as how it ended, e.g. "Federal Court review discontinued"). Each block's `pre_notification` is the estimated business days the quarter's notifications spent before filing (keyed by filing date, measured as `current_status` measures it; bucket labels in `pre_notification_buckets`). Each block's `appeals` lists the Tribunal matters live at some point in the quarter, with counts lodged / concluded / open at quarter end and a one-line `note` per matter shared by the page and the PDF. Only complete quarters are published: the quarter in progress appears once it has ended. `url_key` is the short `26Q3` form the page's path uses (`/quarterly/26Q3`); `report_pdf` is the quarter's PDF filename. `commentary` is hand-written points from `data/processed/quarterly_commentary.json` (keyed `26Q3`, each `{commentary, author?, date?}`, markdown), shown in the brief after the generated `findings` on the page and in the PDF. Each block's `findings` are the page's "in brief" sentences, written here so the page and the PDF agree. `version`/`version_date` say which edition of the quarter's report this is: a major version (`3`) when anything else in the block changes, a minor one (`3.1`) when only its histograms moved (history in `data/processed/quarterly_versions.json`), shown as `v3 · 2 Nov 2026` in the PDF's band and beside the page's date range; `first_published` is the date of its v1, the page's JSON-LD `datePublished` (`version_date` being its `dateModified`) |
 | `reports/mergers-fyi-quarterly-merger-report-{YYYY}Q{n}.pdf` | The quarterly report as a PDF, one per quarter in `quarterly.json`, drawn from `quarterly.json` by `scripts/generate/quarterly_pdf.py` in `quarterly-report.yml` (not `generate_static_data`). Redrawn whenever `quarterly.json` or the drawing code changes, byte-for-byte deterministic; self-pruning |
 | `referral-probability-by-day.json` | Modelled probability of a Phase 2 referral by elapsed business day |

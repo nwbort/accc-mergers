@@ -940,8 +940,13 @@ export const STATIC_PAGE_META = {
   },
   '/merged': {
     title: 'Australia Merged',
+    // "Coming soon." goes when the deck does — see LIVE in
+    // scripts/generate/static_data/outputs/merged.py, which names this line.
+    // The card stays either way: it is the teaser, and it gives nothing away.
     description:
       "Australia's first year of mandatory merger control, as a year in review. Coming soon.",
+    image: `${SITE_URL}/og/australia-merged.png`,
+    imageAlt: 'Australia Merged: 2026, the year in review',
   },
   '/quarterly': {
     title: 'Quarterly report',
@@ -981,5 +986,10 @@ export const STATIC_PAGE_META = {
   '/copyright': {
     title: 'Copyright and licensing',
     description: 'How the data and documents on mergers.fyi are licensed, and how to credit them.',
+  },
+  '/faq': {
+    title: 'Questions',
+    description:
+      'How to follow a merger or an industry on mergers.fyi, and where that follow list is kept.',
   },
 };

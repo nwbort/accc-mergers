@@ -15,6 +15,7 @@ import { dataCache } from './utils/dataCache';
 import {
   analysisFetch,
   commentaryFetch,
+  faqFetch,
   dashboardStatsFetch,
   recentEventsFetch,
   upcomingEventsFetch,
@@ -26,6 +27,7 @@ import {
   partiesListFetch,
   partyShardFetch,
   phase2Fetch,
+  mergedFetch,
   quarterlyFetch,
   refiledNotificationsFetch,
 } from './utils/pageData';
@@ -76,6 +78,7 @@ const Quarterly = page(() => import('./pages/Quarterly'));
 const Merged = page(() => import('./pages/Merged'));
 const PrivacyPolicy = page(() => import('./pages/PrivacyPolicy'));
 const Copyright = page(() => import('./pages/Copyright'));
+const Faq = page(() => import('./pages/Faq'));
 const Feedback = page(() => import('./pages/Feedback'));
 const NotFound = page(() => import('./pages/NotFound'));
 
@@ -118,10 +121,12 @@ export const ROUTES = [
   { path: '/current-status', page: CurrentStatus, data: () => [analysisFetch()] },
   { path: '/quarterly', page: Quarterly, data: () => [quarterlyFetch()] },
   { path: '/quarterly/:quarter', page: Quarterly, data: () => [quarterlyFetch()] },
-  { path: '/merged', page: Merged },
+  { path: '/merged', page: Merged, data: () => [mergedFetch()] },
+  { path: '/merged/:card', page: Merged, data: () => [mergedFetch()] },
   { path: '/nick-twort', page: NickTwort },
   { path: '/privacy', page: PrivacyPolicy },
   { path: '/copyright', page: Copyright },
+  { path: '/faq', page: Faq, data: () => [faqFetch()] },
   { path: '/feedback', page: Feedback },
   { path: '*', page: NotFound },
 ];

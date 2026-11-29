@@ -30,6 +30,7 @@ import sys
 from pathlib import Path
 
 from scripts.atproto.card_image import render_status_card
+from scripts.generate.merged_og import render as render_merged_card
 from scripts.atproto.post_bluesky import Milestone, milestones
 from scripts.generate.static_data.prune import prune_stale_files
 from scripts.paths import REPO_ROOT
@@ -123,7 +124,11 @@ def quarter_card(quarter: dict) -> str:
 
 
 #: Every file this module draws, milestone and page cards alike.
-ALL_FILES = (*_FILES.values(), *PAGE_CARDS)
+#: The one page card that is not a status card: /merged is a look rather
+#: than a page, so it is drawn in the deck's own shapes (merged_og.py).
+MERGED_CARD = "australia-merged.png"
+
+ALL_FILES = (*_FILES.values(), *PAGE_CARDS, MERGED_CARD)
 
 
 def card_for(milestone: Milestone) -> str | None:
@@ -180,6 +185,11 @@ def write_cards(out_dir: Path = OG_DIR) -> list[str]:
             raise RuntimeError("no usable font found; cannot draw the cards")
         (out_dir / name).write_bytes(png)
         written.append(name)
+    merged = render_merged_card()
+    if merged is None:
+        raise RuntimeError("no usable font found; cannot draw the cards")
+    (out_dir / MERGED_CARD).write_bytes(merged)
+    written.append(MERGED_CARD)
     prune_stale_files(out_dir, set(written), pattern="*.png", label="og cards")
     return written
 

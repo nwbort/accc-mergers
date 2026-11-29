@@ -19,6 +19,7 @@ import StaticNavbarActions from './StaticNavbarActions';
 import NickTwort from '../pages/NickTwort';
 import PrivacyPolicy from '../pages/PrivacyPolicy';
 import Copyright from '../pages/Copyright';
+import { FaqList } from '../pages/Faq';
 import { CommentaryList } from '../pages/Commentary';
 
 /**
@@ -29,6 +30,7 @@ const ROUTES = {
   '/nick-twort': () => <NickTwort />,
   '/privacy': () => <PrivacyPolicy />,
   '/copyright': () => <Copyright />,
+  '/faq': ({ faq }) => <FaqList items={faq?.items || []} />,
   '/commentary': ({ commentary }) => <CommentaryList items={commentary?.items || []} />,
 };
 
