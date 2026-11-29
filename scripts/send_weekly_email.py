@@ -70,8 +70,10 @@ def banner_choice() -> str:
 #    "description": "Volumes, clearance rates, timing and Tribunal reviews in our quarterly report.",
 #    "cta": "Read the report"}
 PROMO: dict | None = {
+    "path": "/merged",
     "title": "Coming soon: Australia Merged — 2026 year in review",
     "description": "One year of the new regime, wrapped",
+    "cta": "Take a look",
 }
 
 
