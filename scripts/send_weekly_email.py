@@ -71,7 +71,7 @@ def banner_choice() -> str:
 #    "cta": "Read the report"}
 PROMO: dict | None = {
     "title": "Coming soon: Australia Merged — 2026 year in review",
-    "description": "A year of merger control under the new regime, wrapped up: the deals, the decisions and the numbers that defined 2026.",
+    "description": "One year of the new regime, wrapped",
 }
 
 
