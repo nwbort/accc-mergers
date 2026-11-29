@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
@@ -300,7 +300,11 @@ describe('Australia Merged', () => {
   it('leaves the document unsnapped once the deck unmounts', async () => {
     const { unmount } = renderMerged();
     await screen.findByText('Australia Merged');
-    expect(document.documentElement.classList.contains('merged-snap')).toBe(true);
+    // Applied once there are cards to snap through, which is after the fetch,
+    // not on mount — the teaser has no deck and gets no snapping.
+    await waitFor(() =>
+      expect(document.documentElement.classList.contains('merged-snap')).toBe(true),
+    );
     unmount();
     expect(document.documentElement.classList.contains('merged-snap')).toBe(false);
   });
@@ -552,6 +556,58 @@ describe('Australia Merged', () => {
     expect(await screen.findByText('You followed 1 matter this year.')).toBeInTheDocument();
     // The industries line already read the singular; the matters line now does.
     expect(screen.getByText('You followed 1 industry: Veterinary Services.')).toBeInTheDocument();
+  });
+
+  // --- before it is published -----------------------------------------------
+
+  const teaser = {
+    live: false,
+    year: 2026,
+    as_at: '2026-11-30',
+    coming_soon: {
+      id: 'coming-soon',
+      kind: 'opening',
+      tone: 'primary',
+      eyebrow: 'Year in review',
+      heading: 'Australia Merged',
+      lede: "Australia's first year of mandatory merger control, in review",
+      body: ['Coming soon'],
+    },
+    cards: [],
+  };
+
+  it('shows the teaser, not the deck, until the deck is published', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok(teaser)));
+    renderMerged();
+
+    expect(await screen.findByText('Australia Merged')).toBeInTheDocument();
+    expect(screen.getByText('Coming soon')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Back to the dashboard/ })).toHaveAttribute(
+      'href',
+      '/',
+    );
+  });
+
+  it('gives nothing of the deck away while it waits', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok(teaser)));
+    renderMerged();
+    await screen.findByText('Australia Merged');
+
+    // No quiz, no score, and nowhere to go: the deck is not just hidden, it
+    // was never sent (LIVE in outputs/merged.py).
+    expect(screen.queryByRole('img', { name: /^Score:/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Share your result/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Next card' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+  });
+
+  it('draws the teaser with the deck\'s own card, not a second one', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok(teaser)));
+    renderMerged();
+    await screen.findByText('Australia Merged');
+
+    // Same component as every card of the deck, so the two cannot drift.
+    expect(document.querySelector('[data-card]')).toBeInTheDocument();
   });
 
   // --- failure --------------------------------------------------------------

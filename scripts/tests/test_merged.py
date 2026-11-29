@@ -13,6 +13,7 @@ look fine on the page, which is exactly why it is pinned here.
 """
 
 import datetime as dt
+import json
 import re
 
 import pytest
@@ -98,7 +99,7 @@ def _no_short_names(monkeypatch):
 
 @pytest.fixture
 def payload(register, questionnaires):
-    return merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    return merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
 
 
 def card(payload, card_id):
@@ -118,7 +119,7 @@ def test_says_what_it_covers_and_that_the_year_is_not_over(payload):
 
 
 def test_a_finished_year_says_so(register, questionnaires):
-    done = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 31))
+    done = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 31), live=True)
     assert done["complete"] is True
     assert "not over" not in done["coverage"]
 
@@ -156,7 +157,7 @@ def test_narrative_cards_reach_back_to_earlier_filings(register, questionnaires,
         determination=merger_status.NOT_APPROVED, stage=merger_status.PHASE_2_STAGE,
         phase_2_determination=merger_status.NOT_APPROVED,
     ))
-    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
 
     # Not in the intake...
     assert payload["facts"]["volume"]["matters"] == 6
@@ -189,10 +190,10 @@ def test_headline_copy_quotes_the_computed_total(payload):
 
 
 def test_changing_the_data_changes_the_sentence(register, questionnaires):
-    before = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    before = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
     register.append(_matter("MN-00007", "Omicron – Pi", filed="2026-09-09",
                             decided="2026-10-09", determination=merger_status.APPROVED))
-    after = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    after = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
     assert "6 deals" in card(before, "opening")["lede"]
     assert "7 deals" in card(after, "opening")["lede"]
 
@@ -214,7 +215,7 @@ def test_the_refusals_card_does_not_claim_phase_2_without_checking(register,
                                                                    questionnaires):
     register.append(_matter("MN-00008", "Rho – Sigma", filed="2026-05-05",
                             decided="2026-06-05", determination=merger_status.NOT_APPROVED))
-    heading = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+    heading = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True),
                    "refusals")["heading"]
     assert "declined at phase 2." not in heading
     assert "1 of them at phase 2" in heading
@@ -394,7 +395,7 @@ def test_the_personal_card_carries_both_states(payload):
 def test_a_short_name_must_name_a_matter_on_the_register(register, monkeypatch):
     monkeypatch.setattr(merged, "SHORT_NAMES", {"MN-GONE": "Something"})
     with pytest.raises(ValueError, match="MN-GONE"):
-        merged.generate(register, {}, year=YEAR, today=AS_AT)
+        merged.generate(register, {}, year=YEAR, today=AS_AT, live=True)
 
 
 def test_the_share_text_is_three_lines_ending_in_the_url():
@@ -441,7 +442,7 @@ def test_phase_2_counts_what_reached_it_not_what_was_filed(register, questionnai
         phase_1_determination_date="2026-01-20T12:00:00Z",
         phase_2_determination=merger_status.NOT_APPROVED,
     ))
-    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
     phase_2 = payload["facts"]["phase_2"]
     assert phase_2["referred"] == 2
     assert phase_2["refused"] == 2
@@ -453,14 +454,14 @@ def test_phase_2_counts_what_reached_it_not_what_was_filed(register, questionnai
 
 def test_a_refusal_still_being_argued_says_so(register, questionnaires):
     """The public benefit phase can clear a matter already refused."""
-    before = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+    before = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True),
                   "refusals")
     assert "(but not over)" not in before["rows"][0]["text"]
 
     for m in register:
         if m["merger_id"] == "MN-00004":
             m["public_benefit_in_progress"] = True
-    after = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+    after = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True),
                  "refusals")
     assert "(but not over)" in after["rows"][0]["text"]
 
@@ -472,7 +473,7 @@ def test_the_quiz_does_not_lead_with_its_own_answer(register, questionnaires):
     of question counts both have an order a reader expects, and scrambling
     those would read as a mistake rather than as a shuffle.
     """
-    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
     ranked = [c for c in payload["cards"] if c["id"] in ("quiz-longest", "quiz-parties")]
     assert ranked
     for quiz in ranked:
@@ -483,7 +484,7 @@ def test_the_scramble_is_the_same_on_every_run(register, questionnaires):
     """Or the pipeline commits a reordered file for no new data."""
     runs = [
         [o["key"] for o in card(
-            merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+            merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True),
             "quiz-longest")["options"]]
         for _ in range(3)
     ]
@@ -542,14 +543,14 @@ def test_a_withdrawn_review_counts_as_one_that_ended(register, questionnaires):
     the matters that reached an answer rather than over the matters that
     finished, which is the more flattering of the two.
     """
-    before = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    before = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
     assert before["facts"]["outcomes"]["clearance_rate_pct"] == 75.0  # 3 of 4
 
     register.append(_matter(
         "MN-00010", "Omega – Psi", filed="2026-03-03",
         status=merger_status.ASSESSMENT_CEASED, ceased_date="2026-05-05T12:00:00Z",
     ))
-    after = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    after = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
     outcomes = after["facts"]["outcomes"]
     assert outcomes["notifications_completed"] == 5
     assert outcomes["notifications_ceased"] == 1
@@ -563,7 +564,7 @@ def test_a_matter_still_running_is_in_neither_half(register, questionnaires):
         status=merger_status.UNDER_ASSESSMENT,
     ))
     outcomes = merged.generate(
-        register, questionnaires, year=YEAR, today=AS_AT)["facts"]["outcomes"]
+        register, questionnaires, year=YEAR, today=AS_AT, live=True)["facts"]["outcomes"]
     assert outcomes["notifications_completed"] == 4
 
 
@@ -574,7 +575,7 @@ def test_the_rate_counts_the_year_decided_not_the_year_filed(register, questionn
         determination=merger_status.APPROVED,
     ))
     outcomes = merged.generate(
-        register, questionnaires, year=YEAR, today=AS_AT)["facts"]["outcomes"]
+        register, questionnaires, year=YEAR, today=AS_AT, live=True)["facts"]["outcomes"]
     assert outcomes["notifications_completed"] == 5
 
 
@@ -586,7 +587,7 @@ def test_a_withdrawn_review_can_be_the_longest_of_the_year(register, questionnai
     ))
     longest = merged.generate(
         register, questionnaires, year=YEAR, today=AS_AT
-    )["facts"]["durations"]["longest_concluded"]
+    , live=True)["facts"]["durations"]["longest_concluded"]
     assert longest[0]["merger_id"] == "MN-00013"
     assert longest[0]["determination"] is None
 
@@ -599,7 +600,7 @@ def test_a_withdrawn_runner_up_says_so_and_links_its_second_go(register, questio
         related_merger={"merger_id": "MN-00015", "merger_name": "Omega – Psi",
                         "relationship": "suspended_refiled_as"},
     ))
-    body = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+    body = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True),
                 "quiz-longest")["body"][1]
     assert "before the parties withdrew and [refiled](/mergers/MN-00015)" in body
 
@@ -609,7 +610,7 @@ def test_a_withdrawal_with_no_second_go_stops_at_the_withdrawal(register, questi
         "MN-00016", "Omega – Psi", filed="2026-01-02",
         status=merger_status.ASSESSMENT_CEASED, ceased_date="2026-06-02T12:00:00Z",
     ))
-    body = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT),
+    body = card(merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True),
                 "quiz-longest")["body"][1]
     assert "before the parties withdrew;" in body
     assert "refiled" not in body
@@ -627,4 +628,65 @@ def test_a_list_whose_item_carries_a_clause_stays_readable():
     )
     assert merged._join(["a at 1, before it stopped", "b at 2", "c at 3"]) == (
         "a at 1, before it stopped; b at 2; and c at 3"
+    )
+
+
+# --------------------------------------------------------------------------
+# the switch between the teaser and the deck
+# --------------------------------------------------------------------------
+
+def test_an_unpublished_deck_publishes_nothing_to_publish(register, questionnaires):
+    """merged.json is a public file, so "not shown" has to mean "not written".
+
+    A deck hidden behind a branch in the page still ships every quiz answer to
+    anyone who opens /data/merged.json.
+    """
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=False)
+    assert set(payload) == {"live", "year", "as_at", "coming_soon", "cards"}
+    assert payload["live"] is False
+    assert payload["cards"] == []
+
+    answers = {
+        card["answer"]
+        for card in merged.generate(
+            register, questionnaires, year=YEAR, today=AS_AT, live=True
+        )["cards"]
+        if card["kind"] == "quiz"
+    }
+    assert answers, "the deck has answers to give away"
+    blob = json.dumps(payload)
+    # Only the answers long enough for a substring check to mean anything: a
+    # two-digit one matches the date in any payload and would fail here
+    # whatever the file held.
+    for answer in (a for a in answers if len(a) > 3):
+        assert answer not in blob
+
+
+def test_the_teaser_is_a_card_the_deck_could_draw(register, questionnaires):
+    """It goes through the same component, so it cannot drift from the deck."""
+    teaser = merged.generate(
+        register, questionnaires, year=YEAR, today=AS_AT, live=False
+    )["coming_soon"]
+    opening = card(
+        merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True),
+        "opening",
+    )
+    assert teaser["kind"] == opening["kind"]
+    assert teaser["tone"] == opening["tone"]
+    assert set(teaser) <= set(opening), "the teaser carries a field no card has"
+
+
+def test_the_switch_is_what_decides(register, questionnaires, monkeypatch):
+    """With no argument the module constant is the only thing that says."""
+    monkeypatch.setattr(merged, "LIVE", False)
+    assert merged.generate(register, questionnaires, year=YEAR, today=AS_AT)["live"] is False
+    monkeypatch.setattr(merged, "LIVE", True)
+    assert merged.generate(register, questionnaires, year=YEAR, today=AS_AT)["live"] is True
+
+
+def test_the_switch_is_off_so_nothing_is_published_by_accident():
+    """The deck goes live by a deliberate edit, not by a merge."""
+    assert merged.LIVE is False, (
+        "set LIVE back to False, or if this is the launch, drop 'Coming soon.' "
+        "from STATIC_PAGE_META['/merged'] and update this test"
     )

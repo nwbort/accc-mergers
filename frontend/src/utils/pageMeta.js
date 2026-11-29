@@ -790,8 +790,11 @@ export const STATIC_PAGE_META = {
   },
   '/merged': {
     title: 'Australia Merged',
+    // "Coming soon." goes when the deck does — see LIVE in
+    // scripts/generate/static_data/outputs/merged.py, which names this line.
+    // The card stays either way: it is the teaser, and it gives nothing away.
     description:
-      "Australia's first year of mandatory merger control, as a year in review: how many deals the ACCC saw, how fast it decided them, the few it refused, and five things you probably can't guess.",
+      "Australia's first year of mandatory merger control, as a year in review. Coming soon.",
     image: `${SITE_URL}/og/australia-merged.png`,
     imageAlt: 'Australia Merged: 2026, the year in review',
   },

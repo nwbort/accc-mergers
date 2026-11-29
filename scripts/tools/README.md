@@ -1,9 +1,8 @@
 # Admin tools
 
-Developer/admin tools that are **not** part of the automated data pipeline.
-Four boot a small FastAPI web UI that writes directly back to the JSON files
-under `data/processed/`; `merged_redraft.py` is a build step instead, and
-writes nothing back.
+Interactive developer/admin tools that are **not** part of the automated
+data pipeline. Each one boots a small FastAPI web UI that writes
+directly back to the JSON files under `data/processed/`.
 
 Run from the repo root.
 
@@ -165,52 +164,12 @@ env:
 > cannot be decrypted. To change it, `decrypt` with the old passphrase, then
 > `encrypt` with the new one set in `ADVISORS_PASSPHRASE`.
 
-## `merged_redraft.py`
-
-Not a server: a build step. It turns the current `/merged` deck into a single
-self-contained HTML page for redrafting its copy and reordering its cards —
-the job of reading the deck end to end, which is awkward to do in the
-f-strings of `scripts/generate/static_data/outputs/merged.py`.
-
-```bash
-python -m scripts.tools.merged_redraft
-# open data/output/merged-redraft.html in a browser
-```
-
-Every string a reader sees becomes a field; everything generated from the
-register (figures, bar values, quiz answers, timeline dates) travels beside
-it read-only, so a sentence can be judged without opening the site. The page
-also takes a free-text note per card and one for the deck, which is often the
-better way to say what you want — an instruction beats a rewrite when the
-change is structural.
-
-It writes nothing back. The draft is kept in the browser as you type, and
-**Save draft** writes it out as JSON (**Open draft** reads one back), which is
-the copy to hand over: it carries the running order, each card's original and
-your version, the dropped cards and the notes. Applying it is a hand edit of
-the copy block in `merged.py`, because the deck's sentences are f-strings over
-live figures — a rewritten sentence has to be re-threaded onto the data it
-came from, or the numbers freeze at the day the page was built.
-
-The page is one file because it opens over `file://`, where `fetch` is blocked
-and nothing can load beside it: the deck is baked into the HTML, and the page
-is stale the moment the deck moves. Rebuild it rather than editing it —
-`merged_redraft_template.html` is the source, and the build only substitutes
-the deck into it. A draft already in the browser survives a rebuild; fields
-the new deck no longer has are dropped.
-
-The output is gitignored. `scripts/tests/test_merged_redraft.py` covers the
-extraction and that the built page really is standalone.
-
 ## Dependencies
 
-The four web UIs need `fastapi`, `uvicorn`, and `pydantic` on top of the base
+All four tools need `fastapi`, `uvicorn`, and `pydantic` on top of the base
 pipeline requirements. `advisors.py` additionally needs `cryptography` (it is
 pinned in `scripts/requirements.txt`):
 
 ```bash
 pip install fastapi uvicorn pydantic cryptography
 ```
-
-`merged_redraft.py` needs none of them — it is the standard library over
-`frontend/public/data/merged.json`.

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams } from 'react-router';
-import { FaArrowDown, FaArrowUp, FaRedo } from 'react-icons/fa';
+import { Link, useParams } from 'react-router';
+import { FaArrowDown, FaArrowLeft, FaArrowUp, FaRedo } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -55,11 +55,15 @@ function useCurrentCard(count) {
   // and the URL must not be rewritten from it.
   const landed = useRef(opened === 0);
 
+  // Only once there is a deck to snap through. The teaser shown before the
+  // deck is published is one card and no scroll, and card-to-card snapping on
+  // it would be a deck behaviour on a page that is not one.
   useEffect(() => {
+    if (!count) return undefined;
     const root = document.documentElement;
     root.classList.add('merged-snap');
     return () => root.classList.remove('merged-snap');
-  }, []);
+  }, [count]);
 
   // A link straight to a card lands on it, once the deck has rendered.
   useEffect(() => {
@@ -222,6 +226,33 @@ const PROSE_LINK = {
 };
 
 /**
+ * What /merged is until the deck is published (`LIVE` in outputs/merged.py).
+ *
+ * One card, drawn by the deck's own component from the copy the generator
+ * sends instead of the deck, so the teaser is a card of the deck rather than
+ * a second thing to keep looking like one. Nothing else: no snap, no rail,
+ * no toolbar, since there is nowhere to go.
+ */
+function ComingSoon({ card }) {
+  return (
+    <div className="-mt-16 bg-m3-surface-container-low pt-16 text-m3-on-surface">
+      <MergedCard
+        card={card}
+        after={
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant hover:text-m3-on-surface"
+          >
+            <FaArrowLeft aria-hidden="true" />
+            Back to the dashboard
+          </Link>
+        }
+      />
+    </div>
+  );
+}
+
+/**
  * The nudge under the first card: a deck of 20 looks like one page until
  * something says otherwise.
  *
@@ -341,6 +372,22 @@ export default function Merged() {
 
   if (loading) return <LoadingSpinner />;
   if (error) return <ErrorMessage error={error} />;
+  // Not published yet: the generator sends the teaser in the deck's place,
+  // and sends no facts, cards or answers with it.
+  if (data.live === false && data.coming_soon) {
+    return (
+      <>
+        <SEO
+          title={PAGE_META.title}
+          description={PAGE_META.description}
+          url="/merged"
+          image={PAGE_META.image}
+          imageAlt={PAGE_META.imageAlt}
+        />
+        <ComingSoon card={data.coming_soon} />
+      </>
+    );
+  }
   if (!cards.length) return <ErrorMessage error={new Error('No year in review to show yet.')} />;
 
   // Counted off the deck's own quiz cards rather than off the stored keys,

@@ -44,6 +44,37 @@ from scripts.merger_filters import filter_notifications, filter_waivers
 # The year the deck covers. A 2027 edition changes this line and nothing else.
 YEAR = 2026
 
+#: Whether the deck is published yet. While this is False the page at /merged
+#: is the teaser main already had there, and ``merged.json`` carries nothing
+#: but the words on it.
+#:
+#: The switch is here and not in the page because the page is the smaller half
+#: of the problem: ``merged.json`` is a public static file, so a deck hidden
+#: only by a React branch still ships every quiz answer to anyone who opens
+#: /data/merged.json. Not generating them is the only version of "not shown"
+#: that holds.
+#:
+#: To publish: set this True and push. The pipeline regenerates on its next
+#: run and the deck appears. Two other lines are waiting for that same moment
+#: and nothing points at them, so they are named here:
+#:   - STATIC_PAGE_META['/merged'] in frontend/src/utils/pageMeta.js still
+#:     says "Coming soon." in its description.
+#:   - PROMO in frontend/src/constants/promo.js has no banner for it.
+LIVE = False
+
+#: What the page shows until then. Written here with the rest of the copy, and
+#: drawn by the deck's own card component, so the teaser is a card of the deck
+#: rather than a second thing that has to be kept looking like one.
+COMING_SOON = {
+    "id": "coming-soon",
+    "kind": "opening",
+    "tone": "primary",
+    "eyebrow": "Year in review",
+    "heading": "Australia Merged",
+    "lede": "Australia's first year of mandatory merger control, in review",
+    "body": ["Coming soon"],
+}
+
 # The statutory phase 1 clock, in business days, before any extension.
 STATUTORY_PHASE_1_BD = extensions_out.STATUTORY_PHASE_1_BD
 
@@ -1513,9 +1544,23 @@ def _quiz(cards: list[dict]) -> list[dict]:
 
 
 def generate(mergers: list, questionnaire_data: dict | None = None,
-             *, year: int = YEAR, today: dt.date | None = None) -> dict:
-    """Return the merged.json payload."""
+             *, year: int = YEAR, today: dt.date | None = None,
+             live: bool | None = None) -> dict:
+    """Return the merged.json payload.
+
+    Until :data:`LIVE`, that payload is the teaser and nothing else: no facts,
+    no cards, no answers. The file is served publicly, so anything in it is
+    published whatever the page chooses to draw.
+    """
     as_at = today or dt.date.today()
+    if not (LIVE if live is None else live):
+        return {
+            "live": False,
+            "year": year,
+            "as_at": as_at.isoformat(),
+            "coming_soon": COMING_SOON,
+            "cards": [],
+        }
     _check_short_names(mergers)
     facts = build_facts(mergers, questionnaire_data, year, as_at)
     filed_this_year = [m for m in mergers if _in_year(_filed(m), year)]
@@ -1529,6 +1574,7 @@ def generate(mergers: list, questionnaire_data: dict | None = None,
         card["eyebrow"] = f"{card['eyebrow']} · {position + 1} of {len(quiz)}"
 
     return {
+        "live": True,
         "year": year,
         "as_at": as_at.isoformat(),
         "complete": complete,
