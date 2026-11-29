@@ -211,10 +211,10 @@
           "determination": "Not approved"
         },
         {
-          "merger_id": "MN-90008",
-          "merger_name": "Black Rhino - Club Hotel Motel Roma",
-          "business_days": 56,
-          "determination": "Approved"
+          "merger_id": "MN-30002",
+          "merger_name": "Peter Warren - Wakeling Automotive",
+          "business_days": 66,
+          "determination": null
         }
       ],
       "longest_cleared_phase_1": {
@@ -226,8 +226,9 @@
       }
     },
     "outcomes": {
-      "notifications_decided": 291,
-      "clearance_rate_pct": 99.7,
+      "notifications_completed": 301,
+      "notifications_ceased": 5,
+      "clearance_rate_pct": 97.7,
       "waivers_decided": 568,
       "waiver_grant_rate_pct": 95.1,
       "waivers_declined": 28,
@@ -807,9 +808,9 @@
       "tone": "cleared",
       "glyph": "Approved",
       "eyebrow": "The verdict",
-      "stat": 99.7,
+      "stat": 97.7,
       "stat_suffix": "%",
-      "heading": "of decided notifications ended in clearance",
+      "heading": "of completed notifications ended in clearance at phase 1 or 2",
       "body": [
         "**95.1%** of waiver applications were granted. If you filed a merger in Australia in 2026, you were almost certainly fine."
       ],
@@ -858,8 +859,8 @@
           "label": "MicroStar Logistics - Konvoy"
         },
         {
-          "key": "MN-90008",
-          "label": "Black Rhino - Club Hotel Motel Roma"
+          "key": "MN-30002",
+          "label": "Peter Warren - Wakeling Automotive"
         },
         {
           "key": "MN-01019",
@@ -869,7 +870,7 @@
       "answer": "MN-01019",
       "body": [
         "**[Ampol \u2013 EG Australia](/mergers/MN-01019): 147 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
-        "Runners-up: [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133, [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114 and [Black Rhino - Club Hotel Motel Roma](/mergers/MN-90008) at 56."
+        "Runners-up: [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133, [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114 and [Peter Warren - Wakeling Automotive](/mergers/MN-30002) at 66."
       ],
       "index": 9
     },

@@ -101,6 +101,17 @@ def _decided(merger: dict) -> str | None:
     return merger.get("determination_publication_date")
 
 
+def _concluded(merger: dict) -> str | None:
+    """When the review ended — its determination, or the day it was dropped.
+
+    A matter the parties withdraw mid-review has no determination but is not
+    still running, and counting it as neither makes "99.7% cleared" a rate
+    over the matters that reached an answer rather than over the matters that
+    ended. The register leaves it in `ceased_date`.
+    """
+    return _decided(merger) or merger.get("ceased_date")
+
+
 def _business_days_in(year: int, upto: dt.date) -> list[dt.date]:
     """Every business day of `year` up to and including `upto`."""
     day = dt.date(year, 1, 1)
@@ -222,10 +233,10 @@ def _volume(filed_this_year: list, notifications: list, waivers: list,
 
 def _durations(notifications: list, waivers: list, all_matters: list, year: int) -> dict:
     """How long reviews took, and the records at each end."""
-    def runs(matters):
+    def runs(matters, end=_decided):
         out = []
         for m in matters:
-            days = calculate_business_days(_filed(m), _decided(m))
+            days = calculate_business_days(_filed(m), end(m))
             if days is not None:
                 out.append({**_ref(m), "business_days": days,
                             "determination": m.get("accc_determination")})
@@ -238,7 +249,9 @@ def _durations(notifications: list, waivers: list, all_matters: list, year: int)
     # was filed in it: the longest of 2026 were filed in the 2025 voluntary
     # window, so `all_matters` is every matter on the register, not the
     # year's intake.
-    concluded = runs([m for m in all_matters if _in_year(_decided(m), year)])
+    concluded = runs(
+        [m for m in all_matters if _in_year(_concluded(m), year)], end=_concluded
+    )
     longest = list(reversed(concluded))[:4]
 
     # Phase 1 alone, which is the clock the statute actually sets.
@@ -278,10 +291,19 @@ def _durations(notifications: list, waivers: list, all_matters: list, year: int)
     }
 
 
-def _outcomes(notifications: list, waivers: list, all_matters: list, year: int) -> dict:
-    """What the ACCC decided, and the few times it said no."""
-    decided = [m for m in notifications if m.get("accc_determination")]
-    cleared = [m for m in decided if m.get("accc_determination") in merger_status.CLEARED_DETERMINATIONS]
+def _outcomes(waivers: list, all_matters: list, year: int) -> dict:
+    """What the ACCC decided, and the few times it said no.
+
+    Scoped to the year's *conclusions*, not its filings, and a conclusion is
+    any review that ended: a matter the parties withdrew is not a clearance,
+    and leaving it out of the denominator for want of a determination reads
+    the rate over the matters that got an answer rather than over the matters
+    that finished.
+    """
+    completed = [m for m in filter_notifications(all_matters)
+                 if _in_year(_concluded(m), year)]
+    cleared = [m for m in completed
+               if m.get("accc_determination") in merger_status.CLEARED_DETERMINATIONS]
     waivers_decided = [m for m in waivers if m.get("accc_determination")]
     waivers_granted = [m for m in waivers_decided
                        if m.get("accc_determination") in merger_status.CLEARED_DETERMINATIONS]
@@ -306,8 +328,9 @@ def _outcomes(notifications: list, waivers: list, all_matters: list, year: int) 
     refused.sort(key=lambda pair: pair[0] or "")
 
     return {
-        "notifications_decided": len(decided),
-        "clearance_rate_pct": _pct(len(cleared), len(decided)),
+        "notifications_completed": len(completed),
+        "notifications_ceased": sum(1 for m in completed if not m.get("accc_determination")),
+        "clearance_rate_pct": _pct(len(cleared), len(completed)),
         "waivers_decided": len(waivers_decided),
         "waiver_grant_rate_pct": _pct(len(waivers_granted), len(waivers_decided)),
         "waivers_declined": len(waivers_decided) - len(waivers_granted),
@@ -657,7 +680,7 @@ def build_facts(mergers: list, questionnaire_data: dict | None,
     return {
         "volume": _volume(filed_this_year, notifications, waivers, year, as_at),
         "durations": _durations(notifications, waivers, mergers, year),
-        "outcomes": _outcomes(notifications, waivers, mergers, year),
+        "outcomes": _outcomes(waivers, mergers, year),
         "phase_2": _phase_2(mergers, year),
         "extensions": _extensions(notifications),
         "public_benefit": _public_benefit(mergers, year),
@@ -1068,7 +1091,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "eyebrow": "The verdict",
             "stat": o["clearance_rate_pct"],
             "stat_suffix": "%",
-            "heading": "of decided notifications ended in clearance",
+            "heading": "of completed notifications ended in clearance at phase 1 or 2",
             "body": body,
             "coda": "Almost.",
         })

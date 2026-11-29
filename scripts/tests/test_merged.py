@@ -303,7 +303,7 @@ def test_waivers_and_notifications_are_counted_apart(payload):
     assert outcomes["waivers_declined"] == 1
     assert outcomes["waiver_grant_rate_pct"] == 50.0
     # The one refused notification is not in the waiver figures.
-    assert outcomes["notifications_decided"] == 4
+    assert outcomes["notifications_completed"] == 4
 
 
 def test_an_extension_is_attributed_to_whoever_asked_for_it(payload):
@@ -533,3 +533,59 @@ def test_a_score_line_exists_for_every_score_and_links_somewhere(payload):
     assert f"all {total} questions" in lines[str(total)]
     # Each line points the reader at somewhere to go next.
     assert all("](/" in line for line in lines.values())
+
+
+def test_a_withdrawn_review_counts_as_one_that_ended(register, questionnaires):
+    """It is not a clearance, and it is not still running.
+
+    Leaving a ceased matter out of both halves reads the clearance rate over
+    the matters that reached an answer rather than over the matters that
+    finished, which is the more flattering of the two.
+    """
+    before = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    assert before["facts"]["outcomes"]["clearance_rate_pct"] == 75.0  # 3 of 4
+
+    register.append(_matter(
+        "MN-00010", "Omega – Psi", filed="2026-03-03",
+        status=merger_status.ASSESSMENT_CEASED, ceased_date="2026-05-05T12:00:00Z",
+    ))
+    after = merged.generate(register, questionnaires, year=YEAR, today=AS_AT)
+    outcomes = after["facts"]["outcomes"]
+    assert outcomes["notifications_completed"] == 5
+    assert outcomes["notifications_ceased"] == 1
+    assert outcomes["clearance_rate_pct"] == 60.0  # 3 of 5, not 3 of 4
+
+
+def test_a_matter_still_running_is_in_neither_half(register, questionnaires):
+    """Including a live matter would read as a refusal it has not had."""
+    register.append(_matter(
+        "MN-00011", "Chi – Phi", filed="2026-04-04",
+        status=merger_status.UNDER_ASSESSMENT,
+    ))
+    outcomes = merged.generate(
+        register, questionnaires, year=YEAR, today=AS_AT)["facts"]["outcomes"]
+    assert outcomes["notifications_completed"] == 4
+
+
+def test_the_rate_counts_the_year_decided_not_the_year_filed(register, questionnaires):
+    """A matter filed in the voluntary window and decided in the year counts."""
+    register.append(_matter(
+        "MN-00012", "Tau – Upsilon", filed="2025-10-01", decided="2026-02-02",
+        determination=merger_status.APPROVED,
+    ))
+    outcomes = merged.generate(
+        register, questionnaires, year=YEAR, today=AS_AT)["facts"]["outcomes"]
+    assert outcomes["notifications_completed"] == 5
+
+
+def test_a_withdrawn_review_can_be_the_longest_of_the_year(register, questionnaires):
+    """"Concluded" means it ended, so a long matter that stopped belongs."""
+    register.append(_matter(
+        "MN-00013", "Omega – Psi", filed="2026-01-02",
+        status=merger_status.ASSESSMENT_CEASED, ceased_date="2026-11-02T12:00:00Z",
+    ))
+    longest = merged.generate(
+        register, questionnaires, year=YEAR, today=AS_AT
+    )["facts"]["durations"]["longest_concluded"]
+    assert longest[0]["merger_id"] == "MN-00013"
+    assert longest[0]["determination"] is None
