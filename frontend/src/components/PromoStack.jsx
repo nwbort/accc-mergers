@@ -76,9 +76,9 @@ function PromoStack({ promos }) {
     // The data attributes let the prerendered homepage hide a dismissed promo
     // before first paint (see promoHideScript in frontend/prerender.js).
     <div className="mb-8 space-y-3" data-promo-stack="">
-      {live.map(({ campaign, ...card }) => (
+      {live.map(({ campaign, component: Card = PromoCard, ...card }) => (
         <div key={campaign} data-promo-campaign={campaign}>
-          <PromoCard {...card} onDismiss={() => dismiss(campaign)} />
+          <Card {...card} onDismiss={() => dismiss(campaign)} />
         </div>
       ))}
     </div>
