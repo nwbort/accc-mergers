@@ -452,6 +452,48 @@
         "completed_count": 1
       }
     },
+    "sedum-group-pty-limited": {
+      "id": "sedum-group-pty-limited",
+      "canonical_name": "Sedum Group Pty Limited",
+      "members": [
+        {
+          "name": "SEDUM GROUP PTY LIMITED",
+          "identifier": "88 690 687 631",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-20059",
+            "merger_name": "EQT Fund Management \u2013 Cleanaway",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-06T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "wollemi-capital-pty-ltd": {
       "id": "wollemi-capital-pty-ltd",
       "canonical_name": "Wollemi Capital Pty Ltd",
