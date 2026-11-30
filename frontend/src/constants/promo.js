@@ -41,7 +41,7 @@ export const AUSTRALIA_MERGED_PROMO = {
   component: AustraliaMergedPromo,
   eyebrow: '2026 year in review',
   title: 'Australia Merged',
-  description: 'Year one of mandatory merger control, card by card. Can you guess the answers?',
+  description: 'Year one of mandatory review. How well do you know what happened?',
   cta: 'Play the year in review',
 };
 
