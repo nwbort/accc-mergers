@@ -1,9 +1,10 @@
 {
   "live": true,
   "year": 2026,
-  "as_at": "2026-11-30",
+  "as_at": "2026-12-01",
+  "frozen": false,
   "complete": false,
-  "coverage": "Figures cover 1 January to 30 November 2026; the year is not over.",
+  "coverage": "Figures cover 1 January to 1 December 2026; the year is not over.",
   "share_text": "{matters} mergers. {refused} refused.\nI got {score} out of {total} on Australia Merged {year}\nhttps://mergers.fyi/merged",
   "score_lines": {
     "0": "You got none of them. Don't worry - nobody saw this year coming either ([except us](/digest)).",
@@ -18,9 +19,9 @@
       "matters": 911,
       "notifications": 332,
       "waivers": 579,
-      "business_days": 223,
+      "business_days": 224,
       "per_business_day": 4.1,
-      "quiet_business_days": 5,
+      "quiet_business_days": 6,
       "busiest_day": "2026-08-14",
       "busiest_day_count": 13,
       "by_weekday": [
@@ -170,7 +171,15 @@
           "label": "Nov",
           "name": "November",
           "count": 60,
-          "estimated": 64,
+          "estimated": 59,
+          "partial": false
+        },
+        {
+          "month": 12,
+          "label": "Dec",
+          "name": "December",
+          "count": 0,
+          "estimated": 4,
           "partial": true
         }
       ],
@@ -598,7 +607,7 @@
       ],
       "body": [
         "That's **4.1** per business day.",
-        "Only **5** of the year's 223 business days passed without a single filing."
+        "Only **6** of the year's 224 business days passed without a single filing."
       ],
       "index": 2
     },
@@ -694,7 +703,15 @@
           "label": "Nov",
           "name": "November",
           "count": 60,
-          "estimated": 64,
+          "estimated": 59,
+          "partial": false
+        },
+        {
+          "month": 12,
+          "label": "Dec",
+          "name": "December",
+          "count": 0,
+          "estimated": 4,
           "partial": true
         }
       ],

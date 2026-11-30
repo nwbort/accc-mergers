@@ -119,7 +119,8 @@ def test_says_what_it_covers_and_that_the_year_is_not_over(payload):
 
 
 def test_a_finished_year_says_so(register, questionnaires):
-    done = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 31), live=True)
+    done = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 31), live=True,
+                           freeze_after=None)
     assert done["complete"] is True
     assert "not over" not in done["coverage"]
 
@@ -774,3 +775,56 @@ def test_each_month_carries_the_undecided_waiver_estimate(register, questionnair
     # Shaded on the chart, never added into a count the copy quotes.
     assert months["Nov"]["count"] == 0
     assert card(payload, "months")["months"] == payload["facts"]["volume"]["months"]
+
+
+# --------------------------------------------------------------------------
+# the freeze
+# --------------------------------------------------------------------------
+
+FREEZE = dt.date(2026, 12, 4)
+
+
+def test_before_the_freeze_the_deck_keeps_rolling(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 4),
+                              live=True, freeze_after=FREEZE)
+    assert payload["as_at"] == "2026-12-04"
+    assert payload["frozen"] is False
+
+
+def test_the_first_run_after_the_freeze_stops_the_figures_at_it(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 7),
+                              live=True, freeze_after=FREEZE, previous=None)
+    assert payload["as_at"] == "2026-12-04"
+    assert payload["frozen"] is True
+    assert "4 December 2026" in payload["coverage"]
+
+
+def test_a_frozen_deck_is_handed_back_as_it_stands(register, questionnaires):
+    frozen = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 5),
+                             live=True, freeze_after=FREEZE)
+    # The register moves on; the deck must not.
+    later = register + [_matter("MN-09999", "Late – Arrival", filed="2026-12-07")]
+    again = merged.generate(later, questionnaires, year=YEAR, today=dt.date(2026, 12, 8),
+                            live=True, freeze_after=FREEZE, previous=frozen)
+    assert again is frozen
+
+
+def test_an_edition_from_before_the_freeze_is_not_mistaken_for_the_frozen_one(register, questionnaires):
+    rolling = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 3),
+                              live=True, freeze_after=FREEZE)
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 6),
+                              live=True, freeze_after=FREEZE, previous=rolling)
+    assert payload is not rolling
+    assert payload["frozen"] is True and payload["as_at"] == "2026-12-04"
+
+
+def test_the_teaser_is_never_frozen(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 8),
+                              live=False, freeze_after=FREEZE)
+    assert payload["live"] is False and "frozen" not in payload
+
+
+def test_no_freeze_date_keeps_it_rolling_for_good(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 20),
+                              live=True, freeze_after=None)
+    assert payload["as_at"] == "2026-12-20" and payload["frozen"] is False

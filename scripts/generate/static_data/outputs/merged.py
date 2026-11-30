@@ -11,8 +11,9 @@ from the enriched mergers; every sentence is written in `_cards()`, which reads
 those figures out of one `facts` dict. Editing the copy means editing strings in
 one place and cannot change a number. The page then has no arithmetic in it.
 
-**The year is a snapshot, not a live view.** `as_at` is the day the file was
-generated and `complete` says whether the year has actually finished, because a
+**The year is a snapshot, not a live view.** `as_at` is the day (in Sydney)
+the file was generated, or :data:`FREEZE_AFTER` once that has passed and the
+deck is frozen, and `complete` says whether the year has actually finished, because a
 "year in review" published in December is covering eleven months and should say
 so. A card that depends on the cut-off (the monthly chart's last bar) carries
 `partial` so the page can mark it rather than let a short month read as a
@@ -32,6 +33,7 @@ import datetime as dt
 import hashlib
 import math
 from collections import Counter, defaultdict
+from zoneinfo import ZoneInfo
 
 from scripts.constants import merger_status
 from scripts.generate.static_data.business_days import (
@@ -60,6 +62,24 @@ YEAR = 2026
 #: frontend/src/constants/promo.js; set this back to False and undo those two
 #: to withdraw it.
 LIVE = True
+
+#: The last day the deck counts, in Sydney time, or None to keep it rolling.
+#:
+#: Until the end of this day every run regenerates the deck as usual. The
+#: first run after it writes the final edition — its figures stop at this
+#: date, and it is marked ``frozen`` — and every run after that hands that
+#: edition back byte for byte, so the deck stops moving whenever it actually
+#: goes live. Copy edits made after the freeze therefore don't show either:
+#: to change the frozen deck, delete ``frontend/public/data/merged.json`` (or
+#: move this date) and regenerate.
+FREEZE_AFTER: dt.date | None = dt.date(2026, 12, 4)
+
+#: The deck is dated where the register is kept, not in the runner's UTC,
+#: which is still on yesterday for the first ten or eleven hours of a
+#: Sydney day.
+SYDNEY = ZoneInfo("Australia/Sydney")
+
+_UNSET = object()
 
 #: What the page shows until then. Written here with the rest of the copy, and
 #: drawn by the deck's own card component, so the teaser is a card of the deck
@@ -1586,15 +1606,25 @@ def _quiz(cards: list[dict]) -> list[dict]:
 
 def generate(mergers: list, questionnaire_data: dict | None = None,
              *, year: int = YEAR, today: dt.date | None = None,
-             live: bool | None = None) -> dict:
+             live: bool | None = None, previous: dict | None = None,
+             freeze_after=_UNSET) -> dict:
     """Return the merged.json payload.
 
     Until :data:`LIVE`, that payload is the teaser and nothing else: no facts,
     no cards, no answers. The file is served publicly, so anything in it is
     published whatever the page chooses to draw.
+
+    ``previous`` is the merged.json already on disk. Past
+    :data:`FREEZE_AFTER`, a frozen one is returned unchanged; otherwise the
+    deck is built with its figures stopping at the freeze date and marked
+    frozen, which makes it the one every later run keeps.
     """
-    as_at = today or dt.date.today()
+    today = today or dt.datetime.now(SYDNEY).date()
+    freeze = FREEZE_AFTER if freeze_after is _UNSET else freeze_after
+    frozen = freeze is not None and today > freeze
+    as_at = freeze if frozen else today
     if not (LIVE if live is None else live):
+        as_at = today
         return {
             "live": False,
             "year": year,
@@ -1602,6 +1632,9 @@ def generate(mergers: list, questionnaire_data: dict | None = None,
             "coming_soon": COMING_SOON,
             "cards": [],
         }
+    if (frozen and previous and previous.get("live") and previous.get("frozen")
+            and previous.get("year") == year and previous.get("as_at") == freeze.isoformat()):
+        return previous
     _check_short_names(mergers)
     facts = build_facts(mergers, questionnaire_data, year, as_at)
     filed_this_year = [m for m in mergers if _in_year(_filed(m), year)]
@@ -1623,6 +1656,8 @@ def generate(mergers: list, questionnaire_data: dict | None = None,
         "live": True,
         "year": year,
         "as_at": as_at.isoformat(),
+        # The final edition: later runs return this file as it stands.
+        "frozen": frozen,
         "complete": complete,
         "coverage": (
             f"Figures cover 1 January to 31 December {year}."
