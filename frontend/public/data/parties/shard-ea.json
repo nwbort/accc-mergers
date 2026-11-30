@@ -376,15 +376,23 @@
       "canonical_name": "Titan Mining Holdings Ltd",
       "members": [
         {
+          "name": "Titan Australia Mining Holdings Pty Ltd",
+          "identifier": "701 462 099",
+          "identifier_type": "ACN"
+        },
+        {
+          "name": "Titan Australia Mining Pty Limited",
+          "identifier": "701 465 063",
+          "identifier_type": "ACN"
+        },
+        {
           "name": "Titan Mining Holdings Ltd",
           "identifier": "BVI BC  37418",
           "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "WA-45042",
             "merger_name": "Titan Mining \u2013 Global Lithium Resources",
@@ -397,7 +405,9 @@
             "notification_date": "2026-11-05T12:00:00Z",
             "determination_date": "2026-11-30T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,
