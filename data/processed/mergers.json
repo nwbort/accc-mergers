@@ -2740,13 +2740,16 @@
   {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/saipem-spa-subsea7-sa",
     "merger_name": "Saipem S.p.A - Subsea7 S.A.",
-    "status": "Under assessment",
+    "status": "Assessment completed",
     "merger_id": "MN-01072",
     "effective_notification_datetime": "2026-04-27T12:00:00Z",
     "original_notification_datetime": "2026-04-27T12:00:00Z",
     "stage": "Phase 2 - detailed assessment",
     "end_of_determination_period": "2026-12-22T12:00:00Z",
-    "page_modified_datetime": "2026-10-16T16:33:48+11:00",
+    "determination_publication_date": "2026-12-01T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-01T10:13:47+11:00",
     "consultation_response_due_date": "2026-05-04T12:00:00Z",
     "acquirers": [
       {
@@ -2797,12 +2800,34 @@
         "date": "2026-07-02T12:00:00Z",
         "title": "ACCC decided notification is subject to Phase 2 review",
         "display_title": "ACCC decided notification is subject to Phase 2 review",
-        "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Determination%20DRAFT_5.pdf",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Determination%20DRAFT_6.pdf",
         "determination_commission_division": "Decision made by a division of the Commission constituted by a direction issued pursuant to section 19 of the Competition and Consumer Act 2010 (Cth)",
         "determination_table_content": [
           {
             "item": "",
             "details": "Matters the ACCC intends to investigate in Phase 2\n\u2022 The appropriate product dimensions of competition in the supply of SURF services to\ncustomers in Australia, including the degree to which different pipelay methods are\nsubstitutable.\nMatters the ACCC intends to investigate in Phase 2\n\u2022 The geographic and technical conditions relevant to Australian SURF projects and how\nthese affect the selection of pipelaying vessels and SURF service providers.\n\u2022 The likely effect of the removal of a key provider on competition in the supply of SURF\nservices in Australia.\n\u2022 The likely extent to which remaining SURF service suppliers would meaningfully\nconstrain the merged entity in relation to tenders in Australia, taking into account their\ncurrent and prospective capability and geographic areas of operation.\n\u2022 The extent to which operators of Australian offshore projects could credibly threaten\nto bypass the merged firm, either by self-supplying some or all SURF services and/or\nsponsoring new entry or expansion.\n\u2022 The likelihood of timely and sufficient new entry, and consequent participation in\nAustralian SURF project tenders, if the Acquisition proceeds."
+          }
+        ],
+        "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Determination DRAFT_6.pdf",
+        "status": "live",
+        "previous_versions": [
+          {
+            "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Determination DRAFT_3.pdf",
+            "title": "Saipem - Subsea7 - Determination DRAFT_3",
+            "superseded_on": "2026-10-27",
+            "sha256": "4521f0e9ee82f233cebdb7b06d4de2b45da1ca57f49409c7b7485988783dc097",
+            "identical": true,
+            "retired": true
+          },
+          {
+            "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Determination%20DRAFT_5.pdf",
+            "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Determination DRAFT_5.pdf",
+            "title": "ACCC decided notification is subject to Phase 2 review",
+            "date": "2026-07-02T12:00:00Z",
+            "superseded_on": "2026-11-30",
+            "sha256": "4521f0e9ee82f233cebdb7b06d4de2b45da1ca57f49409c7b7485988783dc097",
+            "identical": true,
+            "retired": true
           }
         ],
         "phase2_notice_matters_to_investigate": [
@@ -2824,26 +2849,14 @@
           }
         ],
         "phase2_notice_commission_division": "Decision made by a division of the Commission constituted by a direction issued pursuant to section 19 of the Competition and Consumer Act 2010 (Cth)",
-        "phase2_notice_division_checked": true,
-        "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Determination DRAFT_5.pdf",
-        "status": "live",
-        "previous_versions": [
-          {
-            "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Determination DRAFT_3.pdf",
-            "title": "Saipem - Subsea7 - Determination DRAFT_3",
-            "superseded_on": "2026-10-27",
-            "sha256": "4521f0e9ee82f233cebdb7b06d4de2b45da1ca57f49409c7b7485988783dc097",
-            "identical": true,
-            "retired": true
-          }
-        ]
+        "phase2_notice_division_checked": true
       },
       {
         "date": "2026-08-10T12:00:00Z",
         "title": "Summary of Notice of Competition Concerns",
         "display_title": "Summary of Notice of Competition Concerns",
-        "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Summary%20of%20Notice%20of%20Competition%20Concerns_2.pdf",
-        "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Summary of Notice of Competition Concerns_2.pdf",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Summary%20of%20Notice%20of%20Competition%20Concerns_3.pdf",
+        "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Summary of Notice of Competition Concerns_3.pdf",
         "status": "live",
         "previous_versions": [
           {
@@ -2855,9 +2868,11 @@
             "retired": true
           },
           {
-            "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Summary of Notice of Competition Concerns_1.pdf",
-            "title": "Saipem - Subsea7 - Summary of Notice of Competition Concerns_1",
-            "superseded_on": "2026-10-27",
+            "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Summary%20of%20Notice%20of%20Competition%20Concerns_2.pdf",
+            "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Summary of Notice of Competition Concerns_2.pdf",
+            "title": "Summary of Notice of Competition Concerns",
+            "date": "2026-08-10T12:00:00Z",
+            "superseded_on": "2026-11-30",
             "sha256": "882a58a86c0bfb708f526da1376b31afde8fb1e2acbe08252b6f1e0734aa18bd",
             "identical": true,
             "retired": true
@@ -2873,6 +2888,31 @@
         "date": "2026-10-16T12:00:00Z",
         "title": "Timeline extended by 15 business days \u2013 following request by parties",
         "display_title": "Timeline extended by 15 business days \u2013 following request by parties"
+      },
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Saipem - Subsea7 - Phase 2 Determination",
+        "display_title": "Phase 2 - detailed assessment determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Determination%20-%201%20December%202026.pdf",
+        "determination_commission_division": "Determination made by a division of the Commission constituted by a direction issued pursuant to section 19 of the Act",
+        "determination_table_content": [
+          {
+            "item": "Determination",
+            "details": "1. On 27 April 2026, Saipem S.p.A. (Saipem) and Subsea7 S.A. (Subsea7) lodged a notification with the Australian Competition and Consumer Commission (ACCC) in respect of Saipem\u2019s proposed merger with Subsea7 (the Acquisition). 2. When an acquisition is notified in accordance with the Competition and Consumer Act 2010 (Cth) (the Act), the ACCC may determine that a notified acquisition may be put into effect or must not be put into effect. A determination that an acquisition may be put into effect may include conditions. 3. On 2 July 2026, the ACCC decided the Acquisition would be subject to a Phase 2 review and subsequently released a Notice of Competition Concerns on 10 August 2026 in accordance with section 51ABZK of the Act. 4. The ACCC has determined under subsection 51ABZE(1) of the Act that the Acquisition may be put into effect. Applications for review 5. A notifying party, or other person who has been allowed to do so by the Australian Competition Tribunal, may apply for review if they are dissatisfied with the determination. Pursuant to section 100C of the Act, applications for review of the determination are to be made to the Australian Competition Tribunal before the end of 14 calendar days after the statement of reasons was included on the ACCC\u2019s acquisitions register. To confirm whether there has been any application for review, please contact the Australian Competition Tribunal."
+          }
+        ],
+        "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Determination - 1 December 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Phase 2"
+      },
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Saipem - Subsea7 - Summary of reasons",
+        "display_title": "Saipem - Subsea7 - Summary of reasons",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Saipem%20-%20Subsea7%20-%20Summary%20of%20Reasons%20-%201%20December%202026.pdf",
+        "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Summary of Reasons - 1 December 2026.pdf",
+        "status": "live"
       }
     ],
     "is_waiver": false
@@ -9743,7 +9783,7 @@
         "is_questionnaire_event": true,
         "url": "https://www.accc.gov.au/system/files/moderated_files/Endeavour%20Group%20-%20retail%20liquor%20site%20in%20Forster%2C%20NSW%20-%20Questionnaire.docx",
         "url_gh": "/mergers/MN-10042/Endeavour Group - retail liquor site in Forster, NSW - Questionnaire.pdf",
-        "status": "live"
+        "status": "removed"
       },
       {
         "date": "2026-11-20T12:00:00Z",
@@ -22325,7 +22365,7 @@
         "is_questionnaire_event": true,
         "url": "https://www.accc.gov.au/system/files/moderated_files/Repurpose%20It%20%E2%80%93%20Delta%20Skipz%20%20-%20Questionnaire_0.docx",
         "url_gh": "/mergers/MN-40047/Repurpose It \u2013 Delta Skipz - Questionnaire_0.pdf",
-        "status": "live"
+        "status": "removed"
       },
       {
         "date": "2026-11-23T12:00:00Z",
@@ -32225,7 +32265,7 @@
         "is_questionnaire_event": true,
         "url": "https://www.accc.gov.au/system/files/moderated_files/TDR%20Capital%20-%20OCU%20Group%20-%20Questionnaire.docx",
         "url_gh": "/mergers/MN-65044/TDR Capital - OCU Group - Questionnaire.pdf",
-        "status": "live"
+        "status": "removed"
       },
       {
         "date": "2026-11-20T12:00:00Z",
