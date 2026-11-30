@@ -1,5 +1,8 @@
 import ReactMarkdown from 'react-markdown';
+import ConfettiBurst from './ConfettiBurst';
 import MaterialShape from './MaterialShape';
+import ShapeConfetti from './ShapeConfetti';
+import { outcomeShape, shapeClipPath } from '../utils/materialShapes';
 import { sheetTone } from '../constants/mergedTones';
 import { useCountUp, useEntrance, useRailFill } from '../hooks/useEntrance';
 import { formatDateMedium } from '../utils/dates';
@@ -496,7 +499,7 @@ const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red
 // with no reveal copy keeps the right option on screen as well, or a wrong
 // guess would never learn it.
 
-function Quiz({ card, year, answered, onAnswer }) {
+function Quiz({ card, year, answered, onAnswer, fresh }) {
   const picked = answered;
   const done = picked != null;
   const rightKeys = rightAnswers(card);
@@ -559,12 +562,21 @@ function Quiz({ card, year, answered, onAnswer }) {
               card.body?.length || card.weekdays || card.coda ? 'mb-2' : ''
             }`}
           >
-            <MaterialShape
-              status={correct ? 'Approved' : 'Not approved'}
-              size={32}
-              decorative
-              className={correct ? right.badge : ''}
-            />
+            {/* Only for an answer given just now: a reveal restored from an
+                earlier visit doesn't celebrate (or sulk) again. */}
+            <span
+              className={`relative inline-grid ${
+                fresh && !correct ? 'animate-m3-wobble motion-reduce:animate-none' : ''
+              }`}
+            >
+              <MaterialShape
+                status={correct ? 'Approved' : 'Not approved'}
+                size={32}
+                decorative
+                className={correct ? right.badge : ''}
+              />
+              {fresh && correct && <ConfettiBurst />}
+            </span>
             {correct ? 'Correct' : 'Not quite'}
           </p>
           <Body card={card} />
@@ -577,7 +589,50 @@ function Quiz({ card, year, answered, onAnswer }) {
   );
 }
 
-export default function MergedCard({ card, year, answer, onAnswer, slot, after }) {
+// The opening and closing cards are the deck's covers, so they wear the
+// banner's and the link card's confetti. Kept to the corners and the right
+// edge, where the big heading isn't; the smaller pieces stay off phones.
+const COVER_CONFETTI = {
+  opening: [
+    { shape: 'sunny', colour: 'mint', right: -9, top: -14, size: 112, drift: 10 },
+    { shape: 'cookie4', colour: 'amber', right: -7, top: 80, size: 88, turn: 18, drift: 11, delay: -3 },
+    { shape: 'gem', colour: 'cyan', right: 14, top: 4, size: 44, turn: 10, drift: 8, delay: -1, phone: false },
+    { shape: 'cookie12', colour: 'accent', right: 14, top: 84, size: 56, drift: 9, delay: -5, phone: false },
+    { shape: 'cookie4', colour: 'red', right: 3, top: 42, size: 26, turn: 10, drift: 8, delay: -2, phone: false },
+    { shape: 'clover4', colour: 'sage', right: 92, top: 88, size: 54, turn: 30, drift: 12, delay: -6 },
+  ],
+  closing: [
+    { shape: 'cookie12', colour: 'accent', right: -5, top: -6, size: 104, drift: 10 },
+    { shape: 'sunny', colour: 'mint', right: 88, top: -10, size: 70, drift: 11, delay: -4 },
+    { shape: 'pentagon', colour: 'amber', right: -5, top: 86, size: 72, turn: 12, drift: 9, delay: -2 },
+    { shape: 'gem', colour: 'cyan', right: 14, top: 8, size: 38, turn: 8, drift: 8, delay: -6, phone: false },
+    { shape: 'cookie6', colour: 'sage', right: 92, top: 86, size: 56, drift: 12, delay: -1 },
+  ],
+};
+
+/**
+ * An outcome card's own shape, big and faint in the corner, turning very
+ * slowly: the shape is the outcome's (the cleared seal, the refused cookie),
+ * so it says what the card is about rather than decorating it.
+ */
+function Watermark({ glyph }) {
+  const size = 260;
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-16 -top-16 opacity-[0.09]"
+      style={{ width: size, height: size }}
+    >
+      <span
+        className="block h-full w-full animate-m3-turn bg-current motion-reduce:animate-none"
+        style={{ clipPath: shapeClipPath(outcomeShape(glyph), size) }}
+      />
+    </span>
+  );
+}
+
+export default function MergedCard({ card, year, answer, onAnswer, fresh, slot, after }) {
+  const confetti = COVER_CONFETTI[card.kind];
   return (
     <section
       data-card
@@ -592,14 +647,16 @@ export default function MergedCard({ card, year, answer, onAnswer, slot, after }
       className="flex min-h-[calc(100svh-4rem)] snap-start flex-col items-center justify-center px-4 pb-24 pt-14 sm:px-6"
     >
       <article
-        className={`mx-auto w-full min-w-0 max-w-2xl rounded-m3-xl p-6 sm:p-10 ${sheetTone(card.tone)}`}
+        className={`group relative mx-auto w-full min-w-0 max-w-2xl overflow-hidden rounded-m3-xl p-6 sm:p-10 ${sheetTone(card.tone)}`}
       >
-        <div className="animate-m3-rise motion-reduce:animate-none">
+        {confetti && <ShapeConfetti pieces={confetti} />}
+        {card.glyph && <Watermark glyph={card.glyph} />}
+        <div className="relative animate-m3-rise motion-reduce:animate-none">
           <Eyebrow card={card} />
           <Stat card={card} />
 
           {card.kind === 'quiz' ? (
-            <Quiz card={card} year={year} answered={answer} onAnswer={onAnswer} />
+            <Quiz card={card} year={year} answered={answer} onAnswer={onAnswer} fresh={fresh} />
           ) : (
             <>
               {card.heading && card.kind !== 'personal' && (

@@ -2,12 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { FaArrowDown, FaArrowLeft, FaArrowUp, FaRedo } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
+import ConfettiBurst from '../components/ConfettiBurst';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 import MergedCard, { DeckLink } from '../components/MergedCard';
 import { rightAnswers } from '../utils/quizAnswers';
 import SEO from '../components/SEO';
 import ShareButton from '../components/ShareButton';
+import { useEntrance } from '../hooks/useEntrance';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTracking } from '../context/TrackingContext';
 import { mergedFetch } from '../utils/pageData';
@@ -186,10 +188,17 @@ function usableAnswers(stored, cards) {
 }
 
 function ScoreTile({ label, score, total, line }) {
+  // A perfect score pops its confetti once the tile is in view, not when the
+  // last answer lands fourteen cards up the page.
+  const [ref, entered] = useEntrance();
   if (!total) return null;
   return (
     <div className="mb-4">
-      <div className="inline-flex min-w-0 flex-col rounded-m3-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-5 py-3.5">
+      <div
+        ref={ref}
+        className="relative inline-flex min-w-0 flex-col rounded-m3-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-5 py-3.5"
+      >
+        {entered && score === total && <ConfettiBurst scale={1.8} />}
         <span className="text-xs font-semibold uppercase tracking-wide opacity-80">{label}</span>
         <span
           role="img"
@@ -342,7 +351,12 @@ export default function Merged() {
     [quizzes, picked],
   );
 
+  // The question answered in this visit, most recently: its reveal is the
+  // one that celebrates. Restored answers just show.
+  const [fresh, setFresh] = useState(null);
+
   const answer = (id, key) => {
+    setFresh(id);
     const next = { ...answers, [id]: key };
     setAnswers(next);
     writeAnswers(next);
@@ -454,6 +468,7 @@ export default function Merged() {
             year={data.year}
             answer={picked[card.id]}
             onAnswer={(key) => answer(card.id, key)}
+            fresh={fresh === card.id}
             slot={
               card.kind === 'personal' ? (
                 <YourYear card={card} />
@@ -517,9 +532,13 @@ export default function Merged() {
           <FaArrowUp aria-hidden="true" />
         </button>
         <span
+          // Keyed on the score, so each point remounts it and it bumps.
+          key={score}
           role="img"
           aria-label={`Score: ${score} of ${total}`}
-          className="grid h-10 place-items-center rounded-full bg-m3-primary-container px-4 text-sm font-bold tabular-nums text-m3-on-primary-container"
+          className={`grid h-10 place-items-center rounded-full bg-m3-primary-container px-4 text-sm font-bold tabular-nums text-m3-on-primary-container ${
+            score > 0 ? 'animate-m3-bump motion-reduce:animate-none' : ''
+          }`}
         >
           {`${score} / ${total}`}
         </span>

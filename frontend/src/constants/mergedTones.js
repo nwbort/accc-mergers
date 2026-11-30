@@ -83,3 +83,17 @@ export const GLYPH_ICONS = {
   Appeal: FaGavel,
   Refiled: FaRedo,
 };
+
+/**
+ * The confetti's colours (components/ShapeConfetti, the quiz's burst): tones
+ * the deck already uses, as scripts/generate/merged_og.py's CONFETTI, so the
+ * page, the dashboard banner and the link card are one palette.
+ */
+export const CONFETTI = {
+  mint: '#aff0d5',
+  cyan: '#b9f2fd',
+  sage: '#cee9db',
+  accent: '#10b981',
+  amber: '#fbbf24',
+  red: '#b91c1c',
+};

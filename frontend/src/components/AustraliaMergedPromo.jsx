@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { Link } from 'react-router';
 import { FaArrowRight, FaXmark } from 'react-icons/fa6';
-import { shapeClipPath } from '../utils/materialShapes';
+import ShapeConfetti from './ShapeConfetti';
 import { FEATURE_EVENTS, pingFeatureEvent } from '../utils/trackEvent';
 
 /**
@@ -18,65 +18,26 @@ import { FEATURE_EVENTS, pingFeatureEvent } from '../utils/trackEvent';
  * plus `eyebrow` and `cta`, so PromoStack renders it through a campaign's
  * `component` and handles the dismissal as for any other.
  *
- * The scatter is a fixed list and every size is in pixels, because
- * `clip-path: path()` is: the card is prerendered into the homepage and has
- * to draw the same on the server as in the browser.
+ * The scatter is drawn by ShapeConfetti, shared with the deck's own opening
+ * and closing cards.
  */
 
-// Tones the deck already uses, as merged_og.py's CONFETTI.
-const CONFETTI = {
-  mint: '#aff0d5',
-  cyan: '#b9f2fd',
-  sage: '#cee9db',
-  accent: '#10b981',
-  amber: '#fbbf24',
-  red: '#b91c1c',
-};
-
-// [shape, colour, right %, top %, size px, turn deg, drift seconds, delay s,
-//  hiddenOnPhone]. Positioned from the right edge, where the text isn't.
+// Positioned from the right edge, where the text isn't.
 const PIECES = [
-  ['sunny', 'mint', 6, 2, 128, 0, 9, 0, false],
-  ['cookie4', 'amber', -3, 52, 104, 18, 11, -3, false],
-  ['gem', 'cyan', 22, 50, 70, 10, 8, -1, true],
-  ['cookie12', 'accent', 11, 72, 82, 0, 10, -5, false],
-  ['clover4', 'sage', 31, 6, 50, 30, 12, -2, true],
-  ['pentagon', 'mint', -1, 6, 52, 12, 9, -6, false],
-  ['cookie6', 'cyan', 30, 74, 40, 0, 7, -4, true],
+  { shape: 'sunny', colour: 'mint', right: 6, top: 2, size: 128, drift: 9 },
+  { shape: 'cookie4', colour: 'amber', right: -3, top: 52, size: 104, turn: 18, drift: 11, delay: -3 },
+  { shape: 'gem', colour: 'cyan', right: 22, top: 50, size: 70, turn: 10, drift: 8, delay: -1, phone: false },
+  { shape: 'cookie12', colour: 'accent', right: 11, top: 72, size: 82, drift: 10, delay: -5 },
+  { shape: 'clover4', colour: 'sage', right: 31, top: 6, size: 50, turn: 30, drift: 12, delay: -2, phone: false },
+  { shape: 'pentagon', colour: 'mint', right: -1, top: 6, size: 52, turn: 12, drift: 9, delay: -6 },
+  { shape: 'cookie6', colour: 'cyan', right: 30, top: 74, size: 40, drift: 7, delay: -4, phone: false },
   // One red piece, and a small one: the year was hundreds of clearances
   // against a handful of refusals.
-  ['cookie4', 'red', 25, 30, 34, 10, 8, -2, true],
-  ['gem', 'amber', 2, -10, 40, 8, 10, -7, false],
+  { shape: 'cookie4', colour: 'red', right: 25, top: 30, size: 34, turn: 10, drift: 8, delay: -2, phone: false },
+  { shape: 'gem', colour: 'amber', right: 2, top: -10, size: 40, turn: 8, drift: 10, delay: -7 },
   // Peeking in at the far corner, as the link card's top-left piece does.
-  ['sunny', 'accent', 96, 80, 60, 0, 12, -8, false],
+  { shape: 'sunny', colour: 'accent', right: 96, top: 80, size: 60, drift: 12, delay: -8 },
 ];
-
-function Piece({ shape, colour, right, top, size, turn, drift, delay, hiddenOnPhone }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute ${hiddenOnPhone ? 'hidden sm:block' : ''}`}
-      style={{ right: `${right}%`, top: `${top}%`, width: size, height: size }}
-    >
-      {/* Drift on the outer span, the hover spin on the inner one, so the two
-          transforms don't overwrite each other. */}
-      <span
-        className="block h-full w-full animate-m3-drift motion-reduce:animate-none"
-        style={{ animationDuration: `${drift}s`, animationDelay: `${delay}s` }}
-      >
-        <span
-          className="block h-full w-full rotate-[var(--turn)] transition-transform duration-700 ease-m3-spring group-hover:rotate-[var(--spin)] group-hover:scale-110 motion-reduce:transition-none"
-          style={{
-            backgroundColor: CONFETTI[colour],
-            clipPath: shapeClipPath(shape, size),
-            '--turn': `${turn}deg`,
-            '--spin': `${turn + 45}deg`,
-          }}
-        />
-      </span>
-    </span>
-  );
-}
 
 export default function AustraliaMergedPromo({ to, title, eyebrow, description, cta, onDismiss }) {
   const dismiss = useCallback(() => {
@@ -90,12 +51,7 @@ export default function AustraliaMergedPromo({ to, title, eyebrow, description, 
 
   return (
     <div className="group relative overflow-hidden rounded-3xl bg-primary shadow-card transition-shadow duration-200 hover:shadow-card-hover">
-      {PIECES.map(([shape, colour, right, top, size, turn, drift, delay, hiddenOnPhone], i) => (
-        <Piece
-          key={i}
-          {...{ shape, colour, right, top, size, turn, drift, delay, hiddenOnPhone }}
-        />
-      ))}
+      <ShapeConfetti pieces={PIECES} />
       <Link
         to={to}
         onClick={clickThrough}
