@@ -44,7 +44,12 @@ TONES = {
     "contested": "#4338ca",  # indigo-700
     "live": "#335145",  # the site's primary
     "on-hold": "#4b5563",  # gray-600, the materially incomplete badge
+    "refiled": "#b45309",  # amber-700, the Refiled badge
 }
+
+#: The headline a refile's arrival carries (``post_bluesky.REFILED_HEADLINE``;
+#: not imported, since post_bluesky imports this module).
+_REFILED_HEADLINE = "Refiled with the ACCC"
 
 #: Bold and regular faces, first hit wins. Liberation and DejaVu are on every
 #: Ubuntu runner and most dev machines; the last entries cover macOS.
@@ -77,6 +82,10 @@ def tone_for(key: str, headline: str) -> str:
         return "ceased"
     if kind == "incomplete":
         return "on-hold"
+    # A refile is still the "notified" milestone, told apart by its headline,
+    # and wears the amber of the site's Refiled badge.
+    if kind == "notified" and headline == _REFILED_HEADLINE:
+        return "refiled"
     # "recommenced" falls through to "live": the matter is under assessment
     # again, in the same colour as any other live matter.
     # A remedy offer wears phase 2's amber: it answers the ACCC's concerns,

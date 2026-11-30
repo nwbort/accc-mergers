@@ -16,6 +16,14 @@ from scripts.linkedin.webhook import main, payload
 URL = "https://hook.eu1.make.com/secret-token"
 
 
+
+@pytest.fixture(autouse=True)
+def _nothing_held(monkeypatch):
+    """The refile hold reads the real register; these tests hold nothing
+    (test_refile_hold.py covers the hold)."""
+    monkeypatch.setattr(webhook, "refile_held", lambda matters: set())
+    monkeypatch.setattr(share_links, "refile_held", lambda matters: set())
+
 def matter(merger_id="MN-01016", **overrides):
     record = {
         "merger_id": merger_id,

@@ -13,7 +13,7 @@ post; and the commentary in LinkedIn's "little" format (``scripts.linkedin.text`
 for Make's LinkedIn module, which passes its text to LinkedIn unchanged, where
 an unescaped ``(`` can truncate a post.
 
-It runs in ``linkedin-share-links.yml`` beside ``share_links``, after the
+It runs in ``post-milestones.yml`` beside ``share_links``, after the
 pipeline, with ``--wait-for-deploy``: a milestone goes out only once
 mergers.fyi serves its matter's detail file as checked out here, so a link
 LinkedIn does scrape gets this run's card rather than last week's.
@@ -54,6 +54,7 @@ from scripts.atproto.post_bluesky import (
     save_state,
 )
 from scripts.atproto.records import load_matters
+from scripts.atproto.refile_hold import held as refile_held
 from scripts.linkedin import config
 from scripts.linkedin.share_links import _matter_id, page_link, share_text, wait_for_deploy
 from scripts.linkedin.text import post_text, preview
@@ -165,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.sample:
         return send_sample(matters, by_id)
     state = load_state(config.POST_STATE_PATH)
-    due = pending(matters, state)
+    due = pending(matters, state, refile_held(matters))
 
     if args.dry_run:
         print(f"{len(due)} milestone(s) due:")

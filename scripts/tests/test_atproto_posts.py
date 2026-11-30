@@ -29,6 +29,13 @@ from scripts.atproto.post_bluesky import (
 )
 
 
+
+@pytest.fixture(autouse=True)
+def _nothing_held(monkeypatch):
+    """The refile hold reads the real register; these tests hold nothing
+    (test_refile_hold.py covers the hold)."""
+    monkeypatch.setattr(post_bluesky, "refile_held", lambda matters: set())
+
 def matter(merger_id="MN-01016", **overrides):
     record = {
         "merger_id": merger_id,

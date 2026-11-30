@@ -23,7 +23,7 @@ from last time.
 That makes timing matter: a link LinkedIn scrapes before the deploy lands
 gets the old card (or, for a new matter, the home page, since the matter's
 data file doesn't exist yet), and keeps it for a week. So it runs from its own
-workflow after the pipeline (``linkedin-share-links.yml``), with
+workflow after the pipeline (``post-milestones.yml``), with
 ``--wait-for-deploy``: a link is only sent once
 mergers.fyi serves the very detail file checked out for its matter.
 One that hasn't appeared by the deadline is left unsent and unrecorded, and
@@ -63,6 +63,7 @@ from scripts.atproto.post_bluesky import (
 )
 from scripts.atproto import config as atproto_config
 from scripts.atproto.records import load_matters
+from scripts.atproto.refile_hold import held as refile_held
 from scripts.linkedin import config
 from scripts.linkedin.text import hashtag_templates, preview, summary_text
 
@@ -79,6 +80,8 @@ LINK_SPACING_SECONDS = 30
 def share_text(milestone: Milestone) -> str:
     """The post as a person would type it, with the matter link to unfurl."""
     parts = [f"{milestone.headline}: {milestone.title}"]
+    if milestone.note:
+        parts.append(milestone.note)
     summary = summary_text(milestone)
     if summary:
         parts.append(summary)
@@ -205,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
 
     matters = load_matters()
     state = load_state(config.POST_STATE_PATH)
-    due = pending(matters, state)
+    due = pending(matters, state, refile_held(matters))
 
     if args.dry_run:
         print(f"{len(due)} milestone(s) due:")
