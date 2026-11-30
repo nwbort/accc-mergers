@@ -82,7 +82,7 @@ same webhook, from `send-weekly-email.yml` after a production send only —
 never a test send or dry run. `text.py` holds the post's
 wording, including LinkedIn's "little" text-format escaping, which Make's
 LinkedIn module needs. Those links unfurl with a generic card
-for the matter's latest milestone — 16 committed PNGs in `frontend/public/og/`,
+for the matter's latest milestone — 17 committed PNGs in `frontend/public/og/`,
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
 `og_card` for the Pages Function, prerenderer and SPA to read. The same module
 draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,

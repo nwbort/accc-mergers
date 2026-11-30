@@ -79,7 +79,10 @@ def tone_for(key: str, headline: str) -> str:
         return "on-hold"
     # "recommenced" falls through to "live": the matter is under assessment
     # again, in the same colour as any other live matter.
-    if kind == "phase-2":
+    # A remedy offer wears phase 2's amber: it answers the ACCC's concerns,
+    # the same escalation a referral marks. Its key's kind is numbered
+    # (remedy-offer-1); the generic card's is bare.
+    if kind == "phase-2" or kind.startswith("remedy-offer"):
         return "phase-2"
     if kind in ("tribunal", "judicial-review"):
         return "contested"

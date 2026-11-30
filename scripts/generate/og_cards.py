@@ -58,6 +58,7 @@ CARDS: tuple[tuple[str, str], ...] = (
     ("public-benefit-determined", "Cleared with conditions by the ACCC on public benefit grounds"),
     ("public-benefit-determined", "Not approved by the ACCC after public benefit review"),
     ("ceased", "Assessment ceased"),
+    ("remedy-offer", "Remedy offered to the ACCC"),
     ("tribunal", "Under review in the Competition Tribunal"),
     ("judicial-review", "Under judicial review in the Federal Court"),
 )
