@@ -66,6 +66,33 @@ def test_every_outcome_headline_has_a_card():
     assert "Cleared with conditions by the ACCC on public benefit grounds" in headlines
 
 
+def test_every_milestone_headline_has_a_card():
+    # A headline with no card leaves the page on the shared image, as every
+    # matter with a remedy offer did when that milestone was first posted.
+    offered = matter(
+        effective_notification_datetime="2026-08-15T12:00:00Z",
+        events=[{"date": "2026-10-01T12:00:00Z", "title": "Remedy offer - Asahi - Warehouse"}],
+    )
+    headlines = {headline for _, headline in CARDS}
+    for record in (matter(), decided(), offered):
+        for m in post_bluesky.milestones(record):
+            assert m.headline in headlines, m.headline
+
+
+def test_a_remedy_offer_after_filing_shows_its_card():
+    offered = matter(
+        events=[{"date": "2026-10-01T12:00:00Z", "title": "Remedy offer - Asahi - Warehouse"}],
+    )
+    assert current_card(offered) == "remedy-offered-to-the-accc.png"
+
+
+def test_a_remedy_offer_is_drawn_in_the_referral_amber():
+    from scripts.atproto.card_image import tone_for
+
+    assert tone_for("_:remedy-offer:_", "Remedy offered to the ACCC") == "phase-2"
+    assert tone_for("MN-01016:remedy-offer-2:2026-10-01", "Remedy offered to the ACCC") == "phase-2"
+
+
 def test_an_open_matter_shows_the_notified_card():
     assert current_card(matter()) == "notified-to-the-accc.png"
 
