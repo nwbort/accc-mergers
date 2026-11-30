@@ -684,9 +684,10 @@ def test_the_switch_is_what_decides(register, questionnaires, monkeypatch):
     assert merged.generate(register, questionnaires, year=YEAR, today=AS_AT)["live"] is True
 
 
-def test_the_switch_is_off_so_nothing_is_published_by_accident():
-    """The deck goes live by a deliberate edit, not by a merge."""
-    assert merged.LIVE is False, (
-        "set LIVE back to False, or if this is the launch, drop 'Coming soon.' "
-        "from STATIC_PAGE_META['/merged'] and update this test"
-    )
+def test_the_deck_is_published():
+    """The deck went live by a deliberate edit; withdrawing it is another.
+
+    Setting LIVE back to False means restoring "Coming soon." to
+    STATIC_PAGE_META['/merged'] and dropping AUSTRALIA_MERGED_PROMO too.
+    """
+    assert merged.LIVE is True

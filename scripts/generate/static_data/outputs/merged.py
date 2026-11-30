@@ -54,13 +54,11 @@ YEAR = 2026
 #: /data/merged.json. Not generating them is the only version of "not shown"
 #: that holds.
 #:
-#: To publish: set this True and push. The pipeline regenerates on its next
-#: run and the deck appears. Two other lines are waiting for that same moment
-#: and nothing points at them, so they are named here:
-#:   - STATIC_PAGE_META['/merged'] in frontend/src/utils/pageMeta.js still
-#:     says "Coming soon." in its description.
-#:   - PROMO in frontend/src/constants/promo.js has no banner for it.
-LIVE = False
+#: Publishing it also took the "Coming soon." off STATIC_PAGE_META['/merged']
+#: in frontend/src/utils/pageMeta.js and added AUSTRALIA_MERGED_PROMO to
+#: frontend/src/constants/promo.js; set this back to False and undo those two
+#: to withdraw it.
+LIVE = True
 
 #: What the page shows until then. Written here with the rest of the copy, and
 #: drawn by the deck's own card component, so the teaser is a card of the deck
