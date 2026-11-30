@@ -66,6 +66,24 @@ MN-01016 · Phase 1 - initial assessment · 5 Sep 2026
 The link to the matter page is the post's **article card**, with the generic
 card image for the matter's latest milestone (see the share links below).
 
+A re-filed notification is posted as **"Refiled with the ACCC"**, with a line
+naming the earlier matter after the headline and its own card
+(`refiled-with-the-accc.png`), and its arrival is held while the
+related-mergers review is open — the same rule and the same window as Bluesky,
+see [atproto.md](atproto.md#refiles):
+
+```
+Refiled with the ACCC: Salesforce – Qualified
+
+Filed after the ACCC refused a notification waiver for the deal (WA-35003).
+
+Salesforce, Inc (Salesforce) proposes to acquire all of the outstanding …
+
+MN-85007 · Phase 1 - initial assessment · 19 Feb 2026
+
+#accc
+```
+
 Make's LinkedIn module passes the post's text to LinkedIn unchanged, and
 LinkedIn reads it in its
 ["little" text format](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format),
@@ -144,12 +162,12 @@ Scenarios map these keys by name, so add new keys rather than renaming existing 
    arrives**, and switch it on.
 6. Add the repo secrets **`LINKEDIN_WEBHOOK_URL`** and, if the webhook has
    one, **`LINKEDIN_WEBHOOK_API_KEY`**. The next
-   `linkedin-share-links.yml` run (after the pipeline, or dispatched by hand)
+   `post-milestones.yml` run (after the pipeline, or dispatched by hand)
    posts whatever is new.
 
 ### How it behaves
 
-- It runs in `linkedin-share-links.yml` with `--wait-for-deploy 900`, like the
+- It runs in `post-milestones.yml` with `--wait-for-deploy 900`, like the
   share links. A milestone goes out only once mergers.fyi serves its matter's
   detail file. If LinkedIn scrapes the link, it gets this run's card.
 - It shares `linkedin_posts.json`, so it continues from the milestones the
@@ -242,7 +260,7 @@ own post box with the post already written. Nothing goes out until you press
   than reusing last week's. If a preview still looks stale, LinkedIn's
   [Post Inspector](https://www.linkedin.com/post-inspector/) forces a rescrape.
 - That cache is also why the links wait for the deploy. They're sent by their
-  own workflow, `linkedin-share-links.yml`, which runs when `pipeline.yml`
+  own workflow, `post-milestones.yml`, which runs when `pipeline.yml`
   finishes on `main`. It sends a matter's link only once mergers.fyi serves the
   exact detail file on `main` (`--wait-for-deploy 900`). Sent any earlier,
   LinkedIn would scrape the old card, or the home page for a matter not yet

@@ -63,7 +63,7 @@ jobs:
       - name: Draw quarterly report PDFs and link cards
         run: python -m scripts.generate.quarterly_pdf
 
-      # No "[skip ci]", unlike linkedin-share-links.yml: these files are
+      # No "[skip ci]", unlike post-milestones.yml: these files are
       # deployed, and Cloudflare Pages skips building a commit that carries it.
       # The push is made with GITHUB_TOKEN, so it does not start the pipeline
       # (or this workflow) again.

@@ -14,6 +14,13 @@ from scripts.linkedin import config, share_links
 from scripts.linkedin.share_links import main, share_text, share_url
 
 
+
+@pytest.fixture(autouse=True)
+def _nothing_held(monkeypatch):
+    """The refile hold reads the real register; these tests hold nothing
+    (test_refile_hold.py covers the hold)."""
+    monkeypatch.setattr(share_links, "refile_held", lambda matters: set())
+
 def matter(merger_id="MN-01016", **overrides):
     record = {
         "merger_id": merger_id,

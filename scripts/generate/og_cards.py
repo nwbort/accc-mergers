@@ -45,6 +45,7 @@ ASSET_DIR = Path(__file__).parent / "og_assets"
 #: used) gets no card, and its page keeps the shared image.
 CARDS: tuple[tuple[str, str], ...] = (
     ("notified", "Notified to the ACCC"),
+    ("notified", "Refiled with the ACCC"),
     ("incomplete", "Notification materially incomplete"),
     ("recommenced", "Assessment recommenced"),
     ("phase-2", "Referred to Phase 2"),

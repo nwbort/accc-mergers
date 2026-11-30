@@ -34,9 +34,15 @@ people rather than to files:
   matters into a feed. Whatever happens next is what gets posted.
 * Before posting, the account's own recent posts are read back, and a
   milestone already among them is recorded rather than posted again. The state
-  file only reaches ``main`` if the pipeline's commit does, and a run that
-  loses its commit to a rebase conflict has already posted - the fresh run it
-  triggers would otherwise post the same thing a second time.
+  file only reaches ``main`` if the workflow's commit does, and a run that
+  loses its commit to a rebase conflict has already posted - the next run
+  would otherwise post the same thing a second time.
+
+A notification that re-files an earlier matter is announced as one
+(:data:`REFILED_HEADLINE`), and its arrival is held while that is still being
+settled (``refile_hold``). That is why this runs from ``post-milestones.yml``
+after the pipeline rather than in it: the related-mergers review it waits for
+only exists once the pipeline has committed.
 
 Usage:
     python -m scripts.atproto.post_bluesky [--dry-run] [--max-posts N]
@@ -57,6 +63,7 @@ from scripts.atproto.card_image import render_card
 from scripts.atproto.client import XrpcError
 from scripts.atproto.connect import open_client
 from scripts.atproto.records import load_matters
+from scripts.atproto.refile_hold import held as refile_held
 
 STATE_VERSION = 1
 
@@ -142,6 +149,31 @@ REMEDY_WITH_FILING_DAYS = 3
 _REMEDY_OFFER = re.compile(r"\bremedy offer\b")
 
 
+#: A notification's arrival, when it is a matter filed again: a waiver the
+#: ACCC refused re-filed as a notification, a suspended assessment re-filed,
+#: or an application resubmitted (``related_mergers.json``). Still the
+#: ``notified`` milestone - one arrival per matter - with its own headline
+#: (and so its own link card, ``og_cards.CARDS``) and a line saying what it
+#: was filed as before (:data:`_REFILE_NOTES`).
+NOTIFIED_HEADLINE = "Notified to the ACCC"
+REFILED_HEADLINE = "Refiled with the ACCC"
+
+#: The line a refile's post carries, keyed by the detail file's
+#: ``related_merger.relationship`` on the re-filed side
+#: (``loaders.BACKWARD_REFILE_RELATIONSHIPS``). ``{id}`` is the earlier
+#: matter. The wording follows the detail page's own labels for each.
+_REFILE_NOTES = {
+    "refiled_from": "Filed after the ACCC refused a notification waiver for the deal ({id}).",
+    "suspended_refiled_from": "Filed again after the ACCC's earlier assessment ({id}) was suspended.",
+    "resubmitted_from": "An earlier application for the deal was filed as {id}.",
+}
+
+#: Headlines that announce the same milestone, for recognising a post
+#: already made (``already_posted``): a matter recorded as a refile after
+#: its arrival went out announced it as plainly notified.
+_HEADLINE_ALIASES = {REFILED_HEADLINE: (NOTIFIED_HEADLINE,)}
+
+
 @dataclass(frozen=True)
 class Milestone:
     """One thing that happened, and the post it becomes."""
@@ -153,6 +185,9 @@ class Milestone:
     detail: str
     url: str
     summary: str
+    #: A short line of context between the headline and the detail (a
+    #: refile's earlier matter), or empty.
+    note: str = ""
 
 
 def milestones(matter: dict) -> list[Milestone]:
@@ -165,7 +200,8 @@ def milestones(matter: dict) -> list[Milestone]:
     found: list[Milestone] = []
 
     def add(
-        kind: str, date: str | None, headline: str, detail: str, *, undated: bool = False
+        kind: str, date: str | None, headline: str, detail: str, *,
+        undated: bool = False, note: str = "",
     ) -> None:
         if not date and not undated:
             return
@@ -178,6 +214,7 @@ def milestones(matter: dict) -> list[Milestone]:
                 detail=detail,
                 url=url,
                 summary=summary,
+                note=note,
             )
         )
 
@@ -187,11 +224,13 @@ def milestones(matter: dict) -> list[Milestone]:
     # it would announce as news something that was already over when it
     # became visible, seconds before the determination post says so.
     if not is_waiver:
+        refile_note = _refile_note(matter)
         add(
             "notified",
             notified,
-            "Notified to the ACCC",
+            REFILED_HEADLINE if refile_note else NOTIFIED_HEADLINE,
             _detail(merger_id, matter.get("stage"), notified),
+            note=refile_note,
         )
 
     # The ACCC holding a notification materially incomplete (s 51ABZ). Only
@@ -333,7 +372,8 @@ def post_text(milestone: Milestone) -> str:
     all - it is the post's card (see ``post_record``).
     """
     tags = hashtag_line()
-    tail = f"\n\n{milestone.detail}" + (f"\n\n{tags}" if tags else "")
+    note = f"\n\n{milestone.note}" if milestone.note else ""
+    tail = note + f"\n\n{milestone.detail}" + (f"\n\n{tags}" if tags else "")
     budget = MAX_POST_CHARS - len(tail) - len(milestone.headline) - len(": ")
     title = milestone.title
     if budget < 1:
@@ -508,15 +548,17 @@ def already_posted(milestone: Milestone, recent: list[dict]) -> str | None:
     A post is matched on its card's link (the matter) and the headline its
     text opens with (the kind of milestone). The headline is compared whole,
     up to the ``: `` before the title, since one headline can be a prefix of
-    another ("Cleared by the ACCC" and "... on public benefit grounds").
+    another ("Cleared by the ACCC" and "... on public benefit grounds"). A
+    refile also matches a post announcing it as plainly notified.
     """
+    headlines = (milestone.headline, *_HEADLINE_ALIASES.get(milestone.headline, ()))
     for post in recent:
         value = post.get("value") or {}
         card = ((value.get("embed") or {}).get("external") or {}).get("uri")
         first_line = (value.get("text") or "").split("\n", 1)[0]
-        if card == milestone.url and (
-            first_line == milestone.headline
-            or first_line.startswith(f"{milestone.headline}: ")
+        if card == milestone.url and any(
+            first_line == headline or first_line.startswith(f"{headline}: ")
+            for headline in headlines
         ):
             return post.get("uri", "")
     return None
@@ -543,7 +585,9 @@ def save_state(state: dict, path: Path | None = None) -> None:
     )
 
 
-def pending(matters: list[dict], state: dict) -> list[Milestone]:
+def pending(
+    matters: list[dict], state: dict, held: set[str] | frozenset[str] = frozenset()
+) -> list[Milestone]:
     """Milestones not yet posted, oldest first so a backlog drains in order.
 
     Each kind of milestone happens at most once per matter, so "already
@@ -551,6 +595,9 @@ def pending(matters: list[dict], state: dict) -> list[Milestone]:
     key as a record of what was posted, but the register revises dates after
     the fact (a determination published on one day and re-dated to the next),
     and matching on it would announce the same decision again each time.
+
+    ``held`` names matters whose arrival must wait while it may yet be a
+    refile (``refile_hold.held``); their other milestones are unaffected.
     """
     posted = state.get("posted", {})
     seen = {_milestone_event(key) for key in posted}
@@ -563,6 +610,7 @@ def pending(matters: list[dict], state: dict) -> list[Milestone]:
     found = [
         m for matter in matters for m in milestones(matter)
         if _milestone_event(m.key) not in seen
+        and not (_kind(m) == "notified" and matter["merger_id"] in held)
         and not (_kind(m) == "recommenced" and not _announced_before(m, notified_on))
     ]
     found.sort(key=lambda m: (m.date, m.key))
@@ -581,7 +629,7 @@ def main(argv: list[str] | None = None) -> int:
 
     matters = load_matters()
     state = load_state()
-    due = pending(matters, state)
+    due = pending(matters, state, refile_held(matters))
 
     if args.dry_run:
         print(f"{len(due)} milestone(s) due:")
@@ -669,6 +717,15 @@ def main(argv: list[str] | None = None) -> int:
     if failures:
         return 1
     return 0
+
+
+def _refile_note(matter: dict) -> str:
+    """The refile line for a matter filed again, or ``""`` for any other."""
+    related = matter.get("related_merger") or {}
+    template = _REFILE_NOTES.get(related.get("relationship"))
+    if not template or not related.get("merger_id"):
+        return ""
+    return template.format(id=related["merger_id"])
 
 
 def _determination_event_date(matter: dict, *, after: str | None = None) -> str | None:

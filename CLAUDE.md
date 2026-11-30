@@ -64,6 +64,15 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
   one filed with the notification). Needs
   `ATPROTO_POST_ENABLED` on top of the credentials, and the first *enabled* run
   seeds rather than posts, so switching it on can't replay the back catalogue.
+  Posted from `post-milestones.yml` after the pipeline, not from the pipeline
+  itself. A re-filed notification (a pair in `related_mergers.json`) arrives
+  as "Refiled with the ACCC", with a line naming the earlier matter and its
+  own amber card; since the pair is only found by the related-mergers detector
+  after the pipeline's commit, the arrival of a matter that detector suggests
+  or that was just merged is held (`scripts/atproto/refile_hold.py`): until
+  the data is regenerated with the pair, or for `REFILE_HOLD_SECONDS`
+  (default 120) of an unreviewed suggestion, after which it goes out plain.
+  Shared by the LinkedIn posters. See [`docs/atproto.md`](docs/atproto.md#refiles).
 
 ### LinkedIn posting (`scripts/linkedin/`)
 
@@ -82,7 +91,7 @@ same webhook, from `send-weekly-email.yml` after a production send only —
 never a test send or dry run. `text.py` holds the post's
 wording, including LinkedIn's "little" text-format escaping, which Make's
 LinkedIn module needs. Those links unfurl with a generic card
-for the matter's latest milestone — 17 committed PNGs in `frontend/public/og/`,
+for the matter's latest milestone — 18 committed PNGs in `frontend/public/og/`,
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
 `og_card` for the Pages Function, prerenderer and SPA to read. The same module
 draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,
@@ -95,7 +104,7 @@ over the opening card's green, with one refused red among the clearances. No
 figures on it, since the card is redrawn by hand and a number baked into a
 shared image goes stale where nobody is looking and one per quarterly report
 (`og/quarterly/26q3.png`, drawn with the PDFs by `quarterly-report.yml`). The links are
-sent by `linkedin-share-links.yml` after the pipeline finishes, once the live
+sent by `post-milestones.yml` after the pipeline finishes, once the live
 site serves that run's data, because LinkedIn caches whatever it scrapes first. See [`docs/linkedin.md`](docs/linkedin.md).
 
 ### Cloudflare Pages Functions (`functions/`)
@@ -948,8 +957,8 @@ exists rather than 404ing into the SPA's `index.html`.
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| `pipeline.yml` | Push to `main`, weekdays 4×/day + Sunday once (Sydney time), `repository_dispatch` (email-triggered), manual | End-to-end scrape → extract → convert DOCX → enrich → generate static files (incl. `feed.xml` and `sitemap.xml`) → publish to the ATmosphere and post to Bluesky → commit; publishes `cli.sqlite`, opens tracking issues when needed (including one per notification with no questionnaire document, `missing-questionnaire`, with an ntfy push; a closed issue is never reopened, which is how a confidential matter is marked as expected; likewise one per decided waiver with no determination document, or whose linked determination failed to download, `missing-waiver-determination`, and its notification twin `missing-determination`), then runs all four detectors. The ATmosphere steps are `continue-on-error` and skip without their credentials — an unreachable PDS must not cost the run its scrape |
-| `linkedin-share-links.yml` | `workflow_run` after `pipeline.yml` completes on `main`, manual | Hand each new milestone to the Make.com webhook (`webhook.py`, `LINKEDIN_WEBHOOK_URL`), or failing that send its LinkedIn share link over ntfy, once Cloudflare Pages serves the matter's data as pushed (`share_links.py --wait-for-deploy`; LinkedIn caches the first scrape for a week), then commit `linkedin_posts.json` with `[skip ci]`. A workflow of its own so the wait doesn't hold the pipeline's concurrency group. Inert without `LINKEDIN_WEBHOOK_URL`, or `LINKEDIN_SHARE_LINKS` and `NTFY_TOPIC` |
+| `pipeline.yml` | Push to `main`, weekdays 4×/day + Sunday once (Sydney time), `repository_dispatch` (email-triggered), manual | End-to-end scrape → extract → convert DOCX → enrich → generate static files (incl. `feed.xml` and `sitemap.xml`) → publish to the ATmosphere → commit; publishes `cli.sqlite`, opens tracking issues when needed (including one per notification with no questionnaire document, `missing-questionnaire`, with an ntfy push; a closed issue is never reopened, which is how a confidential matter is marked as expected; likewise one per decided waiver with no determination document, or whose linked determination failed to download, `missing-waiver-determination`, and its notification twin `missing-determination`), then runs all four detectors. The ATmosphere steps are `continue-on-error` and skip without their credentials — an unreachable PDS must not cost the run its scrape |
+| `post-milestones.yml` | `workflow_run` after `pipeline.yml` completes on `main`, manual | Hold the arrival of any new matter suggested as a refile (`refile_hold.py`, up to `REFILE_HOLD_SECONDS`, watching `main` for the review PR's merge), post new milestones to Bluesky (`post_bluesky.py`), then hand each new milestone to the Make.com webhook (`webhook.py`, `LINKEDIN_WEBHOOK_URL`), or failing that send its LinkedIn share link over ntfy, once Cloudflare Pages serves the matter's data as pushed (`share_links.py --wait-for-deploy`; LinkedIn caches the first scrape for a week), then commit `linkedin_posts.json`, `atproto_posts.json` and `refile_holds.json` with `[skip ci]`. A workflow of its own so the waits don't hold the pipeline's concurrency group. Inert without `LINKEDIN_WEBHOOK_URL`, or `LINKEDIN_SHARE_LINKS` and `NTFY_TOPIC` |
 | `quarterly-report.yml` | Dispatched by `pipeline.yml` when its commit changes `quarterly.json`, push to `main` touching `quarterly.json`, `quarterly_pdf.py`, `og_cards.py`, `card_image.py`, `scripts/requirements.txt` or the workflow, manual | Draw the quarterly report PDFs, and each quarter's link card (`frontend/public/og/quarterly/`), from the committed `quarterly.json` (`python -m scripts.generate.quarterly_pdf`) and commit them if they changed. Its own workflow so typesetting stays out of the pipeline's run and concurrency group. Commits *without* `[skip ci]`, since the PDFs are deployed; the `GITHUB_TOKEN` push doesn't retrigger the pipeline |
 | `android-push.yml` | `workflow_run` after `pipeline.yml` or `scrape-tribunal.yml` completes on `main`, every 3 hours, manual | Push to the Android app, and to browsers that switched notifications on, over Firebase Cloud Messaging topics (`scripts/push/fcm.py`): once Pages serves the checkout's data, compare the live `manifest.json` with the one last seen (kept in the Actions cache, never committed) and message `merger-{id}` / `industry-{stem}` / `list` for each change, or one `all` message past 100. A message only says "check now"; the app's own check decides what's news. Inert without `FCM_SERVICE_ACCOUNT`. See [`docs/android-push.md`](docs/android-push.md) |
 | `publish-cli-sqlite.yml` | Manual | Republish `cli.sqlite` + manifest to the orphan `cli-dist` branch. Regenerates from a fresh checkout (`generate_static_data --cli-bundle republish`), since nothing the bundle is built from is committed as such; publishes at the version main records and warns, rather than fails, if a later-day regeneration differs |

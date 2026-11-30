@@ -1,6 +1,7 @@
-name: LinkedIn share links
+name: Post milestones
 
-# Posts each new milestone to LinkedIn one of two ways (see docs/linkedin.md):
+# Posts each new milestone to Bluesky (scripts/atproto/post_bluesky.py, see
+# docs/atproto.md) and to LinkedIn one of two ways (see docs/linkedin.md):
 #
 # - LINKEDIN_WEBHOOK_URL: hand it to a Make.com scenario that posts it to the
 #   company page (scripts/linkedin/webhook.py).
@@ -9,6 +10,16 @@ name: LinkedIn share links
 #   (scripts/linkedin/share_links.py).
 #
 # The webhook wins when both are set; with neither configured nothing happens.
+#
+# First, a new matter the related-mergers detector suggests is a refile has
+# its arrival held (scripts/atproto/refile_hold.py): REFILE_HOLD_SECONDS
+# (default 120) from when the suggestion was first seen, watching main for the
+# review PR to be merged. Merged in time, or auto-merged by the pipeline, and
+# the arrival is left for the run that merge starts, which posts it as
+# "Refiled with the ACCC" with its own card. Not reviewed in time (or the PR
+# closed unmerged), and it is posted as an ordinary notification. Every other
+# milestone goes out as usual. That review only exists once the pipeline has
+# finished, which is why Bluesky posts from here rather than from the pipeline.
 #
 # A workflow of its own, run after pipeline.yml rather than as a step of it,
 # because it has to wait for the deploy. LinkedIn scrapes a link the moment it
@@ -33,17 +44,17 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: linkedin-share-links
+  group: post-milestones
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  share-links:
+  post:
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -61,7 +72,28 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
 
+      # Waits only when an arrival is due and suggested as a refile; fetches
+      # main itself to see the review land. If it fails, the posters still
+      # run and hold any unseen suggestion rather than post it plainly.
+      - name: Hold arrivals that may be refiles
+        env:
+          REFILE_HOLD_SECONDS: ${{ vars.REFILE_HOLD_SECONDS }}
+        run: python -m scripts.atproto.refile_hold
+
+      # Needs ATPROTO_POST_ENABLED on top of the credentials (see
+      # docs/atproto.md). Can't fail the run: the state commit below must
+      # still happen for whatever did go out.
+      - name: Post new milestones to Bluesky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          ATPROTO_APP_PASSWORD: ${{ secrets.ATPROTO_APP_PASSWORD }}
+          ATPROTO_IDENTIFIER: ${{ vars.ATPROTO_IDENTIFIER }}
+          ATPROTO_POST_ENABLED: ${{ vars.ATPROTO_POST_ENABLED }}
+        run: python -m scripts.atproto.post_bluesky
+
       - name: Post LinkedIn milestones via webhook
+        if: ${{ !cancelled() }}
         env:
           LINKEDIN_WEBHOOK_URL: ${{ secrets.LINKEDIN_WEBHOOK_URL }}
           LINKEDIN_WEBHOOK_API_KEY: ${{ secrets.LINKEDIN_WEBHOOK_API_KEY }}
@@ -85,17 +117,23 @@ jobs:
       # recorded. If this push is lost, they are sent again next time: a
       # duplicate notification (or, through the webhook, a duplicate post),
       # not a missing one.
-      - name: Commit LinkedIn state
+      # Only the state files are staged: the hold step may have written
+      # main's newer related_mergers.json into the working tree, which
+      # --autostash carries over the rebase untouched.
+      - name: Commit posting state
         if: always()
         run: |
-          state=data/processed/linkedin_posts.json
-          if [ -f "$state" ]; then git add "$state"; fi
+          for state in data/processed/linkedin_posts.json \
+                       data/processed/atproto_posts.json \
+                       data/processed/refile_holds.json; do
+            if [ -f "$state" ]; then git add "$state"; fi
+          done
           if git diff --staged --quiet; then
-            echo "No LinkedIn state to commit"
+            echo "No posting state to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "Record LinkedIn milestones sent [skip ci]"
+          git commit -m "Record milestones posted [skip ci]"
           git pull --rebase --autostash origin main
           git push

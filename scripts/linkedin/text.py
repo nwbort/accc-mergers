@@ -66,6 +66,8 @@ def summary_text(milestone: Milestone) -> str:
 def post_text(milestone: Milestone) -> str:
     """The post's commentary, without the link, in little format."""
     parts = [escape(f"{milestone.headline}: {milestone.title}")]
+    if milestone.note:
+        parts.append(escape(milestone.note))
     summary = summary_text(milestone)
     if summary:
         parts.append(escape(summary))
