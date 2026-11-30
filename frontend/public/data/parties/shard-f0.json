@@ -316,6 +316,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "WA-75073",
+            "merger_name": "Respect Group \u2013 Alino Living \u2013 Rumbalara House aged care and Adelene Village retirement village, Wyoming NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-10T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          },
+          {
             "merger_id": "WA-85067",
             "merger_name": "Respect Group \u2013 Clifton Co-op Hospital aged care, support at home care and community housing, Clifton QLD",
             "is_waiver": true,
@@ -367,18 +379,18 @@
         "target": [],
         "other": []
       },
-      "merger_count": 4,
+      "merger_count": 5,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 4,
+      "waiver_count": 5,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 14.0,
-        "median_days": 14.0,
-        "average_business_days": 9.75,
-        "median_business_days": 10.0,
-        "completed_count": 4
+        "average_days": 15.2,
+        "median_days": 15,
+        "average_business_days": 10.6,
+        "median_business_days": 11,
+        "completed_count": 5
       }
     },
     "russell-investment-group-pty-ltd": {
