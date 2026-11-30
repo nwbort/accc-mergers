@@ -1622,6 +1622,38 @@ def get_merger_id_from_file(filepath):
     return match.group(1) if match else None
 
 
+def _questionnaire_reference_dates(mergers_by_id):
+    """``{merger_id: YYYY-MM-DD}`` of each matter's earliest notification date.
+
+    Supplies the year of a questionnaire deadline written without one; the
+    original notification is used where the matter has one, being the earlier.
+    """
+    refs = {}
+    for merger_id, merger in mergers_by_id.items():
+        when = (merger.get('original_notification_datetime')
+                or merger.get('effective_notification_datetime'))
+        if when:
+            refs[merger_id] = when[:10]
+    return refs
+
+
+def _fill_questionnaire_deadlines_from_register(questionnaire_data, mergers_by_id):
+    """Date a questionnaire whose PDF gave no readable deadline from the register.
+
+    Only for a matter with a single questionnaire: the register states one
+    consultation deadline, and with several questionnaires there is no telling
+    which it belongs to. Such an entry is marked ``deadline_source: "register"``.
+    """
+    for matter_id, q_data in questionnaire_data.items():
+        if (q_data.get('error') or q_data.get('deadline_iso')
+                or q_data.get('all_questionnaires')):
+            continue
+        due = (mergers_by_id.get(matter_id) or {}).get('consultation_response_due_date')
+        if due:
+            q_data['deadline_iso'] = due[:10]
+            q_data['deadline_source'] = 'register'
+
+
 def enrich_with_questionnaire_data(mergers_data):
     """
     Enrich merger data with consultation deadlines from questionnaire PDFs.
@@ -1643,14 +1675,18 @@ def enrich_with_questionnaire_data(mergers_data):
         # re-opened for the content-detection fallback.
         q_cache, q_neg_cache = _build_q_caches(_Q_CACHE_PATH)
         q_dup_shas: dict = {}
+        mergers_by_id = {m['merger_id']: m for m in mergers_data if 'merger_id' in m}
         questionnaire_data = process_all_questionnaires(
             MATTERS_DIR, cache=q_cache, neg_cache=q_neg_cache,
             dup_shas=q_dup_shas,
+            reference_dates=_questionnaire_reference_dates(mergers_by_id),
         )
 
         if not questionnaire_data:
             print("No questionnaire data found.", file=sys.stderr)
             return mergers_data
+
+        _fill_questionnaire_deadlines_from_register(questionnaire_data, mergers_by_id)
 
         print(f"Found {len(questionnaire_data)} questionnaires", file=sys.stderr)
 
@@ -1666,9 +1702,6 @@ def enrich_with_questionnaire_data(mergers_data):
         with open('data/processed/questionnaire_data.json', 'w', encoding='utf-8') as f:
             json.dump(payload, f, indent=2, sort_keys=True)
         print("Wrote data/processed/questionnaire_data.json", file=sys.stderr)
-
-        # Create a mapping of merger_id to merger data for quick lookups
-        mergers_by_id = {m['merger_id']: m for m in mergers_data if 'merger_id' in m}
 
         # Update mergers with questionnaire data where consultation date is missing
         updates_made = 0

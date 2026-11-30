@@ -85,3 +85,45 @@ def test_alias_to_a_sha_no_longer_cached_is_ignored(tmp_path):
 
     assert cache == {}
     assert neg == set()
+
+
+def test_yearless_deadline_is_dated_from_the_reference(tmp_path, monkeypatch):
+    matters = _matter(tmp_path, {"Q - questionnaire.pdf": b"q"})
+    monkeypatch.setattr(pq, "parse_questionnaire_pdf",
+                        lambda path: {"deadline": "4 December", "deadline_iso": None,
+                                      "questions": []})
+    results = pq.process_all_questionnaires(
+        str(matters), cache={}, neg_cache=set(),
+        reference_dates={"MN-1": "2026-11-26"},
+    )
+    assert results["MN-1"]["deadline_iso"] == "2026-12-04"
+
+
+def test_cached_parse_without_a_deadline_is_redone(tmp_path, monkeypatch):
+    matters = _matter(tmp_path, {"Q - questionnaire.pdf": b"q"})
+    sha = pq._file_sha256(matters / "MN-1" / "Q - questionnaire.pdf")
+    stale = {"deadline": None, "deadline_iso": None, "questions": [], "_sha256": sha}
+    parsed = _fake_parse(monkeypatch)
+    results = pq.process_all_questionnaires(
+        str(matters), cache={sha: stale}, neg_cache=set(),
+    )
+    assert len(parsed) == 1
+    assert results["MN-1"]["deadline_iso"] == "2026-05-01"
+
+
+def test_register_deadline_fills_a_lone_questionnaire_only():
+    from scripts.extract_mergers import _fill_questionnaire_deadlines_from_register
+    q = {
+        "MN-1": {"deadline": None, "deadline_iso": None},
+        "MN-2": {"deadline": None, "deadline_iso": None,
+                 "all_questionnaires": [{}, {}]},
+        "MN-3": {"deadline": "1 May 2026", "deadline_iso": "2026-05-01"},
+    }
+    due = {"consultation_response_due_date": "2026-12-04T12:00:00Z"}
+    _fill_questionnaire_deadlines_from_register(
+        q, {"MN-1": due, "MN-2": due, "MN-3": due})
+    assert q["MN-1"]["deadline_iso"] == "2026-12-04"
+    assert q["MN-1"]["deadline_source"] == "register"
+    assert q["MN-2"]["deadline_iso"] is None
+    assert q["MN-3"]["deadline_iso"] == "2026-05-01"
+    assert "deadline_source" not in q["MN-3"]
