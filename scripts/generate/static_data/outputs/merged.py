@@ -983,8 +983,8 @@ def _party_reveal(leaders: list[dict], runner_up: dict | None) -> str:
     """The busiest-party reveal, which has to cope with a dead heat.
 
     A tie is a real result rather than a flaw in the question, so every
-    leader counts as right and the line says so, instead of naming one
-    winner and calling the other "second" on the same count.
+    leader counts as right (the page marks it so), and the line names them
+    together instead of calling one "second" on the same count.
     """
     count = leaders[0]["count"]
     if len(leaders) == 1:
@@ -993,8 +993,7 @@ def _party_reveal(leaders: list[dict], runner_up: dict | None) -> str:
             text += f" {runner_up['name']} was second with {runner_up['count']}."
         return text
     names = _join([r["name"] for r in leaders])
-    either = "Either" if len(leaders) == 2 else "Any of them"
-    text = f"**A dead heat: {names}, {count} matters each.** {either} counts as right."
+    text = f"**A dead heat: {names}, {count} matters each.**"
     if runner_up:
         text += f" Next was {runner_up['name']}, with {runner_up['count']}."
     return text
