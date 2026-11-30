@@ -1,10 +1,10 @@
 {
-  "total_mergers": 344,
+  "total_mergers": 345,
   "total_waivers": 568,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 304,
-    "Under assessment": 35,
+    "Under assessment": 36,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -71,11 +71,11 @@
       "count": 66
     },
     {
-      "name": "Software Publishing",
-      "count": 51
+      "name": "Pubs, Taverns and Bars",
+      "count": 52
     },
     {
-      "name": "Pubs, Taverns and Bars",
+      "name": "Software Publishing",
       "count": 51
     },
     {
@@ -83,19 +83,29 @@
       "count": 34
     },
     {
+      "name": "Cafes and Restaurants",
+      "count": 33
+    },
+    {
       "name": "Accommodation",
       "count": 32
     },
     {
-      "name": "Cafes and Restaurants",
-      "count": 32
-    },
-    {
-      "name": "Engineering Design and Engineering Consulting Services",
+      "name": "Liquor Retailing",
       "count": 31
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-90048",
+      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-11-27T12:00:00Z",
+      "page_modified_datetime": "2026-11-30T14:26:24+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-75071",
       "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
@@ -203,16 +213,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-11-20T12:00:00Z",
       "page_modified_datetime": "2026-11-23T12:19:44+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-10042",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Forster, NSW",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-20T12:00:00Z",
-      "page_modified_datetime": "2026-11-23T10:59:32+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

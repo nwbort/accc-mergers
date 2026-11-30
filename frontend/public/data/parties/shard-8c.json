@@ -99,6 +99,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "MN-90048",
+            "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-27T12:00:00Z",
+            "determination_date": null
+          },
+          {
             "merger_id": "WA-70053",
             "merger_name": "Australian Venue Co \u2013 Assets of Central Hotel, Beaconsfield VIC",
             "is_waiver": true,
@@ -342,11 +354,11 @@
         "target": [],
         "other": []
       },
-      "merger_count": 20,
-      "phase_1_count": 5,
+      "merger_count": 21,
+      "phase_1_count": 6,
       "phase_2_count": 0,
       "waiver_count": 15,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": {
         "average_days": 24.6,
         "median_days": 25,
