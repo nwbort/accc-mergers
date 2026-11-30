@@ -20,7 +20,8 @@ import { formatMedian } from '../utils/formatMedian';
  * datasets and force Chart.js through a full update for nothing.
  */
 function TurnaroundTrendChart({ monthly: fullSeries }) {
-  // This month and the twelve before it.
+  // This month and the twelve full months before it. The series is contiguous
+  // through the month it was generated in, so it needs no anchor or fill.
   const monthly = trailingMonths(fullSeries);
   // The series runs from the first notification ever filed, but notifying was
   // optional until 1 January 2026 — the months before it carry a handful of
@@ -36,7 +37,9 @@ function TurnaroundTrendChart({ monthly: fullSeries }) {
       waivers: monthly.waivers[i],
       caseload: monthly.open_caseload[i],
     }))
-    .filter(row => row.label >= firstMonth);
+    // A month the series has no entry for (the generator writes every month,
+    // so only a hand-made payload) has nothing to draw and is left out.
+    .filter(row => row.label >= firstMonth && row.notifications && row.waivers);
 
   const data = {
     labels: rows.map(row => formatMonthLabel(row.label)),

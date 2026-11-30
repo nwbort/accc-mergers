@@ -364,28 +364,42 @@ export const formatMonthLabel = (yyyymm) => {
 export const TRAILING_MONTHS = 13;
 
 /**
- * Cut a generated monthly block down to its trailing `count` months.
+ * Cut a generated monthly block down to the trailing `count` calendar months.
  *
  * The block is `{labels: ['YYYY-MM', …], <series>: [...], …}` with labels in
  * ascending order and every series aligned index-for-index with them. The
- * window ends at the block's own latest month, which the generator writes as
- * the month it ran in (a partial month), so it is "this month" as far as the
- * data goes — anchoring on the data rather than the clock keeps a stale
- * payload from drawing an empty chart. The window is counted in calendar
- * months, not entries, so a series with gaps (a month with nothing filed has
- * no label) never reaches further back than `count` months. Arrays not
- * aligned with the labels, and every other key, are passed through untouched.
+ * window is whole months — the `count - 1` full months before the last one,
+ * plus the last one, which is the month in progress — so on 2 December 2026
+ * it runs from December 2025 to December 2026.
+ *
+ * It ends at `end` (a 'YYYY-MM' key, normally the month of the data's as_at)
+ * or, without one, the block's own latest month. Anchoring on the data rather
+ * than the clock keeps a stale payload from drawing an empty chart; passing
+ * `end` matters for a series that only has a label when something happened,
+ * which would otherwise end at its last busy month.
+ *
+ * The window never starts before the block's first month: a series with less
+ * history than that is shown from its start, not padded out in front.
+ *
+ * Every month in the window gets a slot. One the block has no label for takes
+ * `fill` in every aligned series (pass 0 for counts), so the axis never skips
+ * a quiet month. Arrays not aligned with the labels, and every other key, are
+ * passed through untouched.
  */
-export const trailingMonths = (block, count = TRAILING_MONTHS) => {
+export const trailingMonths = (block, { count = TRAILING_MONTHS, end, fill = null } = {}) => {
   const labels = block?.labels;
   if (!Array.isArray(labels) || labels.length === 0) return block;
-  const [year, month] = labels[labels.length - 1].split('-').map(Number);
-  const first = year * 12 + (month - 1) - (count - 1);
-  const firstKey = `${Math.floor(first / 12)}-${String((first % 12) + 1).padStart(2, '0')}`;
-  const start = labels.findIndex((label) => label >= firstKey);
-  if (start <= 0) return block;
-  return Object.fromEntries(Object.entries(block).map(([key, value]) => [
-    key,
-    Array.isArray(value) && value.length === labels.length ? value.slice(start) : value,
-  ]));
+  const last = end && end > labels[labels.length - 1] ? end : labels[labels.length - 1];
+  const [year, month] = last.split('-').map(Number);
+  const lastIndex = year * 12 + (month - 1);
+  const window = Array.from({ length: count }, (_, i) => {
+    const m = lastIndex - (count - 1) + i;
+    return `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`;
+  }).filter((label) => label >= labels[0]);
+  const position = new Map(labels.map((label, i) => [label, i]));
+  return Object.fromEntries(Object.entries(block).map(([key, value]) => {
+    if (key === 'labels') return [key, window];
+    if (!Array.isArray(value) || value.length !== labels.length) return [key, value];
+    return [key, window.map((label) => (position.has(label) ? value[position.get(label)] : fill))];
+  }));
 };

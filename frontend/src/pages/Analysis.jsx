@@ -103,8 +103,11 @@ function Analysis() {
   if (!data) return null;
 
   const { phase1_duration, waiver_duration, industry_phase1_duration } = data;
-  // Both monthly charts show this month and the twelve before it.
-  const monthly_volume = trailingMonths(data.monthly_volume);
+  // Both monthly charts show this month and the twelve full months before it.
+  // The volume series has no label for a month with nothing filed, so it is
+  // anchored on the data's as-at month and its quiet months filled with zero.
+  const asAtMonth = (data.open_caseload?.as_at ?? data.current_status?.as_at)?.slice(0, 7);
+  const monthly_volume = trailingMonths(data.monthly_volume, { end: asAtMonth, fill: 0 });
   const phase1Stats = calendarDays ? phase1_duration.calendar_stats : phase1_duration.stats;
   const waiverStats = calendarDays ? waiver_duration.calendar_stats : waiver_duration.stats;
 
@@ -202,7 +205,7 @@ function Analysis() {
   // --- Open caseload (stock, not flow) ---
   // Guarded on presence: analysis.json is fetched from the deployed site, so a
   // build can be serving a payload generated before this series existed.
-  const caseload = trailingMonths(data.open_caseload);
+  const caseload = trailingMonths(data.open_caseload, { end: asAtMonth });
   const hasCaseload = Boolean(caseload?.labels?.length);
 
   let caseloadData = null;
