@@ -3,6 +3,7 @@ import MaterialShape from './MaterialShape';
 import { sheetTone } from '../constants/mergedTones';
 import { useCountUp, useEntrance, useRailFill } from '../hooks/useEntrance';
 import { formatDateMedium } from '../utils/dates';
+import { rightAnswers } from '../utils/quizAnswers';
 
 /**
  * One card of the Australia Merged deck.
@@ -206,34 +207,42 @@ function Timeline({ entries }) {
  * paired with an `sr-only` table, the same pairing the site's real charts use
  * (docs/accessibility.md).
  *
- * Each bar is `{key, label, value, row, fill}`: `row` is how the table names
- * it, `fill` the class it wears where it isn't the ordinary one.
+ * Each bar is `{key, label, value, extra, row, fill}`: `row` is how the table
+ * names it, `fill` the class it wears where it isn't the ordinary one, and
+ * `extra` an estimate stacked on top of the count in a paler shade of the
+ * same colour — part of the bar's height, never part of its number.
  */
 function Bars({ bars, caption, unit, height = 'h-44' }) {
   const [ref, entered] = useEntrance();
   if (!bars?.length) return null;
-  const peak = Math.max(...bars.map((bar) => bar.value));
+  const peak = Math.max(...bars.map((bar) => bar.value + (bar.extra || 0)));
+  const grown = (value) =>
+    // Drawn at nothing until the chart is in view, so the CSS transition has
+    // somewhere to grow from. `entered` is true from the first render
+    // wherever the animation won't run, so the bars are never left flat. A
+    // real but tiny value keeps a sliver rather than vanishing — the exact
+    // count is in the table, which is where the precision lives.
+    entered && value > 0 ? `max(2px, ${(value / peak) * 100}%)` : '0%';
+  const grow = 'transition-[height] duration-700 ease-m3-spring motion-reduce:transition-none';
   return (
     <>
       <div ref={ref} className={`my-4 flex items-end gap-1 ${height}`} aria-hidden="true">
         {bars.map((bar) => (
           <div key={bar.key} className="flex h-full min-w-0 flex-1 flex-col justify-end gap-1.5">
-            <div
-              className={`rounded-t-m3-xs transition-[height] duration-700 ease-m3-spring motion-reduce:transition-none ${bar.fill || 'bg-m3-primary'}`}
-              style={{
-                // Drawn at nothing until the chart is in view, so the CSS
-                // transition has somewhere to grow from. `entered` is true from
-                // the first render wherever the animation won't run, so the
-                // bars are never left flat. A real but tiny value keeps a
-                // sliver rather than vanishing — the exact count is in the
-                // table, which is where the precision lives.
-                height: entered
-                  ? bar.value > 0
-                    ? `max(2px, ${(bar.value / peak) * 100}%)`
-                    : '0%'
-                  : '0%',
-              }}
-            />
+            {/* The stack's own column, so the label below keeps its height. */}
+            <div className="flex min-h-0 flex-1 flex-col justify-end">
+              {bar.extra > 0 && (
+                <div
+                  data-part="estimate"
+                  className={`rounded-t-m3-xs bg-m3-primary/35 ${grow}`}
+                  style={{ height: grown(bar.extra) }}
+                />
+              )}
+              <div
+                className={`${bar.extra > 0 ? '' : 'rounded-t-m3-xs'} ${grow} ${bar.fill || 'bg-m3-primary'}`}
+                style={{ height: grown(bar.value) }}
+              />
+            </div>
             <div className="text-center text-[0.6875rem] font-semibold opacity-70">{bar.label}</div>
           </div>
         ))}
@@ -274,11 +283,19 @@ function Months({ months, year }) {
         key: month.month,
         label: month.label,
         value: month.count,
+        // Waivers filed but not yet decided, estimated: shaded on top of the
+        // solid count, so the latest months don't read as a slump that is
+        // only the ACCC's in-tray.
+        extra: month.estimated || 0,
         row: `${month.name} ${year}`,
-        cell: month.partial ? `${month.count} (month incomplete)` : month.count,
+        cell:
+          `${month.count}` +
+          (month.estimated ? `, plus about ${month.estimated} waivers not yet decided` : '') +
+          (month.partial ? ' (month incomplete)' : ''),
         // Hatched, not just short: the month is still running, and a short
-        // bar would read as a collapse in filings.
-        fill: month.partial ? PARTIAL_FILL : undefined,
+        // bar would read as a collapse in filings. A month with an estimate
+        // on top has already said that, solid and shaded, so it stays solid.
+        fill: month.partial && !month.estimated ? PARTIAL_FILL : undefined,
       }))}
     />
   );
@@ -482,11 +499,12 @@ const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red
 function Quiz({ card, year, answered, onAnswer }) {
   const picked = answered;
   const done = picked != null;
-  const correct = done && picked === card.answer;
+  const rightKeys = rightAnswers(card);
+  const correct = done && rightKeys.includes(picked);
   const right = ANSWER_FILLS[card.answer_fill] || ANSWER_FILLS.default;
   const keepAnswer = !card.body?.length && !card.coda;
   const options = done
-    ? card.options.filter((o) => o.key === picked || (keepAnswer && o.key === card.answer))
+    ? card.options.filter((o) => o.key === picked || (keepAnswer && rightKeys.includes(o.key)))
     : card.options;
   return (
     <>
@@ -498,7 +516,7 @@ function Quiz({ card, year, answered, onAnswer }) {
       </h2>
       <div className="flex flex-col gap-2">
         {options.map((option) => {
-          const isAnswer = option.key === card.answer;
+          const isAnswer = rightKeys.includes(option.key);
           const isPick = option.key === picked;
           const state = !done
             ? 'bg-m3-secondary-container text-m3-on-secondary-container hover:brightness-[0.97]'

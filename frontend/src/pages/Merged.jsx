@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 import MergedCard, { DeckLink } from '../components/MergedCard';
+import { rightAnswers } from '../utils/quizAnswers';
 import SEO from '../components/SEO';
 import ShareButton from '../components/ShareButton';
 import { useFetchData } from '../hooks/useFetchData';
@@ -337,7 +338,7 @@ export default function Merged() {
   // from. Scoring and the count both read this rather than the raw store.
   const picked = useMemo(() => usableAnswers(answers, cards), [answers, cards]);
   const score = useMemo(
-    () => quizzes.filter((card) => picked[card.id] === card.answer).length,
+    () => quizzes.filter((card) => rightAnswers(card).includes(picked[card.id])).length,
     [quizzes, picked],
   );
 

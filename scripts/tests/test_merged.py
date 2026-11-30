@@ -691,3 +691,86 @@ def test_the_deck_is_published():
     STATIC_PAGE_META['/merged'] and dropping AUSTRALIA_MERGED_PROMO too.
     """
     assert merged.LIVE is True
+
+
+# --------------------------------------------------------------------------
+# dead heats and the waiver nowcast
+# --------------------------------------------------------------------------
+
+def _party(party_id, name):
+    return {"name": name, "party_page": {"id": party_id, "name": name}}
+
+
+def _with_parties(register, tallies):
+    """``register`` plus matters filed by each party, ``{(id, name): count}``."""
+    extra = []
+    n = 100
+    for (party_id, name), count in tallies.items():
+        for _ in range(count):
+            n += 1
+            extra.append(_matter(
+                f"MN-{n:05d}", f"{name} – Target {n}", filed="2026-07-06",
+                decided="2026-08-03", determination=merger_status.APPROVED,
+                acquirers=[_party(party_id, name)],
+            ))
+    return register + extra
+
+
+def test_a_dead_heat_for_busiest_party_accepts_every_leader(register, questionnaires):
+    tallies = {
+        ("coles", "Coles Group"): 3,
+        ("avc", "Australian Venue Co"): 3,
+        ("eqt", "EQT"): 2,
+        ("genesis", "Genesis Capital"): 1,
+        ("vets", "Vets Central"): 1,
+    }
+    payload = merged.generate(_with_parties(register, tallies), questionnaires,
+                              year=YEAR, today=AS_AT, live=True)
+    quiz = card(payload, "quiz-parties")
+
+    assert sorted(quiz["answers"]) == ["avc", "coles"]
+    assert quiz["answer"] in quiz["answers"]
+    # Both leaders offered, with two wrong answers beside them.
+    keys = [o["key"] for o in quiz["options"]]
+    assert {"coles", "avc"} <= set(keys) and len(keys) == 4
+    # The reveal says it was a tie, and never calls a leader "second".
+    body = quiz["body"][0]
+    assert "dead heat" in body and "3 matters each" in body
+    assert "second" not in body
+    assert "Next was EQT, with 2." in body
+    # Neither right answer is the free first option.
+    assert keys[0] not in quiz["answers"]
+
+
+def test_an_outright_winner_keeps_the_old_reveal(register, questionnaires):
+    tallies = {
+        ("coles", "Coles Group"): 4,
+        ("avc", "Australian Venue Co"): 3,
+        ("eqt", "EQT"): 2,
+        ("genesis", "Genesis Capital"): 1,
+    }
+    payload = merged.generate(_with_parties(register, tallies), questionnaires,
+                              year=YEAR, today=AS_AT, live=True)
+    quiz = card(payload, "quiz-parties")
+    assert quiz["answers"] == ["coles"]
+    assert quiz["body"] == ["**Coles Group: 4 matters.** Australian Venue Co was second with 3."]
+
+
+def test_every_quiz_names_its_right_answers(payload):
+    for quiz in (c for c in payload["cards"] if c["kind"] == "quiz"):
+        keys = {o["key"] for o in quiz["options"]}
+        assert quiz["answers"] and set(quiz["answers"]) <= keys, quiz["id"]
+        assert quiz["answer"] == quiz["answers"][0], quiz["id"]
+
+
+def test_each_month_carries_the_undecided_waiver_estimate(register, questionnaires, monkeypatch):
+    monkeypatch.setattr(merged, "pending_waivers_estimate",
+                        lambda mergers, as_at: {"2026-11": 12, "2026-10": 2, "2025-11": 99})
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
+    months = {m["label"]: m for m in payload["facts"]["volume"]["months"]}
+    assert months["Nov"]["estimated"] == 12
+    assert months["Oct"]["estimated"] == 2
+    assert months["Jan"]["estimated"] == 0
+    # Shaded on the chart, never added into a count the copy quotes.
+    assert months["Nov"]["count"] == 0
+    assert card(payload, "months")["months"] == payload["facts"]["volume"]["months"]

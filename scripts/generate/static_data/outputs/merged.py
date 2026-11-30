@@ -39,6 +39,7 @@ from scripts.generate.static_data.business_days import (
     is_business_day,
 )
 from scripts.generate.static_data.outputs import extensions as extensions_out
+from scripts.generate.static_data.outputs.analysis import pending_waivers_estimate
 from scripts.merger_filters import filter_notifications, filter_waivers
 
 # The year the deck covers. A 2027 edition changes this line and nothing else.
@@ -191,7 +192,7 @@ def _ref(merger: dict) -> dict:
 # facts
 # --------------------------------------------------------------------------
 
-def _volume(filed_this_year: list, notifications: list, waivers: list,
+def _volume(filed_this_year: list, notifications: list, waivers: list, all_matters: list,
             year: int, as_at: dt.date) -> dict:
     """How many matters arrived, how often, and on which days."""
     days = [_date(_filed(m)) for m in filed_this_year]
@@ -208,6 +209,13 @@ def _volume(filed_this_year: list, notifications: list, waivers: list,
         default=None,
     )
 
+    # Waivers reach the register only once decided, so the last month or two
+    # read low. The /analysis monthly-volume chart tops them up with a nowcast
+    # of the waivers already filed but still undecided; this is the same
+    # figure, stacked on the same bars, so the deck's shape of the year does
+    # not show a collapse in November that is only the ACCC's in-tray.
+    pending = pending_waivers_estimate(all_matters, as_at)
+
     months = []
     for index, label in enumerate(MONTH_LABELS, start=1):
         month_days = [d for d in days if d and d.month == index]
@@ -218,6 +226,9 @@ def _volume(filed_this_year: list, notifications: list, waivers: list,
             "label": label,
             "name": dt.date(year, index, 1).strftime("%B"),
             "count": len(month_days),
+            # Estimated waivers filed this month and not yet decided: drawn
+            # shaded above the count, never added into it or quoted.
+            "estimated": pending.get(f"{year}-{index:02d}", 0),
             # The month the cut-off falls in is still running, so its bar is
             # short for a reason the reader needs told.
             "partial": index == as_at.month and as_at.year == year,
@@ -572,8 +583,16 @@ def _parties(filed_this_year: list) -> dict:
                     continue
                 seen[key].add(m.get("merger_id"))
                 counts[(key, name)] += 1
-    top = [{"id": key, "name": name, "count": n} for (key, name), n in counts.most_common(4)]
-    return {"total": len(counts), "top": top}
+    # Ranked by count, then by name, so a tie anywhere in the list is broken
+    # the same way on every run rather than by which matter was read first.
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0][1].casefold(), item[0][0]))
+    rows = [{"id": key, "name": name, "count": n} for (key, name), n in ranked]
+    # Everyone level on the top count is a leader. They all stay in the list,
+    # however many there are, with at least two others behind them for the
+    # quiz to offer as wrong answers.
+    leaders = [r for r in rows if rows and r["count"] == rows[0]["count"]]
+    top = rows[:max(4, len(leaders) + 2)]
+    return {"total": len(counts), "top": top, "leaders": [r["id"] for r in leaders]}
 
 
 def _industries(filed_this_year: list) -> dict:
@@ -717,7 +736,7 @@ def build_facts(mergers: list, questionnaire_data: dict | None,
     waivers = filter_waivers(filed_this_year)
 
     return {
-        "volume": _volume(filed_this_year, notifications, waivers, year, as_at),
+        "volume": _volume(filed_this_year, notifications, waivers, mergers, year, as_at),
         "durations": _durations(notifications, waivers, mergers, year),
         "outcomes": _outcomes(waivers, mergers, year),
         "phase_2": _phase_2(mergers, year),
@@ -894,7 +913,7 @@ def _gap_phrase(business_days: int) -> str:
     return "months later"
 
 
-def _shuffled(options: list[dict], salt: str, answer: str | None = None) -> list[dict]:
+def _shuffled(options: list[dict], salt: str, answer: str | list[str] | None = None) -> list[dict]:
     """A quiz's options, scrambled the same way on every run.
 
     The options arrive ranked, which puts the answer first every time. Sorted
@@ -911,7 +930,13 @@ def _shuffled(options: list[dict], salt: str, answer: str | None = None) -> list
         options,
         key=lambda o: hashlib.sha256(f"{salt}:{o['key']}".encode()).hexdigest(),
     )
-    if answer is not None and len(out) > 1 and out[0]["key"] == answer:
+    right = {answer} if isinstance(answer, str) else set(answer or ())
+    # With more than one right answer, rotate past all of them: the point is
+    # that the first option is not a free point. If every option is right
+    # there is nothing to rotate to, so leave it.
+    for _ in range(len(out)):
+        if out[0]["key"] not in right:
+            break
         out = out[1:] + out[:1]
     return out
 
@@ -954,6 +979,27 @@ def _runner_up(run: dict) -> str:
     return f"{text}, before the parties withdrew"
 
 
+def _party_reveal(leaders: list[dict], runner_up: dict | None) -> str:
+    """The busiest-party reveal, which has to cope with a dead heat.
+
+    A tie is a real result rather than a flaw in the question, so every
+    leader counts as right and the line says so, instead of naming one
+    winner and calling the other "second" on the same count.
+    """
+    count = leaders[0]["count"]
+    if len(leaders) == 1:
+        text = f"**{leaders[0]['name']}: {count} matters.**"
+        if runner_up:
+            text += f" {runner_up['name']} was second with {runner_up['count']}."
+        return text
+    names = _join([r["name"] for r in leaders])
+    either = "Either" if len(leaders) == 2 else "Any of them"
+    text = f"**A dead heat: {names}, {count} matters each.** {either} counts as right."
+    if runner_up:
+        text += f" Next was {runner_up['name']}, with {runner_up['count']}."
+    return text
+
+
 def _join(items: list[str]) -> str:
     """"a, b and c" — a list as a sentence reads it.
 
@@ -983,7 +1029,10 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
     longest = d["longest_concluded"]
     slowest = longest[0] if longest else None
     top_party = parties["top"][0] if parties["top"] else None
-    runner_up = parties["top"][1] if len(parties["top"]) > 1 else None
+    leaders = [r for r in parties["top"] if r["id"] in set(parties.get("leaders") or [])]
+    runner_up = (
+        parties["top"][len(leaders)] if len(parties["top"]) > len(leaders) else None
+    )
     first_refile = refiles["first"]
 
     cards = [{
@@ -1426,16 +1475,11 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "options": _shuffled(
                 [{"key": r["id"], "label": r["name"]} for r in parties["top"]],
                 "quiz-parties",
-                top_party["id"],
+                [r["id"] for r in leaders],
             ),
             "answer": top_party["id"],
-            "body": [
-                f"**{top_party['name']}: {top_party['count']} matters.**"
-                + (
-                    f" {runner_up['name']} was second with {runner_up['count']}."
-                    if runner_up else ""
-                ),
-            ],
+            "answers": [r["id"] for r in leaders],
+            "body": [_party_reveal(leaders, runner_up)],
         })
 
     if inds["top"]:
@@ -1536,7 +1580,7 @@ def _question_options(answer: int) -> list[dict]:
 def _quiz(cards: list[dict]) -> list[dict]:
     """The quiz cards in order, as the page's score needs them."""
     return [
-        {"id": c["id"], "question": c["question"], "answer": c["answer"]}
+        {"id": c["id"], "question": c["question"], "answer": c["answer"], "answers": c["answers"]}
         for c in cards if c["kind"] == "quiz"
     ]
 
@@ -1563,6 +1607,11 @@ def generate(mergers: list, questionnaire_data: dict | None = None,
     facts = build_facts(mergers, questionnaire_data, year, as_at)
     filed_this_year = [m for m in mergers if _in_year(_filed(m), year)]
     cards = _cards(facts, mergers, filed_this_year, year, as_at)
+    for card in cards:
+        # Every quiz names all its right answers, so the page has one rule to
+        # score by. `answer` stays as the first of them for older readers.
+        if card["kind"] == "quiz":
+            card.setdefault("answers", [card["answer"]])
     quiz = _quiz(cards)
     complete = as_at >= dt.date(year, 12, 31)
 

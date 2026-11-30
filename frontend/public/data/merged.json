@@ -90,6 +90,7 @@
           "label": "Jan",
           "name": "January",
           "count": 37,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -97,6 +98,7 @@
           "label": "Feb",
           "name": "February",
           "count": 52,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -104,6 +106,7 @@
           "label": "Mar",
           "name": "March",
           "count": 69,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -111,6 +114,7 @@
           "label": "Apr",
           "name": "April",
           "count": 71,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -118,6 +122,7 @@
           "label": "May",
           "name": "May",
           "count": 100,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -125,6 +130,7 @@
           "label": "Jun",
           "name": "June",
           "count": 97,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -132,6 +138,7 @@
           "label": "Jul",
           "name": "July",
           "count": 116,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -139,6 +146,7 @@
           "label": "Aug",
           "name": "August",
           "count": 107,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -146,6 +154,7 @@
           "label": "Sep",
           "name": "September",
           "count": 86,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -153,6 +162,7 @@
           "label": "Oct",
           "name": "October",
           "count": 116,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -160,6 +170,7 @@
           "label": "Nov",
           "name": "November",
           "count": 60,
+          "estimated": 64,
           "partial": true
         }
       ],
@@ -168,6 +179,7 @@
         "label": "Jul",
         "name": "July",
         "count": 116,
+        "estimated": 0,
         "partial": false
       },
       "opening_month": {
@@ -175,6 +187,7 @@
         "label": "Jan",
         "name": "January",
         "count": 37,
+        "estimated": 0,
         "partial": false
       }
     },
@@ -411,13 +424,13 @@
       "total": 3209,
       "top": [
         {
-          "id": "coles",
-          "name": "Coles Group",
+          "id": "australian-venue-co",
+          "name": "Australian Venue Co",
           "count": 22
         },
         {
-          "id": "australian-venue-co",
-          "name": "Australian Venue Co",
+          "id": "coles",
+          "name": "Coles Group",
           "count": 22
         },
         {
@@ -426,10 +439,14 @@
           "count": 12
         },
         {
-          "id": "vets-central-holdings-pty-ltd",
-          "name": "Vets Central Holdings Pty Ltd",
+          "id": "genesis-capital",
+          "name": "Genesis Capital",
           "count": 12
         }
+      ],
+      "leaders": [
+        "australian-venue-co",
+        "coles"
       ]
     },
     "industries": {
@@ -597,6 +614,7 @@
           "label": "Jan",
           "name": "January",
           "count": 37,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -604,6 +622,7 @@
           "label": "Feb",
           "name": "February",
           "count": 52,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -611,6 +630,7 @@
           "label": "Mar",
           "name": "March",
           "count": 69,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -618,6 +638,7 @@
           "label": "Apr",
           "name": "April",
           "count": 71,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -625,6 +646,7 @@
           "label": "May",
           "name": "May",
           "count": 100,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -632,6 +654,7 @@
           "label": "Jun",
           "name": "June",
           "count": 97,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -639,6 +662,7 @@
           "label": "Jul",
           "name": "July",
           "count": 116,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -646,6 +670,7 @@
           "label": "Aug",
           "name": "August",
           "count": 107,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -653,6 +678,7 @@
           "label": "Sep",
           "name": "September",
           "count": 86,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -660,6 +686,7 @@
           "label": "Oct",
           "name": "October",
           "count": 116,
+          "estimated": 0,
           "partial": false
         },
         {
@@ -667,6 +694,7 @@
           "label": "Nov",
           "name": "November",
           "count": 60,
+          "estimated": 64,
           "partial": true
         }
       ],
@@ -759,6 +787,9 @@
         "**Friday 14 August.** Fridays took 223 filings across the year. Mondays took 141.",
         "19 deals were filed on a **weekend**. 2 lonely souls filed on Saturday 3 January."
       ],
+      "answers": [
+        "Friday"
+      ],
       "index": 4
     },
     {
@@ -811,6 +842,9 @@
         "230 of the 330 asked exactly 3 questions, drawing on a standard set."
       ],
       "coda": "When the ACCC asks a fourth question, pay attention.",
+      "answers": [
+        "16"
+      ],
       "index": 6
     },
     {
@@ -882,6 +916,9 @@
       "body": [
         "**[Ampol \u2013 EG Australia](/mergers/MN-01019): 147 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
         "Runners-up: [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133, [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114 and [Peter Warren - Wakeling Automotive](/mergers/MN-30002) at 66, before the parties withdrew and [refiled](/mergers/MN-90028)."
+      ],
+      "answers": [
+        "MN-01019"
       ],
       "index": 9
     },
@@ -1051,8 +1088,8 @@
       "question": "3,209 different companies appeared on the register in 2026. Who turned up most?",
       "options": [
         {
-          "key": "vets-central-holdings-pty-ltd",
-          "label": "Vets Central Holdings Pty Ltd"
+          "key": "genesis-capital",
+          "label": "Genesis Capital"
         },
         {
           "key": "coles",
@@ -1067,9 +1104,13 @@
           "label": "EQT Fund Management"
         }
       ],
-      "answer": "coles",
+      "answer": "australian-venue-co",
+      "answers": [
+        "australian-venue-co",
+        "coles"
+      ],
       "body": [
-        "**Coles Group: 22 matters.** Australian Venue Co was second with 22."
+        "**A dead heat: Australian Venue Co and Coles Group, 22 matters each.** Either counts as right. Next was EQT Fund Management, with 12."
       ],
       "index": 16
     },
