@@ -200,7 +200,7 @@
         "15": 1
       },
       "10": {
-        "14": 22,
+        "14": 23,
         "15": 10,
         "16": 1,
         "17": 5,
@@ -246,7 +246,7 @@
       "16": {
         "22": 15,
         "23": 8,
-        "24": 7,
+        "24": 8,
         "25": 5,
         "26": 4
       },
@@ -311,14 +311,14 @@
       "median": 15.0,
       "min": 1,
       "max": 24,
-      "count": 570
+      "count": 572
     },
     "calendar_stats": {
       "average": 21.0,
       "median": 21.0,
       "min": 1,
       "max": 39,
-      "count": 570
+      "count": 572
     }
   },
   "monthly_volume": {
@@ -371,7 +371,7 @@
       69,
       55,
       73,
-      20
+      22
     ],
     "waivers_pending_estimate": [
       0,
@@ -388,7 +388,7 @@
       0,
       0,
       0,
-      58
+      59
     ]
   },
   "open_caseload": {
@@ -462,7 +462,7 @@
       0,
       0,
       0,
-      59
+      60
     ],
     "as_at": "2026-11-30"
   },
@@ -495,22 +495,22 @@
         },
         "waivers": {
           "median": 17.0,
-          "average": 16.4,
+          "average": 16.3,
           "p90": 21,
           "min": 1,
           "max": 23,
-          "count": 76,
+          "count": 78,
           "duration_histogram": {
             "1": 1,
             "4": 1,
             "8": 1,
-            "10": 3,
+            "10": 4,
             "11": 4,
             "12": 1,
             "13": 3,
             "14": 4,
             "15": 6,
-            "16": 6,
+            "16": 7,
             "17": 14,
             "18": 10,
             "19": 9,
@@ -541,7 +541,7 @@
           },
           "phase_2": {},
           "waivers": {
-            "Approved": 73,
+            "Approved": 75,
             "Not approved": 3
           }
         }
@@ -583,7 +583,7 @@
           "p90": 21,
           "min": 1,
           "max": 24,
-          "count": 200,
+          "count": 202,
           "duration_histogram": {
             "1": 1,
             "3": 1,
@@ -593,13 +593,13 @@
             "7": 3,
             "8": 3,
             "9": 2,
-            "10": 5,
+            "10": 6,
             "11": 7,
             "12": 4,
             "13": 5,
             "14": 13,
             "15": 16,
-            "16": 19,
+            "16": 20,
             "17": 22,
             "18": 26,
             "19": 28,
@@ -634,7 +634,7 @@
             "Not approved": 1
           },
           "waivers": {
-            "Approved": 188,
+            "Approved": 190,
             "Not approved": 12
           }
         }
@@ -655,7 +655,7 @@
         "p90": 20,
         "min": 1,
         "max": 24,
-        "count": 570
+        "count": 572
       }
     },
     "pre_notification": {
@@ -869,8 +869,8 @@
         },
         {
           "median": 17.0,
-          "average": 16.4,
-          "count": 76
+          "average": 16.3,
+          "count": 78
         }
       ],
       "open_caseload": [
@@ -1120,12 +1120,12 @@
   "waiver_by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 428,
+      "count": 431,
       "outcome_mix": {
-        "Approved": 427,
+        "Approved": 430,
         "Not approved": 1
       },
-      "median_business_days": 14.0
+      "median_business_days": 14
     },
     {
       "division": "Commissioner Woodward",
@@ -1152,14 +1152,6 @@
         "Approved": 2
       },
       "median_business_days": 2.0
-    },
-    {
-      "division": "Unknown",
-      "count": 1,
-      "outcome_mix": {
-        "Approved": 1
-      },
-      "median_business_days": 13
     }
   ],
   "deadline_utilisation": {
