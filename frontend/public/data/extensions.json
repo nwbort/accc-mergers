@@ -3,9 +3,9 @@
     "notifications_total": 343,
     "matters_extended": 28,
     "share_extended_pct": 8.2,
-    "extension_events_total": 46,
-    "total_extension_bd": 507,
-    "median_matter_extension_bd": 14,
+    "extension_events_total": 47,
+    "total_extension_bd": 522,
+    "median_matter_extension_bd": 15,
     "longest_single_bd": 33,
     "phase_2_total": 9,
     "extended_escalated_to_phase_2": 8,
@@ -22,8 +22,8 @@
     },
     {
       "category": "Remedy under consideration",
-      "events": 7,
-      "business_days": 99
+      "events": 8,
+      "business_days": 114
     },
     {
       "category": "ACCC information request",
@@ -70,7 +70,7 @@
     },
     {
       "month": "2026-11",
-      "count": 10
+      "count": 11
     }
   ],
   "matters": [
@@ -292,6 +292,48 @@
       ]
     },
     {
+      "merger_id": "MN-75031",
+      "merger_name": "VetPartners \u2013 VetLove",
+      "stage": "Phase 1 - initial assessment",
+      "status": "Under assessment",
+      "notification_date": "2026-10-09T12:00:00Z",
+      "phase_1_determination": null,
+      "phase_1_determination_date": null,
+      "escalated_to_phase_2": false,
+      "total_extension_bd": 29,
+      "extension_count": 4,
+      "extensions": [
+        {
+          "date": "2026-11-05T12:00:00Z",
+          "business_days": 5,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 5 business days \u2013 following request by parties"
+        },
+        {
+          "date": "2026-11-12T12:00:00Z",
+          "business_days": 2,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 2 business days \u2013 following request by parties"
+        },
+        {
+          "date": "2026-11-25T12:00:00Z",
+          "business_days": 7,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 7 business days \u2013 following request by parties"
+        },
+        {
+          "date": "2026-11-30T12:00:00Z",
+          "business_days": 15,
+          "reason_category": "Remedy under consideration",
+          "reason_detail": "remedy offered by parties",
+          "title": "Timeline extended by 15 business days \u2013 following remedy offered by parties"
+        }
+      ]
+    },
+    {
       "merger_id": "MN-30002",
       "merger_name": "Peter Warren - Wakeling Automotive",
       "stage": "Phase 2 - detailed assessment",
@@ -442,41 +484,6 @@
           "reason_category": "Remedy under consideration",
           "reason_detail": "remedy offered by parties",
           "title": "Timeline extended by 15 business days \u2013 following remedy offered by parties"
-        }
-      ]
-    },
-    {
-      "merger_id": "MN-75031",
-      "merger_name": "VetPartners \u2013 VetLove",
-      "stage": "Phase 1 - initial assessment",
-      "status": "Under assessment",
-      "notification_date": "2026-10-09T12:00:00Z",
-      "phase_1_determination": null,
-      "phase_1_determination_date": null,
-      "escalated_to_phase_2": false,
-      "total_extension_bd": 14,
-      "extension_count": 3,
-      "extensions": [
-        {
-          "date": "2026-11-05T12:00:00Z",
-          "business_days": 5,
-          "reason_category": "Requested by the merger parties",
-          "reason_detail": "request by parties",
-          "title": "Timeline extended by 5 business days \u2013 following request by parties"
-        },
-        {
-          "date": "2026-11-12T12:00:00Z",
-          "business_days": 2,
-          "reason_category": "Requested by the merger parties",
-          "reason_detail": "request by parties",
-          "title": "Timeline extended by 2 business days \u2013 following request by parties"
-        },
-        {
-          "date": "2026-11-25T12:00:00Z",
-          "business_days": 7,
-          "reason_category": "Requested by the merger parties",
-          "reason_detail": "request by parties",
-          "title": "Timeline extended by 7 business days \u2013 following request by parties"
         }
       ]
     },

@@ -1,6 +1,35 @@
 {
   "events": [
     {
+      "type": "timeline_extension",
+      "title": "Timeline extended by 15 business days \u2013 following remedy offered by parties",
+      "date": "2026-11-30T12:00:00Z",
+      "merger_id": "MN-75031",
+      "merger_name": "VetPartners \u2013 VetLove",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "remedy_offer",
+      "title": "Remedy offer - 26 November 2026 - VetPartners - VetLove",
+      "date": "2026-11-30T12:00:00Z",
+      "merger_id": "MN-75031",
+      "merger_name": "VetPartners \u2013 VetLove",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-75031/Remedy offer - 26 November 2026 - VetPartners - VetLove.pdf"
+    },
+    {
+      "type": "remedy_questionnaire",
+      "title": "VetPartners-VetLove - Questionnaire - Remedy Offer - 26 November 2026",
+      "date": "2026-11-30T12:00:00Z",
+      "merger_id": "MN-75031",
+      "merger_name": "VetPartners \u2013 VetLove",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-75031/VetPartners-VetLove - Questionnaire - Remedy Offer - 26 November 2026.pdf"
+    },
+    {
       "type": "notified",
       "title": "Merger notified to ACCC",
       "date": "2026-11-27T12:00:00Z",
@@ -994,6 +1023,6 @@
       "url_gh": "/mergers/WA-95047/Gold Fields \u2013 BHP Nickel West (Kambalda nickel concentrator) (WA-95047) - Notification waiver determination - 12 November 2026.pdf"
     }
   ],
-  "count": 101,
+  "count": 104,
   "days_back": 14
 }
