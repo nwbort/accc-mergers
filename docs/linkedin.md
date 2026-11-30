@@ -13,7 +13,25 @@ accounts always announce the same things: a matter **arriving** (or held
 **materially incomplete**, then its assessment **recommencing**), being
 **referred to phase 2**, being **decided**, a **public benefit** application
 and its determination, a **ceased** assessment, and a **Tribunal** or
-**Federal Court** review.
+**Federal Court** review, and a **remedy offer** made after filing.
+
+A remedy offer reads "Remedy offered to the ACCC". Each
+offer made after filing is its own milestone, numbered per matter
+(`MN-75031:remedy-offer-1:…`), so a revised offer or one made in the public
+benefit phase is posted too. Not every remedy document is a new offer:
+
+- An offer published within `REMEDY_WITH_FILING_DAYS` (3) calendar days of the
+  original notification was filed with it, and the "Notified" post covers it.
+- The documents published alongside an offer on the same day (a draft s 87B
+  undertaking, its phase 2 and public benefit copies) are the same offer, and
+  so is a re-upload under the same title.
+- Remedy offer questionnaires, and the timeline extensions "following remedy
+  offered by parties", aren't offers.
+
+When the milestone was added, every remedy offer already on the register
+except MN-75031's was seeded into `linkedin_posts.json` and
+`atproto_posts.json`, so turning it on
+didn't post the back catalogue.
 
 Like every other publisher here, it does nothing until it is configured.
 Without its secrets the step prints a reason and exits 0.

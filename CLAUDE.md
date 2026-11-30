@@ -60,7 +60,8 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
   recommencing once the parties supply what was missing — only for a matter
   announced as notified before the hold — phase 2 referral,
   determination, public benefit application and determination, cessation,
-  Tribunal/Federal Court review). Needs
+  Tribunal/Federal Court review, and a remedy offer made after filing — not
+  one filed with the notification). Needs
   `ATPROTO_POST_ENABLED` on top of the credentials, and the first *enabled* run
   seeds rather than posts, so switching it on can't replay the back catalogue.
 
