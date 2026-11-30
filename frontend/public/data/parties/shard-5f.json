@@ -408,6 +408,11 @@
           "name": "Saputo Inc.",
           "identifier": null,
           "identifier_type": null
+        },
+        {
+          "name": "Saputo Inc.",
+          "identifier": "LEI  549300HH4U1DPY0TBT90",
+          "identifier_type": null
         }
       ],
       "mergers": {
@@ -440,6 +445,18 @@
         ],
         "other": [
           {
+            "merger_id": "MN-75071",
+            "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-27T12:00:00Z",
+            "determination_date": null
+          },
+          {
             "merger_id": "MN-01069",
             "merger_name": "Danone \u2013 further 1% interest in Danone Saputo Dairy Australia",
             "is_waiver": false,
@@ -453,11 +470,11 @@
           }
         ]
       },
-      "merger_count": 3,
-      "phase_1_count": 2,
+      "merger_count": 4,
+      "phase_1_count": 3,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 1,
+      "active_count": 2,
       "phase_duration": {
         "average_days": 47.0,
         "median_days": 47,

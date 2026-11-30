@@ -1,10 +1,10 @@
 {
-  "total_mergers": 343,
+  "total_mergers": 344,
   "total_waivers": 568,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 304,
-    "Under assessment": 34,
+    "Under assessment": 35,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -96,6 +96,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-75071",
+      "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-11-27T12:00:00Z",
+      "page_modified_datetime": "2026-11-30T12:47:08+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-40056",
       "merger_name": "Coles - supermarket site in Narangba East, QLD",
@@ -203,16 +213,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-11-20T12:00:00Z",
       "page_modified_datetime": "2026-11-23T10:59:32+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-85069",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-20T12:00:00Z",
-      "page_modified_datetime": "2026-11-20T14:00:00+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
