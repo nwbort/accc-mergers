@@ -3,7 +3,7 @@ import { Line } from 'react-chartjs-2';
 import '../utils/chartSetup';
 import { CHART_PALETTE as COLORS } from '../constants/chartColors';
 import { MANDATORY_REGIME_START } from '../constants/regime';
-import { formatMonthLabel } from '../utils/dates';
+import { formatMonthLabel, trailingMonths } from '../utils/dates';
 import { formatMedian } from '../utils/formatMedian';
 
 /**
@@ -19,7 +19,9 @@ import { formatMedian } from '../utils/formatMedian';
  * prop is the generated `monthly` block, so a re-render would rebuild identical
  * datasets and force Chart.js through a full update for nothing.
  */
-function TurnaroundTrendChart({ monthly }) {
+function TurnaroundTrendChart({ monthly: fullSeries }) {
+  // This month and the twelve before it.
+  const monthly = trailingMonths(fullSeries);
   // The series runs from the first notification ever filed, but notifying was
   // optional until 1 January 2026 — the months before it carry a handful of
   // self-selected matters and no waivers at all, so they render as a flat

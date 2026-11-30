@@ -359,3 +359,33 @@ export const formatMonthLabel = (yyyymm) => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return `${months[parseInt(month, 10) - 1]} ${year}`;
 };
+
+/** How many months the monthly charts show: this month and the twelve before it. */
+export const TRAILING_MONTHS = 13;
+
+/**
+ * Cut a generated monthly block down to its trailing `count` months.
+ *
+ * The block is `{labels: ['YYYY-MM', …], <series>: [...], …}` with labels in
+ * ascending order and every series aligned index-for-index with them. The
+ * window ends at the block's own latest month, which the generator writes as
+ * the month it ran in (a partial month), so it is "this month" as far as the
+ * data goes — anchoring on the data rather than the clock keeps a stale
+ * payload from drawing an empty chart. The window is counted in calendar
+ * months, not entries, so a series with gaps (a month with nothing filed has
+ * no label) never reaches further back than `count` months. Arrays not
+ * aligned with the labels, and every other key, are passed through untouched.
+ */
+export const trailingMonths = (block, count = TRAILING_MONTHS) => {
+  const labels = block?.labels;
+  if (!Array.isArray(labels) || labels.length === 0) return block;
+  const [year, month] = labels[labels.length - 1].split('-').map(Number);
+  const first = year * 12 + (month - 1) - (count - 1);
+  const firstKey = `${Math.floor(first / 12)}-${String((first % 12) + 1).padStart(2, '0')}`;
+  const start = labels.findIndex((label) => label >= firstKey);
+  if (start <= 0) return block;
+  return Object.fromEntries(Object.entries(block).map(([key, value]) => [
+    key,
+    Array.isArray(value) && value.length === labels.length ? value.slice(start) : value,
+  ]));
+};

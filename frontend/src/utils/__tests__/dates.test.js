@@ -10,6 +10,7 @@ import {
   isDatePast,
   isEventOngoing,
   isEventPast,
+  trailingMonths,
 } from '../dates';
 
 // Build a local Date constructor for YYYY-MM-DD so that tests are not
@@ -346,5 +347,29 @@ describe('multi-day events (isEventPast / isEventOngoing)', () => {
     expect(isEventPast({ date: '2026-11-09' })).toBe(true);
     expect(isEventPast({ date: '2026-11-10' })).toBe(false);
     expect(isEventOngoing({ date: '2026-11-09' })).toBe(false);
+  });
+});
+
+describe('trailingMonths', () => {
+  it('keeps the latest month and the twelve before it, slicing aligned series', () => {
+    const labels = ['2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04',
+      '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
+    const block = { labels, counts: labels.map((_, i) => i), as_at: '2026-11-30', other: [1, 2] };
+    const cut = trailingMonths(block);
+    expect(cut.labels).toEqual(labels.slice(1));
+    expect(cut.counts).toEqual(block.counts.slice(1));
+    expect(cut.as_at).toBe('2026-11-30');
+    expect(cut.other).toEqual([1, 2]);
+  });
+
+  it('counts calendar months, not entries, across gaps and year ends', () => {
+    const block = { labels: ['2025-08', '2025-12', '2026-01', '2026-12'], n: [1, 2, 3, 4] };
+    expect(trailingMonths(block)).toEqual({ labels: ['2025-12', '2026-01', '2026-12'], n: [2, 3, 4] });
+  });
+
+  it('returns a short or missing block unchanged', () => {
+    const block = { labels: ['2026-10', '2026-11'], n: [1, 2] };
+    expect(trailingMonths(block)).toBe(block);
+    expect(trailingMonths(undefined)).toBeUndefined();
   });
 });
