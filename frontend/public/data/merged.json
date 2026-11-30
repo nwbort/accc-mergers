@@ -209,6 +209,14 @@
       "fastest_waiver_decided": "2026-11-24",
       "longest_concluded": [
         {
+          "merger_id": "MN-01072",
+          "merger_name": "Saipem S.p.A - Subsea7 S.A.",
+          "business_days": 153,
+          "determination": "Approved",
+          "ceased": false,
+          "refiled_as": null
+        },
+        {
           "merger_id": "MN-01019",
           "merger_name": "Ampol \u2013 EG Australia",
           "business_days": 147,
@@ -231,14 +239,6 @@
           "determination": "Not approved",
           "ceased": false,
           "refiled_as": null
-        },
-        {
-          "merger_id": "MN-30002",
-          "merger_name": "Peter Warren - Wakeling Automotive",
-          "business_days": 66,
-          "determination": null,
-          "ceased": true,
-          "refiled_as": "MN-90028"
         }
       ],
       "longest_cleared_phase_1": {
@@ -250,7 +250,7 @@
       }
     },
     "outcomes": {
-      "notifications_completed": 301,
+      "notifications_completed": 302,
       "notifications_ceased": 5,
       "clearance_rate_pct": 97.7,
       "waivers_decided": 579,
@@ -281,17 +281,13 @@
     },
     "phase_2": {
       "referred": 9,
-      "completed": 7,
+      "completed": 8,
       "ceased_refiled": 1,
       "ceased_refiled_matter": {
         "merger_id": "MN-30002",
         "merger_name": "Peter Warren - Wakeling Automotive"
       },
       "current": [
-        {
-          "merger_id": "MN-01072",
-          "merger_name": "Saipem S.p.A - Subsea7 S.A."
-        },
         {
           "merger_id": "MN-05013",
           "merger_name": "Zoetis \u2013 Neogen Genomics Business"
@@ -308,6 +304,10 @@
         },
         {
           "outcome": "Approved with conditions",
+          "count": 1
+        },
+        {
+          "outcome": "Approved",
           "count": 1
         }
       ],
@@ -896,29 +896,29 @@
       "question": "Which review concluded in 2026 took the longest?",
       "options": [
         {
+          "key": "MN-01019",
+          "label": "Ampol \u2013 EG Australia"
+        },
+        {
+          "key": "MN-01072",
+          "label": "Saipem S.p.A - Subsea7 S.A."
+        },
+        {
           "key": "MN-01068",
           "label": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA"
         },
         {
           "key": "MN-30003",
           "label": "MicroStar Logistics - Konvoy"
-        },
-        {
-          "key": "MN-30002",
-          "label": "Peter Warren - Wakeling Automotive"
-        },
-        {
-          "key": "MN-01019",
-          "label": "Ampol \u2013 EG Australia"
         }
       ],
-      "answer": "MN-01019",
+      "answer": "MN-01072",
       "body": [
-        "**[Ampol \u2013 EG Australia](/mergers/MN-01019): 147 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
-        "Runners-up: [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133, [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114 and [Peter Warren - Wakeling Automotive](/mergers/MN-30002) at 66, before the parties withdrew and [refiled](/mergers/MN-90028)."
+        "**[Saipem / Subsea7](/mergers/MN-01072): 153 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
+        "Runners-up: [Ampol \u2013 EG Australia](/mergers/MN-01019) at 147, [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133 and [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114."
       ],
       "answers": [
-        "MN-01019"
+        "MN-01072"
       ],
       "index": 9
     },
@@ -975,7 +975,7 @@
       "glyph": "Referred to phase 2",
       "eyebrow": "Phase 2",
       "stat": 9,
-      "heading": "matters reached phase 2 in 2026. 7 finished.",
+      "heading": "matters reached phase 2 in 2026. 8 finished.",
       "rows": [
         {
           "glyph": "Not approved",
@@ -990,12 +990,16 @@
           "text": "**1 approved with conditions**"
         },
         {
+          "glyph": "Approved",
+          "text": "**1 approved**"
+        },
+        {
           "glyph": "Under assessment",
-          "text": "**2 still running**: [Saipem / Subsea7](/mergers/MN-01072) and [Zoetis / Neogen](/mergers/MN-05013)"
+          "text": "**1 still running**: [Zoetis / Neogen](/mergers/MN-05013)"
         }
       ],
       "body": [
-        "3 of the 7 completed phase 2 reviews ended with the parties walking away."
+        "3 of the 8 completed phase 2 reviews ended with the parties walking away."
       ],
       "coda": "But 1 came back.",
       "coda_merger_id": "MN-30002",
