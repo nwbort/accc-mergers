@@ -12,7 +12,9 @@ referred to phase 2, being decided, the parties applying for a public benefit
 determination and that being decided, having its assessment ceased, or going
 to the Tribunal or the Federal Court. Questionnaires, timeline extensions and
 remedy offers are all on the site and in the records, and posting them would
-turn a useful account into a firehose. A waiver application's arrival is not
+turn a useful account into a firehose. LinkedIn alone also takes remedy offers
+(``milestones(..., remedy_offers=True)``): there they are the news a
+competition-law audience follows a matter for. A waiver application's arrival is not
 posted either: the ACCC only publishes a waiver once it has been determined,
 so the notification date arrives already spent.
 
@@ -48,7 +50,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.atproto import config
@@ -130,6 +132,17 @@ _PUBLIC_BENEFIT_HEADLINES = {
 }
 
 
+#: A remedy offer published within this many calendar days of the original
+#: notification was filed with it: the deal arrived with its fix attached, and
+#: the "Notified" post already covers it. A real offer comes weeks later, once
+#: the ACCC has said what worries it.
+REMEDY_WITH_FILING_DAYS = 3
+
+#: A remedy offer document's title. Whole words, so a timeline extension
+#: "following remedy offered by parties" is not taken for the offer itself.
+_REMEDY_OFFER = re.compile(r"\bremedy offer\b")
+
+
 @dataclass(frozen=True)
 class Milestone:
     """One thing that happened, and the post it becomes."""
@@ -143,8 +156,12 @@ class Milestone:
     summary: str
 
 
-def milestones(matter: dict) -> list[Milestone]:
-    """Everything on this matter that would be worth posting about."""
+def milestones(matter: dict, *, remedy_offers: bool = False) -> list[Milestone]:
+    """Everything on this matter that would be worth posting about.
+
+    ``remedy_offers`` adds one milestone per remedy offer made after filing
+    (see ``_remedy_offer_dates``). LinkedIn posts them; Bluesky doesn't.
+    """
     merger_id = matter["merger_id"]
     title = matter.get("merger_name") or merger_id
     url = f"{config.SITE_URL}/mergers/{merger_id}"
@@ -297,6 +314,19 @@ def milestones(matter: dict) -> list[Milestone]:
         "Under judicial review in the Federal Court",
         _detail(merger_id, review.get("case_number"), _date(review.get("filed_date"))),
     )
+
+    if remedy_offers:
+        # Numbered rather than dated, since a matter can see several offers
+        # (a revised one, another in the public benefit phase) and ``pending``
+        # matches on the matter and kind alone, so the register re-dating an
+        # offer doesn't announce it twice.
+        for n, offered in enumerate(_remedy_offer_dates(matter), start=1):
+            add(
+                f"remedy-offer-{n}",
+                offered,
+                "Remedy offered to the ACCC",
+                _detail(merger_id, matter.get("stage"), offered),
+            )
 
     return found
 
@@ -519,7 +549,7 @@ def save_state(state: dict, path: Path | None = None) -> None:
     )
 
 
-def pending(matters: list[dict], state: dict) -> list[Milestone]:
+def pending(matters: list[dict], state: dict, *, remedy_offers: bool = False) -> list[Milestone]:
     """Milestones not yet posted, oldest first so a backlog drains in order.
 
     Each kind of milestone happens at most once per matter, so "already
@@ -537,7 +567,7 @@ def pending(matters: list[dict], state: dict) -> list[Milestone]:
         for key in posted if key.split(":")[1:2] == ["notified"]
     }
     found = [
-        m for matter in matters for m in milestones(matter)
+        m for matter in matters for m in milestones(matter, remedy_offers=remedy_offers)
         if _milestone_event(m.key) not in seen
         and not (_kind(m) == "recommenced" and not _announced_before(m, notified_on))
     ]
@@ -661,6 +691,41 @@ def _determination_event_date(matter: dict, *, after: str | None = None) -> str 
         if (date := _date(event.get("date"))) and (after is None or date > after)
     ]
     return max(dates, default=None)
+
+
+def _remedy_offer_dates(matter: dict) -> list[str]:
+    """When each remedy offer made after filing was published, oldest first.
+
+    One per offer, not per document: an offer and the draft s 87B undertaking
+    beside it are one offer (the draft alone is not counted), as are the
+    phase 2 and public benefit copies of the same offer published together,
+    and a document the ACCC re-uploads under the same title days later. An
+    offer filed with the notification (``REMEDY_WITH_FILING_DAYS``) is part of
+    the arrival, not news of its own.
+    """
+    filed = _date(matter.get("original_notification_datetime")) or _date(
+        matter.get("effective_notification_datetime")
+    )
+    cutoff = None
+    if filed:
+        cutoff = (
+            datetime.strptime(filed, "%Y-%m-%d") + timedelta(days=REMEDY_WITH_FILING_DAYS)
+        ).strftime("%Y-%m-%d")
+    dates: set[str] = set()
+    titles: set[str] = set()
+    for event in sorted(matter.get("events") or [], key=lambda e: e.get("date") or ""):
+        title = (event.get("title") or "").lower()
+        if not _REMEDY_OFFER.search(title) or "questionnaire" in title:
+            continue
+        date = _date(event.get("date"))
+        normalised = " ".join(title.split())
+        if not date or normalised in titles:
+            continue
+        titles.add(normalised)
+        if cutoff and date <= cutoff:
+            continue
+        dates.add(date)
+    return sorted(dates)
 
 
 def _kind(milestone: Milestone) -> str:

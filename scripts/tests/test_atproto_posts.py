@@ -727,3 +727,52 @@ def test_a_very_long_title_still_renders():
     png = render_card(key="MN-1:notified:2026-09-05", headline="Notified to the ACCC",
                       title="Supercalifragilistic " * 40, detail="MN-1 · Phase 1")
     assert png is not None and png[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+# -- remedy offers (LinkedIn only) ------------------------------------------
+
+
+def remedy(date, title="Remedy offer - Asahi - Warehouse"):
+    return {"date": f"{date}T12:00:00Z", "title": title}
+
+
+def remedy_keys(record):
+    return [m.key for m in milestones(record, remedy_offers=True) if ":remedy-offer-" in m.key]
+
+
+def test_remedy_offers_are_not_posted_unless_asked_for():
+    record = matter(events=[remedy("2026-10-01")])
+    assert not [m for m in milestones(record) if ":remedy-offer-" in m.key]
+    assert remedy_keys(record) == ["MN-01016:remedy-offer-1:2026-10-01"]
+
+
+def test_a_remedy_offer_filed_with_the_notification_is_not_news():
+    record = matter(
+        original_notification_datetime="2026-08-15T12:00:00Z",
+        events=[remedy("2026-08-15"), remedy("2026-08-18", "Remedy offer - re-upload"),
+                remedy("2026-10-01", "Remedy offer - revised")],
+    )
+    assert remedy_keys(record) == ["MN-01016:remedy-offer-1:2026-10-01"]
+
+
+def test_one_milestone_per_offer_not_per_document():
+    record = matter(events=[
+        remedy("2026-10-01"),
+        remedy("2026-10-01", "Draft s87B Undertaking - Asahi"),
+        remedy("2026-10-01", "Remedy offer - public benefit phase - Asahi"),
+        remedy("2026-10-01", "Asahi - Questionnaire - Remedy Offer"),
+        remedy("2026-10-02", "Timeline extended by 15 business days – following remedy offered by parties"),
+        remedy("2026-10-08"),  # the same document re-uploaded
+        remedy("2026-11-20", "Remedy offer - revised - Asahi"),
+    ])
+    assert remedy_keys(record) == [
+        "MN-01016:remedy-offer-1:2026-10-01",
+        "MN-01016:remedy-offer-2:2026-11-20",
+    ]
+
+
+def test_a_redated_remedy_offer_is_not_posted_again():
+    posted = {"posted": {"MN-01016:remedy-offer-1:2026-10-01": {"uri": "at://x"}}}
+    record = matter(events=[remedy("2026-10-02")])
+    due = [m.key for m in pending([record], posted, remedy_offers=True)]
+    assert not [k for k in due if ":remedy-offer-" in k]

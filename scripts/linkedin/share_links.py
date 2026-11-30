@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
 
     matters = load_matters()
     state = load_state(config.POST_STATE_PATH)
-    due = pending(matters, state)
+    due = pending(matters, state, remedy_offers=True)
 
     if args.dry_run:
         print(f"{len(due)} milestone(s) due:")
@@ -228,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if not state:
-        state = {"posted": {m.key: {"seeded": True} for matter in matters for m in milestones(matter)}}
+        state = {"posted": {m.key: {"seeded": True} for matter in matters for m in milestones(matter, remedy_offers=True)}}
         save_state(state, config.POST_STATE_PATH)
         print(f"Seeded {len(state['posted'])} existing milestone(s); nothing sent.")
         return 0

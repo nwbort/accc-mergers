@@ -67,7 +67,9 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
 ### LinkedIn posting (`scripts/linkedin/`)
 
 The same milestones as the Bluesky poster, chosen by the same
-`post_bluesky.milestones()`, posted to the LinkedIn company page through a
+`post_bluesky.milestones()`, plus one Bluesky doesn't get: each remedy offer
+made after filing (`remedy_offers=True`; not one filed with the notification),
+posted to the LinkedIn company page through a
 Make.com scenario, not LinkedIn's own API (which this project does not use):
 `webhook.py` (`LINKEDIN_WEBHOOK_URL`) POSTs each milestone as JSON to the
 scenario, which holds the LinkedIn connection (a webhook, not RSS, because a
