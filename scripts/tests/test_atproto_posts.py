@@ -729,7 +729,7 @@ def test_a_very_long_title_still_renders():
     assert png is not None and png[:8] == b"\x89PNG\r\n\x1a\n"
 
 
-# -- remedy offers (LinkedIn only) ------------------------------------------
+# -- remedy offers ------------------------------------------------------------
 
 
 def remedy(date, title="Remedy offer - Asahi - Warehouse"):
@@ -737,12 +737,11 @@ def remedy(date, title="Remedy offer - Asahi - Warehouse"):
 
 
 def remedy_keys(record):
-    return [m.key for m in milestones(record, remedy_offers=True) if ":remedy-offer-" in m.key]
+    return [m.key for m in milestones(record) if ":remedy-offer-" in m.key]
 
 
-def test_remedy_offers_are_not_posted_unless_asked_for():
+def test_a_remedy_offer_made_after_filing_is_a_milestone():
     record = matter(events=[remedy("2026-10-01")])
-    assert not [m for m in milestones(record) if ":remedy-offer-" in m.key]
     assert remedy_keys(record) == ["MN-01016:remedy-offer-1:2026-10-01"]
 
 
@@ -774,5 +773,5 @@ def test_one_milestone_per_offer_not_per_document():
 def test_a_redated_remedy_offer_is_not_posted_again():
     posted = {"posted": {"MN-01016:remedy-offer-1:2026-10-01": {"uri": "at://x"}}}
     record = matter(events=[remedy("2026-10-02")])
-    due = [m.key for m in pending([record], posted, remedy_offers=True)]
+    due = [m.key for m in pending([record], posted)]
     assert not [k for k in due if ":remedy-offer-" in k]

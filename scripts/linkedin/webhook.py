@@ -122,7 +122,7 @@ def send_sample(matters: list[dict], by_id: dict[str, dict]) -> int:
     if not url:
         print("LINKEDIN_WEBHOOK_URL is not set - nowhere to send the sample.", file=sys.stderr)
         return 1
-    every = [m for matter in matters for m in milestones(matter, remedy_offers=True)]
+    every = [m for matter in matters for m in milestones(matter)]
     if not every:
         print("No milestones on the register to sample.", file=sys.stderr)
         return 1
@@ -165,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.sample:
         return send_sample(matters, by_id)
     state = load_state(config.POST_STATE_PATH)
-    due = pending(matters, state, remedy_offers=True)
+    due = pending(matters, state)
 
     if args.dry_run:
         print(f"{len(due)} milestone(s) due:")
@@ -182,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if not state:
-        state = {"posted": {m.key: {"seeded": True} for matter in matters for m in milestones(matter, remedy_offers=True)}}
+        state = {"posted": {m.key: {"seeded": True} for matter in matters for m in milestones(matter)}}
         save_state(state, config.POST_STATE_PATH)
         print(f"Seeded {len(state['posted'])} existing milestone(s); nothing sent.")
         return 0

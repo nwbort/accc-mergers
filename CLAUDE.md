@@ -60,16 +60,15 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
   recommencing once the parties supply what was missing — only for a matter
   announced as notified before the hold — phase 2 referral,
   determination, public benefit application and determination, cessation,
-  Tribunal/Federal Court review). Needs
+  Tribunal/Federal Court review, and a remedy offer made after filing — not
+  one filed with the notification). Needs
   `ATPROTO_POST_ENABLED` on top of the credentials, and the first *enabled* run
   seeds rather than posts, so switching it on can't replay the back catalogue.
 
 ### LinkedIn posting (`scripts/linkedin/`)
 
 The same milestones as the Bluesky poster, chosen by the same
-`post_bluesky.milestones()`, plus one Bluesky doesn't get: each remedy offer
-made after filing (`remedy_offers=True`; not one filed with the notification),
-posted to the LinkedIn company page through a
+`post_bluesky.milestones()`, posted to the LinkedIn company page through a
 Make.com scenario, not LinkedIn's own API (which this project does not use):
 `webhook.py` (`LINKEDIN_WEBHOOK_URL`) POSTs each milestone as JSON to the
 scenario, which holds the LinkedIn connection (a webhook, not RSS, because a

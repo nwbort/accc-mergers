@@ -223,9 +223,11 @@ What gets posted is deliberately narrow: a matter **arriving** (or being
 held **materially incomplete**, and its assessment **recommencing** once the
 parties supply what was missing), being **referred to phase 2**, being **decided**, its parties **applying for a public
 benefit determination** and that being **decided**, having its assessment
-**ceased**, or going to the **Tribunal** or the **Federal Court**. Questionnaires, timeline
-extensions and remedy offers are all on the site and in the records; posting
-them would turn a useful account into a firehose.
+**ceased**, going to the **Tribunal** or the **Federal Court**, or its parties
+**offering a remedy** after filing (one filed with the notification is part of
+its arrival; see [linkedin.md](linkedin.md) for what counts as one offer).
+Questionnaires and timeline extensions are on the site and in the records;
+posting them would turn a useful account into a firehose.
 
 A **waiver** application is the exception to "arriving": the ACCC only
 publishes a waiver once it has been determined, so its notification date is

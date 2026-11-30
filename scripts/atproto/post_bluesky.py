@@ -10,11 +10,10 @@ being held materially incomplete, so it has not yet arrived, and its
 assessment recommencing once the parties supply what was missing), being
 referred to phase 2, being decided, the parties applying for a public benefit
 determination and that being decided, having its assessment ceased, or going
-to the Tribunal or the Federal Court. Questionnaires, timeline extensions and
-remedy offers are all on the site and in the records, and posting them would
-turn a useful account into a firehose. LinkedIn alone also takes remedy offers
-(``milestones(..., remedy_offers=True)``): there they are the news a
-competition-law audience follows a matter for. A waiver application's arrival is not
+to the Tribunal or the Federal Court, or the parties offering a remedy after
+filing (see ``_remedy_offer_dates``). Questionnaires and timeline extensions
+are on the site and in the records, and posting them would turn a useful
+account into a firehose. A waiver application's arrival is not
 posted either: the ACCC only publishes a waiver once it has been determined,
 so the notification date arrives already spent.
 
@@ -156,12 +155,8 @@ class Milestone:
     summary: str
 
 
-def milestones(matter: dict, *, remedy_offers: bool = False) -> list[Milestone]:
-    """Everything on this matter that would be worth posting about.
-
-    ``remedy_offers`` adds one milestone per remedy offer made after filing
-    (see ``_remedy_offer_dates``). LinkedIn posts them; Bluesky doesn't.
-    """
+def milestones(matter: dict) -> list[Milestone]:
+    """Everything on this matter that would be worth posting about."""
     merger_id = matter["merger_id"]
     title = matter.get("merger_name") or merger_id
     url = f"{config.SITE_URL}/mergers/{merger_id}"
@@ -315,18 +310,17 @@ def milestones(matter: dict, *, remedy_offers: bool = False) -> list[Milestone]:
         _detail(merger_id, review.get("case_number"), _date(review.get("filed_date"))),
     )
 
-    if remedy_offers:
-        # Numbered rather than dated, since a matter can see several offers
-        # (a revised one, another in the public benefit phase) and ``pending``
-        # matches on the matter and kind alone, so the register re-dating an
-        # offer doesn't announce it twice.
-        for n, offered in enumerate(_remedy_offer_dates(matter), start=1):
-            add(
-                f"remedy-offer-{n}",
-                offered,
-                "Remedy offered to the ACCC",
-                _detail(merger_id, matter.get("stage"), offered),
-            )
+    # Numbered rather than dated, since a matter can see several offers (a
+    # revised one, another in the public benefit phase) and ``pending``
+    # matches on the matter and kind alone, so the register re-dating an
+    # offer doesn't announce it twice.
+    for n, offered in enumerate(_remedy_offer_dates(matter), start=1):
+        add(
+            f"remedy-offer-{n}",
+            offered,
+            "Remedy offered to the ACCC",
+            _detail(merger_id, matter.get("stage"), offered),
+        )
 
     return found
 
@@ -549,7 +543,7 @@ def save_state(state: dict, path: Path | None = None) -> None:
     )
 
 
-def pending(matters: list[dict], state: dict, *, remedy_offers: bool = False) -> list[Milestone]:
+def pending(matters: list[dict], state: dict) -> list[Milestone]:
     """Milestones not yet posted, oldest first so a backlog drains in order.
 
     Each kind of milestone happens at most once per matter, so "already
@@ -567,7 +561,7 @@ def pending(matters: list[dict], state: dict, *, remedy_offers: bool = False) ->
         for key in posted if key.split(":")[1:2] == ["notified"]
     }
     found = [
-        m for matter in matters for m in milestones(matter, remedy_offers=remedy_offers)
+        m for matter in matters for m in milestones(matter)
         if _milestone_event(m.key) not in seen
         and not (_kind(m) == "recommenced" and not _announced_before(m, notified_on))
     ]
