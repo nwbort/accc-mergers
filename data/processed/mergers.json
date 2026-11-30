@@ -89833,6 +89833,74 @@
     "is_waiver": true
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/aware-super-%E2%80%93-units-in-the-blackrock-aware-global-equity-alpha-advantage-fund",
+    "merger_name": "Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund",
+    "status": "Assessment completed",
+    "merger_id": "WA-75075",
+    "effective_notification_datetime": "2026-11-11T12:00:00Z",
+    "original_notification_datetime": "2026-11-11T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-11-30T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-11-30T16:53:26+11:00",
+    "acquirers": [
+      {
+        "name": "Aware Super Pty Ltd as trustee for Aware Super",
+        "identifier_type": "ABN",
+        "identifier": "53 226 460 365"
+      }
+    ],
+    "targets": [
+      {
+        "name": "The Trustee for BlackRock Aware Global Equity Alpha Advantage Fund",
+        "identifier_type": "ABN",
+        "identifier": "51 189 956 966"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "BLACKROCK INVESTMENT MANAGEMENT (AUSTRALIA) LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "13 006 165 975"
+      },
+      {
+        "name": "BlackRock, Inc.",
+        "identifier_type": null,
+        "identifier": "Delaware file number \u2013 2886049"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      },
+      {
+        "code": "6330",
+        "name": "Superannuation Funds"
+      }
+    ],
+    "merger_description": "Aware Super Pty Ltd as trustee for Aware Super (**Aware Super**) proposes to subscribe for 100% of units in the BlackRock Aware Global Equity Alpha Advantage Fund (the **Fund**), an unregistered, unitised managed investment scheme established under the laws of Victoria (the **Acquisition**). BlackRock Investment Management (Australia) Limited (**BlackRock**) acts as the trustee of the Fund.\n\nThe Fund will make investments through a combination of active stock selection strategies across international stock markets.\n\nAware Super is an Australian profit-for-members superannuation fund with approximately 1.3 million members and $245 billion in funds under management. As an institutional investor, Aware Super manages a diversified global portfolio spanning equities, infrastructure, private equity and real estate.\n\nBlackRock is an Australian unlisted public company. BlackRock is active in the provision of investment management, risk management and advisory services to institutional and retail clients in Australasia. BlackRock\u2019s ultimate parent company is BlackRock, Inc.",
+    "events": [
+      {
+        "date": "2026-11-30T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Aware%20Super%20%E2%80%93%20units%20in%20the%20BlackRock%20Aware%20Global%20Equity%20Alpha%20Advantage%20Fund%20%28WA-75075%29%20-%20Notification%20waiver%20determination%20-%2027%20November%202026.pdf",
+        "url_gh": "/mergers/WA-75075/Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund (WA-75075) - Notification waiver determination - 27 November 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-11-11T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/alpine-software-group-asg-%E2%80%93-playhq",
     "merger_name": "Alpine Software Group (ASG) \u2013 PlayHQ",
     "status": "Assessment completed",

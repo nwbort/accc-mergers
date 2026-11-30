@@ -106,6 +106,18 @@
         "target": [],
         "other": [
           {
+            "merger_id": "WA-75075",
+            "merger_name": "Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          },
+          {
             "merger_id": "MN-70014",
             "merger_name": "Global Infrastructure Management \u2013 TCR",
             "is_waiver": false,
@@ -119,10 +131,10 @@
           }
         ]
       },
-      "merger_count": 1,
+      "merger_count": 2,
       "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 0,
+      "waiver_count": 1,
       "active_count": 0,
       "phase_duration": {
         "average_days": 32.0,
@@ -131,7 +143,13 @@
         "median_business_days": 21,
         "completed_count": 1
       },
-      "waiver_duration": null
+      "waiver_duration": {
+        "average_days": 19.0,
+        "median_days": 19,
+        "average_business_days": 13.0,
+        "median_business_days": 13,
+        "completed_count": 1
+      }
     },
     "builtcom-properties-11-pty-ltd": {
       "id": "builtcom-properties-11-pty-ltd",
