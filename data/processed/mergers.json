@@ -13587,8 +13587,6 @@
         "title": "Notification is subject to Phase 2 review",
         "display_title": "Notification is subject to Phase 2 review",
         "url": "https://www.accc.gov.au/system/files/moderated_files/Tabcorp%20-%20BetMakers%20-%20Phase%202%20notice.pdf",
-        "url_gh": "/mergers/MN-20040/Tabcorp - BetMakers - Phase 2 notice.pdf",
-        "status": "live",
         "phase2_notice_matters_to_investigate": [
           {
             "heading": "Relevant areas of competition",
@@ -13627,7 +13625,9 @@
           }
         ],
         "phase2_notice_commission_division": "Decision made by a division of the Commission constituted by a direction issued pursuant to section 19 of the Competition and Consumer Act 2010 (Cth)",
-        "phase2_notice_division_checked": true
+        "phase2_notice_division_checked": true,
+        "url_gh": "/mergers/MN-20040/Tabcorp - BetMakers - Phase 2 notice.pdf",
+        "status": "live"
       }
     ],
     "is_waiver": false
