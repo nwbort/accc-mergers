@@ -357,7 +357,7 @@
       31,
       43,
       31,
-      0
+      1
     ],
     "waivers": [
       0,
@@ -433,7 +433,7 @@
       32,
       41,
       36,
-      33
+      34
     ],
     "waivers": [
       0,
@@ -480,7 +480,7 @@
     "windows": [
       {
         "days": 30,
-        "notifications_filed": 31,
+        "notifications_filed": 32,
         "notifications": {
           "median": 19.0,
           "average": 19.8,
@@ -560,7 +560,7 @@
       },
       {
         "days": 90,
-        "notifications_filed": 103,
+        "notifications_filed": 104,
         "notifications": {
           "median": 18,
           "average": 20.0,
@@ -675,33 +675,33 @@
     "pre_notification": {
       "windows": [
         {
-          "median": 20.5,
-          "average": 26.1,
+          "median": 21,
+          "average": 26.2,
           "p90": 35,
           "min": 6,
           "max": 128,
-          "count": 30,
+          "count": 31,
           "days": 30,
-          "median_delta": 5.5
+          "median_delta": 6
         },
         {
-          "median": 19,
-          "average": 22.2,
+          "median": 19.0,
+          "average": 22.3,
           "p90": 40,
           "min": 0,
           "max": 128,
-          "count": 103,
+          "count": 104,
           "days": 90,
           "median_delta": 4.0
         }
       ],
       "all_time": {
-        "median": 15.0,
-        "average": 18.3,
+        "median": 15,
+        "average": 18.4,
         "p90": 35,
         "min": 0,
         "max": 128,
-        "count": 332
+        "count": 333
       }
     },
     "monthly": {
@@ -915,7 +915,7 @@
         32,
         41,
         36,
-        33
+        34
       ]
     }
   },
@@ -1112,9 +1112,9 @@
     },
     {
       "division": "Not yet determined",
-      "count": 31,
+      "count": 32,
       "outcome_mix": {
-        "Unknown": 31
+        "Unknown": 32
       },
       "median_business_days": null
     },
@@ -1329,7 +1329,7 @@
       "approved": 92,
       "not_approved": 0,
       "referred": 2,
-      "in_progress": 9,
+      "in_progress": 10,
       "phase2_referral_rate": 0.021
     },
     {
@@ -1347,7 +1347,7 @@
       "approved": 17,
       "not_approved": 0,
       "referred": 0,
-      "in_progress": 2,
+      "in_progress": 3,
       "phase2_referral_rate": 0.0
     },
     {
@@ -1451,7 +1451,7 @@
     },
     {
       "quarter": "2026-Q4",
-      "notifications": 74,
+      "notifications": 75,
       "referred": 0
     }
   ]

@@ -20509,6 +20509,79 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/adbri-karreman-quarries",
+    "merger_name": "Adbri - Karreman Quarries",
+    "status": "Under assessment",
+    "merger_id": "MN-35056",
+    "effective_notification_datetime": "2026-12-01T12:00:00Z",
+    "original_notification_datetime": "2026-12-01T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-01T12:00:00Z",
+    "page_modified_datetime": "2026-12-01T16:31:39+11:00",
+    "consultation_response_due_date": "2026-12-08T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "ADBRI PTY LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "15 007 596 018"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Karreman Quarries",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "ADBRI CONCRETE AND QUARRIES QLD PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "54 102 801 061"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "0911",
+        "name": "Gravel and Sand Quarrying"
+      },
+      {
+        "code": "0919",
+        "name": "Other Construction Material Mining"
+      },
+      {
+        "code": "2031",
+        "name": "Cement and Lime Manufacturing"
+      },
+      {
+        "code": "2033",
+        "name": "Ready-Mixed Concrete Manufacturing"
+      },
+      {
+        "code": "2034",
+        "name": "Concrete Product Manufacturing"
+      }
+    ],
+    "merger_description": "Adbri Pty Ltd (**Adbri**) proposes to acquire the business and assets of Karreman Quarries (**Karreman Quarries**) (the **Acquisition**).\n\nKarreman is owned and operated through Karreman Resources Pty Ltd, Karreman Construction Pty Ltd, Two Thirty One Pty Ltd (**231**) and Karreman Quarries Pty Ltd as trustee for Karreman Quarries Trust (**KQT**) (together, the **Karreman Quarries Entities**).\n\nThe Acquisition is to be given effect through Adbri\u2019s acquisition of:\n\n* the freehold properties, which constitute the hard rock quarries of Karreman Quarries, located at Mount Cotton and Harlin in Queensland from the Karreman Quarries Entities and Dirk Karreman, and\n* the business and assets of the hard rock quarry operations of Karreman Quarries from 231 and KQT.\n\nAdbri supplies cement, RMX and aggregates (i.e., both hard rock and sand quarry products) nationally. In Queensland, it primarily supplies aggregates and RMX through its wholly owned subsidiary, Adbri Concrete and Quarries Qld Pty Ltd.\n\nKarreman Quarries is a supplier of hard rock quarry products in southeast Queensland from its two quarries in Mount Cotton and Harlin.",
+    "events": [
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Adbri-Karreman%20-%20Questionnaire.docx",
+        "url_gh": "/mergers/MN-35056/Adbri-Karreman - Questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/henkel-%E2%80%93-atp-adhesives-systems-group",
     "merger_name": "Henkel \u2013 ATP Adhesives Systems Group",
     "status": "Assessment completed",

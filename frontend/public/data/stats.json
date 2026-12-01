@@ -1,10 +1,10 @@
 {
-  "total_mergers": 345,
+  "total_mergers": 346,
   "total_waivers": 579,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 307,
-    "Under assessment": 33,
+    "Under assessment": 34,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-35056",
+      "merger_name": "Adbri - Karreman Quarries",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T16:31:39+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-90048",
       "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-11-20T12:00:00Z",
       "page_modified_datetime": "2026-11-23T13:52:55+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-80056",
-      "merger_name": "Cognizant \u2013 DyFlex",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-20T12:00:00Z",
-      "page_modified_datetime": "2026-11-23T12:19:44+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

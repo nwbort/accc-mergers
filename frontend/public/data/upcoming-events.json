@@ -131,6 +131,16 @@
       "effective_notification_datetime": "2026-11-27T12:00:00Z"
     },
     {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-35056",
+      "merger_name": "Adbri - Karreman Quarries",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z"
+    },
+    {
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2026-12-16T12:00:00Z",
@@ -433,6 +443,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 43,
+  "count": 44,
   "days_ahead": 60
 }

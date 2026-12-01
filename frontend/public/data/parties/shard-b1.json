@@ -2,6 +2,42 @@
   "shard": 177,
   "shard_count": 256,
   "parties": {
+    "adbri-concrete-and-quarries-qld-pty-ltd": {
+      "id": "adbri-concrete-and-quarries-qld-pty-ltd",
+      "canonical_name": "Adbri Concrete And Quarries Qld Pty Ltd",
+      "members": [
+        {
+          "name": "ADBRI CONCRETE AND QUARRIES QLD PTY LTD",
+          "identifier": "54 102 801 061",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-35056",
+            "merger_name": "Adbri - Karreman Quarries",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "advent-partners": {
       "id": "advent-partners",
       "canonical_name": "Advent Partners",
