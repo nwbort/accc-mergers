@@ -988,8 +988,7 @@ export const STATIC_PAGE_META = {
     description: 'How the data and documents on mergers.fyi are licensed, and how to credit them.',
   },
   '/faq': {
-    title: 'Questions',
-    description:
-      'How to follow a merger or an industry on mergers.fyi, and where that follow list is kept.',
+    title: 'Frequently Asked Questions',
+    description: 'How to follow a merger or an industry on mergers.fyi.',
   },
 };

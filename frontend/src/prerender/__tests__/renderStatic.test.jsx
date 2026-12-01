@@ -21,6 +21,18 @@ describe('renderStaticRoute', () => {
     expect(html).not.toContain('application/ld+json');
   });
 
+  it('renders the whole FAQ page, not just its question cards', () => {
+    const html = renderStaticRoute('/faq', {
+      faq: { items: [{ id: 'follow-a-merger', question: 'How?', answer: ['Like this.'] }] },
+    });
+    // The prerendered body is held on screen until the app mounts, so it has
+    // to be the page as the app draws it: wrapper, heading, cards, closing line.
+    expect(html).toMatch(/<h1[^>]*>Frequently Asked Questions<\/h1>/);
+    expect(html).toContain('id="follow-a-merger"');
+    expect(html).toContain('href="#follow-a-merger"');
+    expect(html).toContain('href="/feedback"');
+  });
+
   it('states every fact its ProfilePage JSON-LD claims', () => {
     // Structured data should describe what the page shows, not add to it.
     const text = renderStaticRoute('/nick-twort').replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'");
