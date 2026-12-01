@@ -1,10 +1,10 @@
 {
-  "total_mergers": 347,
+  "total_mergers": 348,
   "total_waivers": 585,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 308,
-    "Under assessment": 34,
+    "Under assessment": 35,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-85073",
+      "merger_name": "Ampcontrol - POWINS",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T18:23:58+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-35056",
       "merger_name": "Adbri - Karreman Quarries",
@@ -206,16 +216,6 @@
       "page_modified_datetime": "2026-11-24T17:07:28+11:00",
       "is_waiver": true,
       "is_refiled": true
-    },
-    {
-      "merger_id": "MN-40047",
-      "merger_name": "Repurpose It - Delta Skipz",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-23T12:00:00Z",
-      "page_modified_datetime": "2026-11-23T15:34:44+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [

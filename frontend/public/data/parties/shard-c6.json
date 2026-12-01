@@ -463,6 +463,42 @@
         "median_business_days": 19,
         "completed_count": 1
       }
+    },
+    "washington-h-soul-pattinson-and-company-limited": {
+      "id": "washington-h-soul-pattinson-and-company-limited",
+      "canonical_name": "Washington H. Soul Pattinson And Company Limited",
+      "members": [
+        {
+          "name": "WASHINGTON H. SOUL PATTINSON AND COMPANY LIMITED",
+          "identifier": "38 687 534 023",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-85073",
+            "merger_name": "Ampcontrol - POWINS",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
     }
   }
 }
