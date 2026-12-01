@@ -13593,7 +13593,13 @@
           {
             "heading": "Relevant areas of competition",
             "items": [
-              "The extent to which racing and sports wagering are substitutes, including: o whether consumers consider sports and racing wagering close substitutes, and o whether wagering providers with a sports focus competitively constrain providers of racing wagering.",
+              {
+                "text": "The extent to which racing and sports wagering are substitutes, including:",
+                "sub_items": [
+                  "whether consumers consider sports and racing wagering close substitutes, and",
+                  "whether wagering providers with a sports focus competitively constrain providers of racing wagering."
+                ]
+              },
               "The extent to which suppliers of white-label wagering technology solutions are also suppliers of racing and odds data, and/or suppliers of racing and odds data are also suppliers of white-label wagering technology solutions."
             ]
           },

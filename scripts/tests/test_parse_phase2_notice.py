@@ -46,6 +46,15 @@ class TestClassifyLine:
     def test_body_text_is_continuation(self):
         assert _classify_line(_line('some wrapped body text')) == 'continuation'
 
+    def test_lone_courier_o_is_sub_bullet(self):
+        assert _classify_line(_line('o')) == 'sub_bullet'
+
+    def test_inline_sub_bullet(self):
+        assert _classify_line(_line('o whether consumers switch')) == 'sub_bullet'
+
+    def test_wrapped_line_starting_with_of_is_not_sub_bullet(self):
+        assert _classify_line(_line('of racing wagering.')) == 'continuation'
+
 
 class TestExtractMattersBoxes:
     def test_single_box_under_heading(self):
@@ -166,6 +175,34 @@ class TestExtractMattersBoxes:
         ]
         boxes = _extract_matters_boxes(lines)
         assert boxes[0]['items'] == ['Only matter, no trailing heading.']
+
+    def test_sub_bullets_nest_under_their_bullet(self):
+        # Tabcorp - BetMakers (MN-20040): Word's Courier "o" sub-bullet sits
+        # just off the text's baseline, so it lands on a line of its own.
+        lines = [
+            _line('Matters the ACCC intends to investigate in Phase 2'),
+            _line('•'),
+            _line('The extent to which racing and sports wagering are substitutes, including:'),
+            _line('o'),
+            _line('whether consumers consider sports and racing wagering close substitutes, and'),
+            _line('o'),
+            _line('whether wagering providers with a sports focus competitively constrain providers'),
+            _line('of racing wagering.'),
+            _line('•'),
+            _line('The extent to which suppliers overlap.'),
+        ]
+        boxes = _extract_matters_boxes(lines)
+        assert boxes[0]['items'] == [
+            {
+                'text': 'The extent to which racing and sports wagering are substitutes, including:',
+                'sub_items': [
+                    'whether consumers consider sports and racing wagering close substitutes, and',
+                    'whether wagering providers with a sports focus competitively constrain providers'
+                    ' of racing wagering.',
+                ],
+            },
+            'The extent to which suppliers overlap.',
+        ]
 
 
 class TestClassifyOcrLine:

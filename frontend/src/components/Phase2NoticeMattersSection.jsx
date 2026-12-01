@@ -25,6 +25,27 @@ function isPhase2ReviewOngoing(merger) {
   return true;
 }
 
+// An item is a string, or {text, sub_items} for a bullet with second-level
+// bullets under it (the notice's "including:" lists).
+function MattersItem({ item }) {
+  if (typeof item === 'string') {
+    return <li className="text-sm text-gray-600 leading-relaxed">{item}</li>;
+  }
+  const subItems = Array.isArray(item?.sub_items) ? item.sub_items : [];
+  return (
+    <li className="text-sm text-gray-600 leading-relaxed">
+      {item?.text}
+      {subItems.length > 0 && (
+        <ul className="list-[circle] list-outside pl-5 mt-1.5 space-y-1">
+          {subItems.map((sub, k) => (
+            <li key={k}>{sub}</li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
 function Phase2NoticeMattersSection({ merger }) {
   const eventsArr = merger?.events || [];
   const event = findPhase2NoticeEvent(eventsArr);
@@ -63,7 +84,7 @@ function Phase2NoticeMattersSection({ merger }) {
               )}
               <ul className="list-disc list-outside pl-5 space-y-1.5">
                 {box.items.map((item, j) => (
-                  <li key={j} className="text-sm text-gray-600 leading-relaxed">{item}</li>
+                  <MattersItem key={j} item={item} />
                 ))}
               </ul>
             </div>

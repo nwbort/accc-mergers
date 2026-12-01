@@ -117,6 +117,15 @@ def _classify(text: str) -> list:
     return matches
 
 
+def _item_text(item) -> str:
+    """Flatten a matters-box item to one string: a bullet with sub-bullets
+    is ``{'text', 'sub_items'}`` (see parse_phase2_notice), read as its text
+    followed by each sub-item."""
+    if isinstance(item, dict):
+        return ' '.join([item.get('text') or '', *(item.get('sub_items') or [])]).strip()
+    return item
+
+
 def _iter_phase2_matters(mergers: list):
     """Yield ``(merger_id, merger_name, heading, item)`` for every bullet
     item in every Phase 2 Notice "matters to investigate" box."""
@@ -128,7 +137,7 @@ def _iter_phase2_matters(mergers: list):
             for box in boxes:
                 heading = box.get('heading')
                 for item in box.get('items', []):
-                    yield m.get('merger_id'), m.get('merger_name'), heading, item
+                    yield m.get('merger_id'), m.get('merger_name'), heading, _item_text(item)
 
 
 def _iter_nocc_text(nocc_data: dict):

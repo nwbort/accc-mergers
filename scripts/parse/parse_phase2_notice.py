@@ -25,13 +25,22 @@ from typing import Dict, List, Optional, Tuple
 
 import pdfplumber
 
-from scripts.parse.parse_determination import _group_chars_into_lines, extract_commission_division
+from scripts.parse.parse_determination import (
+    SUB_BULLET_RE,
+    _group_chars_into_lines,
+    extract_commission_division,
+)
 
 _MATTERS_HEADING_NORM = 'matters the accc intends to investigate in phase 2'
 
 # U+F0B7 / U+F0A7 are Wingdings-style bullets some older Word-exported
 # notices use in place of a real bullet glyph.
 _BULLET_CHARS = ('•', '▪', '◦', chr(0xF0B7), chr(0xF0A7))
+
+# Word's second-level bullet is a Courier "o" (or a real "◦"), which pdfplumber
+# extracts as a literal letter, usually on a line of its own because the glyph
+# sits a fraction of a point off the text's baseline (Tabcorp - BetMakers).
+_SUB_BULLET_GLYPHS = ('o', '◦')
 
 _NUMBERED_PARA_RE = re.compile(r'^\d+\.\d+\.?')
 _PAGE_HEADER_RE = re.compile(r'^(Acquisition is to be subject to (a )?Phase 2 review|Phase 2 Notice)\s*\|')
@@ -67,17 +76,35 @@ class _MattersBoxBuilder:
         self.in_box = False
         self._items: List[str] = []
         self._item_buffer: Optional[str] = None
+        self._sub_items: List[str] = []
+        self._sub_buffer: Optional[str] = None
         self._box_heading: Optional[str] = None
 
-    def _flush_box(self):
+    def _flush_sub_item(self):
+        if self._sub_buffer is not None and self._sub_buffer.strip():
+            self._sub_items.append(self._sub_buffer.strip())
+        self._sub_buffer = None
+
+    def _flush_item(self):
+        """Commit the open bullet. An item is a plain string, or
+        ``{'text': str, 'sub_items': [str, ...]}`` when the bullet carries
+        second-level bullets of its own."""
+        self._flush_sub_item()
         if self._item_buffer is not None:
-            self._items.append(self._item_buffer.strip())
-        cleaned = [it for it in self._items if it]
-        if cleaned:
-            self.results.append({'heading': self._box_heading, 'items': cleaned})
+            text = self._item_buffer.strip()
+            if self._sub_items:
+                self._items.append({'text': text, 'sub_items': self._sub_items})
+            elif text:
+                self._items.append(text)
+        self._item_buffer = None
+        self._sub_items = []
+
+    def _flush_box(self):
+        self._flush_item()
+        if self._items:
+            self.results.append({'heading': self._box_heading, 'items': self._items})
         self.in_box = False
         self._items = []
-        self._item_buffer = None
         self._box_heading = None
 
     def feed(self, ctype: str, text: str, item_text: Optional[str] = None):
@@ -88,18 +115,29 @@ class _MattersBoxBuilder:
             self._box_heading = self.current_heading
             self._items = []
             self._item_buffer = None
+            self._sub_items = []
+            self._sub_buffer = None
             self._heading_open = False
             return
 
         if self.in_box:
             if ctype == 'bullet':
-                if self._item_buffer is not None:
-                    self._items.append(self._item_buffer.strip())
+                self._flush_item()
                 self._item_buffer = (item_text if item_text is not None else text).strip()
                 return
+            if ctype == 'sub_bullet':
+                if self._item_buffer is None:
+                    # A sub-bullet with no bullet above it: treat it as one.
+                    self._item_buffer = (item_text or '').strip()
+                    return
+                self._flush_sub_item()
+                self._sub_buffer = (item_text or '').strip()
+                return
             if ctype == 'continuation':
-                if self._item_buffer is not None:
-                    self._item_buffer += ' ' + text
+                if self._sub_buffer is not None:
+                    self._sub_buffer = (self._sub_buffer + ' ' + text).strip()
+                elif self._item_buffer is not None:
+                    self._item_buffer = (self._item_buffer + ' ' + text).strip()
                 # else: a stray inline sub-label before the first bullet -
                 # drop it rather than closing the box.
                 return
@@ -151,6 +189,8 @@ def _classify_line(line: Dict) -> str:
         return 'matters_heading'
     if text[0] in _BULLET_CHARS:
         return 'bullet'
+    if text in _SUB_BULLET_GLYPHS or SUB_BULLET_RE.match(text):
+        return 'sub_bullet'
     if _NUMBERED_PARA_RE.match(text):
         return 'numbered_para'
     if line['size'] >= _HEADING_MIN_SIZE:
@@ -161,7 +201,7 @@ def _classify_line(line: Dict) -> str:
 def _feed_vector_lines(builder: _MattersBoxBuilder, lines: List[Dict]):
     for line in lines:
         ctype = _classify_line(line)
-        item_text = line['text'][1:].strip() if ctype == 'bullet' else None
+        item_text = line['text'][1:].strip() if ctype in ('bullet', 'sub_bullet') else None
         builder.feed(ctype, line['text'], item_text)
 
 
@@ -301,7 +341,9 @@ def parse_phase2_notice_pdf(pdf_path: str) -> Dict[str, object]:
     and its decision-attribution sentence.
 
     Returns ``{'matters_to_investigate': [{'heading': str | None, 'items':
-    [str, ...]}, ...], 'commission_division': str | None}``.
+    [item, ...]}, ...], 'commission_division': str | None}``, where each
+    item is a string, or ``{'text': str, 'sub_items': [str, ...]}`` for a
+    bullet with second-level bullets under it.
     ``commission_division`` is the notice's "Decision made by ..." footer
     (see :func:`parse_determination.extract_commission_division`) — the
     Phase 2-referral equivalent of a determination's commission-division
