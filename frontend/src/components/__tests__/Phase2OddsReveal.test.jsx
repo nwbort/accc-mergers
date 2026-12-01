@@ -54,6 +54,44 @@ describe('Phase2OddsReveal', () => {
     expect(screen.queryByText('42%')).not.toBeInTheDocument();
   });
 
+  it('adjusts the curve for a long questionnaire and an extension, and says so', () => {
+    dataCache.set(CACHE_KEY, {
+      probabilities: Array.from({ length: 30 }, () => 0.05),
+      adjustments: { many_questions: 1.2, questions_unknown: 0.2, extension: 1.3 },
+      many_questions_min: 6,
+    });
+    renderBadge({
+      ...phase1Merger,
+      phase_1_estimate: { question_count: 10 },
+      events: [{
+        title: 'Timeline extended by 10 business days – following request by parties',
+        date: '2026-05-29T12:00:00Z',
+      }],
+    });
+
+    fireEvent.mouseDown(screen.getByTestId('badge'));
+    act(() => vi.advanceTimersByTime(450));
+
+    // logit(0.05) + 1.2 + 1.3 → 39%
+    expect(screen.getByText('39%')).toBeInTheDocument();
+    expect(screen.getByText('Allows for: long questionnaire, timeline extended')).toBeInTheDocument();
+  });
+
+  it('shows a reference matter the bare curve with no adjustment note', () => {
+    dataCache.set(CACHE_KEY, {
+      probabilities: Array.from({ length: 30 }, () => 0.05),
+      adjustments: { many_questions: 1.2, questions_unknown: 0.2, extension: 1.3 },
+      many_questions_min: 6,
+    });
+    renderBadge({ ...phase1Merger, phase_1_estimate: { question_count: 3 } });
+
+    fireEvent.mouseDown(screen.getByTestId('badge'));
+    act(() => vi.advanceTimersByTime(450));
+
+    expect(screen.getByText('5%')).toBeInTheDocument();
+    expect(screen.queryByText(/Allows for/)).not.toBeInTheDocument();
+  });
+
   it('does not reveal anything on a quick tap (press released before the hold delay)', () => {
     renderBadge(phase1Merger);
 
