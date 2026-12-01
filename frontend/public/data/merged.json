@@ -865,6 +865,94 @@
       "index": 6
     },
     {
+      "id": "pre-notification",
+      "kind": "stat",
+      "tone": "secondary-container",
+      "eyebrow": "Before the clock even starts",
+      "stat": 21,
+      "heading": "estimated median days in pre-notification, before day one",
+      "body": [
+        "The longest: **[Steadfast - Axiom Insurance Brokers](/mergers/MN-25024)**, an estimated **183 days** of conversation with the ACCC before the clock even started. [Kimberly-Clark / Kenvue](/mergers/MN-80005) and [Amadeus / Idemia](/mergers/MN-60027) took the next two places."
+      ],
+      "index": 7
+    },
+    {
+      "id": "quiz-parties",
+      "kind": "quiz",
+      "tone": "surface",
+      "eyebrow": "Guess \u00b7 3 of 4",
+      "question": "3,209 different companies appeared on the register in 2026. Who turned up most?",
+      "options": [
+        {
+          "key": "genesis-capital",
+          "label": "Genesis Capital"
+        },
+        {
+          "key": "coles",
+          "label": "Coles Group"
+        },
+        {
+          "key": "australian-venue-co",
+          "label": "Australian Venue Co"
+        },
+        {
+          "key": "eqt-fund-management-s-r-l",
+          "label": "EQT Fund Management"
+        }
+      ],
+      "answer": "australian-venue-co",
+      "answers": [
+        "australian-venue-co",
+        "coles"
+      ],
+      "body": [
+        "**A dead heat: Australian Venue Co and Coles Group, 22 matters each.** Next was EQT Fund Management, with 12."
+      ],
+      "index": 8
+    },
+    {
+      "id": "industries",
+      "kind": "ranking",
+      "tone": "primary-container",
+      "eyebrow": "What Australia actually bought",
+      "heading": "The most-tagged industry of the year was Financial Asset Investing.",
+      "ranking": [
+        {
+          "label": "Financial Asset Investing",
+          "value": 248
+        },
+        {
+          "label": "Other Auxiliary Finance and Investment Services",
+          "value": 113
+        },
+        {
+          "label": "Computer System Design and Related Services",
+          "value": 92
+        },
+        {
+          "label": "Non-Residential Property Operators",
+          "value": 65
+        }
+      ],
+      "ranking_unit": "Industry",
+      "index": 9
+    },
+    {
+      "id": "comeback",
+      "kind": "stat",
+      "tone": "cleared",
+      "glyph": "Refiled",
+      "eyebrow": "The comeback kids",
+      "lede": "Getting knocked back isn't the end.",
+      "stat": 20,
+      "heading": "deals were refused a waiver and came back as a full notification",
+      "body": [
+        "Of the 17 that have finished, **16 were cleared at phase 1.**",
+        "**[Salesforce \u2013 Qualified](/mergers/MN-85007)** was the first knocked back, 8 business days after filing, only to come back stronger a few weeks later."
+      ],
+      "index": 10
+    },
+    {
       "id": "verdict",
       "kind": "stat",
       "tone": "cleared",
@@ -877,7 +965,7 @@
         "**95.2%** of waiver applications were granted. If you filed a merger in Australia in 2026, you were almost certainly fine."
       ],
       "coda": "Almost.",
-      "index": 7
+      "index": 11
     },
     {
       "id": "refusals",
@@ -903,13 +991,13 @@
           "text": "**[Insurance Australia Group \u2013 RAC Insurance](/mergers/MN-65005)**, declined 23 September (but not over)."
         }
       ],
-      "index": 8
+      "index": 12
     },
     {
       "id": "quiz-longest",
       "kind": "quiz",
       "tone": "refused",
-      "eyebrow": "Guess \u00b7 3 of 4",
+      "eyebrow": "Guess \u00b7 4 of 4",
       "question": "Which review concluded in 2026 took the longest?",
       "options": [
         {
@@ -937,7 +1025,7 @@
       "answers": [
         "MN-01072"
       ],
-      "index": 9
+      "index": 13
     },
     {
       "id": "extensions",
@@ -963,7 +1051,7 @@
         }
       ],
       "coda": "6 of the 7 phase 2 referrals had been extended in phase 1.",
-      "index": 10
+      "index": 14
     },
     {
       "id": "extension-cost",
@@ -983,7 +1071,7 @@
       "merger_id": "MN-90008",
       "heading": "Black Rhino - Club Hotel Motel Roma spent 56 business days in phase 1.",
       "lede": "It was the longest review of any deal the ACCC cleared at phase 1.",
-      "index": 11
+      "index": 15
     },
     {
       "id": "phase-2",
@@ -1020,7 +1108,7 @@
       ],
       "coda": "But 1 came back.",
       "coda_merger_id": "MN-30002",
-      "index": 12
+      "index": 16
     },
     {
       "id": "long-war",
@@ -1064,7 +1152,7 @@
       "body": [
         "Tribunal decision forthcoming."
       ],
-      "index": 13
+      "index": 17
     },
     {
       "id": "appeals",
@@ -1087,94 +1175,6 @@
         }
       ],
       "body": [],
-      "index": 14
-    },
-    {
-      "id": "pre-notification",
-      "kind": "stat",
-      "tone": "secondary-container",
-      "eyebrow": "Before the clock even starts",
-      "stat": 21,
-      "heading": "estimated median days in pre-notification, before day one",
-      "body": [
-        "The longest: **[Steadfast - Axiom Insurance Brokers](/mergers/MN-25024)**, an estimated **183 days** of conversation with the ACCC before the clock even started. [Kimberly-Clark / Kenvue](/mergers/MN-80005) and [Amadeus / Idemia](/mergers/MN-60027) took the next two places."
-      ],
-      "index": 15
-    },
-    {
-      "id": "quiz-parties",
-      "kind": "quiz",
-      "tone": "surface",
-      "eyebrow": "Guess \u00b7 4 of 4",
-      "question": "3,209 different companies appeared on the register in 2026. Who turned up most?",
-      "options": [
-        {
-          "key": "genesis-capital",
-          "label": "Genesis Capital"
-        },
-        {
-          "key": "coles",
-          "label": "Coles Group"
-        },
-        {
-          "key": "australian-venue-co",
-          "label": "Australian Venue Co"
-        },
-        {
-          "key": "eqt-fund-management-s-r-l",
-          "label": "EQT Fund Management"
-        }
-      ],
-      "answer": "australian-venue-co",
-      "answers": [
-        "australian-venue-co",
-        "coles"
-      ],
-      "body": [
-        "**A dead heat: Australian Venue Co and Coles Group, 22 matters each.** Next was EQT Fund Management, with 12."
-      ],
-      "index": 16
-    },
-    {
-      "id": "industries",
-      "kind": "ranking",
-      "tone": "primary-container",
-      "eyebrow": "What Australia actually bought",
-      "heading": "The most-tagged industry of the year was Financial Asset Investing.",
-      "ranking": [
-        {
-          "label": "Financial Asset Investing",
-          "value": 248
-        },
-        {
-          "label": "Other Auxiliary Finance and Investment Services",
-          "value": 113
-        },
-        {
-          "label": "Computer System Design and Related Services",
-          "value": 92
-        },
-        {
-          "label": "Non-Residential Property Operators",
-          "value": 65
-        }
-      ],
-      "ranking_unit": "Industry",
-      "index": 17
-    },
-    {
-      "id": "comeback",
-      "kind": "stat",
-      "tone": "cleared",
-      "glyph": "Refiled",
-      "eyebrow": "The comeback kids",
-      "lede": "Getting knocked back isn't the end.",
-      "stat": 20,
-      "heading": "deals were refused a waiver and came back as a full notification",
-      "body": [
-        "Of the 17 that have finished, **16 were cleared at phase 1.**",
-        "**[Salesforce \u2013 Qualified](/mergers/MN-85007)** was the first knocked back, 8 business days after filing, only to come back stronger a few weeks later."
-      ],
       "index": 18
     },
     {

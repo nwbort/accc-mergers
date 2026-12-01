@@ -1208,6 +1208,86 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             ),
         })
 
+    if pre["longest"]:
+        cards.append({
+            "id": "pre-notification",
+            "kind": "stat",
+            "tone": "secondary-container",
+            "eyebrow": "Before the clock even starts",
+            "stat": pre["median_days"],
+            "heading": "estimated median days in pre-notification, before day one",
+            "body": [
+                f"The longest: **{_link(pre['longest'][0]['merger_id'], pre['longest'][0]['merger_name'])}**, "
+                f"an estimated **{pre['longest'][0]['days']} days** of conversation with "
+                f"the ACCC before the clock even started. "
+                + _join([
+                    _link(r["merger_id"], r["merger_name"]) for r in pre["longest"][1:]
+                ])
+                + (
+                    " took the next two places."
+                    if len(pre["longest"]) > 2
+                    else " took second place."
+                ),
+            ],
+        })
+
+    if len(parties["top"]) >= MIN_QUIZ_OPTIONS:
+        cards.append({
+            "id": "quiz-parties",
+            "kind": "quiz",
+            "tone": "surface",
+            "eyebrow": "Guess",
+            "question": (
+                f"{parties['total']:,} different companies appeared on the register in "
+                f"{year}. Who turned up most?"
+            ),
+            "options": _shuffled(
+                [{"key": r["id"], "label": r["name"]} for r in parties["top"]],
+                "quiz-parties",
+                [r["id"] for r in leaders],
+            ),
+            "answer": top_party["id"],
+            "answers": [r["id"] for r in leaders],
+            "body": [_party_reveal(leaders, runner_up)],
+        })
+
+    if inds["top"]:
+        cards.append({
+            "id": "industries",
+            "kind": "ranking",
+            "tone": "primary-container",
+            "eyebrow": "What Australia actually bought",
+            "heading": (
+                f"The most-tagged industry of the year was {inds['top'][0]['name']}."
+            ),
+            "ranking": [
+                {"label": r["name"], "value": r["count"]} for r in inds["top"]
+            ],
+            "ranking_unit": "Industry",
+        })
+
+    if first_refile:
+        cards.append({
+            "id": "comeback",
+            "kind": "stat",
+            "tone": "cleared",
+            # Not an outcome: a comeback is a matter going round again, so it
+            # takes the refiled mark rather than spending the cleared seal.
+            "glyph": GLYPH_REFILED,
+            "eyebrow": "The comeback kids",
+            "lede": "Getting knocked back isn't the end.",
+            "stat": refiles["refiled"],
+            "heading": "deals were refused a waiver and came back as a full notification",
+            "body": [
+                f"Of the {refiles['completed']} that have finished, "
+                f"**{refiles['cleared']} were cleared at phase 1.**",
+                f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
+                f"the first knocked back, {first_refile['waiver_business_days']} business "
+                f"days after filing, only to come back stronger "
+                f"{_gap_phrase(first_refile['gap_business_days'])}.",
+            ],
+        })
+
     if o["clearance_rate_pct"] is not None:
         body = []
         if o["waiver_grant_rate_pct"] is not None:
@@ -1458,86 +1538,6 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 for decision in appeals["decisions"]
             ],
             "body": [],
-        })
-
-    if pre["longest"]:
-        cards.append({
-            "id": "pre-notification",
-            "kind": "stat",
-            "tone": "secondary-container",
-            "eyebrow": "Before the clock even starts",
-            "stat": pre["median_days"],
-            "heading": "estimated median days in pre-notification, before day one",
-            "body": [
-                f"The longest: **{_link(pre['longest'][0]['merger_id'], pre['longest'][0]['merger_name'])}**, "
-                f"an estimated **{pre['longest'][0]['days']} days** of conversation with "
-                f"the ACCC before the clock even started. "
-                + _join([
-                    _link(r["merger_id"], r["merger_name"]) for r in pre["longest"][1:]
-                ])
-                + (
-                    " took the next two places."
-                    if len(pre["longest"]) > 2
-                    else " took second place."
-                ),
-            ],
-        })
-
-    if len(parties["top"]) >= MIN_QUIZ_OPTIONS:
-        cards.append({
-            "id": "quiz-parties",
-            "kind": "quiz",
-            "tone": "surface",
-            "eyebrow": "Guess",
-            "question": (
-                f"{parties['total']:,} different companies appeared on the register in "
-                f"{year}. Who turned up most?"
-            ),
-            "options": _shuffled(
-                [{"key": r["id"], "label": r["name"]} for r in parties["top"]],
-                "quiz-parties",
-                [r["id"] for r in leaders],
-            ),
-            "answer": top_party["id"],
-            "answers": [r["id"] for r in leaders],
-            "body": [_party_reveal(leaders, runner_up)],
-        })
-
-    if inds["top"]:
-        cards.append({
-            "id": "industries",
-            "kind": "ranking",
-            "tone": "primary-container",
-            "eyebrow": "What Australia actually bought",
-            "heading": (
-                f"The most-tagged industry of the year was {inds['top'][0]['name']}."
-            ),
-            "ranking": [
-                {"label": r["name"], "value": r["count"]} for r in inds["top"]
-            ],
-            "ranking_unit": "Industry",
-        })
-
-    if first_refile:
-        cards.append({
-            "id": "comeback",
-            "kind": "stat",
-            "tone": "cleared",
-            # Not an outcome: a comeback is a matter going round again, so it
-            # takes the refiled mark rather than spending the cleared seal.
-            "glyph": GLYPH_REFILED,
-            "eyebrow": "The comeback kids",
-            "lede": "Getting knocked back isn't the end.",
-            "stat": refiles["refiled"],
-            "heading": "deals were refused a waiver and came back as a full notification",
-            "body": [
-                f"Of the {refiles['completed']} that have finished, "
-                f"**{refiles['cleared']} were cleared at phase 1.**",
-                f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
-                f"the first knocked back, {first_refile['waiver_business_days']} business "
-                f"days after filing, only to come back stronger "
-                f"{_gap_phrase(first_refile['gap_business_days'])}.",
-            ],
         })
 
     # The only card the generator cannot write: the figures come from this
