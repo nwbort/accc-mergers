@@ -1,10 +1,10 @@
 {
   "live": true,
   "year": 2026,
-  "as_at": "2026-12-01",
+  "as_at": "2026-12-02",
   "frozen": false,
   "complete": false,
-  "coverage": "Figures cover 1 January to 1 December 2026; the year is not over.",
+  "coverage": "Figures cover 1 January to 2 December 2026; the year is not over.",
   "share_text": "{matters} mergers. {refused} refused.\nI got {score} out of {total} on Australia Merged {year}\nhttps://mergers.fyi/merged",
   "score_lines": {
     "0": "You got none of them. Don't worry - nobody saw this year coming either ([except us](/digest)).",
@@ -19,9 +19,9 @@
       "matters": 920,
       "notifications": 335,
       "waivers": 585,
-      "business_days": 224,
+      "business_days": 225,
       "per_business_day": 4.1,
-      "quiet_business_days": 4,
+      "quiet_business_days": 5,
       "busiest_day": "2026-08-14",
       "busiest_day_count": 13,
       "by_weekday": [
@@ -171,7 +171,7 @@
           "label": "Nov",
           "name": "November",
           "count": 67,
-          "estimated": 63,
+          "estimated": 56,
           "partial": false
         },
         {
@@ -179,7 +179,7 @@
           "label": "Dec",
           "name": "December",
           "count": 2,
-          "estimated": 4,
+          "estimated": 8,
           "partial": true
         }
       ],
@@ -289,7 +289,7 @@
       "refused_all_phase_2": true
     },
     "phase_2": {
-      "referred": 9,
+      "referred": 10,
       "completed": 8,
       "ceased_refiled": 1,
       "ceased_refiled_matter": {
@@ -300,6 +300,10 @@
         {
           "merger_id": "MN-05013",
           "merger_name": "Zoetis \u2013 Neogen Genomics Business"
+        },
+        {
+          "merger_id": "MN-20040",
+          "merger_name": "Tabcorp - BetMakers"
         }
       ],
       "outcomes": [
@@ -342,10 +346,10 @@
       "by_parties": 32,
       "by_accc": 3,
       "for_remedy": 8,
-      "base_phase_2_rate_pct": 2.1,
-      "phase_2_rate_given_extension_pct": 23.1,
-      "phase_2_preceded_by_extension": 6,
-      "phase_2_total": 7,
+      "base_phase_2_rate_pct": 2.4,
+      "phase_2_rate_given_extension_pct": 26.9,
+      "phase_2_preceded_by_extension": 7,
+      "phase_2_total": 8,
       "top": [
         {
           "merger_id": "MN-05013",
@@ -607,7 +611,7 @@
       ],
       "body": [
         "That's **4.1** per business day.",
-        "Only **4** of the year's 224 business days passed without a single filing."
+        "Only **5** of the year's 225 business days passed without a single filing."
       ],
       "index": 2
     },
@@ -703,7 +707,7 @@
           "label": "Nov",
           "name": "November",
           "count": 67,
-          "estimated": 63,
+          "estimated": 56,
           "partial": false
         },
         {
@@ -711,7 +715,7 @@
           "label": "Dec",
           "name": "December",
           "count": 2,
-          "estimated": 4,
+          "estimated": 8,
           "partial": true
         }
       ],
@@ -965,17 +969,17 @@
       ],
       "figures": [
         {
-          "value": 2.1,
+          "value": 2.4,
           "suffix": "%",
           "label": "phase 2 referral rate"
         },
         {
-          "value": 23.1,
+          "value": 26.9,
           "suffix": "%",
           "label": "referred when extended"
         }
       ],
-      "coda": "6 of the 7 phase 2 referrals had been extended in phase 1.",
+      "coda": "7 of the 8 phase 2 referrals had been extended in phase 1.",
       "index": 11
     },
     {
@@ -1004,7 +1008,7 @@
       "tone": "surface",
       "glyph": "Referred to phase 2",
       "eyebrow": "Phase 2",
-      "stat": 9,
+      "stat": 10,
       "heading": "matters reached phase 2 in 2026. 8 finished.",
       "rows": [
         {
@@ -1025,7 +1029,7 @@
         },
         {
           "glyph": "Under assessment",
-          "text": "**1 still running**: [Zoetis / Neogen](/mergers/MN-05013)"
+          "text": "**2 still running**: [Zoetis / Neogen](/mergers/MN-05013) and [Tabcorp - BetMakers](/mergers/MN-20040)"
         }
       ],
       "body": [
