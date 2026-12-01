@@ -1,6 +1,6 @@
 {
   "total_mergers": 347,
-  "total_waivers": 584,
+  "total_waivers": 585,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 308,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 556,
+    "Approved": 557,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.051369863013697,
-    "median_days": 21.0,
-    "average_business_days": 14.476027397260275,
-    "median_business_days": 15.0
+    "average_days": 21.04957264957265,
+    "median_days": 21,
+    "average_business_days": 14.475213675213675,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-20061",
+      "merger_name": "Bupa Health Centres \u2013 Complete Family Care medical centre in Newport, VIC",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T18:20:28+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-40059",
       "merger_name": "PAI Partners \u2013 Elemis",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-11-30T12:00:00Z",
       "page_modified_datetime": "2026-11-30T17:14:47+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-75073",
-      "merger_name": "Respect Group \u2013 Alino Living \u2013 Rumbalara House aged care and Adelene Village retirement village, Wyoming NSW",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T17:13:38+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
