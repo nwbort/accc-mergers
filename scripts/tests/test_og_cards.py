@@ -242,3 +242,28 @@ def test_the_shapes_are_the_ones_the_deck_wears():
     for name, radius in merged_og.SHAPES.items():
         values = [radius(i / 48 * 2 * math.pi) for i in range(48)]
         assert 0.4 < min(values) <= max(values) < 1.2, name
+
+
+def test_a_phase_2_clearance_shows_its_own_card():
+    phase_2 = decided(
+        phase_1_determination="Referred to phase 2",
+        phase_2_determination="Approved",
+        phase_2_determination_date="2026-12-01T12:00:00Z",
+        accc_determination="Approved",
+        stage="Phase 2 - detailed assessment",
+    )
+    assert current_card(phase_2) == "cleared-by-the-accc-after-phase-2.png"
+    assert current_card({**phase_2, "has_conditions": True}) == (
+        "cleared-with-conditions-by-the-accc-after-phase-2.png"
+    )
+    # A phase 2 refusal keeps the one refusal card.
+    refused = {**phase_2, "phase_2_determination": "Not approved", "accc_determination": "Not approved"}
+    assert current_card(refused) == "not-approved-by-the-accc.png"
+    # Still referred, not yet decided: the referral card.
+    referred = {**phase_2, "phase_2_determination": None, "accc_determination": None,
+                "status": "Under assessment"}
+    assert current_card(referred) == "referred-to-phase-2.png"
+
+
+def test_a_phase_1_clearance_keeps_the_plain_card():
+    assert current_card(decided()) == "cleared-by-the-accc.png"

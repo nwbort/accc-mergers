@@ -29,7 +29,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from scripts.atproto.card_image import render_status_card
+from scripts.atproto.card_image import PHASE_2_ACCENT, render_status_card
 from scripts.generate.merged_og import render as render_merged_card
 from scripts.atproto.post_bluesky import Milestone, milestones
 from scripts.generate.static_data.prune import prune_stale_files
@@ -65,6 +65,21 @@ CARDS: tuple[tuple[str, str], ...] = (
 )
 
 _FILES = {headline: f"{slugify(headline)}.png" for _, headline in CARDS}
+
+#: Outcomes reached in Phase 2 that get a card of their own. The milestone's
+#: headline is the same as phase 1's ("Cleared by the ACCC" either way, which
+#: is what the posts say), but a clearance after an in-depth review is a
+#: different story from a routine one, so its card says so: a Phase 2 kicker
+#: and detail line, and phase 2's amber in place of the white rule.
+PHASE_2_CARDS: tuple[str, ...] = (
+    "Cleared by the ACCC",
+    "Cleared with conditions by the ACCC",
+)
+PHASE_2_KICKER = "ACCC Phase 2 decision"
+PHASE_2_DETAIL = "After an in-depth Phase 2 review"
+_PHASE_2_FILES = {
+    headline: f"{slugify(headline)}-after-phase-2.png" for headline in PHASE_2_CARDS
+}
 
 #: Cards for whole pages rather than milestones, keyed by file name: pages
 #: people share on their own (the weekly digest on LinkedIn, the trackers in
@@ -130,11 +145,19 @@ def quarter_card(quarter: dict) -> str:
 #: than a page, so it is drawn in the deck's own shapes (merged_og.py).
 MERGED_CARD = "australia-merged.png"
 
-ALL_FILES = (*_FILES.values(), *PAGE_CARDS, MERGED_CARD)
+ALL_FILES = (*_FILES.values(), *_PHASE_2_FILES.values(), *PAGE_CARDS, MERGED_CARD)
 
 
-def card_for(milestone: Milestone) -> str | None:
-    """The card file name (``cleared-by-the-accc.png``) for one milestone."""
+def card_for(milestone: Milestone, *, phase_2: bool = False) -> str | None:
+    """The card file name (``cleared-by-the-accc.png``) for one milestone.
+
+    ``phase_2`` says the matter's determination was made in Phase 2; a
+    determination milestone then takes its Phase 2 card where there is one.
+    """
+    if phase_2 and _kind(milestone) == "determined":
+        card = _PHASE_2_FILES.get(milestone.headline)
+        if card:
+            return card
     return _FILES.get(milestone.headline)
 
 
@@ -154,7 +177,7 @@ def current_card(matter: dict) -> str | None:
     if not found:
         return None
     _, latest = max(enumerate(found), key=lambda pair: (pair[1].date, pair[0]))
-    return card_for(latest)
+    return card_for(latest, phase_2=bool(matter.get("phase_2_determination")))
 
 
 # Milestones that only stand while a state lasts, and the flag that says it
@@ -181,6 +204,15 @@ def write_cards(out_dir: Path = OG_DIR) -> list[str]:
             raise RuntimeError("no usable font found; cannot draw the cards")
         (out_dir / _FILES[headline]).write_bytes(png)
         written.append(_FILES[headline])
+    for headline, name in _PHASE_2_FILES.items():
+        png = render_status_card(
+            kind="determined", headline=headline,
+            kicker=PHASE_2_KICKER, detail=PHASE_2_DETAIL, accent=PHASE_2_ACCENT,
+        )
+        if png is None:
+            raise RuntimeError("no usable font found; cannot draw the cards")
+        (out_dir / name).write_bytes(png)
+        written.append(name)
     for name, spec in PAGE_CARDS.items():
         png = render_status_card(**spec)
         if png is None:
