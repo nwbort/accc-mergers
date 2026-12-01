@@ -302,8 +302,16 @@
     },
     "vertical_foreclosure": {
       "label": "Vertical foreclosure",
-      "count": 3,
+      "count": 4,
       "matters": [
+        {
+          "merger_id": "MN-20040",
+          "merger_name": "Tabcorp - BetMakers",
+          "source": "phase2_notice",
+          "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+          "excerpt": "The extent to which foreclosed rivals\u2019 sales would divert to Tabcorp.",
+          "matched_phrase": "foreclose"
+        },
         {
           "merger_id": "MN-65005",
           "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
@@ -430,7 +438,7 @@
     },
     "entry_barriers": {
       "label": "Entry barriers",
-      "count": 39,
+      "count": 40,
       "matters": [
         {
           "merger_id": "MN-01068",
@@ -470,6 +478,14 @@
           "source": "phase2_notice",
           "heading": "Competition effects in the supply of genomic testing services for cattle in Australia",
           "excerpt": "The extent to which cattle breed associations could credibly threaten to bypass the merged entity, either by self-supplying genomic testing services for cattle in Australia and/or sponsoring new entry or expansion.",
+          "matched_phrase": "new entry"
+        },
+        {
+          "merger_id": "MN-20040",
+          "merger_name": "Tabcorp - BetMakers",
+          "source": "phase2_notice",
+          "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+          "excerpt": "The likelihood of timely new entry and expansion of wagering technology service providers from which wagering service providers could obtain Racing Data Feeds and/or white-label solutions, including from overseas providers.",
           "matched_phrase": "new entry"
         },
         {
@@ -748,7 +764,7 @@
     }
   },
   "unclassified": {
-    "count": 58,
+    "count": 70,
     "matters": [
       {
         "merger_id": "MN-01019",
@@ -905,6 +921,78 @@
         "merger_name": "Zoetis \u2013 Neogen Genomics Business",
         "heading": "Competition effects in the supply of genomic testing services for cattle in Australia",
         "excerpt": "The extent to which the merged entity would gain access to additional genetic information, whether this information would provide the merged entity with competitive advantages not available to its rivals and the effect of any such advantages on competition."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "Relevant areas of competition",
+        "excerpt": "The extent to which racing and sports wagering are substitutes, including: o whether consumers consider sports and racing wagering close substitutes, and o whether wagering providers with a sports focus competitively constrain providers of racing wagering."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "Relevant areas of competition",
+        "excerpt": "The extent to which suppliers of white-label wagering technology solutions are also suppliers of racing and odds data, and/or suppliers of racing and odds data are also suppliers of white-label wagering technology solutions."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+        "excerpt": "The extent to which there are alternative wagering technology service providers that supply substitutable wagering technology products for each of the relevant BetMakers products (eg. Racing Data Feeds or white-label solutions) to which wagering service providers could switch, including whether those alternatives have the capacity to take on new customers."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+        "excerpt": "Whether the Racing Data Feeds supplied by BetMakers could be obtained directly by wagering service providers and the relative cost of doing so."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+        "excerpt": "The costs and risks that wagering service providers face in switching wagering technology service providers (Racing Data Feeds and white-label solutions)."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+        "excerpt": "The margins BetMakers makes on the incremental supply of Racing Data Feeds and its white-label solution, Apollo."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+        "excerpt": "The margins Tabcorp makes on the incremental supply of wagering services to end- customers."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+        "excerpt": "The extent to which withdrawing or degrading BetMakers\u2019 data feeds to Tabcorp\u2019s rivals would increase their costs and/or reduce their product quality."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+        "excerpt": "The extent to which wagering service providers that use BetMakers\u2019 Apollo product perform an important competitive role in the supply of wagering service products."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "Access to competitively significant information about Tabcorp\u2019s rival wagering service providers",
+        "excerpt": "The extent to which BetMakers has access to competitively significant information of Tabcorp\u2019s rival wagering service providers."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "Access to competitively significant information about Tabcorp\u2019s rival wagering service providers",
+        "excerpt": "Whether Tabcorp\u2019s rival wagering service providers would be able to avoid sharing information with the merged entity, such that Tabcorp would not receive the competitively significant information post-Acquisition."
+      },
+      {
+        "merger_id": "MN-20040",
+        "merger_name": "Tabcorp - BetMakers",
+        "heading": "Access to competitively significant information about Tabcorp\u2019s rival wagering service providers",
+        "excerpt": "The likely effect of Tabcorp\u2019s access to competitively significant information, for example, whether it reduces Tabcorp\u2019s rivals\u2019 incentives to price aggressively for customers and introduce new product features."
       },
       {
         "merger_id": "MN-30002",

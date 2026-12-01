@@ -2727,6 +2727,27 @@ class TestTheoriesOfHarmGenerate:
         assert any('meaningfully constrain the merged entity' in e for e in excerpts)
         assert any('compete closely in Western Australia' in e for e in excerpts)
 
+    def test_item_with_sub_items_is_classified_on_its_flattened_text(self):
+        mergers = [{
+            'merger_id': 'MN-20040',
+            'merger_name': 'Tabcorp - BetMakers',
+            'events': [{
+                'phase2_notice_matters_to_investigate': [{
+                    'heading': 'Relevant areas of competition',
+                    'items': [{
+                        'text': 'The extent to which racing and sports wagering are substitutes, including:',
+                        'sub_items': ['whether new entry and expansion is likely, and'],
+                    }],
+                }],
+            }],
+        }]
+        payload = theories_of_harm.generate(mergers, {})
+        excerpts = [m['excerpt'] for m in payload['categories']['entry_barriers']['matters']]
+        assert excerpts == [
+            'The extent to which racing and sports wagering are substitutes, including:'
+            ' whether new entry and expansion is likely, and'
+        ]
+
     def test_coordinated_effects_from_real_nocc_excerpt(self):
         payload = theories_of_harm.generate([], _nocc_fixture())
         matters = payload['categories']['coordinated_effects']['matters']
