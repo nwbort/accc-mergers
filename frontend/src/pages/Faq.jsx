@@ -77,35 +77,48 @@ export function FaqList({ items = [] }) {
   );
 }
 
-export default function Faq() {
-  const [cacheKey, url] = faqFetch();
-  const { data, loading, error } = useFetchData(url, { cacheKey });
+/**
+ * The whole page body below <head>: heading, questions and closing line. The
+ * build-time prerenderer renders this (src/prerender/renderStatic.jsx), so the
+ * static HTML is the page itself rather than just its cards — main.jsx holds
+ * it on screen until the app mounts, and a body without the page's wrapper and
+ * <h1> would visibly jump when React replaced it.
+ */
+export function FaqPage({ items, loading = false, error = null }) {
   // No fade over this page's own prerendered HTML on first load (useFadeIn).
   const fadeIn = useFadeIn();
 
   return (
+    <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8${fadeIn}`}>
+      <header className="mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+          Frequently Asked Questions
+        </h1>
+      </header>
+
+      {loading && <LoadingSpinner />}
+      {error && <ErrorMessage message={error} />}
+      {items && <FaqList items={items} />}
+
+      <p className="mt-8 text-gray-700">
+        Any more questions?{' '}
+        <Link to="/feedback" className={LINK}>
+          Let me know
+        </Link>
+        .
+      </p>
+    </div>
+  );
+}
+
+export default function Faq() {
+  const [cacheKey, url] = faqFetch();
+  const { data, loading, error } = useFetchData(url, { cacheKey });
+
+  return (
     <>
       <SEO title={PAGE_META.title} description={PAGE_META.description} url="/faq" />
-
-      <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8${fadeIn}`}>
-        <header className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-            Frequently Asked Questions
-          </h1>
-        </header>
-
-        {loading && <LoadingSpinner />}
-        {error && <ErrorMessage message={error} />}
-        {data && <FaqList items={data.items} />}
-
-        <p className="mt-8 text-gray-700">
-          Any more questions?{' '}
-          <Link to="/feedback" className={LINK}>
-            Let me know
-          </Link>
-          .
-        </p>
-      </div>
+      <FaqPage items={data?.items} loading={loading} error={error} />
     </>
   );
 }
