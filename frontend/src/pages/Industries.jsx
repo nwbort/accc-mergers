@@ -1,9 +1,11 @@
 import { useState, Fragment } from 'react';
+import { useSearchParams } from 'react-router';
 import LoadingSpinner, { Spinner } from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import IndustryMergerGroups from '../components/IndustryMergerGroups';
 import Treemap from '../components/Treemap';
 import SearchInput from '../components/SearchInput';
+import SegmentedToggle from '../components/SegmentedToggle';
 import SEO from '../components/SEO';
 import { dataCache } from '../utils/dataCache';
 import { fetchIndustryNode } from '../utils/industryNode';
@@ -19,10 +21,45 @@ const PAGE_META = STATIC_PAGE_META['/industries'];
 
 const SCROLL_THRESHOLD = 6; // Show scrollable container when industry has more than this many mergers
 
+// The all / notifications / waivers toggle, kept in ?type= so a filtered view
+// can be linked to. Each entry names the industries.json fields it reads.
+const MATTER_TYPES = {
+  all: { label: 'All', count: 'merger_count', total: 'total_mergers', noun: 'reviews' },
+  notifications: { label: 'Notifications', count: 'notification_count', total: 'total_notifications', noun: 'notifications' },
+  waivers: { label: 'Waivers', count: 'waiver_count', total: 'total_waivers', noun: 'waivers' },
+};
+const TYPE_OPTIONS = Object.entries(MATTER_TYPES).map(([value, { label }]) => ({ value, label }));
+
+function matchesType(merger, type) {
+  if (type === 'notifications') return !merger.is_waiver;
+  if (type === 'waivers') return Boolean(merger.is_waiver);
+  return true;
+}
+
 function Industries() {
   const [industriesListKey, industriesListUrl] = industriesListFetch();
   const { data: industriesData, loading, error } = useFetchData(industriesListUrl, { cacheKey: industriesListKey });
-  const industries = industriesData?.industries || [];
+  const [searchParams, setSearchParams] = useSearchParams();
+  const matterType = MATTER_TYPES[searchParams.get('type')] ? searchParams.get('type') : 'all';
+  const typeConfig = MATTER_TYPES[matterType];
+  const setMatterType = (value) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (value === 'all') next.delete('type');
+      else next.set('type', value);
+      return next;
+    }, { replace: true });
+  };
+
+  // Each industry with merger_count re-read for the selected type, so the
+  // treemap, table and stats below all count the same thing. Industries with
+  // nothing of that type drop out.
+  const industries = (industriesData?.industries || [])
+    .map((industry) => ({
+      ...industry,
+      merger_count: industry[typeConfig.count] ?? industry.merger_count,
+    }))
+    .filter((industry) => industry.merger_count > 0);
 
   // Sum of per-industry counts. Used only as the denominator for each
   // industry's "share" (so shares total 100%) — NOT as the headline total,
@@ -30,7 +67,7 @@ function Industries() {
   const sumOfIndustryCounts = industries.reduce((sum, i) => sum + i.merger_count, 0);
   // True count of distinct mergers, provided by the data pipeline. Falls back
   // to the (over-counted) sum for older cached payloads.
-  const totalMergerReviews = industriesData?.total_mergers ?? sumOfIndustryCounts;
+  const totalMergerReviews = industriesData?.[typeConfig.total] ?? sumOfIndustryCounts;
 
   const [industryMergersMap, setIndustryMergersMap] = useState(() => dataCache.get('industry-mergers-map') || {});
   const [loadingIndustries, setLoadingIndustries] = useState({});
@@ -74,7 +111,7 @@ function Industries() {
 
   const getMergersForIndustry = (code) => {
     // Return cached mergers if available
-    return industryMergersMap[code] || [];
+    return (industryMergersMap[code] || []).filter((m) => matchesType(m, matterType));
   };
 
   const filteredIndustries = industries
@@ -130,11 +167,19 @@ function Industries() {
           <p className="mt-1 text-sm text-gray-500 max-w-xl">
             Which sectors of the economy draw the most ACCC scrutiny.
           </p>
+          <div className="mt-4">
+            <SegmentedToggle
+              ariaLabel="Matter type"
+              options={TYPE_OPTIONS}
+              value={matterType}
+              onChange={setMatterType}
+            />
+          </div>
         </div>
         <div className="flex gap-6 shrink-0">
           {[
             { label: 'sectors', value: industries.length },
-            { label: 'reviews', value: totalMergerReviews },
+            { label: typeConfig.noun, value: totalMergerReviews },
             { label: 'avg / sector', value: industries.length > 0 ? (sumOfIndustryCounts / industries.length).toFixed(1) : 0 },
           ].map(({ label, value }) => (
             <div key={label}>
@@ -179,7 +224,7 @@ function Industries() {
       <div className="bg-white border border-gray-100 shadow-card rounded-2xl overflow-hidden">
         <table className="min-w-full divide-y divide-gray-100">
           <caption className="sr-only">
-            Industry breakdown of Australian merger reviews by ANZSIC code, showing merger counts and each industry's share of all reviews
+            {`Industry breakdown of Australian merger ${typeConfig.noun} by ANZSIC code, showing counts and each industry's share of all ${typeConfig.noun}`}
           </caption>
           <thead>
             <tr className="bg-gray-50/80">
@@ -187,7 +232,7 @@ function Industries() {
                 Industry name
               </th>
               <th className={`px-6 py-3.5 text-left ${SECTION_HEADING}`}>
-                Mergers &amp; share of all reviews
+                Mergers &amp; share of all {typeConfig.noun}
               </th>
             </tr>
           </thead>
@@ -250,7 +295,7 @@ function Industries() {
                           aria-valuenow={parseFloat(percentage)}
                           aria-valuemin={0}
                           aria-valuemax={100}
-                          aria-label={`${percentage}% of all reviews`}
+                          aria-label={`${percentage}% of all ${typeConfig.noun}`}
                         >
                           <div
                             className="bg-primary h-1.5 rounded-full transition-all duration-300"
