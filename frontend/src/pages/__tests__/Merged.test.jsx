@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
@@ -490,6 +490,55 @@ describe('Australia Merged', () => {
     await waitFor(() => expect(pinged()).toContain('merged_open'));
     expect(pinged().some((t) => t.startsWith('merged_answer_') || t.startsWith('merged_score_')))
       .toBe(false);
+  });
+
+  // --- the idle arrow ----------------------------------------------------
+
+  const idleHint = (index) =>
+    document.querySelectorAll('[data-card]')[index].querySelector('[data-idle-hint]')
+      ?.dataset.idleHint;
+
+  it('brings the arrow back under a card the reader has stayed on', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      renderMerged();
+      await screen.findByText('Australia Merged');
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+
+      // Not straight away: there is a card to read first.
+      expect(idleHint(1)).toBe('hidden');
+      await act(async () => vi.advanceTimersByTime(8000));
+      expect(idleHint(1)).toBe('shown');
+
+      // Moving on starts the wait again, and the card left behind lets go.
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+      expect(idleHint(1)).toBe('hidden');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('waits for an answer before nudging past a question', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      renderMerged();
+      await screen.findByText('Australia Merged');
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+      // Card 3 is the weekday question.
+      await act(async () => vi.advanceTimersByTime(20000));
+      expect(idleHint(2)).toBe('hidden');
+
+      // Answering starts the clock: the reveal is something to read.
+      await user.click(screen.getByRole('button', { name: 'Friday' }));
+      expect(idleHint(2)).toBe('hidden');
+      await act(async () => vi.advanceTimersByTime(8000));
+      expect(idleHint(2)).toBe('shown');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('takes one answer per question and no more', async () => {

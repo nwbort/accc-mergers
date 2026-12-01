@@ -278,16 +278,50 @@ function ComingSoon({ card }) {
  * nudging the way that reader moves: up with the finger on touch, down with
  * the scroll or the key on a desktop. `motion-reduce` stops the nudge.
  */
-function StartHint({ coarse }) {
+function NudgeArrow({ coarse }) {
   const Arrow = coarse ? FaArrowUp : FaArrowDown;
+  return (
+    <Arrow
+      aria-hidden="true"
+      className={`${coarse ? 'animate-m3-nudge-up' : 'animate-m3-nudge-down'} motion-reduce:animate-none`}
+    />
+  );
+}
+
+function StartHint({ coarse }) {
   return (
     <p className="mt-7 inline-flex flex-col items-center gap-2 text-sm font-semibold text-m3-on-surface-variant">
       {coarse ? 'Swipe up to begin' : 'Scroll, or press the down arrow'}
-      <Arrow
-        aria-hidden="true"
-        className={`${coarse ? 'animate-m3-nudge-up' : 'animate-m3-nudge-down'} motion-reduce:animate-none`}
-      />
+      <NudgeArrow coarse={coarse} />
     </p>
+  );
+}
+
+/**
+ * How long a reader can sit on a card before the arrow comes back to say
+ * there is more. Long enough to read a card with a reveal on it without
+ * being hurried, short enough to catch someone who has stopped because they
+ * don't know the deck goes on.
+ */
+const IDLE_HINT_MS = 8000;
+
+/**
+ * The arrow alone, under a card the reader has stayed on for IDLE_HINT_MS.
+ * Its line is always there, invisible until then, so fading in never moves
+ * the card; it is decorative, since the toolbar's buttons and the keys are
+ * the real way on.
+ */
+function IdleHint({ coarse, shown }) {
+  return (
+    <div
+      aria-hidden="true"
+      data-idle-hint={shown ? 'shown' : 'hidden'}
+      className={`mt-1 flex h-5 justify-center text-m3-on-surface-variant transition-opacity duration-700 ease-m3-emphasized motion-reduce:transition-none ${
+        shown ? 'opacity-100' : 'opacity-0'
+      }`}
+    >
+      {shown && <NudgeArrow coarse={coarse} />}
+    </div>
   );
 }
 
@@ -387,6 +421,18 @@ export default function Merged() {
     writeAnswers({});
     go(0);
   };
+
+  // The arrow comes back under a card the reader has stayed on: reset on
+  // every move and every answer (a fresh reveal is something to read).
+  // The timer records *which* moment went idle — this card, these answers —
+  // so a move or an answer makes it stale by itself, with nothing to reset.
+  const moment = `${current}|${JSON.stringify(answers)}`;
+  const [idleAt, setIdleAt] = useState(null);
+  useEffect(() => {
+    const timer = setTimeout(() => setIdleAt(moment), IDLE_HINT_MS);
+    return () => clearTimeout(timer);
+  }, [moment]);
+  const idle = idleAt === moment;
 
   // How far readers get, counted once each per visit: the deck opened, moved
   // past its first card, reached its last.
@@ -497,7 +543,7 @@ export default function Merged() {
       </div>
 
       <div ref={deck} className="-mt-16 bg-m3-surface-container-low pt-16 text-m3-on-surface">
-        {cards.map((card) => (
+        {cards.map((card, index) => (
           <MergedCard
             key={card.id}
             card={card}
@@ -551,7 +597,18 @@ export default function Merged() {
                   <FaRedo aria-hidden="true" />
                   Start again
                 </button>
-              ) : null
+              ) : (
+                // Not on a question still waiting for its answer: there the
+                // thing to do is answer, not move on.
+                <IdleHint
+                  coarse={coarse}
+                  shown={
+                    idle &&
+                    index === current &&
+                    !(card.kind === 'quiz' && picked[card.id] == null)
+                  }
+                />
+              )
             }
           />
         ))}
