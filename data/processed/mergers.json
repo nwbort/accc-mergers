@@ -71754,6 +71754,64 @@
     "is_waiver": true
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/bgis-western-aire",
+    "merger_name": "BGIS - Western Aire",
+    "status": "Assessment completed",
+    "merger_id": "WA-40057",
+    "effective_notification_datetime": "2026-11-06T12:00:00Z",
+    "original_notification_datetime": "2026-11-06T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-01T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-01T17:32:27+11:00",
+    "acquirers": [
+      {
+        "name": "BGIS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "83 064 638 197"
+      }
+    ],
+    "targets": [
+      {
+        "name": "WESTERN AIRE MECHANICAL SERVICES PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "40 652 233 826"
+      }
+    ],
+    "other_parties": [],
+    "anzsic_codes": [
+      {
+        "code": "3233",
+        "name": "Air Conditioning and Heating Services"
+      },
+      {
+        "code": "6720",
+        "name": "Real Estate Services"
+      }
+    ],
+    "merger_description": "BGIS Pty Ltd (**BGIS**) proposes to acquire 100% of the shares in Western Aire Mechanical Services Pty Ltd (**Western Aire**).\n\nBGIS is part of the BGIS group, which provides facilities management and technical services across Australia. BGIS also provides heating, ventilation and air conditioning, and mechanical services (**HVAC services**) in Western Australia through another member of the BGIS group (**CMS Engineering Pty Ltd**).\n\nWestern Aire is a Western Australian business providing HVAC services, including maintenance, servicing and project work.\n\nThe acquisition will occur by way of a share purchase under which BGIS will acquire all of the issued shares in Western Aire from its existing shareholders. Following completion, Western Aire will become a wholly owned subsidiary of BGIS.",
+    "events": [
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Notification waiver determination published"
+      },
+      {
+        "date": "2026-11-06T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      },
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Waiver application determination: Approved",
+        "display_title": "Waiver application determination: Approved",
+        "is_determination_event": true
+      }
+    ],
+    "is_waiver": true
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/paragon-care-%E2%80%93-presidental",
     "merger_name": "Paragon Care \u2013 Presidental",
     "status": "Assessment completed",

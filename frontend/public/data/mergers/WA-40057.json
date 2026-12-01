@@ -1,0 +1,108 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/bgis-western-aire",
+  "merger_name": "BGIS - Western Aire",
+  "status": "Assessment completed",
+  "merger_id": "WA-40057",
+  "effective_notification_datetime": "2026-11-06T12:00:00Z",
+  "original_notification_datetime": "2026-11-06T12:00:00Z",
+  "stage": "Waiver application",
+  "determination_publication_date": "2026-12-01T12:00:00Z",
+  "accc_determination": "Approved",
+  "acquirers": [
+    {
+      "name": "BGIS PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "83 064 638 197",
+      "party_page": {
+        "id": "bgis-pty-ltd",
+        "name": "Bgis Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "WESTERN AIRE MECHANICAL SERVICES PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "40 652 233 826",
+      "party_page": {
+        "id": "western-aire-mechanical-services-pty-ltd",
+        "name": "Western Aire Mechanical Services Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [],
+  "anzsic_codes": [
+    {
+      "code": "3233",
+      "name": "Air Conditioning and Heating Services"
+    },
+    {
+      "code": "6720",
+      "name": "Real Estate Services"
+    }
+  ],
+  "merger_description": "BGIS Pty Ltd (**BGIS**) proposes to acquire 100% of the shares in Western Aire Mechanical Services Pty Ltd (**Western Aire**).\n\nBGIS is part of the BGIS group, which provides facilities management and technical services across Australia. BGIS also provides heating, ventilation and air conditioning, and mechanical services (**HVAC services**) in Western Australia through another member of the BGIS group (**CMS Engineering Pty Ltd**).\n\nWestern Aire is a Western Australian business providing HVAC services, including maintenance, servicing and project work.\n\nThe acquisition will occur by way of a share purchase under which BGIS will acquire all of the issued shares in Western Aire from its existing shareholders. Following completion, Western Aire will become a wholly owned subsidiary of BGIS.",
+  "events": [
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Notification waiver determination published",
+      "display_title": "Notification waiver determination published",
+      "phase": "Waiver"
+    },
+    {
+      "date": "2026-11-06T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Waiver application determination: Approved",
+      "display_title": "Waiver application determination: Approved",
+      "is_determination_event": true,
+      "phase": "Waiver"
+    }
+  ],
+  "is_waiver": true,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-25011",
+      "merger_name": "BGIS - Ascot Air",
+      "acquirers": [
+        "BGIS PTY LTD"
+      ],
+      "targets": [
+        "ASCOT AIR FACILITIES PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-55020",
+      "merger_name": "BGIS - Safe Fire Electrical",
+      "acquirers": [
+        "BGIS PTY LTD"
+      ],
+      "targets": [
+        "FIRE SYSTEMS (S.A.) PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-15027",
+      "merger_name": "Partnered Health - Ryan Plaza Medical Services",
+      "acquirers": [
+        "PH MEDICAL CENTRES PTY LTD"
+      ],
+      "targets": [
+        "Ryan Plaza Medical Services Pty Ltd"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "og_card": "notification-waiver-granted.png"
+}
