@@ -125,7 +125,11 @@ describe('a preloaded page', () => {
         </HelmetProvider>,
       );
     startTransition(render);
-    await new Promise((r) => setTimeout(r, 50));
+    // Wait for the page itself, not a fixed delay: on a loaded CI runner the
+    // transition can take longer than any guess, and the check then reads the
+    // prerendered HTML it started from. Every frame painted on the way is
+    // still in `painted`, so a spinner shown first still fails the test.
+    await vi.waitFor(() => expect(el.innerHTML).toContain('<h1'), { timeout: 5000 });
     const html = el.innerHTML;
     root.unmount();
     return { painted, html };
