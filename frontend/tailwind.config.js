@@ -165,6 +165,7 @@ export default {
         'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',
         'm3-pop': 'm3Pop 0.38s cubic-bezier(0.34, 1.45, 0.64, 1) both',
         'm3-nudge-up': 'm3NudgeUp 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
+        'm3-nudge-down': 'm3NudgeDown 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
         // The Australia Merged banner's confetti, bobbing. Each piece sets its
         // own duration and delay so they never move in step.
         'm3-drift': 'm3Drift 9s ease-in-out infinite',
@@ -203,12 +204,16 @@ export default {
           '33%': { transform: 'translate(-4px, -7px)' },
           '66%': { transform: 'translate(3px, 4px)' },
         },
-        // The deck's "swipe up to begin" nudge: a drift up and back, the way
-        // a swipe moves the deck, not a bounce, so it reads as direction
-        // rather than as an alert.
+        // The deck's start hint: a drift and back, not a bounce, so it reads
+        // as direction rather than as an alert. Up for a swipe on touch, down
+        // for a scroll or the down-arrow key on a desktop.
         m3NudgeUp: {
           '0%, 55%, 100%': { transform: 'translateY(0)' },
           '28%': { transform: 'translateY(-7px)' },
+        },
+        m3NudgeDown: {
+          '0%, 55%, 100%': { transform: 'translateY(0)' },
+          '28%': { transform: 'translateY(7px)' },
         },
         gradient: {
           '0%, 100%': { backgroundPosition: '0% 50%' },

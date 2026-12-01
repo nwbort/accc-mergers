@@ -16,9 +16,9 @@
   "quiz_total": 4,
   "facts": {
     "volume": {
-      "matters": 913,
-      "notifications": 334,
-      "waivers": 579,
+      "matters": 920,
+      "notifications": 335,
+      "waivers": 585,
       "business_days": 224,
       "per_business_day": 4.1,
       "quiet_business_days": 4,
@@ -28,19 +28,19 @@
         {
           "day": "Monday",
           "short": "Mon",
-          "count": 142,
+          "count": 143,
           "weekend": false
         },
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 190,
+          "count": 192,
           "weekend": false
         },
         {
           "day": "Wednesday",
           "short": "Wed",
-          "count": 157,
+          "count": 160,
           "weekend": false
         },
         {
@@ -52,7 +52,7 @@
         {
           "day": "Friday",
           "short": "Fri",
-          "count": 223,
+          "count": 224,
           "weekend": false
         },
         {
@@ -71,11 +71,11 @@
       "busiest_weekday": "Friday",
       "quietest_weekday": "Monday",
       "weekday_counts": {
-        "Monday": 142,
-        "Tuesday": 190,
-        "Friday": 223,
+        "Monday": 143,
+        "Tuesday": 192,
+        "Friday": 224,
         "Thursday": 182,
-        "Wednesday": 157,
+        "Wednesday": 160,
         "Saturday": 14,
         "Sunday": 5
       },
@@ -170,15 +170,15 @@
           "month": 11,
           "label": "Nov",
           "name": "November",
-          "count": 61,
-          "estimated": 59,
+          "count": 67,
+          "estimated": 63,
           "partial": false
         },
         {
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 1,
+          "count": 2,
           "estimated": 4,
           "partial": true
         }
@@ -262,7 +262,7 @@
       "notifications_completed": 305,
       "notifications_ceased": 5,
       "clearance_rate_pct": 97.7,
-      "waivers_decided": 579,
+      "waivers_decided": 585,
       "waiver_grant_rate_pct": 95.2,
       "waivers_declined": 28,
       "refused": [
@@ -409,7 +409,7 @@
       }
     },
     "pre_notification": {
-      "estimated": 334,
+      "estimated": 335,
       "median_days": 21,
       "longest": [
         {
@@ -430,7 +430,7 @@
       ]
     },
     "parties": {
-      "total": 2980,
+      "total": 3001,
       "top": [
         {
           "id": "australian-venue-co",
@@ -462,15 +462,15 @@
       "top": [
         {
           "name": "Financial Asset Investing",
-          "count": 248
+          "count": 251
         },
         {
           "name": "Other Auxiliary Finance and Investment Services",
-          "count": 113
+          "count": 115
         },
         {
           "name": "Computer System Design and Related Services",
-          "count": 92
+          "count": 93
         },
         {
           "name": "Non-Residential Property Operators",
@@ -582,7 +582,7 @@
       "tone": "primary",
       "eyebrow": "2026 year in review",
       "heading": "Australia Merged",
-      "lede": "Year one of mandatory merger control. **913 deals** went to the ACCC. Almost all of them were fine.",
+      "lede": "Year one of mandatory merger control. **920 deals** went to the ACCC. Almost all of them were fine.",
       "body": [
         "Almost."
       ],
@@ -593,15 +593,15 @@
       "kind": "stat",
       "tone": "primary-container",
       "eyebrow": "The scale",
-      "stat": 913,
+      "stat": 920,
       "heading": "matters came to the ACCC in 2026",
       "figures": [
         {
-          "value": 334,
+          "value": 335,
           "label": "notifications"
         },
         {
-          "value": 579,
+          "value": 585,
           "label": "waiver applications"
         }
       ],
@@ -702,15 +702,15 @@
           "month": 11,
           "label": "Nov",
           "name": "November",
-          "count": 61,
-          "estimated": 59,
+          "count": 67,
+          "estimated": 63,
           "partial": false
         },
         {
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 1,
+          "count": 2,
           "estimated": 4,
           "partial": true
         }
@@ -760,19 +760,19 @@
         {
           "day": "Monday",
           "short": "Mon",
-          "count": 142,
+          "count": 143,
           "weekend": false
         },
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 190,
+          "count": 192,
           "weekend": false
         },
         {
           "day": "Wednesday",
           "short": "Wed",
-          "count": 157,
+          "count": 160,
           "weekend": false
         },
         {
@@ -784,7 +784,7 @@
         {
           "day": "Friday",
           "short": "Fri",
-          "count": 223,
+          "count": 224,
           "weekend": false
         },
         {
@@ -801,7 +801,7 @@
         }
       ],
       "body": [
-        "**Friday 14 August.** Fridays took 223 filings across the year. Mondays took 142.",
+        "**Friday 14 August.** Fridays took 224 filings across the year. Mondays took 143.",
         "19 deals were filed on a **weekend**. 2 lonely souls filed on Saturday 3 January."
       ],
       "answers": [
@@ -818,15 +818,15 @@
       "ranking": [
         {
           "label": "Financial Asset Investing",
-          "value": 248
+          "value": 251
         },
         {
           "label": "Other Auxiliary Finance and Investment Services",
-          "value": 113
+          "value": 115
         },
         {
           "label": "Computer System Design and Related Services",
-          "value": 92
+          "value": 93
         },
         {
           "label": "Non-Residential Property Operators",
@@ -841,7 +841,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 2 of 4",
-      "question": "2,980 different companies appeared on the register in 2026. Who turned up most?",
+      "question": "3,001 different companies appeared on the register in 2026. Who turned up most?",
       "options": [
         {
           "key": "genesis-capital",
@@ -1196,7 +1196,7 @@
       "kind": "closing",
       "tone": "primary",
       "eyebrow": "That was year one",
-      "heading": "913 matters",
+      "heading": "920 matters",
       "lede": "See you in 2027.",
       "score_label": "Your quiz results:",
       "share_label": "Share your result",

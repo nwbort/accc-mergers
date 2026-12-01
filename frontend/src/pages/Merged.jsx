@@ -274,26 +274,19 @@ function ComingSoon({ card }) {
  * something says otherwise.
  *
  * A touch reader swipes and a desktop reader has a keyboard, so each is told
- * the thing that applies to them. Only the touch arrow moves — on a desktop
- * the sentence does the work and a looping animation beside a wall of text is
- * just motion — and `motion-reduce` stops even that.
+ * the thing that applies to them, with the arrow centred under the words and
+ * nudging the way that reader moves: up with the finger on touch, down with
+ * the scroll or the key on a desktop. `motion-reduce` stops the nudge.
  */
 function StartHint({ coarse }) {
-  // On touch the gesture is a swipe up, so the arrow points up and sits below
-  // the words, where the finger starts; it nudges upward, the way the deck
-  // will move. On a desktop the down arrow names the key to press.
-  if (coarse) {
-    return (
-      <p className="mt-7 inline-flex flex-col items-center gap-2 text-sm font-semibold text-m3-on-surface-variant">
-        Swipe up to begin
-        <FaArrowUp aria-hidden="true" className="animate-m3-nudge-up motion-reduce:animate-none" />
-      </p>
-    );
-  }
+  const Arrow = coarse ? FaArrowUp : FaArrowDown;
   return (
-    <p className="mt-7 inline-flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant">
-      <FaArrowDown aria-hidden="true" />
-      Scroll, or press the down arrow
+    <p className="mt-7 inline-flex flex-col items-center gap-2 text-sm font-semibold text-m3-on-surface-variant">
+      {coarse ? 'Swipe up to begin' : 'Scroll, or press the down arrow'}
+      <Arrow
+        aria-hidden="true"
+        className={`${coarse ? 'animate-m3-nudge-up' : 'animate-m3-nudge-down'} motion-reduce:animate-none`}
+      />
     </p>
   );
 }
