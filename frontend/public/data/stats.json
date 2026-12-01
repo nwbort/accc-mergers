@@ -1,6 +1,6 @@
 {
   "total_mergers": 347,
-  "total_waivers": 583,
+  "total_waivers": 584,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 308,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 555,
+    "Approved": 556,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.053173241852488,
-    "median_days": 21,
-    "average_business_days": 14.476843910806174,
-    "median_business_days": 15
+    "average_days": 21.051369863013697,
+    "median_days": 21.0,
+    "average_business_days": 14.476027397260275,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 250
+      "count": 251
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-40059",
+      "merger_name": "PAI Partners \u2013 Elemis",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T18:12:38+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-35059",
       "merger_name": "Monash University - Hudson Institute of Medical Research",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-11-30T12:00:00Z",
       "page_modified_datetime": "2026-11-30T17:13:38+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-20057",
-      "merger_name": "Pine Australia \u2013 Progressive Business Technologies",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T17:03:44+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
