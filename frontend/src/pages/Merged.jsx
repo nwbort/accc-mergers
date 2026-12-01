@@ -13,6 +13,12 @@ import { useEntrance } from '../hooks/useEntrance';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTracking } from '../context/TrackingContext';
 import { mergedFetch } from '../utils/pageData';
+import {
+  MERGED_EVENTS,
+  mergedAnswerEvent,
+  mergedScoreEvent,
+  pingFeatureEvent,
+} from '../utils/trackEvent';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 
 /**
@@ -360,6 +366,18 @@ export default function Merged() {
     const next = { ...answers, [id]: key };
     setAnswers(next);
     writeAnswers(next);
+
+    // Anonymous, aggregate counts (utils/trackEvent.js): this pick, and the
+    // score once this pick is the one that finishes the quiz. Restored
+    // answers never come through here, so a return visit counts nothing.
+    pingFeatureEvent(mergedAnswerEvent(id, key));
+    const before = usableAnswers(answers, cards);
+    const after = usableAnswers(next, cards);
+    const finished = (set) => quizzes.every((card) => set[card.id] != null);
+    if (quizzes.length && finished(after) && !finished(before)) {
+      const final = quizzes.filter((card) => rightAnswers(card).includes(after[card.id])).length;
+      pingFeatureEvent(mergedScoreEvent(final, quizzes.length));
+    }
   };
 
   const startAgain = () => {
@@ -367,6 +385,22 @@ export default function Merged() {
     writeAnswers({});
     go(0);
   };
+
+  // How far readers get, counted once each per visit: the deck opened, moved
+  // past its first card, reached its last.
+  const counted = useRef(new Set());
+  const live = !!data && !(data.live === false && data.coming_soon) && cards.length > 0;
+  useEffect(() => {
+    if (!live) return;
+    const once = (event) => {
+      if (counted.current.has(event)) return;
+      counted.current.add(event);
+      pingFeatureEvent(event);
+    };
+    once(MERGED_EVENTS.OPEN);
+    if (current > 0) once(MERGED_EVENTS.START);
+    if (current === cards.length - 1) once(MERGED_EVENTS.COMPLETE);
+  }, [live, current, cards.length]);
 
   useEffect(() => {
     function onKey(event) {

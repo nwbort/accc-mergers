@@ -448,6 +448,50 @@ describe('Australia Merged', () => {
       .toContain('bg-emerald-700');
   });
 
+  // --- anonymous usage counts -------------------------------------------
+
+  const pinged = () =>
+    globalThis.fetch.mock.calls
+      .filter(([url]) => String(url).endsWith('/event'))
+      .map(([, init]) => JSON.parse(init.body).type);
+
+  it('counts the deck opening, once', async () => {
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    await waitFor(() => expect(pinged()).toContain('merged_open'));
+    expect(pinged().filter((t) => t === 'merged_open')).toHaveLength(1);
+  });
+
+  it('counts each pick by question and option, and the score once the quiz is done', async () => {
+    renderMerged();
+    await screen.findByText('Australia Merged');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Coles' }));
+    expect(pinged()).toEqual(expect.arrayContaining([
+      'merged_answer_quiz-weekday_Friday',
+      'merged_answer_quiz-one_MN-2',
+    ]));
+    // Two of three answered: no score yet.
+    expect(pinged().some((t) => t.startsWith('merged_score_'))).toBe(false);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Coles Group' }));
+    expect(pinged()).toContain('merged_answer_quiz-two_coles');
+    expect(pinged().filter((t) => t.startsWith('merged_score_'))).toEqual(['merged_score_2_of_3']);
+  });
+
+  it('counts nothing for answers restored from an earlier visit', async () => {
+    localStorage.setItem(
+      'merged_quiz_answers',
+      JSON.stringify({ 'quiz-weekday': 'Friday', 'quiz-one': 'MN-1', 'quiz-two': 'coles' }),
+    );
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    await waitFor(() => expect(pinged()).toContain('merged_open'));
+    expect(pinged().some((t) => t.startsWith('merged_answer_') || t.startsWith('merged_score_')))
+      .toBe(false);
+  });
+
   it('takes one answer per question and no more', async () => {
     renderMerged();
     await screen.findByText('Australia Merged');

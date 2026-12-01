@@ -65,7 +65,12 @@ accepted, plus the per-merger follow counters `track_merger_{id}` (e.g.
 `track_merger_MN-01016`), matched by `TRACK_MERGER_EVENT_RE`, and the
 per-industry follow counters `track_industry_{code}` (e.g.
 `track_industry_4520`, `track_industry_F`), matched by
-`TRACK_INDUSTRY_EVENT_RE`. To start tracking a new feature's usage:
+`TRACK_INDUSTRY_EVENT_RE`, and Australia Merged's (`/merged`) families:
+`merged_open`, `merged_start` (moved past the first card) and
+`merged_complete` (reached the last), `merged_answer_{question}_{option}`
+per quiz pick (e.g. `merged_answer_quiz-weekday_Friday`) and
+`merged_score_{n}_of_{total}` per finished quiz. To start tracking a new
+feature's usage:
 
 1. Add its event name to `ALLOWED_EVENT_TYPES`.
 2. In the frontend, call `pingFeatureEvent('your_event_name')` from
