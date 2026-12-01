@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "phase_2_referral",
+      "title": "Notification is subject to Phase 2 review",
+      "date": "2026-12-02T12:00:00Z",
+      "merger_id": "MN-20040",
+      "merger_name": "Tabcorp - BetMakers",
+      "stage": "Phase 2 - detailed assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-20040/Tabcorp - BetMakers - Phase 2 notice.pdf"
+    },
+    {
       "type": "phase_2_determination",
       "title": "Phase 2 - detailed assessment determination: Approved",
       "date": "2026-12-01T12:00:00Z",
@@ -1116,118 +1126,8 @@
       "stage": "Waiver application",
       "is_waiver": true,
       "url_gh": "/mergers/WA-20050/Aware Super \u2013 Interest in the Foresight Kinetic CV SCSp (WA-20050) - Notification waiver determination - 17 November 2026.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "MN-01126",
-      "merger_name": "IPLiving - Springwood Living Group",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-01126/IPLiving - Springwood Living Group - Phase 1 determination.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "MN-01127",
-      "merger_name": "CVS Group \u2013 Karrinyup Small Animal Hospital",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-01127/CVS Group - Karrinyup Small Animal Hospital - Phase 1 determination - 17 November 2026_0.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "MN-15043",
-      "merger_name": "NYK - NS United",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-15043/NYK - NS United - Phase 1 determination.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "MN-75065",
-      "merger_name": "Monadelphous - Tyden Power",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-75065/Monadelphous - Tyden Power Phase 1 determination without conditions.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "WA-20051",
-      "merger_name": "Tetra Tech - Pitt & Sherry",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20051/Tetra Tech - Pitt and Sherry (WA-20051) - Notification waiver determination - 17 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "WA-40053",
-      "merger_name": "Emera \u2013 ATCO and Canadian Utilities",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-40053/Emera \u2013 ATCO and Canadian Utilities (WA-40053) - Notification waiver determination - 17 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "WA-45040",
-      "merger_name": "ForHealth \u2013 Mackay Family Medical Practice, Qld",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-45040/ForHealth \u2013 Mackay Family Medical Practice (WA-45040) - Notification waiver determination - 17 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "WA-55044",
-      "merger_name": "Foresight Group \u2013 Kinetic",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-55044/Foresight Group - Kinetic (WA-55044) - Notification waiver determination - 17 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "WA-80048",
-      "merger_name": "Waveconn - acquisition of certain Optus towers and sites",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-80048/Waveconn - acquisition of certain Optus towers and sites (WA-80048) - Notification waiver determination - 17 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "WA-80054",
-      "merger_name": "Equans \u2013 Credible Audio Visual Solutions",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-80054/Equans - Credible Audio Visual Solutions (WA-80054) - Notification waiver determination - 17 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-17T12:00:00Z",
-      "merger_id": "WA-85066",
-      "merger_name": "Pemba \u2013 Bio101",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-85066/Pemba \u2013 Bio101 (WA-85066) - Notification waiver determination - 17 November 2026.pdf"
     }
   ],
-  "count": 125,
+  "count": 115,
   "days_back": 14
 }

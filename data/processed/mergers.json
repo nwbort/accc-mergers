@@ -13532,9 +13532,9 @@
     "merger_id": "MN-20040",
     "effective_notification_datetime": "2026-10-15T12:00:00Z",
     "original_notification_datetime": "2026-10-15T12:00:00Z",
-    "stage": "Phase 1 - initial assessment",
-    "end_of_determination_period": "2026-12-03T12:00:00Z",
-    "page_modified_datetime": "2026-11-09T16:27:53+11:00",
+    "stage": "Phase 2 - detailed assessment",
+    "end_of_determination_period": "2027-05-04T12:00:00Z",
+    "page_modified_datetime": "2026-12-02T09:22:25+11:00",
     "consultation_response_due_date": "2026-10-22T12:00:00Z",
     "acquirers": [
       {
@@ -13561,7 +13561,7 @@
         "name": "Other Gambling Activities"
       }
     ],
-    "merger_description": "Tabcorp Holdings Limited (together with its subsidiaries, **Tabcorp**) proposes to acquire 100% of the issued shares in BetMakers Technology Group Limited (**BetMakers**) by way of scheme of arrangement (the **Acquisition**).\n\nOn 10 August 2026, the parties announced the binding Scheme Implementation Deed to the market.\n\nTabcorp is an Australian public company (ASX:TAH) providing wagering, media and integrity services in Australia and internationally. Tabcorp\u2019s wagering business consists of off-course totalisator and fixed-odds betting on racing and other sports across digital and telephone channels in all States and Territories, and in retail venues throughout all States and Territories, other than Western Australia. Tabcorp also provides on-course totalisators in all states and territories, other than Western Australia.\n\nTabcorp\u2019s media business, Sky Racing, broadcasts live racing through subscription channels and digital feeds, including in the TAB App, as well as feeds to other wagering service providers (**WSPs**), and exports and imports racing content to and from other jurisdictions. Its Integrity Services division offers services in the electronic gaming machine industry.\n\nBetMakers is an ASX listed (ASX:BET) global B2B provider of wagering technology, data, and analytics (Wagering Technology Services or **WTS**) for the racing and betting industry.\n\nBetMakers supplies wagering technology services via its two business segments:\n\n* tote technology services via its Global Tote business; and\n* fixed odds and digital wagering technology services via its Global Betting Services (**GBS**) business.\n\nBetMakers, through its GBS division, provides fixed odds wagering technology services, including to WSPs who compete with Tabcorp in the Australian wagering services market.\n\nThe core services supplied by BetMakers to support fixed odds wagering operations in Australia are:\n\n* Apollo, a white-label betting engine that provides the WSP customer with a ready-to-use solution in respect of a WSP\u2019s core platform architecture;\n* RaceOdds, a racing odds generation and \u2018pre bet\u2019 software tool that provides data for use by WSPs to derive their individual racing odds;\n* Managed Trading Services (**MTS**), a risk management technology service that WSPs use to facilitate the execution of fixed odds pricing, bet acceptance, customer and risk management. In Australia, BetMakers only supplies MTS as an integrated part of its Apollo software; and\n* RaceLab, a form and analytics data service, which provides form and analytical insights about racing events based on automated algorithms.",
+    "merger_description": "Tabcorp Holdings Limited (together with its subsidiaries, **Tabcorp**) proposes to acquire 100% of the issued shares in BetMakers Technology Group Limited (**BetMakers**) by way of scheme of arrangement (the **Acquisition**).\n\n  \n\nOn 10 August 2026, the parties announced the binding Scheme Implementation Deed to the market.\n\n  \n\nTabcorp is an Australian public company (ASX:TAH) providing wagering, media and integrity services in Australia and internationally. Tabcorp\u2019s wagering business consists of off-course totalisator and fixed-odds betting on racing and other sports across digital and telephone channels in all States and Territories, and in retail venues throughout all States and Territories, other than Western Australia. Tabcorp also provides on-course totalisators in all states and territories, other than Western Australia.\n\n  \n\nTabcorp\u2019s media business, Sky Racing, broadcasts live racing through subscription channels and digital feeds, including in the TAB App, as well as feeds to other wagering service providers (**WSPs**), and exports and imports racing content to and from other jurisdictions. Its Integrity Services division offers services in the electronic gaming machine industry.\n\n  \n\nBetMakers is an ASX listed (ASX:BET) global B2B provider of wagering technology, data, and analytics (Wagering Technology Services or **WTS**) for the racing and betting industry.\n\n  \n\nBetMakers supplies wagering technology services via its two business segments:\n\n* tote technology services via its Global Tote business; and\n* fixed odds and digital wagering technology services via its Global Betting Services (**GBS**) business.\n\nBetMakers, through its GBS division, provides fixed odds wagering technology services, including to WSPs who compete with Tabcorp in the Australian wagering services market.\n\n  \n\nThe core services supplied by BetMakers to support fixed odds wagering operations in Australia are:\n\n* Apollo, a white-label betting engine that provides the WSP customer with a ready-to-use solution in respect of a WSP\u2019s core platform architecture;\n* RaceOdds, a racing odds generation and \u2018pre bet\u2019 software tool that provides data for use by WSPs to derive their individual racing odds;\n* Managed Trading Services (**MTS**), a risk management technology service that WSPs use to facilitate the execution of fixed odds pricing, bet acceptance, customer and risk management. In Australia, BetMakers only supplies MTS as an integrated part of its Apollo software; and\n* RaceLab, a form and analytics data service, which provides form and analytical insights about racing events based on automated algorithms.",
     "events": [
       {
         "date": "2026-10-15T12:00:00Z",
@@ -13581,6 +13581,47 @@
         "date": "2026-11-09T12:00:00Z",
         "title": "Timeline extended by 5 business days - following request by parties",
         "display_title": "Timeline extended by 5 business days - following request by parties"
+      },
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Notification is subject to Phase 2 review",
+        "display_title": "Notification is subject to Phase 2 review",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Tabcorp%20-%20BetMakers%20-%20Phase%202%20notice.pdf",
+        "url_gh": "/mergers/MN-20040/Tabcorp - BetMakers - Phase 2 notice.pdf",
+        "status": "live",
+        "phase2_notice_matters_to_investigate": [
+          {
+            "heading": "Relevant areas of competition",
+            "items": [
+              "The extent to which racing and sports wagering are substitutes, including: o whether consumers consider sports and racing wagering close substitutes, and o whether wagering providers with a sports focus competitively constrain providers of racing wagering.",
+              "The extent to which suppliers of white-label wagering technology solutions are also suppliers of racing and odds data, and/or suppliers of racing and odds data are also suppliers of white-label wagering technology solutions."
+            ]
+          },
+          {
+            "heading": "BetMakers\u2019 white-label betting engine, Apollo",
+            "items": [
+              "The extent to which there are alternative wagering technology service providers that supply substitutable wagering technology products for each of the relevant BetMakers products (eg. Racing Data Feeds or white-label solutions) to which wagering service providers could switch, including whether those alternatives have the capacity to take on new customers.",
+              "Whether the Racing Data Feeds supplied by BetMakers could be obtained directly by wagering service providers and the relative cost of doing so.",
+              "The likelihood of timely new entry and expansion of wagering technology service providers from which wagering service providers could obtain Racing Data Feeds and/or white-label solutions, including from overseas providers.",
+              "The costs and risks that wagering service providers face in switching wagering technology service providers (Racing Data Feeds and white-label solutions).",
+              "The margins BetMakers makes on the incremental supply of Racing Data Feeds and its white-label solution, Apollo.",
+              "The margins Tabcorp makes on the incremental supply of wagering services to end- customers.",
+              "The extent to which foreclosed rivals\u2019 sales would divert to Tabcorp.",
+              "The extent to which withdrawing or degrading BetMakers\u2019 data feeds to Tabcorp\u2019s rivals would increase their costs and/or reduce their product quality.",
+              "The extent to which wagering service providers that use BetMakers\u2019 Apollo product perform an important competitive role in the supply of wagering service products."
+            ]
+          },
+          {
+            "heading": "Access to competitively significant information about Tabcorp\u2019s rival wagering service providers",
+            "items": [
+              "The extent to which BetMakers has access to competitively significant information of Tabcorp\u2019s rival wagering service providers.",
+              "Whether Tabcorp\u2019s rival wagering service providers would be able to avoid sharing information with the merged entity, such that Tabcorp would not receive the competitively significant information post-Acquisition.",
+              "The likely effect of Tabcorp\u2019s access to competitively significant information, for example, whether it reduces Tabcorp\u2019s rivals\u2019 incentives to price aggressively for customers and introduce new product features."
+            ]
+          }
+        ],
+        "phase2_notice_commission_division": "Decision made by a division of the Commission constituted by a direction issued pursuant to section 19 of the Competition and Consumer Act 2010 (Cth)",
+        "phase2_notice_division_checked": true
       }
     ],
     "is_waiver": false
