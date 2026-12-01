@@ -801,6 +801,38 @@ SHORT_NAMES = {
 # least this many real options is dropped rather than shown as a formality.
 MIN_QUIZ_OPTIONS = 3
 
+#: The deck's running order, by card id. `_cards()` builds the cards in
+#: whatever order reads best in code; this is the order they are shown in,
+#: so moving a card is moving its line here. The story: how much came in;
+#: who and what; the process in the order it happens (before the clock, the
+#: questionnaire, the decision); the verdict, whose "Almost." the hard cases
+#: then unpack; the longest-review quiz as a recap of them, where Coles is
+#: the name freshest in mind and not the answer; and an upbeat finish.
+#: Every card `_cards()` can make must be listed (a test checks it); a card
+#: the data doesn't support is simply absent.
+CARD_ORDER = (
+    "opening",
+    "scale",
+    "months",
+    "quiz-weekday",
+    "industries",
+    "quiz-parties",
+    "pre-notification",
+    "quiz-questions",
+    "speed",
+    "verdict",
+    "extensions",
+    "extension-cost",
+    "phase-2",
+    "refusals",
+    "long-war",
+    "appeals",
+    "quiz-longest",
+    "comeback",
+    "your-year",
+    "closing",
+)
+
 # Three lines, because that is how it reads when it is pasted somewhere.
 SHARE_TEXT = (
     "{matters} mergers. {refused} refused.\n"
@@ -1345,7 +1377,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "id": "quiz-longest",
             "kind": "quiz",
             # The red tint rather than the plain surface: the longest reviews
-            # are the deck's hard cases, and it follows the refusals card.
+            # are the deck's hard cases, which it closes (see CARD_ORDER).
             "tone": "refused",
             "eyebrow": "Guess",
             "question": f"Which review concluded in {year} took the longest?",
@@ -1641,6 +1673,10 @@ def generate(mergers: list, questionnaire_data: dict | None = None,
     facts = build_facts(mergers, questionnaire_data, year, as_at)
     filed_this_year = [m for m in mergers if _in_year(_filed(m), year)]
     cards = _cards(facts, mergers, filed_this_year, year, as_at)
+    unplaced = [c["id"] for c in cards if c["id"] not in CARD_ORDER]
+    if unplaced:
+        raise ValueError(f"cards missing from CARD_ORDER: {unplaced}")
+    cards.sort(key=lambda c: CARD_ORDER.index(c["id"]))
     for card in cards:
         # Every quiz names all its right answers, so the page has one rule to
         # score by. `answer` stays as the first of them for older readers.

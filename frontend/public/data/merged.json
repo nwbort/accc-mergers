@@ -810,30 +810,83 @@
       "index": 4
     },
     {
-      "id": "speed",
-      "kind": "rail",
-      "tone": "secondary-container",
-      "eyebrow": "Speed",
-      "heading": "The law gives the ACCC 30 business days. It used a median of 18.",
-      "rail": {
-        "used": 18,
-        "total": 30,
-        "statutory": 30,
-        "mark": 18,
-        "mark_label": "Median 18",
-        "start_label": "Day 1",
-        "end_label": "Day 30"
-      },
-      "body": [
-        "Waivers were a little shorter at **15**. The fastest took only **1** - [Kiwa - CSA Group](/mergers/WA-10054) filed on a Monday and had its answer by Tuesday."
+      "id": "industries",
+      "kind": "ranking",
+      "tone": "primary-container",
+      "eyebrow": "What Australia actually bought",
+      "heading": "The most-tagged industry of the year was Financial Asset Investing.",
+      "ranking": [
+        {
+          "label": "Financial Asset Investing",
+          "value": 248
+        },
+        {
+          "label": "Other Auxiliary Finance and Investment Services",
+          "value": 113
+        },
+        {
+          "label": "Computer System Design and Related Services",
+          "value": 92
+        },
+        {
+          "label": "Non-Residential Property Operators",
+          "value": 65
+        }
       ],
+      "ranking_unit": "Industry",
       "index": 5
+    },
+    {
+      "id": "quiz-parties",
+      "kind": "quiz",
+      "tone": "surface",
+      "eyebrow": "Guess \u00b7 2 of 4",
+      "question": "3,209 different companies appeared on the register in 2026. Who turned up most?",
+      "options": [
+        {
+          "key": "genesis-capital",
+          "label": "Genesis Capital"
+        },
+        {
+          "key": "coles",
+          "label": "Coles Group"
+        },
+        {
+          "key": "australian-venue-co",
+          "label": "Australian Venue Co"
+        },
+        {
+          "key": "eqt-fund-management-s-r-l",
+          "label": "EQT Fund Management"
+        }
+      ],
+      "answer": "australian-venue-co",
+      "answers": [
+        "australian-venue-co",
+        "coles"
+      ],
+      "body": [
+        "**A dead heat: Australian Venue Co and Coles Group, 22 matters each.** Next was EQT Fund Management, with 12."
+      ],
+      "index": 6
+    },
+    {
+      "id": "pre-notification",
+      "kind": "stat",
+      "tone": "secondary-container",
+      "eyebrow": "Before the clock even starts",
+      "stat": 21,
+      "heading": "estimated median days in pre-notification, before day one",
+      "body": [
+        "The longest: **[Steadfast - Axiom Insurance Brokers](/mergers/MN-25024)**, an estimated **183 days** of conversation with the ACCC before the clock even started. [Kimberly-Clark / Kenvue](/mergers/MN-80005) and [Amadeus / Idemia](/mergers/MN-60027) took the next two places."
+      ],
+      "index": 7
     },
     {
       "id": "quiz-questions",
       "kind": "quiz",
       "tone": "surface",
-      "eyebrow": "Guess \u00b7 2 of 4",
+      "eyebrow": "Guess \u00b7 3 of 4",
       "question": "The ACCC published 330 market questionnaires in 2026, asking 1,381 questions. The median asked 3. How many did the most-questioned deal get?",
       "options": [
         {
@@ -862,95 +915,27 @@
       "answers": [
         "16"
       ],
-      "index": 6
-    },
-    {
-      "id": "pre-notification",
-      "kind": "stat",
-      "tone": "secondary-container",
-      "eyebrow": "Before the clock even starts",
-      "stat": 21,
-      "heading": "estimated median days in pre-notification, before day one",
-      "body": [
-        "The longest: **[Steadfast - Axiom Insurance Brokers](/mergers/MN-25024)**, an estimated **183 days** of conversation with the ACCC before the clock even started. [Kimberly-Clark / Kenvue](/mergers/MN-80005) and [Amadeus / Idemia](/mergers/MN-60027) took the next two places."
-      ],
-      "index": 7
-    },
-    {
-      "id": "quiz-parties",
-      "kind": "quiz",
-      "tone": "surface",
-      "eyebrow": "Guess \u00b7 3 of 4",
-      "question": "3,209 different companies appeared on the register in 2026. Who turned up most?",
-      "options": [
-        {
-          "key": "genesis-capital",
-          "label": "Genesis Capital"
-        },
-        {
-          "key": "coles",
-          "label": "Coles Group"
-        },
-        {
-          "key": "australian-venue-co",
-          "label": "Australian Venue Co"
-        },
-        {
-          "key": "eqt-fund-management-s-r-l",
-          "label": "EQT Fund Management"
-        }
-      ],
-      "answer": "australian-venue-co",
-      "answers": [
-        "australian-venue-co",
-        "coles"
-      ],
-      "body": [
-        "**A dead heat: Australian Venue Co and Coles Group, 22 matters each.** Next was EQT Fund Management, with 12."
-      ],
       "index": 8
     },
     {
-      "id": "industries",
-      "kind": "ranking",
-      "tone": "primary-container",
-      "eyebrow": "What Australia actually bought",
-      "heading": "The most-tagged industry of the year was Financial Asset Investing.",
-      "ranking": [
-        {
-          "label": "Financial Asset Investing",
-          "value": 248
-        },
-        {
-          "label": "Other Auxiliary Finance and Investment Services",
-          "value": 113
-        },
-        {
-          "label": "Computer System Design and Related Services",
-          "value": 92
-        },
-        {
-          "label": "Non-Residential Property Operators",
-          "value": 65
-        }
-      ],
-      "ranking_unit": "Industry",
-      "index": 9
-    },
-    {
-      "id": "comeback",
-      "kind": "stat",
-      "tone": "cleared",
-      "glyph": "Refiled",
-      "eyebrow": "The comeback kids",
-      "lede": "Getting knocked back isn't the end.",
-      "stat": 20,
-      "heading": "deals were refused a waiver and came back as a full notification",
+      "id": "speed",
+      "kind": "rail",
+      "tone": "secondary-container",
+      "eyebrow": "Speed",
+      "heading": "The law gives the ACCC 30 business days. It used a median of 18.",
+      "rail": {
+        "used": 18,
+        "total": 30,
+        "statutory": 30,
+        "mark": 18,
+        "mark_label": "Median 18",
+        "start_label": "Day 1",
+        "end_label": "Day 30"
+      },
       "body": [
-        "Of the 17 that have finished, **16 were cleared at phase 1.**",
-        "**[Salesforce \u2013 Qualified](/mergers/MN-85007)** was the first knocked back, 8 business days after filing, only to come back stronger a few weeks later."
+        "Waivers were a little shorter at **15**. The fastest took only **1** - [Kiwa - CSA Group](/mergers/WA-10054) filed on a Monday and had its answer by Tuesday."
       ],
-      "index": 10
+      "index": 9
     },
     {
       "id": "verdict",
@@ -965,67 +950,7 @@
         "**95.2%** of waiver applications were granted. If you filed a merger in Australia in 2026, you were almost certainly fine."
       ],
       "coda": "Almost.",
-      "index": 11
-    },
-    {
-      "id": "refusals",
-      "kind": "rows",
-      "tone": "refused",
-      "glyph": "Not approved",
-      "eyebrow": "The exceptions",
-      "heading": "3 deals were declined at phase 2.",
-      "rows": [
-        {
-          "glyph": "Not approved",
-          "merger_id": "MN-01068",
-          "text": "**[Coles \u2013 Kalgoorlie](/mergers/MN-01068)**, declined 1 July."
-        },
-        {
-          "glyph": "Not approved",
-          "merger_id": "MN-30003",
-          "text": "**[MicroStar Logistics - Konvoy](/mergers/MN-30003)**, declined 7 August."
-        },
-        {
-          "glyph": "Not approved",
-          "merger_id": "MN-65005",
-          "text": "**[Insurance Australia Group \u2013 RAC Insurance](/mergers/MN-65005)**, declined 23 September (but not over)."
-        }
-      ],
-      "index": 12
-    },
-    {
-      "id": "quiz-longest",
-      "kind": "quiz",
-      "tone": "refused",
-      "eyebrow": "Guess \u00b7 4 of 4",
-      "question": "Which review concluded in 2026 took the longest?",
-      "options": [
-        {
-          "key": "MN-01019",
-          "label": "Ampol \u2013 EG Australia"
-        },
-        {
-          "key": "MN-01072",
-          "label": "Saipem S.p.A - Subsea7 S.A."
-        },
-        {
-          "key": "MN-01068",
-          "label": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA"
-        },
-        {
-          "key": "MN-30003",
-          "label": "MicroStar Logistics - Konvoy"
-        }
-      ],
-      "answer": "MN-01072",
-      "body": [
-        "**[Saipem / Subsea7](/mergers/MN-01072): 153 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
-        "Runners-up: [Ampol \u2013 EG Australia](/mergers/MN-01019) at 147, [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133 and [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114."
-      ],
-      "answers": [
-        "MN-01072"
-      ],
-      "index": 13
+      "index": 10
     },
     {
       "id": "extensions",
@@ -1051,7 +976,7 @@
         }
       ],
       "coda": "6 of the 7 phase 2 referrals had been extended in phase 1.",
-      "index": 14
+      "index": 11
     },
     {
       "id": "extension-cost",
@@ -1071,7 +996,7 @@
       "merger_id": "MN-90008",
       "heading": "Black Rhino - Club Hotel Motel Roma spent 56 business days in phase 1.",
       "lede": "It was the longest review of any deal the ACCC cleared at phase 1.",
-      "index": 15
+      "index": 12
     },
     {
       "id": "phase-2",
@@ -1108,7 +1033,33 @@
       ],
       "coda": "But 1 came back.",
       "coda_merger_id": "MN-30002",
-      "index": 16
+      "index": 13
+    },
+    {
+      "id": "refusals",
+      "kind": "rows",
+      "tone": "refused",
+      "glyph": "Not approved",
+      "eyebrow": "The exceptions",
+      "heading": "3 deals were declined at phase 2.",
+      "rows": [
+        {
+          "glyph": "Not approved",
+          "merger_id": "MN-01068",
+          "text": "**[Coles \u2013 Kalgoorlie](/mergers/MN-01068)**, declined 1 July."
+        },
+        {
+          "glyph": "Not approved",
+          "merger_id": "MN-30003",
+          "text": "**[MicroStar Logistics - Konvoy](/mergers/MN-30003)**, declined 7 August."
+        },
+        {
+          "glyph": "Not approved",
+          "merger_id": "MN-65005",
+          "text": "**[Insurance Australia Group \u2013 RAC Insurance](/mergers/MN-65005)**, declined 23 September (but not over)."
+        }
+      ],
+      "index": 14
     },
     {
       "id": "long-war",
@@ -1152,7 +1103,7 @@
       "body": [
         "Tribunal decision forthcoming."
       ],
-      "index": 17
+      "index": 15
     },
     {
       "id": "appeals",
@@ -1175,6 +1126,55 @@
         }
       ],
       "body": [],
+      "index": 16
+    },
+    {
+      "id": "quiz-longest",
+      "kind": "quiz",
+      "tone": "refused",
+      "eyebrow": "Guess \u00b7 4 of 4",
+      "question": "Which review concluded in 2026 took the longest?",
+      "options": [
+        {
+          "key": "MN-01019",
+          "label": "Ampol \u2013 EG Australia"
+        },
+        {
+          "key": "MN-01072",
+          "label": "Saipem S.p.A - Subsea7 S.A."
+        },
+        {
+          "key": "MN-01068",
+          "label": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA"
+        },
+        {
+          "key": "MN-30003",
+          "label": "MicroStar Logistics - Konvoy"
+        }
+      ],
+      "answer": "MN-01072",
+      "body": [
+        "**[Saipem / Subsea7](/mergers/MN-01072): 153 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
+        "Runners-up: [Ampol \u2013 EG Australia](/mergers/MN-01019) at 147, [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133 and [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114."
+      ],
+      "answers": [
+        "MN-01072"
+      ],
+      "index": 17
+    },
+    {
+      "id": "comeback",
+      "kind": "stat",
+      "tone": "cleared",
+      "glyph": "Refiled",
+      "eyebrow": "The comeback kids",
+      "lede": "Getting knocked back isn't the end.",
+      "stat": 20,
+      "heading": "deals were refused a waiver and came back as a full notification",
+      "body": [
+        "Of the 17 that have finished, **16 were cleared at phase 1.**",
+        "**[Salesforce \u2013 Qualified](/mergers/MN-85007)** was the first knocked back, 8 business days after filing, only to come back stronger a few weeks later."
+      ],
       "index": 18
     },
     {

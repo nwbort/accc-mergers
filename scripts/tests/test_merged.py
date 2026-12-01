@@ -828,3 +828,9 @@ def test_no_freeze_date_keeps_it_rolling_for_good(register, questionnaires):
     payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 20),
                               live=True, freeze_after=None)
     assert payload["as_at"] == "2026-12-20" and payload["frozen"] is False
+
+
+def test_cards_run_in_card_order(payload):
+    ids = [c["id"] for c in payload["cards"]]
+    assert ids == [i for i in merged.CARD_ORDER if i in ids]
+    assert len(set(merged.CARD_ORDER)) == len(merged.CARD_ORDER)
