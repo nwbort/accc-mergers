@@ -356,8 +356,9 @@ sed -n '204,255p' scripts/generate/generate_static_data.py
         ("phase2.json", phase2.generate(enriched)),
         ("refiled-notifications.json", refiled.generate(enriched)),
         ("extensions.json", extensions.generate(enriched)),
-        # P(Phase 2 referral | still undecided at business day N); not consumed
-        # by the frontend yet — a building block for a future per-merger risk feature.
+        # P(Phase 2 referral | still undecided at business day N) and the
+        # per-matter adjustments (static_data/referral_model.py), read by the
+        # detail page's press-and-hold odds (frontend Phase2OddsReveal.jsx).
         ("referral-probability-by-day.json", referral_probability_by_day(enriched)),
     ]
     for filename, payload in single_file_outputs:
@@ -545,7 +546,7 @@ export const API_ENDPOINTS = {
   quarterlyReportPdf: (filename) => `/data/reports/${filename}`,  // A quarter's PDF, named by its quarterly.json block's report_pdf
   phase2: '/data/phase2.json',  // Current + completed Phase 2 matters with statutory milestones
   refiledNotifications: '/data/refiled-notifications.json',  // Waivers declined then re-filed as notifications
-  referralProbabilityByDay: '/data/referral-probability-by-day.json',  // P(Phase 2 referral | still undecided at business day N), positional by day
+  referralProbabilityByDay: '/data/referral-probability-by-day.json',  // P(Phase 2 referral | still undecided at business day N) for a reference matter, positional by day, plus per-matter adjustments (utils/referralOdds.js)
   questionnaire: (id) => `/data/questionnaires/${id}.json`,  // Questionnaire data (lazy-loaded)
 };
 ```
