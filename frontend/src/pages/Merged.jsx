@@ -279,13 +279,21 @@ function ComingSoon({ card }) {
  * just motion — and `motion-reduce` stops even that.
  */
 function StartHint({ coarse }) {
+  // On touch the gesture is a swipe up, so the arrow points up and sits below
+  // the words, where the finger starts; it nudges upward, the way the deck
+  // will move. On a desktop the down arrow names the key to press.
+  if (coarse) {
+    return (
+      <p className="mt-7 inline-flex flex-col items-center gap-2 text-sm font-semibold text-m3-on-surface-variant">
+        Swipe up to begin
+        <FaArrowUp aria-hidden="true" className="animate-m3-nudge-up motion-reduce:animate-none" />
+      </p>
+    );
+  }
   return (
     <p className="mt-7 inline-flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant">
-      <FaArrowDown
-        aria-hidden="true"
-        className={coarse ? 'animate-m3-nudge motion-reduce:animate-none' : ''}
-      />
-      {coarse ? 'Swipe up to begin' : 'Scroll, or press the down arrow'}
+      <FaArrowDown aria-hidden="true" />
+      Scroll, or press the down arrow
     </p>
   );
 }
