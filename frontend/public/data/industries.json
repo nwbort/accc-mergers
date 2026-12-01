@@ -81,14 +81,14 @@
       "merger_count": 23
     },
     {
-      "code": "6970",
-      "name": "Veterinary Services",
+      "code": "2619",
+      "name": "Other Electricity Generation",
       "merger_count": 22
     },
     {
-      "code": "2619",
-      "name": "Other Electricity Generation",
-      "merger_count": 21
+      "code": "6970",
+      "name": "Veterinary Services",
+      "merger_count": 22
     },
     {
       "code": "6330",
@@ -266,6 +266,11 @@
       "merger_count": 11
     },
     {
+      "code": "2611",
+      "name": "Fossil Fuel Electricity Generation",
+      "merger_count": 10
+    },
+    {
       "code": "3339",
       "name": "Other Hardware Goods Wholesaling",
       "merger_count": 10
@@ -323,11 +328,6 @@
     {
       "code": "4231",
       "name": "Hardware and Building Supplies Retailing",
-      "merger_count": 9
-    },
-    {
-      "code": "2611",
-      "name": "Fossil Fuel Electricity Generation",
       "merger_count": 9
     },
     {
@@ -1776,6 +1776,6 @@
       "merger_count": 1
     }
   ],
-  "total_mergers": 925,
+  "total_mergers": 926,
   "total_industries": 355
 }

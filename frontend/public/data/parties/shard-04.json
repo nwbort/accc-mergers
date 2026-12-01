@@ -368,6 +368,42 @@
         "completed_count": 1
       }
     },
+    "parf-company-2-pty-ltd": {
+      "id": "parf-company-2-pty-ltd",
+      "canonical_name": "Parf Company 2 Pty Ltd",
+      "members": [
+        {
+          "name": "PARF COMPANY 2 PTY LTD",
+          "identifier": "59 613 789 772",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-05065",
+            "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-30T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "primary-wave-music-ip-fund-4-gp-llc": {
       "id": "primary-wave-music-ip-fund-4-gp-llc",
       "canonical_name": "Primary Wave Music IP Fund 4 GP, LLC",

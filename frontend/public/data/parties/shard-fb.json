@@ -267,6 +267,42 @@
       "phase_duration": null,
       "waiver_duration": null
     },
+    "pisa-obligor-co-1-pty-ltd": {
+      "id": "pisa-obligor-co-1-pty-ltd",
+      "canonical_name": "Pisa Obligor Co 1 Pty Ltd",
+      "members": [
+        {
+          "name": "PISA OBLIGOR CO 1 PTY LTD",
+          "identifier": "42 648 537 017",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-05065",
+            "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-30T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "qantas-airways-limited": {
       "id": "qantas-airways-limited",
       "canonical_name": "Qantas Airways Limited",
