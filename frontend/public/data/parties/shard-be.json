@@ -481,6 +481,48 @@
       },
       "waiver_duration": null
     },
+    "royal-bank-of-canada": {
+      "id": "royal-bank-of-canada",
+      "canonical_name": "Royal Bank Of Canada",
+      "members": [
+        {
+          "name": "ROYAL BANK OF CANADA",
+          "identifier": "86 076 940 880",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-75074",
+            "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-01T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
     "salter-brothers-funds-management-pty-ltd": {
       "id": "salter-brothers-funds-management-pty-ltd",
       "canonical_name": "Salter Brothers Funds Management Pty Ltd",

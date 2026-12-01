@@ -128,6 +128,48 @@
         "completed_count": 1
       }
     },
+    "bupa-health-centres-pty-ltd": {
+      "id": "bupa-health-centres-pty-ltd",
+      "canonical_name": "Bupa Health Centres Pty Ltd",
+      "members": [
+        {
+          "name": "BUPA HEALTH CENTRES PTY LTD",
+          "identifier": "85 601 714 738",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-20061",
+            "merger_name": "Bupa Health Centres \u2013 Complete Family Care medical centre in Newport, VIC",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-01T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
     "eagers-automotive": {
       "id": "eagers-automotive",
       "canonical_name": "Eagers Automotive",
@@ -421,6 +463,42 @@
         "median_business_days": 19,
         "completed_count": 1
       }
+    },
+    "washington-h-soul-pattinson-and-company-limited": {
+      "id": "washington-h-soul-pattinson-and-company-limited",
+      "canonical_name": "Washington H. Soul Pattinson And Company Limited",
+      "members": [
+        {
+          "name": "WASHINGTON H. SOUL PATTINSON AND COMPANY LIMITED",
+          "identifier": "38 687 534 023",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-85073",
+            "merger_name": "Ampcontrol - POWINS",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
     }
   }
 }

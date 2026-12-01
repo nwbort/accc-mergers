@@ -1,10 +1,10 @@
 {
-  "total_mergers": 347,
-  "total_waivers": 579,
+  "total_mergers": 348,
+  "total_waivers": 585,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 308,
-    "Under assessment": 34,
+    "Under assessment": 35,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 551,
+    "Approved": 557,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,23 +49,23 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.04663212435233,
+    "average_days": 21.04957264957265,
     "median_days": 21,
-    "average_business_days": 14.469775474956823,
+    "average_business_days": 14.475213675213675,
     "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 248
+      "count": 251
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 114
+      "count": 116
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 93
+      "count": 94
     },
     {
       "name": "Non-Residential Property Operators",
@@ -77,7 +77,7 @@
     },
     {
       "name": "Software Publishing",
-      "count": 51
+      "count": 52
     },
     {
       "name": "Supermarket and Grocery Stores",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-85073",
+      "merger_name": "Ampcontrol - POWINS",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T18:23:58+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-35056",
       "merger_name": "Adbri - Karreman Quarries",
@@ -206,19 +216,75 @@
       "page_modified_datetime": "2026-11-24T17:07:28+11:00",
       "is_waiver": true,
       "is_refiled": true
-    },
-    {
-      "merger_id": "MN-40047",
-      "merger_name": "Repurpose It - Delta Skipz",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-23T12:00:00Z",
-      "page_modified_datetime": "2026-11-23T15:34:44+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "WA-20061",
+      "merger_name": "Bupa Health Centres \u2013 Complete Family Care medical centre in Newport, VIC",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T18:20:28+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-40059",
+      "merger_name": "PAI Partners \u2013 Elemis",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T18:12:38+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-35059",
+      "merger_name": "Monash University - Hudson Institute of Medical Research",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T17:54:59+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-75074",
+      "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T17:40:47+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-40058",
+      "merger_name": "Blackbird Ventures - Halter",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T17:37:55+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-40057",
+      "merger_name": "BGIS - Western Aire",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T17:32:27+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
     {
       "merger_id": "MN-55046",
       "merger_name": "USCO \u2013 ITM",
@@ -280,72 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-11-30T12:00:00Z",
       "page_modified_datetime": "2026-11-30T17:14:47+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-75073",
-      "merger_name": "Respect Group \u2013 Alino Living \u2013 Rumbalara House aged care and Adelene Village retirement village, Wyoming NSW",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T17:13:38+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-20057",
-      "merger_name": "Pine Australia \u2013 Progressive Business Technologies",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T17:03:44+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-45042",
-      "merger_name": "Titan Mining \u2013 Global Lithium Resources",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T17:00:58+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-75077",
-      "merger_name": "Bank Australia - Police and Nurses Bank",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T16:58:59+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-50044",
-      "merger_name": "TDR Capital \u2013 Lovehoney Group",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T16:57:57+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-20063",
-      "merger_name": "Australian Venue Co - Assets of Grand Terminus Hotel, Bairnsdale VIC",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T16:55:37+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

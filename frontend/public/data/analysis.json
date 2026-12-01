@@ -232,20 +232,20 @@
       },
       "14": {
         "18": 6,
-        "20": 19,
+        "20": 22,
         "21": 6,
         "22": 5,
         "24": 1
       },
       "15": {
-        "21": 29,
+        "21": 30,
         "22": 6,
         "23": 2,
         "24": 3,
         "25": 1
       },
       "16": {
-        "22": 15,
+        "22": 16,
         "23": 8,
         "24": 10,
         "25": 5,
@@ -254,7 +254,7 @@
       "17": {
         "23": 14,
         "24": 4,
-        "25": 17,
+        "25": 18,
         "26": 3,
         "27": 4
       },
@@ -312,14 +312,14 @@
       "median": 15,
       "min": 1,
       "max": 24,
-      "count": 579
+      "count": 585
     },
     "calendar_stats": {
       "average": 21.0,
       "median": 21,
       "min": 1,
       "max": 39,
-      "count": 579
+      "count": 585
     }
   },
   "monthly_volume": {
@@ -357,7 +357,7 @@
       31,
       43,
       32,
-      1
+      2
     ],
     "waivers": [
       0,
@@ -374,7 +374,7 @@
       69,
       55,
       73,
-      29,
+      35,
       0
     ],
     "waivers_pending_estimate": [
@@ -392,7 +392,7 @@
       0,
       0,
       0,
-      59,
+      63,
       4
     ]
   },
@@ -433,7 +433,7 @@
       32,
       41,
       37,
-      34
+      35
     ],
     "waivers": [
       0,
@@ -451,7 +451,7 @@
       52,
       47,
       56,
-      0,
+      6,
       0
     ],
     "waivers_pending_estimate": [
@@ -470,8 +470,8 @@
       0,
       0,
       0,
-      59,
-      63
+      63,
+      67
     ],
     "as_at": "2026-12-01"
   },
@@ -480,7 +480,7 @@
     "windows": [
       {
         "days": 30,
-        "notifications_filed": 33,
+        "notifications_filed": 34,
         "notifications": {
           "median": 19,
           "average": 19.7,
@@ -505,11 +505,11 @@
         },
         "waivers": {
           "median": 17,
-          "average": 16.2,
+          "average": 16.1,
           "p90": 20,
           "min": 1,
           "max": 23,
-          "count": 85,
+          "count": 91,
           "duration_histogram": {
             "1": 1,
             "4": 1,
@@ -518,10 +518,10 @@
             "11": 4,
             "12": 1,
             "13": 3,
-            "14": 5,
-            "15": 6,
-            "16": 9,
-            "17": 16,
+            "14": 8,
+            "15": 7,
+            "16": 10,
+            "17": 17,
             "18": 10,
             "19": 10,
             "20": 5,
@@ -553,14 +553,14 @@
             "Approved": 1
           },
           "waivers": {
-            "Approved": 82,
+            "Approved": 88,
             "Not approved": 3
           }
         }
       },
       {
         "days": 90,
-        "notifications_filed": 105,
+        "notifications_filed": 106,
         "notifications": {
           "median": 18.0,
           "average": 20.0,
@@ -596,7 +596,7 @@
           "p90": 21,
           "min": 1,
           "max": 24,
-          "count": 207,
+          "count": 213,
           "duration_histogram": {
             "1": 1,
             "3": 1,
@@ -610,10 +610,10 @@
             "11": 7,
             "12": 4,
             "13": 5,
-            "14": 14,
-            "15": 16,
-            "16": 22,
-            "17": 23,
+            "14": 17,
+            "15": 17,
+            "16": 23,
+            "17": 24,
             "18": 26,
             "19": 29,
             "20": 16,
@@ -648,7 +648,7 @@
             "Not approved": 1
           },
           "waivers": {
-            "Approved": 195,
+            "Approved": 201,
             "Not approved": 12
           }
         }
@@ -669,39 +669,39 @@
         "p90": 20,
         "min": 1,
         "max": 24,
-        "count": 579
+        "count": 585
       }
     },
     "pre_notification": {
       "windows": [
         {
-          "median": 20.5,
-          "average": 26.0,
+          "median": 20,
+          "average": 25.6,
           "p90": 35,
           "min": 6,
           "max": 128,
-          "count": 32,
+          "count": 33,
           "days": 30,
-          "median_delta": 5.5
+          "median_delta": 5
         },
         {
-          "median": 19,
+          "median": 19.0,
           "average": 22.2,
           "p90": 40,
           "min": 0,
           "max": 128,
-          "count": 105,
+          "count": 106,
           "days": 90,
           "median_delta": 4.0
         }
       ],
       "all_time": {
-        "median": 15.0,
+        "median": 15,
         "average": 18.4,
         "p90": 35,
         "min": 0,
         "max": 128,
-        "count": 334
+        "count": 335
       }
     },
     "monthly": {
@@ -893,9 +893,9 @@
           "count": 85
         },
         {
-          "median": null,
-          "average": null,
-          "count": 0
+          "median": 14.5,
+          "average": 15.0,
+          "count": 6
         }
       ],
       "open_caseload": [
@@ -915,7 +915,7 @@
         32,
         41,
         37,
-        34
+        35
       ]
     }
   },
@@ -1112,9 +1112,9 @@
     },
     {
       "division": "Not yet determined",
-      "count": 32,
+      "count": 33,
       "outcome_mix": {
-        "Unknown": 32
+        "Unknown": 33
       },
       "median_business_days": null
     },
@@ -1146,9 +1146,9 @@
   "waiver_by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 437,
+      "count": 443,
       "outcome_mix": {
-        "Approved": 436,
+        "Approved": 442,
         "Not approved": 1
       },
       "median_business_days": 14
@@ -1329,7 +1329,7 @@
       "approved": 93,
       "not_approved": 0,
       "referred": 2,
-      "in_progress": 9,
+      "in_progress": 10,
       "phase2_referral_rate": 0.021
     },
     {
@@ -1451,7 +1451,7 @@
     },
     {
       "quarter": "2026-Q4",
-      "notifications": 76,
+      "notifications": 77,
       "referred": 0
     }
   ]
