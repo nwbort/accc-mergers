@@ -205,48 +205,6 @@
         "completed_count": 1
       }
     },
-    "ccp-trusco-3-pty-limited": {
-      "id": "ccp-trusco-3-pty-limited",
-      "canonical_name": "CCP Trusco 3 Pty Limited",
-      "members": [
-        {
-          "name": "CCP Trusco 3 Pty Limited",
-          "identifier": "65 143 361 504",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-65040",
-            "merger_name": "Crescent Capital Partners \u2013 Hall Contracting",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-16T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 32.0,
-        "median_days": 32,
-        "average_business_days": 23.0,
-        "median_business_days": 23,
-        "completed_count": 1
-      }
-    },
     "direct-pallets-pty-ltd": {
       "id": "direct-pallets-pty-ltd",
       "canonical_name": "Direct Pallets Pty Ltd",
@@ -331,42 +289,6 @@
       },
       "waiver_duration": null
     },
-    "idemia-public-security-france-sas": {
-      "id": "idemia-public-security-france-sas",
-      "canonical_name": "Idemia Public Security France SAS",
-      "members": [
-        {
-          "name": "Idemia Public Security France SAS",
-          "identifier": "982 098 741  R.C.S. Nanterre",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "MN-60027",
-            "merger_name": "Amadeus - Idemia Public Security",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": null
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
     "pt-asian-bulk-logistics": {
       "id": "pt-asian-bulk-logistics",
       "canonical_name": "PT Asian Bulk Logistics",
@@ -435,60 +357,6 @@
         "average_business_days": 8.0,
         "median_business_days": 8,
         "completed_count": 1
-      }
-    },
-    "rio-tinto-limited": {
-      "id": "rio-tinto-limited",
-      "canonical_name": "Rio Tinto Limited",
-      "members": [
-        {
-          "name": "RIO TINTO LIMITED",
-          "identifier": "96 004 458 404",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-85059",
-            "merger_name": "SMM Perth \u2013 mining tenements of Rio Tinto related to the Winu copper-gold project in Western Australia",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-02T12:00:00Z",
-            "determination_date": "2026-11-04T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-35027",
-            "merger_name": "GPS Energy \u2013 Ryowa's interest in Gladstone Power Station Joint Venture",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-06-17T12:00:00Z",
-            "determination_date": "2026-06-30T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23.0,
-        "average_business_days": 15.5,
-        "median_business_days": 15.5,
-        "completed_count": 2
       }
     },
     "the-trustee-for-scentre-gift-card-trust": {

@@ -50,8 +50,11 @@ Output files:
   - refiled-notifications.json  - Waivers declined then re-filed as notifications
   - questionnaires/{id}.json    - Lazy-loaded questionnaire files
   - referral-probability-by-day.json - P(Phase 2 referral | still undecided at
-                        business day N); read by the detail page's hidden
-                        press-and-hold odds (components/Phase2OddsReveal.jsx)
+                        business day N) for a reference matter, plus log-odds
+                        adjustments for questionnaire size and extensions
+                        (static_data/referral_model.py); read by the detail
+                        page's hidden press-and-hold odds
+                        (components/Phase2OddsReveal.jsx)
 
 Each per-item directory is self-pruning: a generator removes the files it no
 longer writes (see static_data/prune.py), so pages retired by a data change —
@@ -93,7 +96,7 @@ from scripts.generate.static_data.loaders import (
     load_tribunal_appeals,
     load_foi_disclosures,
 )
-from scripts.generate.static_data.durations import referral_probability_by_day
+from scripts.generate.static_data.referral_model import referral_probability_by_day
 from scripts.generate.static_data.outputs import (
     analysis,
     api as api_out,
@@ -290,7 +293,8 @@ def main(argv: list[str] | None = None):
         ("merged.json", merged_out.generate(
             enriched, questionnaire_data, previous=_read_json(OUTPUT_DIR / "merged.json"),
         )),
-        # P(Phase 2 referral | still undecided at business day N), read by the
+        # P(Phase 2 referral | still undecided at business day N) and the
+        # per-matter adjustments (static_data/referral_model.py), read by the
         # detail page's press-and-hold odds (frontend Phase2OddsReveal.jsx).
         ("referral-probability-by-day.json", referral_probability_by_day(enriched)),
     ]

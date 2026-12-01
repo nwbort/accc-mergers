@@ -44,90 +44,6 @@
         "completed_count": 1
       }
     },
-    "ccp-trusco-2-pty-limited": {
-      "id": "ccp-trusco-2-pty-limited",
-      "canonical_name": "CCP Trusco 2 Pty Limited",
-      "members": [
-        {
-          "name": "CCP Trusco 2 Pty Limited",
-          "identifier": "48 143 361 497",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-65040",
-            "merger_name": "Crescent Capital Partners \u2013 Hall Contracting",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-16T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 32.0,
-        "median_days": 32,
-        "average_business_days": 23.0,
-        "median_business_days": 23,
-        "completed_count": 1
-      }
-    },
-    "crestlink-koolan-pty-ltd": {
-      "id": "crestlink-koolan-pty-ltd",
-      "canonical_name": "Crestlink Koolan Pty Ltd",
-      "members": [
-        {
-          "name": "CRESTLINK KOOLAN PTY LTD",
-          "identifier": "25 692 844 394",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-80044",
-            "merger_name": "Crestlink \u2013 Aztec Resources",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-16T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 35.0,
-        "median_days": 35,
-        "average_business_days": 24.0,
-        "median_business_days": 24,
-        "completed_count": 1
-      }
-    },
     "crowe-parentco-llc": {
       "id": "crowe-parentco-llc",
       "canonical_name": "Crowe ParentCo LLC",
@@ -377,6 +293,53 @@
         "median_days": 27,
         "average_business_days": 19.0,
         "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
+    "northpharm": {
+      "id": "northpharm",
+      "canonical_name": "Northpharm",
+      "members": [
+        {
+          "name": "NORTHPHARM PTY LTD",
+          "identifier": "68 091 327 123",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "NORTHPHARM SERVICES PTY LTD",
+          "identifier": "39 670 424 370",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-35054",
+            "merger_name": "Northpharm Services - Wesley Pharmacy Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-01T12:00:00Z",
+            "determination_date": "2026-10-28T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
         "completed_count": 1
       }
     },

@@ -44,48 +44,6 @@
       },
       "waiver_duration": null
     },
-    "cooper-energy-ch-pty-ltd": {
-      "id": "cooper-energy-ch-pty-ltd",
-      "canonical_name": "Cooper Energy (Ch) Pty. Ltd.",
-      "members": [
-        {
-          "name": "COOPER ENERGY (CH) PTY. LTD.",
-          "identifier": "70 615 355 023",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-01121",
-            "merger_name": "Amplitude / OG Energy - Artisan Gas Field",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-02T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 21.0,
-        "median_days": 21,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
     "danaher-corporation": {
       "id": "danaher-corporation",
       "canonical_name": "Danaher Corporation",
@@ -229,48 +187,6 @@
         "completed_count": 1
       }
     },
-    "kkr-spire-aggregator-l-p": {
-      "id": "kkr-spire-aggregator-l-p",
-      "canonical_name": "KKR Spire Aggregator L.P.",
-      "members": [
-        {
-          "name": "KKR Spire Aggregator L.P.",
-          "identifier": "Company No.: 1001421059  Ontario",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-05003",
-            "merger_name": "KKR led consortium \u2013 Saviynt",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-01-11T12:00:00Z",
-            "determination_date": "2026-01-27T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 11.0,
-        "median_business_days": 11,
-        "completed_count": 1
-      }
-    },
     "lwb-disability-services-south-limited": {
       "id": "lwb-disability-services-south-limited",
       "canonical_name": "Lwb Disability Services South Limited",
@@ -401,6 +317,53 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "td-synnex": {
+      "id": "td-synnex",
+      "canonical_name": "TD SYNNEX",
+      "members": [
+        {
+          "name": "Sky Meets River, Inc.",
+          "identifier": "US Company no. 1630273",
+          "identifier_type": null
+        },
+        {
+          "name": "TD SYNNEX Corporation",
+          "identifier": "EIN 942703333",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-60055",
+            "merger_name": "TD SYNNEX - BlueStar",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-09T12:00:00Z",
+            "determination_date": "2026-11-02T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
     },
     "wipro-ltd": {
       "id": "wipro-ltd",

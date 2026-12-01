@@ -131,6 +131,26 @@
       "effective_notification_datetime": "2026-11-27T12:00:00Z"
     },
     {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-05065",
+      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-11-30T12:00:00Z"
+    },
+    {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-35056",
+      "merger_name": "Adbri - Karreman Quarries",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z"
+    },
+    {
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2026-12-16T12:00:00Z",
@@ -139,16 +159,6 @@
       "status": "Under assessment",
       "stage": "Phase 1 - initial assessment",
       "effective_notification_datetime": "2026-10-28T12:00:00Z"
-    },
-    {
-      "type": "determination_due",
-      "event_type_display": "Determination due",
-      "date": "2026-12-17T12:00:00Z",
-      "merger_id": "MN-55046",
-      "merger_name": "USCO \u2013 ITM",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-05T12:00:00Z"
     },
     {
       "type": "determination_due",
@@ -176,16 +186,6 @@
       "date": "2026-12-22T12:00:00Z",
       "merger_id": "MN-25062",
       "merger_name": "Coles \u2013 supermarket site in Rainbow Beach, NSW",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-10T12:00:00Z"
-    },
-    {
-      "type": "determination_due",
-      "event_type_display": "Determination due",
-      "date": "2026-12-22T12:00:00Z",
-      "merger_id": "MN-45041",
-      "merger_name": "Lactalis \u2013 Saputo Dairy UK",
       "status": "Under assessment",
       "stage": "Phase 1 - initial assessment",
       "effective_notification_datetime": "2026-11-10T12:00:00Z"
@@ -431,6 +431,16 @@
       "effective_notification_datetime": "2026-11-27T12:00:00Z"
     },
     {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-01-29T12:00:00Z",
+      "merger_id": "MN-05065",
+      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-11-30T12:00:00Z"
+    },
+    {
       "type": "tribunal_hearing",
       "event_type_display": "Tribunal hearing",
       "date": "2027-03-30T12:00:00Z",
@@ -443,6 +453,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 44,
+  "count": 45,
   "days_ahead": 60
 }

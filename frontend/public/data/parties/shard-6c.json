@@ -183,48 +183,6 @@
       },
       "waiver_duration": null
     },
-    "journey-personal-care-france-sas": {
-      "id": "journey-personal-care-france-sas",
-      "canonical_name": "Journey Personal Care France SAS",
-      "members": [
-        {
-          "name": "Journey Personal Care France SAS",
-          "identifier": "RCS Paris  105 814 206",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-70042",
-            "merger_name": "Attindas \u2013 Activ Medical Disposable group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-01T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "lw-acquisition-holdings-lp": {
       "id": "lw-acquisition-holdings-lp",
       "canonical_name": "LW Acquisition Holdings, LP",
@@ -265,89 +223,6 @@
         "average_business_days": 18.0,
         "median_business_days": 18,
         "completed_count": 1
-      }
-    },
-    "ma-redcape-hotel-fund-re-limited": {
-      "id": "ma-redcape-hotel-fund-re-limited",
-      "canonical_name": "Ma Redcape Hotel Fund Re Limited",
-      "members": [
-        {
-          "name": "MA REDCAPE HOTEL FUND RE LIMITED",
-          "identifier": "87 610 990 004",
-          "identifier_type": "ABN"
-        },
-        {
-          "name": "MA Redcape Hotel Fund RE Limited",
-          "identifier": "87 610 990 004",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-95050",
-            "merger_name": "MA Financial (Redcape Fund) \u2013 Hotel Canobolas",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-03T12:00:00Z",
-            "determination_date": "2026-11-19T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-01131",
-            "merger_name": "MA Financial (Redcape Fund) \u2013 Caves Coastal Bar & Bungalows",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-09T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-25027",
-            "merger_name": "MA Financial Group (Redcape Fund) \u2013 The Arthouse Hotel",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-06-01T12:00:00Z",
-            "determination_date": "2026-06-22T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-60017",
-            "merger_name": "MA Financial Group (Redcape Fund) \u2013 The Entrance Social Club",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-04-16T12:00:00Z",
-            "determination_date": "2026-04-30T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 4,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 4,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 17.0,
-        "median_days": 16.5,
-        "average_business_days": 11.5,
-        "median_business_days": 11.5,
-        "completed_count": 4
       }
     },
     "magnetic-infrastructure-group-pty-ltd": {
@@ -431,6 +306,58 @@
         "median_days": 27,
         "average_business_days": 18.0,
         "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
+    "petrochina": {
+      "id": "petrochina",
+      "canonical_name": "PetroChina",
+      "members": [
+        {
+          "name": "China National Petroleum Corporation",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "PETROCHINA INTERNATIONAL INVESTMENT (AUSTRALIA) PTY LTD",
+          "identifier": "47 152 953 529",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "PetroChina Company Limited",
+          "identifier": "Shanghai Stock Exchange  601857; Hong Kong Stock Exchange  857",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-55038",
+            "merger_name": "Woodside \u2013 PetroChina\u2019s interest in Browse unincorporated joint venture",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-18T12:00:00Z",
+            "determination_date": "2026-10-20T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 32.0,
+        "median_days": 32,
+        "average_business_days": 21.0,
+        "median_business_days": 21,
         "completed_count": 1
       }
     },
@@ -585,12 +512,15 @@
           "name": "SoftBank Group Corp.",
           "identifier": "Japanese Corporate Registration Number  010401056795",
           "identifier_type": null
+        },
+        {
+          "name": "Tulip Holdco (DE) LLC",
+          "identifier": "Delaware file number  10350065",
+          "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "WA-45035",
             "merger_name": "SoftBank \u2013 ABB Robotics",
@@ -602,7 +532,10 @@
             "phase": "Waiver",
             "notification_date": "2026-10-14T12:00:00Z",
             "determination_date": "2026-11-10T12:00:00Z"
-          },
+          }
+        ],
+        "target": [],
+        "other": [
           {
             "merger_id": "WA-10009",
             "merger_name": "SoftBank \u2013 DigitalBridge",

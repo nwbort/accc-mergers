@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 import SEO from '../components/SEO';
+import { CARD } from '../utils/classNames';
 import { useFetchData } from '../hooks/useFetchData';
 import { faqFetch } from '../utils/pageData';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
@@ -44,14 +45,26 @@ export function FaqList({ items = [] }) {
   return (
     <div className="space-y-8">
       {items.map(({ id, question, answer }) => (
-        <section key={id} id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20">
+        <section
+          key={id}
+          id={id}
+          aria-labelledby={`${id}-heading`}
+          className={`${CARD} p-8 scroll-mt-20`}
+        >
           <h2
             id={`${id}-heading`}
-            className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 mb-2"
+            className="group text-xl font-semibold text-gray-900 mb-4"
           >
             {question}
+            <a
+              href={`#${id}`}
+              aria-label={`Link to this question: ${question}`}
+              className="ml-2 text-gray-300 hover:text-primary focus-visible:text-primary opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+            >
+              #
+            </a>
           </h2>
-          <div className="space-y-3 text-gray-700 leading-relaxed">
+          <div className="space-y-4 text-gray-700 leading-relaxed">
             {answer.map((paragraph) => (
               <p key={paragraph}>
                 <ReactMarkdown components={ANSWER}>{paragraph}</ReactMarkdown>
@@ -64,42 +77,48 @@ export function FaqList({ items = [] }) {
   );
 }
 
-export default function Faq() {
-  const [cacheKey, url] = faqFetch();
-  const { data, loading, error } = useFetchData(url, { cacheKey });
+/**
+ * The whole page body below <head>: heading, questions and closing line. The
+ * build-time prerenderer renders this (src/prerender/renderStatic.jsx), so the
+ * static HTML is the page itself rather than just its cards — main.jsx holds
+ * it on screen until the app mounts, and a body without the page's wrapper and
+ * <h1> would visibly jump when React replaced it.
+ */
+export function FaqPage({ items, loading = false, error = null }) {
   // No fade over this page's own prerendered HTML on first load (useFadeIn).
   const fadeIn = useFadeIn();
 
   return (
+    <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8${fadeIn}`}>
+      <header className="mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+          Frequently Asked Questions
+        </h1>
+      </header>
+
+      {loading && <LoadingSpinner />}
+      {error && <ErrorMessage message={error} />}
+      {items && <FaqList items={items} />}
+
+      <p className="mt-8 text-gray-700">
+        Any more questions?{' '}
+        <Link to="/feedback" className={LINK}>
+          Let me know
+        </Link>
+        .
+      </p>
+    </div>
+  );
+}
+
+export default function Faq() {
+  const [cacheKey, url] = faqFetch();
+  const { data, loading, error } = useFetchData(url, { cacheKey });
+
+  return (
     <>
       <SEO title={PAGE_META.title} description={PAGE_META.description} url="/faq" />
-
-      <div className={`max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8${fadeIn}`}>
-        <header className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-            Questions
-          </h1>
-          <p className="mt-2 text-gray-600">
-            How the site works. For what the ACCC does and when, the{' '}
-            <Link to="/analysis" className={LINK}>
-              analysis
-            </Link>{' '}
-            is the better place to start.
-          </p>
-        </header>
-
-        {loading && <LoadingSpinner />}
-        {error && <ErrorMessage message={error} />}
-        {data && <FaqList items={data.items} />}
-
-        <p className="mt-10 text-sm text-gray-500">
-          Something missing?{' '}
-          <Link to="/feedback" className={LINK}>
-            Tell me
-          </Link>{' '}
-          and it can go on this page.
-        </p>
-      </div>
+      <FaqPage items={data?.items} loading={loading} error={error} />
     </>
   );
 }

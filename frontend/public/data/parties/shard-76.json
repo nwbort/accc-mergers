@@ -128,48 +128,6 @@
         "completed_count": 1
       }
     },
-    "charter-hall-flk-funds-management-limited": {
-      "id": "charter-hall-flk-funds-management-limited",
-      "canonical_name": "Charter Hall Flk Funds Management Limited",
-      "members": [
-        {
-          "name": "CHARTER HALL FLK FUNDS MANAGEMENT LIMITED",
-          "identifier": "99 138 125 881",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-75069",
-            "merger_name": "Australian Rugby League Commission \u2013 Novotel Sydney International Airport, NSW",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-13T12:00:00Z",
-            "determination_date": "2026-10-23T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 10.0,
-        "median_days": 10,
-        "average_business_days": 8.0,
-        "median_business_days": 8,
-        "completed_count": 1
-      }
-    },
     "coking-coal-one-pty-ltd": {
       "id": "coking-coal-one-pty-ltd",
       "canonical_name": "Coking Coal One Pty Ltd",
@@ -338,6 +296,71 @@
         "completed_count": 1
       }
     },
+    "metcash": {
+      "id": "metcash",
+      "canonical_name": "Metcash",
+      "members": [
+        {
+          "name": "HOME TIMBER & HARDWARE GROUP PTY LTD",
+          "identifier": "64 004 037 049",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "METCASH LIMITED",
+          "identifier": "32 112 073 480",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "MITRE 10 AUSTRALIA PTY LTD",
+          "identifier": "98 009 713 704",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-20052",
+            "merger_name": "Home Timber & Hardware - Mitre 10, Picton NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-27T12:00:00Z",
+            "determination_date": "2026-11-19T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-35023",
+            "merger_name": "Metcash - Foodland Flagstaff Hill, South Australia",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-05-26T12:00:00Z",
+            "determination_date": "2026-06-22T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 2,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 2,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25.0,
+        "average_business_days": 17.0,
+        "median_business_days": 17.0,
+        "completed_count": 2
+      }
+    },
     "mm-ds-investor-llc": {
       "id": "mm-ds-investor-llc",
       "canonical_name": "MM DS Investor LLC",
@@ -379,42 +402,6 @@
         "median_business_days": 18,
         "completed_count": 1
       }
-    },
-    "salisbury-holdco-pty-ltd": {
-      "id": "salisbury-holdco-pty-ltd",
-      "canonical_name": "Salisbury HoldCo Pty Ltd",
-      "members": [
-        {
-          "name": "Salisbury HoldCo Pty Ltd",
-          "identifier": "17 655 333 609",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-50043",
-            "merger_name": "General Pharma - Mayne Pharma",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-25T12:00:00Z",
-            "determination_date": null
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
     },
     "viper-holdco-limited": {
       "id": "viper-holdco-limited",

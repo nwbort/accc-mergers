@@ -642,14 +642,19 @@
       },
       "waiver_duration": null
     },
-    "sekisui-heim-australia-ac-pty-ltd": {
-      "id": "sekisui-heim-australia-ac-pty-ltd",
-      "canonical_name": "Sekisui Heim Australia Ac Pty Ltd",
+    "sekisui-chemical": {
+      "id": "sekisui-chemical",
+      "canonical_name": "Sekisui Chemical",
       "members": [
         {
           "name": "SEKISUI HEIM AUSTRALIA AC PTY LTD",
           "identifier": "701 852 664",
           "identifier_type": "ACN"
+        },
+        {
+          "name": "Sekisui Chemical Co., Ltd.",
+          "identifier": "Japanese corporation registration number 12001059650",
+          "identifier_type": null
         }
       ],
       "mergers": {

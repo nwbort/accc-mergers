@@ -324,48 +324,6 @@
         "completed_count": 1
       }
     },
-    "hall-bidco-pty-ltd": {
-      "id": "hall-bidco-pty-ltd",
-      "canonical_name": "Hall Bidco Pty Ltd",
-      "members": [
-        {
-          "name": "HALL BIDCO PTY LTD",
-          "identifier": "46 623 029 292",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-65040",
-            "merger_name": "Crescent Capital Partners \u2013 Hall Contracting",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-16T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 32.0,
-        "median_days": 32,
-        "average_business_days": 23.0,
-        "median_business_days": 23,
-        "completed_count": 1
-      }
-    },
     "kirby-hvac-r-pty-ltd": {
       "id": "kirby-hvac-r-pty-ltd",
       "canonical_name": "Kirby Hvac&R Pty Ltd",
@@ -618,60 +576,6 @@
       },
       "waiver_duration": null
     },
-    "public-sector-pension-investment-board": {
-      "id": "public-sector-pension-investment-board",
-      "canonical_name": "Public Sector Pension Investment Board",
-      "members": [
-        {
-          "name": "Public Sector Pension Investment Board",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-55024",
-            "merger_name": "PSP Investments - AAA Egg Company",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-10T12:00:00Z",
-            "determination_date": null
-          },
-          {
-            "merger_id": "MN-35018",
-            "merger_name": "Hewitt \u2013 Nolan Meats",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-07-01T12:00:00Z",
-            "determination_date": "2026-07-27T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 2,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
     "ree1-pty-ltd": {
       "id": "ree1-pty-ltd",
       "canonical_name": "REE1 Pty Ltd",
@@ -712,6 +616,138 @@
         "average_business_days": 15.0,
         "median_business_days": 15,
         "completed_count": 1
+      }
+    },
+    "star-hotels-group": {
+      "id": "star-hotels-group",
+      "canonical_name": "Star Hotels Group",
+      "members": [
+        {
+          "name": "MH SOUTH BRISBANE PTY LTD",
+          "identifier": "73 601 843 485",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "MIGALOO QLD PTY LTD",
+          "identifier": "30 600 219 172",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "NORTH QUEENSLAND HOTEL INVESTMENTS PTY LTD",
+          "identifier": "74 623 406 057",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SCHF PTY LTD",
+          "identifier": "99 644 329 733",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SGL HOTELS PTY LTD",
+          "identifier": "74 627 068 526",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "STAR CONSOLIDATED HOLDINGS PTY LTD",
+          "identifier": "12 615 803 588",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Star Consolidated Holdings Pty Ltd",
+          "identifier": "12 615 803 588",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-20058",
+            "merger_name": "Star Hotels Group \u2013 Withcott Estate Hotel, Withcott, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-04T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-15041",
+            "merger_name": "Star Hotels Group - Ocean International Hotel, Mackay QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-08-21T12:00:00Z",
+            "determination_date": "2026-09-14T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-80015",
+            "merger_name": "Star Hotels Group - Shafston Hotel, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-05-14T12:00:00Z",
+            "determination_date": "2026-06-02T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-50013",
+            "merger_name": "Star Hotels - Fiveways Hotel Toowoomba",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-03-31T12:00:00Z",
+            "determination_date": "2026-04-23T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-75015",
+            "merger_name": "Star Hotels Group \u2013 Liquor Legends Berserker & Liquor Legends Highway A1, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Not approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-03-17T12:00:00Z",
+            "determination_date": "2026-04-02T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-40002",
+            "merger_name": "Star Hotels Group \u2013 Yandina Hotel, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-01-14T12:00:00Z",
+            "determination_date": "2026-02-02T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 6,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 6,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 21.166666666666668,
+        "median_days": 21.0,
+        "average_business_days": 14.166666666666666,
+        "median_business_days": 13.5,
+        "completed_count": 6
       }
     },
     "wastech-group-pty-limited": {

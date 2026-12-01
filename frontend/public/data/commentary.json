@@ -291,9 +291,14 @@
           "name": "MIGALOO QLD PTY LTD",
           "identifier_type": "ABN",
           "identifier": "30 600 219 172",
+          "canonical": {
+            "id": "star-hotels-group",
+            "name": "Star Hotels Group"
+          },
           "party_page": {
-            "id": "migaloo-qld-pty-ltd",
-            "name": "Migaloo Qld Pty Ltd"
+            "id": "star-hotels-group",
+            "name": "Star Hotels Group",
+            "curated": true
           }
         }
       ],

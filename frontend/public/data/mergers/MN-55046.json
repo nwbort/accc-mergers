@@ -1,12 +1,14 @@
 {
   "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/usco-%E2%80%93-itm",
   "merger_name": "USCO \u2013 ITM",
-  "status": "Under assessment",
+  "status": "Assessment completed",
   "merger_id": "MN-55046",
   "effective_notification_datetime": "2026-11-05T12:00:00Z",
   "original_notification_datetime": "2026-10-26T12:00:00Z",
   "stage": "Phase 1 - initial assessment",
   "end_of_determination_period": "2026-12-17T12:00:00Z",
+  "determination_publication_date": "2026-12-01T12:00:00Z",
+  "accc_determination": "Approved",
   "consultation_response_due_date": "2026-11-12T12:00:00Z",
   "acquirers": [
     {
@@ -56,8 +58,9 @@
       "identifier_type": null,
       "identifier": "South Korean registration number 6138129011",
       "party_page": {
-        "id": "itr-industries-ltd",
-        "name": "ITR Industries Ltd"
+        "id": "itr",
+        "name": "ITR",
+        "curated": true
       }
     },
     {
@@ -65,8 +68,9 @@
       "identifier_type": "ABN",
       "identifier": "75 122 293 065",
       "party_page": {
-        "id": "itr-pacific-pty-ltd",
-        "name": "ITR Pacific Pty. Ltd."
+        "id": "itr",
+        "name": "ITR",
+        "curated": true
       }
     }
   ],
@@ -84,7 +88,7 @@
       "name": "Agricultural and Construction Machinery Wholesaling"
     }
   ],
-  "merger_description": "USCO S.p.A. (**USCO**), an Italian company headquartered in Modena, proposes to acquire 100% of the issued shares in Italtractor ITM S.p.A. (**ITM**) from Titan ITM Holding S.p.A. (a 75% shareholder) and Titan Europe Limited (a 25% shareholder), together with one share in ITM\u2019s Indian subsidiary, ITM Undercarriage Solutions (India) Private Limited, under a sale and purchase agreement dated 21 September 2026 (the **Acquisition**). If the Acquisition completes, USCO would indirectly acquire all of ITM\u2019s subsidiaries, including ITM Mining Pty Limited, ITM\u2019s only Australian entity.\n\nUSCO (the acquirer) is the operating and parent company of the USCO Group, which designs, manufactures and distributes spare parts for earthmoving machinery, including undercarriage components (track chains, rollers, shoes, sprockets and idlers), ground engaging tools, repair parts and, through its subsidiary Payload Industries Pty Ltd, mining truck bodies and large mining excavator buckets. In Australia, USCO\u2019s presence in the undercarriage components market is operated primarily through its Australian entities ITR Pacific Pty Ltd and Tilly\u2019s Crawler Parts Pty Ltd and, to a lesser extent, through its South Korean manufacturing company ITR Industries Ltd, each of which supply undercarriage components to customers Australia-wide, principally in the aftermarket segment.\n\nITM (the target) designs, manufactures and distributes undercarriage components (track chains, rollers, shoes, sprockets, segments and idlers) and complete undercarriage solutions (track frames and side frames) for tracked machines used in construction, mining, agriculture, forestry and road building. In Australia, ITM distributes undercarriage components and provides related services such as track shoe regrousing, component rebuilding and frame refurbishment, together with undercarriage monitoring solutions.\n\nBoth USCO and ITM manufacture and supply undercarriage components for tracked heavy machinery, serving the mining, construction, agriculture and other sectors, with corresponding market positions internationally. In Australia, ITM and USCO focus primarily on the aftermarket segment.",
+  "merger_description": "USCO S.p.A. (**USCO**), an Italian company headquartered in Modena, proposes to acquire 100% of the issued shares in Italtractor ITM S.p.A. (**ITM**) from Titan ITM Holding S.p.A. (a 75% shareholder) and Titan Europe Limited (a 25% shareholder), together with one share in ITM\u2019s Indian subsidiary, ITM Undercarriage Solutions (India) Private Limited, under a sale and purchase agreement dated 21 September 2026 (the\u00a0**Acquisition**). If the Acquisition completes, USCO would indirectly acquire all of ITM\u2019s subsidiaries, including ITM Mining Pty Limited, ITM\u2019s only Australian entity.\n\nUSCO (the acquirer) is the operating and parent company of the USCO Group, which designs, manufactures and distributes spare parts for earthmoving machinery, including undercarriage components (track chains, rollers, shoes, sprockets and idlers), ground engaging tools, repair parts and, through its subsidiary Payload Industries Pty Ltd, mining truck bodies and large mining excavator buckets. In Australia, USCO\u2019s presence in the undercarriage components market is operated primarily through its Australian entities ITR Pacific Pty Ltd and Tilly\u2019s Crawler Parts Pty Ltd and, to a lesser extent, through its South Korean manufacturing company ITR Industries Ltd, each of which supply undercarriage components to customers Australia-wide, principally in the aftermarket segment.\n\nITM (the target) designs, manufactures and distributes undercarriage components (track chains, rollers, shoes, sprockets, segments and idlers) and complete undercarriage solutions (track frames and side frames) for tracked machines used in construction, mining, agriculture, forestry and road building. In Australia, ITM distributes undercarriage components and provides related services such as track shoe regrousing, component rebuilding and frame refurbishment, together with undercarriage monitoring solutions.\n\nBoth USCO and ITM manufacture and supply undercarriage components for tracked heavy machinery, serving the mining, construction, agriculture and other sectors, with corresponding market positions internationally. In Australia, ITM and USCO focus primarily on the aftermarket segment.",
   "events": [
     {
       "date": "2026-11-05T12:00:00Z",
@@ -112,13 +116,27 @@
       "title": "USCO provided additional information in response to the ACCC\u2019s decision under s 51ABY of the CCA. The effective notification date is 5 November 2026.",
       "display_title": "USCO provided additional information in response to the ACCC\u2019s decision under s 51ABY of the CCA. The effective notification date is 5 November 2026.",
       "phase": null
+    },
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "USCO - ITM - Phase 1 Determination",
+      "display_title": "Phase 1 - initial assessment determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/USCO%20-%20ITM%20-%20Phase%201%20Determination.pdf",
+      "determination_table_content": [
+        {
+          "item": "Reasons for determination",
+          "details": "When making a determination in Phase 1, the Australian Competition\nand Consumer Commission (ACCC) undertakes a competition\nassessment and considers whether it is appropriate for an\nacquisition to be approved or subject to further assessment in\nPhase 2 in accordance with section 51ABZJ of the Competition and\nConsumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have\nregard to the object of the Act and all relevant matters, including the\ninterests of consumers.\nFor more information about the ACCC\u2019s approach to considering\nnotified acquisitions, see the ACCC\u2019s merger assessment guidelines\nand interim merger process guidelines.\nIn conducting its competition assessment, the ACCC has considered\nthe information and documents that were submitted with the\nnotification form, third party information and publicly available\ninformation regarding USCO and ITM.\nThe ACCC has determined that the Acquisition may be put into\neffect as it considers that the Acquisition would be unlikely to have\nthe effect of substantially lessening competition in any market. In\nreaching its decision, and based on the material before it, the ACCC\nfound that post-acquisition USCO would continue to face\ncompetition from multiple alternative suppliers of undercarriage\ncomponents, including at the wholesale level, in Australia and in the\nparticular regions where the parties\u2019 physical locations overlap.\nThe ACCC had regard to third party feedback regarding USCO\u2019s\nincreased purchasing power post-acquisition, and the reduction in\nthe number of wholesale aftermarket supply alternatives, particularly\ngiven USCO\u2019s previous acquisitions in the last three years. However,\nthe aggregation arising from the Acquisition, including having regard\nto previous acquisitions by USCO in the last three years, is not\nsufficient to substantially lessen competition in any relevant market."
+        }
+      ],
+      "url_gh": "/mergers/MN-55046/USCO - ITM - Phase 1 Determination.pdf",
+      "is_determination_event": true,
+      "phase": "Phase 1"
     }
   ],
   "is_waiver": false,
-  "accc_determination": null,
   "has_conditions": false,
-  "phase_1_determination": null,
-  "phase_1_determination_date": null,
+  "phase_1_determination": "Approved",
+  "phase_1_determination_date": "2026-12-01T12:00:00Z",
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "assessment_recommenced_date": "2026-11-05T12:00:00Z",
@@ -189,5 +207,5 @@
     "start_date": "2026-10-23",
     "confidence": "medium"
   },
-  "og_card": "assessment-recommenced.png"
+  "og_card": "cleared-by-the-accc.png"
 }

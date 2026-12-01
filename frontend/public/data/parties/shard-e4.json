@@ -245,48 +245,6 @@
         "completed_count": 1
       }
     },
-    "journey-personal-care-holdings-ltd-t-a-attindas": {
-      "id": "journey-personal-care-holdings-ltd-t-a-attindas",
-      "canonical_name": "Journey Personal Care Holdings Ltd. (t/a Attindas)",
-      "members": [
-        {
-          "name": "Journey Personal Care Holdings Ltd.  (t/a Attindas)",
-          "identifier": "UK  12957651",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-70042",
-            "merger_name": "Attindas \u2013 Activ Medical Disposable group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-01T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "novacel-inc": {
       "id": "novacel-inc",
       "canonical_name": "Novacel, Inc.",
@@ -369,6 +327,111 @@
         "average_business_days": 18.0,
         "median_business_days": 18,
         "completed_count": 1
+      }
+    },
+    "qic": {
+      "id": "qic",
+      "canonical_name": "QIC",
+      "members": [
+        {
+          "name": "QIC INVESTMENTS NO.4 PTY LTD",
+          "identifier": "84 682 889 818",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "QIC Investments No.5 Pty Ltd as trustee for Mondrian Hold Trust",
+          "identifier": "66 682 890 035",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "QIC LIMITED",
+          "identifier": "95 942 373 762",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "QIC Retail Pty Ltd as the trustee for QIC TOWN CENTRE FUND",
+          "identifier": "20 029 046 504",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "QIC TT COMPANY PTY LTD",
+          "identifier": "27 694 380 973",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "QTCF TT MIDCO PTY LTD",
+          "identifier": "91 668 902 252",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-80034",
+            "merger_name": "Australian Retirement Trust \u2013 Westfield Mt Gravatt",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-28T12:00:00Z",
+            "determination_date": "2026-08-25T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-15004",
+            "merger_name": "Australian Retirement Trust \u2013 Interests in non-rental income (Westfield Sydney)",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-01-24T12:00:00Z",
+            "determination_date": "2026-02-20T12:00:00Z"
+          }
+        ],
+        "target": [
+          {
+            "merger_id": "WA-10047",
+            "merger_name": "Commonwealth Superannuation Corporation \u2013 50% interest in Watergardens Shopping Centre precinct, Taylors Lake, Vic",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-14T12:00:00Z",
+            "determination_date": "2026-11-09T12:00:00Z"
+          }
+        ],
+        "other": [
+          {
+            "merger_id": "WA-60019",
+            "merger_name": "QIC \u2013 CopperString Project assets from Powerlink Queensland",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-05-13T12:00:00Z",
+            "determination_date": "2026-06-10T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 4,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 4,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 27.25,
+        "median_days": 27.5,
+        "average_business_days": 18.75,
+        "median_business_days": 18.5,
+        "completed_count": 4
       }
     },
     "sheffield-topco-pty-ltd": {

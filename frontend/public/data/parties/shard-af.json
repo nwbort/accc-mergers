@@ -2,90 +2,6 @@
   "shard": 175,
   "shard_count": 256,
   "parties": {
-    "blackrock-investment-management-australia-limited": {
-      "id": "blackrock-investment-management-australia-limited",
-      "canonical_name": "Blackrock Investment Management (Australia) Limited",
-      "members": [
-        {
-          "name": "BLACKROCK INVESTMENT MANAGEMENT (AUSTRALIA) LIMITED",
-          "identifier": "13 006 165 975",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-75075",
-            "merger_name": "Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": "2026-11-30T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 19.0,
-        "median_days": 19,
-        "average_business_days": 13.0,
-        "median_business_days": 13,
-        "completed_count": 1
-      }
-    },
-    "eco-outdoor-australia-pty-ltd": {
-      "id": "eco-outdoor-australia-pty-ltd",
-      "canonical_name": "Eco Outdoor Australia Pty Ltd",
-      "members": [
-        {
-          "name": "ECO OUTDOOR AUSTRALIA PTY LTD",
-          "identifier": "15 097 041 462",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-10046",
-            "merger_name": "Seidler Equity \u2013 Eco Outdoor",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-09T12:00:00Z",
-            "determination_date": "2026-10-29T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
-      }
-    },
     "faculty-science-limited": {
       "id": "faculty-science-limited",
       "canonical_name": "Faculty Science Limited",
@@ -169,6 +85,58 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "guardian-childcare-education": {
+      "id": "guardian-childcare-education",
+      "canonical_name": "Guardian Childcare & Education",
+      "members": [
+        {
+          "name": "GUARDIAN COMMUNITY EARLY LEARNING CENTRES PTY LTD",
+          "identifier": "83 116 020 887",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "GUARDIAN CORPORATE EARLY LEARNING CENTRES PTY LTD",
+          "identifier": "49 109 310 652",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "GUARDIAN EARLY LEARNING GROUP PTY LTD",
+          "identifier": "91 094 805 820",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-01125",
+            "merger_name": "Guardian Childcare & Education \u2013 Mini Masterminds Macquarie Park, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-18T12:00:00Z",
+            "determination_date": "2026-10-16T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      }
     },
     "h-r-l-morrison-co-group-gp-limited": {
       "id": "h-r-l-morrison-co-group-gp-limited",
@@ -491,48 +459,6 @@
         "completed_count": 1
       },
       "waiver_duration": null
-    },
-    "omers-rocket-investment-limited": {
-      "id": "omers-rocket-investment-limited",
-      "canonical_name": "OMERS Rocket Investment Limited",
-      "members": [
-        {
-          "name": "OMERS Rocket Investment Limited",
-          "identifier": "Ontario Corporation Number 1001729232",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-30046",
-            "merger_name": "OMERS \u2013 La Trobe Financial",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-30T12:00:00Z",
-            "determination_date": "2026-11-24T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
     },
     "protech-group-aust-pty-ltd": {
       "id": "protech-group-aust-pty-ltd",

@@ -437,6 +437,23 @@
       "count": 3
     },
     {
+      "acquirer_name": "EQT Fund Management",
+      "canonical_id": "eqt-fund-management-s-r-l",
+      "anzsic_code": "624",
+      "anzsic_name": "Financial Asset Investing",
+      "merger_ids": [
+        "MN-70027",
+        "MN-75045",
+        "MN-75031"
+      ],
+      "dates": [
+        "2026-07-30T12:00:00Z",
+        "2026-09-14T12:00:00Z",
+        "2026-10-09T12:00:00Z"
+      ],
+      "count": 3
+    },
+    {
       "acquirer_name": "L'Oreal",
       "canonical_id": "l-oreal",
       "anzsic_code": "372",
@@ -488,8 +505,23 @@
       "count": 3
     },
     {
-      "acquirer_name": "HERRON TODD WHITE (BIDCO) PTY LTD",
-      "canonical_id": null,
+      "acquirer_name": "Adbri",
+      "canonical_id": "adbri",
+      "anzsic_code": "203",
+      "anzsic_name": "Cement, Lime, Plaster and Concrete Product Manufacturing",
+      "merger_ids": [
+        "MN-50021",
+        "MN-35056"
+      ],
+      "dates": [
+        "2026-06-17T12:00:00Z",
+        "2026-12-01T12:00:00Z"
+      ],
+      "count": 2
+    },
+    {
+      "acquirer_name": "Herron Todd White",
+      "canonical_id": "herron-todd-white",
       "anzsic_code": "672",
       "anzsic_name": "Real Estate Services",
       "merger_ids": [
@@ -619,21 +651,6 @@
       "dates": [
         "2026-11-02T12:00:00Z",
         "2026-11-02T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "EQT Fund Management",
-      "canonical_id": "eqt-fund-management-s-r-l",
-      "anzsic_code": "624",
-      "anzsic_name": "Financial Asset Investing",
-      "merger_ids": [
-        "MN-70027",
-        "MN-75031"
-      ],
-      "dates": [
-        "2026-07-30T12:00:00Z",
-        "2026-10-09T12:00:00Z"
       ],
       "count": 2
     },
@@ -1178,5 +1195,5 @@
       "count": 2
     }
   ],
-  "count": 69
+  "count": 70
 }

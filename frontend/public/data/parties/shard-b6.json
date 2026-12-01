@@ -114,6 +114,11 @@
       "canonical_name": "DCP General Partner II, Ltd",
       "members": [
         {
+          "name": "BLUE WAVE PATH PTY LTD",
+          "identifier": "41 700 918 001",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "DCP Capital Partners II, L.P.",
           "identifier": "CIMA ID  1624276",
           "identifier_type": null
@@ -125,9 +130,7 @@
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "WA-70041",
             "merger_name": "DCP Capital \u2013 Vitaco",
@@ -140,7 +143,9 @@
             "notification_date": "2026-10-02T12:00:00Z",
             "determination_date": "2026-10-27T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,

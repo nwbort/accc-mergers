@@ -296,73 +296,6 @@
         "completed_count": 1
       }
     },
-    "infosys-technologies-limited": {
-      "id": "infosys-technologies-limited",
-      "canonical_name": "Infosys Technologies Limited",
-      "members": [
-        {
-          "name": "INFOSYS TECHNOLOGIES LIMITED",
-          "identifier": "52 090 591 209",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-20007",
-            "merger_name": "Telstra \u2013 Infosys Technologies",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-02-17T12:00:00Z",
-            "determination_date": "2026-03-19T12:00:00Z"
-          }
-        ],
-        "other": [
-          {
-            "merger_id": "WA-85064",
-            "merger_name": "Infosys \u2013 Versent Group (Telstra Purple)",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-23T12:00:00Z",
-            "determination_date": "2026-11-20T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-40014",
-            "merger_name": "Infosys \u2013 Optimum Healthcare IT",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-04-07T12:00:00Z",
-            "determination_date": "2026-04-17T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 3,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 3,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.666666666666668,
-        "median_days": 28,
-        "average_business_days": 16.333333333333332,
-        "median_business_days": 20,
-        "completed_count": 3
-      }
-    },
     "mrc-dickson-holdings-llc": {
       "id": "mrc-dickson-holdings-llc",
       "canonical_name": "MRC Dickson Holdings LLC",
@@ -404,48 +337,6 @@
         "median_business_days": 18,
         "completed_count": 1
       }
-    },
-    "neptune-bidco-us-inc": {
-      "id": "neptune-bidco-us-inc",
-      "canonical_name": "Neptune BidCo US Inc.",
-      "members": [
-        {
-          "name": "Neptune BidCo US Inc.",
-          "identifier": "Company number (Delaware)  6679856",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-55036",
-            "merger_name": "Nielsen - DoubleVerify",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-21T12:00:00Z",
-            "determination_date": "2026-10-13T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      },
-      "waiver_duration": null
     },
     "oakley-eberg-luxco-s-r-l": {
       "id": "oakley-eberg-luxco-s-r-l",

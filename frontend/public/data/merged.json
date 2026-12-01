@@ -16,25 +16,25 @@
   "quiz_total": 4,
   "facts": {
     "volume": {
-      "matters": 911,
-      "notifications": 332,
+      "matters": 913,
+      "notifications": 334,
       "waivers": 579,
       "business_days": 224,
       "per_business_day": 4.1,
-      "quiet_business_days": 6,
+      "quiet_business_days": 4,
       "busiest_day": "2026-08-14",
       "busiest_day_count": 13,
       "by_weekday": [
         {
           "day": "Monday",
           "short": "Mon",
-          "count": 141,
+          "count": 142,
           "weekend": false
         },
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 189,
+          "count": 190,
           "weekend": false
         },
         {
@@ -71,8 +71,8 @@
       "busiest_weekday": "Friday",
       "quietest_weekday": "Monday",
       "weekday_counts": {
-        "Monday": 141,
-        "Tuesday": 189,
+        "Monday": 142,
+        "Tuesday": 190,
         "Friday": 223,
         "Thursday": 182,
         "Wednesday": 157,
@@ -170,7 +170,7 @@
           "month": 11,
           "label": "Nov",
           "name": "November",
-          "count": 60,
+          "count": 61,
           "estimated": 59,
           "partial": false
         },
@@ -178,7 +178,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 0,
+          "count": 1,
           "estimated": 4,
           "partial": true
         }
@@ -204,7 +204,7 @@
       "statutory_phase_1_bd": 30,
       "notification_median_bd": 18,
       "notification_fastest_bd": 15,
-      "notification_fastest_count": 59,
+      "notification_fastest_count": 60,
       "waiver_median_bd": 15,
       "fastest_waiver": {
         "merger_id": "WA-10054",
@@ -259,7 +259,7 @@
       }
     },
     "outcomes": {
-      "notifications_completed": 303,
+      "notifications_completed": 305,
       "notifications_ceased": 5,
       "clearance_rate_pct": 97.7,
       "waivers_decided": 579,
@@ -393,10 +393,10 @@
       "response_bd": 35
     },
     "questionnaires": {
-      "published": 330,
-      "questions": 1381,
+      "published": 332,
+      "questions": 1387,
       "median": 3,
-      "at_median": 230,
+      "at_median": 232,
       "most": {
         "merger_id": "MN-30002",
         "merger_name": "Peter Warren - Wakeling Automotive",
@@ -409,7 +409,7 @@
       }
     },
     "pre_notification": {
-      "estimated": 332,
+      "estimated": 334,
       "median_days": 21,
       "longest": [
         {
@@ -430,7 +430,7 @@
       ]
     },
     "parties": {
-      "total": 3209,
+      "total": 2980,
       "top": [
         {
           "id": "australian-venue-co",
@@ -558,8 +558,8 @@
     },
     "refiles": {
       "refiled": 20,
-      "completed": 17,
-      "cleared": 16,
+      "completed": 18,
+      "cleared": 17,
       "first": {
         "waiver_id": "WA-35003",
         "name": "Salesforce \u2013 Qualified",
@@ -582,7 +582,7 @@
       "tone": "primary",
       "eyebrow": "2026 year in review",
       "heading": "Australia Merged",
-      "lede": "Year one of mandatory merger control. **911 deals** went to the ACCC. Almost all of them were fine.",
+      "lede": "Year one of mandatory merger control. **913 deals** went to the ACCC. Almost all of them were fine.",
       "body": [
         "Almost."
       ],
@@ -593,11 +593,11 @@
       "kind": "stat",
       "tone": "primary-container",
       "eyebrow": "The scale",
-      "stat": 911,
+      "stat": 913,
       "heading": "matters came to the ACCC in 2026",
       "figures": [
         {
-          "value": 332,
+          "value": 334,
           "label": "notifications"
         },
         {
@@ -607,7 +607,7 @@
       ],
       "body": [
         "That's **4.1** per business day.",
-        "Only **6** of the year's 224 business days passed without a single filing."
+        "Only **4** of the year's 224 business days passed without a single filing."
       ],
       "index": 2
     },
@@ -702,7 +702,7 @@
           "month": 11,
           "label": "Nov",
           "name": "November",
-          "count": 60,
+          "count": 61,
           "estimated": 59,
           "partial": false
         },
@@ -710,7 +710,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 0,
+          "count": 1,
           "estimated": 4,
           "partial": true
         }
@@ -760,13 +760,13 @@
         {
           "day": "Monday",
           "short": "Mon",
-          "count": 141,
+          "count": 142,
           "weekend": false
         },
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 189,
+          "count": 190,
           "weekend": false
         },
         {
@@ -801,7 +801,7 @@
         }
       ],
       "body": [
-        "**Friday 14 August.** Fridays took 223 filings across the year. Mondays took 141.",
+        "**Friday 14 August.** Fridays took 223 filings across the year. Mondays took 142.",
         "19 deals were filed on a **weekend**. 2 lonely souls filed on Saturday 3 January."
       ],
       "answers": [
@@ -841,7 +841,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 2 of 4",
-      "question": "3,209 different companies appeared on the register in 2026. Who turned up most?",
+      "question": "2,980 different companies appeared on the register in 2026. Who turned up most?",
       "options": [
         {
           "key": "genesis-capital",
@@ -887,7 +887,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 3 of 4",
-      "question": "The ACCC published 330 market questionnaires in 2026, asking 1,381 questions. The median asked 3. How many did the most-questioned deal get?",
+      "question": "The ACCC published 332 market questionnaires in 2026, asking 1,387 questions. The median asked 3. How many did the most-questioned deal get?",
       "options": [
         {
           "key": "8",
@@ -909,7 +909,7 @@
       "answer": "16",
       "body": [
         "**16**, for [Peter Warren - Wakeling Automotive](/mergers/MN-30002). The shortest, [Gilead - Arcellx](/mergers/MN-40009), got 2.",
-        "230 of the 330 asked exactly 3 questions, drawing on a standard set."
+        "232 of the 332 asked exactly 3 questions, drawing on a standard set."
       ],
       "coda": "When the ACCC asks a fourth question, pay attention.",
       "answers": [
@@ -1172,7 +1172,7 @@
       "stat": 20,
       "heading": "deals were refused a waiver and came back as a full notification",
       "body": [
-        "Of the 17 that have finished, **16 were cleared at phase 1.**",
+        "Of the 18 that have finished, **17 were cleared at phase 1.**",
         "**[Salesforce \u2013 Qualified](/mergers/MN-85007)** was the first knocked back, 8 business days after filing, only to come back stronger a few weeks later."
       ],
       "index": 18
@@ -1196,7 +1196,7 @@
       "kind": "closing",
       "tone": "primary",
       "eyebrow": "That was year one",
-      "heading": "911 matters",
+      "heading": "913 matters",
       "lede": "See you in 2027.",
       "score_label": "Your quiz results:",
       "share_label": "Share your result",

@@ -29,7 +29,9 @@
       "notification_phase_1_determination": null,
       "notification_phase_1_end_date": null,
       "notification_end_of_determination_period": "2027-01-28T12:00:00Z"
-    },
+    }
+  ],
+  "completed": [
     {
       "waiver_id": "WA-60046",
       "waiver_name": "Lactalis \u2013 Saputo Dairy UK",
@@ -38,15 +40,13 @@
       "notification_id": "MN-45041",
       "notification_name": "Lactalis \u2013 Saputo Dairy UK",
       "notification_filed_date": "2026-11-10T12:00:00Z",
-      "notification_status": "Under assessment",
-      "notification_determination": null,
-      "notification_determination_date": null,
-      "notification_phase_1_determination": null,
-      "notification_phase_1_end_date": null,
+      "notification_status": "Assessment completed",
+      "notification_determination": "Approved",
+      "notification_determination_date": "2026-12-01T12:00:00Z",
+      "notification_phase_1_determination": "Approved",
+      "notification_phase_1_end_date": "2026-12-01T12:00:00Z",
       "notification_end_of_determination_period": "2026-12-22T12:00:00Z"
-    }
-  ],
-  "completed": [
+    },
     {
       "waiver_id": "WA-15037",
       "waiver_name": "Monadelphous - Tyden Power",
@@ -354,34 +354,34 @@
     }
   ],
   "count": {
-    "current": 3,
-    "completed": 17,
+    "current": 2,
+    "completed": 18,
     "not_refiled": 8
   },
   "phase_1_clearance_rate": {
-    "cleared": 16,
+    "cleared": 17,
     "referred": 1,
-    "total": 17,
-    "rate": 0.941
+    "total": 18,
+    "rate": 0.944
   },
   "straight_phase_1_clearance_rate": {
-    "cleared": 286,
+    "cleared": 287,
     "referred": 8,
-    "total": 294,
+    "total": 295,
     "rate": 0.973
   },
   "phase_duration": {
-    "average_days": 27.9,
+    "average_days": 27.6,
     "median_days": 26,
-    "average_business_days": 19.2,
-    "median_business_days": 18,
-    "completed_count": 17
+    "average_business_days": 19,
+    "median_business_days": 17.5,
+    "completed_count": 18
   },
   "straight_phase_duration": {
     "average_days": 29.3,
     "median_days": 26,
     "average_business_days": 20,
     "median_business_days": 18,
-    "completed_count": 294
+    "completed_count": 295
   }
 }

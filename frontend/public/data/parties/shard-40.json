@@ -44,6 +44,53 @@
         "completed_count": 1
       }
     },
+    "adcome": {
+      "id": "adcome",
+      "canonical_name": "Adcome",
+      "members": [
+        {
+          "name": "ALL-LORA PTY LTD",
+          "identifier": "39 701 751 546",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Adcome Pty Ltd",
+          "identifier": "99 110 315 681",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-25064",
+            "merger_name": "Adcome \u2013 IGA Allora, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-06T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 14.0,
+        "median_days": 14,
+        "average_business_days": 10.0,
+        "median_business_days": 10,
+        "completed_count": 1
+      }
+    },
     "adyen-n-v": {
       "id": "adyen-n-v",
       "canonical_name": "Adyen N.V.",

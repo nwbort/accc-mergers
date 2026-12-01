@@ -144,9 +144,29 @@
           "identifier_type": null
         },
         {
+          "name": "Isotope Bidco Limited",
+          "identifier": "17264475",
+          "identifier_type": null
+        },
+        {
+          "name": "Matrix Acquisition Bidco Ltd",
+          "identifier": "17383901",
+          "identifier_type": null
+        },
+        {
+          "name": "Matrix Acquisition TopCo Ltd",
+          "identifier": "17383637",
+          "identifier_type": null
+        },
+        {
           "name": "Ruby BidCo GmbH",
           "identifier": "679581i",
           "identifier_type": null
+        },
+        {
+          "name": "SEDUM GROUP PTY LIMITED",
+          "identifier": "88 690 687 631",
+          "identifier_type": "ABN"
         },
         {
           "name": "Seal US Holdings Inc.",
@@ -168,33 +188,6 @@
             "notification_date": "2026-10-09T12:00:00Z",
             "determination_date": null
           },
-          {
-            "merger_id": "MN-70027",
-            "merger_name": "Global Infrastructure Management and EQT led consortium - AES Corporation",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-07-30T12:00:00Z",
-            "determination_date": "2026-08-26T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-70033",
-            "merger_name": "EQT Fund Management \u2013 Corza Biosurgery",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-07-31T12:00:00Z",
-            "determination_date": "2026-08-12T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": [
           {
             "merger_id": "WA-20059",
             "merger_name": "EQT Fund Management \u2013 Cleanaway",
@@ -231,6 +224,33 @@
             "notification_date": "2026-09-14T12:00:00Z",
             "determination_date": "2026-10-21T12:00:00Z"
           },
+          {
+            "merger_id": "MN-70027",
+            "merger_name": "Global Infrastructure Management and EQT led consortium - AES Corporation",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-07-30T12:00:00Z",
+            "determination_date": "2026-08-26T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-70033",
+            "merger_name": "EQT Fund Management \u2013 Corza Biosurgery",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-31T12:00:00Z",
+            "determination_date": "2026-08-12T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": [
           {
             "merger_id": "MN-01122",
             "merger_name": "Flick \u2013 GC Pest Control",
@@ -436,42 +456,6 @@
         "median_business_days": 14.5,
         "completed_count": 2
       }
-    },
-    "itr-pacific-pty-ltd": {
-      "id": "itr-pacific-pty-ltd",
-      "canonical_name": "ITR Pacific Pty. Ltd.",
-      "members": [
-        {
-          "name": "ITR Pacific Pty. Ltd.",
-          "identifier": "75 122 293 065",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-55046",
-            "merger_name": "USCO \u2013 ITM",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-05T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
     },
     "ocp-nutricrops-s-a": {
       "id": "ocp-nutricrops-s-a",
