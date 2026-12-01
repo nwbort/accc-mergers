@@ -1264,7 +1264,9 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         cards.append({
             "id": "quiz-longest",
             "kind": "quiz",
-            "tone": "surface",
+            # The red tint rather than the plain surface: the longest reviews
+            # are the deck's hard cases, and it follows the refusals card.
+            "tone": "refused",
             "eyebrow": "Guess",
             "question": f"Which review concluded in {year} took the longest?",
             "options": _shuffled(

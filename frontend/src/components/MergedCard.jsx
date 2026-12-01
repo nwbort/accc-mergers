@@ -491,6 +491,8 @@ const ANSWER_FILLS = {
     bar: 'bg-blue-900',
   },
 };
+const TINTED_TONES = new Set(['cleared', 'refused', 'phase-2', 'appeal']);
+
 const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red-700' };
 
 // Once answered, the list collapses to the reader's own pick: the faded
@@ -506,6 +508,11 @@ function Quiz({ card, year, answered, onAnswer, fresh }) {
   const correct = done && rightKeys.includes(picked);
   const right = ANSWER_FILLS[card.answer_fill] || ANSWER_FILLS.default;
   const keepAnswer = !card.body?.length && !card.coda;
+  // On an outcome-tinted sheet (a red refusal, say) the options are white, so
+  // the card keeps its colour instead of wearing green pills over it.
+  const idle = TINTED_TONES.has(card.tone)
+    ? 'bg-m3-surface-container-lowest text-m3-on-surface'
+    : 'bg-m3-secondary-container text-m3-on-secondary-container';
   const options = done
     ? card.options.filter((o) => o.key === picked || (keepAnswer && rightKeys.includes(o.key)))
     : card.options;
@@ -522,12 +529,12 @@ function Quiz({ card, year, answered, onAnswer, fresh }) {
           const isAnswer = rightKeys.includes(option.key);
           const isPick = option.key === picked;
           const state = !done
-            ? 'bg-m3-secondary-container text-m3-on-secondary-container hover:brightness-[0.97]'
+            ? `${idle} hover:brightness-[0.97]`
             : isAnswer
               ? `rounded-m3-lg ${right.pill}`
               : isPick
                 ? `rounded-m3-lg ${WRONG_FILL.pill}`
-                : 'bg-m3-secondary-container text-m3-on-secondary-container opacity-45';
+                : `${idle} opacity-45`;
           return (
             <button
               key={option.key}
