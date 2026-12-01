@@ -69,7 +69,8 @@ per-industry follow counters `track_industry_{code}` (e.g.
 `merged_open`, `merged_start` (moved past the first card) and
 `merged_complete` (reached the last), `merged_answer_{question}_{option}`
 per quiz pick (e.g. `merged_answer_quiz-weekday_Friday`) and
-`merged_score_{n}_of_{total}` per finished quiz. To start tracking a new
+`merged_score_{n}_of_{total}` per finished quiz, and `merged_share_{method}`
+(`copy`, `native`, `linkedin`, `bluesky`, `email`) per share of the result. To start tracking a new
 feature's usage:
 
 1. Add its event name to `ALLOWED_EVENT_TYPES`.

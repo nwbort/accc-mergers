@@ -52,6 +52,13 @@ export function mergedScoreEvent(score, total) {
   return `merged_score_${score}_of_${total}`;
 }
 
+// The closing card's share button, by how the reader shared:
+// merged_share_copy, merged_share_native (the phone's share sheet),
+// merged_share_linkedin, merged_share_bluesky, merged_share_email.
+export function mergedShareEvent(method) {
+  return `merged_share_${method}`;
+}
+
 // Fire-and-forget: must never throw or block the caller, since this is
 // incidental to whatever feature the user is actually using.
 export function pingFeatureEvent(type) {

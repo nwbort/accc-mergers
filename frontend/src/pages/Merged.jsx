@@ -17,6 +17,7 @@ import {
   MERGED_EVENTS,
   mergedAnswerEvent,
   mergedScoreEvent,
+  mergedShareEvent,
   pingFeatureEvent,
 } from '../utils/trackEvent';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
@@ -530,6 +531,7 @@ export default function Merged() {
                     className={`${PILL_BUTTON} mt-2 bg-m3-surface-container-lowest text-m3-on-surface`}
                     copy={{ text: shareText, label: card.copy_label, done: 'Copied' }}
                     copyOnOpen
+                    onShare={(method) => pingFeatureEvent(mergedShareEvent(method))}
                   />
                 </>
               ) : null

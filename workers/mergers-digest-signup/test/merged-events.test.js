@@ -48,6 +48,11 @@ for (const type of [
   "merged_answer_quiz-parties_eqt-fund-management-s-r-l",
   "merged_score_3_of_4",
   "merged_score_0_of_4",
+  "merged_share_copy",
+  "merged_share_native",
+  "merged_share_linkedin",
+  "merged_share_bluesky",
+  "merged_share_email",
 ]) {
   test(`counts ${type}`, async () => {
     const res = await ping(type);
@@ -61,6 +66,7 @@ for (const type of [
 
 for (const type of [
   "merged_finish",
+  "merged_share_facebook",
   "merged_answer_quiz-weekday_",
   "merged_answer_weekday_Friday",
   "merged_answer_quiz-weekday_Fri day",
