@@ -1,6 +1,6 @@
 {
   "total_mergers": 347,
-  "total_waivers": 582,
+  "total_waivers": 583,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 308,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 554,
+    "Approved": 555,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.053264604810998,
-    "median_days": 21.0,
-    "average_business_days": 14.47594501718213,
-    "median_business_days": 15.0
+    "average_days": 21.053173241852488,
+    "median_days": 21,
+    "average_business_days": 14.476843910806174,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 249
+      "count": 250
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-35059",
+      "merger_name": "Monash University - Hudson Institute of Medical Research",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T17:54:59+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-75074",
       "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-11-30T12:00:00Z",
       "page_modified_datetime": "2026-11-30T17:03:44+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-45042",
-      "merger_name": "Titan Mining \u2013 Global Lithium Resources",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T17:00:58+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
