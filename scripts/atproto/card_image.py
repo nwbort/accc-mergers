@@ -47,6 +47,11 @@ TONES = {
     "refiled": "#b45309",  # amber-700, the Refiled badge
 }
 
+#: Phase 2's amber, light enough to show on the outcome fills: the rule on a
+#: card for an outcome reached in Phase 2 (amber-300). Decorative, so it is
+#: not held to the text contrast the fills are.
+PHASE_2_ACCENT = "#fcd34d"
+
 #: The headline a refile's arrival carries (``post_bluesky.REFILED_HEADLINE``;
 #: not imported, since post_bluesky imports this module).
 _REFILED_HEADLINE = "Refiled with the ACCC"
@@ -115,6 +120,7 @@ def render_status_card(
     kicker: str = "ACCC merger register",
     detail: str = "Every ACCC merger review, tracked",
     portrait: Path | None = None,
+    accent: str | None = None,
 ) -> bytes | None:
     """A matter-agnostic card for one kind of milestone, or ``None``.
 
@@ -126,6 +132,9 @@ def render_status_card(
     the small lines above and below it; a page card (the weekly digest's)
     overrides them. ``portrait`` is a square photo drawn in a ringed circle
     on the right, with the text narrowed to clear it (the author page's card).
+    ``accent`` recolours the short rule under the kicker (white by default):
+    a Phase 2 outcome keeps its outcome's fill and wears phase 2's amber
+    there, so it reads as the same outcome reached the long way round.
     """
     bold = _find(_BOLD_FONTS)
     regular = _find(_REGULAR_FONTS)
@@ -134,7 +143,8 @@ def render_status_card(
     try:
         tone = tone_for(f"_:{kind}:_", headline)
         return _draw(bold, regular, TONES[tone], kicker, headline, detail,
-                     centre=True, scale=STATUS_CARD_SCALE, portrait=portrait)
+                     centre=True, scale=STATUS_CARD_SCALE, portrait=portrait,
+                     accent=accent)
     except (OSError, ValueError):
         return None
 
@@ -142,6 +152,7 @@ def render_status_card(
 def _draw(
     bold: str, regular: str, fill: str, headline: str, title: str, detail: str,
     *, centre: bool = False, scale: int = 1, portrait: Path | None = None,
+    accent: str | None = None,
 ) -> bytes:
     # The layout is written at 1x; every length goes through px() so a larger
     # card is the same card with more pixels, not a different layout.
@@ -164,7 +175,11 @@ def _draw(
     for line in headline_lines:
         draw.text((margin, y), line, font=headline_font, fill=soft)
         y += px(52)
-    draw.rectangle((margin, y + px(14), margin + px(96), y + px(20)), fill=white)
+    if accent is None:
+        draw.rectangle((margin, y + px(14), margin + px(96), y + px(20)), fill=white)
+    else:
+        # A coloured rule is drawn longer and thicker, so the colour registers.
+        draw.rectangle((margin, y + px(12), margin + px(160), y + px(22)), fill=accent)
 
     # Largest title size that fits, so a short name is loud and a long one is
     # still whole; only a title that fits at no size is cut.
