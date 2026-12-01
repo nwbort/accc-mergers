@@ -86,6 +86,53 @@
         "completed_count": 1
       }
     },
+    "delivery-hero": {
+      "id": "delivery-hero",
+      "canonical_name": "Delivery Hero",
+      "members": [
+        {
+          "name": "Delivery Hero SE",
+          "identifier": "HRB 198015 B",
+          "identifier_type": null
+        },
+        {
+          "name": "TABSQUARE PTY LTD",
+          "identifier": "54 625 052 271",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-90039",
+            "merger_name": "Uber \u2013 Delivery Hero",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Not approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-24T12:00:00Z",
+            "determination_date": "2026-10-22T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
     "harbour-warrior-limited": {
       "id": "harbour-warrior-limited",
       "canonical_name": "Harbour Warrior Limited",
@@ -161,48 +208,6 @@
         "median_days": 21,
         "average_business_days": 15.0,
         "median_business_days": 15,
-        "completed_count": 1
-      }
-    },
-    "mitsubishi-electric-us-holdings": {
-      "id": "mitsubishi-electric-us-holdings",
-      "canonical_name": "Mitsubishi Electric US Holdings",
-      "members": [
-        {
-          "name": "Mitsubishi Electric US Holdings",
-          "identifier": "Delaware File Number  3503188",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-60051",
-            "merger_name": "Mitsubishi Electric Corporation \u2013 Power Costs, Inc.",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-05T12:00:00Z",
-            "determination_date": "2026-10-29T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
         "completed_count": 1
       }
     },
@@ -311,90 +316,6 @@
         "average_business_days": 10.666666666666666,
         "median_business_days": 10.5,
         "completed_count": 6
-      }
-    },
-    "south32-bmsa-pty-ltd": {
-      "id": "south32-bmsa-pty-ltd",
-      "canonical_name": "South32 (Bmsa) Pty Ltd",
-      "members": [
-        {
-          "name": "SOUTH32 (BMSA) PTY LTD",
-          "identifier": "44 125 530 949",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "MN-25047",
-            "merger_name": "Alcoa \u2013 South32 aluminium assets",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-10T12:00:00Z",
-            "determination_date": "2026-11-05T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 56.0,
-        "median_days": 56,
-        "average_business_days": 39.0,
-        "median_business_days": 39,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
-    "total-risk-management-pty-limited-as-trustee-for-russell-investments-pooled-supe": {
-      "id": "total-risk-management-pty-limited-as-trustee-for-russell-investments-pooled-supe",
-      "canonical_name": "Total Risk Management Pty Limited As Trustee For Russell Investments Pooled Superannuation Trust",
-      "members": [
-        {
-          "name": "TOTAL RISK MANAGEMENT PTY LIMITED AS TRUSTEE FOR RUSSELL INVESTMENTS POOLED SUPERANNUATION TRUST",
-          "identifier": "66 730 340 245",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-40052",
-            "merger_name": "Russell Investment Group \u2013 Flag Index Plus Fund V",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-21T12:00:00Z",
-            "determination_date": "2026-11-16T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
-        "completed_count": 1
       }
     }
   }

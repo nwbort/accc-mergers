@@ -122,42 +122,6 @@
         "completed_count": 1
       }
     },
-    "dyflex-pty-ltd": {
-      "id": "dyflex-pty-ltd",
-      "canonical_name": "Dyflex Pty Ltd",
-      "members": [
-        {
-          "name": "DYFLEX PTY LTD",
-          "identifier": "86 099 622 063",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "MN-80056",
-            "merger_name": "Cognizant \u2013 DyFlex",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": null
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
     "finxl-professional-services-pty-ltd": {
       "id": "finxl-professional-services-pty-ltd",
       "canonical_name": "FinXL Professional Services Pty Ltd",
@@ -326,48 +290,6 @@
         "completed_count": 1
       }
     },
-    "maui-bidco-pty-ltd": {
-      "id": "maui-bidco-pty-ltd",
-      "canonical_name": "Maui BidCo Pty Ltd",
-      "members": [
-        {
-          "name": "Maui BidCo Pty Ltd",
-          "identifier": "24 668 283 127",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-15055",
-            "merger_name": "Pemba \u2013 SuperGuardian",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-22T12:00:00Z",
-            "determination_date": "2026-11-19T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
-        "completed_count": 1
-      }
-    },
     "power-bidco-uk-limited": {
       "id": "power-bidco-uk-limited",
       "canonical_name": "Power BidCo UK Limited",
@@ -449,48 +371,6 @@
         "median_days": 23,
         "average_business_days": 17.0,
         "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
-    "sedum-group-pty-limited": {
-      "id": "sedum-group-pty-limited",
-      "canonical_name": "Sedum Group Pty Limited",
-      "members": [
-        {
-          "name": "SEDUM GROUP PTY LIMITED",
-          "identifier": "88 690 687 631",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-20059",
-            "merger_name": "EQT Fund Management \u2013 Cleanaway",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-06T12:00:00Z",
-            "determination_date": "2026-11-30T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
         "completed_count": 1
       }
     },

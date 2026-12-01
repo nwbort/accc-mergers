@@ -44,6 +44,47 @@
         "completed_count": 1
       }
     },
+    "dyflex": {
+      "id": "dyflex",
+      "canonical_name": "DyFlex",
+      "members": [
+        {
+          "name": "DYFLEX PTY LTD",
+          "identifier": "86 099 622 063",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "EVOLVE HOLDCO PTY LTD",
+          "identifier": "46 683 087 649",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-80056",
+            "merger_name": "Cognizant \u2013 DyFlex",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "intertek-group-plc": {
       "id": "intertek-group-plc",
       "canonical_name": "Intertek Group plc",
@@ -106,6 +147,21 @@
           "identifier_type": null
         },
         {
+          "name": "KKR Forge Aggregator L.P.",
+          "identifier": "10628476  Delaware",
+          "identifier_type": null
+        },
+        {
+          "name": "KKR Krypton Aggregator LP",
+          "identifier": "254900DIBQV76DS98122 (Canada LEI)",
+          "identifier_type": null
+        },
+        {
+          "name": "KKR Spire Aggregator L.P.",
+          "identifier": "Company No.: 1001421059  Ontario",
+          "identifier_type": null
+        },
+        {
           "name": "KKR, & Co. Inc.",
           "identifier": null,
           "identifier_type": null
@@ -113,6 +169,11 @@
         {
           "name": "KKR, & Co. Inc.",
           "identifier": "SEC CIK  0001404912",
+          "identifier_type": null
+        },
+        {
+          "name": "Krypton Holdco II Limited",
+          "identifier": null,
           "identifier_type": null
         }
       ],
@@ -129,6 +190,18 @@
             "phase": "Waiver",
             "notification_date": "2026-09-08T12:00:00Z",
             "determination_date": "2026-10-07T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-05003",
+            "merger_name": "KKR led consortium \u2013 Saviynt",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-01-11T12:00:00Z",
+            "determination_date": "2026-01-27T12:00:00Z"
           }
         ],
         "target": [],
@@ -158,6 +231,18 @@
             "determination_date": "2026-07-22T12:00:00Z"
           },
           {
+            "merger_id": "WA-90025",
+            "merger_name": "KKR - Crowe",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-06-25T12:00:00Z",
+            "determination_date": "2026-07-15T12:00:00Z"
+          },
+          {
             "merger_id": "WA-30019",
             "merger_name": "KKR \u2013 Fresha.com",
             "is_waiver": true,
@@ -171,18 +256,18 @@
           }
         ]
       },
-      "merger_count": 4,
+      "merger_count": 6,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 4,
+      "waiver_count": 6,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 26.75,
-        "median_days": 27.0,
-        "average_business_days": 18.0,
-        "median_business_days": 19.0,
-        "completed_count": 4
+        "average_days": 23.833333333333332,
+        "median_days": 22.5,
+        "average_business_days": 16.166666666666668,
+        "median_business_days": 16.0,
+        "completed_count": 6
       }
     },
     "majestic-acqco-llc": {

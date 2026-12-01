@@ -44,48 +44,6 @@
         "completed_count": 1
       }
     },
-    "assa-abloy-access-ab": {
-      "id": "assa-abloy-access-ab",
-      "canonical_name": "ASSA ABLOY Access AB",
-      "members": [
-        {
-          "name": "ASSA ABLOY Access AB",
-          "identifier": "Company registration number 5595931725",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-01135",
-            "merger_name": "Vista Equity Partners \u2013 Enterprise Trust Business of HID Global Corporation",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-05T12:00:00Z",
-            "determination_date": "2026-11-20T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 15.0,
-        "median_days": 15,
-        "average_business_days": 11.0,
-        "median_business_days": 11,
-        "completed_count": 1
-      }
-    },
     "australia-pacific-airports-corporation-limited": {
       "id": "australia-pacific-airports-corporation-limited",
       "canonical_name": "Australia Pacific Airports Corporation Limited",
@@ -167,48 +125,6 @@
         "median_days": 28,
         "average_business_days": 20.0,
         "median_business_days": 20,
-        "completed_count": 1
-      }
-    },
-    "canadian-utilities-limited": {
-      "id": "canadian-utilities-limited",
-      "canonical_name": "Canadian Utilities Limited",
-      "members": [
-        {
-          "name": "Canadian Utilities Limited",
-          "identifier": "Canada Federal Corporate Registry  0105775",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-40053",
-            "merger_name": "Emera \u2013 ATCO and Canadian Utilities",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-26T12:00:00Z",
-            "determination_date": "2026-11-17T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
         "completed_count": 1
       }
     },
@@ -296,48 +212,6 @@
       },
       "waiver_duration": null
     },
-    "global-infrastructure-management-llc": {
-      "id": "global-infrastructure-management-llc",
-      "canonical_name": "Global Infrastructure Management, LLC",
-      "members": [
-        {
-          "name": "Global Infrastructure Management, LLC",
-          "identifier": "Delaware file number  4215071",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-70014",
-            "merger_name": "Global Infrastructure Management \u2013 TCR",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-04-16T12:00:00Z",
-            "determination_date": "2026-05-18T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 32.0,
-        "median_days": 32,
-        "average_business_days": 21.0,
-        "median_business_days": 21,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
     "made-brands-pte-ltd": {
       "id": "made-brands-pte-ltd",
       "canonical_name": "Made Brands Pte Ltd",
@@ -421,48 +295,6 @@
         "completed_count": 1
       },
       "waiver_duration": null
-    },
-    "onnec-singapore-pte-ltd": {
-      "id": "onnec-singapore-pte-ltd",
-      "canonical_name": "Onnec Singapore Pte. Ltd.",
-      "members": [
-        {
-          "name": "Onnec Singapore Pte. Ltd.",
-          "identifier": "Singapore Unique Entity Number  202017748C",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-60063",
-            "merger_name": "CBRE \u2013 Onnec",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-06T12:00:00Z",
-            "determination_date": "2026-11-30T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
     },
     "power-costs-holdco-inc": {
       "id": "power-costs-holdco-inc",

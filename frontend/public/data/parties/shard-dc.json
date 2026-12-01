@@ -128,61 +128,6 @@
         "completed_count": 1
       }
     },
-    "first-sentier-investors-australia-re-ltd": {
-      "id": "first-sentier-investors-australia-re-ltd",
-      "canonical_name": "First Sentier Investors (Australia) Re Ltd",
-      "members": [
-        {
-          "name": "FIRST SENTIER INVESTORS (AUSTRALIA) RE LTD",
-          "identifier": "13 006 464 428",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-95035",
-            "merger_name": "Igneo Infrastructure Partners \u2013 Green Squares Energy",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-07-23T12:00:00Z",
-            "determination_date": "2026-08-20T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-05063",
-            "merger_name": "Waterfront Logistics - Monson Logistics",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-30T12:00:00Z",
-            "determination_date": "2026-11-24T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 26.5,
-        "median_days": 26.5,
-        "average_business_days": 18.5,
-        "median_business_days": 18.5,
-        "completed_count": 2
-      }
-    },
     "harvest-pub": {
       "id": "harvest-pub",
       "canonical_name": "Harvest Pub",
@@ -473,48 +418,6 @@
         "median_days": 23,
         "average_business_days": 16.0,
         "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
-    "rockstars-bidco-1-pty-ltd": {
-      "id": "rockstars-bidco-1-pty-ltd",
-      "canonical_name": "Rockstars BidCo 1 Pty Ltd",
-      "members": [
-        {
-          "name": "Rockstars BidCo 1 Pty Ltd",
-          "identifier": "702 581 815",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-10046",
-            "merger_name": "Seidler Equity \u2013 Eco Outdoor",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-09T12:00:00Z",
-            "determination_date": "2026-10-29T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
         "completed_count": 1
       }
     }

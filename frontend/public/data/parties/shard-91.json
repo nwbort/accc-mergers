@@ -164,29 +164,49 @@
         "completed_count": 3
       }
     },
-    "blazing-star-boots-superco-jersey-limited": {
-      "id": "blazing-star-boots-superco-jersey-limited",
-      "canonical_name": "Blazing Star Boots Superco (Jersey) Limited",
+    "altus-medical-imaging": {
+      "id": "altus-medical-imaging",
+      "canonical_name": "Altus Medical Imaging",
       "members": [
         {
-          "name": "Blazing Star Boots Superco (Jersey) Limited",
-          "identifier": "159526",
-          "identifier_type": null
+          "name": "ALTUS MEDICAL IMAGING PTY LTD",
+          "identifier": "38 643 367 131",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "ALTUS SERVICES PTY LTD",
+          "identifier": "67 643 362 449",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "LONGREACH AUSTRALIA PTY LTD",
+          "identifier": "61 643 360 301",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "LONGREACH IMAGING PTY LTD",
+          "identifier": "22 643 367 944",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "LONGREACH SUPPORT PTY LTD",
+          "identifier": "20 643 361 380",
+          "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [],
         "target": [
           {
-            "merger_id": "WA-75072",
-            "merger_name": "Wittington Investments & Fairfax Financial \u2013 Boots Group",
+            "merger_id": "WA-25065",
+            "merger_name": "Carlisle Health \u2013 Altus Medical Imaging",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-11-06T12:00:00Z",
+            "notification_date": "2026-11-09T12:00:00Z",
             "determination_date": "2026-11-23T12:00:00Z"
           }
         ],
@@ -199,10 +219,10 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 17.0,
-        "median_days": 17,
-        "average_business_days": 11.0,
-        "median_business_days": 11,
+        "average_days": 14.0,
+        "median_days": 14,
+        "average_business_days": 10.0,
+        "median_business_days": 10,
         "completed_count": 1
       }
     },
@@ -288,42 +308,6 @@
         "median_business_days": 16,
         "completed_count": 1
       },
-      "waiver_duration": null
-    },
-    "queensland-wind-2-holdings-pty-ltd": {
-      "id": "queensland-wind-2-holdings-pty-ltd",
-      "canonical_name": "Queensland Wind 2 Holdings Pty Ltd",
-      "members": [
-        {
-          "name": "QUEENSLAND WIND 2 HOLDINGS PTY LTD",
-          "identifier": "31 661 087 976",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-05065",
-            "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-30T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
       "waiver_duration": null
     },
     "the-trustee-for-katherine-park-holding-trust": {

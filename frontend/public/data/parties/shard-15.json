@@ -254,42 +254,6 @@
         "completed_count": 1
       }
     },
-    "galderma-group-ag": {
-      "id": "galderma-group-ag",
-      "canonical_name": "Galderma Group AG",
-      "members": [
-        {
-          "name": "Galderma Group AG",
-          "identifier": "CHE 404.675.624",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-85068",
-            "merger_name": "Galderma - ZO Skin Health",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-26T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
     "locumsgroup-asset-management-pty-ltd": {
       "id": "locumsgroup-asset-management-pty-ltd",
       "canonical_name": "Locumsgroup Asset Management Pty Ltd",
@@ -334,8 +298,18 @@
     },
     "ogog-otway-pty-ltd": {
       "id": "ogog-otway-pty-ltd",
-      "canonical_name": "Ogog (Otway) Pty Ltd",
+      "canonical_name": "O.G. Energy",
       "members": [
+        {
+          "name": "O.G. Energy Holdings Ltd",
+          "identifier": "Monaco Company Number 96933",
+          "identifier_type": null
+        },
+        {
+          "name": "O.G. Oil & Gas (Oceania) Pte Ltd",
+          "identifier": "UEN: 201920452R",
+          "identifier_type": null
+        },
         {
           "name": "OGOG (OTWAY) HOLDINGS PTY LTD",
           "identifier": "51 628 945 657",
@@ -420,90 +394,6 @@
         "median_business_days": 19,
         "completed_count": 1
       }
-    },
-    "surge-au-bidco-pty-ltd": {
-      "id": "surge-au-bidco-pty-ltd",
-      "canonical_name": "Surge AU Bidco Pty Ltd",
-      "members": [
-        {
-          "name": "Surge AU Bidco Pty Ltd",
-          "identifier": "699 645 219",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-30042",
-            "merger_name": "Goldman Sachs \u2013 NOJA Power",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-08T12:00:00Z",
-            "determination_date": "2026-10-28T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
-      }
-    },
-    "totalenergies-ep-australia-iv-pty-ltd": {
-      "id": "totalenergies-ep-australia-iv-pty-ltd",
-      "canonical_name": "Totalenergies Ep Australia Iv Pty Ltd",
-      "members": [
-        {
-          "name": "TOTALENERGIES EP AUSTRALIA IV PTY LTD",
-          "identifier": "52 693 850 903",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-65041",
-            "merger_name": "GLNG Participants \u2013 Greater Meridian CSG Project assets",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-10-30T12:00:00Z",
-            "determination_date": "2026-11-26T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 27.0,
-        "median_days": 27,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
-        "completed_count": 1
-      },
-      "waiver_duration": null
     }
   }
 }

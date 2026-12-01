@@ -146,41 +146,52 @@
         "completed_count": 1
       }
     },
-    "general-pharma-holdings-pty-limited": {
-      "id": "general-pharma-holdings-pty-limited",
-      "canonical_name": "General Pharma Holdings Pty Limited",
+    "eco-outdoor": {
+      "id": "eco-outdoor",
+      "canonical_name": "Eco Outdoor",
       "members": [
         {
-          "name": "GENERAL PHARMA HOLDINGS PTY LIMITED",
-          "identifier": "98 680 446 888",
+          "name": "ECO OUTDOOR AUSTRALIA PTY LTD",
+          "identifier": "15 097 041 462",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Eco Outdoor SA Pty Ltd",
+          "identifier": "78 149 580 898",
           "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
-            "merger_id": "MN-50043",
-            "merger_name": "General Pharma - Mayne Pharma",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "merger_id": "WA-10046",
+            "merger_name": "Seidler Equity \u2013 Eco Outdoor",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-25T12:00:00Z",
-            "determination_date": null
+            "phase": "Waiver",
+            "notification_date": "2026-10-09T12:00:00Z",
+            "determination_date": "2026-10-29T12:00:00Z"
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 1,
-      "phase_1_count": 1,
+      "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
+      "waiver_count": 1,
+      "active_count": 0,
       "phase_duration": null,
-      "waiver_duration": null
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
     },
     "health-and-care-pty-ltd-as-trustee-of-the-health-and-care-unit-trust": {
       "id": "health-and-care-pty-ltd-as-trustee-of-the-health-and-care-unit-trust",

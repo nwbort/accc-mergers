@@ -91,48 +91,6 @@
       },
       "waiver_duration": null
     },
-    "cherry-tree-merger-sub": {
-      "id": "cherry-tree-merger-sub",
-      "canonical_name": "Cherry Tree Merger Sub",
-      "members": [
-        {
-          "name": "Cherry Tree Merger Sub",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-55041",
-            "merger_name": "Thoma Bravo \u2013 Accelerant Holdings",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-28T12:00:00Z",
-            "determination_date": "2026-10-27T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 29.0,
-        "median_days": 29,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
-        "completed_count": 1
-      }
-    },
     "ecp-dragon-holdings-lp": {
       "id": "ecp-dragon-holdings-lp",
       "canonical_name": "ECP Dragon Holdings, LP",
@@ -172,48 +130,6 @@
         "median_days": 29,
         "average_business_days": 20.0,
         "median_business_days": 20,
-        "completed_count": 1
-      }
-    },
-    "evans-bidco-pty-limited": {
-      "id": "evans-bidco-pty-limited",
-      "canonical_name": "Evans Bidco Pty Limited",
-      "members": [
-        {
-          "name": "EVANS BIDCO PTY LIMITED",
-          "identifier": "25 656 246 963",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-65047",
-            "merger_name": "Emapta \u2013 TOA Global",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-05T12:00:00Z",
-            "determination_date": "2026-11-20T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 15.0,
-        "median_days": 15,
-        "average_business_days": 11.0,
-        "median_business_days": 11,
         "completed_count": 1
       }
     },
@@ -510,6 +426,117 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "platinum-equity": {
+      "id": "platinum-equity",
+      "canonical_name": "Platinum Equity",
+      "members": [
+        {
+          "name": "PE\u200d Lumen\u200d Holding\u200d IV\u200d Limited",
+          "identifier": "UK Companies House 17372925",
+          "identifier_type": null
+        },
+        {
+          "name": "Platinum Equity Advisors, LLC",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Platinum Equity Advisors, LLC",
+          "identifier": "Delaware ID  3623250",
+          "identifier_type": null
+        },
+        {
+          "name": "Platinum Equity, LLC",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Platinum Equity, LLC",
+          "identifier": "199735210052",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-30045",
+            "merger_name": "Platinum Equity Group \u2013 Trime",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-28T12:00:00Z",
+            "determination_date": "2026-11-24T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-10041",
+            "merger_name": "Platinum Equity - SuperStroke",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-29T12:00:00Z",
+            "determination_date": "2026-10-28T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-75048",
+            "merger_name": "Platinum Equity Group \u2013 Nestl\u00e9 Waters",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-08-14T12:00:00Z",
+            "determination_date": "2026-08-31T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-80020",
+            "merger_name": "Platinum Equity Group - LMPG",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-05-22T12:00:00Z",
+            "determination_date": "2026-06-10T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-70007",
+            "merger_name": "Platinum Equity Group \u2013 Burke",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-02-23T12:00:00Z",
+            "determination_date": "2026-03-06T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 5,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 5,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.6,
+        "median_days": 19,
+        "average_business_days": 14.0,
+        "median_business_days": 11,
+        "completed_count": 5
+      }
     },
     "quinbrook-iii-scsp": {
       "id": "quinbrook-iii-scsp",

@@ -91,6 +91,11 @@
       "canonical_name": "CVC Capital Partners",
       "members": [
         {
+          "name": "AVOCA AUS BIDCO PTY LTD",
+          "identifier": "701 727 657",
+          "identifier_type": "ACN"
+        },
+        {
           "name": "CVC CAPITAL PARTNERS PLC",
           "identifier": "140080",
           "identifier_type": null
@@ -129,6 +134,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "WA-15045",
+            "merger_name": "CVC Capital Partners \u2013 Ambrose Construct Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-11T12:00:00Z",
+            "determination_date": "2026-10-08T12:00:00Z"
+          },
+          {
             "merger_id": "MN-65009",
             "merger_name": "CVC Capital Partners \u2013 Marathon Asset Management",
             "is_waiver": false,
@@ -155,18 +172,6 @@
         ],
         "target": [],
         "other": [
-          {
-            "merger_id": "WA-15045",
-            "merger_name": "CVC Capital Partners \u2013 Ambrose Construct Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-08T12:00:00Z"
-          },
           {
             "merger_id": "WA-25041",
             "merger_name": "CVC Capital Partners \u2013 DistroKid",
@@ -453,48 +458,6 @@
         "completed_count": 1
       }
     },
-    "mh-south-brisbane-pty-ltd": {
-      "id": "mh-south-brisbane-pty-ltd",
-      "canonical_name": "Mh South Brisbane Pty Ltd",
-      "members": [
-        {
-          "name": "MH SOUTH BRISBANE PTY LTD",
-          "identifier": "73 601 843 485",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-80015",
-            "merger_name": "Star Hotels Group - Shafston Hotel, QLD",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-05-14T12:00:00Z",
-            "determination_date": "2026-06-02T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 19.0,
-        "median_days": 19,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
-        "completed_count": 1
-      }
-    },
     "midea-medical-technology-shanghai-co-ltd": {
       "id": "midea-medical-technology-shanghai-co-ltd",
       "canonical_name": "Midea Medical Technology (Shanghai) Co., Ltd.",
@@ -764,48 +727,6 @@
         "completed_count": 1
       },
       "waiver_duration": null
-    },
-    "the-trustee-for-the-pinnacle-series-trust-2024-t1": {
-      "id": "the-trustee-for-the-pinnacle-series-trust-2024-t1",
-      "canonical_name": "The Trustee for the Pinnacle Series Trust 2024-T1",
-      "members": [
-        {
-          "name": "The Trustee for the Pinnacle Series Trust 2024-T1",
-          "identifier": "84 973 151 580",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-75077",
-            "merger_name": "Bank Australia - Police and Nurses Bank",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-16T12:00:00Z",
-            "determination_date": "2026-11-30T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 14.0,
-        "median_days": 14,
-        "average_business_days": 10.0,
-        "median_business_days": 10,
-        "completed_count": 1
-      }
     },
     "united-initiators-gmbh": {
       "id": "united-initiators-gmbh",

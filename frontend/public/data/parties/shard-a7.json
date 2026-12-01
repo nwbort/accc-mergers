@@ -2,6 +2,78 @@
   "shard": 167,
   "shard_count": 256,
   "parties": {
+    "adbri": {
+      "id": "adbri",
+      "canonical_name": "Adbri",
+      "members": [
+        {
+          "name": "ADBRI CONCRETE AND QUARRIES QLD PTY LTD",
+          "identifier": "54 102 801 061",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "ADBRI PTY LIMITED",
+          "identifier": "15 007 596 018",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-35056",
+            "merger_name": "Adbri - Karreman Quarries",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
+            "determination_date": null
+          },
+          {
+            "merger_id": "MN-50021",
+            "merger_name": "Adbri - Eureka Concrete",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-06-17T12:00:00Z",
+            "determination_date": "2026-07-09T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-01083",
+            "merger_name": "Civilmart \u2013 Taylex",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-02-25T12:00:00Z",
+            "determination_date": "2026-04-02T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 3,
+      "phase_1_count": 3,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": {
+        "average_days": 29.0,
+        "median_days": 29.0,
+        "average_business_days": 20.5,
+        "median_business_days": 20.5,
+        "completed_count": 2
+      },
+      "waiver_duration": null
+    },
     "bond-lux-co-invest-s-r-l": {
       "id": "bond-lux-co-invest-s-r-l",
       "canonical_name": "Bond Lux Co-Invest S.\u00e0 r.l.",
@@ -398,6 +470,66 @@
         "completed_count": 1
       }
     },
+    "new-england-motor-group": {
+      "id": "new-england-motor-group",
+      "canonical_name": "New England Motor Group",
+      "members": [
+        {
+          "name": "HOUMA HOLDINGS PTY LTD",
+          "identifier": "44 002 590 758",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "NEW ENGLAND MOTOR GROUP PTY LIMITED",
+          "identifier": "33 662 276 191",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-65043",
+            "merger_name": "New England Motor Group \u2013 Armidale Automotive Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Not approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-20T12:00:00Z",
+            "determination_date": "2026-11-12T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-05045",
+            "merger_name": "Grafton Motor Group \u2013 Grafton Mazda",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Not approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-31T12:00:00Z",
+            "determination_date": "2026-08-27T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 2,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 2,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25.0,
+        "average_business_days": 18.0,
+        "median_business_days": 18.0,
+        "completed_count": 2
+      }
+    },
     "nolan-meats-pty-ltd": {
       "id": "nolan-meats-pty-ltd",
       "canonical_name": "Nolan Meats Pty. Ltd.",
@@ -699,90 +831,6 @@
         "average_business_days": 9.5,
         "median_business_days": 9.0,
         "completed_count": 4
-      }
-    },
-    "tuhu-car-inc": {
-      "id": "tuhu-car-inc",
-      "canonical_name": "TUHU Car Inc.",
-      "members": [
-        {
-          "name": "TUHU Car Inc.",
-          "identifier": "Company No. 353269",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-60049",
-            "merger_name": "Tuhu \u2013 Conti Trade Australia",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-29T12:00:00Z",
-            "determination_date": "2026-10-23T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
-    "view-resources-pty-ltd": {
-      "id": "view-resources-pty-ltd",
-      "canonical_name": "View Resources Pty Ltd",
-      "members": [
-        {
-          "name": "VIEW RESOURCES PTY LTD",
-          "identifier": "17 681 556 123",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-40045",
-            "merger_name": "Macmahon \u2013 Aspect Engineering Solutions",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-22T12:00:00Z",
-            "determination_date": "2026-10-20T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
-        "completed_count": 1
       }
     }
   }

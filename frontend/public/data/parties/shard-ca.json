@@ -128,48 +128,6 @@
       },
       "waiver_duration": null
     },
-    "financi-re-de-la-salicorne-s-a-s": {
-      "id": "financi-re-de-la-salicorne-s-a-s",
-      "canonical_name": "Financi\u00e8re de la Salicorne S.A.S.",
-      "members": [
-        {
-          "name": "Financi\u00e8re de la Salicorne S.A.S.",
-          "identifier": "RCS N\u00eemes  903 600 021",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-70042",
-            "merger_name": "Attindas \u2013 Activ Medical Disposable group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-01T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "flow-controls": {
       "id": "flow-controls",
       "canonical_name": "Flow Controls",
@@ -237,60 +195,6 @@
       },
       "waiver_duration": null
     },
-    "gruyere-mining-company-pty-ltd": {
-      "id": "gruyere-mining-company-pty-ltd",
-      "canonical_name": "Gruyere Mining Company Pty Ltd",
-      "members": [
-        {
-          "name": "GRUYERE MINING COMPANY PTY LTD",
-          "identifier": "11 615 729 005",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-05057",
-            "merger_name": "Gold Fields \u2013 BHP Nickel West (Kambalda exploration assets)",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-15T12:00:00Z",
-            "determination_date": "2026-11-16T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-95047",
-            "merger_name": "Gold Fields - BHP Nickel West (Kambalda nickel concentrator)",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-15T12:00:00Z",
-            "determination_date": "2026-11-16T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 32.0,
-        "median_days": 32.0,
-        "average_business_days": 22.0,
-        "median_business_days": 22.0,
-        "completed_count": 2
-      }
-    },
     "happy-rock-dental-practice": {
       "id": "happy-rock-dental-practice",
       "canonical_name": "Happy Rock Dental Practice",
@@ -333,48 +237,6 @@
         "completed_count": 1
       }
     },
-    "infosys-nova-holdings-llc": {
-      "id": "infosys-nova-holdings-llc",
-      "canonical_name": "Infosys Nova Holdings LLC",
-      "members": [
-        {
-          "name": "Infosys Nova Holdings LLC",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-40014",
-            "merger_name": "Infosys \u2013 Optimum Healthcare IT",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-04-07T12:00:00Z",
-            "determination_date": "2026-04-17T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 10.0,
-        "median_days": 10,
-        "average_business_days": 8.0,
-        "median_business_days": 8,
-        "completed_count": 1
-      }
-    },
     "mec-oceania-investment-pty-ltd": {
       "id": "mec-oceania-investment-pty-ltd",
       "canonical_name": "Mec Oceania Investment Pty Ltd",
@@ -414,48 +276,6 @@
         "median_days": 18,
         "average_business_days": 12.0,
         "median_business_days": 12,
-        "completed_count": 1
-      }
-    },
-    "plenary-group-holdings-pty-ltd": {
-      "id": "plenary-group-holdings-pty-ltd",
-      "canonical_name": "Plenary Group Holdings Pty Ltd",
-      "members": [
-        {
-          "name": "PLENARY GROUP HOLDINGS PTY LTD",
-          "identifier": "20 607 311 946",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-05059",
-            "merger_name": "Plenary \u2013 Ground lease for delivery of the Gabba entertainment and housing precinct project in Brisbane, QLD",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-16T12:00:00Z",
-            "determination_date": "2026-11-16T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 31.0,
-        "median_days": 31,
-        "average_business_days": 21.0,
-        "median_business_days": 21,
         "completed_count": 1
       }
     },

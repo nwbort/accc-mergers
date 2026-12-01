@@ -37,8 +37,9 @@
       "identifier_type": "ABN",
       "identifier": "13 006 165 975",
       "party_page": {
-        "id": "blackrock-investment-management-australia-limited",
-        "name": "Blackrock Investment Management (Australia) Limited"
+        "id": "blackrock",
+        "name": "BlackRock",
+        "curated": true
       }
     },
     {
@@ -46,8 +47,9 @@
       "identifier_type": null,
       "identifier": "Delaware file number \u2013 2886049",
       "party_page": {
-        "id": "blackrock-inc",
-        "name": "BlackRock, Inc."
+        "id": "blackrock",
+        "name": "BlackRock",
+        "curated": true
       }
     }
   ],

@@ -86,6 +86,75 @@
         "completed_count": 1
       }
     },
+    "bridgepoint": {
+      "id": "bridgepoint",
+      "canonical_name": "Bridgepoint",
+      "members": [
+        {
+          "name": "Bridgepoint Advisers UK Limited",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Bridgepoint Europe VIII Investments S.\u00e0 r.l.",
+          "identifier": "Luxembourg company number  B308582",
+          "identifier_type": null
+        },
+        {
+          "name": "Bridgepoint Group plc",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "SCUR-Alpha 2081 GmbH (to be renamed Galileo BidCo GmbH)",
+          "identifier": "German commercial register number  HRB 314594",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-15049",
+            "merger_name": "Bridgepoint \u2013 Altano",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-28T12:00:00Z",
+            "determination_date": "2026-10-21T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-90036",
+            "merger_name": "KKR and ECP - DCC Energy",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-08T12:00:00Z",
+            "determination_date": "2026-10-07T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 2,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 2,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 26.0,
+        "median_days": 26.0,
+        "average_business_days": 18.0,
+        "median_business_days": 18.0,
+        "completed_count": 2
+      }
+    },
     "canobolas-property-pty-limited": {
       "id": "canobolas-property-pty-limited",
       "canonical_name": "Canobolas Property Pty Limited",
@@ -391,42 +460,6 @@
         "completed_count": 1
       }
     },
-    "idemia-group-sas": {
-      "id": "idemia-group-sas",
-      "canonical_name": "Idemia Group SAS",
-      "members": [
-        {
-          "name": "Idemia Group SAS",
-          "identifier": "533 960 407  R.C.S. Nanterre",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-60027",
-            "merger_name": "Amadeus - Idemia Public Security",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
     "imagine-education-early-learning-centres-no-40-pty-ltd": {
       "id": "imagine-education-early-learning-centres-no-40-pty-ltd",
       "canonical_name": "Imagine Education Early Learning Centres No. 40 Pty Ltd",
@@ -548,48 +581,6 @@
       "waiver_duration": {
         "average_days": 25.0,
         "median_days": 25,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
-    "mitre-10-australia-pty-ltd": {
-      "id": "mitre-10-australia-pty-ltd",
-      "canonical_name": "Mitre 10 Australia Pty Ltd",
-      "members": [
-        {
-          "name": "MITRE 10 AUSTRALIA PTY LTD",
-          "identifier": "98 009 713 704",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-20052",
-            "merger_name": "Home Timber & Hardware - Mitre 10, Picton NSW",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-27T12:00:00Z",
-            "determination_date": "2026-11-19T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23,
         "average_business_days": 17.0,
         "median_business_days": 17,
         "completed_count": 1
