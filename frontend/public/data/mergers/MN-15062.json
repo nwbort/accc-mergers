@@ -1,0 +1,137 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ara-group-%E2%80%93-optic-security-group",
+  "merger_name": "ARA Group \u2013 Optic Security Group",
+  "status": "Under assessment",
+  "merger_id": "MN-15062",
+  "effective_notification_datetime": "2026-12-01T12:00:00Z",
+  "original_notification_datetime": "2026-12-01T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-01T12:00:00Z",
+  "consultation_response_due_date": "2026-12-09T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "ARA GROUP LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "47 074 886 561",
+      "party_page": {
+        "id": "ara-group-limited",
+        "name": "Ara Group Limited"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Frosh Private Equity Limited (Administrators Appointed)",
+      "identifier_type": null,
+      "identifier": "New Zealand company number 8447341",
+      "party_page": {
+        "id": "frosh-private-equity-limited-administrators-appointed",
+        "name": "Frosh Private Equity Limited (Administrators Appointed)"
+      }
+    }
+  ],
+  "other_parties": [],
+  "anzsic_codes": [
+    {
+      "code": "3234",
+      "name": "Fire and Security Alarm Installation Services"
+    },
+    {
+      "code": "7712",
+      "name": "Investigation and Security Services"
+    }
+  ],
+  "merger_description": "ARA Group Limited (**ARA**) proposes to acquire 100% of the issued share capital of Frosh Private Equity Limited (Administrators Appointed) (**Frosh)**, the ultimate holding company of Optic Security group of companies (**Optic Security Group**), from Arena Optic Security Investor SPV, LP (**Arena**) (the **Acquisition**). The Acquisition will occur pursuant to a share sale agreement to be entered into between ARA and Arena for the sale of all of Arena's shares in Frosh.\n\nThe Acquisition will also be implemented in conjunction with deeds of company arrangement proposed by ARA for the Australian and New Zealand companies in the Optic Security Group that are in administration (the **DOCAs**), to be entered into between ARA, those companies and their administrators, HLB Mann Judd (the **Administrators**).\n\nARA is an employee-owned company that provides essential services for facilities and infrastructure in Australia and New Zealand. It operates through four divisions: Fire & Security, Electrical, Building Services and Products. The following divisions are relevant to the Acquisition:\n\n* **ARA Fire & Security**\u00a0provides fire protection, electronic security, maritime technical safety and integrated technology and infrastructure services. The division supports clients from concept and design through installation and ongoing maintenance.\n* **ARA Products**manufactures and distributes products for building and physical security applications. It distributes electronic security products like CCTV systems, architectural hardware\u00a0and fire protection products. Its manufacturing activities include security doors and windows, gates, turnstiles and bollards.\n\nARA's electronic security business is focused on customers in the financial services sector and large corporates, including commercial banks.\n\nFrosh is a New Zealand company wholly owned by Arena. Frosh and its subsidiaries in Australia and New Zealand are currently in administration.\n\nOptic Security Group is an electronic security integrator operating in Australia and New Zealand. It designs, installs and maintains security solutions, predominantly for government agencies and critical-sector organisations.\n\nARA and Optic Security Group overlap in the supply of electronic security installation and servicing to non-residential customers in Australia.",
+  "events": [
+    {
+      "date": "2026-12-02T12:00:00Z",
+      "title": "Notification Phase 1 Questionnaire",
+      "display_title": "Notification Phase 1 Questionnaire",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/ARA%20Group%20-%20Optic%20Security%20-%20third-party%20questionnaire.docx",
+      "url_gh": "/mergers/MN-15062/ARA Group - Optic Security - third-party questionnaire.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-50026",
+      "merger_name": "Stonepeak-led consortium - Estia Health",
+      "acquirers": [
+        "Wisdom BidCo Pty Ltd"
+      ],
+      "targets": [
+        "Estia Health Holdings Ltd"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-55030",
+      "merger_name": "CRH - Arcosa",
+      "acquirers": [
+        "Neon Merger Sub, Inc."
+      ],
+      "targets": [
+        "Arcosa, Inc."
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-95038",
+      "merger_name": "HiTech Group Australia - Hudson Global Resources",
+      "acquirers": [
+        "HITECH GROUP AUSTRALIA LIMITED"
+      ],
+      "targets": [
+        "Hudson Global Resources (Aust) Pty Limited (Administrators Appointed)"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
+    "as_of": "2026-12-01",
+    "estimated_at": "2026-12-01",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 32,
+    "min_days": null,
+    "max_days": 39,
+    "id_issued_estimated": "2026-10-30",
+    "id_issued_before": null,
+    "id_issued_after": "2026-10-23",
+    "min_days_witness": null,
+    "max_days_witness": "WA-15058",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-10-30",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

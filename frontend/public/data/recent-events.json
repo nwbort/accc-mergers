@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "questionnaire",
+      "title": "Notification Phase 1 Questionnaire",
+      "date": "2026-12-02T12:00:00Z",
+      "merger_id": "MN-15062",
+      "merger_name": "ARA Group \u2013 Optic Security Group",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-15062/ARA Group - Optic Security - third-party questionnaire.pdf"
+    },
+    {
       "type": "phase_2_referral",
       "title": "Notification is subject to Phase 2 review",
       "date": "2026-12-02T12:00:00Z",
@@ -39,6 +49,15 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-05065/Tilt Renewables - Lotus Creek Wind Farm - questionnaire.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-01T12:00:00Z",
+      "merger_id": "MN-15062",
+      "merger_name": "ARA Group \u2013 Optic Security Group",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
     },
     {
       "type": "notified",
@@ -97,6 +116,16 @@
       "merger_name": "Ampcontrol - POWINS",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-01T12:00:00Z",
+      "merger_id": "MN-85073",
+      "merger_name": "Ampcontrol - POWINS",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-85073/Ampcontrol \u2013 POWINS - Questionnaire - 1 December 2026.pdf"
     },
     {
       "type": "waiver_determination",
@@ -1128,6 +1157,6 @@
       "url_gh": "/mergers/WA-20050/Aware Super \u2013 Interest in the Foresight Kinetic CV SCSp (WA-20050) - Notification waiver determination - 17 November 2026.pdf"
     }
   ],
-  "count": 115,
+  "count": 118,
   "days_back": 14
 }
