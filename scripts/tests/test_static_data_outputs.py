@@ -525,6 +525,13 @@ class TestIndustriesGenerateIndex:
         assert payload['total_mergers'] == 3
         assert payload['total_industries'] == 2
 
+    def test_splits_counts_into_notifications_and_waivers(self):
+        payload = industries.generate_index(_enriched_fixture())
+        assert payload['total_notifications'] == 2
+        assert payload['total_waivers'] == 1
+        for i in payload['industries']:
+            assert i['notification_count'] + i['waiver_count'] == i['merger_count']
+
 
 def _division_file(tmp_path, stem):
     with open(tmp_path / 'industries' / f'{stem}.json') as f:
