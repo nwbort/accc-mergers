@@ -24,9 +24,9 @@
     {
       "code": "6712",
       "name": "Non-Residential Property Operators",
-      "merger_count": 67,
+      "merger_count": 68,
       "notification_count": 25,
-      "waiver_count": 42
+      "waiver_count": 43
     },
     {
       "code": "4520",
@@ -260,6 +260,13 @@
       "waiver_count": 13
     },
     {
+      "code": "6720",
+      "name": "Real Estate Services",
+      "merger_count": 14,
+      "notification_count": 5,
+      "waiver_count": 9
+    },
+    {
       "code": "6711",
       "name": "Residential Property Operators",
       "merger_count": 14,
@@ -286,13 +293,6 @@
       "merger_count": 13,
       "notification_count": 6,
       "waiver_count": 7
-    },
-    {
-      "code": "6720",
-      "name": "Real Estate Services",
-      "merger_count": 13,
-      "notification_count": 5,
-      "waiver_count": 8
     },
     {
       "code": "0700",
@@ -526,6 +526,20 @@
       "waiver_count": 2
     },
     {
+      "code": "6221",
+      "name": "Banking",
+      "merger_count": 8,
+      "notification_count": 2,
+      "waiver_count": 6
+    },
+    {
+      "code": "8790",
+      "name": "Other Social Assistance Services",
+      "merger_count": 8,
+      "notification_count": 2,
+      "waiver_count": 6
+    },
+    {
       "code": "2640",
       "name": "On Selling Electricity and Electricity Market Operation",
       "merger_count": 8,
@@ -591,20 +605,6 @@
     {
       "code": "2919",
       "name": "Other Waste Collection Services",
-      "merger_count": 7,
-      "notification_count": 2,
-      "waiver_count": 5
-    },
-    {
-      "code": "6221",
-      "name": "Banking",
-      "merger_count": 7,
-      "notification_count": 2,
-      "waiver_count": 5
-    },
-    {
-      "code": "8790",
-      "name": "Other Social Assistance Services",
       "merger_count": 7,
       "notification_count": 2,
       "waiver_count": 5
@@ -1499,6 +1499,13 @@
       "waiver_count": 3
     },
     {
+      "code": "7530",
+      "name": "Local Government Administration",
+      "merger_count": 3,
+      "notification_count": 0,
+      "waiver_count": 3
+    },
+    {
       "code": "8010",
       "name": "Preschool Education",
       "merger_count": 3,
@@ -1891,13 +1898,6 @@
       "waiver_count": 2
     },
     {
-      "code": "7530",
-      "name": "Local Government Administration",
-      "merger_count": 2,
-      "notification_count": 0,
-      "waiver_count": 2
-    },
-    {
       "code": "0990",
       "name": "Other Non-Metallic Mineral Mining and Quarrying",
       "merger_count": 2,
@@ -1914,6 +1914,13 @@
     {
       "code": "7600",
       "name": "Defence",
+      "merger_count": 2,
+      "notification_count": 0,
+      "waiver_count": 2
+    },
+    {
+      "code": "9559",
+      "name": "Other Interest Group Services n.e.c.",
       "merger_count": 2,
       "notification_count": 0,
       "waiver_count": 2
@@ -2395,6 +2402,20 @@
       "waiver_count": 1
     },
     {
+      "code": "8023",
+      "name": "Combined Primary and Secondary Education",
+      "merger_count": 1,
+      "notification_count": 0,
+      "waiver_count": 1
+    },
+    {
+      "code": "9540",
+      "name": "Religious Services",
+      "merger_count": 1,
+      "notification_count": 0,
+      "waiver_count": 1
+    },
+    {
       "code": "2229",
       "name": "Other Structural Metal Product Manufacturing",
       "merger_count": 1,
@@ -2425,13 +2446,6 @@
     {
       "code": "9114",
       "name": "Sports and Physical Recreation Administrative Service",
-      "merger_count": 1,
-      "notification_count": 0,
-      "waiver_count": 1
-    },
-    {
-      "code": "9559",
-      "name": "Other Interest Group Services n.e.c.",
       "merger_count": 1,
       "notification_count": 0,
       "waiver_count": 1
@@ -2493,8 +2507,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 936,
+  "total_mergers": 937,
   "total_notifications": 350,
-  "total_waivers": 586,
-  "total_industries": 356
+  "total_waivers": 587,
+  "total_industries": 358
 }

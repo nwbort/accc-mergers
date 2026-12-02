@@ -1,6 +1,6 @@
 {
   "total_mergers": 350,
-  "total_waivers": 586,
+  "total_waivers": 587,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 309,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 558,
+    "Approved": 559,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.040955631399317,
-    "median_days": 21.0,
-    "average_business_days": 14.47098976109215,
-    "median_business_days": 15.0
+    "average_days": 21.051107325383306,
+    "median_days": 21,
+    "average_business_days": 14.47870528109029,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 67
+      "count": 68
     },
     {
       "name": "Pubs, Taverns and Bars",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-70052",
+      "merger_name": "Herron Todd White - APV Valuers and Asset Management",
+      "determination": "Approved",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T17:30:28+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-20064",
       "merger_name": "Seidler Equity \u2013 Sunlover",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T16:21:14+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-45041",
-      "merger_name": "Lactalis \u2013 Saputo Dairy UK",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T15:37:25+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
