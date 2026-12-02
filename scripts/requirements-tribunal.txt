@@ -4,6 +4,6 @@
 # Chrome to get past the tribunal site's Cloudflare challenge — a heavy
 # dependency the rest of the pipeline doesn't need.
 nodriver>=0.38
-beautifulsoup4==4.12.3
+beautifulsoup4==4.13.1
 lxml==6.1.0
 requests==2.32.3

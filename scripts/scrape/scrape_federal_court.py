@@ -448,11 +448,13 @@ def scrape(
         return 0
 
     # nodriver wants its own loop, as in the tribunal scraper; without it
-    # (no judgments can be fetched anyway) a plain one does.
-    loop = tribunal.uc.loop() if tribunal.uc is not None else asyncio.new_event_loop()
-    scraped, failed, unmirrored, dropped = loop.run_until_complete(
-        scrape_reviews(targets, download=download and not dry_run)
-    )
+    # (no judgments can be fetched anyway) a plain one does. The Runner
+    # closes whichever it is afterwards, as asyncio.run would.
+    loop_factory = tribunal.uc.loop if tribunal.uc is not None else asyncio.new_event_loop
+    with asyncio.Runner(loop_factory=loop_factory) as runner:
+        scraped, failed, unmirrored, dropped = runner.run(
+            scrape_reviews(targets, download=download and not dry_run)
+        )
 
     changed = 0
     for _, record in targets:
