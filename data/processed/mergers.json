@@ -12169,6 +12169,61 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ara-group-%E2%80%93-optic-security-group",
+    "merger_name": "ARA Group \u2013 Optic Security Group",
+    "status": "Under assessment",
+    "merger_id": "MN-15062",
+    "effective_notification_datetime": "2026-12-01T12:00:00Z",
+    "original_notification_datetime": "2026-12-01T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-01T12:00:00Z",
+    "page_modified_datetime": "2026-12-02T10:42:29+11:00",
+    "consultation_response_due_date": "2026-12-09T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "ARA GROUP LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "47 074 886 561"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Frosh Private Equity Limited (Administrators Appointed)",
+        "identifier_type": null,
+        "identifier": "New Zealand company number 8447341"
+      }
+    ],
+    "other_parties": [],
+    "anzsic_codes": [
+      {
+        "code": "3234",
+        "name": "Fire and Security Alarm Installation Services"
+      },
+      {
+        "code": "7712",
+        "name": "Investigation and Security Services"
+      }
+    ],
+    "merger_description": "ARA Group Limited (**ARA**) proposes to acquire 100% of the issued share capital of Frosh Private Equity Limited (Administrators Appointed) (**Frosh)**, the ultimate holding company of Optic Security group of companies (**Optic Security Group**), from Arena Optic Security Investor SPV, LP (**Arena**) (the **Acquisition**). The Acquisition will occur pursuant to a share sale agreement to be entered into between ARA and Arena for the sale of all of Arena's shares in Frosh.\n\nThe Acquisition will also be implemented in conjunction with deeds of company arrangement proposed by ARA for the Australian and New Zealand companies in the Optic Security Group that are in administration (the **DOCAs**), to be entered into between ARA, those companies and their administrators, HLB Mann Judd (the **Administrators**).\n\nARA is an employee-owned company that provides essential services for facilities and infrastructure in Australia and New Zealand. It operates through four divisions: Fire & Security, Electrical, Building Services and Products. The following divisions are relevant to the Acquisition:\n\n* **ARA Fire & Security**\u00a0provides fire protection, electronic security, maritime technical safety and integrated technology and infrastructure services. The division supports clients from concept and design through installation and ongoing maintenance.\n* **ARA Products**manufactures and distributes products for building and physical security applications. It distributes electronic security products like CCTV systems, architectural hardware\u00a0and fire protection products. Its manufacturing activities include security doors and windows, gates, turnstiles and bollards.\n\nARA's electronic security business is focused on customers in the financial services sector and large corporates, including commercial banks.\n\nFrosh is a New Zealand company wholly owned by Arena. Frosh and its subsidiaries in Australia and New Zealand are currently in administration.\n\nOptic Security Group is an electronic security integrator operating in Australia and New Zealand. It designs, installs and maintains security solutions, predominantly for government agencies and critical-sector organisations.\n\nARA and Optic Security Group overlap in the supply of electronic security installation and servicing to non-residential customers in Australia.",
+    "events": [
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Notification Phase 1 Questionnaire",
+        "display_title": "Notification Phase 1 Questionnaire",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/ARA%20Group%20-%20Optic%20Security%20-%20third-party%20questionnaire.docx",
+        "url_gh": "/mergers/MN-15062/ARA Group - Optic Security - third-party questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/rocket-software-%E2%80%93-vertica",
     "merger_name": "Rocket Software \u2013 Vertica",
     "status": "Assessment completed",
@@ -13587,8 +13642,6 @@
         "title": "Notification is subject to Phase 2 review",
         "display_title": "Notification is subject to Phase 2 review",
         "url": "https://www.accc.gov.au/system/files/moderated_files/Tabcorp%20-%20BetMakers%20-%20Phase%202%20notice.pdf",
-        "url_gh": "/mergers/MN-20040/Tabcorp - BetMakers - Phase 2 notice.pdf",
-        "status": "live",
         "phase2_notice_matters_to_investigate": [
           {
             "heading": "Relevant areas of competition",
@@ -13627,7 +13680,9 @@
           }
         ],
         "phase2_notice_commission_division": "Decision made by a division of the Commission constituted by a direction issued pursuant to section 19 of the Competition and Consumer Act 2010 (Cth)",
-        "phase2_notice_division_checked": true
+        "phase2_notice_division_checked": true,
+        "url_gh": "/mergers/MN-20040/Tabcorp - BetMakers - Phase 2 notice.pdf",
+        "status": "live"
       }
     ],
     "is_waiver": false
@@ -41389,6 +41444,15 @@
         "date": "2026-12-01T12:00:00Z",
         "title": "Merger notified to ACCC",
         "display_title": "Merger notified to ACCC"
+      },
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Ampcontrol%20%E2%80%93%20POWINS%20-%20Questionnaire%20-%201%20December%202026.docx",
+        "url_gh": "/mergers/MN-85073/Ampcontrol \u2013 POWINS - Questionnaire - 1 December 2026.pdf",
+        "status": "live"
       }
     ],
     "is_waiver": false

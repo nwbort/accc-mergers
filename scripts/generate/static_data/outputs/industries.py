@@ -66,6 +66,7 @@ def generate_index(mergers: list) -> dict:
     # tagged with the same code twice isn't counted more than once.
     industry_mergers = defaultdict(set)  # key -> {merger_id}
     all_merger_ids = set()
+    waiver_ids = {m['merger_id'] for m in mergers if m.get('is_waiver')}
 
     for m in mergers:
         merger_id = m['merger_id']
@@ -80,6 +81,9 @@ def generate_index(mergers: list) -> dict:
             "code": code,
             "name": name,
             "merger_count": len(merger_ids),
+            # The /industries page's all / notifications / waivers toggle.
+            "notification_count": len(merger_ids - waiver_ids),
+            "waiver_count": len(merger_ids & waiver_ids),
         }
         for (code, name), merger_ids in industry_mergers.items()
     ]
@@ -93,6 +97,9 @@ def generate_index(mergers: list) -> dict:
         # the denominator for each industry's "share" so it reflects the share
         # of all mergers (shares may sum to >100% since mergers span industries).
         "total_mergers": len(all_merger_ids),
+        # The same, split for the page's notifications / waivers toggle.
+        "total_notifications": len(all_merger_ids - waiver_ids),
+        "total_waivers": len(all_merger_ids & waiver_ids),
         "total_industries": len(industries),
     }
 

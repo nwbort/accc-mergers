@@ -16,8 +16,8 @@
   "quiz_total": 4,
   "facts": {
     "volume": {
-      "matters": 920,
-      "notifications": 335,
+      "matters": 921,
+      "notifications": 336,
       "waivers": 585,
       "business_days": 225,
       "per_business_day": 4.1,
@@ -34,7 +34,7 @@
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 192,
+          "count": 193,
           "weekend": false
         },
         {
@@ -72,7 +72,7 @@
       "quietest_weekday": "Monday",
       "weekday_counts": {
         "Monday": 143,
-        "Tuesday": 192,
+        "Tuesday": 193,
         "Friday": 224,
         "Thursday": 182,
         "Wednesday": 160,
@@ -178,7 +178,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 2,
+          "count": 3,
           "estimated": 8,
           "partial": true
         }
@@ -335,7 +335,7 @@
     },
     "extensions": {
       "matters_extended": 26,
-      "share_extended_pct": 7.8,
+      "share_extended_pct": 7.7,
       "events": 43,
       "total_bd": 508,
       "longest_single_bd": 33,
@@ -397,10 +397,10 @@
       "response_bd": 35
     },
     "questionnaires": {
-      "published": 332,
-      "questions": 1387,
+      "published": 334,
+      "questions": 1393,
       "median": 3,
-      "at_median": 232,
+      "at_median": 234,
       "most": {
         "merger_id": "MN-30002",
         "merger_name": "Peter Warren - Wakeling Automotive",
@@ -413,7 +413,7 @@
       }
     },
     "pre_notification": {
-      "estimated": 335,
+      "estimated": 336,
       "median_days": 21,
       "longest": [
         {
@@ -434,7 +434,7 @@
       ]
     },
     "parties": {
-      "total": 3001,
+      "total": 3003,
       "top": [
         {
           "id": "australian-venue-co",
@@ -586,7 +586,7 @@
       "tone": "primary",
       "eyebrow": "2026 year in review",
       "heading": "Australia Merged",
-      "lede": "Year one of mandatory merger control. **920 deals** went to the ACCC. Almost all of them were fine.",
+      "lede": "Year one of mandatory merger control. **921 deals** went to the ACCC. Almost all of them were fine.",
       "body": [
         "Almost."
       ],
@@ -597,11 +597,11 @@
       "kind": "stat",
       "tone": "primary-container",
       "eyebrow": "The scale",
-      "stat": 920,
+      "stat": 921,
       "heading": "matters came to the ACCC in 2026",
       "figures": [
         {
-          "value": 335,
+          "value": 336,
           "label": "notifications"
         },
         {
@@ -714,7 +714,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 2,
+          "count": 3,
           "estimated": 8,
           "partial": true
         }
@@ -770,7 +770,7 @@
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 192,
+          "count": 193,
           "weekend": false
         },
         {
@@ -845,7 +845,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 2 of 4",
-      "question": "3,001 different companies appeared on the register in 2026. Who turned up most?",
+      "question": "3,003 different companies appeared on the register in 2026. Who turned up most?",
       "options": [
         {
           "key": "genesis-capital",
@@ -891,7 +891,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 3 of 4",
-      "question": "The ACCC published 332 market questionnaires in 2026, asking 1,387 questions. The median asked 3. How many did the most-questioned deal get?",
+      "question": "The ACCC published 334 market questionnaires in 2026, asking 1,393 questions. The median asked 3. How many did the most-questioned deal get?",
       "options": [
         {
           "key": "8",
@@ -913,7 +913,7 @@
       "answer": "16",
       "body": [
         "**16**, for [Peter Warren - Wakeling Automotive](/mergers/MN-30002). The shortest, [Gilead - Arcellx](/mergers/MN-40009), got 2.",
-        "232 of the 332 asked exactly 3 questions, drawing on a standard set."
+        "234 of the 334 asked exactly 3 questions, drawing on a standard set."
       ],
       "coda": "When the ACCC asks a fourth question, pay attention.",
       "answers": [
@@ -965,7 +965,7 @@
       "stat": 508,
       "heading": "business days of extra time, across 43 extensions",
       "body": [
-        "**26 matters** had their clock extended in 2026, 7.8% of notifications."
+        "**26 matters** had their clock extended in 2026, 7.7% of notifications."
       ],
       "figures": [
         {
@@ -1200,7 +1200,7 @@
       "kind": "closing",
       "tone": "primary",
       "eyebrow": "That was year one",
-      "heading": "920 matters",
+      "heading": "921 matters",
       "lede": "See you in 2027.",
       "score_label": "Your quiz results:",
       "share_label": "Share your result",

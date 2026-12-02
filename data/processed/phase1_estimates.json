@@ -1036,6 +1036,20 @@
     "estimated_at": "2026-11-18",
     "method_version": 2
   },
+  "MN-15062": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
+    "as_of": "2026-12-01",
+    "estimated_at": "2026-12-01",
+    "method_version": 2
+  },
   "MN-20009": {
     "expected_business_days": 17,
     "range_business_days": [
@@ -4299,15 +4313,15 @@
     "method_version": 2
   },
   "MN-85073": {
-    "expected_business_days": 18,
+    "expected_business_days": 17,
     "range_business_days": [
       16,
-      21
+      19
     ],
-    "basis": "global",
-    "question_bucket": null,
-    "question_count": null,
-    "sample_size": 310,
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
     "as_of": "2026-12-01",
     "estimated_at": "2026-12-01",
     "method_version": 2
