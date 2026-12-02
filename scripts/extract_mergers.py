@@ -2400,6 +2400,35 @@ def find_pending_phase2_notice_events(all_mergers_data):
     return pending
 
 
+_PHASE2_NOTICE_FIELDS = (
+    'phase2_notice_matters_to_investigate',
+    'phase2_notice_commission_division',
+    'phase2_notice_division_checked',
+)
+
+
+def _place_phase2_notice_fields(event):
+    """Move ``event``'s Phase 2 Notice fields to just before its ``url_gh``,
+    in place.
+
+    That is where ``_attach_document`` writes them when it carries a parse
+    forward from the URL cache on every later run. A freshly parsed event
+    (a new notice, or one re-uploaded under a new URL, which the URL-keyed
+    cache can't follow) would otherwise have them appended at the end, after
+    ``status`` and ``previous_versions``, and the next run would rewrite
+    ``mergers.json`` and the detail file with only that order changed.
+    """
+    if 'url_gh' not in event:
+        return
+    notice = {k: event.pop(k) for k in _PHASE2_NOTICE_FIELDS if k in event}
+    rest = list(event.items())
+    event.clear()
+    for key, value in rest:
+        if key == 'url_gh':
+            event.update(notice)
+        event[key] = value
+
+
 def extract_phase2_notice_data(all_mergers_data):
     """Parse pending Phase 2 Notice PDFs and attach their "matters the ACCC
     intends to investigate" boxes, and their decision-attribution sentence,
@@ -2435,6 +2464,7 @@ def extract_phase2_notice_data(all_mergers_data):
             event['phase2_notice_matters_to_investigate'] = data.get('matters_to_investigate', [])
             event['phase2_notice_commission_division'] = data.get('commission_division')
             event['phase2_notice_division_checked'] = True
+            _place_phase2_notice_fields(event)
             parsed_count += 1
         except Exception as e:
             print(f"Error parsing Phase 2 Notice PDF for {merger_id}: {e}", file=sys.stderr)
