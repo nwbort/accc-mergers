@@ -7279,6 +7279,15 @@
         "date": "2026-12-01T12:00:00Z",
         "title": "Merger notified to ACCC",
         "display_title": "Merger notified to ACCC"
+      },
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/HIBV%20%26%20F7%20and%20Greenstone%20%E2%80%93%20Questionnaire%20%E2%80%93%20December%202026.docx",
+        "url_gh": "/mergers/MN-05066/HIBV and F7 and Greenstone \u2013 Questionnaire \u2013 December 2026.pdf",
+        "status": "live"
       }
     ],
     "is_waiver": false
@@ -60289,6 +60298,122 @@
           }
         ],
         "url_gh": "/mergers/WA-20063/Australian Venue Co - Assets of Grand Terminus Hotel Bairnsdale VIC - Notification waiver determination - 27 November 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-11-16T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/seidler-equity-%E2%80%93-sunlover",
+    "merger_name": "Seidler Equity \u2013 Sunlover",
+    "status": "Assessment completed",
+    "merger_id": "WA-20064",
+    "effective_notification_datetime": "2026-11-16T12:00:00Z",
+    "original_notification_datetime": "2026-11-16T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-02T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-02T17:29:22+11:00",
+    "acquirers": [
+      {
+        "name": "Seidler Equity Partners",
+        "identifier_type": null,
+        "identifier": ""
+      },
+      {
+        "name": "SINGER BIDCO PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "49 703 275 638"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Sunlover Enterprises Pty Ltd",
+        "identifier_type": null,
+        "identifier": ""
+      },
+      {
+        "name": "Oasis Trademarks Pty Ltd",
+        "identifier_type": null,
+        "identifier": ""
+      },
+      {
+        "name": "SUNLOVER HOLDINGS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "38 613 363 974"
+      },
+      {
+        "name": "SUNLOVER HEATING PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "95 128 491 734"
+      },
+      {
+        "name": "SUNLOVER HEATING PARTNERSHIP",
+        "identifier_type": "ABN",
+        "identifier": "87 858 371 003"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Seidler Equity Australia III, LP",
+        "identifier_type": "ABN",
+        "identifier": "77 469 278 013"
+      },
+      {
+        "name": "Omnibus GP, LLC",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "3494",
+        "name": "Other Electrical and Electronic Goods Wholesaling"
+      },
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      }
+    ],
+    "merger_description": "Seidler Equity Partners (**Seidler Equity**), through a newly incorporated vehicle Singer BidCo Pty Ltd, proposes to acquire all of the issued share capital of Sunlover Holdings Pty Ltd, Sunlover Heating Pty Ltd, and its subsidiaries including Sunlover Enterprises Pty Ltd and Oasis Trademarks Pty Ltd (together, **Sunlover**) (the **Acquisition**).\n\nSinger BidCo Pty Ltd, immediately prior to completion of the transaction, will be indirectly wholly owned by Seidler Equity Australia III, L.P. (**Seidler Fund III**).\n\nSeidler Fund III is a private equity fund advised and/or managed by affiliates of Seidler Equity Partners (**Seidler Equity**).\n\nSeidler Equity is a private investment firm specialising in providing long-term equity capital to family-owned businesses across Australia with a presence in the United States. Within Australia, Seidler Equity holds interests in various other industries, including consumer products, professional services, and business services.\n\nSunlover operates in the swimming pool equipment and distribution sector, with a particular focus on heat pumps and related pool equipment supplied to the Australian pool construction and retail channels.\n\nThe Acquisition will be implemented through two Share Purchase Deeds, one for the shares in Sunlover Holdings Pty Ltd and one for the shares in Sunlover Heating Pty Ltd, with completion under both deeds to occur simultaneously.",
+    "events": [
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Seidler%20Equity%20-%20Sunlover%20%28WA-20064%29%20-%20Notification%20waiver%20determination%20-%202%20December%202026.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Acquisition",
+            "details": "Singer BidCo Pty Ltd, an entity controlled by Seidler Equity Partners\n(Seidler Equity), applied for a notification waiver in respect of its\nproposed acquisition of all the issued share capital in Sunlover\nHoldings Pty Ltd and Sunlover Heating Pty Ltd, and its subsidiaries\nincluding Sunlover Enterprises Pty Ltd and Oasis Trademarks Pty Ltd\n(together, Sunlover), as described in the transaction documents\nprovided as part of the application (the Acquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABV(1)(a) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition is not required to be\nnotified."
+          },
+          {
+            "item": "Date of determination",
+            "details": "2 December 2026"
+          },
+          {
+            "item": "Parties to the\nAcquisition",
+            "details": "Singer BidCo Pty Ltd is a newly incorporated vehicle which,\nimmediately prior to completion of the Acquisition, will be indirectly\nwholly owned by Seidler Equity Australia III, L.P. (Seidler Fund III).\nSeidler Fund III is a private equity fund advised and/or managed by\naffiliates of Seidler Equity. Seidler Equity is a private investment firm\nspecialising in providing long-term equity capital to family-owned\nbusinesses across Australia with a presence in the United States.\nWithin Australia, Seidler Equity holds interests in various other\nindustries, including consumer products, professional services, and\nbusiness services.\nThe target, Sunlover, operates in the swimming pool equipment and\ndistribution sector, with a particular focus on heat pumps and related\npool equipment supplied to the Australian pool construction and\nretail channels."
+          },
+          {
+            "item": "Explanation for\ndetermination",
+            "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information provided in the application, the ACCC\nconsiders that the Acquisition is unlikely to give rise to any material\nlessening of competition given:\na. there is no horizontal overlap between Seidler Equity (or its\nconnected entities) and Sunlover in Australia\nb. there is a low risk of foreclosure or other concerning vertical\neffects resulting from exclusionary conduct post-acquisition.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+          }
+        ],
+        "url_gh": "/mergers/WA-20064/Seidler Equity - Sunlover (WA-20064) - Notification waiver determination - 2 December 2026.pdf",
         "status": "live",
         "is_determination_event": true,
         "phase": "Waiver"

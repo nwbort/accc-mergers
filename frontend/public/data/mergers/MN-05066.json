@@ -75,6 +75,15 @@
       "title": "Merger notified to ACCC",
       "display_title": "Merger notified to ACCC",
       "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-02T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/HIBV%20%26%20F7%20and%20Greenstone%20%E2%80%93%20Questionnaire%20%E2%80%93%20December%202026.docx",
+      "url_gh": "/mergers/MN-05066/HIBV and F7 and Greenstone \u2013 Questionnaire \u2013 December 2026.pdf",
+      "phase": "Phase 1"
     }
   ],
   "is_waiver": false,
@@ -84,6 +93,7 @@
   "phase_1_determination_date": null,
   "phase_2_determination": null,
   "phase_2_determination_date": null,
+  "has_questionnaire": true,
   "similar_mergers": [
     {
       "merger_id": "WA-01119",
@@ -123,15 +133,15 @@
     }
   ],
   "phase_1_estimate": {
-    "expected_business_days": 18,
+    "expected_business_days": 17,
     "range_business_days": [
       16,
-      21
+      19
     ],
-    "basis": "global",
-    "question_bucket": null,
-    "question_count": null,
-    "sample_size": 310,
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
     "as_of": "2026-12-01",
     "estimated_at": "2026-12-02",
     "method_version": 2

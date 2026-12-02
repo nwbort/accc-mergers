@@ -1,6 +1,6 @@
 {
   "total_mergers": 350,
-  "total_waivers": 585,
+  "total_waivers": 586,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 309,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 557,
+    "Approved": 558,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.04957264957265,
-    "median_days": 21,
-    "average_business_days": 14.475213675213675,
-    "median_business_days": 15
+    "average_days": 21.040955631399317,
+    "median_days": 21.0,
+    "average_business_days": 14.47098976109215,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 252
+      "count": 253
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-20064",
+      "merger_name": "Seidler Equity \u2013 Sunlover",
+      "determination": "Approved",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T17:29:22+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-65045",
       "merger_name": "Too Lost \u2013 Xelon Entertainment",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T15:37:25+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-75058",
-      "merger_name": "Kinetic - Tassielink",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T11:18:24+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",

@@ -12,6 +12,16 @@
     },
     {
       "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-02T12:00:00Z",
+      "merger_id": "MN-05066",
+      "merger_name": "HIBV and F7 \u2013 Greenstone",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-05066/HIBV and F7 and Greenstone \u2013 Questionnaire \u2013 December 2026.pdf"
+    },
+    {
+      "type": "questionnaire",
       "title": "Notification Phase 1 Questionnaire",
       "date": "2026-12-02T12:00:00Z",
       "merger_id": "MN-15062",
@@ -39,6 +49,16 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-65045/Too Lost - Xelon Entertainment (MN-65045) - Phase 1 determination - 2 December 2026_0.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-02T12:00:00Z",
+      "merger_id": "WA-20064",
+      "merger_name": "Seidler Equity \u2013 Sunlover",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-20064/Seidler Equity - Sunlover (WA-20064) - Notification waiver determination - 2 December 2026.pdf"
     },
     {
       "type": "phase_2_determination",
@@ -1186,6 +1206,6 @@
       "url_gh": "/mergers/WA-20050/Aware Super \u2013 Interest in the Foresight Kinetic CV SCSp (WA-20050) - Notification waiver determination - 17 November 2026.pdf"
     }
   ],
-  "count": 121,
+  "count": 123,
   "days_back": 14
 }

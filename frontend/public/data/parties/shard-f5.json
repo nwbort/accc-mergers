@@ -441,6 +441,18 @@
         "target": [],
         "other": [
           {
+            "merger_id": "WA-20064",
+            "merger_name": "Seidler Equity \u2013 Sunlover",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-02T12:00:00Z"
+          },
+          {
             "merger_id": "WA-40055",
             "merger_name": "Sheffield Group \u2013 Champion Fasteners",
             "is_waiver": true,
@@ -466,18 +478,18 @@
           }
         ]
       },
-      "merger_count": 3,
+      "merger_count": 4,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 3,
+      "waiver_count": 4,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 21.666666666666668,
-        "median_days": 20,
-        "average_business_days": 15.0,
-        "median_business_days": 14,
-        "completed_count": 3
+        "average_days": 20.25,
+        "median_days": 20.0,
+        "average_business_days": 14.25,
+        "median_business_days": 14.0,
+        "completed_count": 4
       }
     },
     "teagun-investments-pty-ltd": {
