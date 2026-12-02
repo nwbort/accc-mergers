@@ -7219,6 +7219,80 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/hibv-and-f7-%E2%80%93-greenstone",
+    "merger_name": "HIBV and F7 \u2013 Greenstone",
+    "status": "Under assessment",
+    "merger_id": "MN-05066",
+    "effective_notification_datetime": "2026-12-01T12:00:00Z",
+    "original_notification_datetime": "2026-12-01T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-01T12:00:00Z",
+    "page_modified_datetime": "2026-12-02T16:40:38+11:00",
+    "consultation_response_due_date": "2026-12-09T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "SUMMIT BIDCO PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "20 700 424 675"
+      }
+    ],
+    "targets": [
+      {
+        "name": "GREENSTONE HOLDCO PTY LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "38 612 810 232"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Summit BidCo I Pte. Ltd",
+        "identifier_type": null,
+        "identifier": "UEN  202633038Z"
+      },
+      {
+        "name": "Hollard Investments B.V.",
+        "identifier_type": null,
+        "identifier": "Netherlands company code  55862640"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      },
+      {
+        "code": "6310",
+        "name": "Life Insurance"
+      },
+      {
+        "code": "6322",
+        "name": "General Insurance"
+      },
+      {
+        "code": "6419",
+        "name": "Other Auxiliary Finance and Investment Services"
+      }
+    ],
+    "merger_description": "Hollard Investments BV (**HIBV**) and Summit BidCo I Pte. Ltd. (**F7**), through a jointly held entity, propose to indirectly acquire 100% of the shares in Greenstone Holdco Pty Ltd, the holding company of Greenstone Financial Services Pty Ltd (**Greenstone**) (the **Acquisition**). HIBV currently owns a 32.5% interest in Greenstone, with the Acquisition increasing HIBV's interest in Greenstone to approximately 57.5%, and F7 acquiring an interest of approximately 42.5%.\n\nThrough entities it controls, HIBV holds 100% of The Hollard Insurance Company Pty Ltd and Hollard Insurance Partners Ltd, both APRA-regulated general insurers (**Hollard**). Hollard underwrites motor, home, contents, business and pet insurance products across Australia through third-party distributors, such as Greenstone via Australian Seniors and Real Insurance, and has white labelling arrangements with Commonwealth Bank and Woolworths via Everyday Insurance.\n\nHIBV also indirectly holds 100% of PetSure (Australia) Pty Ltd (**PetSure**), an APRA-regulated general insurer underwriting and administering pet insurance products in Australia. PetSure distributes pet insurance products directly and through third-party distributors in Australia, including Everyday Insurance, Petbarn, Guide Dogs and Medibank.\n\nF7 is an entity owned and controlled by funds managed and advised by Ares Management Asia (Singapore) Pte. Ltd, which is ultimately controlled by Ares Management Corporation (**Ares**). Ares is a global investment manager offering clients complementary primary and secondary investment solutions across credit, private equity, real estate and infrastructure asset classes. Another fund within the Ares group holds a non-controlling stake in the NEOS Group (**NEOS**), a specialist financial services distribution, administration and technology business for financial advisers. NEOS administers and distributes life insurance products on behalf of insurers and trustees of superannuation funds across Australia.\n\nGreenstone is a direct to consumer distributor and administrator of life insurance, and a distributor of general insurance, pet insurance, health insurance and travel insurance across Australia, New Zealand and Canada. Greenstone distributes insurance products in Australia through its own brands, including Real Insurance, Buddy Pet Insurance, Australian Seniors and Guardian Insurance, and through affinity and partner arrangements.",
+    "events": [
+      {
+        "date": "2026-12-01T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      },
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/HIBV%20%26%20F7%20and%20Greenstone%20%E2%80%93%20Questionnaire%20%E2%80%93%20December%202026.docx",
+        "url_gh": "/mergers/MN-05066/HIBV and F7 and Greenstone \u2013 Questionnaire \u2013 December 2026.pdf",
+        "status": "live"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ibm-confluent",
     "merger_name": "IBM - Confluent",
     "status": "Assessment completed",
@@ -32644,13 +32718,16 @@
   {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/too-lost-%E2%80%93-xelon-entertainment",
     "merger_name": "Too Lost \u2013 Xelon Entertainment",
-    "status": "Under assessment",
+    "status": "Assessment completed",
     "merger_id": "MN-65045",
     "effective_notification_datetime": "2026-11-11T12:00:00Z",
     "original_notification_datetime": "2026-11-11T12:00:00Z",
     "stage": "Phase 1 - initial assessment",
     "end_of_determination_period": "2027-01-11T12:00:00Z",
-    "page_modified_datetime": "2026-11-12T12:56:24+11:00",
+    "determination_publication_date": "2026-12-02T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-02T13:17:12+11:00",
     "consultation_response_due_date": "2026-11-19T12:00:00Z",
     "acquirers": [
       {
@@ -32673,7 +32750,7 @@
         "name": "Music and Other Sound Recording Activities"
       }
     ],
-    "merger_description": "TL Aus Bidco Pty Ltd (**Too Lost**) is proposing to acquire 100% of the shares in Xelon Entertainment Pty. Ltd. (**Xelon**) (the **Acquisition**).\n\nToo Lost is an independent music distribution and services platform based in the USA. Too Lost\u2019s platform provides global distribution services using technology designed to support independent music entrepreneurs in building scalable and sustainable businesses. In addition to core distribution services, Too Lost provides financial advances to artists and labels, and invests in music catalogues.\n\nIn Australia, Too Lost predominantly operates through its subsidiary, GYROstream Holdings Pty Ltd (**GYRO**), which distributes music for independent artists and labels on digital streaming platforms (**DSPs**) such as Spotify, Apple Music, Amazon Music, YouTube Music, Deezer, TIDAL, and social media platforms Meta and TikTok. GYRO also collects and distributes royalties from these DSPs.\n\nToo Lost also operates in Australia on a standalone basis and its full suite of services is available to Australian artists which includes standard distribution services and for certain artists, more hands-on promotional and release management services.\n\nXelon is an Australian digital music aggregator and distributor. Xelon also provides a range of services to recording artists, including music publishing, music marketing, artist development, music promotion, record label management, label services, music royalty administration, YouTube MCN/CMS management and sync services.",
+    "merger_description": "TL Aus Bidco Pty Ltd (**Too Lost**) is proposing to acquire 100% of the shares in Xelon Entertainment Pty. Ltd. (**Xelon**).\n\nToo Lost is an independent music distribution and services platform based in the USA. Too Lost\u2019s platform provides global distribution services using technology designed to support independent music entrepreneurs in building scalable and sustainable businesses. In addition, Too Lost provides financial advances to artists and labels, and invests in music catalogues.\n\nIn Australia, Too Lost predominantly operates through its subsidiary, GYROstream Holdings Pty Ltd (**GYRO**), which distributes music for independent artists and labels on digital streaming platforms (**DSPs**) such as Spotify, Apple Music, Amazon Music, YouTube Music, Deezer, TIDAL, and social media platforms Meta and TikTok. GYRO also collects and distributes royalties from these DSPs.\n\nToo Lost also operates in Australia on a standalone basis and its full suite of services is available to Australian artists, which includes standard distribution services and, for certain artists, more hands-on promotional and release management services.\n\nXelon is an Australian digital music aggregator and distributor. Xelon also provides a range of services to recording artists including music publishing, music marketing, artist development, music promotion, record label management, label services, music royalty administration, and YouTube multi-channel network/content management and sync services.",
     "events": [
       {
         "date": "2026-11-12T12:00:00Z",
@@ -32688,6 +32765,43 @@
         "date": "2026-11-11T12:00:00Z",
         "title": "Merger notified to ACCC",
         "display_title": "Merger notified to ACCC"
+      },
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Too Lost - Xelon Entertainment - Phase 1 determination",
+        "display_title": "Phase 1 - initial assessment determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Too%20Lost%20-%20Xelon%20Entertainment%20%28MN-65045%29%20-%20Phase%201%20determination%20-%202%20December%202026_0.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Notified acquisition",
+            "details": "TL Aus Bidco Pty Ltd (Too Lost) is proposing to acquire 100% of the\nshares in Xelon Entertainment Pty. Ltd. (Xelon) (the Acquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABZE(1) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition may be put into effect."
+          },
+          {
+            "item": "Parties to the Acquisition",
+            "details": "The acquirer, Too Lost, is an independent music distribution and\nservices platform based in the USA. Too Lost\u2019s platform provides\nglobal distribution services using technology designed to support\nindependent music entrepreneurs in building scalable and\nsustainable businesses. In addition, Too Lost provides financial\nadvances to artists and labels, and invests in music catalogues.\nIn Australia, Too Lost predominantly operates through its subsidiary,\nGYROstream Holdings Pty Ltd (GYRO), which distributes music for\nindependent artists and labels on digital streaming platforms such\nas Spotify, Apple Music, Amazon Music, YouTube Music, Deezer,\nTIDAL, and social media platforms Meta and TikTok. GYRO also\ncollects and distributes royalties from these digital streaming\nplatforms.\nToo Lost operates in Australia on a standalone basis and its full\nsuite of services is available to Australian artists, which includes\nstandard distribution services and, for certain artists, more hands-on\npromotional and release management services.\nThe target, Xelon, is an Australian digital music aggregator and\ndistributor. Xelon also provides a range of services to recording\nartists including music publishing, music marketing, artist\ndevelopment, music promotion, record label management, label\nservices, music royalty administration, and YouTube multi-channel\nnetwork/content management and sync services."
+          },
+          {
+            "item": "Relevant areas of\ncompetition",
+            "details": "Too Lost and Xelon overlap in the supply of wholesale digital music\ndistribution services to artists and labels in Australia."
+          },
+          {
+            "item": "Reasons for determination",
+            "details": "When making a determination in Phase 1, the Australian Competition\nand Consumer Commission (ACCC) undertakes a competition\nassessment and considers whether it is appropriate for an\nacquisition to be approved or subject to further assessment in\nPhase 2 in accordance with section 51ABZJ of the Competition and\nConsumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have\nregard to the object of the Act and all relevant matters, including the\ninterests of consumers.\nFor more information about the ACCC\u2019s approach to considering\nnotified acquisitions, see the ACCC\u2019s merger assessment guidelines\nand interim merger process guidelines.\nIn conducting its competition assessment, the ACCC has considered\nthe information and documents that were submitted with the\nnotification form, information from third parties and publicly\navailable information.\nThe ACCC has determined that the Acquisition may be put into\neffect as it considers that the Acquisition would be unlikely to have\nthe effect of substantially lessening competition in any market.\nIn reaching its decision, and based on the material before it,\nthe ACCC makes the following findings.\n\u2022 The Acquisition is unlikely to result in material aggregation in the\nsupply of wholesale digital music distribution services in\nAustralia.\n\u2022 Too Lost would continue to face competition from multiple\nalternative suppliers of wholesale digital music distribution\nservices in Australia."
+          },
+          {
+            "item": "Applications for review",
+            "details": "A notifying party, or other person who has been allowed to do so by\nthe Australian Competition Tribunal, may apply for review if they are\ndissatisfied with the determination. Pursuant to section 100C of the\nAct, applications for review of the determination are to be made to\nthe Australian Competition Tribunal before the end of 14 calendar\ndays after this statement of reasons was included on the ACCC\u2019s\nAcquisitions Register. To confirm whether there has been any\napplication for review, please contact the Australian Competition\nTribunal."
+          }
+        ],
+        "url_gh": "/mergers/MN-65045/Too Lost - Xelon Entertainment (MN-65045) - Phase 1 determination - 2 December 2026_0.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Phase 1"
       }
     ],
     "is_waiver": false
@@ -51294,6 +51408,108 @@
     "is_waiver": true
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/sawicki-%E2%80%93-motor-vehicle-dealership-business-skoda-deepal-and-foton-in-frankston-vic",
+    "merger_name": "Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic",
+    "status": "Assessment completed",
+    "merger_id": "WA-05060",
+    "effective_notification_datetime": "2026-11-04T12:00:00Z",
+    "original_notification_datetime": "2026-11-04T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-02T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-02T17:31:55+11:00",
+    "acquirers": [
+      {
+        "name": "Sawicki Group Pty Ltd",
+        "identifier_type": "ABN",
+        "identifier": "39 004 855 949"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Collmas (Vic) Pty Ltd",
+        "identifier_type": "ABN",
+        "identifier": "27 676 024 230"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "FLEETARM PTY. LTD.",
+        "identifier_type": "ABN",
+        "identifier": "77 102 575 244"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "3911",
+        "name": "Car Retailing"
+      },
+      {
+        "code": "3913",
+        "name": "Trailer and Other Motor Vehicle Retailing"
+      },
+      {
+        "code": "3921",
+        "name": "Motor Vehicle Parts Retailing"
+      },
+      {
+        "code": "6419",
+        "name": "Other Auxiliary Finance and Investment Services"
+      },
+      {
+        "code": "9412",
+        "name": "Automotive Body, Paint and Interior Repair"
+      },
+      {
+        "code": "9419",
+        "name": "Other Automotive Repair and Maintenance"
+      }
+    ],
+    "merger_description": "Sawicki Group Pty Ltd (**Sawicki**) proposes to acquire assets from Collmas (Vic) Pty Ltd, which comprise of its motor vehicle dealership business (the **Target Business**), pursuant to an Agreement for the Sale of Assets.\n\nThe Target Business comprises the assets used in the vendor's motor vehicle dealership business operated at 24 Overton Rd, Frankston, Victoria, including: Skoda, Deepal and Foton new vehicles, used vehicles, demonstration vehicles, loan and service vehicles, RDA vehicles (i.e. new vehicles in stock which have been registered and/or reported as sold to the Manufacturer but for which there is no enforceable purchase contract with a customer and are not merely awaiting delivery), parts, manufacturer-specific special tooling, work-in-progress contracts relating to vehicle modification, maintenance, repair or reinstatement and customer contracts for vehicles sold but awaiting delivery.\n\nSawicki is an automotive dealership group trading as Bay City Auto Group. It sells new and used vehicles from its dealerships in Frankston, Victoria, including the following brands: Nissan, MG, Mitsubishi, Kia, Suzuki, KGM SsangYong, Renault, Isuzu UTE, GMSV, Lepas, Forthing, and Mornington, Victoria, specifically Nissan.\n\nA related entity of Sawicki, Fleetarm Pty Ltd, owns and operates Brighton Auto Group, which sells new and used vehicles from its dealerships in Brighton East, Victoria, including the following brands: Nissan, Suzuki, GWM, Renault, RAM, LDV, Alpine and Murrumbeena, Victoria, specifically GWM.\n\nThe Target Business sells Skoda, Deepal and Foton new and used vehicles.\n\nBoth Sawicki and the Target Business also supply related goods and services, including motor vehicle service, parts and finance for motor vehicles.",
+    "events": [
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Sawicki%20%E2%80%93%20motor%20vehicle%20dealership%20business%20%28Skoda%2C%20Deepal%20and%20Foton%29%20in%20Frankston%2C%20Vic%20-%20Notification%20waiver%20determination%20-%202%20December%202026.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Acquisition",
+            "details": "Sawicki Group Pty Ltd (Sawicki) applied for a notification waiver in\nrespect of its proposed acquisition of assets from Collmas (Vic) Pty\nLtd, which comprise of its motor vehicle dealership business (the\nTarget Business), including new Skoda, Deepal and Foton vehicles,\nused vehicles, demonstration vehicles, loan and service vehicles,\nRDA vehicles (i.e. new vehicles in stock which have been registered\nand/or reported as sold to the manufacturer but for which there is no\nenforceable purchase contract with a customer and are not merely\nawaiting delivery), parts, manufacturer-specific special tooling,\nwork-in-progress contracts relating to vehicle modification,\nmaintenance, repair or reinstatement and customer contracts for\nvehicles sold but awaiting delivery, as described in the transaction\ndocuments provided as part of the application (the Acquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABV(1)(a) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition is not required to be\nnotified."
+          },
+          {
+            "item": "Date of determination",
+            "details": "2 December 2026"
+          },
+          {
+            "item": "Parties to the\nAcquisition",
+            "details": "The acquirer, Sawicki, is an automotive dealership group trading as\nBay City Auto Group. It sells new and used vehicles from its\ndealerships in Frankston, Vic (including Nissan, MG, Mitsubishi, Kia,\nSuzuki, KGM SsangYong, Renault, Isuzu UTE, GMSV, Lepas, Forthing)\nand Mornington, Vic (Nissan). Sawicki intends to transfer the assets\nacquired as part of the Acquisition to its Mornington site. The effect\nwould be that Sawicki\u2019s site at 109 Mornington-Tyabb Rd,\nMornington, which currently only sells new Nissan vehicles, would\nsell Skoda, Deepal and Foton vehicles.\nA related entity of Sawicki, Fleetarm Pty Ltd, owns and operates\nBrighton Auto Group, which sells new and used vehicles from its\ndealerships in Brighton East, Vic (including Nissan, Suzuki, GWM,\nRenault, RAM, LDV, Alpine) and Murrumbeena, Vic (GWM).\nThe Target Business supplies Skoda, Deepal and Foton new and\nused vehicles (trading as Peninsula \u0160KODA, Peninsula Deepal and\nPeninsula Foton).\nBoth Sawicki and the Target Business also supply spare parts, car\nservicing and repair services."
+          },
+          {
+            "item": "Explanation for\ndetermination",
+            "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\ncertain publicly available information, and had regard to the factors\nin section 51ABV(2)(b) of the Competition and Consumer Act 2010\n(Cth) (the Act).\nBased on the information currently before it, the ACCC considers that\nthe Acquisition is unlikely to give rise to any material lessening of\ncompetition given:\na. there is a small overlap between the parties in the supply of\nnew and used motor vehicles in the Frankston region\nb. there are alternative new and used motor vehicle dealerships\nin the Frankston region.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+          }
+        ],
+        "url_gh": "/mergers/WA-05060/Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic - Notification waiver determination - 2 December 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-11-04T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ctrlcyber-razilio",
     "merger_name": "ctrl:cyber - Razilio",
     "status": "Assessment completed",
@@ -60184,6 +60400,122 @@
           }
         ],
         "url_gh": "/mergers/WA-20063/Australian Venue Co - Assets of Grand Terminus Hotel Bairnsdale VIC - Notification waiver determination - 27 November 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-11-16T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/seidler-equity-%E2%80%93-sunlover",
+    "merger_name": "Seidler Equity \u2013 Sunlover",
+    "status": "Assessment completed",
+    "merger_id": "WA-20064",
+    "effective_notification_datetime": "2026-11-16T12:00:00Z",
+    "original_notification_datetime": "2026-11-16T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-02T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-02T17:29:22+11:00",
+    "acquirers": [
+      {
+        "name": "Seidler Equity Partners",
+        "identifier_type": null,
+        "identifier": ""
+      },
+      {
+        "name": "SINGER BIDCO PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "49 703 275 638"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Sunlover Enterprises Pty Ltd",
+        "identifier_type": null,
+        "identifier": ""
+      },
+      {
+        "name": "Oasis Trademarks Pty Ltd",
+        "identifier_type": null,
+        "identifier": ""
+      },
+      {
+        "name": "SUNLOVER HOLDINGS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "38 613 363 974"
+      },
+      {
+        "name": "SUNLOVER HEATING PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "95 128 491 734"
+      },
+      {
+        "name": "SUNLOVER HEATING PARTNERSHIP",
+        "identifier_type": "ABN",
+        "identifier": "87 858 371 003"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Seidler Equity Australia III, LP",
+        "identifier_type": "ABN",
+        "identifier": "77 469 278 013"
+      },
+      {
+        "name": "Omnibus GP, LLC",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "3494",
+        "name": "Other Electrical and Electronic Goods Wholesaling"
+      },
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      }
+    ],
+    "merger_description": "Seidler Equity Partners (**Seidler Equity**), through a newly incorporated vehicle Singer BidCo Pty Ltd, proposes to acquire all of the issued share capital of Sunlover Holdings Pty Ltd, Sunlover Heating Pty Ltd, and its subsidiaries including Sunlover Enterprises Pty Ltd and Oasis Trademarks Pty Ltd (together, **Sunlover**) (the **Acquisition**).\n\nSinger BidCo Pty Ltd, immediately prior to completion of the transaction, will be indirectly wholly owned by Seidler Equity Australia III, L.P. (**Seidler Fund III**).\n\nSeidler Fund III is a private equity fund advised and/or managed by affiliates of Seidler Equity Partners (**Seidler Equity**).\n\nSeidler Equity is a private investment firm specialising in providing long-term equity capital to family-owned businesses across Australia with a presence in the United States. Within Australia, Seidler Equity holds interests in various other industries, including consumer products, professional services, and business services.\n\nSunlover operates in the swimming pool equipment and distribution sector, with a particular focus on heat pumps and related pool equipment supplied to the Australian pool construction and retail channels.\n\nThe Acquisition will be implemented through two Share Purchase Deeds, one for the shares in Sunlover Holdings Pty Ltd and one for the shares in Sunlover Heating Pty Ltd, with completion under both deeds to occur simultaneously.",
+    "events": [
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Seidler%20Equity%20-%20Sunlover%20%28WA-20064%29%20-%20Notification%20waiver%20determination%20-%202%20December%202026.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Acquisition",
+            "details": "Singer BidCo Pty Ltd, an entity controlled by Seidler Equity Partners\n(Seidler Equity), applied for a notification waiver in respect of its\nproposed acquisition of all the issued share capital in Sunlover\nHoldings Pty Ltd and Sunlover Heating Pty Ltd, and its subsidiaries\nincluding Sunlover Enterprises Pty Ltd and Oasis Trademarks Pty Ltd\n(together, Sunlover), as described in the transaction documents\nprovided as part of the application (the Acquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABV(1)(a) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition is not required to be\nnotified."
+          },
+          {
+            "item": "Date of determination",
+            "details": "2 December 2026"
+          },
+          {
+            "item": "Parties to the\nAcquisition",
+            "details": "Singer BidCo Pty Ltd is a newly incorporated vehicle which,\nimmediately prior to completion of the Acquisition, will be indirectly\nwholly owned by Seidler Equity Australia III, L.P. (Seidler Fund III).\nSeidler Fund III is a private equity fund advised and/or managed by\naffiliates of Seidler Equity. Seidler Equity is a private investment firm\nspecialising in providing long-term equity capital to family-owned\nbusinesses across Australia with a presence in the United States.\nWithin Australia, Seidler Equity holds interests in various other\nindustries, including consumer products, professional services, and\nbusiness services.\nThe target, Sunlover, operates in the swimming pool equipment and\ndistribution sector, with a particular focus on heat pumps and related\npool equipment supplied to the Australian pool construction and\nretail channels."
+          },
+          {
+            "item": "Explanation for\ndetermination",
+            "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information provided in the application, the ACCC\nconsiders that the Acquisition is unlikely to give rise to any material\nlessening of competition given:\na. there is no horizontal overlap between Seidler Equity (or its\nconnected entities) and Sunlover in Australia\nb. there is a low risk of foreclosure or other concerning vertical\neffects resulting from exclusionary conduct post-acquisition.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+          }
+        ],
+        "url_gh": "/mergers/WA-20064/Seidler Equity - Sunlover (WA-20064) - Notification waiver determination - 2 December 2026.pdf",
         "status": "live",
         "is_determination_event": true,
         "phase": "Waiver"
@@ -88409,6 +88741,121 @@
       },
       {
         "date": "2026-10-27T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/herron-todd-white-apv-valuers-and-asset-management",
+    "merger_name": "Herron Todd White - APV Valuers and Asset Management",
+    "status": "Assessment completed",
+    "merger_id": "WA-70052",
+    "effective_notification_datetime": "2026-11-05T12:00:00Z",
+    "original_notification_datetime": "2026-11-05T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-02T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-02T17:30:28+11:00",
+    "acquirers": [
+      {
+        "name": "HERRON TODD WHITE (BIDCO) PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "74 665 809 665"
+      }
+    ],
+    "targets": [
+      {
+        "name": "APV SOLUTIONS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "35 667 319 271"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "HERRON TODD WHITE (HOLDINGS) PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "99 665 808 962"
+      },
+      {
+        "name": "QPE NO. 7 MANAGEMENT PTY LIMITED",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "6221",
+        "name": "Banking"
+      },
+      {
+        "code": "6712",
+        "name": "Non-Residential Property Operators"
+      },
+      {
+        "code": "6720",
+        "name": "Real Estate Services"
+      },
+      {
+        "code": "7530",
+        "name": "Local Government Administration"
+      },
+      {
+        "code": "8023",
+        "name": "Combined Primary and Secondary Education"
+      },
+      {
+        "code": "8790",
+        "name": "Other Social Assistance Services"
+      },
+      {
+        "code": "9540",
+        "name": "Religious Services"
+      },
+      {
+        "code": "9559",
+        "name": "Other Interest Group Services n.e.c."
+      }
+    ],
+    "merger_description": "Herron Todd White (Bidco) Pty Ltd (**HTW Bidco**) proposes to acquire 100% of the shares in APV Solutions Pty Ltd (**APV**) (the **Acquisition**).\n\nAs part of the Acquisition, certain shareholders of APV will be issued shares in the ultimate parent company of HTW Bidco \u2013 Herron Todd White (Holdings) Pty Ltd (**HTW Holdings**).\n\nHTW Holdings and its direct and indirect subsidiaries (collectively, **HTW**) provide property valuation and related property advisory services throughout Australia. HTW\u2019s core service offering comprises residential, commercial and agribusiness property valuation services, supplied principally to Australian authorised deposit-taking institutions such as the major banks and other financial institutions, as well as to government agencies, property developers, legal practitioners and private clients. HTW is majority-owned by funds managed by QPE No. 7 Management Pty Ltd, an entity within the Quadrant Private Equity (**QPE**) group.\n\nAPV is a Brisbane-based specialist valuation and asset management firm that primarily provides financial reporting and insurance valuation services for public sector and not-for-profit organisations. Its valuation services encompass a broad range of tangible assets, including land, buildings, infrastructure, plant and equipment, and open space assets (such as parks, public facilities, swimming pools and sporting facilities). APV also supplies broader asset management and consulting services such as valuation methodology reviews, audit advice and depreciation reviews.",
+    "events": [
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Herron%20Todd%20White%20-%20APV%20Valuers%20and%20Asset%20Management%20%28WA-70052%29%20-%20Notification%20waiver%20determination%20-%202%20December%202026.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Acquisition",
+            "details": "Herron Todd White (Bidco) Pty Ltd (HTW Bidco) applied for a\nnotification waiver in respect of its proposed acquisition of 100% of\nthe share capital in APV Solutions Pty Ltd (APV), as described in the\ntransaction documents provided as part of the application (the\nAcquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABV(1)(a) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition is not required to be\nnotified."
+          },
+          {
+            "item": "Date of determination",
+            "details": "2 December 2026"
+          },
+          {
+            "item": "Parties to the\nAcquisition",
+            "details": "The acquirer, HTW Bidco, is wholly owned by Herron Todd White\n(Holdings) Pty Ltd (HTW Holdings). HTW Holdings and its direct and\nindirect subsidiaries (collectively, HTW) provide property valuation\nand related property advisory services throughout Australia. HTW\u2019s\ncore service offering comprises residential, commercial and\nagribusiness property valuation services, supplied principally to\nAustralian authorised deposit-taking institutions such as the major\nbanks and other financial institutions, as well as to government\nagencies, property developers, legal practitioners and private clients.\nHTW is majority-owned by funds managed by QPE No. 7\nManagement Pty Ltd, an entity within the Quadrant Private Equity\n(QPE) group.\nAPV is a Brisbane-based specialist valuation and asset management\nfirm that primarily provides financial reporting and insurance\nvaluation services for public sector and not-for-profit organisations.\nIts valuation services encompass a broad range of tangible assets,\nincluding land, buildings, infrastructure, plant and equipment, and\nopen space assets (such as parks, public facilities, swimming pools\nand sporting facilities). APV also supplies broader asset\nmanagement and consulting services such as valuation\nmethodology reviews, audit advice and depreciation reviews."
+          },
+          {
+            "item": "Explanation for\ndetermination",
+            "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information provided in the application, the ACCC\nconsiders that the Acquisition is unlikely to give rise to any material\nlessening of competition given:\na. there is limited horizontal overlap between HTW and APV in\nthe supply of property valuation and advisory services in\n\u2022 Australia, with the parties focussing on different customers\nand services\nb. there are alternative suppliers of both property valuation and\nadvisory services (including mass valuation services and\nfinancial reporting valuation services) in Australia.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+          }
+        ],
+        "url_gh": "/mergers/WA-70052/Herron Todd White - APV Valuers and Asset Management (WA-70052) - Notification waiver determination - 2 December 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-11-05T12:00:00Z",
         "title": "Merger notified to ACCC",
         "display_title": "Merger notified to ACCC"
       }

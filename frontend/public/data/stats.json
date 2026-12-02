@@ -1,14 +1,14 @@
 {
-  "total_mergers": 349,
-  "total_waivers": 585,
+  "total_mergers": 350,
+  "total_waivers": 588,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 308,
+    "Assessment completed": 309,
     "Under assessment": 36,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 300,
+    "Approved": 301,
     "Referred to phase 2": 10,
     "Approved with conditions": 4
   },
@@ -19,49 +19,49 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 557,
+    "Approved": 560,
     "Not approved": 28
   },
   "clearance_rate": {
-    "cleared": 306,
+    "cleared": 307,
     "not_cleared": 2,
-    "total": 308,
+    "total": 309,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.273885350318473,
-    "median_days": 26.0,
-    "average_business_days": 20.022292993630572,
-    "median_business_days": 18.0,
+    "average_days": 29.247619047619047,
+    "median_days": 26,
+    "average_business_days": 20.006349206349206,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
-        "count": 63,
-        "percentage": 20.1
+        "count": 64,
+        "percentage": 20.3
       },
       "day20": {
-        "count": 227,
-        "percentage": 72.3
+        "count": 228,
+        "percentage": 72.4
       },
       "day30": {
-        "count": 294,
-        "percentage": 93.6
+        "count": 295,
+        "percentage": 93.7
       }
     }
   },
   "waiver_duration": {
-    "average_days": 21.04957264957265,
-    "median_days": 21,
-    "average_business_days": 14.475213675213675,
-    "median_business_days": 15
+    "average_days": 21.062925170068027,
+    "median_days": 21.0,
+    "average_business_days": 14.488095238095237,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 251
+      "count": 253
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 116
+      "count": 118
     },
     {
       "name": "Computer System Design and Related Services",
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 67
+      "count": 68
     },
     {
       "name": "Pubs, Taverns and Bars",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-05066",
+      "merger_name": "HIBV and F7 \u2013 Greenstone",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T16:40:38+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-15062",
       "merger_name": "ARA Group \u2013 Optic Security Group",
@@ -206,19 +216,53 @@
       "page_modified_datetime": "2026-11-25T17:12:15+11:00",
       "is_waiver": false,
       "is_refiled": false
-    },
-    {
-      "merger_id": "MN-75068",
-      "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-24T12:00:00Z",
-      "page_modified_datetime": "2026-11-25T16:42:34+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "WA-05060",
+      "merger_name": "Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic",
+      "determination": "Approved",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T17:31:55+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-70052",
+      "merger_name": "Herron Todd White - APV Valuers and Asset Management",
+      "determination": "Approved",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T17:30:28+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-20064",
+      "merger_name": "Seidler Equity \u2013 Sunlover",
+      "determination": "Approved",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T17:29:22+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-65045",
+      "merger_name": "Too Lost \u2013 Xelon Entertainment",
+      "determination": "Approved",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T13:17:12+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
     {
       "merger_id": "MN-20040",
       "merger_name": "Tabcorp - BetMakers",
@@ -301,50 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T17:32:27+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-55046",
-      "merger_name": "USCO \u2013 ITM",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T16:21:14+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-45041",
-      "merger_name": "Lactalis \u2013 Saputo Dairy UK",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T15:37:25+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-75058",
-      "merger_name": "Kinetic - Tassielink",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T11:18:24+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-20059",
-      "merger_name": "EQT Fund Management \u2013 Cleanaway",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T20:06:14+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

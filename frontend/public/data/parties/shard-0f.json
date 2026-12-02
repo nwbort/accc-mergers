@@ -254,6 +254,42 @@
       },
       "waiver_duration": null
     },
+    "summit-bidco-i-pte-ltd": {
+      "id": "summit-bidco-i-pte-ltd",
+      "canonical_name": "Summit BidCo I Pte. Ltd",
+      "members": [
+        {
+          "name": "Summit BidCo I Pte. Ltd",
+          "identifier": "UEN  202633038Z",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-05066",
+            "merger_name": "HIBV and F7 \u2013 Greenstone",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "velocity-i-purchaser-inc": {
       "id": "velocity-i-purchaser-inc",
       "canonical_name": "Velocity I Purchaser, Inc.",
