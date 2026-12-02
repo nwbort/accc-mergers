@@ -1,10 +1,10 @@
 {
-  "total_mergers": 349,
+  "total_mergers": 350,
   "total_waivers": 585,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 309,
-    "Under assessment": 35,
+    "Under assessment": 36,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -57,11 +57,11 @@
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 251
+      "count": 252
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 116
+      "count": 117
     },
     {
       "name": "Computer System Design and Related Services",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-05066",
+      "merger_name": "HIBV and F7 \u2013 Greenstone",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T16:40:38+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-15062",
       "merger_name": "ARA Group \u2013 Optic Security Group",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-11-25T12:00:00Z",
       "page_modified_datetime": "2026-11-25T17:12:15+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-75068",
-      "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-24T12:00:00Z",
-      "page_modified_datetime": "2026-11-25T16:42:34+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
