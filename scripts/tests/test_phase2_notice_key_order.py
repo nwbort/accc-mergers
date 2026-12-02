@@ -3,9 +3,10 @@ and on every steady-state run after.
 
 The parse happens in the enrich phase (``extract_phase2_notice_data``) and the
 result is carried forward on later runs by ``_scrape_events``' URL-keyed cache
-(``_attach_document``). If the two paths leave the fields in different places
-in the event dict, the run after each parse rewrites ``mergers.json`` and the
-detail file with nothing but a key-order change: MN-01072's notice did this on
+(``_attach_document``), which rebuilds the event. If the rebuild leaves the
+fields somewhere other than where the parse put them, the run after each parse
+rewrites ``mergers.json`` and the detail file with nothing but a key-order
+change: MN-01072's notice did this on
 every re-upload (Determination DRAFT_6 in c2e0af2, flipped back in ecfb897;
 DRAFT_7 in 41c160c, flipped back in 2a2420b), each flip also bumping the CLI
 bundle version.
@@ -48,16 +49,21 @@ def _page(draft):
 </tbody></table></div>''', 'html.parser')
 
 
-def _run(previous_events, draft):
+def _run(previous_events, draft, new_field=False):
     """One pipeline run over the page as it stands with ``draft`` uploaded.
 
     Returns the event list as it would be written to (and re-read from)
     ``mergers.json``: the JSON round trip keeps key order, which is the point.
+
+    ``new_field`` stands in for the parser growing a field no other code
+    names yet: whenever the notice is parsed, it also gets one.
     """
     existing = {'merger_id': MERGER_ID, 'events': previous_events} if previous_events else None
     scraped = _scrape_events(_page(draft), MERGER_ID, existing)
     merged = _merge_events(scraped, existing, MERGER_ID, set())
-    extract_phase2_notice_data([{'merger_id': MERGER_ID, 'events': merged}])
+    parsed = extract_phase2_notice_data([{'merger_id': MERGER_ID, 'events': merged}])
+    if new_field and parsed:
+        _notice(merged)['phase2_notice_new_field'] = f'parsed from DRAFT_{draft}'
     return json.loads(json.dumps(merged))
 
 
@@ -108,13 +114,12 @@ def test_reupload_run_and_the_run_after_write_the_same_event(tmp_path, monkeypat
         assert json.dumps(_notice(parsed_run)) == json.dumps(_notice(next_run))
 
 
-def test_notice_fields_sit_before_url_gh_as_main_has_them(tmp_path, monkeypatch):
-    # The steady-state order already in data/processed/mergers.json, so the
-    # fix moves the parse run's order, not the carried-forward one.
+def test_an_event_stored_in_mains_order_keeps_it(tmp_path, monkeypatch):
+    # data/processed/mergers.json has the notice fields before url_gh (the
+    # order the cache used to rebuild them in), so landing this must not
+    # move them: no one-off churn of the stored data or the detail files.
     _setup(tmp_path, monkeypatch)
-
-    keys = list(_notice(_run(_run(None, 5), 6)))
-    assert keys == [
+    main_order = [
         'date', 'title', 'display_title', 'url',
         'determination_commission_division', 'determination_table_content',
         'phase2_notice_matters_to_investigate',
@@ -122,3 +127,23 @@ def test_notice_fields_sit_before_url_gh_as_main_has_them(tmp_path, monkeypatch)
         'phase2_notice_division_checked',
         'url_gh', 'status', 'previous_versions',
     ]
+    event = _notice(_run(_run(None, 5), 6))
+    stored = [dict({k: event[k] for k in main_order})]
+
+    assert list(_notice(_run(stored, 6))) == main_order
+
+
+def test_a_field_the_parser_adds_later_is_carried_and_stays_put(tmp_path, monkeypatch):
+    # Nothing names the field: the cache carries the phase2_notice_* family
+    # and the re-read keeps the stored order, so neither needs editing.
+    _setup(tmp_path, monkeypatch)
+
+    first_seen = _run(None, 5, new_field=True)
+    steady = _run(first_seen, 5, new_field=True)
+    reupload = _run(steady, 6, new_field=True)
+    after = _run(reupload, 6, new_field=True)
+
+    assert _notice(steady)['phase2_notice_new_field'] == 'parsed from DRAFT_5'
+    assert _notice(after)['phase2_notice_new_field'] == 'parsed from DRAFT_6'
+    for parsed_run, next_run in ((first_seen, steady), (reupload, after)):
+        assert json.dumps(_notice(parsed_run)) == json.dumps(_notice(next_run))

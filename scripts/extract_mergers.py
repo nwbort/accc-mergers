@@ -771,12 +771,13 @@ def _scrape_events(soup, merger_id, existing_merger_data=None):
                 }
             # 'phase2_notice_matters_to_investigate' is always written (even
             # as an empty list) once extract_phase2_notice_data has parsed
-            # this event, so use its presence as the cache signal.
+            # this event, so use its presence as the cache signal. Carry the
+            # whole phase2_notice_* family rather than a list of names, so a
+            # field the parser starts writing is carried without editing this.
             if 'phase2_notice_matters_to_investigate' in existing_event:
                 cached_phase2_notice_by_url[url] = {
-                    'matters_to_investigate': existing_event['phase2_notice_matters_to_investigate'],
-                    'commission_division': existing_event.get('phase2_notice_commission_division'),
-                    'division_checked': existing_event.get('phase2_notice_division_checked', False),
+                    k: v for k, v in existing_event.items()
+                    if k.startswith('phase2_notice_')
                 }
 
     scraped_events = []
@@ -873,12 +874,7 @@ def _attach_document(event, merger_id, url, cached_determination_by_url,
         if statement:
             event['determination_statement_of_reasons'] = statement
 
-    if url in cached_phase2_notice_by_url:
-        cached_notice = cached_phase2_notice_by_url[url]
-        event['phase2_notice_matters_to_investigate'] = cached_notice['matters_to_investigate']
-        event['phase2_notice_commission_division'] = cached_notice['commission_division']
-        if cached_notice['division_checked']:
-            event['phase2_notice_division_checked'] = True
+    event.update(cached_phase2_notice_by_url.get(url, {}))
 
     parsed_url = urlparse(url)
     original_filename = unquote(os.path.basename(parsed_url.path)).strip()
@@ -939,6 +935,24 @@ def _scrape_consultation_events(soup, merger_id, table_events,
         events.append(event)
 
     return events
+
+
+def _in_existing_key_order(updated_event, existing_event):
+    """``updated_event`` with its keys in ``existing_event``'s order.
+
+    Re-scraping a document the event already has rebuilds the event from
+    scratch, so any field another step wrote onto it (a parse result carried
+    forward by a cache, a flag carried over in _merge_events) lands wherever
+    the rebuild happens to put it, which need not be where that step put it on
+    the run that first wrote it. MN-01072's Phase 2 Notice moved on the run
+    after every re-upload that way, a commit with nothing but a key-order
+    change. Keys keep the order the stored event already has; any key new to
+    this run goes last. Key order carries no meaning, so this changes no
+    value, and it names no field, so a field added later is covered too.
+    """
+    ordered = {k: updated_event[k] for k in existing_event if k in updated_event}
+    ordered.update(updated_event)
+    return ordered
 
 
 def _merge_events(scraped_events, existing_merger_data, merger_id, frozen_events_mergers):
@@ -1004,7 +1018,7 @@ def _merge_events(scraped_events, existing_merger_data, merger_id, frozen_events
                     updated_event['is_determination_event'] = existing_event['is_determination_event']
                 if existing_event.get(document_versions.FIELD):
                     updated_event[document_versions.FIELD] = existing_event[document_versions.FIELD]
-                merged_events.append(updated_event)
+                merged_events.append(_in_existing_key_order(updated_event, existing_event))
                 existing_urls_processed.add(url)
             else:
                 # The document link is gone from the scraped page. The ACCC
@@ -2400,35 +2414,6 @@ def find_pending_phase2_notice_events(all_mergers_data):
     return pending
 
 
-_PHASE2_NOTICE_FIELDS = (
-    'phase2_notice_matters_to_investigate',
-    'phase2_notice_commission_division',
-    'phase2_notice_division_checked',
-)
-
-
-def _place_phase2_notice_fields(event):
-    """Move ``event``'s Phase 2 Notice fields to just before its ``url_gh``,
-    in place.
-
-    That is where ``_attach_document`` writes them when it carries a parse
-    forward from the URL cache on every later run. A freshly parsed event
-    (a new notice, or one re-uploaded under a new URL, which the URL-keyed
-    cache can't follow) would otherwise have them appended at the end, after
-    ``status`` and ``previous_versions``, and the next run would rewrite
-    ``mergers.json`` and the detail file with only that order changed.
-    """
-    if 'url_gh' not in event:
-        return
-    notice = {k: event.pop(k) for k in _PHASE2_NOTICE_FIELDS if k in event}
-    rest = list(event.items())
-    event.clear()
-    for key, value in rest:
-        if key == 'url_gh':
-            event.update(notice)
-        event[key] = value
-
-
 def extract_phase2_notice_data(all_mergers_data):
     """Parse pending Phase 2 Notice PDFs and attach their "matters the ACCC
     intends to investigate" boxes, and their decision-attribution sentence,
@@ -2464,7 +2449,6 @@ def extract_phase2_notice_data(all_mergers_data):
             event['phase2_notice_matters_to_investigate'] = data.get('matters_to_investigate', [])
             event['phase2_notice_commission_division'] = data.get('commission_division')
             event['phase2_notice_division_checked'] = True
-            _place_phase2_notice_fields(event)
             parsed_count += 1
         except Exception as e:
             print(f"Error parsing Phase 2 Notice PDF for {merger_id}: {e}", file=sys.stderr)
