@@ -2,7 +2,7 @@
   "phase1_duration": {
     "duration_histogram": {
       "15": {
-        "21": 36,
+        "21": 37,
         "22": 14,
         "23": 3,
         "24": 5,
@@ -140,17 +140,17 @@
     },
     "stats": {
       "average": 20.0,
-      "median": 18.0,
+      "median": 18,
       "min": 15,
       "max": 59,
-      "count": 314
+      "count": 315
     },
     "calendar_stats": {
-      "average": 29.3,
-      "median": 26.0,
+      "average": 29.2,
+      "median": 26,
       "min": 21,
       "max": 103,
-      "count": 314
+      "count": 315
     }
   },
   "waiver_duration": {
@@ -433,7 +433,7 @@
       32,
       41,
       37,
-      36
+      35
     ],
     "waivers": [
       0,
@@ -482,14 +482,14 @@
         "days": 30,
         "notifications_filed": 32,
         "notifications": {
-          "median": 19,
-          "average": 20.1,
+          "median": 18.5,
+          "average": 20.0,
           "p90": 25,
           "min": 15,
           "max": 44,
-          "count": 39,
+          "count": 40,
           "duration_histogram": {
-            "15": 5,
+            "15": 6,
             "16": 4,
             "17": 5,
             "18": 5,
@@ -502,7 +502,7 @@
             "39": 1,
             "44": 1
           },
-          "median_delta": 1.0
+          "median_delta": 0.5
         },
         "waivers": {
           "median": 17,
@@ -534,21 +534,21 @@
         },
         "phase_1_speed": {
           "day15": {
-            "count": 5,
-            "percentage": 12.8
+            "count": 6,
+            "percentage": 15.0
           },
           "day20": {
-            "count": 27,
-            "percentage": 69.2
+            "count": 28,
+            "percentage": 70.0
           },
           "day30": {
-            "count": 36,
-            "percentage": 92.3
+            "count": 37,
+            "percentage": 92.5
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 38,
+            "Approved": 39,
             "Referred to phase 2": 1
           },
           "phase_2": {
@@ -564,14 +564,14 @@
         "days": 90,
         "notifications_filed": 104,
         "notifications": {
-          "median": 18,
+          "median": 18.0,
           "average": 19.9,
           "p90": 25,
           "min": 15,
           "max": 49,
-          "count": 105,
+          "count": 106,
           "duration_histogram": {
-            "15": 19,
+            "15": 20,
             "16": 10,
             "17": 12,
             "18": 14,
@@ -629,21 +629,21 @@
         },
         "phase_1_speed": {
           "day15": {
-            "count": 19,
-            "percentage": 18.1
+            "count": 20,
+            "percentage": 18.9
           },
           "day20": {
-            "count": 73,
-            "percentage": 69.5
+            "count": 74,
+            "percentage": 69.8
           },
           "day30": {
-            "count": 99,
+            "count": 100,
             "percentage": 94.3
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 104,
+            "Approved": 105,
             "Referred to phase 2": 1
           },
           "phase_2": {
@@ -659,12 +659,12 @@
     ],
     "all_time": {
       "notifications": {
-        "median": 18.0,
+        "median": 18,
         "average": 20.0,
         "p90": 27,
         "min": 15,
         "max": 59,
-        "count": 314
+        "count": 315
       },
       "waivers": {
         "median": 15,
@@ -809,9 +809,9 @@
           "count": 36
         },
         {
-          "median": null,
-          "average": null,
-          "count": 4
+          "median": 18,
+          "average": 25.2,
+          "count": 5
         }
       ],
       "waivers": [
@@ -918,7 +918,7 @@
         32,
         41,
         37,
-        36
+        35
       ]
     }
   },
@@ -1088,21 +1088,21 @@
     {
       "code": "J",
       "name": "Information Media and Telecommunications",
-      "average_business_days": 18.6,
-      "median_business_days": 17,
-      "average_calendar_days": 28.1,
-      "median_calendar_days": 26,
-      "count": 33
+      "average_business_days": 18.5,
+      "median_business_days": 17.0,
+      "average_calendar_days": 27.9,
+      "median_calendar_days": 25.5,
+      "count": 34
     }
   ],
   "by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 204,
+      "count": 205,
       "outcome_mix": {
-        "Approved": 204
+        "Approved": 205
       },
-      "median_business_days": 17.0
+      "median_business_days": 17
     },
     {
       "division": "A division of the Commission (s19 direction)",
@@ -1115,9 +1115,9 @@
     },
     {
       "division": "Not yet determined",
-      "count": 33,
+      "count": 32,
       "outcome_mix": {
-        "Unknown": 33
+        "Unknown": 32
       },
       "median_business_days": null
     },
@@ -1185,7 +1185,7 @@
   ],
   "deadline_utilisation": {
     "histogram": {
-      "15": 63,
+      "15": 64,
       "16": 47,
       "17": 36,
       "18": 35,
@@ -1209,9 +1209,9 @@
     },
     "stats": {
       "mean_used_bd": 18.3,
-      "median_used_bd": 17,
+      "median_used_bd": 17.0,
       "pct_decided_final_3_bd": 2.4,
-      "count": 291
+      "count": 292
     },
     "extended_count": 13
   },
@@ -1365,10 +1365,10 @@
     {
       "code": "J",
       "name": "Information Media and Telecommunications",
-      "approved": 33,
+      "approved": 34,
       "not_approved": 0,
       "referred": 0,
-      "in_progress": 1,
+      "in_progress": 0,
       "phase2_referral_rate": 0.0
     },
     {

@@ -3,12 +3,12 @@
   "total_waivers": 585,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 308,
-    "Under assessment": 36,
+    "Assessment completed": 309,
+    "Under assessment": 35,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 300,
+    "Approved": 301,
     "Referred to phase 2": 10,
     "Approved with conditions": 4
   },
@@ -23,28 +23,28 @@
     "Not approved": 28
   },
   "clearance_rate": {
-    "cleared": 306,
+    "cleared": 307,
     "not_cleared": 2,
-    "total": 308,
+    "total": 309,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.273885350318473,
-    "median_days": 26.0,
-    "average_business_days": 20.022292993630572,
-    "median_business_days": 18.0,
+    "average_days": 29.247619047619047,
+    "median_days": 26,
+    "average_business_days": 20.006349206349206,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
-        "count": 63,
-        "percentage": 20.1
+        "count": 64,
+        "percentage": 20.3
       },
       "day20": {
-        "count": 227,
-        "percentage": 72.3
+        "count": 228,
+        "percentage": 72.4
       },
       "day30": {
-        "count": 294,
-        "percentage": 93.6
+        "count": 295,
+        "percentage": 93.7
       }
     }
   },
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-65045",
+      "merger_name": "Too Lost \u2013 Xelon Entertainment",
+      "determination": "Approved",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T13:17:12+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-20040",
       "merger_name": "Tabcorp - BetMakers",
       "determination": "Referred to phase 2",
@@ -337,17 +348,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-20059",
-      "merger_name": "EQT Fund Management \u2013 Cleanaway",
-      "determination": "Approved",
-      "determination_date": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T20:06:14+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]
