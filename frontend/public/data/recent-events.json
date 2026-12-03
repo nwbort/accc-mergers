@@ -1,6 +1,34 @@
 {
   "events": [
     {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "MN-15046",
+      "merger_name": "Boston Scientific Corporation - Penumbra",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "remedy_offer",
+      "title": "Remedy offer - Boston Scientific - Penumbra - 3 December 2026",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "MN-15046",
+      "merger_name": "Boston Scientific Corporation - Penumbra",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "remedy_offer",
+      "title": "Phase 1 consultation - Acquisition and Remedy Offer",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "MN-15046",
+      "merger_name": "Boston Scientific Corporation - Penumbra",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-15046/BSC-Penumbra - 3rd party questionnaire - 3 Dec 26.pdf"
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-12-03T12:00:00Z",
@@ -48,6 +76,46 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-90047/Salesforce - Cresta - Third party questionnaire.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "WA-20062",
+      "merger_name": "Stealth Group Holdings - Pacific Optics",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-20062/Stealth Group Holdings - Pacific Optics (WA-20062) - Notification waiver determination - 3 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "WA-25068",
+      "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-25068/Merchant Wealth Partners - minority investment in Smith Coffey (WA-25068) - Notification waiver determination - 3 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "WA-55053",
+      "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-55053/Merchant Wealth Partners - minority investment in Esencia Wealth (WA-55053) - Notification waiver determination - 3 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "WA-60067",
+      "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-60067/Bastion \u2013 HOERBIGER Safety Business Unit (WA-60067) - Notification waiver determination - 3 December 2026.pdf"
     },
     {
       "type": "reasons",
@@ -1234,6 +1302,6 @@
       "url_gh": "/mergers/WA-95050/MA Financial (Redcape Fund) - Hotel Canobolas (WA-95050) - Notification waiver determination - 18 November 2026.pdf"
     }
   ],
-  "count": 126,
+  "count": 133,
   "days_back": 14
 }

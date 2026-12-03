@@ -1,10 +1,10 @@
 {
-  "total_mergers": 353,
-  "total_waivers": 588,
+  "total_mergers": 354,
+  "total_waivers": 592,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 310,
-    "Under assessment": 38,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 560,
+    "Approved": 564,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.062925170068027,
+    "average_days": 21.033783783783782,
     "median_days": 21.0,
-    "average_business_days": 14.488095238095237,
+    "average_business_days": 14.474662162162161,
     "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 255
+      "count": 259
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 118
+      "count": 120
     },
     {
       "name": "Computer System Design and Related Services",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-15046",
+      "merger_name": "Boston Scientific Corporation - Penumbra",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:47:39+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-90047",
       "merger_name": "Salesforce \u2013 Cresta",
@@ -206,19 +216,53 @@
       "page_modified_datetime": "2026-11-30T10:02:52+11:00",
       "is_waiver": false,
       "is_refiled": true
-    },
-    {
-      "merger_id": "MN-40054",
-      "merger_name": "Herron Todd White - Valuation Services (Qld)",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-26T12:00:00Z",
-      "page_modified_datetime": "2026-11-27T21:19:04+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "WA-20062",
+      "merger_name": "Stealth Group Holdings - Pacific Optics",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T18:12:17+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-25068",
+      "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T18:00:56+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-60067",
+      "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:58:53+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-55053",
+      "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:25:50+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
     {
       "merger_id": "MN-25056",
       "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
@@ -301,50 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T18:20:28+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-40059",
-      "merger_name": "PAI Partners \u2013 Elemis",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T18:12:38+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-35059",
-      "merger_name": "Monash University - Hudson Institute of Medical Research",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T17:54:59+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-75074",
-      "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T17:40:47+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-40058",
-      "merger_name": "Blackbird Ventures - Halter",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T17:37:55+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
