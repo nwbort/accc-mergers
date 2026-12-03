@@ -30283,6 +30283,71 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/eli-lilly-and-company-calytrix-bio-inc",
+    "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+    "status": "Under assessment",
+    "merger_id": "MN-60068",
+    "effective_notification_datetime": "2026-12-02T12:00:00Z",
+    "original_notification_datetime": "2026-12-02T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-02T12:00:00Z",
+    "page_modified_datetime": "2026-12-03T12:32:36+11:00",
+    "consultation_response_due_date": "2026-12-10T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "Eli Lilly and Company",
+        "identifier_type": null,
+        "identifier": "350470950 (IRS Employer Identification Number)"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Calytrix Bio, Inc.",
+        "identifier_type": null,
+        "identifier": "334254169 (IRS Employer Identification Number)"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Caliber Acquisition Corporation",
+        "identifier_type": null,
+        "identifier": "Division of Corporations of the State of Delaware, US file number 10836734"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "1841",
+        "name": "Human Pharmaceutical and Medicinal Product Manufacturing"
+      },
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      },
+      {
+        "code": "6910",
+        "name": "Scientific Research Services"
+      }
+    ],
+    "merger_description": "Eli Lilly and Company (**Eli Lilly**) proposes to acquire 100% of the issued shares in Calytrix Bio, Inc. (**Calytrix Bio**) (the **Acquisition**).\n\nEli Lilly is a US-based pharmaceutical company which discovers, develops, manufactures and markets pharmaceutical products for various therapeutic areas, including diabetes, oncology, immunology and neuroscience. Eli Lilly is headquartered in Indianapolis, the United States and is publicly listed on the New York Stock Exchange. Eli Lilly also has an Australian subsidiary that registers and markets pharmaceutical products in Australia.\n\nCalytrix Bio is a US-based pre-clinical biotechnology company focused on developing antibody-based therapies targeting mutant calreticulin (or 'CALR') for the treatment of myeloproliferative neoplasms (**MPNs**), including essential thrombocythemia (known as 'ET') and myelofibrosis (known as 'MF'). MPNs are a group of blood cancers in which the bone marrow cells grow and reproduce abnormally.\n\nBoth Eli Lilly and Calytrix Bio are active in the development of potential therapies for the treatment of MPNs. Eli Lilly\u2019s AJ1-11095 is in Phase 1 clinical trials, and Calytrix Bio\u2019s treatments are in the pre-clinical stage of development.",
+    "events": [
+      {
+        "date": "2026-12-03T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/MN-60068%20-%20Eli%20Lilly-Calytrix%20Bio%20-%20Questionnaire_0.docx",
+        "url_gh": "/mergers/MN-60068/MN-60068 - Eli Lilly-Calytrix Bio - Questionnaire_0.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-02T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/insurance-australia-group-%E2%80%93-rac-insurance",
     "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
     "status": "Under assessment",

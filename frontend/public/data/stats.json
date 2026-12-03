@@ -1,10 +1,10 @@
 {
-  "total_mergers": 351,
+  "total_mergers": 352,
   "total_waivers": 588,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 309,
-    "Under assessment": 37,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -57,7 +57,7 @@
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 254
+      "count": 255
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-60068",
+      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T12:32:36+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-25063",
       "merger_name": "The Rise Fund IV Acacia, LP / AlayaCare Inc",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-11-26T12:00:00Z",
       "page_modified_datetime": "2026-11-26T16:48:43+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-55045",
-      "merger_name": "Coles \u2013 supermarket site in Salisbury South, SA",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-26T12:00:00Z",
-      "page_modified_datetime": "2026-11-26T14:52:43+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

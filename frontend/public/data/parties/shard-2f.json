@@ -86,6 +86,42 @@
         "completed_count": 1
       }
     },
+    "calytrix-bio-inc": {
+      "id": "calytrix-bio-inc",
+      "canonical_name": "Calytrix Bio, Inc.",
+      "members": [
+        {
+          "name": "Calytrix Bio, Inc.",
+          "identifier": "334254169 (IRS Employer Identification Number)",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-60068",
+            "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-02T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "connecting-families-centred-care-pty-ltd": {
       "id": "connecting-families-centred-care-pty-ltd",
       "canonical_name": "Connecting Families Centred Care Pty Ltd",

@@ -11,6 +11,16 @@
       "url_gh": "/mergers/MN-25063/TPG - AlayaCare - Third-Party Questionnaire.pdf"
     },
     {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "MN-60068",
+      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-60068/MN-60068 - Eli Lilly-Calytrix Bio - Questionnaire_0.pdf"
+    },
+    {
       "type": "reasons",
       "title": "Saipem - Subsea7 - Statement of reasons",
       "date": "2026-12-02T12:00:00Z",
@@ -56,6 +66,15 @@
       "date": "2026-12-02T12:00:00Z",
       "merger_id": "MN-25063",
       "merger_name": "The Rise Fund IV Acacia, LP / AlayaCare Inc",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-02T12:00:00Z",
+      "merger_id": "MN-60068",
+      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false
     },
@@ -1186,6 +1205,6 @@
       "url_gh": "/mergers/WA-95050/MA Financial (Redcape Fund) - Hotel Canobolas (WA-95050) - Notification waiver determination - 18 November 2026.pdf"
     }
   ],
-  "count": 121,
+  "count": 123,
   "days_back": 14
 }
