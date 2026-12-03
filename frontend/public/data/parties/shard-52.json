@@ -329,6 +329,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "MN-60068",
+            "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-02T12:00:00Z",
+            "determination_date": null
+          },
+          {
             "merger_id": "MN-80042",
             "merger_name": "Eli Lilly \u2013 Merida Biosciences",
             "is_waiver": false,
@@ -404,11 +416,11 @@
         "target": [],
         "other": []
       },
-      "merger_count": 6,
-      "phase_1_count": 5,
+      "merger_count": 7,
+      "phase_1_count": 6,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": {
         "average_days": 22.8,
         "median_days": 22,
