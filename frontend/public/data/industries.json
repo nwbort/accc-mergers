@@ -372,6 +372,13 @@
       "waiver_count": 4
     },
     {
+      "code": "3339",
+      "name": "Other Hardware Goods Wholesaling",
+      "merger_count": 11,
+      "notification_count": 3,
+      "waiver_count": 8
+    },
+    {
       "code": "8539",
       "name": "Other Allied Health Services",
       "merger_count": 11,
@@ -391,6 +398,13 @@
       "merger_count": 11,
       "notification_count": 2,
       "waiver_count": 9
+    },
+    {
+      "code": "6961",
+      "name": "Corporate Head Office Management Services",
+      "merger_count": 10,
+      "notification_count": 4,
+      "waiver_count": 6
     },
     {
       "code": "3233",
@@ -414,11 +428,11 @@
       "waiver_count": 5
     },
     {
-      "code": "3339",
-      "name": "Other Hardware Goods Wholesaling",
+      "code": "4231",
+      "name": "Hardware and Building Supplies Retailing",
       "merger_count": 10,
-      "notification_count": 3,
-      "waiver_count": 7
+      "notification_count": 4,
+      "waiver_count": 6
     },
     {
       "code": "3491",
@@ -442,13 +456,6 @@
       "waiver_count": 5
     },
     {
-      "code": "6961",
-      "name": "Corporate Head Office Management Services",
-      "merger_count": 9,
-      "notification_count": 4,
-      "waiver_count": 5
-    },
-    {
       "code": "5809",
       "name": "Other Telecommunications Services",
       "merger_count": 9,
@@ -461,13 +468,6 @@
       "merger_count": 9,
       "notification_count": 6,
       "waiver_count": 3
-    },
-    {
-      "code": "4231",
-      "name": "Hardware and Building Supplies Retailing",
-      "merger_count": 9,
-      "notification_count": 4,
-      "waiver_count": 5
     },
     {
       "code": "5700",
@@ -757,6 +757,13 @@
       "waiver_count": 1
     },
     {
+      "code": "3493",
+      "name": "Telecommunication Goods Wholesaling",
+      "merger_count": 5,
+      "notification_count": 2,
+      "waiver_count": 3
+    },
+    {
       "code": "2221",
       "name": "Structural Steel Fabricating",
       "merger_count": 5,
@@ -967,6 +974,13 @@
       "waiver_count": 4
     },
     {
+      "code": "3332",
+      "name": "Plumbing Goods Wholesaling",
+      "merger_count": 5,
+      "notification_count": 0,
+      "waiver_count": 5
+    },
+    {
       "code": "5801",
       "name": "Wired Telecommunications Network Operation",
       "merger_count": 5,
@@ -1014,13 +1028,6 @@
       "merger_count": 4,
       "notification_count": 3,
       "waiver_count": 1
-    },
-    {
-      "code": "3493",
-      "name": "Telecommunication Goods Wholesaling",
-      "merger_count": 4,
-      "notification_count": 2,
-      "waiver_count": 2
     },
     {
       "code": "1919",
@@ -1203,13 +1210,6 @@
       "merger_count": 4,
       "notification_count": 1,
       "waiver_count": 3
-    },
-    {
-      "code": "3332",
-      "name": "Plumbing Goods Wholesaling",
-      "merger_count": 4,
-      "notification_count": 0,
-      "waiver_count": 4
     },
     {
       "code": "8102",
@@ -1863,6 +1863,20 @@
       "waiver_count": 2
     },
     {
+      "code": "3331",
+      "name": "Timber Wholesaling",
+      "merger_count": 2,
+      "notification_count": 0,
+      "waiver_count": 2
+    },
+    {
+      "code": "3800",
+      "name": "Commission-Based Wholesaling",
+      "merger_count": 2,
+      "notification_count": 0,
+      "waiver_count": 2
+    },
+    {
       "code": "2133",
       "name": "Copper, Silver, Lead and Zinc Smelting and Refining",
       "merger_count": 2,
@@ -2353,20 +2367,6 @@
       "waiver_count": 1
     },
     {
-      "code": "3800",
-      "name": "Commission-Based Wholesaling",
-      "merger_count": 1,
-      "notification_count": 0,
-      "waiver_count": 1
-    },
-    {
-      "code": "3331",
-      "name": "Timber Wholesaling",
-      "merger_count": 1,
-      "notification_count": 0,
-      "waiver_count": 1
-    },
-    {
       "code": "3312",
       "name": "Cereal Grain Wholesaling",
       "merger_count": 1,
@@ -2507,8 +2507,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 945,
+  "total_mergers": 946,
   "total_notifications": 354,
-  "total_waivers": 591,
+  "total_waivers": 592,
   "total_industries": 358
 }

@@ -1,6 +1,6 @@
 {
   "total_mergers": 354,
-  "total_waivers": 591,
+  "total_waivers": 592,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 310,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 563,
+    "Approved": 564,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.037225042301184,
-    "median_days": 21,
-    "average_business_days": 14.475465313028765,
-    "median_business_days": 15
+    "average_days": 21.033783783783782,
+    "median_days": 21.0,
+    "average_business_days": 14.474662162162161,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-20062",
+      "merger_name": "Stealth Group Holdings - Pacific Optics",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T18:12:17+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-25068",
       "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T18:20:28+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-40059",
-      "merger_name": "PAI Partners \u2013 Elemis",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T18:12:38+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
