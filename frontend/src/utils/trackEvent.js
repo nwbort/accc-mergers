@@ -30,6 +30,35 @@ export function trackIndustryEvent(code) {
   return `track_industry_${code}`;
 }
 
+// Australia Merged (/merged): the deck opened, moved past its first card,
+// reached its last. Counted once per visit to the page.
+export const MERGED_EVENTS = {
+  OPEN: 'merged_open',
+  START: 'merged_start',
+  COMPLETE: 'merged_complete',
+};
+
+// One quiz pick: `merged_answer_{question}_{option}`, e.g.
+// merged_answer_quiz-weekday_Friday. The option key is reduced to letters,
+// digits and hyphens, as the Worker's pattern takes them. Every pick is a
+// separate count, so nothing ties one reader's answers together.
+export function mergedAnswerEvent(questionId, optionKey) {
+  const option = String(optionKey).replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 64);
+  return `merged_answer_${questionId}_${option}`;
+}
+
+// A finished quiz's score: `merged_score_{n}_of_{total}`, e.g. merged_score_3_of_4.
+export function mergedScoreEvent(score, total) {
+  return `merged_score_${score}_of_${total}`;
+}
+
+// The closing card's share button, by how the reader shared:
+// merged_share_copy, merged_share_native (the phone's share sheet),
+// merged_share_linkedin, merged_share_bluesky, merged_share_email.
+export function mergedShareEvent(method) {
+  return `merged_share_${method}`;
+}
+
 // Fire-and-forget: must never throw or block the caller, since this is
 // incidental to whatever feature the user is actually using.
 export function pingFeatureEvent(type) {

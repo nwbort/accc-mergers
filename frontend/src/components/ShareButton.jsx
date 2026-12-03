@@ -45,8 +45,13 @@ const ITEM_CLASS =
  *   came for, so the press does it and the menu becomes the other options
  *   rather than a gate in front of the common one. The item still works, and
  *   still shows the copied state, which is where the confirmation comes from.
+ * @param {(method: string) => void} [onShare] Told how the reader shared,
+ *   once it has happened: 'copy' (once per opening, however many times the
+ *   item is pressed), 'native' (the share sheet completed, not dismissed),
+ *   or a menu target's id ('linkedin', 'bluesky', 'email'). For a page that
+ *   counts its shares; the button behaves the same without it.
  */
-function ShareButton({ path, title, onDark = false, label, className, copy, copyOnOpen = false }) {
+function ShareButton({ path, title, onDark = false, label, className, copy, copyOnOpen = false, onShare }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [position, setPosition] = useState(null);
@@ -112,6 +117,7 @@ function ShareButton({ path, title, onDark = false, label, className, copy, copy
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(copyItem.text);
+      if (!copied) onShare?.('copy');
       setCopied(true);
     } catch {
       // No clipboard access (insecure context, permission denied): select
@@ -138,6 +144,7 @@ function ShareButton({ path, title, onDark = false, label, className, copy, copy
         // the whole point of the card, and the URL is appended separately so
         // it isn't said twice.
         await navigator.share({ title, text: title, url });
+        onShare?.('native');
         return;
       } catch (err) {
         // The reader dismissed the sheet: that is an answer, not a failure.
@@ -211,7 +218,10 @@ function ShareButton({ path, title, onDark = false, label, className, copy, copy
                   key={id}
                   href={href}
                   className={ITEM_CLASS}
-                  onClick={() => close(false)}
+                  onClick={() => {
+                    onShare?.(id);
+                    close(false);
+                  }}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
                   <Icon className="w-4 h-4 text-gray-500" aria-hidden="true" />

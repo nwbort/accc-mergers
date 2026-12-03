@@ -13,9 +13,14 @@
  * in a new tab). One whose wording changes with the clock carries
  * `resolve(now)`, returning the props to show at `now` (merged over the
  * campaign's own) or null to hide it; PromoStack re-reads it every minute.
+ *
+ * A campaign that wants a look of its own names a `component` taking the same
+ * props as PromoCard (plus whatever else it carries); otherwise it is drawn
+ * as a PromoCard.
  */
 
 import { FaArrowRightArrowLeft } from 'react-icons/fa6';
+import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 
 // Waivers the ACCC declined that came back as formal notifications. Links to
 // the /refiled-notifications page (nav label "Refiled waivers").
@@ -27,6 +32,20 @@ export const REFILED_WAIVERS_PROMO = {
   description: 'See which waivers were re-filed as notifications, and how they fared',
 };
 
+// Australia Merged, the year in review. Seasonal, so it is a banner rather
+// than a navbar link (see navPages.js), and drawn as the deck's own cover
+// rather than as an ordinary banner.
+export const AUSTRALIA_MERGED_PROMO = {
+  campaign: 'australia-merged-2026',
+  to: '/merged',
+  component: AustraliaMergedPromo,
+  eyebrow: '2026 year in review',
+  title: 'Australia Merged',
+  description: 'Year one of mandatory review. How well do you know what happened?',
+  cta: 'Play the year in review',
+};
+
 export const DASHBOARD_PROMOS = [
+  AUSTRALIA_MERGED_PROMO,
   REFILED_WAIVERS_PROMO,
 ];

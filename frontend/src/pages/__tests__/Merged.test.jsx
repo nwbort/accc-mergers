@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
@@ -208,6 +208,35 @@ describe('Australia Merged', () => {
       .toBeInTheDocument();
   });
 
+  it('stacks the estimated undecided waivers on a month, shaded, and says so in the table', async () => {
+    const estimated = {
+      ...fixture,
+      cards: fixture.cards.map((card) =>
+        card.id === 'months'
+          ? {
+              ...card,
+              months: [
+                { month: 10, label: 'Oct', name: 'October', count: 116, estimated: 3, partial: false },
+                { month: 11, label: 'Nov', name: 'November', count: 60, estimated: 64, partial: true },
+              ],
+            }
+          : card,
+      ),
+    };
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok(estimated)));
+    renderMerged();
+    await screen.findByText('Australia Merged');
+
+    // Two shaded caps, one per month with an estimate; no label on the chart.
+    expect(document.querySelectorAll('[data-part="estimate"]')).toHaveLength(2);
+    const table = screen.getByRole('table', { name: /Matters filed per month/i });
+    expect(within(table).getByRole('row', {
+      name: /November 2026 60, plus about 64 waivers not yet decided \(month incomplete\)/,
+    })).toBeInTheDocument();
+    expect(within(table).getByRole('row', { name: /October 2026 116, plus about 3/ }))
+      .toBeInTheDocument();
+  });
+
   it('puts the week behind the busiest day, once it has been guessed', async () => {
     renderMerged();
     await screen.findByText('Australia Merged');
@@ -392,6 +421,124 @@ describe('Australia Merged', () => {
     // the green that means "cleared" everywhere else in the deck.
     expect(screen.getByRole('button', { name: 'Friday' }).className).toContain('bg-blue-900');
     expect(screen.getByRole('button', { name: 'Ampol' }).className).toContain('bg-emerald-700');
+  });
+
+  it('scores any of several right answers on a dead heat', async () => {
+    const tied = {
+      ...fixture,
+      cards: fixture.cards.map((card) =>
+        card.id === 'quiz-two'
+          ? {
+              ...card,
+              answers: ['coles', 'avc'],
+              body: ['**A dead heat: Coles Group and Australian Venue Co, 22 matters each.**'],
+            }
+          : card,
+      ),
+    };
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok(tied)));
+    renderMerged();
+    await screen.findByText('Australia Merged');
+
+    // Not the one `answer` names: the other leader scores just the same.
+    await userEvent.click(screen.getByRole('button', { name: 'Australian Venue Co' }));
+    expect(screen.getByText('Correct')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Australian Venue Co' }).className)
+      .toContain('bg-emerald-700');
+  });
+
+  // --- anonymous usage counts -------------------------------------------
+
+  const pinged = () =>
+    globalThis.fetch.mock.calls
+      .filter(([url]) => String(url).endsWith('/event'))
+      .map(([, init]) => JSON.parse(init.body).type);
+
+  it('counts the deck opening, once', async () => {
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    await waitFor(() => expect(pinged()).toContain('merged_open'));
+    expect(pinged().filter((t) => t === 'merged_open')).toHaveLength(1);
+  });
+
+  it('counts each pick by question and option, and the score once the quiz is done', async () => {
+    renderMerged();
+    await screen.findByText('Australia Merged');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Friday' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Coles' }));
+    expect(pinged()).toEqual(expect.arrayContaining([
+      'merged_answer_quiz-weekday_Friday',
+      'merged_answer_quiz-one_MN-2',
+    ]));
+    // Two of three answered: no score yet.
+    expect(pinged().some((t) => t.startsWith('merged_score_'))).toBe(false);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Coles Group' }));
+    expect(pinged()).toContain('merged_answer_quiz-two_coles');
+    expect(pinged().filter((t) => t.startsWith('merged_score_'))).toEqual(['merged_score_2_of_3']);
+  });
+
+  it('counts nothing for answers restored from an earlier visit', async () => {
+    localStorage.setItem(
+      'merged_quiz_answers',
+      JSON.stringify({ 'quiz-weekday': 'Friday', 'quiz-one': 'MN-1', 'quiz-two': 'coles' }),
+    );
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    await waitFor(() => expect(pinged()).toContain('merged_open'));
+    expect(pinged().some((t) => t.startsWith('merged_answer_') || t.startsWith('merged_score_')))
+      .toBe(false);
+  });
+
+  // --- the idle arrow ----------------------------------------------------
+
+  const idleHint = (index) =>
+    document.querySelectorAll('[data-card]')[index].querySelector('[data-idle-hint]')
+      ?.dataset.idleHint;
+
+  it('brings the arrow back under a card the reader has stayed on', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      renderMerged();
+      await screen.findByText('Australia Merged');
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+
+      // Not straight away: there is a card to read first.
+      expect(idleHint(1)).toBe('hidden');
+      await act(async () => vi.advanceTimersByTime(8000));
+      expect(idleHint(1)).toBe('shown');
+
+      // Moving on starts the wait again, and the card left behind lets go.
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+      expect(idleHint(1)).toBe('hidden');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('waits for an answer before nudging past a question', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      renderMerged();
+      await screen.findByText('Australia Merged');
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+      await user.click(screen.getByRole('button', { name: 'Next card' }));
+      // Card 3 is the weekday question.
+      await act(async () => vi.advanceTimersByTime(20000));
+      expect(idleHint(2)).toBe('hidden');
+
+      // Answering starts the clock: the reveal is something to read.
+      await user.click(screen.getByRole('button', { name: 'Friday' }));
+      expect(idleHint(2)).toBe('hidden');
+      await act(async () => vi.advanceTimersByTime(8000));
+      expect(idleHint(2)).toBe('shown');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('takes one answer per question and no more', async () => {

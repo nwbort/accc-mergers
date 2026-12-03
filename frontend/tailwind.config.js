@@ -164,12 +164,54 @@ export default {
         // /merged: a card's contents springing in as it lands.
         'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',
         'm3-pop': 'm3Pop 0.38s cubic-bezier(0.34, 1.45, 0.64, 1) both',
-        'm3-nudge': 'm3Nudge 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
+        'm3-nudge-up': 'm3NudgeUp 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
+        'm3-nudge-down': 'm3NudgeDown 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
+        // The Australia Merged banner's confetti, bobbing. Each piece sets its
+        // own duration and delay so they never move in step.
+        'm3-drift': 'm3Drift 9s ease-in-out infinite',
+        // /merged: a right answer's confetti, a wrong answer's shake, the
+        // score chip's bump and an outcome watermark's slow turn.
+        'm3-burst': 'm3Burst 0.9s cubic-bezier(0.2, 0, 0, 1) both',
+        'm3-wobble': 'm3Wobble 0.5s cubic-bezier(0.2, 0, 0, 1) both',
+        'm3-bump': 'm3Bump 0.45s cubic-bezier(0.34, 1.45, 0.64, 1) both',
+        'm3-turn': 'm3Turn 80s linear infinite',
       },
       keyframes: {
-        // The deck's "there is more below" nudge: a drift down and back, not
-        // a bounce, so it reads as direction rather than as an alert.
-        m3Nudge: {
+        m3Burst: {
+          '0%': { opacity: '0', transform: 'translate(0, 0) scale(0.3) rotate(0deg)' },
+          '15%': { opacity: '1' },
+          '70%': { opacity: '1' },
+          '100%': { opacity: '0', transform: 'translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot))' },
+        },
+        m3Wobble: {
+          '0%, 100%': { transform: 'rotate(0)' },
+          '20%': { transform: 'rotate(-14deg)' },
+          '40%': { transform: 'rotate(11deg)' },
+          '60%': { transform: 'rotate(-7deg)' },
+          '80%': { transform: 'rotate(4deg)' },
+        },
+        m3Bump: {
+          '0%': { transform: 'scale(1)' },
+          '40%': { transform: 'scale(1.22)' },
+          '100%': { transform: 'scale(1)' },
+        },
+        m3Turn: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
+        m3Drift: {
+          '0%, 100%': { transform: 'translate(0, 0)' },
+          '33%': { transform: 'translate(-4px, -7px)' },
+          '66%': { transform: 'translate(3px, 4px)' },
+        },
+        // The deck's start hint: a drift and back, not a bounce, so it reads
+        // as direction rather than as an alert. Up for a swipe on touch, down
+        // for a scroll or the down-arrow key on a desktop.
+        m3NudgeUp: {
+          '0%, 55%, 100%': { transform: 'translateY(0)' },
+          '28%': { transform: 'translateY(-7px)' },
+        },
+        m3NudgeDown: {
           '0%, 55%, 100%': { transform: 'translateY(0)' },
           '28%': { transform: 'translateY(7px)' },
         },

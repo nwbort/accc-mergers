@@ -2,14 +2,24 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { FaArrowDown, FaArrowLeft, FaArrowUp, FaRedo } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
+import ConfettiBurst from '../components/ConfettiBurst';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 import MergedCard, { DeckLink } from '../components/MergedCard';
+import { rightAnswers } from '../utils/quizAnswers';
 import SEO from '../components/SEO';
 import ShareButton from '../components/ShareButton';
+import { useEntrance } from '../hooks/useEntrance';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTracking } from '../context/TrackingContext';
 import { mergedFetch } from '../utils/pageData';
+import {
+  MERGED_EVENTS,
+  mergedAnswerEvent,
+  mergedScoreEvent,
+  mergedShareEvent,
+  pingFeatureEvent,
+} from '../utils/trackEvent';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 
 /**
@@ -185,10 +195,17 @@ function usableAnswers(stored, cards) {
 }
 
 function ScoreTile({ label, score, total, line }) {
+  // A perfect score pops its confetti once the tile is in view, not when the
+  // last answer lands fourteen cards up the page.
+  const [ref, entered] = useEntrance();
   if (!total) return null;
   return (
     <div className="mb-4">
-      <div className="inline-flex min-w-0 flex-col rounded-m3-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-5 py-3.5">
+      <div
+        ref={ref}
+        className="relative inline-flex min-w-0 flex-col rounded-m3-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-5 py-3.5"
+      >
+        {entered && score === total && <ConfettiBurst scale={1.8} />}
         <span className="text-xs font-semibold uppercase tracking-wide opacity-80">{label}</span>
         <span
           role="img"
@@ -257,19 +274,54 @@ function ComingSoon({ card }) {
  * something says otherwise.
  *
  * A touch reader swipes and a desktop reader has a keyboard, so each is told
- * the thing that applies to them. Only the touch arrow moves — on a desktop
- * the sentence does the work and a looping animation beside a wall of text is
- * just motion — and `motion-reduce` stops even that.
+ * the thing that applies to them, with the arrow centred under the words and
+ * nudging the way that reader moves: up with the finger on touch, down with
+ * the scroll or the key on a desktop. `motion-reduce` stops the nudge.
  */
+function NudgeArrow({ coarse }) {
+  const Arrow = coarse ? FaArrowUp : FaArrowDown;
+  return (
+    <Arrow
+      aria-hidden="true"
+      className={`${coarse ? 'animate-m3-nudge-up' : 'animate-m3-nudge-down'} motion-reduce:animate-none`}
+    />
+  );
+}
+
 function StartHint({ coarse }) {
   return (
-    <p className="mt-7 inline-flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant">
-      <FaArrowDown
-        aria-hidden="true"
-        className={coarse ? 'animate-m3-nudge motion-reduce:animate-none' : ''}
-      />
+    <p className="mt-7 inline-flex flex-col items-center gap-2 text-sm font-semibold text-m3-on-surface-variant">
       {coarse ? 'Swipe up to begin' : 'Scroll, or press the down arrow'}
+      <NudgeArrow coarse={coarse} />
     </p>
+  );
+}
+
+/**
+ * How long a reader can sit on a card before the arrow comes back to say
+ * there is more. Long enough to read a card with a reveal on it without
+ * being hurried, short enough to catch someone who has stopped because they
+ * don't know the deck goes on.
+ */
+const IDLE_HINT_MS = 8000;
+
+/**
+ * The arrow alone, under a card the reader has stayed on for IDLE_HINT_MS.
+ * Its line is always there, invisible until then, so fading in never moves
+ * the card; it is decorative, since the toolbar's buttons and the keys are
+ * the real way on.
+ */
+function IdleHint({ coarse, shown }) {
+  return (
+    <div
+      aria-hidden="true"
+      data-idle-hint={shown ? 'shown' : 'hidden'}
+      className={`mt-1 flex h-5 justify-center text-m3-on-surface-variant transition-opacity duration-700 ease-m3-emphasized motion-reduce:transition-none ${
+        shown ? 'opacity-100' : 'opacity-0'
+      }`}
+    >
+      {shown && <NudgeArrow coarse={coarse} />}
+    </div>
   );
 }
 
@@ -337,14 +389,31 @@ export default function Merged() {
   // from. Scoring and the count both read this rather than the raw store.
   const picked = useMemo(() => usableAnswers(answers, cards), [answers, cards]);
   const score = useMemo(
-    () => quizzes.filter((card) => picked[card.id] === card.answer).length,
+    () => quizzes.filter((card) => rightAnswers(card).includes(picked[card.id])).length,
     [quizzes, picked],
   );
 
+  // The question answered in this visit, most recently: its reveal is the
+  // one that celebrates. Restored answers just show.
+  const [fresh, setFresh] = useState(null);
+
   const answer = (id, key) => {
+    setFresh(id);
     const next = { ...answers, [id]: key };
     setAnswers(next);
     writeAnswers(next);
+
+    // Anonymous, aggregate counts (utils/trackEvent.js): this pick, and the
+    // score once this pick is the one that finishes the quiz. Restored
+    // answers never come through here, so a return visit counts nothing.
+    pingFeatureEvent(mergedAnswerEvent(id, key));
+    const before = usableAnswers(answers, cards);
+    const after = usableAnswers(next, cards);
+    const finished = (set) => quizzes.every((card) => set[card.id] != null);
+    if (quizzes.length && finished(after) && !finished(before)) {
+      const final = quizzes.filter((card) => rightAnswers(card).includes(after[card.id])).length;
+      pingFeatureEvent(mergedScoreEvent(final, quizzes.length));
+    }
   };
 
   const startAgain = () => {
@@ -352,6 +421,34 @@ export default function Merged() {
     writeAnswers({});
     go(0);
   };
+
+  // The arrow comes back under a card the reader has stayed on: reset on
+  // every move and every answer (a fresh reveal is something to read).
+  // The timer records *which* moment went idle — this card, these answers —
+  // so a move or an answer makes it stale by itself, with nothing to reset.
+  const moment = `${current}|${JSON.stringify(answers)}`;
+  const [idleAt, setIdleAt] = useState(null);
+  useEffect(() => {
+    const timer = setTimeout(() => setIdleAt(moment), IDLE_HINT_MS);
+    return () => clearTimeout(timer);
+  }, [moment]);
+  const idle = idleAt === moment;
+
+  // How far readers get, counted once each per visit: the deck opened, moved
+  // past its first card, reached its last.
+  const counted = useRef(new Set());
+  const live = !!data && !(data.live === false && data.coming_soon) && cards.length > 0;
+  useEffect(() => {
+    if (!live) return;
+    const once = (event) => {
+      if (counted.current.has(event)) return;
+      counted.current.add(event);
+      pingFeatureEvent(event);
+    };
+    once(MERGED_EVENTS.OPEN);
+    if (current > 0) once(MERGED_EVENTS.START);
+    if (current === cards.length - 1) once(MERGED_EVENTS.COMPLETE);
+  }, [live, current, cards.length]);
 
   useEffect(() => {
     function onKey(event) {
@@ -446,13 +543,14 @@ export default function Merged() {
       </div>
 
       <div ref={deck} className="-mt-16 bg-m3-surface-container-low pt-16 text-m3-on-surface">
-        {cards.map((card) => (
+        {cards.map((card, index) => (
           <MergedCard
             key={card.id}
             card={card}
             year={data.year}
             answer={picked[card.id]}
             onAnswer={(key) => answer(card.id, key)}
+            fresh={fresh === card.id}
             slot={
               card.kind === 'personal' ? (
                 <YourYear card={card} />
@@ -480,6 +578,7 @@ export default function Merged() {
                     className={`${PILL_BUTTON} mt-2 bg-m3-surface-container-lowest text-m3-on-surface`}
                     copy={{ text: shareText, label: card.copy_label, done: 'Copied' }}
                     copyOnOpen
+                    onShare={(method) => pingFeatureEvent(mergedShareEvent(method))}
                   />
                 </>
               ) : null
@@ -498,7 +597,18 @@ export default function Merged() {
                   <FaRedo aria-hidden="true" />
                   Start again
                 </button>
-              ) : null
+              ) : (
+                // Not on a question still waiting for its answer: there the
+                // thing to do is answer, not move on.
+                <IdleHint
+                  coarse={coarse}
+                  shown={
+                    idle &&
+                    index === current &&
+                    !(card.kind === 'quiz' && picked[card.id] == null)
+                  }
+                />
+              )
             }
           />
         ))}
@@ -516,9 +626,13 @@ export default function Merged() {
           <FaArrowUp aria-hidden="true" />
         </button>
         <span
+          // Keyed on the score, so each point remounts it and it bumps.
+          key={score}
           role="img"
           aria-label={`Score: ${score} of ${total}`}
-          className="grid h-10 place-items-center rounded-full bg-m3-primary-container px-4 text-sm font-bold tabular-nums text-m3-on-primary-container"
+          className={`grid h-10 place-items-center rounded-full bg-m3-primary-container px-4 text-sm font-bold tabular-nums text-m3-on-primary-container ${
+            score > 0 ? 'animate-m3-bump motion-reduce:animate-none' : ''
+          }`}
         >
           {`${score} / ${total}`}
         </span>

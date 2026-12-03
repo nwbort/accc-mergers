@@ -1,8 +1,12 @@
 import ReactMarkdown from 'react-markdown';
+import ConfettiBurst from './ConfettiBurst';
 import MaterialShape from './MaterialShape';
+import ShapeConfetti from './ShapeConfetti';
+import { outcomeShape, shapeClipPath } from '../utils/materialShapes';
 import { sheetTone } from '../constants/mergedTones';
 import { useCountUp, useEntrance, useRailFill } from '../hooks/useEntrance';
 import { formatDateMedium } from '../utils/dates';
+import { rightAnswers } from '../utils/quizAnswers';
 
 /**
  * One card of the Australia Merged deck.
@@ -206,34 +210,42 @@ function Timeline({ entries }) {
  * paired with an `sr-only` table, the same pairing the site's real charts use
  * (docs/accessibility.md).
  *
- * Each bar is `{key, label, value, row, fill}`: `row` is how the table names
- * it, `fill` the class it wears where it isn't the ordinary one.
+ * Each bar is `{key, label, value, extra, row, fill}`: `row` is how the table
+ * names it, `fill` the class it wears where it isn't the ordinary one, and
+ * `extra` an estimate stacked on top of the count in a paler shade of the
+ * same colour — part of the bar's height, never part of its number.
  */
 function Bars({ bars, caption, unit, height = 'h-44' }) {
   const [ref, entered] = useEntrance();
   if (!bars?.length) return null;
-  const peak = Math.max(...bars.map((bar) => bar.value));
+  const peak = Math.max(...bars.map((bar) => bar.value + (bar.extra || 0)));
+  const grown = (value) =>
+    // Drawn at nothing until the chart is in view, so the CSS transition has
+    // somewhere to grow from. `entered` is true from the first render
+    // wherever the animation won't run, so the bars are never left flat. A
+    // real but tiny value keeps a sliver rather than vanishing — the exact
+    // count is in the table, which is where the precision lives.
+    entered && value > 0 ? `max(2px, ${(value / peak) * 100}%)` : '0%';
+  const grow = 'transition-[height] duration-700 ease-m3-spring motion-reduce:transition-none';
   return (
     <>
       <div ref={ref} className={`my-4 flex items-end gap-1 ${height}`} aria-hidden="true">
         {bars.map((bar) => (
           <div key={bar.key} className="flex h-full min-w-0 flex-1 flex-col justify-end gap-1.5">
-            <div
-              className={`rounded-t-m3-xs transition-[height] duration-700 ease-m3-spring motion-reduce:transition-none ${bar.fill || 'bg-m3-primary'}`}
-              style={{
-                // Drawn at nothing until the chart is in view, so the CSS
-                // transition has somewhere to grow from. `entered` is true from
-                // the first render wherever the animation won't run, so the
-                // bars are never left flat. A real but tiny value keeps a
-                // sliver rather than vanishing — the exact count is in the
-                // table, which is where the precision lives.
-                height: entered
-                  ? bar.value > 0
-                    ? `max(2px, ${(bar.value / peak) * 100}%)`
-                    : '0%'
-                  : '0%',
-              }}
-            />
+            {/* The stack's own column, so the label below keeps its height. */}
+            <div className="flex min-h-0 flex-1 flex-col justify-end">
+              {bar.extra > 0 && (
+                <div
+                  data-part="estimate"
+                  className={`rounded-t-m3-xs bg-m3-primary/35 ${grow}`}
+                  style={{ height: grown(bar.extra) }}
+                />
+              )}
+              <div
+                className={`${bar.extra > 0 ? '' : 'rounded-t-m3-xs'} ${grow} ${bar.fill || 'bg-m3-primary'}`}
+                style={{ height: grown(bar.value) }}
+              />
+            </div>
             <div className="text-center text-[0.6875rem] font-semibold opacity-70">{bar.label}</div>
           </div>
         ))}
@@ -274,11 +286,19 @@ function Months({ months, year }) {
         key: month.month,
         label: month.label,
         value: month.count,
+        // Waivers filed but not yet decided, estimated: shaded on top of the
+        // solid count, so the latest months don't read as a slump that is
+        // only the ACCC's in-tray.
+        extra: month.estimated || 0,
         row: `${month.name} ${year}`,
-        cell: month.partial ? `${month.count} (month incomplete)` : month.count,
+        cell:
+          `${month.count}` +
+          (month.estimated ? `, plus about ${month.estimated} waivers not yet decided` : '') +
+          (month.partial ? ' (month incomplete)' : ''),
         // Hatched, not just short: the month is still running, and a short
-        // bar would read as a collapse in filings.
-        fill: month.partial ? PARTIAL_FILL : undefined,
+        // bar would read as a collapse in filings. A month with an estimate
+        // on top has already said that, solid and shaded, so it stays solid.
+        fill: month.partial && !month.estimated ? PARTIAL_FILL : undefined,
       }))}
     />
   );
@@ -471,6 +491,8 @@ const ANSWER_FILLS = {
     bar: 'bg-blue-900',
   },
 };
+const TINTED_TONES = new Set(['cleared', 'refused', 'phase-2', 'appeal']);
+
 const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red-700' };
 
 // Once answered, the list collapses to the reader's own pick: the faded
@@ -479,14 +501,20 @@ const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red
 // with no reveal copy keeps the right option on screen as well, or a wrong
 // guess would never learn it.
 
-function Quiz({ card, year, answered, onAnswer }) {
+function Quiz({ card, year, answered, onAnswer, fresh }) {
   const picked = answered;
   const done = picked != null;
-  const correct = done && picked === card.answer;
+  const rightKeys = rightAnswers(card);
+  const correct = done && rightKeys.includes(picked);
   const right = ANSWER_FILLS[card.answer_fill] || ANSWER_FILLS.default;
   const keepAnswer = !card.body?.length && !card.coda;
+  // On an outcome-tinted sheet (a red refusal, say) the options are white, so
+  // the card keeps its colour instead of wearing green pills over it.
+  const idle = TINTED_TONES.has(card.tone)
+    ? 'bg-m3-surface-container-lowest text-m3-on-surface'
+    : 'bg-m3-secondary-container text-m3-on-secondary-container';
   const options = done
-    ? card.options.filter((o) => o.key === picked || (keepAnswer && o.key === card.answer))
+    ? card.options.filter((o) => o.key === picked || (keepAnswer && rightKeys.includes(o.key)))
     : card.options;
   return (
     <>
@@ -498,15 +526,15 @@ function Quiz({ card, year, answered, onAnswer }) {
       </h2>
       <div className="flex flex-col gap-2">
         {options.map((option) => {
-          const isAnswer = option.key === card.answer;
+          const isAnswer = rightKeys.includes(option.key);
           const isPick = option.key === picked;
           const state = !done
-            ? 'bg-m3-secondary-container text-m3-on-secondary-container hover:brightness-[0.97]'
+            ? `${idle} hover:brightness-[0.97]`
             : isAnswer
               ? `rounded-m3-lg ${right.pill}`
               : isPick
                 ? `rounded-m3-lg ${WRONG_FILL.pill}`
-                : 'bg-m3-secondary-container text-m3-on-secondary-container opacity-45';
+                : `${idle} opacity-45`;
           return (
             <button
               key={option.key}
@@ -541,12 +569,21 @@ function Quiz({ card, year, answered, onAnswer }) {
               card.body?.length || card.weekdays || card.coda ? 'mb-2' : ''
             }`}
           >
-            <MaterialShape
-              status={correct ? 'Approved' : 'Not approved'}
-              size={32}
-              decorative
-              className={correct ? right.badge : ''}
-            />
+            {/* Only for an answer given just now: a reveal restored from an
+                earlier visit doesn't celebrate (or sulk) again. */}
+            <span
+              className={`relative inline-grid ${
+                fresh && !correct ? 'animate-m3-wobble motion-reduce:animate-none' : ''
+              }`}
+            >
+              <MaterialShape
+                status={correct ? 'Approved' : 'Not approved'}
+                size={32}
+                decorative
+                className={correct ? right.badge : ''}
+              />
+              {fresh && correct && <ConfettiBurst />}
+            </span>
             {correct ? 'Correct' : 'Not quite'}
           </p>
           <Body card={card} />
@@ -559,7 +596,50 @@ function Quiz({ card, year, answered, onAnswer }) {
   );
 }
 
-export default function MergedCard({ card, year, answer, onAnswer, slot, after }) {
+// The opening and closing cards are the deck's covers, so they wear the
+// banner's and the link card's confetti. Kept to the corners and the right
+// edge, where the big heading isn't; the smaller pieces stay off phones.
+const COVER_CONFETTI = {
+  opening: [
+    { shape: 'sunny', colour: 'mint', right: -9, top: -14, size: 112, drift: 10 },
+    { shape: 'cookie4', colour: 'amber', right: -7, top: 80, size: 88, turn: 18, drift: 11, delay: -3 },
+    { shape: 'gem', colour: 'cyan', right: 14, top: 4, size: 44, turn: 10, drift: 8, delay: -1, phone: false },
+    { shape: 'cookie12', colour: 'accent', right: 14, top: 84, size: 56, drift: 9, delay: -5, phone: false },
+    { shape: 'cookie4', colour: 'red', right: 3, top: 42, size: 26, turn: 10, drift: 8, delay: -2, phone: false },
+    { shape: 'clover4', colour: 'sage', right: 92, top: 88, size: 54, turn: 30, drift: 12, delay: -6 },
+  ],
+  closing: [
+    { shape: 'cookie12', colour: 'accent', right: -5, top: -6, size: 104, drift: 10 },
+    { shape: 'sunny', colour: 'mint', right: 88, top: -10, size: 70, drift: 11, delay: -4 },
+    { shape: 'pentagon', colour: 'amber', right: -5, top: 86, size: 72, turn: 12, drift: 9, delay: -2 },
+    { shape: 'gem', colour: 'cyan', right: 14, top: 8, size: 38, turn: 8, drift: 8, delay: -6, phone: false },
+    { shape: 'cookie6', colour: 'sage', right: 92, top: 86, size: 56, drift: 12, delay: -1 },
+  ],
+};
+
+/**
+ * An outcome card's own shape, big and faint in the corner, turning very
+ * slowly: the shape is the outcome's (the cleared seal, the refused cookie),
+ * so it says what the card is about rather than decorating it.
+ */
+function Watermark({ glyph }) {
+  const size = 260;
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-16 -top-16 opacity-[0.09]"
+      style={{ width: size, height: size }}
+    >
+      <span
+        className="block h-full w-full animate-m3-turn bg-current motion-reduce:animate-none"
+        style={{ clipPath: shapeClipPath(outcomeShape(glyph), size) }}
+      />
+    </span>
+  );
+}
+
+export default function MergedCard({ card, year, answer, onAnswer, fresh, slot, after }) {
+  const confetti = COVER_CONFETTI[card.kind];
   return (
     <section
       data-card
@@ -574,14 +654,16 @@ export default function MergedCard({ card, year, answer, onAnswer, slot, after }
       className="flex min-h-[calc(100svh-4rem)] snap-start flex-col items-center justify-center px-4 pb-24 pt-14 sm:px-6"
     >
       <article
-        className={`mx-auto w-full min-w-0 max-w-2xl rounded-m3-xl p-6 sm:p-10 ${sheetTone(card.tone)}`}
+        className={`group relative mx-auto w-full min-w-0 max-w-2xl overflow-hidden rounded-m3-xl p-6 sm:p-10 ${sheetTone(card.tone)}`}
       >
-        <div className="animate-m3-rise motion-reduce:animate-none">
+        {confetti && <ShapeConfetti pieces={confetti} />}
+        {card.glyph && <Watermark glyph={card.glyph} />}
+        <div className="relative animate-m3-rise motion-reduce:animate-none">
           <Eyebrow card={card} />
           <Stat card={card} />
 
           {card.kind === 'quiz' ? (
-            <Quiz card={card} year={year} answered={answer} onAnswer={onAnswer} />
+            <Quiz card={card} year={year} answered={answer} onAnswer={onAnswer} fresh={fresh} />
           ) : (
             <>
               {card.heading && card.kind !== 'personal' && (

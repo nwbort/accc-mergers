@@ -122,6 +122,15 @@ from scripts.paths import REPO_ROOT
 from scripts.shard import SHARD_COUNT
 
 OUTPUT_DIR = REPO_ROOT / "frontend" / "public" / "data"
+
+
+def _read_json(path):
+    """A JSON file's contents, or None when it is missing or unreadable."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
 DATA_OUTPUT_DIR = REPO_ROOT / "data" / "output"
 
 
@@ -279,7 +288,11 @@ def main(argv: list[str] | None = None):
         ("extensions.json", extensions.generate(enriched)),
         # Australia Merged, the /merged year in review: every card's figures
         # and its wording, so no number is typed into the page by hand.
-        ("merged.json", merged_out.generate(enriched, questionnaire_data)),
+        # Past its FREEZE_AFTER date it hands back the frozen edition already
+        # on disk, so it is given that file to hand back.
+        ("merged.json", merged_out.generate(
+            enriched, questionnaire_data, previous=_read_json(OUTPUT_DIR / "merged.json"),
+        )),
         # P(Phase 2 referral | still undecided at business day N) and the
         # per-matter adjustments (static_data/referral_model.py), read by the
         # detail page's press-and-hold odds (frontend Phase2OddsReveal.jsx).

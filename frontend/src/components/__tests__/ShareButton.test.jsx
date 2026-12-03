@@ -72,6 +72,42 @@ describe('ShareButton', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('tells the caller how the reader shared', async () => {
+    setClipboard(vi.fn().mockResolvedValue());
+    const onShare = vi.fn();
+    render(<ShareButton path={PATH} title="Acme / Bidco" onShare={onShare} copyOnOpen />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Share this page' }));
+    });
+    // The press copied; pressing the copy item again is the same share.
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Link copied' }));
+    });
+    expect(onShare.mock.calls).toEqual([['copy']]);
+
+    fireEvent.click(screen.getByRole('link', { name: /Bluesky/ }));
+    expect(onShare.mock.calls).toEqual([['copy'], ['bluesky']]);
+  });
+
+  it('counts a completed share sheet, not a dismissed one', async () => {
+    const onShare = vi.fn();
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    navigator.share = vi.fn().mockRejectedValue(Object.assign(new Error('x'), { name: 'AbortError' }));
+    const { unmount } = render(<ShareButton path={PATH} title="A" onShare={onShare} />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Share this page' }));
+    });
+    expect(onShare).not.toHaveBeenCalled();
+    unmount();
+
+    navigator.share = vi.fn().mockResolvedValue();
+    render(<ShareButton path={PATH} title="A" onShare={onShare} />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Share this page' }));
+    });
+    expect(onShare.mock.calls).toEqual([['native']]);
+  });
+
   it('renames the button and what its menu copies', async () => {
     render(
       <ShareButton
