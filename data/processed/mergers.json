@@ -11983,6 +11983,81 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/boston-scientific-corporation-penumbra",
+    "merger_name": "Boston Scientific Corporation - Penumbra",
+    "status": "Under assessment",
+    "merger_id": "MN-15046",
+    "effective_notification_datetime": "2026-12-03T12:00:00Z",
+    "original_notification_datetime": "2026-12-03T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-03T12:00:00Z",
+    "page_modified_datetime": "2026-12-03T17:47:39+11:00",
+    "consultation_response_due_date": "2026-12-10T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "Boston Scientific Corporation",
+        "identifier_type": null,
+        "identifier": "0874815"
+      },
+      {
+        "name": "Pinehurst Merger Sub, Inc.",
+        "identifier_type": null,
+        "identifier": ""
+      },
+      {
+        "name": "BOSTON SCIENTIFIC PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "45 071 676 063"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Penumbra, Inc.",
+        "identifier_type": null,
+        "identifier": "3818937"
+      },
+      {
+        "name": "PENUMBRA NEURO AUSTRALIA PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "86 134 658 218"
+      }
+    ],
+    "other_parties": [],
+    "anzsic_codes": [
+      {
+        "code": "2412",
+        "name": "Medical and Surgical Equipment Manufacturing"
+      },
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      }
+    ],
+    "merger_description": "Boston Scientific Corporation (**BSC**) proposes to acquire all shares and sole control over Penumbra, Inc. (**Penumbra**) (the **Acquisition**).\n\nBSC is a global healthcare company active in the development, manufacture and sale of medical devices for interventional medical specialties. BSC is a public company listed on the New York Stock Exchange (**NYSE**). In Australia, BSC operates through its local subsidiary, Boston Scientific Pty Ltd.\n\nPenumbra is a global healthcare company active in the development, manufacture, and sale of medical devices for neurovascular, coronary and peripheral vascular therapies. Penumbra is a public company, listed on the NYSE. In Australia, Penumbra operates through its local subsidiary, Penumbra Neuro Australia Pty Ltd.\n\nBSC and Penumbra (the **Parties**) both supply peripheral vascular medical devices to hospitals in Australia, namely, clot management devices and embolisation coils.\n\nTo pre-emptively address potential competition concerns that may otherwise arise from the Acquisition, BSC has offered an undertaking pursuant to section 87B of the Competition and Consumer Act 2010 to remove the overlap between the parties in the supply of peripheral embolisation coils (the **Remedy Offer**).",
+    "events": [
+      {
+        "date": "2026-12-03T12:00:00Z",
+        "title": "Remedy offer - Boston Scientific - Penumbra - 3 December 2026",
+        "display_title": "Remedy offer - Boston Scientific - Penumbra - 3 December 2026"
+      },
+      {
+        "date": "2026-12-03T12:00:00Z",
+        "title": "Phase 1 consultation - Acquisition and Remedy Offer",
+        "display_title": "Phase 1 consultation - Acquisition and Remedy Offer",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/BSC-Penumbra%20-%203rd%20party%20questionnaire%20%20-%203%20Dec%2026.docx",
+        "url_gh": "/mergers/MN-15046/BSC-Penumbra - 3rd party questionnaire - 3 Dec 26.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-03T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/camp-australia-%E2%80%93-jabiru",
     "merger_name": "Camp Australia \u2013 Jabiru",
     "status": "Assessment completed",
@@ -80178,6 +80253,86 @@
       },
       {
         "date": "2026-11-04T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/merchant-wealth-partners-minority-investment-in-esencia-wealth",
+    "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
+    "status": "Assessment completed",
+    "merger_id": "WA-55053",
+    "effective_notification_datetime": "2026-11-17T12:00:00Z",
+    "original_notification_datetime": "2026-11-17T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-03T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-03T17:25:50+11:00",
+    "acquirers": [
+      {
+        "name": "MERCHANT WEALTH PARTNERS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "28 664 594 405"
+      }
+    ],
+    "targets": [
+      {
+        "name": "ESENCIA WEALTH PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "66 672 024 289"
+      }
+    ],
+    "other_parties": [],
+    "anzsic_codes": [
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      },
+      {
+        "code": "6419",
+        "name": "Other Auxiliary Finance and Investment Services"
+      }
+    ],
+    "merger_description": "Merchant Wealth Partners, LLC (together with its subsidiaries, **Merchant**) proposes to acquire approximately 20.1% in Esencia Wealth Pty Ltd (**Esencia Wealth**).\n\nMerchant is a New York-based investor, which was established in 2016 to operate as a capital partner for independent financial planning firms. Merchant has minority interests in Australian-based financial planning firms that primarily provide financial planning services to customers across Australia.\n\nEsencia Wealth is a financial planning firm, which was established in 2024, and provides financial planning services and lending and mortgage broking services. Esencia Wealth has offices in Sydney, Shellharbour and Brisbane.",
+    "events": [
+      {
+        "date": "2026-12-03T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Merchant%20Wealth%20Partners%20-%20minority%20investment%20in%20Esencia%20Wealth%20%28WA-55053%29%20-%20Notification%20waiver%20determination%20-%203%20December%202026.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Acquisition",
+            "details": "Merchant Wealth Partners Pty Ltd, an indirect wholly owned\nAustralian subsidiary of Merchant Wealth Partners, LLC (together\nwith its subsidiaries, Merchant), applied for a notification waiver in\nrespect of its proposed acquisition of approximately 20.1% of the\nshares in Esencia Wealth Pty Ltd (Esencia Wealth), as described in\nthe transaction documents provided as part of the application (the\nAcquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABV(1)(a) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition is not required to be\nnotified."
+          },
+          {
+            "item": "Date of determination",
+            "details": "3 December 2026"
+          },
+          {
+            "item": "Parties to the\nAcquisition",
+            "details": "Merchant is a New York-based investor, which was established in\n2016 to operate as a capital partner for independent financial\nplanning firms. Merchant has minority interests in Australian-based\nfinancial planning firms that primarily provide financial planning\nservices to customers across Australia.\nEsencia Wealth is a financial planning firm, which was established in\n2024, and provides financial planning services and lending and\nmortgage broking services. Esencia Wealth has offices in Sydney,\nShellharbour and Brisbane.\nMerchant and Esencia Wealth both supply financial planning and\nmortgage broking services in Sydney, Brisbane and the Illawarra."
+          },
+          {
+            "item": "Explanation for\ndetermination",
+            "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information provided in the application, the ACCC\nconsiders that the Acquisition is unlikely to give rise to any material\nlessening of competition given:\na. there is small horizontal overlap between Merchant and\nEsencia Wealth in the supply of financial planning and\nmortgage broking services in Sydney, Brisbane, the Illawarra,\nNSW, Qld and across Australia\nb. the parties\u2019 combined share in the supply of financial\nplanning and mortgage broking services in Sydney, Brisbane,\nthe Illawarra, NSW, Qld and across Australia is estimated to\nbe low and the increase in share of supply arising from the\nAcquisition would be small\nc. there are alternative suppliers of financial planning and\nmortgage broking services in Sydney, Brisbane, the Illawarra,\nNSW, Qld and across Australia\nd. there is a low risk of foreclosure or other concerning vertical\nor conglomerate effects resulting from exclusionary\nconduct, bundling or tying of services post-acquisition.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+          }
+        ],
+        "url_gh": "/mergers/WA-55053/Merchant Wealth Partners - minority investment in Esencia Wealth (WA-55053) - Notification waiver determination - 3 December 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-11-17T12:00:00Z",
         "title": "Merger notified to ACCC",
         "display_title": "Merger notified to ACCC"
       }

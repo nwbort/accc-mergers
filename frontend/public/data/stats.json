@@ -1,10 +1,10 @@
 {
-  "total_mergers": 353,
-  "total_waivers": 588,
+  "total_mergers": 354,
+  "total_waivers": 589,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 310,
-    "Under assessment": 38,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 560,
+    "Approved": 561,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.062925170068027,
-    "median_days": 21.0,
-    "average_business_days": 14.488095238095237,
-    "median_business_days": 15.0
+    "average_days": 21.05432937181664,
+    "median_days": 21,
+    "average_business_days": 14.483870967741936,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 255
+      "count": 257
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 118
+      "count": 119
     },
     {
       "name": "Computer System Design and Related Services",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-15046",
+      "merger_name": "Boston Scientific Corporation - Penumbra",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:47:39+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-90047",
       "merger_name": "Salesforce \u2013 Cresta",
@@ -206,19 +216,20 @@
       "page_modified_datetime": "2026-11-30T10:02:52+11:00",
       "is_waiver": false,
       "is_refiled": true
-    },
-    {
-      "merger_id": "MN-40054",
-      "merger_name": "Herron Todd White - Valuation Services (Qld)",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-26T12:00:00Z",
-      "page_modified_datetime": "2026-11-27T21:19:04+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "WA-55053",
+      "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:25:50+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
     {
       "merger_id": "MN-25056",
       "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T17:40:47+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-40058",
-      "merger_name": "Blackbird Ventures - Halter",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T17:37:55+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

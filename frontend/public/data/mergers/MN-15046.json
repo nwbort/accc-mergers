@@ -1,0 +1,171 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/boston-scientific-corporation-penumbra",
+  "merger_name": "Boston Scientific Corporation - Penumbra",
+  "status": "Under assessment",
+  "merger_id": "MN-15046",
+  "effective_notification_datetime": "2026-12-03T12:00:00Z",
+  "original_notification_datetime": "2026-12-03T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-03T12:00:00Z",
+  "consultation_response_due_date": "2026-12-10T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "Boston Scientific Corporation",
+      "identifier_type": null,
+      "identifier": "0874815",
+      "party_page": {
+        "id": "boston-scientific-corporation",
+        "name": "Boston Scientific Corporation"
+      }
+    },
+    {
+      "name": "Pinehurst Merger Sub, Inc.",
+      "identifier_type": null,
+      "identifier": "",
+      "party_page": {
+        "id": "pinehurst-merger-sub-inc",
+        "name": "Pinehurst Merger Sub, Inc."
+      }
+    },
+    {
+      "name": "BOSTON SCIENTIFIC PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "45 071 676 063",
+      "party_page": {
+        "id": "boston-scientific-pty-ltd",
+        "name": "Boston Scientific Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Penumbra, Inc.",
+      "identifier_type": null,
+      "identifier": "3818937",
+      "party_page": {
+        "id": "penumbra-inc",
+        "name": "Penumbra, Inc."
+      }
+    },
+    {
+      "name": "PENUMBRA NEURO AUSTRALIA PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "86 134 658 218",
+      "party_page": {
+        "id": "penumbra-neuro-australia-pty-ltd",
+        "name": "Penumbra Neuro Australia Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [],
+  "anzsic_codes": [
+    {
+      "code": "2412",
+      "name": "Medical and Surgical Equipment Manufacturing"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    }
+  ],
+  "merger_description": "Boston Scientific Corporation (**BSC**) proposes to acquire all shares and sole control over Penumbra, Inc. (**Penumbra**) (the **Acquisition**).\n\nBSC is a global healthcare company active in the development, manufacture and sale of medical devices for interventional medical specialties. BSC is a public company listed on the New York Stock Exchange (**NYSE**). In Australia, BSC operates through its local subsidiary, Boston Scientific Pty Ltd.\n\nPenumbra is a global healthcare company active in the development, manufacture, and sale of medical devices for neurovascular, coronary and peripheral vascular therapies. Penumbra is a public company, listed on the NYSE. In Australia, Penumbra operates through its local subsidiary, Penumbra Neuro Australia Pty Ltd.\n\nBSC and Penumbra (the **Parties**) both supply peripheral vascular medical devices to hospitals in Australia, namely, clot management devices and embolisation coils.\n\nTo pre-emptively address potential competition concerns that may otherwise arise from the Acquisition, BSC has offered an undertaking pursuant to section 87B of the Competition and Consumer Act 2010 to remove the overlap between the parties in the supply of peripheral embolisation coils (the **Remedy Offer**).",
+  "events": [
+    {
+      "date": "2026-12-03T12:00:00Z",
+      "title": "Remedy offer - Boston Scientific - Penumbra - 3 December 2026",
+      "display_title": "Remedy offer - Boston Scientific - Penumbra - 3 December 2026",
+      "phase": null
+    },
+    {
+      "date": "2026-12-03T12:00:00Z",
+      "title": "Phase 1 consultation - Acquisition and Remedy Offer",
+      "display_title": "Phase 1 consultation - Acquisition and Remedy Offer",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/BSC-Penumbra%20-%203rd%20party%20questionnaire%20%20-%203%20Dec%2026.docx",
+      "url_gh": "/mergers/MN-15046/BSC-Penumbra - 3rd party questionnaire - 3 Dec 26.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-03T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-85068",
+      "merger_name": "Galderma - ZO Skin Health",
+      "acquirers": [
+        "Galderma Services, Inc"
+      ],
+      "targets": [
+        "ZO SH Holdings, Inc"
+      ],
+      "status": "Under assessment"
+    },
+    {
+      "merger_id": "WA-55030",
+      "merger_name": "CRH - Arcosa",
+      "acquirers": [
+        "Neon Merger Sub, Inc."
+      ],
+      "targets": [
+        "Arcosa, Inc."
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-50014",
+      "merger_name": "Searchlight Capital Partners - Additional interest in KORE Group Holdings Inc.",
+      "acquirers": [
+        "Searchlight Capital IV LP",
+        "KONA Merger Sub Co."
+      ],
+      "targets": [
+        "KORE Group Holdings, Inc."
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 20,
+    "range_business_days": [
+      16,
+      25
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "6-9",
+    "question_count": 6,
+    "sample_size": 28,
+    "as_of": "2026-12-03",
+    "estimated_at": "2026-12-03",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 80,
+    "min_days": 77,
+    "max_days": 90,
+    "id_issued_estimated": "2026-09-14",
+    "id_issued_before": "2026-09-17",
+    "id_issued_after": "2026-09-04",
+    "min_days_witness": "WA-15047",
+    "max_days_witness": "WA-15045",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-09-14",
+    "confidence": "high"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

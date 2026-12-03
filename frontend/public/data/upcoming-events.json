@@ -144,6 +144,16 @@
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
       "date": "2026-12-10T12:00:00Z",
+      "merger_id": "MN-15046",
+      "merger_name": "Boston Scientific Corporation - Penumbra",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-03T12:00:00Z"
+    },
+    {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-10T12:00:00Z",
       "merger_id": "MN-25063",
       "merger_name": "The Rise Fund IV Acacia, LP / AlayaCare Inc",
       "status": "Under assessment",
@@ -463,6 +473,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 46,
+  "count": 47,
   "days_ahead": 60
 }
