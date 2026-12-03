@@ -16,12 +16,12 @@
   "quiz_total": 4,
   "facts": {
     "volume": {
-      "matters": 927,
-      "notifications": 339,
+      "matters": 928,
+      "notifications": 340,
       "waivers": 588,
       "business_days": 226,
       "per_business_day": 4.1,
-      "quiet_business_days": 5,
+      "quiet_business_days": 4,
       "busiest_day": "2026-08-14",
       "busiest_day_count": 13,
       "by_weekday": [
@@ -46,7 +46,7 @@
         {
           "day": "Thursday",
           "short": "Thu",
-          "count": 183,
+          "count": 184,
           "weekend": false
         },
         {
@@ -74,7 +74,7 @@
         "Monday": 144,
         "Tuesday": 194,
         "Friday": 224,
-        "Thursday": 183,
+        "Thursday": 184,
         "Wednesday": 163,
         "Saturday": 14,
         "Sunday": 5
@@ -178,7 +178,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 6,
+          "count": 7,
           "estimated": 12,
           "partial": true
         }
@@ -335,7 +335,7 @@
     },
     "extensions": {
       "matters_extended": 26,
-      "share_extended_pct": 7.7,
+      "share_extended_pct": 7.6,
       "events": 43,
       "total_bd": 508,
       "longest_single_bd": 33,
@@ -397,10 +397,10 @@
       "response_bd": 35
     },
     "questionnaires": {
-      "published": 337,
-      "questions": 1402,
+      "published": 338,
+      "questions": 1405,
       "median": 3,
-      "at_median": 237,
+      "at_median": 238,
       "most": {
         "merger_id": "MN-30002",
         "merger_name": "Peter Warren - Wakeling Automotive",
@@ -413,7 +413,7 @@
       }
     },
     "pre_notification": {
-      "estimated": 339,
+      "estimated": 340,
       "median_days": 21,
       "longest": [
         {
@@ -434,7 +434,7 @@
       ]
     },
     "parties": {
-      "total": 3023,
+      "total": 3026,
       "top": [
         {
           "id": "australian-venue-co",
@@ -474,7 +474,7 @@
         },
         {
           "name": "Computer System Design and Related Services",
-          "count": 93
+          "count": 94
         },
         {
           "name": "Non-Residential Property Operators",
@@ -586,7 +586,7 @@
       "tone": "primary",
       "eyebrow": "2026 year in review",
       "heading": "Australia Merged",
-      "lede": "Year one of mandatory merger control. **927 deals** went to the ACCC. Almost all of them were fine.",
+      "lede": "Year one of mandatory merger control. **928 deals** went to the ACCC. Almost all of them were fine.",
       "body": [
         "Almost."
       ],
@@ -597,11 +597,11 @@
       "kind": "stat",
       "tone": "primary-container",
       "eyebrow": "The scale",
-      "stat": 927,
+      "stat": 928,
       "heading": "matters came to the ACCC in 2026",
       "figures": [
         {
-          "value": 339,
+          "value": 340,
           "label": "notifications"
         },
         {
@@ -611,7 +611,7 @@
       ],
       "body": [
         "That's **4.1** per business day.",
-        "Only **5** of the year's 226 business days passed without a single filing."
+        "Only **4** of the year's 226 business days passed without a single filing."
       ],
       "index": 2
     },
@@ -714,7 +714,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 6,
+          "count": 7,
           "estimated": 12,
           "partial": true
         }
@@ -782,7 +782,7 @@
         {
           "day": "Thursday",
           "short": "Thu",
-          "count": 183,
+          "count": 184,
           "weekend": false
         },
         {
@@ -830,7 +830,7 @@
         },
         {
           "label": "Computer System Design and Related Services",
-          "value": 93
+          "value": 94
         },
         {
           "label": "Non-Residential Property Operators",
@@ -845,7 +845,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 2 of 4",
-      "question": "3,023 different companies appeared on the register in 2026. Who turned up most?",
+      "question": "3,026 different companies appeared on the register in 2026. Who turned up most?",
       "options": [
         {
           "key": "genesis-capital",
@@ -891,7 +891,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 3 of 4",
-      "question": "The ACCC published 337 market questionnaires in 2026, asking 1,402 questions. The median asked 3. How many did the most-questioned deal get?",
+      "question": "The ACCC published 338 market questionnaires in 2026, asking 1,405 questions. The median asked 3. How many did the most-questioned deal get?",
       "options": [
         {
           "key": "8",
@@ -913,7 +913,7 @@
       "answer": "16",
       "body": [
         "**16**, for [Peter Warren - Wakeling Automotive](/mergers/MN-30002). The shortest, [Gilead - Arcellx](/mergers/MN-40009), got 2.",
-        "237 of the 337 asked exactly 3 questions, drawing on a standard set."
+        "238 of the 338 asked exactly 3 questions, drawing on a standard set."
       ],
       "coda": "When the ACCC asks a fourth question, pay attention.",
       "answers": [
@@ -965,7 +965,7 @@
       "stat": 508,
       "heading": "business days of extra time, across 43 extensions",
       "body": [
-        "**26 matters** had their clock extended in 2026, 7.7% of notifications."
+        "**26 matters** had their clock extended in 2026, 7.6% of notifications."
       ],
       "figures": [
         {
@@ -1200,7 +1200,7 @@
       "kind": "closing",
       "tone": "primary",
       "eyebrow": "That was year one",
-      "heading": "927 matters",
+      "heading": "928 matters",
       "lede": "See you in 2027.",
       "score_label": "Your quiz results:",
       "share_label": "Share your result",
