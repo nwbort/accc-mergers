@@ -9,7 +9,7 @@
   },
   "by_determination": {
     "Approved": 302,
-    "Referred to phase 2": 10,
+    "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
   "by_phase_2_determination": {
@@ -29,22 +29,22 @@
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.22151898734177,
-    "median_days": 26.0,
-    "average_business_days": 19.990506329113924,
-    "median_business_days": 18.0,
+    "average_days": 29.397476340694006,
+    "median_days": 26,
+    "average_business_days": 20.116719242902207,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
         "count": 65,
-        "percentage": 20.6
+        "percentage": 20.5
       },
       "day20": {
         "count": 229,
-        "percentage": 72.5
+        "percentage": 72.2
       },
       "day30": {
         "count": 296,
-        "percentage": 93.7
+        "percentage": 93.4
       }
     }
   },
@@ -220,6 +220,16 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-55024",
+      "merger_name": "PSP Investments - AAA Egg Company",
+      "determination": "Referred to phase 2",
+      "determination_date": "2026-12-04T12:00:00Z",
+      "page_modified_datetime": "2026-12-04T08:47:07+11:00",
+      "determination_type": "phase_transition",
+      "is_waiver": false,
+      "stage": "Phase 2 - detailed assessment"
+    },
+    {
       "merger_id": "WA-20062",
       "merger_name": "Stealth Group Holdings - Pacific Optics",
       "determination": "Approved",
@@ -337,17 +347,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 2 - detailed assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-20061",
-      "merger_name": "Bupa Health Centres \u2013 Complete Family Care medical centre in Newport, VIC",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T18:20:28+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]

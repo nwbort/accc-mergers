@@ -27368,9 +27368,9 @@
     "merger_id": "MN-55024",
     "effective_notification_datetime": "2026-09-10T12:00:00Z",
     "original_notification_datetime": "2026-09-10T12:00:00Z",
-    "stage": "Phase 1 - initial assessment",
-    "end_of_determination_period": "2026-12-04T12:00:00Z",
-    "page_modified_datetime": "2026-11-05T18:28:56+11:00",
+    "stage": "Phase 2 - detailed assessment",
+    "end_of_determination_period": "2027-05-05T12:00:00Z",
+    "page_modified_datetime": "2026-12-04T08:47:07+11:00",
     "consultation_response_due_date": "2026-11-12T12:00:00Z",
     "acquirers": [
       {
@@ -27461,7 +27461,7 @@
         ]
       },
       {
-        "date": "2026-11-04T12:00:00Z",
+        "date": "2026-11-03T12:00:00Z",
         "title": "Timeline extended by 15 business days \u2013 following remedy offered by parties",
         "display_title": "Timeline extended by 15 business days \u2013 following remedy offered by parties"
       },
@@ -27473,6 +27473,42 @@
         "url": "https://www.accc.gov.au/system/files/moderated_files/PSP%20Investments%20%E2%80%93%20AAA%20Egg%20Company%20%E2%80%93%20Questionnaire%20%E2%80%93%20Remedy%20Offer%20%E2%80%93%205%20November%202026.docx",
         "url_gh": "/mergers/MN-55024/PSP Investments \u2013 AAA Egg Company \u2013 Questionnaire \u2013 Remedy Offer \u2013 5 November 2026.pdf",
         "status": "removed"
+      },
+      {
+        "date": "2026-12-04T12:00:00Z",
+        "title": "ACCC decided notification is subject to Phase 2 review",
+        "display_title": "ACCC decided notification is subject to Phase 2 review",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/PSP%20Investments%20-%20AAA%20Egg%20Company%20-%20Phase%202%20Notice.pdf",
+        "url_gh": "/mergers/MN-55024/PSP Investments - AAA Egg Company - Phase 2 Notice.pdf",
+        "status": "live",
+        "phase2_notice_matters_to_investigate": [
+          {
+            "heading": "Relevant areas of competition",
+            "items": [
+              "The scope of the relevant competitive overlap having regard to the nature of PSP Investments\u2019 interest in Ellerslie and Ellerslie\u2019s interest in Sunny Queen, Hall & McLean and LPC.",
+              "The appropriate geographic dimensions of competition in the production and/or supply of shell eggs and liquid egg products.",
+              "The extent of competition between producers/suppliers of shell eggs in different states and territories, and across multiple states and/or territories and Australia.",
+              "The extent of competition between producers/suppliers of liquid egg products in different states and territories, and across Australia.",
+              "The extent to which customers of shell eggs and liquid egg products procure shell eggs or liquid egg products nationally or across multiple states and territories."
+            ]
+          },
+          {
+            "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+            "items": [
+              "The levels of concentration in markets for the production and/or supply of shell eggs and liquid egg products before and after the Acquisition.",
+              "PSP Investments\u2019 level of control or influence over the competitive conduct of its connected and affiliated entities, particularly Sunny Queen.",
+              "The incentive of AAA Egg Company to compete against PSP Investments\u2019 connected and affiliated entities given the financial interests of PSP Investments in those entities.",
+              "The likely competitive effect of the removal of AAA Egg Company and/or PSP Investments\u2019 connected and affiliated entities as competitors or potential competitors in markets for the production and/or supply of shell eggs and liquid egg products.",
+              "The likely extent to which remaining alternative producers/suppliers of shell eggs and liquid egg products could meaningfully constrain the merged entity.",
+              "The likelihood of timely and sufficient new entry and expansion in shell egg and liquid egg product supply if the Acquisition proceeds.",
+              "Whether or not PSP Investments (including its connected and affiliated entities) and/or AAA Egg Company have, or are likely to have, market power in the production and/or supply of shell eggs and liquid egg products.",
+              "Whether the Acquisition would, in removing the competition or potential competition between PSP Investments\u2019 connected and affiliated entities (particularly Sunny Queen) and AAA Egg Company, also have the effect or likely effect of creating, strengthening or entrenching the merged entity\u2019s market power in markets for the production and/or supply of shell eggs and liquid egg products.",
+              "Whether the Acquisition would, in all the circumstances, have the effect or likely effect of increasing the potential for coordination in markets for the production and/or supply of shell eggs and liquid egg products, including assessing the extent to which those markets are already vulnerable to coordination."
+            ]
+          }
+        ],
+        "phase2_notice_commission_division": "Decision made by a division of the Commission constituted by a direction issued pursuant to section 19 of the Competition and Consumer Act 2010 (Cth)",
+        "phase2_notice_division_checked": true
       }
     ],
     "is_waiver": false

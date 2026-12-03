@@ -21,16 +21,6 @@
       "effective_notification_datetime": "2026-11-27T12:00:00Z"
     },
     {
-      "type": "determination_due",
-      "event_type_display": "Determination due",
-      "date": "2026-12-04T12:00:00Z",
-      "merger_id": "MN-55024",
-      "merger_name": "PSP Investments - AAA Egg Company",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-09-10T12:00:00Z"
-    },
-    {
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
       "date": "2026-12-04T12:00:00Z",
@@ -431,6 +421,16 @@
       "effective_notification_datetime": "2026-11-27T12:00:00Z"
     },
     {
+      "type": "notice_of_competition_concerns",
+      "event_type_display": "Notice of competition concerns",
+      "date": "2027-01-28T12:00:00Z",
+      "merger_id": "MN-55024",
+      "merger_name": "PSP Investments - AAA Egg Company",
+      "status": "Under assessment",
+      "stage": "Phase 2 - detailed assessment",
+      "effective_notification_datetime": "2026-09-10T12:00:00Z"
+    },
+    {
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2027-01-28T12:00:00Z",
@@ -461,6 +461,56 @@
       "effective_notification_datetime": "2026-11-30T12:00:00Z"
     },
     {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-01T12:00:00Z",
+      "merger_id": "MN-05066",
+      "merger_name": "HIBV and F7 \u2013 Greenstone",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-01T12:00:00Z",
+      "merger_id": "MN-15062",
+      "merger_name": "ARA Group \u2013 Optic Security Group",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-01T12:00:00Z",
+      "merger_id": "MN-35056",
+      "merger_name": "Adbri - Karreman Quarries",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Public benefit determination due",
+      "date": "2027-02-01T12:00:00Z",
+      "merger_id": "MN-65005",
+      "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
+      "status": "Under assessment",
+      "stage": "Public benefit phase",
+      "effective_notification_datetime": "2026-03-03T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-01T12:00:00Z",
+      "merger_id": "MN-85073",
+      "merger_name": "Ampcontrol - POWINS",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z"
+    },
+    {
       "type": "tribunal_hearing",
       "event_type_display": "Tribunal hearing",
       "date": "2027-03-30T12:00:00Z",
@@ -473,6 +523,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 47,
+  "count": 52,
   "days_ahead": 60
 }

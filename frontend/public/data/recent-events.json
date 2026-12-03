@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "phase_2_referral",
+      "title": "ACCC decided notification is subject to Phase 2 review",
+      "date": "2026-12-04T12:00:00Z",
+      "merger_id": "MN-55024",
+      "merger_name": "PSP Investments - AAA Egg Company",
+      "stage": "Phase 2 - detailed assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-55024/PSP Investments - AAA Egg Company - Phase 2 Notice.pdf"
+    },
+    {
       "type": "notified",
       "title": "Merger notified to ACCC",
       "date": "2026-12-03T12:00:00Z",
@@ -1171,137 +1181,8 @@
       "stage": "Waiver application",
       "is_waiver": true,
       "url_gh": "/mergers/WA-85064/Infosys - Versent Group (Telstra Purple) (WA-85064) - Notification waiver determination - 19 November 2026_0.pdf"
-    },
-    {
-      "type": "tribunal",
-      "title": "Tribunal appeal \u2013 Directions",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-01068",
-      "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
-      "stage": "Phase 2 - detailed assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-01068/261119-Direction.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-20042",
-      "merger_name": "Webuild \u2013 Trevi Group",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-20042/Webuild - Trevi Group - Phase 1 determination.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-20048",
-      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-45028",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Penrith, NSW",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-45028/Endeavour - retail liquor site in Penrith, NSW - Phase 1 Determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-15055",
-      "merger_name": "Pemba \u2013 SuperGuardian",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-15055/Pemba \u2013 SuperGuardian (WA-15055) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-20052",
-      "merger_name": "Home Timber & Hardware - Mitre 10, Picton NSW",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20052/Home Timber and Hardware - Mitre 10, Picton NSW (WA-20052) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-40055",
-      "merger_name": "Sheffield Group \u2013 Champion Fasteners",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-40055/Sheffield Group \u2013 Champion Fasteners (WA-40055) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-45043",
-      "merger_name": "Pemba \u2013 Accelagen",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-45043/Pemba \u2013 Accelagen (WA-45043) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-60062",
-      "merger_name": "Coles \u2013 supermarket site in Broulee, NSW",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-60062/Coles \u2013 supermarket site in Broulee, NSW (WA-60062) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-70053",
-      "merger_name": "Australian Venue Co \u2013 Assets of Central Hotel, Beaconsfield VIC",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-70053/Australian Venue Co \u2013 Assets of Central Hotel, Beaconsfield VIC (WA-70053) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-85065",
-      "merger_name": "Dexus \u2013 LDK Healthcare Unit Trust",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-85065/Dexus \u2013 LDK Healthcare Unit Trust (WA-85065) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-85067",
-      "merger_name": "Respect Group \u2013 Clifton Co-op Hospital aged care, support at home care and community housing, Clifton QLD",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-85067/Respect Group \u2013 Clifton Co-op Hospital aged care, support at home care and community housing, Clifton QLD (WA-85067) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-95050",
-      "merger_name": "MA Financial (Redcape Fund) \u2013 Hotel Canobolas",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-95050/MA Financial (Redcape Fund) - Hotel Canobolas (WA-95050) - Notification waiver determination - 18 November 2026.pdf"
     }
   ],
-  "count": 133,
+  "count": 121,
   "days_back": 14
 }
