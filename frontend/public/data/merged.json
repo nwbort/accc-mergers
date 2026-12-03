@@ -16,12 +16,12 @@
   "quiz_total": 4,
   "facts": {
     "volume": {
-      "matters": 928,
-      "notifications": 340,
-      "waivers": 588,
+      "matters": 933,
+      "notifications": 341,
+      "waivers": 592,
       "business_days": 226,
       "per_business_day": 4.1,
-      "quiet_business_days": 4,
+      "quiet_business_days": 3,
       "busiest_day": "2026-08-14",
       "busiest_day_count": 13,
       "by_weekday": [
@@ -34,7 +34,7 @@
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 194,
+          "count": 197,
           "weekend": false
         },
         {
@@ -46,7 +46,7 @@
         {
           "day": "Thursday",
           "short": "Thu",
-          "count": 184,
+          "count": 185,
           "weekend": false
         },
         {
@@ -58,7 +58,7 @@
         {
           "day": "Saturday",
           "short": "Sat",
-          "count": 14,
+          "count": 15,
           "weekend": true
         },
         {
@@ -72,14 +72,14 @@
       "quietest_weekday": "Monday",
       "weekday_counts": {
         "Monday": 144,
-        "Tuesday": 194,
+        "Tuesday": 197,
         "Friday": 224,
-        "Thursday": 184,
+        "Thursday": 185,
         "Wednesday": 163,
-        "Saturday": 14,
+        "Saturday": 15,
         "Sunday": 5
       },
-      "weekend_filings": 19,
+      "weekend_filings": 20,
       "first_weekend_filing": {
         "merger_id": "WA-70002",
         "merger_name": "Ethos (TPG) \u2013 EMIS and certain related assets",
@@ -170,15 +170,15 @@
           "month": 11,
           "label": "Nov",
           "name": "November",
-          "count": 70,
-          "estimated": 54,
+          "count": 74,
+          "estimated": 56,
           "partial": false
         },
         {
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 7,
+          "count": 8,
           "estimated": 12,
           "partial": true
         }
@@ -262,8 +262,8 @@
       "notifications_completed": 307,
       "notifications_ceased": 5,
       "clearance_rate_pct": 97.7,
-      "waivers_decided": 588,
-      "waiver_grant_rate_pct": 95.2,
+      "waivers_decided": 592,
+      "waiver_grant_rate_pct": 95.3,
       "waivers_declined": 28,
       "refused": [
         {
@@ -346,7 +346,7 @@
       "by_parties": 32,
       "by_accc": 3,
       "for_remedy": 8,
-      "base_phase_2_rate_pct": 2.4,
+      "base_phase_2_rate_pct": 2.3,
       "phase_2_rate_given_extension_pct": 26.9,
       "phase_2_preceded_by_extension": 7,
       "phase_2_total": 8,
@@ -397,8 +397,8 @@
       "response_bd": 35
     },
     "questionnaires": {
-      "published": 338,
-      "questions": 1405,
+      "published": 339,
+      "questions": 1411,
       "median": 3,
       "at_median": 238,
       "most": {
@@ -413,7 +413,7 @@
       }
     },
     "pre_notification": {
-      "estimated": 340,
+      "estimated": 341,
       "median_days": 21,
       "longest": [
         {
@@ -434,7 +434,7 @@
       ]
     },
     "parties": {
-      "total": 3026,
+      "total": 3054,
       "top": [
         {
           "id": "australian-venue-co",
@@ -466,11 +466,11 @@
       "top": [
         {
           "name": "Financial Asset Investing",
-          "count": 255
+          "count": 259
         },
         {
           "name": "Other Auxiliary Finance and Investment Services",
-          "count": 117
+          "count": 119
         },
         {
           "name": "Computer System Design and Related Services",
@@ -586,7 +586,7 @@
       "tone": "primary",
       "eyebrow": "2026 year in review",
       "heading": "Australia Merged",
-      "lede": "Year one of mandatory merger control. **928 deals** went to the ACCC. Almost all of them were fine.",
+      "lede": "Year one of mandatory merger control. **933 deals** went to the ACCC. Almost all of them were fine.",
       "body": [
         "Almost."
       ],
@@ -597,21 +597,21 @@
       "kind": "stat",
       "tone": "primary-container",
       "eyebrow": "The scale",
-      "stat": 928,
+      "stat": 933,
       "heading": "matters came to the ACCC in 2026",
       "figures": [
         {
-          "value": 340,
+          "value": 341,
           "label": "notifications"
         },
         {
-          "value": 588,
+          "value": 592,
           "label": "waiver applications"
         }
       ],
       "body": [
         "That's **4.1** per business day.",
-        "Only **4** of the year's 226 business days passed without a single filing."
+        "Only **3** of the year's 226 business days passed without a single filing."
       ],
       "index": 2
     },
@@ -706,15 +706,15 @@
           "month": 11,
           "label": "Nov",
           "name": "November",
-          "count": 70,
-          "estimated": 54,
+          "count": 74,
+          "estimated": 56,
           "partial": false
         },
         {
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 7,
+          "count": 8,
           "estimated": 12,
           "partial": true
         }
@@ -770,7 +770,7 @@
         {
           "day": "Tuesday",
           "short": "Tue",
-          "count": 194,
+          "count": 197,
           "weekend": false
         },
         {
@@ -782,7 +782,7 @@
         {
           "day": "Thursday",
           "short": "Thu",
-          "count": 184,
+          "count": 185,
           "weekend": false
         },
         {
@@ -794,7 +794,7 @@
         {
           "day": "Saturday",
           "short": "Sat",
-          "count": 14,
+          "count": 15,
           "weekend": true
         },
         {
@@ -806,7 +806,7 @@
       ],
       "body": [
         "**Friday 14 August.** Fridays took 224 filings across the year. Mondays took 144.",
-        "19 deals were filed on a **weekend**. 2 lonely souls filed on Saturday 3 January."
+        "20 deals were filed on a **weekend**. 2 lonely souls filed on Saturday 3 January."
       ],
       "answers": [
         "Friday"
@@ -822,11 +822,11 @@
       "ranking": [
         {
           "label": "Financial Asset Investing",
-          "value": 255
+          "value": 259
         },
         {
           "label": "Other Auxiliary Finance and Investment Services",
-          "value": 117
+          "value": 119
         },
         {
           "label": "Computer System Design and Related Services",
@@ -845,7 +845,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 2 of 4",
-      "question": "3,026 different companies appeared on the register in 2026. Who turned up most?",
+      "question": "3,054 different companies appeared on the register in 2026. Who turned up most?",
       "options": [
         {
           "key": "genesis-capital",
@@ -891,7 +891,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 3 of 4",
-      "question": "The ACCC published 338 market questionnaires in 2026, asking 1,405 questions. The median asked 3. How many did the most-questioned deal get?",
+      "question": "The ACCC published 339 market questionnaires in 2026, asking 1,411 questions. The median asked 3. How many did the most-questioned deal get?",
       "options": [
         {
           "key": "8",
@@ -913,7 +913,7 @@
       "answer": "16",
       "body": [
         "**16**, for [Peter Warren - Wakeling Automotive](/mergers/MN-30002). The shortest, [Gilead - Arcellx](/mergers/MN-40009), got 2.",
-        "238 of the 338 asked exactly 3 questions, drawing on a standard set."
+        "238 of the 339 asked exactly 3 questions, drawing on a standard set."
       ],
       "coda": "When the ACCC asks a fourth question, pay attention.",
       "answers": [
@@ -951,7 +951,7 @@
       "stat_suffix": "%",
       "heading": "of completed notifications ended in clearance at phase 1 or 2",
       "body": [
-        "**95.2%** of waiver applications were granted. If you filed a merger in Australia in 2026, you were almost certainly fine."
+        "**95.3%** of waiver applications were granted. If you filed a merger in Australia in 2026, you were almost certainly fine."
       ],
       "coda": "Almost.",
       "index": 10
@@ -969,7 +969,7 @@
       ],
       "figures": [
         {
-          "value": 2.4,
+          "value": 2.3,
           "suffix": "%",
           "label": "phase 2 referral rate"
         },
@@ -1200,7 +1200,7 @@
       "kind": "closing",
       "tone": "primary",
       "eyebrow": "That was year one",
-      "heading": "928 matters",
+      "heading": "933 matters",
       "lede": "See you in 2027.",
       "score_label": "Your quiz results:",
       "share_label": "Share your result",
