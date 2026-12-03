@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "MN-25056",
+      "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-25056/Amwins - Dragoneer - KKR - Temasek Consortium \u2013 Steadfast - Phase 1 Determination_1.pdf"
+    },
+    {
       "type": "questionnaire",
       "title": "TPG (The Rise Fund IV Acacia)- AlayaCare - Third-Party Questionnaire",
       "date": "2026-12-03T12:00:00Z",
@@ -1224,6 +1234,6 @@
       "url_gh": "/mergers/WA-95050/MA Financial (Redcape Fund) - Hotel Canobolas (WA-95050) - Notification waiver determination - 18 November 2026.pdf"
     }
   ],
-  "count": 125,
+  "count": 126,
   "days_back": 14
 }
