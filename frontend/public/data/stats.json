@@ -1,6 +1,6 @@
 {
   "total_mergers": 354,
-  "total_waivers": 590,
+  "total_waivers": 591,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 310,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 562,
+    "Approved": 563,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.045762711864406,
-    "median_days": 21.0,
-    "average_business_days": 14.479661016949153,
-    "median_business_days": 15.0
+    "average_days": 21.037225042301184,
+    "median_days": 21,
+    "average_business_days": 14.475465313028765,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 258
+      "count": 259
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 119
+      "count": 120
     },
     {
       "name": "Computer System Design and Related Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-25068",
+      "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T18:00:56+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-60067",
       "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T18:12:38+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-35059",
-      "merger_name": "Monash University - Hudson Institute of Medical Research",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T17:54:59+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
