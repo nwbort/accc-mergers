@@ -1,6 +1,6 @@
 {
   "total_mergers": 354,
-  "total_waivers": 589,
+  "total_waivers": 590,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 310,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 561,
+    "Approved": 562,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.05432937181664,
-    "median_days": 21,
-    "average_business_days": 14.483870967741936,
-    "median_business_days": 15
+    "average_days": 21.045762711864406,
+    "median_days": 21.0,
+    "average_business_days": 14.479661016949153,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 257
+      "count": 258
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-60067",
+      "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:58:53+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-55053",
       "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T17:54:59+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-75074",
-      "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T17:40:47+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
