@@ -432,6 +432,11 @@
           "identifier_type": null
         },
         {
+          "name": "Salesforce Holdings",
+          "identifier": "5673469",
+          "identifier_type": null
+        },
+        {
           "name": "Salesforce Holdings LLC",
           "identifier": "5673469",
           "identifier_type": null
@@ -504,13 +509,26 @@
           }
         ],
         "target": [],
-        "other": []
+        "other": [
+          {
+            "merger_id": "MN-90047",
+            "merger_name": "Salesforce \u2013 Cresta",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-03T12:00:00Z",
+            "determination_date": null
+          }
+        ]
       },
-      "merger_count": 4,
-      "phase_1_count": 3,
+      "merger_count": 5,
+      "phase_1_count": 4,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": {
         "average_days": 24.0,
         "median_days": 24,

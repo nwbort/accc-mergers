@@ -44382,6 +44382,73 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/salesforce-%E2%80%93-cresta",
+    "merger_name": "Salesforce \u2013 Cresta",
+    "status": "Under assessment",
+    "merger_id": "MN-90047",
+    "effective_notification_datetime": "2026-12-03T12:00:00Z",
+    "original_notification_datetime": "2026-12-03T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-03T12:00:00Z",
+    "page_modified_datetime": "2026-12-03T15:41:14+11:00",
+    "consultation_response_due_date": "2026-12-10T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "Crescendo Acquisition Sub Inc.",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "targets": [
+      {
+        "name": "Cresta Intelligence Inc.",
+        "identifier_type": null,
+        "identifier": "4153468"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Salesforce Holdings",
+        "identifier_type": null,
+        "identifier": "5673469"
+      },
+      {
+        "name": "Salesforce, Inc.",
+        "identifier_type": null,
+        "identifier": "0001108524"
+      },
+      {
+        "name": "CRESTA AI PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "17 698 067 622"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "7000",
+        "name": "Computer System Design and Related Services"
+      }
+    ],
+    "merger_description": "Salesforce Inc. (**Salesforce**), through its wholly owned subsidiary, proposes to acquire all outstanding voting securities of Cresta Intelligence, Inc. (**Cresta**) (the **Acquisition**).\n\nSalesforce is a global supplier of customer relationship management (**CRM**) software and other software-as-a-service solutions that enable companies to manage and improve their relationships with customers. Salesforce\u2019s core offerings are CRM solutions designed for the sales, service, marketing and commerce functions within a company.\n\nCresta is a global supplier of AI software for customer contact centres, with a primary focus on voice interactions. Cresta\u2019s core products are:\n\n* **AI virtual agents** that can interact autonomously with customers across different channels,\n* **AI coaching and support** for human agents in real time, during live customer service and sales conversations, and\n* **AI analysis, trend identification and insight development** based on analysis of customer interactions,\n\neach with a particular focus on voice calls. Cresta\u2019s products are designed to be deployed on top of and integrate with a customer\u2019s existing contact centre and CRM infrastructure.\n\nWithin CRM solutions, Salesforce and Cresta both offer CRM products that\u00a0aim to\u00a0optimise customer service interactions including for analytics, assisting human representatives, and agentic AI customer service solutions.",
+    "events": [
+      {
+        "date": "2026-12-03T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Salesforce%20-%20Cresta%20-%20Third%20party%20questionnaire.docx",
+        "url_gh": "/mergers/MN-90047/Salesforce - Cresta - Third party questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-03T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/australian-venue-co-%E2%80%93-assets-of-318-little-collins-street-the-carson-melbourne",
     "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
     "status": "Under assessment",

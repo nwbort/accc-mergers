@@ -181,6 +181,11 @@
       "merger_count": 5
     },
     {
+      "id": "salesforce-inc",
+      "name": "Salesforce, Inc",
+      "merger_count": 5
+    },
+    {
       "id": "advent-international",
       "name": "Advent International",
       "merger_count": 4
@@ -248,11 +253,6 @@
     {
       "id": "qic",
       "name": "QIC",
-      "merger_count": 4
-    },
-    {
-      "id": "salesforce-inc",
-      "name": "Salesforce, Inc",
       "merger_count": 4
     },
     {
@@ -4513,6 +4513,21 @@
     {
       "id": "creditor-watch-pty-ltd",
       "name": "Creditor Watch Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "crescendo-acquisition-sub-inc",
+      "name": "Crescendo Acquisition Sub Inc.",
+      "merger_count": 1
+    },
+    {
+      "id": "cresta-ai-pty-ltd",
+      "name": "Cresta Ai Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "cresta-intelligence-inc",
+      "name": "Cresta Intelligence Inc.",
       "merger_count": 1
     },
     {
@@ -15211,5 +15226,5 @@
       "merger_count": 1
     }
   ],
-  "total_parties": 3042
+  "total_parties": 3045
 }
