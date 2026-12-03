@@ -1,0 +1,150 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/the-rise-fund-iv-acacia-lp-alayacare-inc",
+  "merger_name": "The Rise Fund IV Acacia, LP / AlayaCare Inc",
+  "status": "Under assessment",
+  "merger_id": "MN-25063",
+  "effective_notification_datetime": "2026-12-02T12:00:00Z",
+  "original_notification_datetime": "2026-12-02T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-02T12:00:00Z",
+  "consultation_response_due_date": "2026-12-10T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "The Rise Fund IV Acacia, LP",
+      "identifier_type": null,
+      "identifier": "Registration Number: 139253",
+      "party_page": {
+        "id": "the-rise-fund-iv-acacia-lp",
+        "name": "The Rise Fund IV Acacia, LP"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "AlayaCare Inc",
+      "identifier_type": null,
+      "identifier": "Canadian Corporation No. 12458250",
+      "party_page": {
+        "id": "alayacare-inc",
+        "name": "AlayaCare Inc"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "TPG Inc.",
+      "identifier_type": null,
+      "identifier": "Delaware File Number: 6133002",
+      "party_page": {
+        "id": "tpg-inc",
+        "name": "TPG Inc.",
+        "curated": true
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "5420",
+      "name": "Software Publishing"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    }
+  ],
+  "merger_description": "The Rise Fund IV Acacia, LP (**The Rise Fund IV Acacia**) proposes to acquire a minority interest over 30% in AlayaCare Inc. (**AlayaCare**) (the **Acquisition**).\n\nThe Rise Fund IV Acacia is an investment vehicle indirectly controlled by funds managed and/or advised by affiliates of TPG Inc. (**TPG**). It invests in growth-stage companies in education, health, climate and finance sectors. TPG is a global asset management firm that invests across private equity, credit, real estate and other markets. Relevantly, TPG has interests in the following companies:\n\n* Five Good Friends: operates a platform called, The LookOut Way, which acts as an administration platform, a care worker app, and a client and family care app. Its functionality includes scheduling, mobile workforce management, payroll, accounting, invoicing, processing of claims and statements, client plan management and remote care monitoring,\n* Nextech: supplies\u00a0electronic health record and practice management software to specialist secondary care clinics.\n* Enlivio: supplies\u00a0an out-of-hospital patient information and clinical technology platform which serves healthcare organisations across primary, community and pharmacy.\n\nAlayaCare is a global provider of cloud-based care management software. Its main product, AC Cloud, is a cloud-based electronic health record platform. It supports clinical and operational workflows of aged care and disability service providers, including client and participant records, care planning, clinical documentation, rostering and scheduling, mobile workforce management and billing and funding claims. AlayaCare supplies its software to home, community and residential care providers.",
+  "events": [
+    {
+      "date": "2026-12-03T12:00:00Z",
+      "title": "TPG (The Rise Fund IV Acacia)- AlayaCare - Third-Party Questionnaire",
+      "display_title": "TPG (The Rise Fund IV Acacia)- AlayaCare - Third-Party Questionnaire",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/TPG%20-%20AlayaCare%20-%20Third-Party%20Questionnaire.docx",
+      "url_gh": "/mergers/MN-25063/TPG - AlayaCare - Third-Party Questionnaire.pdf",
+      "phase": null
+    },
+    {
+      "date": "2026-12-02T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-70002",
+      "merger_name": "Ethos (TPG) \u2013 EMIS and certain related assets",
+      "acquirers": [
+        "Ethos Bidco, Ltd"
+      ],
+      "targets": [
+        "EMIS Group Limited",
+        "UnitedHealth Group Incorporated (UHG)"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-25003",
+      "merger_name": "Delinea (TPG) - StrongDM",
+      "acquirers": [
+        "Delinea Inc."
+      ],
+      "targets": [
+        "StrongDM, Inc"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-75058",
+      "merger_name": "Kinetic - Tassielink",
+      "acquirers": [
+        "KINETIC HOLDING COMPANY PTY LTD"
+      ],
+      "targets": [
+        "Tassielink Group Pty Ltd",
+        "TASMANIAN TOURS & TRAVEL PTY. LTD."
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      15,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 219,
+    "as_of": "2026-12-02",
+    "estimated_at": "2026-12-03",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 32,
+    "min_days": 26,
+    "max_days": 50,
+    "id_issued_estimated": "2026-10-31",
+    "id_issued_before": "2026-11-06",
+    "id_issued_after": "2026-10-13",
+    "min_days_witness": "WA-25064",
+    "max_days_witness": "WA-25061",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-10-31",
+    "confidence": "medium"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

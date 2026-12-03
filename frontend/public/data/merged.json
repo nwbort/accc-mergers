@@ -16,12 +16,12 @@
   "quiz_total": 4,
   "facts": {
     "volume": {
-      "matters": 925,
-      "notifications": 337,
+      "matters": 926,
+      "notifications": 338,
       "waivers": 588,
       "business_days": 226,
       "per_business_day": 4.1,
-      "quiet_business_days": 6,
+      "quiet_business_days": 5,
       "busiest_day": "2026-08-14",
       "busiest_day_count": 13,
       "by_weekday": [
@@ -40,7 +40,7 @@
         {
           "day": "Wednesday",
           "short": "Wed",
-          "count": 161,
+          "count": 162,
           "weekend": false
         },
         {
@@ -75,7 +75,7 @@
         "Tuesday": 194,
         "Friday": 224,
         "Thursday": 183,
-        "Wednesday": 161,
+        "Wednesday": 162,
         "Saturday": 14,
         "Sunday": 5
       },
@@ -178,7 +178,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 4,
+          "count": 5,
           "estimated": 12,
           "partial": true
         }
@@ -397,10 +397,10 @@
       "response_bd": 35
     },
     "questionnaires": {
-      "published": 335,
-      "questions": 1396,
+      "published": 336,
+      "questions": 1399,
       "median": 3,
-      "at_median": 235,
+      "at_median": 236,
       "most": {
         "merger_id": "MN-30002",
         "merger_name": "Peter Warren - Wakeling Automotive",
@@ -413,7 +413,7 @@
       }
     },
     "pre_notification": {
-      "estimated": 337,
+      "estimated": 338,
       "median_days": 21,
       "longest": [
         {
@@ -434,7 +434,7 @@
       ]
     },
     "parties": {
-      "total": 3019,
+      "total": 3021,
       "top": [
         {
           "id": "australian-venue-co",
@@ -466,7 +466,7 @@
       "top": [
         {
           "name": "Financial Asset Investing",
-          "count": 253
+          "count": 254
         },
         {
           "name": "Other Auxiliary Finance and Investment Services",
@@ -586,7 +586,7 @@
       "tone": "primary",
       "eyebrow": "2026 year in review",
       "heading": "Australia Merged",
-      "lede": "Year one of mandatory merger control. **925 deals** went to the ACCC. Almost all of them were fine.",
+      "lede": "Year one of mandatory merger control. **926 deals** went to the ACCC. Almost all of them were fine.",
       "body": [
         "Almost."
       ],
@@ -597,11 +597,11 @@
       "kind": "stat",
       "tone": "primary-container",
       "eyebrow": "The scale",
-      "stat": 925,
+      "stat": 926,
       "heading": "matters came to the ACCC in 2026",
       "figures": [
         {
-          "value": 337,
+          "value": 338,
           "label": "notifications"
         },
         {
@@ -611,7 +611,7 @@
       ],
       "body": [
         "That's **4.1** per business day.",
-        "Only **6** of the year's 226 business days passed without a single filing."
+        "Only **5** of the year's 226 business days passed without a single filing."
       ],
       "index": 2
     },
@@ -714,7 +714,7 @@
           "month": 12,
           "label": "Dec",
           "name": "December",
-          "count": 4,
+          "count": 5,
           "estimated": 12,
           "partial": true
         }
@@ -776,7 +776,7 @@
         {
           "day": "Wednesday",
           "short": "Wed",
-          "count": 161,
+          "count": 162,
           "weekend": false
         },
         {
@@ -822,7 +822,7 @@
       "ranking": [
         {
           "label": "Financial Asset Investing",
-          "value": 253
+          "value": 254
         },
         {
           "label": "Other Auxiliary Finance and Investment Services",
@@ -845,7 +845,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 2 of 4",
-      "question": "3,019 different companies appeared on the register in 2026. Who turned up most?",
+      "question": "3,021 different companies appeared on the register in 2026. Who turned up most?",
       "options": [
         {
           "key": "genesis-capital",
@@ -891,7 +891,7 @@
       "kind": "quiz",
       "tone": "surface",
       "eyebrow": "Guess \u00b7 3 of 4",
-      "question": "The ACCC published 335 market questionnaires in 2026, asking 1,396 questions. The median asked 3. How many did the most-questioned deal get?",
+      "question": "The ACCC published 336 market questionnaires in 2026, asking 1,399 questions. The median asked 3. How many did the most-questioned deal get?",
       "options": [
         {
           "key": "8",
@@ -913,7 +913,7 @@
       "answer": "16",
       "body": [
         "**16**, for [Peter Warren - Wakeling Automotive](/mergers/MN-30002). The shortest, [Gilead - Arcellx](/mergers/MN-40009), got 2.",
-        "235 of the 335 asked exactly 3 questions, drawing on a standard set."
+        "236 of the 336 asked exactly 3 questions, drawing on a standard set."
       ],
       "coda": "When the ACCC asks a fourth question, pay attention.",
       "answers": [
@@ -1200,7 +1200,7 @@
       "kind": "closing",
       "tone": "primary",
       "eyebrow": "That was year one",
-      "heading": "925 matters",
+      "heading": "926 matters",
       "lede": "See you in 2027.",
       "score_label": "Your quiz results:",
       "share_label": "Share your result",
