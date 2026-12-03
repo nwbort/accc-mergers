@@ -1,10 +1,10 @@
 {
-  "total_mergers": 352,
+  "total_mergers": 353,
   "total_waivers": 588,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 309,
-    "Under assessment": 38,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -65,7 +65,7 @@
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 94
+      "count": 95
     },
     {
       "name": "Non-Residential Property Operators",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-90047",
+      "merger_name": "Salesforce \u2013 Cresta",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T15:41:14+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-60068",
       "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-11-26T12:00:00Z",
       "page_modified_datetime": "2026-11-27T21:19:04+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-85068",
-      "merger_name": "Galderma - ZO Skin Health",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-26T12:00:00Z",
-      "page_modified_datetime": "2026-11-26T16:48:43+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
