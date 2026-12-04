@@ -3,66 +3,6 @@
     {
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
-      "date": "2026-12-04T12:00:00Z",
-      "merger_id": "MN-40054",
-      "merger_name": "Herron Todd White - Valuation Services (Qld)",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-26T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-12-04T12:00:00Z",
-      "merger_id": "MN-40056",
-      "merger_name": "Coles - supermarket site in Narangba East, QLD",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-27T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-12-04T12:00:00Z",
-      "merger_id": "MN-55045",
-      "merger_name": "Coles \u2013 supermarket site in Salisbury South, SA",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-26T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-12-04T12:00:00Z",
-      "merger_id": "MN-75031",
-      "merger_name": "VetPartners \u2013 VetLove",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-10-09T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-12-04T12:00:00Z",
-      "merger_id": "MN-85068",
-      "merger_name": "Galderma - ZO Skin Health",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-26T12:00:00Z"
-    },
-    {
-      "type": "determination_due",
-      "event_type_display": "Determination due",
-      "date": "2026-12-07T12:00:00Z",
-      "merger_id": "MN-75059",
-      "merger_name": "Macquarie Global Infrastructure Fund - SERV",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-10-07T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
       "date": "2026-12-07T12:00:00Z",
       "merger_id": "MN-75071",
       "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
@@ -511,6 +451,26 @@
       "effective_notification_datetime": "2026-12-01T12:00:00Z"
     },
     {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-02T12:00:00Z",
+      "merger_id": "MN-25063",
+      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-02T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-02T12:00:00Z",
+      "merger_id": "MN-60068",
+      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-02T12:00:00Z"
+    },
+    {
       "type": "tribunal_hearing",
       "event_type_display": "Tribunal hearing",
       "date": "2027-03-30T12:00:00Z",
@@ -523,6 +483,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 52,
+  "count": 48,
   "days_ahead": 60
 }

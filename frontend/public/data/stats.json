@@ -3,12 +3,12 @@
   "total_waivers": 592,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 310,
-    "Under assessment": 39,
+    "Assessment completed": 311,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 302,
+    "Approved": 303,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,28 +23,28 @@
     "Not approved": 28
   },
   "clearance_rate": {
-    "cleared": 308,
+    "cleared": 309,
     "not_cleared": 2,
-    "total": 310,
+    "total": 311,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.397476340694006,
-    "median_days": 26,
-    "average_business_days": 20.116719242902207,
-    "median_business_days": 18,
+    "average_days": 29.4874213836478,
+    "median_days": 26.0,
+    "average_business_days": 20.18553459119497,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 65,
-        "percentage": 20.5
+        "percentage": 20.4
       },
       "day20": {
         "count": 229,
-        "percentage": 72.2
+        "percentage": 72.0
       },
       "day30": {
         "count": 296,
-        "percentage": 93.4
+        "percentage": 93.1
       }
     }
   },
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-75059",
+      "merger_name": "Macquarie Global Infrastructure Fund - SERV",
+      "determination": "Approved",
+      "determination_date": "2026-12-04T12:00:00Z",
+      "page_modified_datetime": "2026-12-04T11:40:42+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-55024",
       "merger_name": "PSP Investments - AAA Egg Company",
       "determination": "Referred to phase 2",
@@ -337,17 +348,6 @@
       "determination_type": "phase_transition",
       "is_waiver": false,
       "stage": "Phase 2 - detailed assessment"
-    },
-    {
-      "merger_id": "MN-01072",
-      "merger_name": "Saipem S.p.A - Subsea7 S.A.",
-      "determination": "Approved",
-      "determination_date": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T11:21:27+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 2 - detailed assessment",
-      "has_conditions": false
     }
   ]
 }
