@@ -49,3 +49,18 @@ export const DASHBOARD_PROMOS = [
   AUSTRALIA_MERGED_PROMO,
   REFILED_WAIVERS_PROMO,
 ];
+
+// When the digest page stops carrying the Australia Merged banner: once Friday
+// 8 January is over, Sydney time, so it sees out the holidays. The dashboard
+// keeps it for as long as it stays in DASHBOARD_PROMOS.
+export const MERGED_DIGEST_PROMO_UNTIL = new Date('2027-01-09T00:00:00+11:00');
+
+// The promo banners /digest runs, in priority order, as DASHBOARD_PROMOS. The
+// same campaign as the dashboard's, so dismissing it on either page dismisses
+// it on both.
+export const DIGEST_PROMOS = [
+  {
+    ...AUSTRALIA_MERGED_PROMO,
+    resolve: (now) => (now < MERGED_DIGEST_PROMO_UNTIL ? {} : null),
+  },
+];
