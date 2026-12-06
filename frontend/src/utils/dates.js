@@ -246,6 +246,31 @@ export const formatWeekday = (dateString) => {
 };
 
 /**
+ * A digest's week as the page heads it: "30 November to 6 December 2026",
+ * "1-7 December 2026", or one day as "6 December 2026".
+ *
+ * The digest stores its bounds as Sydney timestamps — the week ends at
+ * 23:59:59.999 on the Sunday — so converting them to the reader's clock moved
+ * the dates for anyone not in Sydney: in New Zealand that Sunday night is
+ * already Monday. The days are read off the stored values instead
+ * (parseDateOnly), which are the days the digest means wherever it is read.
+ */
+export const formatDigestRange = (startDate, endDate) => {
+  if (!startDate || !endDate) return '';
+  const start = parseDateOnly(startDate);
+  const end = parseDateOnly(endDate);
+  if (!isValid(start) || !isValid(end)) return '';
+  const day = (d) => d.getDate();
+  const month = (d) => format(d, 'MMMM');
+  const year = end.getFullYear();
+  if (start.getTime() === end.getTime()) return `${day(start)} ${month(start)} ${year}`;
+  if (month(start) === month(end) && start.getFullYear() === year) {
+    return `${day(start)}-${day(end)} ${month(end)} ${year}`;
+  }
+  return `${day(start)} ${month(start)} to ${day(end)} ${month(end)} ${year}`;
+};
+
+/**
  * Format a date range as day + month for each end (e.g. "2 Sep – 7 Sep"),
  * for agenda views that bundle several days under one heading. Collapses to
  * a single formatted date when the range starts and ends on the same day.

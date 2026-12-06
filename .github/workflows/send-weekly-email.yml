@@ -21,13 +21,14 @@ on:
           - production
           - test
       banner:
-        description: 'Banner under the header (feedback weeks override it)'
+        description: 'Banner under the header (feedback weeks override social/signup; none hides it, feedback ask included)'
         required: false
         default: 'social'
         type: choice
         options:
           - social
           - signup
+          - none
       post_to_linkedin:
         description: 'Also post the digest to LinkedIn (production sends only)'
         required: false
@@ -58,6 +59,27 @@ jobs:
           # The full set: the LinkedIn step imports the ATProto posting code
           pip install -r scripts/requirements.txt
 
+      # Run from a branch, the email's pictures come from that branch's
+      # Cloudflare Pages preview, so a test send shows art main doesn't serve
+      # yet. Pages names a branch's preview by lowercasing it, turning every
+      # other character into a hyphen and keeping 28 characters. If the art
+      # isn't there (no preview, or a name that maps differently), it falls
+      # back to the live site and says so. Links always go to the live site.
+      - name: Choose where the email's pictures load from
+        if: github.ref_name != 'main'
+        run: |
+          alias=$(printf '%s' "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | cut -c1-28)
+          base="https://${alias}.mergers-fyi.pages.dev"
+          art=$(python -c "from scripts.send_weekly_email import PROMO; print(((PROMO or {}).get('art') or {}).get('path', ''))")
+          if [ -z "$art" ]; then
+            echo "The promo has no art; nothing to point at the preview."
+          elif curl -sfI "${base}${art}" > /dev/null; then
+            echo "ASSET_BASE=${base}" >> "$GITHUB_ENV"
+            echo "Pictures load from ${base}"
+          else
+            echo "::warning::${base}${art} isn't served; pictures load from the live site"
+          fi
+
       - name: Send weekly digest email
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -66,7 +88,8 @@ jobs:
           # Scheduled runs have no inputs and default to production
           AUDIENCE: ${{ inputs.audience || 'production' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
-          # social: follow us on LinkedIn/Bluesky; signup: "were you forwarded this?"
+          # social: follow us on LinkedIn/Bluesky; signup: "were you forwarded this?";
+          # none: no strip at all, not even a feedback week's ask
           BANNER: ${{ inputs.banner || 'social' }}
         run: python -m scripts.send_weekly_email
 

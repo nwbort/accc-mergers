@@ -119,7 +119,8 @@ def test_says_what_it_covers_and_that_the_year_is_not_over(payload):
 
 
 def test_a_finished_year_says_so(register, questionnaires):
-    done = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 31), live=True)
+    done = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 31), live=True,
+                           freeze_after=None)
     assert done["complete"] is True
     assert "not over" not in done["coverage"]
 
@@ -684,9 +685,152 @@ def test_the_switch_is_what_decides(register, questionnaires, monkeypatch):
     assert merged.generate(register, questionnaires, year=YEAR, today=AS_AT)["live"] is True
 
 
-def test_the_switch_is_off_so_nothing_is_published_by_accident():
-    """The deck goes live by a deliberate edit, not by a merge."""
-    assert merged.LIVE is False, (
-        "set LIVE back to False, or if this is the launch, drop 'Coming soon.' "
-        "from STATIC_PAGE_META['/merged'] and update this test"
-    )
+def test_the_deck_is_published():
+    """The deck went live by a deliberate edit; withdrawing it is another.
+
+    Setting LIVE back to False means restoring "Coming soon." to
+    STATIC_PAGE_META['/merged'] and dropping AUSTRALIA_MERGED_PROMO too.
+    """
+    assert merged.LIVE is True
+
+
+# --------------------------------------------------------------------------
+# dead heats and the waiver nowcast
+# --------------------------------------------------------------------------
+
+def _party(party_id, name):
+    return {"name": name, "party_page": {"id": party_id, "name": name}}
+
+
+def _with_parties(register, tallies):
+    """``register`` plus matters filed by each party, ``{(id, name): count}``."""
+    extra = []
+    n = 100
+    for (party_id, name), count in tallies.items():
+        for _ in range(count):
+            n += 1
+            extra.append(_matter(
+                f"MN-{n:05d}", f"{name} – Target {n}", filed="2026-07-06",
+                decided="2026-08-03", determination=merger_status.APPROVED,
+                acquirers=[_party(party_id, name)],
+            ))
+    return register + extra
+
+
+def test_a_dead_heat_for_busiest_party_accepts_every_leader(register, questionnaires):
+    tallies = {
+        ("coles", "Coles Group"): 3,
+        ("avc", "Australian Venue Co"): 3,
+        ("eqt", "EQT"): 2,
+        ("genesis", "Genesis Capital"): 1,
+        ("vets", "Vets Central"): 1,
+    }
+    payload = merged.generate(_with_parties(register, tallies), questionnaires,
+                              year=YEAR, today=AS_AT, live=True)
+    quiz = card(payload, "quiz-parties")
+
+    assert sorted(quiz["answers"]) == ["avc", "coles"]
+    assert quiz["answer"] in quiz["answers"]
+    # Both leaders offered, with two wrong answers beside them.
+    keys = [o["key"] for o in quiz["options"]]
+    assert {"coles", "avc"} <= set(keys) and len(keys) == 4
+    # The reveal says it was a tie, and never calls a leader "second".
+    body = quiz["body"][0]
+    assert "dead heat" in body and "3 matters each" in body
+    assert "second" not in body
+    assert "Next was EQT, with 2." in body
+    # Neither right answer is the free first option.
+    assert keys[0] not in quiz["answers"]
+
+
+def test_an_outright_winner_keeps_the_old_reveal(register, questionnaires):
+    tallies = {
+        ("coles", "Coles Group"): 4,
+        ("avc", "Australian Venue Co"): 3,
+        ("eqt", "EQT"): 2,
+        ("genesis", "Genesis Capital"): 1,
+    }
+    payload = merged.generate(_with_parties(register, tallies), questionnaires,
+                              year=YEAR, today=AS_AT, live=True)
+    quiz = card(payload, "quiz-parties")
+    assert quiz["answers"] == ["coles"]
+    assert quiz["body"] == ["**Coles Group: 4 matters.** Australian Venue Co was second with 3."]
+
+
+def test_every_quiz_names_its_right_answers(payload):
+    for quiz in (c for c in payload["cards"] if c["kind"] == "quiz"):
+        keys = {o["key"] for o in quiz["options"]}
+        assert quiz["answers"] and set(quiz["answers"]) <= keys, quiz["id"]
+        assert quiz["answer"] == quiz["answers"][0], quiz["id"]
+
+
+def test_each_month_carries_the_undecided_waiver_estimate(register, questionnaires, monkeypatch):
+    monkeypatch.setattr(merged, "pending_waivers_estimate",
+                        lambda mergers, as_at: {"2026-11": 12, "2026-10": 2, "2025-11": 99})
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
+    months = {m["label"]: m for m in payload["facts"]["volume"]["months"]}
+    assert months["Nov"]["estimated"] == 12
+    assert months["Oct"]["estimated"] == 2
+    assert months["Jan"]["estimated"] == 0
+    # Shaded on the chart, never added into a count the copy quotes.
+    assert months["Nov"]["count"] == 0
+    assert card(payload, "months")["months"] == payload["facts"]["volume"]["months"]
+
+
+# --------------------------------------------------------------------------
+# the freeze
+# --------------------------------------------------------------------------
+
+FREEZE = dt.date(2026, 12, 4)
+
+
+def test_before_the_freeze_the_deck_keeps_rolling(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 4),
+                              live=True, freeze_after=FREEZE)
+    assert payload["as_at"] == "2026-12-04"
+    assert payload["frozen"] is False
+
+
+def test_the_first_run_after_the_freeze_stops_the_figures_at_it(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 7),
+                              live=True, freeze_after=FREEZE, previous=None)
+    assert payload["as_at"] == "2026-12-04"
+    assert payload["frozen"] is True
+    assert "4 December 2026" in payload["coverage"]
+
+
+def test_a_frozen_deck_is_handed_back_as_it_stands(register, questionnaires):
+    frozen = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 5),
+                             live=True, freeze_after=FREEZE)
+    # The register moves on; the deck must not.
+    later = register + [_matter("MN-09999", "Late – Arrival", filed="2026-12-07")]
+    again = merged.generate(later, questionnaires, year=YEAR, today=dt.date(2026, 12, 8),
+                            live=True, freeze_after=FREEZE, previous=frozen)
+    assert again is frozen
+
+
+def test_an_edition_from_before_the_freeze_is_not_mistaken_for_the_frozen_one(register, questionnaires):
+    rolling = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 3),
+                              live=True, freeze_after=FREEZE)
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 6),
+                              live=True, freeze_after=FREEZE, previous=rolling)
+    assert payload is not rolling
+    assert payload["frozen"] is True and payload["as_at"] == "2026-12-04"
+
+
+def test_the_teaser_is_never_frozen(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 8),
+                              live=False, freeze_after=FREEZE)
+    assert payload["live"] is False and "frozen" not in payload
+
+
+def test_no_freeze_date_keeps_it_rolling_for_good(register, questionnaires):
+    payload = merged.generate(register, questionnaires, year=YEAR, today=dt.date(2026, 12, 20),
+                              live=True, freeze_after=None)
+    assert payload["as_at"] == "2026-12-20" and payload["frozen"] is False
+
+
+def test_cards_run_in_card_order(payload):
+    ids = [c["id"] for c in payload["cards"]]
+    assert ids == [i for i in merged.CARD_ORDER if i in ids]
+    assert len(set(merged.CARD_ORDER)) == len(merged.CARD_ORDER)

@@ -3,6 +3,7 @@ import {
   calculateBusinessDays,
   calculateDuration,
   formatDate,
+  formatDigestRange,
   getBusinessDaysRemaining,
   getCalendarDaysUntil,
   getDaysRemaining,
@@ -386,5 +387,39 @@ describe('trailingMonths', () => {
     expect(trailingMonths(block, { end: '2026-12', fill: 0 }))
       .toEqual({ labels: ['2026-10', '2026-11', '2026-12'], n: [1, 2, 0] });
     expect(trailingMonths(undefined)).toBeUndefined();
+  });
+});
+
+describe('formatDigestRange', () => {
+  const START = '2026-11-30T00:00:00+11:00';
+  const END = '2026-12-06T23:59:59.999999+11:00';
+  // vi.stubEnv sets process.env.TZ, which Node honours from the next Date.
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('reads the week off the stored days', () => {
+    expect(formatDigestRange(START, END)).toBe('30 November to 6 December 2026');
+    expect(formatDigestRange('2026-12-07T00:00:00+11:00', '2026-12-13T23:59:59+11:00'))
+      .toBe('7-13 December 2026');
+    expect(formatDigestRange('2026-12-28T00:00:00+11:00', '2027-01-03T23:59:59+11:00'))
+      .toBe('28 December to 3 January 2027');
+    expect(formatDigestRange(END, END)).toBe('6 December 2026');
+  });
+
+  it("is the same week in New Zealand, where Sydney's Sunday night is Monday", () => {
+    vi.stubEnv('TZ', 'Pacific/Auckland');
+    // What the page used to do: the reader's clock, a day late.
+    expect(new Date(END).getDate()).toBe(7);
+    expect(formatDigestRange(START, END)).toBe('30 November to 6 December 2026');
+  });
+
+  it('and west of Sydney, where Monday midnight is still Sunday', () => {
+    vi.stubEnv('TZ', 'Australia/Perth');
+    expect(new Date(START).getDate()).toBe(29);
+    expect(formatDigestRange(START, END)).toBe('30 November to 6 December 2026');
+  });
+
+  it('says nothing rather than a wrong date', () => {
+    expect(formatDigestRange(null, END)).toBe('');
+    expect(formatDigestRange('nonsense', END)).toBe('');
   });
 });

@@ -11,8 +11,9 @@ from the enriched mergers; every sentence is written in `_cards()`, which reads
 those figures out of one `facts` dict. Editing the copy means editing strings in
 one place and cannot change a number. The page then has no arithmetic in it.
 
-**The year is a snapshot, not a live view.** `as_at` is the day the file was
-generated and `complete` says whether the year has actually finished, because a
+**The year is a snapshot, not a live view.** `as_at` is the day (in Sydney)
+the file was generated, or :data:`FREEZE_AFTER` once that has passed and the
+deck is frozen, and `complete` says whether the year has actually finished, because a
 "year in review" published in December is covering eleven months and should say
 so. A card that depends on the cut-off (the monthly chart's last bar) carries
 `partial` so the page can mark it rather than let a short month read as a
@@ -32,6 +33,7 @@ import datetime as dt
 import hashlib
 import math
 from collections import Counter, defaultdict
+from zoneinfo import ZoneInfo
 
 from scripts.constants import merger_status
 from scripts.generate.static_data.business_days import (
@@ -39,6 +41,7 @@ from scripts.generate.static_data.business_days import (
     is_business_day,
 )
 from scripts.generate.static_data.outputs import extensions as extensions_out
+from scripts.generate.static_data.outputs.analysis import pending_waivers_estimate
 from scripts.merger_filters import filter_notifications, filter_waivers
 
 # The year the deck covers. A 2027 edition changes this line and nothing else.
@@ -54,13 +57,29 @@ YEAR = 2026
 #: /data/merged.json. Not generating them is the only version of "not shown"
 #: that holds.
 #:
-#: To publish: set this True and push. The pipeline regenerates on its next
-#: run and the deck appears. Two other lines are waiting for that same moment
-#: and nothing points at them, so they are named here:
-#:   - STATIC_PAGE_META['/merged'] in frontend/src/utils/pageMeta.js still
-#:     says "Coming soon." in its description.
-#:   - PROMO in frontend/src/constants/promo.js has no banner for it.
-LIVE = False
+#: Publishing it also took the "Coming soon." off STATIC_PAGE_META['/merged']
+#: in frontend/src/utils/pageMeta.js and added AUSTRALIA_MERGED_PROMO to
+#: frontend/src/constants/promo.js; set this back to False and undo those two
+#: to withdraw it.
+LIVE = True
+
+#: The last day the deck counts, in Sydney time, or None to keep it rolling.
+#:
+#: Until the end of this day every run regenerates the deck as usual. The
+#: first run after it writes the final edition — its figures stop at this
+#: date, and it is marked ``frozen`` — and every run after that hands that
+#: edition back byte for byte, so the deck stops moving whenever it actually
+#: goes live. Copy edits made after the freeze therefore don't show either:
+#: to change the frozen deck, delete ``frontend/public/data/merged.json`` (or
+#: move this date) and regenerate.
+FREEZE_AFTER: dt.date | None = dt.date(2026, 12, 4)
+
+#: The deck is dated where the register is kept, not in the runner's UTC,
+#: which is still on yesterday for the first ten or eleven hours of a
+#: Sydney day.
+SYDNEY = ZoneInfo("Australia/Sydney")
+
+_UNSET = object()
 
 #: What the page shows until then. Written here with the rest of the copy, and
 #: drawn by the deck's own card component, so the teaser is a card of the deck
@@ -193,7 +212,7 @@ def _ref(merger: dict) -> dict:
 # facts
 # --------------------------------------------------------------------------
 
-def _volume(filed_this_year: list, notifications: list, waivers: list,
+def _volume(filed_this_year: list, notifications: list, waivers: list, all_matters: list,
             year: int, as_at: dt.date) -> dict:
     """How many matters arrived, how often, and on which days."""
     days = [_date(_filed(m)) for m in filed_this_year]
@@ -210,6 +229,13 @@ def _volume(filed_this_year: list, notifications: list, waivers: list,
         default=None,
     )
 
+    # Waivers reach the register only once decided, so the last month or two
+    # read low. The /analysis monthly-volume chart tops them up with a nowcast
+    # of the waivers already filed but still undecided; this is the same
+    # figure, stacked on the same bars, so the deck's shape of the year does
+    # not show a collapse in November that is only the ACCC's in-tray.
+    pending = pending_waivers_estimate(all_matters, as_at)
+
     months = []
     for index, label in enumerate(MONTH_LABELS, start=1):
         month_days = [d for d in days if d and d.month == index]
@@ -220,6 +246,9 @@ def _volume(filed_this_year: list, notifications: list, waivers: list,
             "label": label,
             "name": dt.date(year, index, 1).strftime("%B"),
             "count": len(month_days),
+            # Estimated waivers filed this month and not yet decided: drawn
+            # shaded above the count, never added into it or quoted.
+            "estimated": pending.get(f"{year}-{index:02d}", 0),
             # The month the cut-off falls in is still running, so its bar is
             # short for a reason the reader needs told.
             "partial": index == as_at.month and as_at.year == year,
@@ -574,8 +603,16 @@ def _parties(filed_this_year: list) -> dict:
                     continue
                 seen[key].add(m.get("merger_id"))
                 counts[(key, name)] += 1
-    top = [{"id": key, "name": name, "count": n} for (key, name), n in counts.most_common(4)]
-    return {"total": len(counts), "top": top}
+    # Ranked by count, then by name, so a tie anywhere in the list is broken
+    # the same way on every run rather than by which matter was read first.
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0][1].casefold(), item[0][0]))
+    rows = [{"id": key, "name": name, "count": n} for (key, name), n in ranked]
+    # Everyone level on the top count is a leader. They all stay in the list,
+    # however many there are, with at least two others behind them for the
+    # quiz to offer as wrong answers.
+    leaders = [r for r in rows if rows and r["count"] == rows[0]["count"]]
+    top = rows[:max(4, len(leaders) + 2)]
+    return {"total": len(counts), "top": top, "leaders": [r["id"] for r in leaders]}
 
 
 def _industries(filed_this_year: list) -> dict:
@@ -719,7 +756,7 @@ def build_facts(mergers: list, questionnaire_data: dict | None,
     waivers = filter_waivers(filed_this_year)
 
     return {
-        "volume": _volume(filed_this_year, notifications, waivers, year, as_at),
+        "volume": _volume(filed_this_year, notifications, waivers, mergers, year, as_at),
         "durations": _durations(notifications, waivers, mergers, year),
         "outcomes": _outcomes(waivers, mergers, year),
         "phase_2": _phase_2(mergers, year),
@@ -763,6 +800,38 @@ SHORT_NAMES = {
 # A guess with one or two options is not a guess. A card that cannot field at
 # least this many real options is dropped rather than shown as a formality.
 MIN_QUIZ_OPTIONS = 3
+
+#: The deck's running order, by card id. `_cards()` builds the cards in
+#: whatever order reads best in code; this is the order they are shown in,
+#: so moving a card is moving its line here. The story: how much came in;
+#: who and what; the process in the order it happens (before the clock, the
+#: questionnaire, the decision); the verdict, whose "Almost." the hard cases
+#: then unpack; the longest-review quiz as a recap of them, where Coles is
+#: the name freshest in mind and not the answer; and an upbeat finish.
+#: Every card `_cards()` can make must be listed (a test checks it); a card
+#: the data doesn't support is simply absent.
+CARD_ORDER = (
+    "opening",
+    "scale",
+    "months",
+    "quiz-weekday",
+    "industries",
+    "quiz-parties",
+    "pre-notification",
+    "quiz-questions",
+    "speed",
+    "verdict",
+    "extensions",
+    "extension-cost",
+    "phase-2",
+    "refusals",
+    "long-war",
+    "appeals",
+    "quiz-longest",
+    "comeback",
+    "your-year",
+    "closing",
+)
 
 # Three lines, because that is how it reads when it is pasted somewhere.
 SHARE_TEXT = (
@@ -896,7 +965,7 @@ def _gap_phrase(business_days: int) -> str:
     return "months later"
 
 
-def _shuffled(options: list[dict], salt: str, answer: str | None = None) -> list[dict]:
+def _shuffled(options: list[dict], salt: str, answer: str | list[str] | None = None) -> list[dict]:
     """A quiz's options, scrambled the same way on every run.
 
     The options arrive ranked, which puts the answer first every time. Sorted
@@ -913,7 +982,13 @@ def _shuffled(options: list[dict], salt: str, answer: str | None = None) -> list
         options,
         key=lambda o: hashlib.sha256(f"{salt}:{o['key']}".encode()).hexdigest(),
     )
-    if answer is not None and len(out) > 1 and out[0]["key"] == answer:
+    right = {answer} if isinstance(answer, str) else set(answer or ())
+    # With more than one right answer, rotate past all of them: the point is
+    # that the first option is not a free point. If every option is right
+    # there is nothing to rotate to, so leave it.
+    for _ in range(len(out)):
+        if out[0]["key"] not in right:
+            break
         out = out[1:] + out[:1]
     return out
 
@@ -956,6 +1031,26 @@ def _runner_up(run: dict) -> str:
     return f"{text}, before the parties withdrew"
 
 
+def _party_reveal(leaders: list[dict], runner_up: dict | None) -> str:
+    """The busiest-party reveal, which has to cope with a dead heat.
+
+    A tie is a real result rather than a flaw in the question, so every
+    leader counts as right (the page marks it so), and the line names them
+    together instead of calling one "second" on the same count.
+    """
+    count = leaders[0]["count"]
+    if len(leaders) == 1:
+        text = f"**{leaders[0]['name']}: {count} matters.**"
+        if runner_up:
+            text += f" {runner_up['name']} was second with {runner_up['count']}."
+        return text
+    names = _join([r["name"] for r in leaders])
+    text = f"**A dead heat: {names}, {count} matters each.**"
+    if runner_up:
+        text += f" Next was {runner_up['name']}, with {runner_up['count']}."
+    return text
+
+
 def _join(items: list[str]) -> str:
     """"a, b and c" — a list as a sentence reads it.
 
@@ -985,7 +1080,10 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
     longest = d["longest_concluded"]
     slowest = longest[0] if longest else None
     top_party = parties["top"][0] if parties["top"] else None
-    runner_up = parties["top"][1] if len(parties["top"]) > 1 else None
+    leaders = [r for r in parties["top"] if r["id"] in set(parties.get("leaders") or [])]
+    runner_up = (
+        parties["top"][len(leaders)] if len(parties["top"]) > len(leaders) else None
+    )
     first_refile = refiles["first"]
 
     cards = [{
@@ -1142,6 +1240,86 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             ),
         })
 
+    if pre["longest"]:
+        cards.append({
+            "id": "pre-notification",
+            "kind": "stat",
+            "tone": "secondary-container",
+            "eyebrow": "Before the clock even starts",
+            "stat": pre["median_days"],
+            "heading": "estimated median days in pre-notification, before day one",
+            "body": [
+                f"The longest: **{_link(pre['longest'][0]['merger_id'], pre['longest'][0]['merger_name'])}**, "
+                f"an estimated **{pre['longest'][0]['days']} days** of conversation with "
+                f"the ACCC before the clock even started. "
+                + _join([
+                    _link(r["merger_id"], r["merger_name"]) for r in pre["longest"][1:]
+                ])
+                + (
+                    " took the next two places."
+                    if len(pre["longest"]) > 2
+                    else " took second place."
+                ),
+            ],
+        })
+
+    if len(parties["top"]) >= MIN_QUIZ_OPTIONS:
+        cards.append({
+            "id": "quiz-parties",
+            "kind": "quiz",
+            "tone": "surface",
+            "eyebrow": "Guess",
+            "question": (
+                f"{parties['total']:,} different companies appeared on the register in "
+                f"{year}. Who turned up most?"
+            ),
+            "options": _shuffled(
+                [{"key": r["id"], "label": r["name"]} for r in parties["top"]],
+                "quiz-parties",
+                [r["id"] for r in leaders],
+            ),
+            "answer": top_party["id"],
+            "answers": [r["id"] for r in leaders],
+            "body": [_party_reveal(leaders, runner_up)],
+        })
+
+    if inds["top"]:
+        cards.append({
+            "id": "industries",
+            "kind": "ranking",
+            "tone": "primary-container",
+            "eyebrow": "What Australia actually bought",
+            "heading": (
+                f"The most-tagged industry of the year was {inds['top'][0]['name']}."
+            ),
+            "ranking": [
+                {"label": r["name"], "value": r["count"]} for r in inds["top"]
+            ],
+            "ranking_unit": "Industry",
+        })
+
+    if first_refile:
+        cards.append({
+            "id": "comeback",
+            "kind": "stat",
+            "tone": "cleared",
+            # Not an outcome: a comeback is a matter going round again, so it
+            # takes the refiled mark rather than spending the cleared seal.
+            "glyph": GLYPH_REFILED,
+            "eyebrow": "The comeback kids",
+            "lede": "Getting knocked back isn't the end.",
+            "stat": refiles["refiled"],
+            "heading": "deals were refused a waiver and came back as a full notification",
+            "body": [
+                f"Of the {refiles['completed']} that have finished, "
+                f"**{refiles['cleared']} were cleared at phase 1.**",
+                f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
+                f"the first knocked back, {first_refile['waiver_business_days']} business "
+                f"days after filing, only to come back stronger "
+                f"{_gap_phrase(first_refile['gap_business_days'])}.",
+            ],
+        })
+
     if o["clearance_rate_pct"] is not None:
         body = []
         if o["waiver_grant_rate_pct"] is not None:
@@ -1198,7 +1376,9 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         cards.append({
             "id": "quiz-longest",
             "kind": "quiz",
-            "tone": "surface",
+            # The red tint rather than the plain surface: the longest reviews
+            # are the deck's hard cases, which it closes (see CARD_ORDER).
+            "tone": "refused",
             "eyebrow": "Guess",
             "question": f"Which review concluded in {year} took the longest?",
             "options": _shuffled(
@@ -1392,91 +1572,6 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "body": [],
         })
 
-    if pre["longest"]:
-        cards.append({
-            "id": "pre-notification",
-            "kind": "stat",
-            "tone": "secondary-container",
-            "eyebrow": "Before the clock even starts",
-            "stat": pre["median_days"],
-            "heading": "estimated median days in pre-notification, before day one",
-            "body": [
-                f"The longest: **{_link(pre['longest'][0]['merger_id'], pre['longest'][0]['merger_name'])}**, "
-                f"an estimated **{pre['longest'][0]['days']} days** of conversation with "
-                f"the ACCC before the clock even started. "
-                + _join([
-                    _link(r["merger_id"], r["merger_name"]) for r in pre["longest"][1:]
-                ])
-                + (
-                    " took the next two places."
-                    if len(pre["longest"]) > 2
-                    else " took second place."
-                ),
-            ],
-        })
-
-    if len(parties["top"]) >= MIN_QUIZ_OPTIONS:
-        cards.append({
-            "id": "quiz-parties",
-            "kind": "quiz",
-            "tone": "surface",
-            "eyebrow": "Guess",
-            "question": (
-                f"{parties['total']:,} different companies appeared on the register in "
-                f"{year}. Who turned up most?"
-            ),
-            "options": _shuffled(
-                [{"key": r["id"], "label": r["name"]} for r in parties["top"]],
-                "quiz-parties",
-                top_party["id"],
-            ),
-            "answer": top_party["id"],
-            "body": [
-                f"**{top_party['name']}: {top_party['count']} matters.**"
-                + (
-                    f" {runner_up['name']} was second with {runner_up['count']}."
-                    if runner_up else ""
-                ),
-            ],
-        })
-
-    if inds["top"]:
-        cards.append({
-            "id": "industries",
-            "kind": "ranking",
-            "tone": "primary-container",
-            "eyebrow": "What Australia actually bought",
-            "heading": (
-                f"The most-tagged industry of the year was {inds['top'][0]['name']}."
-            ),
-            "ranking": [
-                {"label": r["name"], "value": r["count"]} for r in inds["top"]
-            ],
-            "ranking_unit": "Industry",
-        })
-
-    if first_refile:
-        cards.append({
-            "id": "comeback",
-            "kind": "stat",
-            "tone": "cleared",
-            # Not an outcome: a comeback is a matter going round again, so it
-            # takes the refiled mark rather than spending the cleared seal.
-            "glyph": GLYPH_REFILED,
-            "eyebrow": "The comeback kids",
-            "lede": "Getting knocked back isn't the end.",
-            "stat": refiles["refiled"],
-            "heading": "deals were refused a waiver and came back as a full notification",
-            "body": [
-                f"Of the {refiles['completed']} that have finished, "
-                f"**{refiles['cleared']} were cleared at phase 1.**",
-                f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
-                f"the first knocked back, {first_refile['waiver_business_days']} business "
-                f"days after filing, only to come back stronger "
-                f"{_gap_phrase(first_refile['gap_business_days'])}.",
-            ],
-        })
-
     # The only card the generator cannot write: the figures come from this
     # browser's own follow list. `{followed}` and `{industries}` are filled in
     # by the page (pages/Merged.jsx), which is also why the counts are not in
@@ -1538,22 +1633,32 @@ def _question_options(answer: int) -> list[dict]:
 def _quiz(cards: list[dict]) -> list[dict]:
     """The quiz cards in order, as the page's score needs them."""
     return [
-        {"id": c["id"], "question": c["question"], "answer": c["answer"]}
+        {"id": c["id"], "question": c["question"], "answer": c["answer"], "answers": c["answers"]}
         for c in cards if c["kind"] == "quiz"
     ]
 
 
 def generate(mergers: list, questionnaire_data: dict | None = None,
              *, year: int = YEAR, today: dt.date | None = None,
-             live: bool | None = None) -> dict:
+             live: bool | None = None, previous: dict | None = None,
+             freeze_after=_UNSET) -> dict:
     """Return the merged.json payload.
 
     Until :data:`LIVE`, that payload is the teaser and nothing else: no facts,
     no cards, no answers. The file is served publicly, so anything in it is
     published whatever the page chooses to draw.
+
+    ``previous`` is the merged.json already on disk. Past
+    :data:`FREEZE_AFTER`, a frozen one is returned unchanged; otherwise the
+    deck is built with its figures stopping at the freeze date and marked
+    frozen, which makes it the one every later run keeps.
     """
-    as_at = today or dt.date.today()
+    today = today or dt.datetime.now(SYDNEY).date()
+    freeze = FREEZE_AFTER if freeze_after is _UNSET else freeze_after
+    frozen = freeze is not None and today > freeze
+    as_at = freeze if frozen else today
     if not (LIVE if live is None else live):
+        as_at = today
         return {
             "live": False,
             "year": year,
@@ -1561,10 +1666,22 @@ def generate(mergers: list, questionnaire_data: dict | None = None,
             "coming_soon": COMING_SOON,
             "cards": [],
         }
+    if (frozen and previous and previous.get("live") and previous.get("frozen")
+            and previous.get("year") == year and previous.get("as_at") == freeze.isoformat()):
+        return previous
     _check_short_names(mergers)
     facts = build_facts(mergers, questionnaire_data, year, as_at)
     filed_this_year = [m for m in mergers if _in_year(_filed(m), year)]
     cards = _cards(facts, mergers, filed_this_year, year, as_at)
+    unplaced = [c["id"] for c in cards if c["id"] not in CARD_ORDER]
+    if unplaced:
+        raise ValueError(f"cards missing from CARD_ORDER: {unplaced}")
+    cards.sort(key=lambda c: CARD_ORDER.index(c["id"]))
+    for card in cards:
+        # Every quiz names all its right answers, so the page has one rule to
+        # score by. `answer` stays as the first of them for older readers.
+        if card["kind"] == "quiz":
+            card.setdefault("answers", [card["answer"]])
     quiz = _quiz(cards)
     complete = as_at >= dt.date(year, 12, 31)
 
@@ -1577,6 +1694,8 @@ def generate(mergers: list, questionnaire_data: dict | None = None,
         "live": True,
         "year": year,
         "as_at": as_at.isoformat(),
+        # The final edition: later runs return this file as it stands.
+        "frozen": frozen,
         "complete": complete,
         "coverage": (
             f"Figures cover 1 January to 31 December {year}."

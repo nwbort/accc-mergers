@@ -267,3 +267,26 @@ def test_a_phase_2_clearance_shows_its_own_card():
 
 def test_a_phase_1_clearance_keeps_the_plain_card():
     assert current_card(decided()) == "cleared-by-the-accc.png"
+
+
+# --------------------------------------------------------------------------
+# the digest email's Australia Merged promo art
+# --------------------------------------------------------------------------
+
+def test_the_email_promo_art_is_committed_as_drawn():
+    """Redraw with `python -m scripts.generate.og_cards` when this fails."""
+    from scripts.generate import merged_og
+
+    committed = og_cards.EMAIL_DIR / og_cards.MERGED_EMAIL_ART
+    assert committed.read_bytes() == merged_og.render_email_art()
+
+
+def test_every_piece_of_the_email_art_lands_on_it():
+    from scripts.generate import merged_og
+
+    for shape, colour, cx, cy, size, _turn in merged_og.EMAIL_PIECES:
+        assert colour in merged_og.CONFETTI and shape in merged_og.SHAPES
+        assert cx - size < merged_og.EMAIL_ART_WIDTH and cx + size > 0, (shape, cx)
+        assert cy - size < merged_og.EMAIL_ART_HEIGHT and cy + size > 0, (shape, cy)
+        # The left edge borders the card's text, so nothing crosses it.
+        assert cx - size >= 0, (shape, cx)
