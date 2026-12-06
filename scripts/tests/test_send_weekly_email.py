@@ -303,6 +303,35 @@ class TestHeaderBanner:
         assert swe.LINKEDIN_URL in swe.build_html_email(_digest())
 
 
+class TestNoBanner:
+    """BANNER=none: no strip under the masthead, not even a feedback week's."""
+
+    FEEDBACK_WEEK = '2026-11-30T00:00:00+11:00'
+
+    def _feedback_digest(self):
+        digest = _digest()
+        digest['period_start'] = self.FEEDBACK_WEEK
+        return digest
+
+    def test_it_is_a_feedback_week(self):
+        assert swe._is_feedback_week(self.FEEDBACK_WEEK)
+        assert 'Got thoughts' in swe.build_html_email(self._feedback_digest(), 'social')
+
+    def test_none_leaves_the_strip_out_even_in_a_feedback_week(self):
+        html = swe.build_html_email(self._feedback_digest(), 'none')
+        assert '<!-- BANNER -->' not in html
+        assert 'Got thoughts' not in html
+        assert 'now on social media' not in html
+        assert 'Were you forwarded' not in html
+        text = swe.build_text_email(self._feedback_digest(), 'none')
+        assert 'Got thoughts' not in text
+        assert 'Follow mergers.fyi' not in text
+        assert 'Unsubscribe' in text
+
+    def test_none_is_an_accepted_choice(self):
+        assert 'none' in swe.BANNERS
+
+
 class TestPromo:
     PROMO = {
         'path': '/somewhere',

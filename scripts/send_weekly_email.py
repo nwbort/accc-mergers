@@ -20,7 +20,10 @@ Optional environment variables:
                                'social' (default) invites readers to follow the
                                LinkedIn and Bluesky accounts, 'signup' asks a
                                forwarded reader to subscribe. Feedback weeks
-                               override either with the feedback ask.
+                               override either with the feedback ask. 'none'
+                               leaves the strip out altogether, feedback ask
+                               included, for a week whose promo should stand
+                               alone.
 
 The promo card above that strip is not an env var: it is whatever PROMO says,
 edited in this file like the dashboard's constants/promo.js.
@@ -56,7 +59,7 @@ ASSET_BASE = os.environ.get("ASSET_BASE", "").strip().rstrip("/") or SITE_BASE
 BLUESKY_URL = f"{SITE_BASE}/bluesky"
 LINKEDIN_URL = f"{SITE_BASE}/linkedin"
 
-BANNERS = ("social", "signup")
+BANNERS = ("social", "signup", "none")
 DEFAULT_BANNER = "social"
 
 
@@ -499,7 +502,9 @@ def build_text_email(digest: dict, banner: str | None = None, promo: dict | None
         "You're receiving this because you subscribed at mergers.fyi.",
         f"Unsubscribe: {unsub_var}",
     ]
-    if _is_feedback_week(digest.get("period_start", "")):
+    if banner == "none":
+        pass
+    elif _is_feedback_week(digest.get("period_start", "")):
         footer.insert(0, "Got thoughts, feedback or any market gossip? Just reply to this email - we'd love to hear from you.")
     elif banner == "social":
         footer.insert(0, "Follow mergers.fyi for new deals and decisions as they happen:")
@@ -1284,7 +1289,10 @@ def _promo_row(cell: str) -> str:
 def build_html_email(digest: dict, banner: str | None = None, promo: dict | None = PROMO) -> str:
     banner = banner or banner_choice()
     date_range = format_date_range(digest["period_start"], digest["period_end"])
-    show_feedback = _is_feedback_week(digest.get("period_start", ""))
+    # "none" is an explicit choice for the week, so it outranks the feedback
+    # ask as well as the two banners.
+    show_banner = banner != "none"
+    show_feedback = show_banner and _is_feedback_week(digest.get("period_start", ""))
     c = _counts(digest)
 
     appealed = digest.get("deals_appealed_to_tribunal") or []
@@ -1337,6 +1345,19 @@ def build_html_email(digest: dict, banner: str | None = None, promo: dict | None
 
     white = 'bgcolor="#ffffff" style="background-color:#ffffff;'
     gutter = "padding-left:40px;padding-right:40px;"
+    banner_row = f"""<!-- BANNER -->
+        <tr>
+          <td class="gutter" {white}{gutter}padding-top:{"12" if promo else "28"}px;">
+            <table {FULL_TABLE}>
+              <tr>
+                <td bgcolor="{GREEN_PALE}" style="background-color:{GREEN_PALE};border-left:3px solid {GREEN};
+                           padding:14px 18px;font-family:{FONT};font-size:13px;line-height:20px;color:{GREEN_ON_PALE};">
+                  {header_cta}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>""" if show_banner else ""
 
     return f"""<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -1421,19 +1442,7 @@ def build_html_email(digest: dict, banner: str | None = None, promo: dict | None
         <!-- PROMO -->
         {build_promo(promo)}
 
-        <!-- BANNER -->
-        <tr>
-          <td class="gutter" {white}{gutter}padding-top:{"12" if promo else "28"}px;">
-            <table {FULL_TABLE}>
-              <tr>
-                <td bgcolor="{GREEN_PALE}" style="background-color:{GREEN_PALE};border-left:3px solid {GREEN};
-                           padding:14px 18px;font-family:{FONT};font-size:13px;line-height:20px;color:{GREEN_ON_PALE};">
-                  {header_cta}
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
+        {banner_row}
 
         <!-- SECTIONS -->
         <tr>

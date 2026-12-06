@@ -21,13 +21,14 @@ on:
           - production
           - test
       banner:
-        description: 'Banner under the header (feedback weeks override it)'
+        description: 'Banner under the header (feedback weeks override social/signup; none hides it, feedback ask included)'
         required: false
         default: 'social'
         type: choice
         options:
           - social
           - signup
+          - none
       post_to_linkedin:
         description: 'Also post the digest to LinkedIn (production sends only)'
         required: false
@@ -87,7 +88,8 @@ jobs:
           # Scheduled runs have no inputs and default to production
           AUDIENCE: ${{ inputs.audience || 'production' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
-          # social: follow us on LinkedIn/Bluesky; signup: "were you forwarded this?"
+          # social: follow us on LinkedIn/Bluesky; signup: "were you forwarded this?";
+          # none: no strip at all, not even a feedback week's ask
           BANNER: ${{ inputs.banner || 'social' }}
         run: python -m scripts.send_weekly_email
 
