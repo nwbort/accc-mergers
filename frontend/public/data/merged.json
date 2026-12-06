@@ -338,22 +338,22 @@
       }
     },
     "extensions": {
-      "matters_extended": 26,
-      "share_extended_pct": 7.6,
-      "events": 43,
-      "total_bd": 508,
+      "matters_extended": 28,
+      "share_extended_pct": 8.1,
+      "events": 47,
+      "total_bd": 522,
       "longest_single_bd": 33,
       "longest_single_matter": {
         "merger_id": "MN-75042",
         "merger_name": "Coles - supermarket site in Angle Vale, SA"
       },
-      "by_parties": 32,
-      "by_accc": 3,
+      "by_parties": 33,
+      "by_accc": 6,
       "for_remedy": 8,
-      "base_phase_2_rate_pct": 2.6,
-      "phase_2_rate_given_extension_pct": 30.8,
-      "phase_2_preceded_by_extension": 8,
-      "phase_2_total": 9,
+      "base_phase_2_rate_pct": 3.2,
+      "phase_2_rate_given_extension_pct": 35.7,
+      "phase_2_preceded_by_extension": 10,
+      "phase_2_total": 11,
       "top": [
         {
           "merger_id": "MN-05013",
@@ -966,24 +966,24 @@
       "tone": "phase-2",
       "glyph": "Referred to phase 2",
       "eyebrow": "Extensions",
-      "stat": 508,
-      "heading": "business days of extra time, across 43 extensions",
+      "stat": 522,
+      "heading": "business days of extra time, across 47 extensions",
       "body": [
-        "**26 matters** had their clock extended in 2026, 7.6% of notifications."
+        "**28 matters** had their phase 1 clock extended, 8.1% of the phase 1 reviews of 2026."
       ],
       "figures": [
         {
-          "value": 2.6,
+          "value": 3.2,
           "suffix": "%",
           "label": "phase 2 referral rate"
         },
         {
-          "value": 30.8,
+          "value": 35.7,
           "suffix": "%",
           "label": "referred when extended"
         }
       ],
-      "coda": "8 of the 9 phase 2 referrals had been extended in phase 1.",
+      "coda": "10 of the 11 matters referred to phase 2 in 2026 had been extended in phase 1.",
       "index": 11
     },
     {

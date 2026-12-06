@@ -45,9 +45,9 @@ export const AUSTRALIA_MERGED_PROMO = {
   cta: 'Play the year in review',
 };
 
+// REFILED_WAIVERS_PROMO is kept for reuse but not currently run.
 export const DASHBOARD_PROMOS = [
   AUSTRALIA_MERGED_PROMO,
-  REFILED_WAIVERS_PROMO,
 ];
 
 // When the digest page stops carrying the Australia Merged banner: once Friday

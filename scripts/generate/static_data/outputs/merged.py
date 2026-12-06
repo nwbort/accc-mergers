@@ -147,6 +147,18 @@ def _filed(merger: dict) -> str | None:
     return merger.get("effective_notification_datetime")
 
 
+def _phase_1_in_year(merger: dict, year: int) -> bool:
+    """Whether the matter's phase 1 is the year's: it ended in the year, or,
+    still running, the matter was filed in it.
+
+    The scope of everything the deck says about phase 1 leading to phase 2
+    (the phase 2 card and the extensions card), so the two count the same
+    referrals: a matter filed in the 2025 voluntary window and referred in
+    2026 is one of the year's referrals on both.
+    """
+    return _in_year(merger.get("phase_1_determination_date") or _filed(merger), year)
+
+
 def _decided(merger: dict) -> str | None:
     return merger.get("determination_publication_date")
 
@@ -431,8 +443,7 @@ def _phase_2(all_matters: list, year: int) -> dict:
     """
     reached = [
         m for m in all_matters
-        if extensions_out._escalated_to_phase_2(m)
-        and _in_year(m.get("phase_1_determination_date") or _filed(m), year)
+        if extensions_out._escalated_to_phase_2(m) and _phase_1_in_year(m, year)
     ]
     completed, current = [], []
     for m in reached:
@@ -514,9 +525,18 @@ def _public_benefit(all_matters: list, year: int) -> dict:
     }
 
 
-def _extensions(notifications: list) -> dict:
-    """The clock being stretched, and what that turned out to predict."""
-    payload = extensions_out.generate(notifications)
+def _extensions(all_matters: list, year: int) -> dict:
+    """The clock being stretched, and what that turned out to predict.
+
+    Scoped to the notifications whose phase 1 was the year's
+    (:func:`_phase_1_in_year`), not to the year's filings, so its phase 2
+    referrals are the same matters the phase 2 card counts, and its rates
+    are taken over one population: referrals and extensions alike over the
+    phase 1 reviews of the year.
+    """
+    payload = extensions_out.generate(
+        [m for m in filter_notifications(all_matters) if _phase_1_in_year(m, year)]
+    )
     summary = payload["summary"]
     reasons = {r["category"]: r for r in payload["reasons"]}
     matters = [m for m in payload["matters"] if m.get("total_extension_bd")]
@@ -760,7 +780,7 @@ def build_facts(mergers: list, questionnaire_data: dict | None,
         "durations": _durations(notifications, waivers, mergers, year),
         "outcomes": _outcomes(waivers, mergers, year),
         "phase_2": _phase_2(mergers, year),
-        "extensions": _extensions(notifications),
+        "extensions": _extensions(mergers, year),
         "public_benefit": _public_benefit(mergers, year),
         "questionnaires": _questionnaires(notifications, questionnaire_data),
         "pre_notification": _pre_notification(notifications),
@@ -1408,8 +1428,8 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         "stat": ext["total_bd"],
         "heading": f"business days of extra time, across {ext['events']} extensions",
         "body": [
-            f"**{ext['matters_extended']} matters** had their clock extended in {year}, "
-            f"{ext['share_extended_pct']}% of notifications.",
+            f"**{ext['matters_extended']} matters** had their phase 1 clock extended, "
+            f"{ext['share_extended_pct']}% of the phase 1 reviews of {year}.",
         ],
         "figures": [
             {"value": ext["base_phase_2_rate_pct"], "suffix": "%",
@@ -1419,7 +1439,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         ],
         "coda": (
             f"{ext['phase_2_preceded_by_extension']} of the {ext['phase_2_total']} "
-            f"phase 2 referrals had been extended in phase 1."
+            f"matters referred to phase 2 in {year} had been extended in phase 1."
         ),
     })
 
