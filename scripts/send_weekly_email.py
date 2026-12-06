@@ -69,11 +69,18 @@ def banner_choice() -> str:
 #   {"path": "/quarterly/26Q3", "title": "The Q3 2026 merger report is out",
 #    "description": "Volumes, clearance rates, timing and Tribunal reviews in our quarterly report.",
 #    "cta": "Read the report"}
+# A campaign may also carry an `eyebrow` (a small line over the title) and
+# `art`: a picture for the card's right-hand column, `{"path", "width",
+# "height"}` in CSS pixels, served from the site. Art makes it the tall card
+# the dashboard gives Australia Merged; without it the card is one block.
 PROMO: dict | None = {
     "path": "/merged",
-    "title": "Coming soon: Australia Merged — 2026 year in review",
-    "description": "One year of the new regime, wrapped",
-    "cta": "Take a look",
+    "eyebrow": "2026 year in review",
+    "title": "Australia Merged",
+    "description": "Year one of mandatory review. How well do you know what happened?",
+    "cta": "Play the year in review",
+    # Drawn by scripts/generate/merged_og.render_email_art (via og_cards).
+    "art": {"path": "/email/australia-merged-promo.png", "width": 190, "height": 230},
 }
 
 
@@ -354,7 +361,10 @@ def build_text_email(digest: dict, banner: str | None = None, promo: dict | None
     lines.append("")
 
     if promo:
-        lines += [promo["title"], promo.get("description", "")]
+        title = promo["title"]
+        if promo.get("eyebrow"):
+            title = f"{title}: {promo['eyebrow']}"
+        lines += [title, promo.get("description", "")]
         if promo_url(promo):
             lines.append(promo_url(promo))
         lines.append("")
@@ -1172,6 +1182,8 @@ def build_promo(promo: dict | None) -> str:
     if not promo:
         return ""
     url = promo_url(promo)
+    if url and promo.get("art"):
+        return _promo_with_art(promo, url)
     title = esc(promo["title"])
     description = esc(promo.get("description", ""))
     title_style = "font-size:16px;line-height:22px;font-weight:700;color:#ffffff;text-decoration:none;"
@@ -1193,6 +1205,60 @@ def build_promo(promo: dict | None) -> str:
     )
     return _promo_row(f"""<td bgcolor="{GREEN}" style="background-color:{GREEN};padding:0;mso-padding-alt:20px 24px;font-family:{FONT};">
                   {block_link(href, inner, "20px 24px")}
+                </td>""")
+
+
+def _promo_with_art(promo: dict, url: str) -> str:
+    """The tall promo: words on the left, a picture on the right, the
+    dashboard's Australia Merged banner in table markup.
+
+    The shapes are the picture, because classic Outlook's Word renderer has
+    no clip-path, SVG or background images; the ground, the type and the
+    button are a bgcolor'd table, so a reader with images off still gets the
+    whole card, just without its confetti. Each piece of it is its own link
+    rather than one link around the table, which Word would drop. Below
+    620px the picture's column goes (.promo-art) and the words take the width.
+    """
+    href = esc(url)
+    art = promo["art"]
+    width, height = int(art["width"]), int(art["height"])
+    src = esc(art["src"] if art.get("src") else f"{SITE_BASE}{art['path']}")
+    link = "text-decoration:none;"
+    eyebrow = (
+        f'<div style="font-size:13px;line-height:18px;font-weight:700;color:{FOOTER_TEXT};padding-bottom:8px;">'
+        f'<a href="{href}" style="color:{FOOTER_TEXT};{link}">{esc(promo["eyebrow"])}</a></div>'
+        if promo.get("eyebrow") else ""
+    )
+    title = (
+        '<div style="font-size:28px;line-height:32px;font-weight:800;color:#ffffff;letter-spacing:-0.5px;">'
+        f'<a href="{href}" style="color:#ffffff;{link}">{esc(promo["title"])}</a></div>'
+    )
+    description = (
+        f'<div style="font-size:15px;line-height:22px;color:{FOOTER_TEXT};padding-top:8px;">'
+        f'<a href="{href}" style="color:{FOOTER_TEXT};{link}">{esc(promo["description"])}</a></div>'
+        if promo.get("description") else ""
+    )
+    cta = esc(promo.get("cta", "Read more"))
+    # A bulletproof button: the fill is the cell, so Outlook draws it too.
+    button = f"""<table {TABLE} style="margin-top:18px;">
+                        <tr>
+                          <td bgcolor="#ffffff" style="background-color:#ffffff;border-radius:999px;padding:10px 18px;mso-padding-alt:10px 18px;">
+                            <a href="{href}" style="font-size:14px;line-height:18px;font-weight:700;color:{GREEN};{link}">{cta}&nbsp;&rarr;</a>
+                          </td>
+                        </tr>
+                      </table>"""
+    return _promo_row(f"""<td bgcolor="{GREEN}" style="background-color:{GREEN};padding:0;font-family:{FONT};">
+                  <table {FULL_TABLE}>
+                    <tr>
+                      <td valign="middle" style="padding:28px 16px 28px 28px;font-family:{FONT};">
+                        {eyebrow}{title}{description}
+                        {button}
+                      </td>
+                      <td class="promo-art" width="{width}" valign="bottom" style="width:{width}px;padding:0;line-height:0;font-size:0;">
+                        <a href="{href}" style="{link}"><img src="{src}" width="{width}" height="{height}" alt="" style="display:block;border:0;outline:none;width:{width}px;height:{height}px;"></a>
+                      </td>
+                    </tr>
+                  </table>
                 </td>""")
 
 
@@ -1290,6 +1356,7 @@ def build_html_email(digest: dict, banner: str | None = None, promo: dict | None
       .headline {{font-size:28px !important;line-height:34px !important;}}
       a.tile {{padding:10px 8px !important;}}
       .tile-n {{font-size:22px !important;line-height:26px !important;}}
+      .promo-art {{display:none !important;width:0 !important;}}
     }}
   </style>
   <title>Weekly merger digest, {esc(date_range)} | Australian Merger Tracker</title>

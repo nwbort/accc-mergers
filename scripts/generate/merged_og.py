@@ -202,3 +202,55 @@ def render() -> bytes | None:
     out = io.BytesIO()
     card.save(out, format="PNG", optimize=True)
     return out.getvalue()
+
+
+# --------------------------------------------------------------------------
+# the digest email's promo art
+# --------------------------------------------------------------------------
+
+#: The confetti column of the digest email's Australia Merged promo, in CSS
+#: pixels. The email can't draw shapes itself — classic Outlook renders with
+#: Word, which has no clip-path, SVG or background images — so the shapes go
+#: in as one picture and everything else on the card is table markup.
+EMAIL_ART_WIDTH, EMAIL_ART_HEIGHT = 190, 230
+
+#: Drawn at twice its CSS size for high-density screens.
+EMAIL_ART_SCALE = 2
+
+#: The scatter for that column, as PIECES, in CSS pixels. Fixed for the same
+#: reason PIECES is: redrawing it with nothing changed must not be a diff.
+#: Pieces run off the right, top and bottom edges, which are the card's own
+#: edges; the left edge borders the text, so nothing crosses it.
+EMAIL_PIECES: tuple[tuple[str, str, int, int, int, float], ...] = (
+    ("sunny", "mint", 118, 58, 56, 0.00),
+    ("cookie4", "amber", 176, 168, 46, 0.18),
+    ("gem", "cyan", 70, 150, 28, 0.10),
+    ("cookie12", "accent", 112, 222, 30, 0.00),
+    ("pentagon", "sage", 186, 20, 20, 0.12),
+    ("cookie6", "cyan", 182, 98, 12, 0.00),
+    # One small red piece, as on the link card.
+    ("cookie4", "red", 40, 76, 15, 0.10),
+    ("clover4", "sage", 30, 216, 20, 0.30),
+)
+
+
+def render_email_art() -> bytes:
+    """The promo's confetti column as PNG bytes, on the card's own green.
+
+    No text, so no fonts: unlike :func:`render` it always draws. The ground is
+    painted in rather than left transparent so the picture matches the cell
+    it sits in in every client, dark-mode inverters included.
+    """
+    scale = EMAIL_ART_SCALE
+    width, height = EMAIL_ART_WIDTH * scale, EMAIL_ART_HEIGHT * scale
+    art = Image.new("RGB", (width, height), GROUND)
+    big = Image.new("RGBA", (width * SUPERSAMPLE, height * SUPERSAMPLE), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(big)
+    for shape, colour, cx, cy, size, turn in EMAIL_PIECES:
+        k = scale * SUPERSAMPLE
+        pen.polygon(_outline(SHAPES[shape], cx * k, cy * k, size * k, turn), fill=CONFETTI[colour])
+    small = big.resize((width, height), Image.LANCZOS)
+    art.paste(small, (0, 0), small)
+    out = io.BytesIO()
+    art.save(out, format="PNG", optimize=True)
+    return out.getvalue()

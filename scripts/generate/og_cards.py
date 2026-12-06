@@ -31,6 +31,7 @@ from pathlib import Path
 
 from scripts.atproto.card_image import PHASE_2_ACCENT, render_status_card
 from scripts.generate.merged_og import render as render_merged_card
+from scripts.generate.merged_og import render_email_art as render_merged_email_art
 from scripts.atproto.post_bluesky import Milestone, milestones
 from scripts.generate.static_data.prune import prune_stale_files
 from scripts.paths import REPO_ROOT
@@ -145,6 +146,20 @@ def quarter_card(quarter: dict) -> str:
 #: than a page, so it is drawn in the deck's own shapes (merged_og.py).
 MERGED_CARD = "australia-merged.png"
 
+#: The digest email's Australia Merged promo art (merged_og.render_email_art):
+#: the same confetti, cut to the email card's right-hand column. Not a link
+#: card, so it lives outside og/, whose PNGs are pruned to what this module
+#: draws there; scripts/send_weekly_email.py links it from the live site.
+EMAIL_DIR = REPO_ROOT / "frontend" / "public" / "email"
+MERGED_EMAIL_ART = "australia-merged-promo.png"
+
+
+def write_email_art(out_dir: Path = EMAIL_DIR) -> list[str]:
+    """Draw the digest email's promo art into ``out_dir``."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / MERGED_EMAIL_ART).write_bytes(render_merged_email_art())
+    return [MERGED_EMAIL_ART]
+
 ALL_FILES = (*_FILES.values(), *_PHASE_2_FILES.values(), *PAGE_CARDS, MERGED_CARD)
 
 
@@ -258,6 +273,8 @@ def write_quarter_cards(payload: dict, out_dir: Path = QUARTER_DIR) -> list[str]
 def main() -> int:
     for name in write_cards():
         print(f"wrote {OG_DIR.relative_to(REPO_ROOT) / name}")
+    for name in write_email_art():
+        print(f"wrote {EMAIL_DIR.relative_to(REPO_ROOT) / name}")
     return 0
 
 

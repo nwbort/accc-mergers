@@ -343,6 +343,46 @@ class TestPromo:
         text = swe.build_text_email(_digest(), promo=promo)
         assert 'https://example.com/live?a=1&b=2' in text
 
+    ART_PROMO = {
+        'path': '/merged',
+        'eyebrow': '2026 year in review',
+        'title': 'Australia Merged',
+        'description': 'How well do you know it?',
+        'cta': 'Play',
+        'art': {'path': '/email/art.png', 'width': 190, 'height': 230},
+    }
+
+    def test_a_promo_with_art_is_the_tall_card(self):
+        html = swe.build_promo(self.ART_PROMO)
+        # The picture, absolute (an email has no site to be relative to) and
+        # sized, so Outlook lays it out before it loads.
+        assert f'src="{swe.SITE_BASE}/email/art.png"' in html
+        assert 'width="190" height="230"' in html
+        # Words, button and picture, each its own link: classic Outlook drops
+        # one link wrapped round a table.
+        href = f'href="{swe.SITE_BASE}/merged"'
+        assert html.count(href) == 5
+        for text in ('2026 year in review', 'Australia Merged', 'How well do you know it?', 'Play'):
+            assert text in html
+        # The button is a filled cell, so Outlook draws it.
+        assert 'bgcolor="#ffffff"' in html
+
+    def test_the_art_column_goes_on_a_phone(self):
+        html = swe.build_html_email(_digest(), promo=self.ART_PROMO)
+        assert 'class="promo-art"' in html
+        assert '.promo-art {display:none !important;' in html
+
+    def test_the_text_version_keeps_the_eyebrow(self):
+        text = swe.build_text_email(_digest(), promo=self.ART_PROMO)
+        assert 'Australia Merged: 2026 year in review' in text
+
+    def test_the_default_promos_art_is_on_the_site(self):
+        art = (swe.PROMO or {}).get('art')
+        if not art or art.get('src'):
+            return
+        public = swe.Path(__file__).resolve().parents[2] / 'frontend/public'
+        assert (public / art['path'].lstrip('/')).is_file(), art['path']
+
     def test_default_promo_points_at_a_real_quarter(self):
         promo = swe.PROMO
         if promo is None:
