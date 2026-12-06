@@ -9,8 +9,10 @@ import {
 describe('the digest page\'s Australia Merged banner', () => {
   const [promo] = DIGEST_PROMOS;
 
-  it('is the dashboard\'s campaign, so a dismissal on either page holds on both', () => {
-    expect(promo.campaign).toBe(AUSTRALIA_MERGED_PROMO.campaign);
+  it("is the dashboard's banner, dismissed separately from the dashboard's", () => {
+    expect(promo.to).toBe(AUSTRALIA_MERGED_PROMO.to);
+    expect(promo.component).toBe(AUSTRALIA_MERGED_PROMO.component);
+    expect(promo.campaign).not.toBe(AUSTRALIA_MERGED_PROMO.campaign);
     expect(DASHBOARD_PROMOS).toContain(AUSTRALIA_MERGED_PROMO);
   });
 

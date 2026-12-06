@@ -56,11 +56,12 @@ export const DASHBOARD_PROMOS = [
 export const MERGED_DIGEST_PROMO_UNTIL = new Date('2027-01-09T00:00:00+11:00');
 
 // The promo banners /digest runs, in priority order, as DASHBOARD_PROMOS. The
-// same campaign as the dashboard's, so dismissing it on either page dismisses
-// it on both.
+// dashboard's banner under a campaign id of its own, so each page is
+// dismissed on its own: closing it on the dashboard leaves it on /digest.
 export const DIGEST_PROMOS = [
   {
     ...AUSTRALIA_MERGED_PROMO,
+    campaign: 'australia-merged-2026-digest',
     resolve: (now) => (now < MERGED_DIGEST_PROMO_UNTIL ? {} : null),
   },
 ];
