@@ -399,7 +399,7 @@
       0,
       0,
       0,
-      47,
+      46,
       15
     ]
   },
@@ -477,17 +477,17 @@
       0,
       0,
       0,
-      47,
+      46,
       62
     ],
-    "as_at": "2026-12-05"
+    "as_at": "2026-12-06"
   },
   "current_status": {
-    "as_at": "2026-12-05",
+    "as_at": "2026-12-06",
     "windows": [
       {
         "days": 30,
-        "notifications_filed": 34,
+        "notifications_filed": 33,
         "notifications": {
           "median": 18.5,
           "average": 20.9,
@@ -570,19 +570,19 @@
       },
       {
         "days": 90,
-        "notifications_filed": 108,
+        "notifications_filed": 107,
         "notifications": {
-          "median": 18,
+          "median": 18.0,
           "average": 20.4,
           "p90": 25,
           "min": 15,
           "max": 60,
-          "count": 109,
+          "count": 108,
           "duration_histogram": {
             "15": 21,
             "16": 10,
             "17": 12,
-            "18": 14,
+            "18": 13,
             "19": 13,
             "20": 5,
             "21": 11,
@@ -604,19 +604,19 @@
           "median_delta": 0.0
         },
         "waivers": {
-          "median": 17,
+          "median": 17.0,
           "average": 16.4,
           "p90": 21,
           "min": 1,
           "max": 24,
-          "count": 213,
+          "count": 210,
           "duration_histogram": {
             "1": 1,
             "3": 1,
             "4": 1,
             "5": 1,
             "6": 1,
-            "7": 3,
+            "7": 2,
             "8": 3,
             "9": 2,
             "10": 7,
@@ -625,10 +625,10 @@
             "13": 5,
             "14": 17,
             "15": 17,
-            "16": 22,
+            "16": 21,
             "17": 24,
             "18": 26,
-            "19": 28,
+            "19": 27,
             "20": 17,
             "21": 7,
             "22": 8,
@@ -640,20 +640,20 @@
         "phase_1_speed": {
           "day15": {
             "count": 21,
-            "percentage": 19.3
+            "percentage": 19.4
           },
           "day20": {
-            "count": 75,
-            "percentage": 68.8
+            "count": 74,
+            "percentage": 68.5
           },
           "day30": {
-            "count": 101,
-            "percentage": 92.7
+            "count": 100,
+            "percentage": 92.6
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 107,
+            "Approved": 106,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -661,7 +661,7 @@
             "Not approved": 1
           },
           "waivers": {
-            "Approved": 201,
+            "Approved": 198,
             "Not approved": 12
           }
         }
@@ -688,24 +688,24 @@
     "pre_notification": {
       "windows": [
         {
-          "median": 21.0,
-          "average": 26.2,
+          "median": 21,
+          "average": 26.3,
           "p90": 39,
           "min": 7,
           "max": 128,
-          "count": 34,
+          "count": 33,
           "days": 30,
-          "median_delta": 6.0
+          "median_delta": 6
         },
         {
-          "median": 19.0,
+          "median": 19,
           "average": 22.1,
           "p90": 40,
           "min": 0,
           "max": 128,
-          "count": 108,
+          "count": 107,
           "days": 90,
-          "median_delta": 4.0
+          "median_delta": 4
         }
       ],
       "all_time": {
