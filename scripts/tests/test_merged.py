@@ -834,3 +834,11 @@ def test_cards_run_in_card_order(payload):
     ids = [c["id"] for c in payload["cards"]]
     assert ids == [i for i in merged.CARD_ORDER if i in ids]
     assert len(set(merged.CARD_ORDER)) == len(merged.CARD_ORDER)
+
+
+def test_the_extensions_card_counts_the_phase_2_card_s_referrals(payload):
+    """Two cards apart, "11 matters reached phase 2" and "8 of the 9 phase 2
+    referrals" read as one of them being wrong: both count the year's
+    referrals, a matter filed in 2025 and referred in 2026 included."""
+    facts = payload["facts"]
+    assert facts["extensions"]["phase_2_total"] == facts["phase_2"]["referred"]
