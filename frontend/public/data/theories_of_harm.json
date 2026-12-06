@@ -2,7 +2,7 @@
   "categories": {
     "horizontal_unilateral_effects": {
       "label": "Horizontal unilateral effects",
-      "count": 24,
+      "count": 25,
       "matters": [
         {
           "merger_id": "MN-01019",
@@ -58,6 +58,14 @@
           "source": "phase2_notice",
           "heading": "Competitive effects in the supply of General Veterinary Services in the local Blackwood area",
           "excerpt": "The extent to which other clinics providing General Veterinary Services located north of Hills Veterinary Centre would meaningfully constrain the merged entity in the local Blackwood area.",
+          "matched_phrase": "meaningfully constrain"
+        },
+        {
+          "merger_id": "MN-55024",
+          "merger_name": "PSP Investments - AAA Egg Company",
+          "source": "phase2_notice",
+          "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+          "excerpt": "The likely extent to which remaining alternative producers/suppliers of shell eggs and liquid egg products could meaningfully constrain the merged entity.",
           "matched_phrase": "meaningfully constrain"
         },
         {
@@ -362,7 +370,7 @@
     },
     "potential_nascent_competition": {
       "label": "Potential / nascent competition",
-      "count": 3,
+      "count": 5,
       "matters": [
         {
           "merger_id": "MN-01068",
@@ -371,6 +379,22 @@
           "heading": "Creating, strengthening or entrenching a substantial degree of market power",
           "excerpt": "The likely economic rationale for Coles opening the Proposed Supermarket, including its dependence on the level and nature of future competition in the relevant market.",
           "matched_phrase": "future competition"
+        },
+        {
+          "merger_id": "MN-55024",
+          "merger_name": "PSP Investments - AAA Egg Company",
+          "source": "phase2_notice",
+          "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+          "excerpt": "The likely competitive effect of the removal of AAA Egg Company and/or PSP Investments\u2019 connected and affiliated entities as competitors or potential competitors in markets for the production and/or supply of shell eggs and liquid egg products.",
+          "matched_phrase": "potential competitor"
+        },
+        {
+          "merger_id": "MN-55024",
+          "merger_name": "PSP Investments - AAA Egg Company",
+          "source": "phase2_notice",
+          "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+          "excerpt": "Whether the Acquisition would, in removing the competition or potential competition between PSP Investments\u2019 connected and affiliated entities (particularly Sunny Queen) and AAA Egg Company, also have the effect or likely effect of creating, strengthening or entrenching the merged entity\u2019s market power in markets for the production and/or supply of shell eggs and liquid egg products.",
+          "matched_phrase": "potential competition"
         },
         {
           "merger_id": "MN-65005",
@@ -438,7 +462,7 @@
     },
     "entry_barriers": {
       "label": "Entry barriers",
-      "count": 40,
+      "count": 41,
       "matters": [
         {
           "merger_id": "MN-01068",
@@ -502,6 +526,14 @@
           "source": "phase2_notice",
           "heading": "Competitive effects in the supply of General Veterinary Services in the local Blackwood area",
           "excerpt": "The likelihood of timely new entry and expansion that would constrain the merged entity in the supply of General Veterinary Services in the local Blackwood area, including the extent of attachment of senior vets to existing practices and the extent to which reputation influences customers\u2019 choice of veterinary clinic.",
+          "matched_phrase": "new entry"
+        },
+        {
+          "merger_id": "MN-55024",
+          "merger_name": "PSP Investments - AAA Egg Company",
+          "source": "phase2_notice",
+          "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+          "excerpt": "The likelihood of timely and sufficient new entry and expansion in shell egg and liquid egg product supply if the Acquisition proceeds.",
           "matched_phrase": "new entry"
         },
         {
@@ -764,7 +796,7 @@
     }
   },
   "unclassified": {
-    "count": 70,
+    "count": 80,
     "matters": [
       {
         "merger_id": "MN-01019",
@@ -1065,6 +1097,66 @@
         "merger_name": "Vets Central \u2013 Hills Veterinary Centre",
         "heading": "Competitive effects in the supply of General Veterinary Services in the local Blackwood area",
         "excerpt": "The extent to which the Acquisition and acquisitions put into effect by Vets Central in the three years preceding notification have affected or would affect the competitive constraints faced by Vets Central in the suburbs around Blackwood."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Relevant areas of competition",
+        "excerpt": "The scope of the relevant competitive overlap having regard to the nature of PSP Investments\u2019 interest in Ellerslie and Ellerslie\u2019s interest in Sunny Queen, Hall & McLean and LPC."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Relevant areas of competition",
+        "excerpt": "The appropriate geographic dimensions of competition in the production and/or supply of shell eggs and liquid egg products."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Relevant areas of competition",
+        "excerpt": "The extent of competition between producers/suppliers of shell eggs in different states and territories, and across multiple states and/or territories and Australia."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Relevant areas of competition",
+        "excerpt": "The extent of competition between producers/suppliers of liquid egg products in different states and territories, and across Australia."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Relevant areas of competition",
+        "excerpt": "The extent to which customers of shell eggs and liquid egg products procure shell eggs or liquid egg products nationally or across multiple states and territories."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+        "excerpt": "The levels of concentration in markets for the production and/or supply of shell eggs and liquid egg products before and after the Acquisition."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+        "excerpt": "PSP Investments\u2019 level of control or influence over the competitive conduct of its connected and affiliated entities, particularly Sunny Queen."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+        "excerpt": "The incentive of AAA Egg Company to compete against PSP Investments\u2019 connected and affiliated entities given the financial interests of PSP Investments in those entities."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+        "excerpt": "Whether or not PSP Investments (including its connected and affiliated entities) and/or AAA Egg Company have, or are likely to have, market power in the production and/or supply of shell eggs and liquid egg products."
+      },
+      {
+        "merger_id": "MN-55024",
+        "merger_name": "PSP Investments - AAA Egg Company",
+        "heading": "Competitive effects in the production and/or supply of shell eggs and liquid egg products",
+        "excerpt": "Whether the Acquisition would, in all the circumstances, have the effect or likely effect of increasing the potential for coordination in markets for the production and/or supply of shell eggs and liquid egg products, including assessing the extent to which those markets are already vulnerable to coordination."
       },
       {
         "merger_id": "MN-65005",

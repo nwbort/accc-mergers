@@ -1,10 +1,10 @@
 {
   "live": true,
   "year": 2026,
-  "as_at": "2026-12-03",
-  "frozen": false,
+  "as_at": "2026-12-04",
+  "frozen": true,
   "complete": false,
-  "coverage": "Figures cover 1 January to 3 December 2026; the year is not over.",
+  "coverage": "Figures cover 1 January to 4 December 2026; the year is not over.",
   "share_text": "{matters} mergers. {refused} refused.\nI got {score} out of {total} on Australia Merged {year}\nhttps://mergers.fyi/merged",
   "score_lines": {
     "0": "You got none of them. Don't worry - nobody saw this year coming either ([except us](/digest)).",
@@ -19,9 +19,9 @@
       "matters": 933,
       "notifications": 341,
       "waivers": 592,
-      "business_days": 226,
+      "business_days": 227,
       "per_business_day": 4.1,
-      "quiet_business_days": 3,
+      "quiet_business_days": 4,
       "busiest_day": "2026-08-14",
       "busiest_day_count": 13,
       "by_weekday": [
@@ -171,7 +171,7 @@
           "label": "Nov",
           "name": "November",
           "count": 74,
-          "estimated": 56,
+          "estimated": 47,
           "partial": false
         },
         {
@@ -179,7 +179,7 @@
           "label": "Dec",
           "name": "December",
           "count": 8,
-          "estimated": 12,
+          "estimated": 15,
           "partial": true
         }
       ],
@@ -259,7 +259,7 @@
       }
     },
     "outcomes": {
-      "notifications_completed": 307,
+      "notifications_completed": 308,
       "notifications_ceased": 5,
       "clearance_rate_pct": 97.7,
       "waivers_decided": 592,
@@ -289,7 +289,7 @@
       "refused_all_phase_2": true
     },
     "phase_2": {
-      "referred": 10,
+      "referred": 11,
       "completed": 8,
       "ceased_refiled": 1,
       "ceased_refiled_matter": {
@@ -304,6 +304,10 @@
         {
           "merger_id": "MN-20040",
           "merger_name": "Tabcorp - BetMakers"
+        },
+        {
+          "merger_id": "MN-55024",
+          "merger_name": "PSP Investments - AAA Egg Company"
         }
       ],
       "outcomes": [
@@ -346,10 +350,10 @@
       "by_parties": 32,
       "by_accc": 3,
       "for_remedy": 8,
-      "base_phase_2_rate_pct": 2.3,
-      "phase_2_rate_given_extension_pct": 26.9,
-      "phase_2_preceded_by_extension": 7,
-      "phase_2_total": 8,
+      "base_phase_2_rate_pct": 2.6,
+      "phase_2_rate_given_extension_pct": 30.8,
+      "phase_2_preceded_by_extension": 8,
+      "phase_2_total": 9,
       "top": [
         {
           "merger_id": "MN-05013",
@@ -611,7 +615,7 @@
       ],
       "body": [
         "That's **4.1** per business day.",
-        "Only **3** of the year's 226 business days passed without a single filing."
+        "Only **4** of the year's 227 business days passed without a single filing."
       ],
       "index": 2
     },
@@ -707,7 +711,7 @@
           "label": "Nov",
           "name": "November",
           "count": 74,
-          "estimated": 56,
+          "estimated": 47,
           "partial": false
         },
         {
@@ -715,7 +719,7 @@
           "label": "Dec",
           "name": "December",
           "count": 8,
-          "estimated": 12,
+          "estimated": 15,
           "partial": true
         }
       ],
@@ -969,17 +973,17 @@
       ],
       "figures": [
         {
-          "value": 2.3,
+          "value": 2.6,
           "suffix": "%",
           "label": "phase 2 referral rate"
         },
         {
-          "value": 26.9,
+          "value": 30.8,
           "suffix": "%",
           "label": "referred when extended"
         }
       ],
-      "coda": "7 of the 8 phase 2 referrals had been extended in phase 1.",
+      "coda": "8 of the 9 phase 2 referrals had been extended in phase 1.",
       "index": 11
     },
     {
@@ -1008,7 +1012,7 @@
       "tone": "surface",
       "glyph": "Referred to phase 2",
       "eyebrow": "Phase 2",
-      "stat": 10,
+      "stat": 11,
       "heading": "matters reached phase 2 in 2026. 8 finished.",
       "rows": [
         {
@@ -1029,7 +1033,7 @@
         },
         {
           "glyph": "Under assessment",
-          "text": "**2 still running**: [Zoetis / Neogen](/mergers/MN-05013) and [Tabcorp - BetMakers](/mergers/MN-20040)"
+          "text": "**3 still running**: [Zoetis / Neogen](/mergers/MN-05013), [Tabcorp - BetMakers](/mergers/MN-20040) and [PSP Investments - AAA Egg Company](/mergers/MN-55024)"
         }
       ],
       "body": [

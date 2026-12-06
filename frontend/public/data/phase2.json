@@ -33,6 +33,23 @@
       "under_appeal": false,
       "under_judicial_review": false,
       "is_refiled": false
+    },
+    {
+      "merger_id": "MN-55024",
+      "merger_name": "PSP Investments - AAA Egg Company",
+      "referral_date": "2026-12-04T12:00:00Z",
+      "nocc_date": "2027-01-28T12:00:00Z",
+      "nocc_issued": false,
+      "end_of_determination_period": "2027-05-05T12:00:00Z",
+      "determination": null,
+      "determination_date": null,
+      "has_conditions": false,
+      "phase_2_inferred": false,
+      "public_benefit_in_progress": false,
+      "public_benefits_determination": null,
+      "under_appeal": false,
+      "under_judicial_review": false,
+      "is_refiled": false
     }
   ],
   "completed": [
@@ -174,7 +191,7 @@
     }
   ],
   "count": {
-    "current": 2,
+    "current": 3,
     "completed": 8
   }
 }

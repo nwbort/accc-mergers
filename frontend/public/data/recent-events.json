@@ -1,6 +1,26 @@
 {
   "events": [
     {
+      "type": "phase_2_referral",
+      "title": "ACCC decided notification is subject to Phase 2 review",
+      "date": "2026-12-04T12:00:00Z",
+      "merger_id": "MN-55024",
+      "merger_name": "PSP Investments - AAA Egg Company",
+      "stage": "Phase 2 - detailed assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-55024/PSP Investments - AAA Egg Company - Phase 2 Notice.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-04T12:00:00Z",
+      "merger_id": "MN-75059",
+      "merger_name": "Macquarie Global Infrastructure Fund - SERV",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-75059/MGIF SERV - Phase 1 determination - 4 December 2026.pdf"
+    },
+    {
       "type": "notified",
       "title": "Merger notified to ACCC",
       "date": "2026-12-03T12:00:00Z",
@@ -16,7 +36,8 @@
       "merger_id": "MN-15046",
       "merger_name": "Boston Scientific Corporation - Penumbra",
       "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-15046/BSC - ACCC divestiture s87B undertaking (non-confidential public draft - 3 December 2026)_2.pdf"
     },
     {
       "type": "remedy_offer",
@@ -26,7 +47,7 @@
       "merger_name": "Boston Scientific Corporation - Penumbra",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
-      "url_gh": "/mergers/MN-15046/BSC-Penumbra - 3rd party questionnaire - 3 Dec 26.pdf"
+      "url_gh": "/mergers/MN-15046/BSC-Penumbra - 3rd party questionnaire - 3 Dec 26_3.pdf"
     },
     {
       "type": "phase_1_determination",
@@ -43,7 +64,7 @@
       "title": "TPG (The Rise Fund IV Acacia)- AlayaCare - Third-Party Questionnaire",
       "date": "2026-12-03T12:00:00Z",
       "merger_id": "MN-25063",
-      "merger_name": "The Rise Fund IV Acacia, LP / AlayaCare Inc",
+      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-25063/TPG - AlayaCare - Third-Party Questionnaire.pdf"
@@ -162,7 +183,7 @@
       "title": "Merger notified to ACCC",
       "date": "2026-12-02T12:00:00Z",
       "merger_id": "MN-25063",
-      "merger_name": "The Rise Fund IV Acacia, LP / AlayaCare Inc",
+      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false
     },
@@ -1017,291 +1038,8 @@
       "stage": "Waiver application",
       "is_waiver": true,
       "url_gh": "/mergers/WA-75072/Wittington Investments and Fairfax Financial - Boots Group (WA-75072) - Notification waiver determination - 23 November 2026.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-21T12:00:00Z",
-      "merger_id": "MN-20041",
-      "merger_name": "Hopper Motor Group \u2013 Essendon Kia",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-20041/Hopper Motor Group - Essendon Kia - Phase 1 determination.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-10042",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Forster, NSW",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "timeline_extension",
-      "title": "Timeline extended by 5 business days \u2013 following request by parties",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-10044",
-      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-20048",
-      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-20048/Endeavour Group - retail liquor site in Darch, WA - Questionnaire.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-65044",
-      "merger_name": "TDR Capital - OCU Group",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "timeline_extension",
-      "title": "Timeline extended by 5 business days - following request by parties",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-75058",
-      "merger_name": "Kinetic - Tassielink",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-80056",
-      "merger_name": "Cognizant \u2013 DyFlex",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-85069",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "MN-85069",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-85069/Endeavour Group - retail liquor site in Cowes, Vic - Questionnaire.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "WA-01135",
-      "merger_name": "Vista Equity Partners \u2013 Enterprise Trust Business of HID Global Corporation",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-01135/Vista Equity - Enterprise Trust Business of HID Global Corporation (WA-01135) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "WA-20054",
-      "merger_name": "Exponent Group \u2013 Crane Building Services and Utilities",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20054/Exponent Group - Crane Building Services and Utilities (WA-20054) - Notification waiver determination - 20 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "WA-20056",
-      "merger_name": "Apiam - Caroline Springs Veterinary Centre & Animal Hospital",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20056/Apiam - Caroline Springs Veterinary Centre (WA-20056) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "WA-25064",
-      "merger_name": "Adcome \u2013 IGA Allora, QLD",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-25064/Adcome - IGA Allora, QLD (WA-25064) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "WA-65047",
-      "merger_name": "Emapta \u2013 TOA Global",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-65047/Emapta - TOA Global (WA-65047) - Notification waiver determination - 20 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "WA-70051",
-      "merger_name": "Advent Partners \u2013 investment in Procare Group",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-70051/Advent Partners \u2013 investment in Procare Group (WA-70051) - Notification waiver determination - 20 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-20T12:00:00Z",
-      "merger_id": "WA-85064",
-      "merger_name": "Infosys \u2013 Versent Group (Telstra Purple)",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-85064/Infosys - Versent Group (Telstra Purple) (WA-85064) - Notification waiver determination - 19 November 2026_0.pdf"
-    },
-    {
-      "type": "tribunal",
-      "title": "Tribunal appeal \u2013 Directions",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-01068",
-      "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
-      "stage": "Phase 2 - detailed assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-01068/261119-Direction.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-20042",
-      "merger_name": "Webuild \u2013 Trevi Group",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-20042/Webuild - Trevi Group - Phase 1 determination.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-20048",
-      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "MN-45028",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Penrith, NSW",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-45028/Endeavour - retail liquor site in Penrith, NSW - Phase 1 Determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-15055",
-      "merger_name": "Pemba \u2013 SuperGuardian",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-15055/Pemba \u2013 SuperGuardian (WA-15055) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-20052",
-      "merger_name": "Home Timber & Hardware - Mitre 10, Picton NSW",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20052/Home Timber and Hardware - Mitre 10, Picton NSW (WA-20052) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-40055",
-      "merger_name": "Sheffield Group \u2013 Champion Fasteners",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-40055/Sheffield Group \u2013 Champion Fasteners (WA-40055) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-45043",
-      "merger_name": "Pemba \u2013 Accelagen",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-45043/Pemba \u2013 Accelagen (WA-45043) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-60062",
-      "merger_name": "Coles \u2013 supermarket site in Broulee, NSW",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-60062/Coles \u2013 supermarket site in Broulee, NSW (WA-60062) - Notification waiver determination - 19 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-70053",
-      "merger_name": "Australian Venue Co \u2013 Assets of Central Hotel, Beaconsfield VIC",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-70053/Australian Venue Co \u2013 Assets of Central Hotel, Beaconsfield VIC (WA-70053) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-85065",
-      "merger_name": "Dexus \u2013 LDK Healthcare Unit Trust",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-85065/Dexus \u2013 LDK Healthcare Unit Trust (WA-85065) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-85067",
-      "merger_name": "Respect Group \u2013 Clifton Co-op Hospital aged care, support at home care and community housing, Clifton QLD",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-85067/Respect Group \u2013 Clifton Co-op Hospital aged care, support at home care and community housing, Clifton QLD (WA-85067) - Notification waiver determination - 18 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-19T12:00:00Z",
-      "merger_id": "WA-95050",
-      "merger_name": "MA Financial (Redcape Fund) \u2013 Hotel Canobolas",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-95050/MA Financial (Redcape Fund) - Hotel Canobolas (WA-95050) - Notification waiver determination - 18 November 2026.pdf"
     }
   ],
-  "count": 133,
+  "count": 106,
   "days_back": 14
 }
