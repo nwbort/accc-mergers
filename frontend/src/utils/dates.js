@@ -246,14 +246,6 @@ export const formatWeekday = (dateString) => {
 };
 
 /**
- * Format a date range as day + month for each end (e.g. "2 Sep – 7 Sep"),
- * for agenda views that bundle several days under one heading. Collapses to
- * a single formatted date when the range starts and ends on the same day.
- * @param {string} startDate - Start date in ISO format
- * @param {string} endDate - End date in ISO format
- * @returns {string} The formatted range
- */
-/**
  * A digest's week as the page heads it: "30 November to 6 December 2026",
  * "1-7 December 2026", or one day as "6 December 2026".
  *
@@ -278,6 +270,14 @@ export const formatDigestRange = (startDate, endDate) => {
   return `${day(start)} ${month(start)} to ${day(end)} ${month(end)} ${year}`;
 };
 
+/**
+ * Format a date range as day + month for each end (e.g. "2 Sep – 7 Sep"),
+ * for agenda views that bundle several days under one heading. Collapses to
+ * a single formatted date when the range starts and ends on the same day.
+ * @param {string} startDate - Start date in ISO format
+ * @param {string} endDate - End date in ISO format
+ * @returns {string} The formatted range
+ */
 export const formatDateRange = (startDate, endDate) => {
   if (!startDate || !endDate) return 'N/A';
   try {

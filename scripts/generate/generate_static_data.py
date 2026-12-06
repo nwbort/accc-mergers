@@ -122,6 +122,7 @@ from scripts.paths import REPO_ROOT
 from scripts.shard import SHARD_COUNT
 
 OUTPUT_DIR = REPO_ROOT / "frontend" / "public" / "data"
+DATA_OUTPUT_DIR = REPO_ROOT / "data" / "output"
 
 
 def _read_json(path):
@@ -131,7 +132,6 @@ def _read_json(path):
             return json.load(f)
     except (OSError, ValueError):
         return None
-DATA_OUTPUT_DIR = REPO_ROOT / "data" / "output"
 
 
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
