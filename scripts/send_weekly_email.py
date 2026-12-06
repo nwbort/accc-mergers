@@ -46,6 +46,12 @@ from scripts.date_utils import parse_iso_datetime
 # ---------------------------------------------------------------------------
 
 SITE_BASE = "https://mergers.fyi"
+
+# Where the email's pictures load from: the live site, unless ASSET_BASE says
+# otherwise. send-weekly-email.yml points it at a branch's Cloudflare Pages
+# preview when the workflow runs from that branch, so a test send can show
+# art the live site doesn't serve yet. Links always go to SITE_BASE.
+ASSET_BASE = os.environ.get("ASSET_BASE", "").strip().rstrip("/") or SITE_BASE
 # Redirects to the social profiles (frontend/public/_redirects)
 BLUESKY_URL = f"{SITE_BASE}/bluesky"
 LINKEDIN_URL = f"{SITE_BASE}/linkedin"
@@ -1222,7 +1228,7 @@ def _promo_with_art(promo: dict, url: str) -> str:
     href = esc(url)
     art = promo["art"]
     width, height = int(art["width"]), int(art["height"])
-    src = esc(art["src"] if art.get("src") else f"{SITE_BASE}{art['path']}")
+    src = esc(art["src"] if art.get("src") else f"{ASSET_BASE}{art['path']}")
     link = "text-decoration:none;"
     eyebrow = (
         f'<div style="font-size:13px;line-height:18px;font-weight:700;color:{FOOTER_TEXT};padding-bottom:8px;">'

@@ -367,6 +367,16 @@ class TestPromo:
         # The button is a filled cell, so Outlook draws it.
         assert 'bgcolor="#ffffff"' in html
 
+    def test_the_art_can_load_from_a_branch_preview(self, monkeypatch):
+        """ASSET_BASE moves the pictures (a test send from a branch); the
+        links stay on the live site."""
+        preview = 'https://some-branch.mergers-fyi.pages.dev'
+        monkeypatch.setattr(swe, 'ASSET_BASE', preview)
+        html = swe.build_promo(self.ART_PROMO)
+        assert f'src="{preview}/email/art.png"' in html
+        assert f'href="{swe.SITE_BASE}/merged"' in html
+        assert f'href="{preview}' not in html
+
     def test_the_art_column_goes_on_a_phone(self):
         html = swe.build_html_email(_digest(), promo=self.ART_PROMO)
         assert 'class="promo-art"' in html
