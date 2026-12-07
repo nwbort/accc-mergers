@@ -1,6 +1,6 @@
 {
   "total_mergers": 354,
-  "total_waivers": 592,
+  "total_waivers": 593,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 311,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 564,
+    "Approved": 565,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.033783783783782,
-    "median_days": 21.0,
-    "average_business_days": 14.474662162162161,
-    "median_business_days": 15.0
+    "average_days": 21.040472175379428,
+    "median_days": 21,
+    "average_business_days": 14.478920741989882,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 259
+      "count": 260
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -65,19 +65,19 @@
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 95
+      "count": 96
     },
     {
       "name": "Non-Residential Property Operators",
       "count": 68
     },
     {
-      "name": "Pubs, Taverns and Bars",
+      "name": "Software Publishing",
       "count": 54
     },
     {
-      "name": "Software Publishing",
-      "count": 53
+      "name": "Pubs, Taverns and Bars",
+      "count": 54
     },
     {
       "name": "Supermarket and Grocery Stores",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-45045",
+      "merger_name": "Schneider Electric \u2013 PTC Inc.",
+      "determination": "Approved",
+      "determination_date": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T16:31:19+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-75059",
       "merger_name": "Macquarie Global Infrastructure Fund - SERV",
       "determination": "Approved",
@@ -338,16 +349,6 @@
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
       "has_conditions": false
-    },
-    {
-      "merger_id": "MN-20040",
-      "merger_name": "Tabcorp - BetMakers",
-      "determination": "Referred to phase 2",
-      "determination_date": "2026-12-02T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T09:22:25+11:00",
-      "determination_type": "phase_transition",
-      "is_waiver": false,
-      "stage": "Phase 2 - detailed assessment"
     }
   ]
 }

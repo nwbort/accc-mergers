@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-07T12:00:00Z",
+      "merger_id": "WA-45045",
+      "merger_name": "Schneider Electric \u2013 PTC Inc.",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-45045/Schneider Electric \u2013 PTC Inc. (WA-45045) - Notification waiver determination - 4 December 2026.pdf"
+    },
+    {
       "type": "phase_2_referral",
       "title": "ACCC decided notification is subject to Phase 2 review",
       "date": "2026-12-04T12:00:00Z",
@@ -1040,6 +1050,6 @@
       "url_gh": "/mergers/WA-75072/Wittington Investments and Fairfax Financial - Boots Group (WA-75072) - Notification waiver determination - 23 November 2026.pdf"
     }
   ],
-  "count": 106,
+  "count": 107,
   "days_back": 14
 }
