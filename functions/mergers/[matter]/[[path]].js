@@ -258,6 +258,34 @@ function notFoundResponse(matterId, displayName, merger) {
   return viewerResponse(html, { status: 404, cacheControl: 'public, max-age=300' });
 }
 
+// The 301 for a detail URL carrying a slug that isn't the matter's current
+// one, or null. Only `/mergers/{id}/{slug}` is considered, with a segment
+// shaped like something slugify() makes (letters, digits, hyphens), so a
+// document path — which always has an extension — never costs a data fetch.
+// The bare `/mergers/{id}` form is left alone: it is a route of its own, and
+// the URL shared by links that predate slugs. A matter with no detail file
+// passes through, to the SPA's own not-found handling.
+//
+// The redirect is cached for a day rather than for good: a matter's name can
+// change again, even back, and a browser that kept an old 301 forever would
+// then loop between the two slugs.
+async function redirectStaleSlug(path, url, env) {
+  const match = path.match(/^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/);
+  if (!match) return null;
+  const matterId = match[1];
+  const merger = await loadMerger(matterId, url.origin, env);
+  if (!merger?.merger_name) return null;
+  const canonicalPath = mergerPath(matterId, merger.merger_name);
+  if (path === canonicalPath) return null;
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: new URL(canonicalPath + url.search, url.origin).toString(),
+      'Cache-Control': 'public, max-age=86400',
+    },
+  });
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -277,6 +305,14 @@ export async function onRequest(context) {
       return Response.redirect(url.toString(), 301);
     }
   }
+
+  // A detail URL whose slug is not the matter's current one — most often the
+  // slug of a name the ACCC has since changed (MN-25063 was retitled hours
+  // after it was listed) — is sent permanently to the current URL, so search
+  // engines and old links settle on one address instead of the SPA rewriting
+  // it client-side.
+  const staleSlugRedirect = await redirectStaleSlug(path, url, env);
+  if (staleSlugRedirect) return staleSlugRedirect;
 
   // For social/crawler bots hitting a merger detail page, serve a minimal
   // HTML response with specific OG meta tags — bots don't run JS so they would
