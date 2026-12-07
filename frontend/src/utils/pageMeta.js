@@ -18,6 +18,46 @@ export const SITE_URL = 'https://mergers.fyi';
 export const SITE_TITLE = 'Australian Merger Tracker';
 export const AUTHOR_NAME = 'Nick Twort';
 
+// The author, as one schema.org entity. `@id` is what ties the site together
+// for search engines: the homepage's WebSite JSON-LD names this Person as
+// author by the same id, and each merger article's
+// author points here, so all of them resolve to the profile on /nick-twort.
+export const AUTHOR_URL = `${SITE_URL}/nick-twort`;
+export const AUTHOR_ID = `${AUTHOR_URL}#person`;
+
+/** A reference to the author, for an `author`/`creator` field elsewhere. */
+export const AUTHOR_REF = { '@type': 'Person', '@id': AUTHOR_ID, name: AUTHOR_NAME, url: AUTHOR_URL };
+
+// The site as an Organization, for the logo Google shows beside its results
+// and in a knowledge panel. Google wants a square-ish logo of at least 112px,
+// which the 1200x630 og-image.png is not, so this is the 512px app icon. The
+// profiles are the site's own accounts (config.js BLUESKY_PROFILE_URL and
+// LINKEDIN_PROFILE_URL, which pageMeta.test.js pins these to; config.js is not
+// imported because the prerenderer loads this module in plain Node).
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const SITE_LOGO = {
+  '@type': 'ImageObject',
+  url: `${SITE_URL}/android-chrome-512x512.png`,
+  width: 512,
+  height: 512,
+};
+export const ORGANIZATION_PROFILES = [
+  'https://bsky.app/profile/mergers.fyi',
+  'https://www.linkedin.com/company/mergers-fyi',
+];
+
+/** A reference to the site's Organization, for a `publisher` field elsewhere. */
+export const PUBLISHER_REF = {
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
+  name: SITE_TITLE,
+  url: SITE_URL,
+  logo: SITE_LOGO,
+};
+
+// The licence the site's own data is published under (LICENSE-DATA).
+export const DATA_LICENCE_URL = 'https://creativecommons.org/licenses/by/4.0/';
+
 // ANZSIC level → human label for the page subtitle, breadcrumb and description.
 export const LEVEL_LABELS = {
   division: 'Division',
@@ -29,6 +69,15 @@ export const LEVEL_LABELS = {
 /** The full <title>, matching how <SEO> composes it. */
 export function fullTitle(title) {
   return title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+}
+
+/**
+ * A page's <title>: its `documentTitle` verbatim when the meta sets one (a
+ * page whose title is written whole, which then has no `title`), else the
+ * page's `title` with the site suffix (fullTitle).
+ */
+export function documentTitle(meta) {
+  return meta.documentTitle || fullTitle(meta.title);
 }
 
 /**
@@ -132,13 +181,10 @@ export function mergerMeta(merger) {
     datePublished: merger.effective_notification_datetime,
     dateModified: modifiedTime,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    author: { '@type': 'Person', name: AUTHOR_NAME, url: SITE_URL },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_TITLE,
-      url: SITE_URL,
-      logo: { '@type': 'ImageObject', url: DEFAULT_OG_IMAGE },
-    },
+    // The same card og:image shows, so the two can't disagree.
+    image: [mergerOgImage(merger)],
+    author: AUTHOR_REF,
+    publisher: PUBLISHER_REF,
     about: [
       ...acquirers.map((name) => ({ '@type': 'Organization', name })),
       ...targets.map((name) => ({ '@type': 'Organization', name })),
@@ -622,44 +668,126 @@ export function industryMeta(industry, code, indexName) {
   };
 }
 
-// Person JSON-LD for the author page. Lives here, not in NickTwort.jsx, so the
-// prerendered HTML carries it too rather than only the hydrated page.
-const NICK_TWORT_PERSON = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Nick Twort",
-  "jobTitle": "Competition Economist",
-  "description": "Australian competition economist with eight years of experience specialising in merger clearance, antitrust analysis, and regulatory economics across Australia and New Zealand.",
-  "url": "https://mergers.fyi/nick-twort",
-  "sameAs": [
-    "https://mergers.fyi"
+// WebSite JSON-LD, on the homepage only (STATIC_PAGE_META['/']): Google reads
+// it there, and the prerendered homepage carries it in its raw HTML. The
+// author is the same Person the profile page describes, by @id.
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+const WEBSITE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: SITE_TITLE,
+  alternateName: 'mergers.fyi',
+  url: SITE_URL,
+  description:
+    'A database of Australian mergers reviewed by the ACCC, updated several times a day. Search merger decisions, track review timelines, analyse industry trends, and explore public consultation documents.',
+  inLanguage: 'en-AU',
+  author: AUTHOR_REF,
+  publisher: { '@id': ORGANIZATION_ID },
+};
+
+// Organization JSON-LD, on the homepage beside the WebSite (see ORGANIZATION_ID).
+const ORGANIZATION_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
+  name: SITE_TITLE,
+  alternateName: 'mergers.fyi',
+  url: SITE_URL,
+  logo: SITE_LOGO,
+  image: SITE_LOGO,
+  email: 'help@mergers.fyi',
+  founder: AUTHOR_REF,
+  sameAs: ORGANIZATION_PROFILES,
+};
+
+// Dataset JSON-LD for the register as data, on the homepage (the page that
+// is the register), for Google Dataset Search and Search Console's Datasets
+// report. Its distributions are the two ways to take the whole register away:
+// the API (key required, docs/api.md) and the CLI's SQLite build, published
+// to the cli-dist branch by publish-cli-sqlite.yml. Coverage starts with the
+// voluntary regime (1 July 2025), the register's first matters.
+export const DATASET_ID = `${SITE_URL}/#dataset`;
+const DATASET_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  '@id': DATASET_ID,
+  name: 'Australian merger reviews (ACCC acquisitions register)',
+  alternateName: 'mergers.fyi merger register',
+  description:
+    "Every merger notified to, or waiver sought from, the Australian Competition and Consumer Commission (ACCC) under Australia's merger control regime, as published on the ACCC's acquisitions register and refreshed several times a day. Each matter carries its parties, ANZSIC industries, notification and determination dates, Phase 1 and Phase 2 milestones, outcome, Australian Competition Tribunal and Federal Court reviews, and an estimate of the time spent in pre-notification.",
+  url: SITE_URL,
+  keywords: [
+    'ACCC',
+    'mergers',
+    'acquisitions',
+    'merger control',
+    'competition law',
+    'antitrust',
+    'Australia',
   ],
-  "knowsAbout": [
-    "Merger clearance",
-    "Antitrust economics",
-    "Competition policy",
-    "ACCC merger review",
-    "Market power analysis",
-    "Regulatory economics",
-    "Empirical industrial organisation",
-    "Australian Competition and Consumer Commission",
-    "New Zealand Commerce Commission",
-    "Misuse of market power",
-    "Cartel conduct",
-    "Exclusionary conduct",
-    "Access regulation",
-    "Public inquiries",
-    "Digital platforms regulation"
-  ],
-  "hasOccupation": {
-    "@type": "Occupation",
-    "name": "Competition Economist",
-    "occupationLocation": {
-      "@type": "Country",
-      "name": "Australia"
+  inLanguage: 'en-AU',
+  license: DATA_LICENCE_URL,
+  isAccessibleForFree: true,
+  creator: AUTHOR_REF,
+  publisher: PUBLISHER_REF,
+  isBasedOn:
+    'https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register',
+  spatialCoverage: { '@type': 'Place', name: 'Australia' },
+  temporalCoverage: '2025-07-01/..',
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      name: 'mergers.fyi API (v1)',
+      description: 'Every merger as JSON. Requires an API key: email nick@mergers.fyi.',
+      encodingFormat: 'application/json',
+      contentUrl: `${SITE_URL}/data/api/v1/mergers`,
     },
-    "skills": "Merger clearance analysis, competitive effects modelling, empirical industrial organisation, regulatory economics, antitrust advice"
-  }
+    {
+      '@type': 'DataDownload',
+      name: 'SQLite database',
+      description: 'The register as a SQLite database, as used by the accc-mergers command-line tool.',
+      encodingFormat: 'application/vnd.sqlite3',
+      contentUrl: 'https://raw.githubusercontent.com/nwbort/accc-mergers/cli-dist/cli.sqlite',
+    },
+  ],
+};
+
+// ProfilePage JSON-LD for the author page. Lives here, not in NickTwort.jsx,
+// so the prerendered HTML carries it too rather than only the hydrated page.
+// Keep it to what the page itself says.
+const NICK_TWORT_PROFILE = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': AUTHOR_URL,
+  url: AUTHOR_URL,
+  name: 'Nick Twort – Competition Economist',
+  isPartOf: { '@type': 'WebSite', '@id': WEBSITE_ID, name: SITE_TITLE, url: SITE_URL },
+  mainEntity: {
+    '@type': 'Person',
+    '@id': AUTHOR_ID,
+    name: AUTHOR_NAME,
+    url: AUTHOR_URL,
+    jobTitle: 'Principal, Competition Economist',
+    description:
+      'Competition economist in Sydney advising on merger clearance, antitrust and regulatory matters in Australia and New Zealand since 2018, and creator of mergers.fyi.',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'Econic Partners',
+      url: 'https://econicpartners.com',
+    },
+    // Where he works, not where he lives: `address` on a Person reads as home.
+    workLocation: {
+      '@type': 'Place',
+      address: { '@type': 'PostalAddress', addressLocality: 'Sydney', addressCountry: 'AU' },
+    },
+    sameAs: [
+      'https://www.linkedin.com/in/nick-twort',
+      'https://github.com/nwbort',
+      'https://econicpartners.com/people/nick-twort',
+    ],
+    knowsAbout: ['Competition economics', 'Merger control', 'ACCC', 'Antitrust'],
+  },
 };
 
 /**
@@ -674,6 +802,59 @@ export function quarterlyPath(quarter) {
   return `/quarterly/${quarter.url_key}`;
 }
 
+// A quarterly.json date field, or undefined if it isn't a plain YYYY-MM-DD.
+function isoDate(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
+}
+
+// A quarter's PDF is a bare filename (report_pdf); anything else is ignored
+// rather than written into a URL.
+const REPORT_PDF_RE = /^[A-Za-z0-9-]+\.pdf$/;
+
+/**
+ * Report JSON-LD for one quarter's page. Published when the quarter's v1
+ * appeared (`first_published`) and modified when its current version did
+ * (`version_date`), both from data/processed/quarterly_versions.json; the PDF
+ * is the same report, so it is the Report's `encoding`. Fields the block lacks
+ * are left out rather than guessed.
+ */
+function quarterlyReportSchema(quarter, { title, description, path, image }) {
+  const url = absolute(path);
+  const start = isoDate(quarter.start);
+  const end = isoDate(quarter.end);
+  const pdf = REPORT_PDF_RE.test(quarter.report_pdf ?? '') ? quarter.report_pdf : undefined;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Report',
+    '@id': `${url}#report`,
+    headline: title,
+    name: title,
+    description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    inLanguage: 'en-AU',
+    author: AUTHOR_REF,
+    publisher: PUBLISHER_REF,
+    license: DATA_LICENCE_URL,
+    isBasedOn: { '@id': DATASET_ID },
+  };
+  if (image) schema.image = [image];
+  const published = isoDate(quarter.first_published) || isoDate(quarter.version_date);
+  if (published) schema.datePublished = published;
+  if (isoDate(quarter.version_date)) schema.dateModified = quarter.version_date;
+  if (quarter.version) schema.version = String(quarter.version);
+  if (start && end) schema.temporalCoverage = `${start}/${end}`;
+  if (pdf) {
+    schema.encoding = {
+      '@type': 'MediaObject',
+      name: `${title} (PDF)`,
+      encodingFormat: 'application/pdf',
+      contentUrl: `${SITE_URL}/data/reports/${pdf}`,
+    };
+  }
+  return schema;
+}
+
 /**
  * Meta for one quarter's report, from its quarterly.json block. The
  * description leads with the generated findings, so a search result says what
@@ -681,16 +862,25 @@ export function quarterlyPath(quarter) {
  */
 export function quarterlyMeta(quarter) {
   const title = `Quarterly merger report \u2013 ${quarter.label}`;
+  // Its own link card, drawn by scripts/generate/og_cards.py
+  // (write_quarter_cards) under the same lower-cased url_key.
+  const image = /^[0-9]{2}Q[1-4]$/.test(quarter.url_key ?? '')
+    ? `${SITE_URL}/og/quarterly/${quarter.url_key.toLowerCase()}.png`
+    : undefined;
   const lead = (quarter.findings || []).slice(0, 2).join(' ');
   const path = quarterlyPath(quarter);
+  const description =
+    `Australia's merger regime in ${quarter.label}: notifications, waivers, ACCC decision times, ` +
+    `Phase 2 and Tribunal reviews.${lead ? ` ${lead}` : ''}`;
   return {
     title,
-    description:
-      `Australia's merger regime in ${quarter.label}: notifications, waivers, ACCC decision times, ` +
-      `Phase 2 and Tribunal reviews.${lead ? ` ${lead}` : ''}`,
+    description,
     path,
     type: 'website',
+    image,
+    imageAlt: image ? `Quarterly merger report: ${quarter.label}` : undefined,
     structuredData: [
+      quarterlyReportSchema(quarter, { title, description, path, image }),
       breadcrumbSchema([{ name: 'Quarterly report', path: '/quarterly' }], quarter.label, path),
     ],
   };
@@ -698,11 +888,14 @@ export function quarterlyMeta(quarter) {
 
 export const STATIC_PAGE_META = {
   '/': {
-    // Note the bare title: <SEO> appends " | Australian Merger Tracker", so a
-    // title that already carries the brand would render it twice.
-    title: 'ACCC Merger Reviews & M&A Data',
+    // Brand first on the homepage, so the whole <title> rather than a `title`
+    // for the site suffix. index.html (the fallback shell every page is
+    // stamped from) carries this same title and description; a test keeps the
+    // two in step.
+    documentTitle: 'Australian Merger Tracker | ACCC Merger Reviews & M&A Data',
     description:
-      'Live stats on every ACCC merger review — recent clearances, upcoming deadlines, phase durations, and determination trends across Australian industries.',
+      'Track Australian mergers reviewed by the ACCC — decisions, timelines, industry trends, and consultation documents.',
+    structuredData: [WEBSITE_SCHEMA, ORGANIZATION_SCHEMA, DATASET_SCHEMA],
   },
   '/mergers': {
     title: 'All Mergers',
@@ -723,11 +916,15 @@ export const STATIC_PAGE_META = {
     title: 'Analysis',
     description:
       'Data-driven analysis of ACCC merger reviews: Phase 1 and Phase 2 durations, waiver processing times, clearance rates, and year-on-year determination trends.',
+    image: `${SITE_URL}/og/analysis.png`,
+    imageAlt: 'Analysis: how the ACCC reviews mergers, in numbers',
   },
   '/phase-2': {
     title: 'Phase 2 tracker',
     description:
       'Track Australian mergers under ACCC Phase 2 (detailed) assessment, with referral dates, notice-of-competition-concerns milestones and determination deadlines.',
+    image: `${SITE_URL}/og/phase-2-tracker.png`,
+    imageAlt: 'Phase 2 tracker: every ACCC Phase 2 merger review',
   },
   '/refiled-notifications': {
     title: 'Refiled notifications',
@@ -738,6 +935,15 @@ export const STATIC_PAGE_META = {
     title: 'Current status',
     description:
       'How fast the ACCC is deciding Australian merger notifications and waivers right now — recent decision times against the all-time baseline, and how they track the open caseload.',
+    image: `${SITE_URL}/og/current-status.png`,
+    imageAlt: 'Current status: how fast is the ACCC deciding right now?',
+  },
+  '/merged': {
+    title: 'Australia Merged',
+    description:
+      "Australia's first year of mandatory merger control, as a year in review.",
+    image: `${SITE_URL}/og/australia-merged.png`,
+    imageAlt: 'Australia Merged: 2026, the year in review',
   },
   '/quarterly': {
     title: 'Quarterly report',
@@ -753,13 +959,22 @@ export const STATIC_PAGE_META = {
     title: 'Catch me up - ACCC Merger Tracker',
     description:
       'Weekly roundup of Australian merger activity: new ACCC notifications, Phase 1 clearances, Phase 2 launches, and upcoming consultation deadlines — all in one digest.',
+    // Each page's `image` is drawn by scripts/generate/og_cards.py
+    // (PAGE_CARDS); a test checks the file is committed. The LinkedIn digest
+    // post links this same card.
+    image: `${SITE_URL}/og/weekly-digest.png`,
+    imageAlt: 'Catch me up: your week in Australian mergers',
   },
   '/nick-twort': {
-    title: 'Nick Twort – Competition Economist | Australian Merger & Antitrust Expert',
+    // Written whole for search results: a name search should read who, what
+    // and where, and the site's brand suffix would push "Sydney" off the end.
+    documentTitle: 'Nick Twort – Competition Economist, Sydney | mergers.fyi',
     description:
-      'Nick Twort is an Australian competition economist with eight years of experience advising on merger clearance, antitrust matters, and regulatory issues for the ACCC and New Zealand Commerce Commission. Expert in empirical analysis across airlines, digital platforms, supermarkets, telecoms and more.',
+      'Nick Twort is a Sydney competition economist and Principal at Econic Partners, advising on merger clearance, antitrust and regulatory matters before the ACCC and New Zealand Commerce Commission since 2018. Creator of mergers.fyi.',
     type: 'profile',
-    structuredData: [NICK_TWORT_PERSON],
+    image: `${SITE_URL}/og/nick-twort.png`,
+    imageAlt: 'Nick Twort, competition economist',
+    structuredData: [NICK_TWORT_PROFILE],
   },
   '/privacy': {
     title: 'Privacy policy',
@@ -768,5 +983,9 @@ export const STATIC_PAGE_META = {
   '/copyright': {
     title: 'Copyright and licensing',
     description: 'How the data and documents on mergers.fyi are licensed, and how to credit them.',
+  },
+  '/faq': {
+    title: 'Frequently Asked Questions',
+    description: 'How to follow a merger or an industry on mergers.fyi.',
   },
 };

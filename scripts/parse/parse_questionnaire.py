@@ -10,6 +10,7 @@ import hashlib
 import pdfplumber
 import re
 import json
+from datetime import datetime
 from typing import Optional, Dict, List
 from pathlib import Path
 from scripts.date_utils import parse_text_to_iso
@@ -86,19 +87,32 @@ _TIME_OF_DAY = r'\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\.?'
 _TIMEZONE = r'\(?[A-Z]{2,5}\)?'
 _DEADLINE_TIME_PREFIX = rf'(?:{_TIME_OF_DAY})\s*(?:{_TIMEZONE})?\s*on\s+'
 
-# Optional word before the date — a weekday ("Tuesday 4 August 2026",
-# "Wednesday, 6 May 2026") or a linking word ("by 4 August 2026"). The comma
-# is optional: most questionnaires omit it, and requiring it previously lost
-# the deadline for every "Deadline to respond: <Weekday> <date>" matter.
-_DEADLINE_WORD_PREFIX = r'[A-Za-z]+,?\s+'
+# Optional words before the date — a weekday ("Tuesday 4 August 2026",
+# "Wednesday, 6 May 2026"), a linking word ("by 4 August 2026") or both with a
+# qualifier ("COB Tuesday 25 August 2026", MN-80035). The comma is optional:
+# most questionnaires omit it, and requiring it previously lost the deadline
+# for every "Deadline to respond: <Weekday> <date>" matter. Capped at three
+# words so the match can't wander off the label's own line into the body.
+_DEADLINE_WORD_PREFIX = r'(?:[A-Za-z]+,?\s+){0,3}'
 
+_MONTH = (
+    r'(?:January|February|March|April|May|June|July|August|September|October'
+    r'|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
+)
+
+# The year is optional: some questionnaires give only "Friday 4 December"
+# (MN-40054, MN-55045). A yearless deadline is kept as written and its year
+# supplied later from the matter's notification date (resolve_deadline_iso).
 _DEADLINE_RE = re.compile(
     r'Deadline to respond:\s*'
+    rf'{_DEADLINE_WORD_PREFIX}'
     rf'(?:{_DEADLINE_TIME_PREFIX})?'
-    rf'(?:{_DEADLINE_WORD_PREFIX})?'
-    r'(\d{1,2}\s+[A-Za-z]+\s+\d{4})',
+    rf'{_DEADLINE_WORD_PREFIX}'
+    rf'(\d{{1,2}}\s+{_MONTH}\b(?:,?\s+\d{{4}})?)',
     re.IGNORECASE | re.DOTALL,
 )
+
+_YEARLESS_RE = re.compile(rf'^(\d{{1,2}})\s+({_MONTH})$', re.IGNORECASE)
 
 
 def extract_deadline(text: str) -> Optional[str]:
@@ -112,6 +126,9 @@ def extract_deadline(text: str) -> Optional[str]:
     - "Deadline to respond: Wednesday, 6 May 2026"
     - "Deadline to respond: 5.00pm (AEDT) on 20 October 2025"
     - "Deadline to respond: 5:00pm AEST on 1 July 2026"
+    - "Deadline to respond: COB Tuesday 25 August 2026"
+    - "Deadline to respond: Friday 4 December" (no year; returned as
+      "4 December", for resolve_deadline_iso to date)
 
     Args:
         text: Full text of the questionnaire PDF
@@ -125,8 +142,37 @@ def extract_deadline(text: str) -> Optional[str]:
         # Clean up the deadline by removing extra whitespace and newlines
         deadline = match.group(1).strip()
         deadline = re.sub(r'\s+', ' ', deadline)  # Replace multiple spaces/newlines with single space
-        return deadline
+        return deadline.replace(',', '')
 
+    return None
+
+
+def resolve_deadline_iso(deadline: Optional[str],
+                         reference_iso: Optional[str] = None) -> Optional[str]:
+    """ISO date (YYYY-MM-DD) for a deadline as extract_deadline returns it.
+
+    A deadline with a year parses as written. One without ("4 December") is
+    dated to the first such day on or after ``reference_iso`` — the matter's
+    notification date, since a questionnaire's deadline never precedes the
+    notification it consults on. Without a reference a yearless deadline
+    stays undated rather than being guessed into the current year.
+    """
+    if not deadline:
+        return None
+    iso = parse_text_to_iso(deadline, include_time=False)
+    if iso:
+        return iso
+    m = _YEARLESS_RE.match(deadline.strip())
+    if not m or not reference_iso:
+        return None
+    try:
+        ref = datetime.strptime(reference_iso[:10], '%Y-%m-%d').date()
+    except ValueError:
+        return None
+    for year in (ref.year, ref.year + 1):
+        iso = parse_text_to_iso(f"{m.group(1)} {m.group(2)} {year}")
+        if iso and iso >= ref.isoformat():
+            return iso
     return None
 
 
@@ -632,7 +678,9 @@ def parse_questionnaire_pdf(pdf_path: str) -> Dict[str, any]:
     # Extract deadline from plain text
     result['deadline'] = extract_deadline(full_text)
     if result['deadline']:
-        result['deadline_iso'] = parse_text_to_iso(result['deadline'], include_time=False)
+        # Dated here only when the PDF gives the year; a yearless deadline
+        # is dated by process_all_questionnaires, which knows the matter.
+        result['deadline_iso'] = resolve_deadline_iso(result['deadline'])
 
     # Extract questions using font-aware line data
     result['questions'] = extract_questions(annotated_lines)
@@ -658,6 +706,7 @@ def process_all_questionnaires(
     cache: Optional[Dict[str, Dict]] = None,
     neg_cache: Optional[set] = None,
     dup_shas: Optional[Dict[str, str]] = None,
+    reference_dates: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Dict]:
     """
     Process all questionnaire PDFs in the matters directory.
@@ -682,6 +731,9 @@ def process_all_questionnaires(
         dup_shas: Optional mutable dict, filled with ``{dropped sha: kept
             sha}`` for every re-download the dedup step collapses, so the
             caller can persist it under ``_DUP_CACHE_KEY``.
+        reference_dates: Optional ``{matter_id: ISO date}`` of each matter's
+            notification, used to supply the year of a deadline the PDF gives
+            without one ("Friday 4 December"). See ``resolve_deadline_iso``.
         When ``cache``/``neg_cache`` are omitted, both are loaded from
         ``data/processed/questionnaire_data.json`` on disk.
 
@@ -773,6 +825,11 @@ def process_all_questionnaires(
                 continue
 
             cached = cache.get(sha)
+            # A cached parse that found no deadline is redone: the parse is
+            # cheap for the handful affected, and it is how a fix to
+            # extract_deadline reaches PDFs parsed before it.
+            if cached is not None and not cached.get('deadline'):
+                cached = None
             if cached is not None:
                 data = dict(cached)
                 data.pop('all_questionnaires', None)
@@ -794,6 +851,13 @@ def process_all_questionnaires(
                     'error': str(e),
                     'file_path': str(pdf_path.relative_to(matters_path.parent))
                 }
+
+        # Date any deadline the PDF gave without a year. Done after the cache
+        # lookup because the year comes from the matter, not the PDF.
+        reference = (reference_dates or {}).get(matter_id)
+        for p in parsed:
+            if p.get('deadline') and not p.get('deadline_iso'):
+                p['deadline_iso'] = resolve_deadline_iso(p['deadline'], reference)
 
         if not parsed:
             if last_error:

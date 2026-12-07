@@ -26,9 +26,10 @@ from scripts.parse.parse_questionnaire import (
 )
 from scripts.normalization import normalize_determination, normalize_dashes
 from scripts.constants.site import REPO, mergers_fyi_url
-from scripts.cutoff import get_skipped_merger_ids, is_waiver_merger
+# Aliased: main() keeps the result in a local of the bare name.
+from scripts.cutoff import is_waiver_merger, parse_matter_ids, skipped_merger_ids as cutoff_skipped_merger_ids
 from scripts import document_versions
-from scripts.merger_filters import save_mergers
+from scripts.merger_filters import load_mergers, save_mergers
 from scripts.date_utils import parse_text_to_iso, parse_iso_datetime
 from scripts.generate.static_data.enrichment import is_phase_2_referral_event
 from scripts.constants import merger_status
@@ -770,12 +771,13 @@ def _scrape_events(soup, merger_id, existing_merger_data=None):
                 }
             # 'phase2_notice_matters_to_investigate' is always written (even
             # as an empty list) once extract_phase2_notice_data has parsed
-            # this event, so use its presence as the cache signal.
+            # this event, so use its presence as the cache signal. Carry the
+            # whole phase2_notice_* family rather than a list of names, so a
+            # field the parser starts writing is carried without editing this.
             if 'phase2_notice_matters_to_investigate' in existing_event:
                 cached_phase2_notice_by_url[url] = {
-                    'matters_to_investigate': existing_event['phase2_notice_matters_to_investigate'],
-                    'commission_division': existing_event.get('phase2_notice_commission_division'),
-                    'division_checked': existing_event.get('phase2_notice_division_checked', False),
+                    k: v for k, v in existing_event.items()
+                    if k.startswith('phase2_notice_')
                 }
 
     scraped_events = []
@@ -872,12 +874,7 @@ def _attach_document(event, merger_id, url, cached_determination_by_url,
         if statement:
             event['determination_statement_of_reasons'] = statement
 
-    if url in cached_phase2_notice_by_url:
-        cached_notice = cached_phase2_notice_by_url[url]
-        event['phase2_notice_matters_to_investigate'] = cached_notice['matters_to_investigate']
-        event['phase2_notice_commission_division'] = cached_notice['commission_division']
-        if cached_notice['division_checked']:
-            event['phase2_notice_division_checked'] = True
+    event.update(cached_phase2_notice_by_url.get(url, {}))
 
     parsed_url = urlparse(url)
     original_filename = unquote(os.path.basename(parsed_url.path)).strip()
@@ -938,6 +935,24 @@ def _scrape_consultation_events(soup, merger_id, table_events,
         events.append(event)
 
     return events
+
+
+def _in_existing_key_order(updated_event, existing_event):
+    """``updated_event`` with its keys in ``existing_event``'s order.
+
+    Re-scraping a document the event already has rebuilds the event from
+    scratch, so any field another step wrote onto it (a parse result carried
+    forward by a cache, a flag carried over in _merge_events) lands wherever
+    the rebuild happens to put it, which need not be where that step put it on
+    the run that first wrote it. MN-01072's Phase 2 Notice moved on the run
+    after every re-upload that way, a commit with nothing but a key-order
+    change. Keys keep the order the stored event already has; any key new to
+    this run goes last. Key order carries no meaning, so this changes no
+    value, and it names no field, so a field added later is covered too.
+    """
+    ordered = {k: updated_event[k] for k in existing_event if k in updated_event}
+    ordered.update(updated_event)
+    return ordered
 
 
 def _merge_events(scraped_events, existing_merger_data, merger_id, frozen_events_mergers):
@@ -1003,7 +1018,7 @@ def _merge_events(scraped_events, existing_merger_data, merger_id, frozen_events
                     updated_event['is_determination_event'] = existing_event['is_determination_event']
                 if existing_event.get(document_versions.FIELD):
                     updated_event[document_versions.FIELD] = existing_event[document_versions.FIELD]
-                merged_events.append(updated_event)
+                merged_events.append(_in_existing_key_order(updated_event, existing_event))
                 existing_urls_processed.add(url)
             else:
                 # The document link is gone from the scraped page. The ACCC
@@ -1621,6 +1636,38 @@ def get_merger_id_from_file(filepath):
     return match.group(1) if match else None
 
 
+def _questionnaire_reference_dates(mergers_by_id):
+    """``{merger_id: YYYY-MM-DD}`` of each matter's earliest notification date.
+
+    Supplies the year of a questionnaire deadline written without one; the
+    original notification is used where the matter has one, being the earlier.
+    """
+    refs = {}
+    for merger_id, merger in mergers_by_id.items():
+        when = (merger.get('original_notification_datetime')
+                or merger.get('effective_notification_datetime'))
+        if when:
+            refs[merger_id] = when[:10]
+    return refs
+
+
+def _fill_questionnaire_deadlines_from_register(questionnaire_data, mergers_by_id):
+    """Date a questionnaire whose PDF gave no readable deadline from the register.
+
+    Only for a matter with a single questionnaire: the register states one
+    consultation deadline, and with several questionnaires there is no telling
+    which it belongs to. Such an entry is marked ``deadline_source: "register"``.
+    """
+    for matter_id, q_data in questionnaire_data.items():
+        if (q_data.get('error') or q_data.get('deadline_iso')
+                or q_data.get('all_questionnaires')):
+            continue
+        due = (mergers_by_id.get(matter_id) or {}).get('consultation_response_due_date')
+        if due:
+            q_data['deadline_iso'] = due[:10]
+            q_data['deadline_source'] = 'register'
+
+
 def enrich_with_questionnaire_data(mergers_data):
     """
     Enrich merger data with consultation deadlines from questionnaire PDFs.
@@ -1642,14 +1689,18 @@ def enrich_with_questionnaire_data(mergers_data):
         # re-opened for the content-detection fallback.
         q_cache, q_neg_cache = _build_q_caches(_Q_CACHE_PATH)
         q_dup_shas: dict = {}
+        mergers_by_id = {m['merger_id']: m for m in mergers_data if 'merger_id' in m}
         questionnaire_data = process_all_questionnaires(
             MATTERS_DIR, cache=q_cache, neg_cache=q_neg_cache,
             dup_shas=q_dup_shas,
+            reference_dates=_questionnaire_reference_dates(mergers_by_id),
         )
 
         if not questionnaire_data:
             print("No questionnaire data found.", file=sys.stderr)
             return mergers_data
+
+        _fill_questionnaire_deadlines_from_register(questionnaire_data, mergers_by_id)
 
         print(f"Found {len(questionnaire_data)} questionnaires", file=sys.stderr)
 
@@ -1665,9 +1716,6 @@ def enrich_with_questionnaire_data(mergers_data):
         with open('data/processed/questionnaire_data.json', 'w', encoding='utf-8') as f:
             json.dump(payload, f, indent=2, sort_keys=True)
         print("Wrote data/processed/questionnaire_data.json", file=sys.stderr)
-
-        # Create a mapping of merger_id to merger data for quick lookups
-        mergers_by_id = {m['merger_id']: m for m in mergers_data if 'merger_id' in m}
 
         # Update mergers with questionnaire data where consultation date is missing
         updates_made = 0
@@ -2482,43 +2530,45 @@ def main():
              'and attachment download. Used by the pipeline ahead of DOCX→PDF '
              'conversion; pair with scripts/enrich_pdfs.py for the second phase.'
     )
+    # An ACCC register email names the matters it says have changed. Cutoff
+    # assumes a decided matter has gone quiet; the email is direct evidence
+    # that this one hasn't, so it is re-extracted even past cutoff (the
+    # scraper fetched it on the same grounds; see scrape_targets.py).
+    parser.add_argument(
+        '--include-ids',
+        default='',
+        help='Merger IDs (comma/space separated) to process even if past '
+             'cutoff, e.g. the matters named in an ACCC register email'
+    )
     args = parser.parse_args()
 
     if not os.path.isdir(MATTERS_DIR):
         print(f"Error: Directory '{MATTERS_DIR}' not found.", file=sys.stderr)
         sys.exit(1)
 
-    # 1. Load existing data if mergers.json exists
-    existing_mergers = {}
+    # 1. Load existing data if mergers.json exists. A malformed file stops the
+    # run (load_mergers has already printed where), rather than starting fresh
+    # and overwriting every stored record.
     mergers_json_path = 'data/processed/mergers.json'
-    if os.path.exists(mergers_json_path) and os.path.getsize(mergers_json_path) > 0:
-        try:
-            with open(mergers_json_path, 'r', encoding='utf-8') as f:
-                existing_data = json.load(f)
-                for merger in existing_data:
-                    if 'merger_id' in merger:
-                        existing_mergers[merger['merger_id']] = merger
-        except json.JSONDecodeError as e:
-            print(f"Error decoding JSON from {mergers_json_path}:", file=sys.stderr)
-            print(f"  - Error: {e.msg}", file=sys.stderr)
-            print(f"  - At line {e.lineno}, column {e.colno}", file=sys.stderr)
-            
-            # Go back and read the problematic line to show the user
-            with open(mergers_json_path, 'r', encoding='utf-8') as f_debug:
-                for i, line in enumerate(f_debug, 1):
-                    if i == e.lineno:
-                        print(f"Problematic line ({i}): {line.strip()}", file=sys.stderr)
-                        print(f"{' ' * (e.colno + 21)}--->^", file=sys.stderr)
-                        break
-            sys.exit(1) # Exit if the existing data can't be parsed
-    elif os.path.exists(mergers_json_path):
-         print("Warning: mergers.json exists but is empty. Starting fresh.", file=sys.stderr)
-
+    try:
+        existing_list = load_mergers(mergers_json_path, missing_ok=True)
+    except json.JSONDecodeError:
+        sys.exit(1)
+    existing_mergers = {
+        merger['merger_id']: merger
+        for merger in existing_list
+        if 'merger_id' in merger
+    }
 
     # 2. Determine which mergers to skip based on cutoff (unless --all is passed)
     skipped_merger_ids = set()
     if not args.all:
-        skipped_merger_ids = get_skipped_merger_ids(mergers_json_path)
+        skipped_merger_ids = cutoff_skipped_merger_ids(existing_list)
+        included = sorted(skipped_merger_ids & set(parse_matter_ids(args.include_ids)))
+        if included:
+            skipped_merger_ids -= set(included)
+            print(f"Processing {len(included)} emailed merger(s) despite cutoff: "
+                  f"{', '.join(included)}", file=sys.stderr)
         if skipped_merger_ids:
             print(f"Skipping {len(skipped_merger_ids)} merger(s) past cutoff date "
                   "(use --all to process all mergers)", file=sys.stderr)

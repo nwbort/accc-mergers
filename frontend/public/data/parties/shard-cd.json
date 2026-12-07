@@ -2,6 +2,48 @@
   "shard": 205,
   "shard_count": 256,
   "parties": {
+    "credible-audio-visual-solutions-pty-limited": {
+      "id": "credible-audio-visual-solutions-pty-limited",
+      "canonical_name": "Credible Audio Visual Solutions Pty Limited",
+      "members": [
+        {
+          "name": "CREDIBLE AUDIO VISUAL SOLUTIONS PTY LIMITED",
+          "identifier": "44 117 592 971",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-80054",
+            "merger_name": "Equans \u2013 Credible Audio Visual Solutions",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-22T12:00:00Z",
+            "determination_date": "2026-11-17T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
     "envu-group": {
       "id": "envu-group",
       "canonical_name": "Envu Group",
@@ -86,48 +128,6 @@
         "completed_count": 1
       }
     },
-    "inpex-ichthys-pty-ltd": {
-      "id": "inpex-ichthys-pty-ltd",
-      "canonical_name": "Inpex Ichthys Pty Ltd",
-      "members": [
-        {
-          "name": "INPEX ICHTHYS PTY LTD",
-          "identifier": "46 150 217 253",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-85057",
-            "merger_name": "INPEX \u2013 Further interest in the Ichthys LNG Project",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-25T12:00:00Z",
-            "determination_date": "2026-10-21T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
     "mag-body-corp-pty-ltd": {
       "id": "mag-body-corp-pty-ltd",
       "canonical_name": "Mag Body Corp Pty Ltd",
@@ -188,48 +188,6 @@
         "completed_count": 1
       }
     },
-    "rio-tinto-winu-pty-limited": {
-      "id": "rio-tinto-winu-pty-limited",
-      "canonical_name": "Rio Tinto Winu Pty Limited",
-      "members": [
-        {
-          "name": "RIO TINTO WINU PTY LIMITED",
-          "identifier": "63 128 066 777",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-85059",
-            "merger_name": "SMM Perth \u2013 mining tenements of Rio Tinto related to the Winu copper-gold project in Western Australia",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-02T12:00:00Z",
-            "determination_date": "2026-11-04T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 33.0,
-        "median_days": 33,
-        "average_business_days": 22.0,
-        "median_business_days": 22,
-        "completed_count": 1
-      }
-    },
     "sba-architects-pty-ltd": {
       "id": "sba-architects-pty-ltd",
       "canonical_name": "SBA Architects Pty Ltd",
@@ -272,86 +230,32 @@
       },
       "waiver_duration": null
     },
-    "sherwood-topco-ltd": {
-      "id": "sherwood-topco-ltd",
-      "canonical_name": "Sherwood Topco Ltd",
+    "south-west-equine-veterinary-group-pty-ltd": {
+      "id": "south-west-equine-veterinary-group-pty-ltd",
+      "canonical_name": "South West Equine Veterinary Group Pty Ltd",
       "members": [
         {
-          "name": "SHERWOOD TOPCO LTD",
-          "identifier": "54 688 487 103",
+          "name": "SOUTH WEST EQUINE VETERINARY GROUP PTY LTD",
+          "identifier": "21 609 548 889",
           "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
-            "merger_id": "MN-95043",
-            "merger_name": "Bright & Duggan \u2013 Civium",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-10-02T12:00:00Z",
-            "determination_date": "2026-10-29T12:00:00Z"
-          },
-          {
-            "merger_id": "MN-75035",
-            "merger_name": "Johns Lyng Group \u2013 C&M Build Group",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-08-05T12:00:00Z",
-            "determination_date": "2026-09-03T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 2,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 28.0,
-        "median_days": 28.0,
-        "average_business_days": 19.5,
-        "median_business_days": 19.5,
-        "completed_count": 2
-      },
-      "waiver_duration": null
-    },
-    "tdr-capital-llp": {
-      "id": "tdr-capital-llp",
-      "canonical_name": "TDR Capital LLP",
-      "members": [
-        {
-          "name": "TDR Capital LLP",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-85011",
-            "merger_name": "TDR and Estoril \u2013 Escode",
+            "merger_id": "WA-35057",
+            "merger_name": "Apiam \u2013 South West Equine Veterinary Group",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-02-19T12:00:00Z",
-            "determination_date": "2026-03-17T12:00:00Z"
+            "notification_date": "2026-10-30T12:00:00Z",
+            "determination_date": "2026-11-24T12:00:00Z"
           }
         ],
-        "target": [],
         "other": []
       },
       "merger_count": 1,
@@ -361,8 +265,8 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
+        "average_days": 25.0,
+        "median_days": 25,
         "average_business_days": 17.0,
         "median_business_days": 17,
         "completed_count": 1

@@ -14,8 +14,9 @@
       "identifier_type": "ABN",
       "identifier": "58 691 616 118",
       "party_page": {
-        "id": "samsung-vista-c-i-australia-pty-ltd",
-        "name": "Samsung Vista C&I Australia Pty Ltd"
+        "id": "samsung-c-t",
+        "name": "Samsung C&T",
+        "curated": true
       }
     }
   ],
@@ -36,8 +37,9 @@
       "identifier_type": "ABN",
       "identifier": "49 160 079 470",
       "party_page": {
-        "id": "samsung-c-t-corporation",
-        "name": "Samsung C&T Corporation"
+        "id": "samsung-c-t",
+        "name": "Samsung C&T",
+        "curated": true
       }
     }
   ],
@@ -95,7 +97,7 @@
       "targets": [
         "Subsea7 S.A."
       ],
-      "status": "Under assessment"
+      "accc_determination": "Approved"
     },
     {
       "merger_id": "WA-05016",

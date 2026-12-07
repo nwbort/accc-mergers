@@ -6,7 +6,6 @@ import SEO from '../components/SEO';
 import TurnaroundTrendChart from '../components/TurnaroundTrendChart';
 import DurationEcdfChart from '../components/DurationEcdfChart';
 import OutcomeSummaryCards from '../components/OutcomeSummaryCards';
-import { API_ENDPOINTS } from '../config';
 import { useFetchData } from '../hooks/useFetchData';
 import { formatMedian } from '../utils/formatMedian';
 import { CARD, SECTION_HEADING } from '../utils/classNames';
@@ -14,6 +13,7 @@ import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { computeEcdfFromCounts } from '../utils/durationEcdf';
 import { CHART_PALETTE as COLORS } from '../constants/chartColors';
 import { PHASE_1_DEADLINE_BD, WAIVER_DEADLINE_BD } from '../constants/statutoryDeadlines';
+import { analysisFetch } from '../utils/pageData';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
@@ -119,9 +119,8 @@ function EcdfCard({ title, stats, deadline, color, seriesLabel, caption, countHe
 }
 
 function CurrentStatus() {
-  const { data, loading, error } = useFetchData(API_ENDPOINTS.analysis, {
-    cacheKey: 'analysis-data',
-  });
+  const [analysisKey, analysisUrl] = analysisFetch();
+  const { data, loading, error } = useFetchData(analysisUrl, { cacheKey: analysisKey });
   const [windowDays, setWindowDays] = useState(30);
 
   if (loading) return <LoadingSpinner />;
@@ -135,7 +134,13 @@ function CurrentStatus() {
   if (!play?.windows?.length) {
     return (
       <>
-        <SEO title={PAGE_META.title} description={PAGE_META.description} url="/current-status" />
+        <SEO
+          title={PAGE_META.title}
+          description={PAGE_META.description}
+          url="/current-status"
+          image={PAGE_META.image}
+          imageAlt={PAGE_META.imageAlt}
+        />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
             Current status
@@ -153,7 +158,13 @@ function CurrentStatus() {
 
   return (
     <>
-      <SEO title={PAGE_META.title} description={PAGE_META.description} url="/current-status" />
+      <SEO
+        title={PAGE_META.title}
+        description={PAGE_META.description}
+        url="/current-status"
+        image={PAGE_META.image}
+        imageAlt={PAGE_META.imageAlt}
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
@@ -218,6 +229,7 @@ function CurrentStatus() {
         {entry.determinations && (
           <OutcomeSummaryCards
             idPrefix="chart-window"
+            titleSuffix={` \u2013 last ${entry.days} days`}
             className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6"
             speed={entry.phase_1_speed}
             phase1Counts={entry.determinations.phase_1}
@@ -236,7 +248,7 @@ function CurrentStatus() {
           <div className={`${CARD} overflow-hidden`}>
             <div className="px-6 py-5 border-b border-gray-100">
               <h2 id="chart-turnaround-trend-title" className="text-base font-semibold text-gray-900">
-                ACCC decision times &ndash; phase 1 and waivers &ndash; all time
+                ACCC decision times &ndash; phase 1 and waivers &ndash; last 13 months
               </h2>
             </div>
             <div className="p-6">

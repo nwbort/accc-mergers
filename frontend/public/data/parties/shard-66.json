@@ -122,6 +122,42 @@
         "completed_count": 1
       }
     },
+    "destination-brisbane-consortium-integrated-resort-operations-pty-ltd": {
+      "id": "destination-brisbane-consortium-integrated-resort-operations-pty-ltd",
+      "canonical_name": "Destination Brisbane Consortium Integrated Resort Operations Pty Ltd",
+      "members": [
+        {
+          "name": "DESTINATION BRISBANE CONSORTIUM INTEGRATED RESORT OPERATIONS PTY LTD",
+          "identifier": "84 608 538 638",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-75068",
+            "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-24T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "ecp-dragon-holdco-ltd": {
       "id": "ecp-dragon-holdco-ltd",
       "canonical_name": "ECP Dragon Holdco Ltd",
@@ -415,6 +451,48 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "pitt-sherry-operations-pty-ltd": {
+      "id": "pitt-sherry-operations-pty-ltd",
+      "canonical_name": "Pitt & Sherry (Operations) Pty. Ltd.",
+      "members": [
+        {
+          "name": "PITT & SHERRY (OPERATIONS) PTY. LTD.",
+          "identifier": "67 140 184 309",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20051",
+            "merger_name": "Tetra Tech - Pitt & Sherry",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-23T12:00:00Z",
+            "determination_date": "2026-11-17T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
     },
     "rasier-pacific-pty-ltd": {
       "id": "rasier-pacific-pty-ltd",

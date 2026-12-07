@@ -246,6 +246,31 @@ export const formatWeekday = (dateString) => {
 };
 
 /**
+ * A digest's week as the page heads it: "30 November to 6 December 2026",
+ * "1-7 December 2026", or one day as "6 December 2026".
+ *
+ * The digest stores its bounds as Sydney timestamps — the week ends at
+ * 23:59:59.999 on the Sunday — so converting them to the reader's clock moved
+ * the dates for anyone not in Sydney: in New Zealand that Sunday night is
+ * already Monday. The days are read off the stored values instead
+ * (parseDateOnly), which are the days the digest means wherever it is read.
+ */
+export const formatDigestRange = (startDate, endDate) => {
+  if (!startDate || !endDate) return '';
+  const start = parseDateOnly(startDate);
+  const end = parseDateOnly(endDate);
+  if (!isValid(start) || !isValid(end)) return '';
+  const day = (d) => d.getDate();
+  const month = (d) => format(d, 'MMMM');
+  const year = end.getFullYear();
+  if (start.getTime() === end.getTime()) return `${day(start)} ${month(start)} ${year}`;
+  if (month(start) === month(end) && start.getFullYear() === year) {
+    return `${day(start)}-${day(end)} ${month(end)} ${year}`;
+  }
+  return `${day(start)} ${month(start)} to ${day(end)} ${month(end)} ${year}`;
+};
+
+/**
  * Format a date range as day + month for each end (e.g. "2 Sep – 7 Sep"),
  * for agenda views that bundle several days under one heading. Collapses to
  * a single formatted date when the range starts and ends on the same day.
@@ -358,4 +383,48 @@ export const formatMonthLabel = (yyyymm) => {
   const [year, month] = yyyymm.split('-');
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return `${months[parseInt(month, 10) - 1]} ${year}`;
+};
+
+/** How many months the monthly charts show: this month and the twelve before it. */
+export const TRAILING_MONTHS = 13;
+
+/**
+ * Cut a generated monthly block down to the trailing `count` calendar months.
+ *
+ * The block is `{labels: ['YYYY-MM', …], <series>: [...], …}` with labels in
+ * ascending order and every series aligned index-for-index with them. The
+ * window is whole months — the `count - 1` full months before the last one,
+ * plus the last one, which is the month in progress — so on 2 December 2026
+ * it runs from December 2025 to December 2026.
+ *
+ * It ends at `end` (a 'YYYY-MM' key, normally the month of the data's as_at)
+ * or, without one, the block's own latest month. Anchoring on the data rather
+ * than the clock keeps a stale payload from drawing an empty chart; passing
+ * `end` matters for a series that only has a label when something happened,
+ * which would otherwise end at its last busy month.
+ *
+ * The window never starts before the block's first month: a series with less
+ * history than that is shown from its start, not padded out in front.
+ *
+ * Every month in the window gets a slot. One the block has no label for takes
+ * `fill` in every aligned series (pass 0 for counts), so the axis never skips
+ * a quiet month. Arrays not aligned with the labels, and every other key, are
+ * passed through untouched.
+ */
+export const trailingMonths = (block, { count = TRAILING_MONTHS, end, fill = null } = {}) => {
+  const labels = block?.labels;
+  if (!Array.isArray(labels) || labels.length === 0) return block;
+  const last = end && end > labels[labels.length - 1] ? end : labels[labels.length - 1];
+  const [year, month] = last.split('-').map(Number);
+  const lastIndex = year * 12 + (month - 1);
+  const window = Array.from({ length: count }, (_, i) => {
+    const m = lastIndex - (count - 1) + i;
+    return `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`;
+  }).filter((label) => label >= labels[0]);
+  const position = new Map(labels.map((label, i) => [label, i]));
+  return Object.fromEntries(Object.entries(block).map(([key, value]) => {
+    if (key === 'labels') return [key, window];
+    if (!Array.isArray(value) || value.length !== labels.length) return [key, value];
+    return [key, window.map((label) => (position.has(label) ? value[position.get(label)] : fill))];
+  }));
 };

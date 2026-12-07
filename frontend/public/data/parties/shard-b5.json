@@ -86,6 +86,93 @@
       },
       "waiver_duration": null
     },
+    "blackrock": {
+      "id": "blackrock",
+      "canonical_name": "BlackRock",
+      "members": [
+        {
+          "name": "BLACKROCK INVESTMENT MANAGEMENT (AUSTRALIA) LIMITED",
+          "identifier": "13 006 165 975",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "BlackRock Financial Management, Inc.",
+          "identifier": "Delaware State file number  2446204",
+          "identifier_type": null
+        },
+        {
+          "name": "BlackRock, Inc.",
+          "identifier": "Delaware file number \u2013 2886049",
+          "identifier_type": null
+        },
+        {
+          "name": "Global Infrastructure Management, LLC",
+          "identifier": "Delaware file number  4215071",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-75075",
+            "merger_name": "Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-35043",
+            "merger_name": "Influence Media Partners \u2013 assets from Anthem Entertainment",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-08-14T12:00:00Z",
+            "determination_date": "2026-09-03T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-70014",
+            "merger_name": "Global Infrastructure Management \u2013 TCR",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-04-16T12:00:00Z",
+            "determination_date": "2026-05-18T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 3,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 2,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 32.0,
+        "median_days": 32,
+        "average_business_days": 21.0,
+        "median_business_days": 21,
+        "completed_count": 1
+      },
+      "waiver_duration": {
+        "average_days": 19.5,
+        "median_days": 19.5,
+        "average_business_days": 13.5,
+        "median_business_days": 13.5,
+        "completed_count": 2
+      }
+    },
     "carrick-capital-partners-iii-co-investment-fund-ii-l-p": {
       "id": "carrick-capital-partners-iii-co-investment-fund-ii-l-p",
       "canonical_name": "Carrick Capital Partners III Co-Investment Fund II, L.P.",
@@ -382,48 +469,6 @@
         "median_days": 9,
         "average_business_days": 6.0,
         "median_business_days": 6,
-        "completed_count": 1
-      }
-    },
-    "kkr-forge-aggregator-l-p": {
-      "id": "kkr-forge-aggregator-l-p",
-      "canonical_name": "KKR Forge Aggregator L.P.",
-      "members": [
-        {
-          "name": "KKR Forge Aggregator L.P.",
-          "identifier": "10628476  Delaware",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-90025",
-            "merger_name": "KKR - Crowe",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-06-25T12:00:00Z",
-            "determination_date": "2026-07-15T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
         "completed_count": 1
       }
     },

@@ -35,12 +35,96 @@
             "merger_id": "MN-15048",
             "merger_name": "Camp Australia \u2013 Jabiru",
             "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-10-15T12:00:00Z",
+            "determination_date": "2026-11-13T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 29.0,
+        "median_days": 29,
+        "average_business_days": 21.0,
+        "median_business_days": 21,
+        "completed_count": 1
+      },
+      "waiver_duration": null
+    },
+    "ap-d-graham-family-trust": {
+      "id": "ap-d-graham-family-trust",
+      "canonical_name": "AP & D Graham Family Trust",
+      "members": [
+        {
+          "name": "AP & D Graham Family Trust",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20057",
+            "merger_name": "Pine Australia \u2013 Progressive Business Technologies",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-03T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
+    "caliber-acquisition-corporation": {
+      "id": "caliber-acquisition-corporation",
+      "canonical_name": "Caliber Acquisition Corporation",
+      "members": [
+        {
+          "name": "Caliber Acquisition Corporation",
+          "identifier": "Division of Corporations of the State of Delaware, US file number 10836734",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-60068",
+            "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+            "is_waiver": false,
             "status": "Under assessment",
             "determination": null,
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
-            "notification_date": "2026-10-15T12:00:00Z",
+            "notification_date": "2026-12-02T12:00:00Z",
             "determination_date": null
           }
         ]
@@ -52,6 +136,48 @@
       "active_count": 1,
       "phase_duration": null,
       "waiver_duration": null
+    },
+    "exponent-private-equity-holdings-llp": {
+      "id": "exponent-private-equity-holdings-llp",
+      "canonical_name": "Exponent Private Equity (Holdings) LLP",
+      "members": [
+        {
+          "name": "Exponent Private Equity (Holdings) LLP",
+          "identifier": "UK CRN  OC306782",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-20054",
+            "merger_name": "Exponent Group \u2013 Crane Building Services and Utilities",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-28T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.0,
+        "median_days": 23,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
     },
     "kglng-e-p-pty-ltd": {
       "id": "kglng-e-p-pty-ltd",
@@ -69,13 +195,13 @@
             "merger_id": "MN-65041",
             "merger_name": "GLNG Participants \u2013 Greater Meridian CSG Project assets",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-30T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-26T12:00:00Z"
           }
         ],
         "target": [],
@@ -85,9 +211,57 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      },
       "waiver_duration": null
+    },
+    "monash-university": {
+      "id": "monash-university",
+      "canonical_name": "Monash University",
+      "members": [
+        {
+          "name": "MONASH UNIVERSITY",
+          "identifier": "12 377 614 012",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-35059",
+            "merger_name": "Monash University - Hudson Institute of Medical Research",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-10T12:00:00Z",
+            "determination_date": "2026-12-01T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      }
     },
     "msc-group-co-pty-ltd": {
       "id": "msc-group-co-pty-ltd",

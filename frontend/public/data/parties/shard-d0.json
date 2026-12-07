@@ -2,6 +2,48 @@
   "shard": 208,
   "shard_count": 256,
   "parties": {
+    "amp-grapes-investments-limited": {
+      "id": "amp-grapes-investments-limited",
+      "canonical_name": "AMP Grapes Investments Limited",
+      "members": [
+        {
+          "name": "AMP Grapes Investments Limited",
+          "identifier": "UK Company Number 13937416",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-45039",
+            "merger_name": "PSP \u2013 interest in AMP Grapes Investments Limited",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-23T12:00:00Z",
+            "determination_date": "2026-11-16T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "asphalt-operators-australia-pty-ltd": {
       "id": "asphalt-operators-australia-pty-ltd",
       "canonical_name": "Asphalt Operators Australia Pty Ltd",
@@ -277,48 +319,6 @@
       },
       "waiver_duration": null
     },
-    "qic-retail-pty-ltd-as-the-trustee-for-qic-town-centre-fund": {
-      "id": "qic-retail-pty-ltd-as-the-trustee-for-qic-town-centre-fund",
-      "canonical_name": "QIC Retail Pty Ltd as the trustee for QIC TOWN CENTRE FUND",
-      "members": [
-        {
-          "name": "QIC Retail Pty Ltd as the trustee for QIC TOWN CENTRE FUND",
-          "identifier": "20 029 046 504",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-10047",
-            "merger_name": "Commonwealth Superannuation Corporation \u2013 50% interest in Watergardens Shopping Centre precinct, Taylors Lake, Vic",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-14T12:00:00Z",
-            "determination_date": "2026-11-09T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
-        "completed_count": 1
-      }
-    },
     "rea-financial-services-holding-co-pty-ltd": {
       "id": "rea-financial-services-holding-co-pty-ltd",
       "canonical_name": "Rea Financial Services Holding Co. Pty Ltd",
@@ -582,6 +582,42 @@
         "median_business_days": 19,
         "completed_count": 1
       }
+    },
+    "zo-sh-holdings-inc": {
+      "id": "zo-sh-holdings-inc",
+      "canonical_name": "ZO SH Holdings, Inc",
+      "members": [
+        {
+          "name": "ZO SH Holdings, Inc",
+          "identifier": "204686721",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-85068",
+            "merger_name": "Galderma - ZO Skin Health",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
     }
   }
 }

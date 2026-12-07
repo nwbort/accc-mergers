@@ -16,8 +16,9 @@
       "identifier_type": "ABN",
       "identifier": "15 007 596 018",
       "party_page": {
-        "id": "adbri-pty-limited",
-        "name": "Adbri Pty Limited"
+        "id": "adbri",
+        "name": "Adbri",
+        "curated": true
       }
     }
   ],
@@ -177,6 +178,11 @@
     "max_days_witness": "WA-50018",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-05-23",
+    "confidence": "high"
   },
   "og_card": "cleared-by-the-accc.png"
 }

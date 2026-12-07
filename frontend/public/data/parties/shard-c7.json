@@ -128,6 +128,42 @@
         "completed_count": 1
       }
     },
+    "cresta-ai-pty-ltd": {
+      "id": "cresta-ai-pty-ltd",
+      "canonical_name": "Cresta Ai Pty Ltd",
+      "members": [
+        {
+          "name": "CRESTA AI PTY LTD",
+          "identifier": "17 698 067 622",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-90047",
+            "merger_name": "Salesforce \u2013 Cresta",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-03T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "dresser-utility-solutions-llc": {
       "id": "dresser-utility-solutions-llc",
       "canonical_name": "Dresser Utility Solutions, LLC",
@@ -254,6 +290,48 @@
         "completed_count": 1
       }
     },
+    "iep-technologies-gmbh-switzerland": {
+      "id": "iep-technologies-gmbh-switzerland",
+      "canonical_name": "IEP Technologies GmbH (Switzerland)",
+      "members": [
+        {
+          "name": "IEP Technologies GmbH (Switzerland)",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-60067",
+            "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
+    },
     "itm": {
       "id": "itm",
       "canonical_name": "ITM",
@@ -276,13 +354,13 @@
             "merger_id": "MN-55046",
             "merger_name": "USCO \u2013 ITM",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-05T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-12-01T12:00:00Z"
           }
         ],
         "other": []
@@ -291,8 +369,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "mt-barker-swimming-school-pty-ltd-as-trustee-for-the-mt-barker-swim-school-trust": {
@@ -544,6 +628,48 @@
         "median_days": 27,
         "average_business_days": 19.0,
         "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
+    "sunlover-heating-partnership": {
+      "id": "sunlover-heating-partnership",
+      "canonical_name": "Sunlover Heating Partnership",
+      "members": [
+        {
+          "name": "SUNLOVER HEATING PARTNERSHIP",
+          "identifier": "87 858 371 003",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20064",
+            "merger_name": "Seidler Equity \u2013 Sunlover",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-02T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
         "completed_count": 1
       }
     },

@@ -48,8 +48,9 @@
       "identifier_type": "ACN",
       "identifier": "622 297 750",
       "party_page": {
-        "id": "quadrant-private-equity-no-6a-pty-limited",
-        "name": "Quadrant Private Equity No.6A Pty Limited"
+        "id": "quadrant-private-equity",
+        "name": "Quadrant Private Equity",
+        "curated": true
       }
     }
   ],
@@ -173,6 +174,11 @@
     "max_days_witness": "WA-15026",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-06-20",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

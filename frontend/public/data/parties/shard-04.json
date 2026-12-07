@@ -2,6 +2,42 @@
   "shard": 4,
   "shard_count": 256,
   "parties": {
+    "ara-group-limited": {
+      "id": "ara-group-limited",
+      "canonical_name": "Ara Group Limited",
+      "members": [
+        {
+          "name": "ARA GROUP LIMITED",
+          "identifier": "47 074 886 561",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-15062",
+            "merger_name": "ARA Group \u2013 Optic Security Group",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "armstrong-parent-inc": {
       "id": "armstrong-parent-inc",
       "canonical_name": "Armstrong Parent, Inc.",
@@ -57,6 +93,11 @@
           "name": "Cerberus Capital Management, L.P.",
           "identifier": "Company number  2332406",
           "identifier_type": null
+        },
+        {
+          "name": "DEEPWATER LORD ACQUISITIONCO LIMITED",
+          "identifier": "Company number  167200",
+          "identifier_type": null
         }
       ],
       "mergers": {
@@ -104,6 +145,48 @@
         "completed_count": 2
       }
     },
+    "gather-brisbane-arena-pty-ltd": {
+      "id": "gather-brisbane-arena-pty-ltd",
+      "canonical_name": "Gather Brisbane (Arena) Pty Ltd",
+      "members": [
+        {
+          "name": "Gather Brisbane (Arena) Pty Ltd",
+          "identifier": "701 524 594",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-05059",
+            "merger_name": "Plenary \u2013 Ground lease for delivery of the Gabba entertainment and housing precinct project in Brisbane, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-16T12:00:00Z",
+            "determination_date": "2026-11-16T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 31.0,
+        "median_days": 31,
+        "average_business_days": 21.0,
+        "median_business_days": 21,
+        "completed_count": 1
+      }
+    },
     "genesis-capital": {
       "id": "genesis-capital",
       "canonical_name": "Genesis Capital",
@@ -118,6 +201,18 @@
         "acquirer": [],
         "target": [],
         "other": [
+          {
+            "merger_id": "MN-50043",
+            "merger_name": "General Pharma - Mayne Pharma",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-25T12:00:00Z",
+            "determination_date": null
+          },
           {
             "merger_id": "WA-05055",
             "merger_name": "Ochre Health - Health E Medical & Health E Allied Services, Vic",
@@ -252,11 +347,11 @@
           }
         ]
       },
-      "merger_count": 11,
-      "phase_1_count": 1,
+      "merger_count": 12,
+      "phase_1_count": 2,
       "phase_2_count": 0,
       "waiver_count": 10,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": {
         "average_days": 28.0,
         "median_days": 28,
@@ -271,6 +366,67 @@
         "median_business_days": 15.0,
         "completed_count": 10
       }
+    },
+    "idemia": {
+      "id": "idemia",
+      "canonical_name": "Idemia",
+      "members": [
+        {
+          "name": "Idemia Australasia Pty Ltd and/or Idemia Australasia consolidated group",
+          "identifier": "43 003 099 812",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Idemia Finance SAS",
+          "identifier": "533 958 617  R.C.S. Nanterre",
+          "identifier_type": null
+        },
+        {
+          "name": "Idemia France SAS",
+          "identifier": "340 709 534  R.C.S. Nanterre",
+          "identifier_type": null
+        },
+        {
+          "name": "Idemia Government USA Corp.",
+          "identifier": "2693130",
+          "identifier_type": null
+        },
+        {
+          "name": "Idemia Group SAS",
+          "identifier": "533 960 407  R.C.S. Nanterre",
+          "identifier_type": null
+        },
+        {
+          "name": "Idemia Public Security France SAS",
+          "identifier": "982 098 741  R.C.S. Nanterre",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-60027",
+            "merger_name": "Amadeus - Idemia Public Security",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
     },
     "infotrust-ltd": {
       "id": "infotrust-ltd",

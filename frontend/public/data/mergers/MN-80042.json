@@ -39,8 +39,9 @@
       "identifier_type": null,
       "identifier": "Delaware File Number  10744191",
       "party_page": {
-        "id": "merak-acquisition-corporation",
-        "name": "Merak Acquisition Corporation"
+        "id": "eli-lilly-and-company",
+        "name": "Eli Lilly",
+        "curated": true
       }
     }
   ],
@@ -157,6 +158,11 @@
     "max_days_witness": "WA-80041",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-09-07",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

@@ -1,0 +1,159 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/coles-supermarket-site-in-narangba-east-qld",
+  "merger_name": "Coles - supermarket site in Narangba East, QLD",
+  "status": "Under assessment",
+  "merger_id": "MN-40056",
+  "effective_notification_datetime": "2026-11-27T12:00:00Z",
+  "original_notification_datetime": "2026-11-27T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-01-28T12:00:00Z",
+  "consultation_response_due_date": "2026-12-04T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "COLES SUPERMARKETS AUSTRALIA PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "45 004 189 708",
+      "party_page": {
+        "id": "coles",
+        "name": "Coles Group",
+        "curated": true
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Optionco Pty Ltd",
+      "identifier_type": "ABN",
+      "identifier": "97 135 909 723",
+      "party_page": {
+        "id": "optionco-pty-ltd",
+        "name": "Optionco Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [],
+  "anzsic_codes": [
+    {
+      "code": "3020",
+      "name": "Non-Residential Building Construction"
+    },
+    {
+      "code": "3211",
+      "name": "Land Development and Subdivision"
+    },
+    {
+      "code": "4110",
+      "name": "Supermarket and Grocery Stores"
+    },
+    {
+      "code": "4122",
+      "name": "Fruit and Vegetable Retailing"
+    },
+    {
+      "code": "4279",
+      "name": "Other Store-Based Retailing n.e.c."
+    },
+    {
+      "code": "6712",
+      "name": "Non-Residential Property Operators"
+    }
+  ],
+  "merger_description": "Coles Supermarkets Australia Pty Ltd, a subsidiary of Coles Group Limited (**Coles**), is proposing to enter into a leasehold interest for a supermarket site located at 433 Burpengary Road, Narangba QLD 4504 (the\u00a0**Target Site**) from OptionCo Pty Ltd (the\u00a0**Lessor**)\u00a0(the **Acquisition**).\n\nColes is an Australian public company (ASX:COL) that primarily operates:\n\n* supermarkets nationwide through its subsidiary, Coles Supermarkets Australia Pty Ltd (**CSA**)\n* retail liquor stores nationwide, trading under the Liquorland, Liquorland Warehouse and Liquorland Cellars brands, and\n* a property development arm, Coles Group Property Developments Ltd, that buys land and constructs shopping centres, standalone supermarkets and/or liquor outlets and then sells these completed sites to third party buyers.\n\nThe Lessor is a wholly owned subsidiary of Consolidated Properties Group Pty Ltd, an Australian development company with experience developing residential, commercial and retail projects.\n\nCSA has signed a letter of offer with the Lessor. The Target Site is currently vacant and will be developed by the Lessor.",
+  "events": [
+    {
+      "date": "2026-11-27T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Coles%20-%20Narangba%20East%2C%20QLD%20-%20Third-party%20questionnaire_0.docx",
+      "url_gh": "/mergers/MN-40056/Coles - Narangba East, QLD - Third-party questionnaire_0.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-11-27T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "related_merger": {
+    "merger_id": "WA-80043",
+    "relationship": "refiled_from",
+    "merger_name": "Coles \u2013 supermarket site in Narangba East, Qld"
+  },
+  "similar_mergers": [
+    {
+      "merger_id": "MN-01068",
+      "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+      "acquirers": [
+        "COLES SUPERMARKETS AUSTRALIA PTY LTD"
+      ],
+      "targets": [
+        "M Holdings 4 Pty Ltd"
+      ],
+      "accc_determination": "Not approved"
+    },
+    {
+      "merger_id": "MN-01090",
+      "merger_name": "Coles \u2013 supermarket site in New Norfolk (TAS)",
+      "acquirers": [
+        "COLES SUPERMARKETS AUSTRALIA PTY LTD"
+      ],
+      "targets": [
+        "Tipalea Private No.31 Pty Ltd"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-05030",
+      "merger_name": "Coles \u2013 supermarket site in Upper Swan, WA",
+      "acquirers": [
+        "COLES SUPERMARKETS AUSTRALIA PTY LTD"
+      ],
+      "targets": [
+        "The Trustee for Saracen Property Holdings Unit Trust"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
+    "as_of": "2026-11-27",
+    "estimated_at": "2026-11-29",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 25,
+    "min_days": 21,
+    "max_days": 35,
+    "id_issued_estimated": "2026-11-02",
+    "id_issued_before": "2026-11-06",
+    "id_issued_after": "2026-10-23",
+    "min_days_witness": "WA-40057",
+    "max_days_witness": "WA-40055",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-11-02",
+    "confidence": "high"
+  },
+  "og_card": "refiled-with-the-accc.png"
+}

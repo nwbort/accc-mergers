@@ -25,8 +25,9 @@
       "identifier_type": null,
       "identifier": "2025732419",
       "party_page": {
-        "id": "schlumberger-canada-limited",
-        "name": "Schlumberger Canada Limited"
+        "id": "slb",
+        "name": "SLB",
+        "curated": true
       }
     },
     {
@@ -34,8 +35,9 @@
       "identifier_type": null,
       "identifier": "EIN  221692661",
       "party_page": {
-        "id": "schlumberger-technology-corporation",
-        "name": "Schlumberger Technology Corporation"
+        "id": "slb",
+        "name": "SLB",
+        "curated": true
       }
     },
     {
@@ -43,8 +45,9 @@
       "identifier_type": null,
       "identifier": "EIN  520684746",
       "party_page": {
-        "id": "slb-n-v-slb-limited",
-        "name": "SLB N.V. (SLB Limited)"
+        "id": "slb",
+        "name": "SLB",
+        "curated": true
       }
     }
   ],
@@ -191,6 +194,11 @@
     "max_days_witness": "WA-75026",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-06-08",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

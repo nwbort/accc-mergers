@@ -104,6 +104,48 @@
         "completed_count": 1
       }
     },
+    "cleanaway-waste-management-limited": {
+      "id": "cleanaway-waste-management-limited",
+      "canonical_name": "Cleanaway Waste Management Limited",
+      "members": [
+        {
+          "name": "CLEANAWAY WASTE MANAGEMENT LIMITED",
+          "identifier": "74 101 155 220",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20059",
+            "merger_name": "EQT Fund Management \u2013 Cleanaway",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-06T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "emis-group-limited": {
       "id": "emis-group-limited",
       "canonical_name": "EMIS Group Limited",
@@ -400,48 +442,6 @@
         "median_days": 34,
         "average_business_days": 24.0,
         "median_business_days": 24,
-        "completed_count": 1
-      }
-    },
-    "lighthouse-service-partners-bidco-pty-ltd": {
-      "id": "lighthouse-service-partners-bidco-pty-ltd",
-      "canonical_name": "Lighthouse Service Partners Bidco Pty Ltd",
-      "members": [
-        {
-          "name": "LIGHTHOUSE SERVICE PARTNERS BIDCO PTY LTD",
-          "identifier": "91 685 113 197",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-95010",
-            "merger_name": "Lighthouse - Precise Services Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-03-23T12:00:00Z",
-            "determination_date": "2026-04-13T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 21.0,
-        "median_days": 21,
-        "average_business_days": 13.0,
-        "median_business_days": 13,
         "completed_count": 1
       }
     },

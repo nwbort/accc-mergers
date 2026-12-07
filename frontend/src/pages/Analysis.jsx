@@ -6,9 +6,8 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import SegmentedToggle from '../components/SegmentedToggle';
 import ErrorMessage from '../components/ErrorMessage';
 import SEO from '../components/SEO';
-import { API_ENDPOINTS } from '../config';
 import { useFetchData } from '../hooks/useFetchData';
-import { formatDateMedium, formatMonthLabel } from '../utils/dates';
+import { formatDateMedium, formatMonthLabel, trailingMonths } from '../utils/dates';
 import { industryPath } from '../utils/slug';
 import { CHART_PALETTE as COLORS } from '../constants/chartColors';
 import { CARD, SECTION_HEADING } from '../utils/classNames';
@@ -17,6 +16,7 @@ import { computeEcdf } from '../utils/durationEcdf';
 import DurationEcdfChart from '../components/DurationEcdfChart';
 import DecisionMakerChart from '../components/DecisionMakerChart';
 import { PHASE_1_DEADLINE_BD, WAIVER_DEADLINE_BD } from '../constants/statutoryDeadlines';
+import { analysisFetch } from '../utils/pageData';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
@@ -93,9 +93,8 @@ function CaseloadStatGroup({ title, swatch, className = '', children }) {
 }
 
 function Analysis() {
-  const { data, loading, error } = useFetchData(API_ENDPOINTS.analysis, {
-    cacheKey: 'analysis-data',
-  });
+  const [analysisKey, analysisUrl] = analysisFetch();
+  const { data, loading, error } = useFetchData(analysisUrl, { cacheKey: analysisKey });
   const navigate = useNavigate();
   const [calendarDays, setCalendarDays] = useState(false);
 
@@ -103,7 +102,12 @@ function Analysis() {
   if (error) return <ErrorMessage error={error} />;
   if (!data) return null;
 
-  const { phase1_duration, waiver_duration, monthly_volume, industry_phase1_duration } = data;
+  const { phase1_duration, waiver_duration, industry_phase1_duration } = data;
+  // Both monthly charts show this month and the twelve full months before it.
+  // The volume series has no label for a month with nothing filed, so it is
+  // anchored on the data's as-at month and its quiet months filled with zero.
+  const asAtMonth = (data.open_caseload?.as_at ?? data.current_status?.as_at)?.slice(0, 7);
+  const monthly_volume = trailingMonths(data.monthly_volume, { end: asAtMonth, fill: 0 });
   const phase1Stats = calendarDays ? phase1_duration.calendar_stats : phase1_duration.stats;
   const waiverStats = calendarDays ? waiver_duration.calendar_stats : waiver_duration.stats;
 
@@ -201,7 +205,7 @@ function Analysis() {
   // --- Open caseload (stock, not flow) ---
   // Guarded on presence: analysis.json is fetched from the deployed site, so a
   // build can be serving a payload generated before this series existed.
-  const caseload = data.open_caseload;
+  const caseload = trailingMonths(data.open_caseload, { end: asAtMonth });
   const hasCaseload = Boolean(caseload?.labels?.length);
 
   let caseloadData = null;
@@ -506,6 +510,8 @@ function Analysis() {
         title={PAGE_META.title}
         description={PAGE_META.description}
         url="/analysis"
+        image={PAGE_META.image}
+        imageAlt={PAGE_META.imageAlt}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         {/* The page leads straight into content, so the document's h1 is

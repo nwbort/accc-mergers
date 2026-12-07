@@ -19,13 +19,13 @@
             "merger_id": "MN-90044",
             "merger_name": "Stellex and ONA \u2013 Score",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-29T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-25T12:00:00Z"
           }
         ],
         "other": []
@@ -34,8 +34,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "c-mcmahon-enterprises-pty-ltd": {
@@ -108,6 +114,11 @@
       "canonical_name": "DCP General Partner II, Ltd",
       "members": [
         {
+          "name": "BLUE WAVE PATH PTY LTD",
+          "identifier": "41 700 918 001",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "DCP Capital Partners II, L.P.",
           "identifier": "CIMA ID  1624276",
           "identifier_type": null
@@ -119,9 +130,7 @@
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "WA-70041",
             "merger_name": "DCP Capital \u2013 Vitaco",
@@ -134,7 +143,9 @@
             "notification_date": "2026-10-02T12:00:00Z",
             "determination_date": "2026-10-27T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,
@@ -273,6 +284,48 @@
         "average_business_days": 21.0,
         "median_business_days": 21.0,
         "completed_count": 2
+      }
+    },
+    "identrust-inc": {
+      "id": "identrust-inc",
+      "canonical_name": "IdenTrust, Inc.",
+      "members": [
+        {
+          "name": "IdenTrust, Inc.",
+          "identifier": "2981526",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-01135",
+            "merger_name": "Vista Equity Partners \u2013 Enterprise Trust Business of HID Global Corporation",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-05T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 15.0,
+        "median_days": 15,
+        "average_business_days": 11.0,
+        "median_business_days": 11,
+        "completed_count": 1
       }
     },
     "inter-beteiligungsverwaltungs-gesellschaft-mbh": {

@@ -80,6 +80,48 @@
       "phase_duration": null,
       "waiver_duration": null
     },
+    "aveva-group-plc": {
+      "id": "aveva-group-plc",
+      "canonical_name": "AVEVA Group plc",
+      "members": [
+        {
+          "name": "AVEVA Group plc",
+          "identifier": "Company number 02937296",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-45045",
+            "merger_name": "Schneider Electric \u2013 PTC Inc.",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-12T12:00:00Z",
+            "determination_date": "2026-12-07T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
+    },
     "bcpe-genuine-holdco-ltd": {
       "id": "bcpe-genuine-holdco-ltd",
       "canonical_name": "BCPE Genuine Holdco Ltd.",
@@ -247,6 +289,48 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "esencia-wealth-pty-ltd": {
+      "id": "esencia-wealth-pty-ltd",
+      "canonical_name": "Esencia Wealth Pty Ltd",
+      "members": [
+        {
+          "name": "ESENCIA WEALTH PTY LTD",
+          "identifier": "66 672 024 289",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-55053",
+            "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
     },
     "hammondcare": {
       "id": "hammondcare",

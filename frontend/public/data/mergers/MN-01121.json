@@ -17,7 +17,7 @@
       "identifier": "29 628 946 752",
       "party_page": {
         "id": "ogog-otway-pty-ltd",
-        "name": "Ogog (Otway) Pty Ltd",
+        "name": "O.G. Energy",
         "curated": true
       }
     },
@@ -26,8 +26,9 @@
       "identifier_type": "ABN",
       "identifier": "70 615 355 023",
       "party_page": {
-        "id": "cooper-energy-ch-pty-ltd",
-        "name": "Cooper Energy (Ch) Pty. Ltd."
+        "id": "amplitude-energy",
+        "name": "Amplitude Energy",
+        "curated": true
       }
     }
   ],
@@ -48,8 +49,9 @@
       "identifier_type": null,
       "identifier": "Monaco Company Number 96933",
       "party_page": {
-        "id": "o-g-energy-holdings-ltd",
-        "name": "O.G. Energy Holdings Ltd"
+        "id": "ogog-otway-pty-ltd",
+        "name": "O.G. Energy",
+        "curated": true
       }
     },
     {
@@ -57,8 +59,9 @@
       "identifier_type": null,
       "identifier": "UEN: 201920452R",
       "party_page": {
-        "id": "o-g-oil-gas-oceania-pte-ltd",
-        "name": "O.G. Oil & Gas (Oceania) Pte Ltd"
+        "id": "ogog-otway-pty-ltd",
+        "name": "O.G. Energy",
+        "curated": true
       }
     },
     {
@@ -67,7 +70,7 @@
       "identifier": "51 628 945 657",
       "party_page": {
         "id": "ogog-otway-pty-ltd",
-        "name": "Ogog (Otway) Pty Ltd",
+        "name": "O.G. Energy",
         "curated": true
       }
     },
@@ -76,8 +79,9 @@
       "identifier_type": "ABN",
       "identifier": "93 096 170 295",
       "party_page": {
-        "id": "amplitude-energy-limited",
-        "name": "Amplitude Energy Limited"
+        "id": "amplitude-energy",
+        "name": "Amplitude Energy",
+        "curated": true
       }
     }
   ],
@@ -191,6 +195,11 @@
     "max_days_witness": "WA-01120",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-09-04",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

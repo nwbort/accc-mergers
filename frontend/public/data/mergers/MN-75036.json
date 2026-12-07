@@ -15,8 +15,9 @@
       "identifier_type": "ABN",
       "identifier": "74 665 809 665",
       "party_page": {
-        "id": "herron-todd-white-bidco-pty-ltd",
-        "name": "Herron Todd White (Bidco) Pty Ltd"
+        "id": "herron-todd-white",
+        "name": "Herron Todd White",
+        "curated": true
       }
     }
   ],
@@ -64,8 +65,9 @@
       "identifier_type": "ABN",
       "identifier": "99 665 808 962",
       "party_page": {
-        "id": "herron-todd-white-holdings-pty-ltd",
-        "name": "Herron Todd White (Holdings) Pty Ltd"
+        "id": "herron-todd-white",
+        "name": "Herron Todd White",
+        "curated": true
       }
     }
   ],
@@ -190,6 +192,11 @@
     "max_days_witness": "WA-75034",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-07-20",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

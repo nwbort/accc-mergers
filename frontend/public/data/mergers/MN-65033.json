@@ -16,8 +16,9 @@
       "identifier_type": "ABN",
       "identifier": "74 107 728 030",
       "party_page": {
-        "id": "challenger-funds-management-holdings-pty-limited",
-        "name": "Challenger Funds Management Holdings Pty Limited"
+        "id": "challenger",
+        "name": "Challenger",
+        "curated": true
       }
     }
   ],
@@ -27,8 +28,9 @@
       "identifier_type": "ACN",
       "identifier": "699 691 622",
       "party_page": {
-        "id": "channel-group-holdings-pty-ltd",
-        "name": "Channel Group Holdings Pty Ltd"
+        "id": "channel-capital",
+        "name": "Channel Capital",
+        "curated": true
       }
     }
   ],
@@ -38,8 +40,9 @@
       "identifier_type": "ABN",
       "identifier": "11 162 591 568",
       "party_page": {
-        "id": "channel-capital-pty-ltd",
-        "name": "Channel Capital Pty Ltd"
+        "id": "channel-capital",
+        "name": "Channel Capital",
+        "curated": true
       }
     },
     {
@@ -47,8 +50,9 @@
       "identifier_type": "ABN",
       "identifier": "85 106 842 371",
       "party_page": {
-        "id": "challenger-limited",
-        "name": "Challenger Limited"
+        "id": "challenger",
+        "name": "Challenger",
+        "curated": true
       }
     },
     {
@@ -56,8 +60,9 @@
       "identifier_type": "ABN",
       "identifier": "15 123 318 650",
       "party_page": {
-        "id": "fidante-partners-holdings-pty-limited",
-        "name": "Fidante Partners Holdings Pty Limited"
+        "id": "challenger",
+        "name": "Challenger",
+        "curated": true
       }
     }
   ],
@@ -172,6 +177,11 @@
     "max_days_witness": "WA-65032",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-08-10",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

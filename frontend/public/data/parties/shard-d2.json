@@ -2,6 +2,42 @@
   "shard": 210,
   "shard_count": 256,
   "parties": {
+    "ameropa-australia-pty-ltd": {
+      "id": "ameropa-australia-pty-ltd",
+      "canonical_name": "Ameropa Australia Pty Ltd",
+      "members": [
+        {
+          "name": "AMEROPA AUSTRALIA PTY LTD",
+          "identifier": "21 009 504 394",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-75071",
+            "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-27T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "beacon-topco-pty-ltd": {
       "id": "beacon-topco-pty-ltd",
       "canonical_name": "Beacon Topco Pty Ltd",
@@ -212,6 +248,48 @@
       },
       "waiver_duration": null
     },
+    "iep-technologies-changzhou-co-ltd-china": {
+      "id": "iep-technologies-changzhou-co-ltd-china",
+      "canonical_name": "IEP Technologies (Changzhou) Co., Ltd. (China)",
+      "members": [
+        {
+          "name": "IEP Technologies (Changzhou) Co., Ltd. (China)",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-60067",
+            "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
+    },
     "ikea-pty-limited": {
       "id": "ikea-pty-limited",
       "canonical_name": "Ikea Pty Limited",
@@ -333,6 +411,48 @@
       "waiver_duration": {
         "average_days": 18.0,
         "median_days": 18,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
+    },
+    "oasis-trademarks-pty-ltd": {
+      "id": "oasis-trademarks-pty-ltd",
+      "canonical_name": "Oasis Trademarks Pty Ltd",
+      "members": [
+        {
+          "name": "Oasis Trademarks Pty Ltd",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20064",
+            "merger_name": "Seidler Equity \u2013 Sunlover",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-02T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
         "average_business_days": 12.0,
         "median_business_days": 12,
         "completed_count": 1

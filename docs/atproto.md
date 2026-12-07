@@ -223,14 +223,45 @@ What gets posted is deliberately narrow: a matter **arriving** (or being
 held **materially incomplete**, and its assessment **recommencing** once the
 parties supply what was missing), being **referred to phase 2**, being **decided**, its parties **applying for a public
 benefit determination** and that being **decided**, having its assessment
-**ceased**, or going to the **Tribunal** or the **Federal Court**. Questionnaires, timeline
-extensions and remedy offers are all on the site and in the records; posting
-them would turn a useful account into a firehose.
+**ceased**, going to the **Tribunal** or the **Federal Court**, or its parties
+**offering a remedy** after filing (one filed with the notification is part of
+its arrival; see [linkedin.md](linkedin.md) for what counts as one offer).
+Questionnaires and timeline extensions are on the site and in the records;
+posting them would turn a useful account into a firehose.
 
 A **waiver** application is the exception to "arriving": the ACCC only
 publishes a waiver once it has been determined, so its notification date is
 never news — it would land seconds before the determination post, announcing
 something already over. Waivers are posted on their determination only.
+
+### Refiles
+
+A notification that **re-files** an earlier matter — a waiver the ACCC refused,
+an assessment that was suspended, or an application resubmitted, as recorded in
+`data/processed/related_mergers.json` — arrives as **"Refiled with the ACCC"**
+rather than "Notified to the ACCC", with a line naming the earlier matter
+(`_REFILE_NOTES` in `post_bluesky.py`) and its own amber card, the colour of
+the site's Refiled badge. It is still the matter's one `notified` milestone, so
+a matter is never announced both ways.
+
+The pair is only known once `detect_related_mergers` has run, after the
+pipeline's commit, and then either auto-merged (an exact match) or left in a
+review PR with an ntfy push. So the arrival of a matter in either state is
+**held** (`scripts/atproto/refile_hold.py`):
+
+- **Recorded but not yet regenerated** (an auto-merge, or a PR merged by hand):
+  held until the pipeline run the merge starts has put `related_merger` in the
+  detail file, then posted as a refile.
+- **Suggested but not reviewed**: held for `REFILE_HOLD_SECONDS` (a repository
+  variable, default 120) from when the suggestion was first seen
+  (`data/processed/refile_holds.json`). The first step of
+  `post-milestones.yml` sits that window out, watching `main` for the PR to be
+  merged. Merge within it and the post waits for the regenerated data; close
+  the PR, or leave it, and the arrival goes out as an ordinary notification
+  when the window ends.
+
+Only the arrival waits; any other milestone due on the same matter goes out as
+usual.
 
 Each post is a headline, the matter name, then the matter id, its stage and the
 date, the link, and `#accc`:
@@ -260,8 +291,8 @@ as the blurb (the register's Markdown flattened to plain text, then
 "Pty.", "Inc.", "S.A." or an initial does not end a sentence), and a thumbnail
 drawn for that post by `scripts/atproto/card_image.py`: the milestone's
 headline, the matter's name and id, on the colour the site gives that outcome
-(green cleared, red refused, amber Phase 2, indigo Tribunal/Federal Court,
-purple ceased, the site green otherwise). Bluesky never unfurls a link by
+(green cleared, red refused, amber Phase 2 and refiles, indigo
+Tribunal/Federal Court, purple ceased, the site green otherwise). Bluesky never unfurls a link by
 itself — the card has to be in the record — and the image has to be uploaded
 as a blob first. The image is drawn in memory and uploaded straight away; it
 is never written to the repo or the Pages deployment, so it costs nothing
@@ -288,9 +319,10 @@ people rather than to files:
 - Before posting, the account's own last 100 posts are **read back**, and a
   milestone already among them (same card link, same headline) is recorded as
   posted rather than posted again. The state file only reaches `main` if the
-  pipeline's commit does, and a run that loses its commit to a rebase conflict
-  has already posted — the fresh run it triggers posted WA-10035's waiver a
-  second time before this check existed. If the posts can't be read back, the
+  workflow's commit does, and a run that loses its commit to a rebase conflict
+  has already posted — a fresh run posted WA-10035's waiver a second time
+  before this check existed. A refile matches a post that announced it as
+  plainly notified, too. If the posts can't be read back, the
   run posts nothing and the next one tries again.
 
 `--max-posts` (default 10) caps a single run, so a re-scrape that rediscovers a
@@ -338,9 +370,13 @@ into a stranger's repo — is not one worth discovering afterwards.
 
 ## Where it runs
 
-The matters and the posts run in `pipeline.yml`, right after the static data is
-generated and before the commit, so the two state files land in the same commit
-as the data they describe. Both steps skip in a fork or a PR run, where no
+The matters run in `pipeline.yml`, right after the static data is generated
+and before the commit, so their state file lands in the same commit as the
+data it describes. The posts run afterwards, in `post-milestones.yml` (on
+`workflow_run` when the pipeline completes, beside LinkedIn), because a new
+matter's arrival has to wait for the related-mergers review the pipeline opens
+after its commit (see *Refiles* above); that workflow commits
+`atproto_posts.json` with `[skip ci]`. Both skip in a fork or a PR run, where no
 secret exists.
 
 The lexicons have their own workflow, `publish-lexicons.yml`, triggered by a

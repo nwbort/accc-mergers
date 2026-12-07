@@ -44,33 +44,43 @@
         "completed_count": 1
       }
     },
-    "apg-asset-management-nv": {
-      "id": "apg-asset-management-nv",
-      "canonical_name": "APG Asset Management NV",
+    "aspect-engineering": {
+      "id": "aspect-engineering",
+      "canonical_name": "Aspect Engineering",
       "members": [
         {
-          "name": "APG Asset Management NV",
-          "identifier": "Dutch commercial register number 58476369",
+          "name": "ASPECT ENGINEERING SOLUTIONS PTY LTD",
+          "identifier": "56 645 304 785",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Aspect Vietnam Limited Liability Company (C\u00d4NG TY TNHH ASPECT VI\u1ec6T NAM)",
+          "identifier": "Enterprise Registration Certificate No.  3502388769",
           "identifier_type": null
+        },
+        {
+          "name": "VIEW RESOURCES PTY LTD",
+          "identifier": "17 681 556 123",
+          "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
-            "merger_id": "WA-70048",
-            "merger_name": "ABP \u2013 investments in Octopus Australia Sustainable Investments Fund",
+            "merger_id": "WA-40045",
+            "merger_name": "Macmahon \u2013 Aspect Engineering Solutions",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-10-16T12:00:00Z",
-            "determination_date": "2026-11-10T12:00:00Z"
+            "notification_date": "2026-09-22T12:00:00Z",
+            "determination_date": "2026-10-20T12:00:00Z"
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,
@@ -79,10 +89,10 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
         "completed_count": 1
       }
     },
@@ -422,6 +432,48 @@
       "waiver_duration": {
         "average_days": 25.0,
         "median_days": 25,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
+    "the-trustee-for-withcott-estate-hotel-trust": {
+      "id": "the-trustee-for-withcott-estate-hotel-trust",
+      "canonical_name": "The Trustee for Withcott Estate Hotel Trust",
+      "members": [
+        {
+          "name": "The Trustee for Withcott Estate Hotel Trust",
+          "identifier": "93 719 937 347",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20058",
+            "merger_name": "Star Hotels Group \u2013 Withcott Estate Hotel, Withcott, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-04T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
         "average_business_days": 18.0,
         "median_business_days": 18,
         "completed_count": 1

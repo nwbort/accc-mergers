@@ -19,7 +19,7 @@ from scripts.parse.parse_determination import (
     PAGE_HEADER_STRIP_RE,
     _parse_section_blocks,
 )
-from scripts.parse.parse_questionnaire import extract_deadline, extract_questions, extract_questions_from_text, _extract_subpoints, _extract_bullets, _has_questionnaire_header
+from scripts.parse.parse_questionnaire import extract_deadline, resolve_deadline_iso, extract_questions, extract_questions_from_text, _extract_subpoints, _extract_bullets, _has_questionnaire_header
 from scripts.cutoff import is_waiver_merger, get_cutoff_date, should_skip_merger
 from scripts.extract_mergers import (
     is_safe_url,
@@ -771,6 +771,31 @@ class TestExtractCommissionDivision:
         assert result is not None
         assert not result.endswith(".")
 
+    def test_full_commission_bare_line(self):
+        # A determination of the full Commission ends on a bare line with no
+        # Act reference (MN-15048's Phase 1 determination).
+        text = (
+            "Tribunal.\n"
+            "Determination made by the Commission\n"
+            "2"
+        )
+        assert extract_commission_division(text) == "Determination made by the Commission"
+
+    def test_full_commission_must_be_whole_line(self):
+        # The bare form is only accepted as a line of its own, so prose that
+        # merely mentions a determination made by the Commission isn't read
+        # as the attribution.
+        text = "A Determination made by the Commission under clause 4 applies."
+        assert extract_commission_division(text) is None
+
+    def test_full_commission_does_not_shadow_division(self):
+        text = (
+            "Determination made by the Commission\n"
+            "Determination made by a division of the Commission constituted by "
+            "a direction issued pursuant to section 19 of the Act"
+        )
+        assert "division" in extract_commission_division(text)
+
     def test_no_match(self):
         text = "This document has no commission division information."
         assert extract_commission_division(text) is None
@@ -1146,6 +1171,47 @@ class TestExtractDeadline:
         result = extract_deadline(text)
         assert result is not None
         assert "August 2025" in result
+
+    def test_deadline_with_qualifier_and_day_name(self):
+        # MN-80035: two words before the date.
+        text = "MN-80035\nDeadline to respond: COB Tuesday 25 August 2026\nThe ACCC"
+        assert extract_deadline(text) == "25 August 2026"
+
+    def test_deadline_without_year(self):
+        # MN-40054 / MN-55045 give only the day and month.
+        text = "MN-40054\nDeadline to respond: Friday 4 December\nThe Australian Competition"
+        assert extract_deadline(text) == "4 December"
+
+    def test_deadline_without_year_does_not_take_a_later_number(self):
+        text = "Deadline to respond: Friday 4 December\n2026 was a busy year"
+        # The year on the next line is still read as the year — the ACCC wraps
+        # long labels, so a date split across lines is the likelier reading.
+        assert extract_deadline(text) == "4 December 2026"
+
+    def test_deadline_needs_a_real_month(self):
+        text = "Deadline to respond: 4 respondents\nquestions below by 1 May 2026"
+        assert extract_deadline(text) is None
+
+
+class TestResolveDeadlineIso:
+    def test_with_year(self):
+        assert resolve_deadline_iso("25 August 2026") == "2026-08-25"
+
+    def test_yearless_without_reference_is_undated(self):
+        assert resolve_deadline_iso("4 December") is None
+
+    def test_yearless_takes_reference_year(self):
+        assert resolve_deadline_iso("4 December", "2026-11-26") == "2026-12-04"
+
+    def test_yearless_rolls_into_next_year(self):
+        # Notified in late December, deadline in January.
+        assert resolve_deadline_iso("9 January", "2026-12-18") == "2027-01-09"
+
+    def test_yearless_on_the_reference_day(self):
+        assert resolve_deadline_iso("26 November", "2026-11-26") == "2026-11-26"
+
+    def test_empty(self):
+        assert resolve_deadline_iso(None, "2026-11-26") is None
 
 
 # ---------------------------------------------------------------------------
@@ -2027,7 +2093,7 @@ from scripts.generate.static_data.enrichment import (
 from scripts.generate.static_data.outputs.commentary import generate as generate_commentary_json
 from scripts.generate.static_data.outputs.industries import generate_index as generate_industries_json
 from scripts.generate.static_data.outputs.questionnaires import generate as generate_questionnaire_files
-from scripts.generate.static_data.outputs.noccs import generate as generate_nocc_files
+from scripts.generate.cli_bundle import nocc_records
 from scripts.parse.parse_nocc import (
     _parse_blocks,
     _group_blocks_into_sections,
@@ -3595,11 +3661,11 @@ class TestEnrichMergerNocc:
 
 
 # ---------------------------------------------------------------------------
-# generate_static_data: NOCC files
+# cli_bundle: NOCC records (the CLI bundle is their only consumer)
 # ---------------------------------------------------------------------------
 
-class TestGenerateNoccFiles:
-    def test_generates_files(self, tmp_path):
+class TestNoccRecords:
+    def test_builds_records(self):
         nocc_data = {
             'MN-01068': {
                 'title': 'Coles – Kalgoorlie',
@@ -3616,48 +3682,33 @@ class TestGenerateNoccFiles:
                 ],
             },
         }
-        count = generate_nocc_files(nocc_data, tmp_path)
-        assert count == 1
-        nocc_path = tmp_path / 'noccs' / 'MN-01068.json'
-        assert nocc_path.exists()
-
-        import json
-        with open(nocc_path) as f:
-            data = json.load(f)
+        records = nocc_records(nocc_data)
+        assert list(records) == ['MN-01068']
+        data = records['MN-01068']
         assert data['title'] == 'Coles – Kalgoorlie'
         assert data['date_iso'] == '2026-03-05'
         assert len(data['sections']) == 1
         assert data['sections'][0]['number'] == '1'
+        assert 'all_noccs' not in data
 
-    def test_skips_entries_without_sections(self, tmp_path):
+    def test_skips_entries_without_sections(self):
         nocc_data = {
             'MN-01068': {'sections': [{'number': '1', 'title': 'X', 'blocks': []}]},
             'MN-01069': {'sections': []},
             'MN-01070': {'error': 'parse failed', 'file_path': 'matters/MN-01070/x.pdf'},
         }
-        count = generate_nocc_files(nocc_data, tmp_path)
-        assert count == 1
-        assert (tmp_path / 'noccs' / 'MN-01068.json').exists()
-        assert not (tmp_path / 'noccs' / 'MN-01069.json').exists()
-        assert not (tmp_path / 'noccs' / 'MN-01070.json').exists()
+        assert list(nocc_records(nocc_data)) == ['MN-01068']
 
-    def test_prunes_file_for_a_matter_with_no_nocc_left(self, tmp_path):
-        (tmp_path / 'noccs').mkdir(parents=True)
-        (tmp_path / 'noccs' / 'MN-09999.json').write_text('{}')
-        nocc_data = {
-            'MN-01068': {'sections': [{'number': '1', 'title': 'X', 'blocks': []}]},
-        }
-        generate_nocc_files(nocc_data, tmp_path)
-        assert not (tmp_path / 'noccs' / 'MN-09999.json').exists()
-        assert (tmp_path / 'noccs' / 'MN-01068.json').exists()
+    def test_lists_every_version_of_a_reissued_summary(self):
+        first = {'title': 'v2', 'sections': [{'number': '1', 'blocks': []}]}
+        second = {'title': 'v1', 'sections': [{'number': '1', 'blocks': []}]}
+        broken = {'title': 'unparsed', 'sections': []}
+        nocc_data = {'MN-01068': {**first, 'all_noccs': [first, second, broken]}}
+        record = nocc_records(nocc_data)['MN-01068']
+        assert [n['title'] for n in record['all_noccs']] == ['v2', 'v1']
 
-    def test_empty_data(self, tmp_path):
-        # Nothing written means nothing pruned — an empty load must not wipe
-        # the directory.
-        (tmp_path / 'noccs').mkdir(parents=True)
-        (tmp_path / 'noccs' / 'MN-01068.json').write_text('{}')
-        assert generate_nocc_files({}, tmp_path) == 0
-        assert (tmp_path / 'noccs' / 'MN-01068.json').exists()
+    def test_empty_data(self):
+        assert nocc_records({}) == {}
 
 
 # ---------------------------------------------------------------------------

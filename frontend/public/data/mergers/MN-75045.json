@@ -16,8 +16,9 @@
       "identifier_type": null,
       "identifier": "17264475",
       "party_page": {
-        "id": "isotope-bidco-limited",
-        "name": "Isotope Bidco Limited"
+        "id": "eqt-fund-management-s-r-l",
+        "name": "EQT Fund Management",
+        "curated": true
       }
     }
   ],
@@ -191,6 +192,11 @@
     "max_days_witness": "WA-75040",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-08-11",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

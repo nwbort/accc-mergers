@@ -25,8 +25,9 @@
       "identifier_type": null,
       "identifier": "CNPJ 48879175/000147",
       "party_page": {
-        "id": "alcoa-do-brasil-ind-stria-e-com-rcio-ltda",
-        "name": "Alcoa do Brasil Ind\u00fastria e Com\u00e9rcio Ltda."
+        "id": "alcoa",
+        "name": "Alcoa",
+        "curated": true
       }
     },
     {
@@ -43,8 +44,9 @@
       "identifier_type": null,
       "identifier": "ARBN 677586935",
       "party_page": {
-        "id": "alcoa-corporation",
-        "name": "Alcoa Corporation"
+        "id": "alcoa",
+        "name": "Alcoa",
+        "curated": true
       }
     }
   ],
@@ -54,8 +56,9 @@
       "identifier_type": "ABN",
       "identifier": "44 125 530 949",
       "party_page": {
-        "id": "south32-bmsa-pty-ltd",
-        "name": "South32 (Bmsa) Pty Ltd"
+        "id": "south32",
+        "name": "South32",
+        "curated": true
       }
     },
     {
@@ -63,8 +66,9 @@
       "identifier_type": null,
       "identifier": "Registration number 1896/001358/07",
       "party_page": {
-        "id": "south32-sa-holdings-pty-ltd",
-        "name": "South32 SA Holdings (Pty) Ltd"
+        "id": "south32",
+        "name": "South32",
+        "curated": true
       }
     },
     {
@@ -72,8 +76,9 @@
       "identifier_type": "ABN",
       "identifier": "31 088 336 976",
       "party_page": {
-        "id": "south32-australia-investment-3-pty-ltd",
-        "name": "South32 Australia Investment 3 Pty Ltd"
+        "id": "south32",
+        "name": "South32",
+        "curated": true
       }
     },
     {
@@ -81,8 +86,9 @@
       "identifier_type": "ABN",
       "identifier": "84 093 732 597",
       "party_page": {
-        "id": "south32-limited",
-        "name": "South32 Limited"
+        "id": "south32",
+        "name": "South32",
+        "curated": true
       }
     },
     {
@@ -90,8 +96,9 @@
       "identifier_type": "ABN",
       "identifier": "58 169 411 974",
       "party_page": {
-        "id": "south32-aluminium-holdings-pty-ltd",
-        "name": "South32 Aluminium (Holdings) Pty Ltd"
+        "id": "south32",
+        "name": "South32",
+        "curated": true
       }
     }
   ],
@@ -434,6 +441,11 @@
     "max_days_witness": "WA-25045",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-08-20",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

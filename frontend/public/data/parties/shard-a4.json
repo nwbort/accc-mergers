@@ -166,6 +166,58 @@
         "completed_count": 1
       }
     },
+    "challenger": {
+      "id": "challenger",
+      "canonical_name": "Challenger",
+      "members": [
+        {
+          "name": "CHALLENGER FUNDS MANAGEMENT HOLDINGS PTY LIMITED",
+          "identifier": "74 107 728 030",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "CHALLENGER LIMITED",
+          "identifier": "85 106 842 371",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "FIDANTE PARTNERS HOLDINGS PTY LIMITED",
+          "identifier": "15 123 318 650",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-65033",
+            "merger_name": "Challenger - Channel Capital and Fidante",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-09-11T12:00:00Z",
+            "determination_date": "2026-10-02T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      },
+      "waiver_duration": null
+    },
     "gozoboy-pty-ltd-as-trustee-for-gozoboy-trust": {
       "id": "gozoboy-pty-ltd-as-trustee-for-gozoboy-trust",
       "canonical_name": "GOZOBOY PTY LTD as trustee for GOZOBOY TRUST",
@@ -206,60 +258,6 @@
         "average_business_days": 21.0,
         "median_business_days": 21,
         "completed_count": 1
-      }
-    },
-    "platinum-equity-advisors-llc-2": {
-      "id": "platinum-equity-advisors-llc-2",
-      "canonical_name": "Platinum Equity Advisors, LLC",
-      "members": [
-        {
-          "name": "Platinum Equity Advisors, LLC",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-75048",
-            "merger_name": "Platinum Equity Group \u2013 Nestl\u00e9 Waters",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-08-14T12:00:00Z",
-            "determination_date": "2026-08-31T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-80020",
-            "merger_name": "Platinum Equity Group - LMPG",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-05-22T12:00:00Z",
-            "determination_date": "2026-06-10T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 18.0,
-        "median_days": 18.0,
-        "average_business_days": 11.0,
-        "median_business_days": 11.0,
-        "completed_count": 2
       }
     },
     "rocket-merger-sub-inc": {
@@ -343,6 +341,48 @@
         "median_days": 19,
         "average_business_days": 13.0,
         "median_business_days": 13,
+        "completed_count": 1
+      }
+    },
+    "uk-rt-transaction-holdco-ltd": {
+      "id": "uk-rt-transaction-holdco-ltd",
+      "canonical_name": "UK RT Transaction Holdco Ltd",
+      "members": [
+        {
+          "name": "UK RT Transaction Holdco Ltd",
+          "identifier": "UK CRN  17032932",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20054",
+            "merger_name": "Exponent Group \u2013 Crane Building Services and Utilities",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-28T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.0,
+        "median_days": 23,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
         "completed_count": 1
       }
     },

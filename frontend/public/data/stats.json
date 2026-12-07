@@ -1,350 +1,350 @@
 {
-  "total_mergers": 328,
-  "total_waivers": 520,
+  "total_mergers": 355,
+  "total_waivers": 596,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 280,
-    "Under assessment": 43,
+    "Assessment completed": 311,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 273,
-    "Referred to phase 2": 9,
+    "Approved": 303,
+    "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
   "by_phase_2_determination": {
     "Approved with conditions": 1,
     "Not approved": 3,
+    "Approved": 1,
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 493,
-    "Not approved": 27
+    "Approved": 568,
+    "Not approved": 28
   },
   "clearance_rate": {
-    "cleared": 278,
+    "cleared": 309,
     "not_cleared": 2,
-    "total": 280,
-    "rate": 0.993
+    "total": 311,
+    "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.39160839160839,
+    "average_days": 29.4874213836478,
     "median_days": 26.0,
-    "average_business_days": 20.027972027972027,
+    "average_business_days": 20.18553459119497,
     "median_business_days": 18.0,
     "percentiles": {
       "day15": {
-        "count": 59,
-        "percentage": 20.6
+        "count": 65,
+        "percentage": 20.4
       },
       "day20": {
-        "count": 208,
-        "percentage": 72.7
+        "count": 229,
+        "percentage": 72.0
       },
       "day30": {
-        "count": 268,
-        "percentage": 93.7
+        "count": 296,
+        "percentage": 93.1
       }
     }
   },
   "waiver_duration": {
-    "average_days": 20.9,
+    "average_days": 21.052013422818792,
     "median_days": 21.0,
-    "average_business_days": 14.323076923076924,
+    "average_business_days": 14.486577181208053,
     "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 215
+      "count": 262
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 104
+      "count": 121
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 87
+      "count": 96
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 51
+      "count": 69
     },
     {
       "name": "Software Publishing",
-      "count": 49
+      "count": 54
     },
     {
       "name": "Pubs, Taverns and Bars",
-      "count": 42
-    },
-    {
-      "name": "Engineering Design and Engineering Consulting Services",
-      "count": 28
-    },
-    {
-      "name": "Accommodation",
-      "count": 28
+      "count": 54
     },
     {
       "name": "Supermarket and Grocery Stores",
-      "count": 27
+      "count": 35
     },
     {
       "name": "Cafes and Restaurants",
-      "count": 27
+      "count": 34
+    },
+    {
+      "name": "Liquor Retailing",
+      "count": 32
+    },
+    {
+      "name": "Accommodation",
+      "count": 32
     }
   ],
   "recent_mergers": [
     {
-      "merger_id": "MN-25024",
-      "merger_name": "Steadfast - Axiom Insurance Brokers",
+      "merger_id": "MN-01138",
+      "merger_name": "SG Fleet - FleetPartners",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-13T08:53:52+11:00",
+      "effective_notification_datetime": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T16:39:41+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
     {
-      "merger_id": "MN-60027",
-      "merger_name": "Amadeus - Idemia Public Security",
+      "merger_id": "MN-15046",
+      "merger_name": "Boston Scientific Corporation - Penumbra",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-11T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T16:32:30+11:00",
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-04T11:30:27+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
     {
-      "merger_id": "MN-65045",
-      "merger_name": "Too Lost \u2013 Xelon Entertainment",
+      "merger_id": "MN-90047",
+      "merger_name": "Salesforce \u2013 Cresta",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-11T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T12:56:24+11:00",
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T15:41:14+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
     {
-      "merger_id": "MN-25056",
-      "merger_name": "Amwins / Dragoneer / KKR Consortium \u2013 Steadfast",
+      "merger_id": "MN-25063",
+      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-11T17:46:26+11:00",
+      "effective_notification_datetime": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T14:35:15+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
     {
-      "merger_id": "MN-01133",
-      "merger_name": "Eagers - Zagame",
+      "merger_id": "MN-60068",
+      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-11T16:47:22+11:00",
+      "effective_notification_datetime": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T12:32:36+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
     {
-      "merger_id": "MN-25062",
-      "merger_name": "Coles \u2013 supermarket site in Rainbow Beach, NSW",
+      "merger_id": "MN-05066",
+      "merger_name": "HIBV and F7 \u2013 Greenstone",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-10T16:30:26+11:00",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T16:40:38+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
     {
-      "merger_id": "MN-45041",
-      "merger_name": "Lactalis \u2013 Saputo Dairy UK",
+      "merger_id": "MN-15062",
+      "merger_name": "ARA Group \u2013 Optic Security Group",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-10T15:47:05+11:00",
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T10:42:29+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-85073",
+      "merger_name": "Ampcontrol - POWINS",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T18:23:58+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-35056",
+      "merger_name": "Adbri - Karreman Quarries",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-01T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T16:31:39+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-05065",
+      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-11-30T12:00:00Z",
+      "page_modified_datetime": "2026-12-01T16:32:35+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-90048",
+      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-11-27T12:00:00Z",
+      "page_modified_datetime": "2026-11-30T14:26:24+11:00",
       "is_waiver": false,
       "is_refiled": true
     },
     {
-      "merger_id": "MN-20046",
-      "merger_name": "Autosports Group - Mercedes-Benz Parramatta and Castle Hill, Chery Castle Hill",
+      "merger_id": "MN-75071",
+      "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
       "status": "Under assessment",
       "accc_determination": null,
-      "effective_notification_datetime": "2026-11-06T12:00:00Z",
-      "page_modified_datetime": "2026-11-06T16:44:31+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-70049",
-      "merger_name": "Total Ventilation Hygiene - Alphacool",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-05T12:00:00Z",
-      "page_modified_datetime": "2026-11-06T10:54:38+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-55046",
-      "merger_name": "USCO \u2013 ITM",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-05T12:00:00Z",
-      "page_modified_datetime": "2026-11-05T16:45:29+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "WA-60061",
-      "merger_name": "Blackbird Ventures \u2013 Baseten Labs",
-      "status": "Assessment completed",
-      "accc_determination": "Approved",
-      "effective_notification_datetime": "2026-11-04T12:00:00Z",
-      "page_modified_datetime": "2026-11-10T16:46:47+11:00",
-      "is_waiver": true,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-65042",
-      "merger_name": "Thoma Bravo - Varonis",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-04T12:00:00Z",
-      "page_modified_datetime": "2026-11-05T12:11:45+11:00",
+      "effective_notification_datetime": "2026-11-27T12:00:00Z",
+      "page_modified_datetime": "2026-11-30T12:47:08+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
   ],
   "recent_determinations": [
     {
-      "merger_id": "MN-80047",
-      "merger_name": "Thoma Bravo - Tanda",
+      "merger_id": "WA-70055",
+      "merger_name": "Coles \u2013 expansion of supermarket located in Melbourne Central, Vic",
       "determination": "Approved",
-      "determination_date": "2026-11-13T12:00:00Z",
-      "page_modified_datetime": "2026-11-13T09:11:15+11:00",
+      "determination_date": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T18:34:46+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-01136",
+      "merger_name": "Mercuria Dry Bulk \u2013 Assets of Argo Bowen",
+      "determination": "Approved",
+      "determination_date": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T16:38:01+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-70054",
+      "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
+      "determination": "Approved",
+      "determination_date": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T16:34:56+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-45045",
+      "merger_name": "Schneider Electric \u2013 PTC Inc.",
+      "determination": "Approved",
+      "determination_date": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T16:31:19+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-75059",
+      "merger_name": "Macquarie Global Infrastructure Fund - SERV",
+      "determination": "Approved",
+      "determination_date": "2026-12-04T12:00:00Z",
+      "page_modified_datetime": "2026-12-04T11:40:42+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-05061",
-      "merger_name": "ctrl:cyber - Razilio",
+      "merger_id": "MN-55024",
+      "merger_name": "PSP Investments - AAA Egg Company",
+      "determination": "Referred to phase 2",
+      "determination_date": "2026-12-04T12:00:00Z",
+      "page_modified_datetime": "2026-12-04T09:21:08+11:00",
+      "determination_type": "phase_transition",
+      "is_waiver": false,
+      "stage": "Phase 2 - detailed assessment"
+    },
+    {
+      "merger_id": "WA-20062",
+      "merger_name": "Stealth Group Holdings - Pacific Optics",
       "determination": "Approved",
-      "determination_date": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T18:41:59+11:00",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T18:12:17+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-55043",
-      "merger_name": "The Borg Group - Programmed Timber",
+      "merger_id": "WA-25068",
+      "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
       "determination": "Approved",
-      "determination_date": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T16:47:47+11:00",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T18:00:56+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-45037",
-      "merger_name": "Royal Caribbean Cruises \u2013 Sandals Resorts International",
+      "merger_id": "WA-60067",
+      "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
       "determination": "Approved",
-      "determination_date": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T16:44:58+11:00",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:58:53+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-65043",
-      "merger_name": "New England Motor Group \u2013 Armidale Automotive Group",
-      "determination": "Not approved",
-      "determination_date": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T16:33:27+11:00",
+      "merger_id": "WA-55053",
+      "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
+      "determination": "Approved",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T17:25:50+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "MN-15053",
-      "merger_name": "Fruitico \u2013 Lease and option to purchase Terra Farm and Sunsweet Farm",
+      "merger_id": "MN-25056",
+      "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
       "determination": "Approved",
-      "determination_date": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T15:05:28+11:00",
+      "determination_date": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-03T16:18:52+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     },
     {
-      "merger_id": "MN-70047",
-      "merger_name": "Australian Venue Co \u2013 Assets of Molly\u2019s Irish Pub Highgate and Molly\u2019s Irish Pub Victoria Park, Perth, WA",
+      "merger_id": "WA-05060",
+      "merger_name": "Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic",
       "determination": "Approved",
-      "determination_date": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T11:20:29+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-85060",
-      "merger_name": "Australian Venue Co \u2013 assets of The Breakwater, Hillarys and Print Hall, Perth",
-      "determination": "Approved",
-      "determination_date": "2026-11-12T12:00:00Z",
-      "page_modified_datetime": "2026-11-12T11:15:33+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-01123",
-      "merger_name": "29 North \u2013 additional interest in Royal Foods",
-      "determination": "Approved",
-      "determination_date": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-11T13:13:29+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-85061",
-      "merger_name": "WDDP Consortium \u2013 Wambo Cattle Company",
-      "determination": "Approved",
-      "determination_date": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-10T18:35:25+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-70044",
-      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, Melbourne (also known as The Carson)",
-      "determination": "Not approved",
-      "determination_date": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-10T17:44:29+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-40051",
-      "merger_name": "Built Living joint venture \u2013 Human Urban",
-      "determination": "Approved",
-      "determination_date": "2026-11-10T12:00:00Z",
-      "page_modified_datetime": "2026-11-10T17:33:20+11:00",
+      "determination_date": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-02T17:31:55+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

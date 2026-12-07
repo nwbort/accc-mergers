@@ -56,8 +56,9 @@
       "identifier_type": null,
       "identifier": "",
       "party_page": {
-        "id": "public-sector-pension-investment-board",
-        "name": "Public Sector Pension Investment Board"
+        "id": "psp-investments",
+        "name": "PSP Investments",
+        "curated": true
       }
     }
   ],
@@ -176,6 +177,11 @@
     "max_days_witness": "WA-35016",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-05-11",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

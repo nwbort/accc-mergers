@@ -13,7 +13,25 @@ accounts always announce the same things: a matter **arriving** (or held
 **materially incomplete**, then its assessment **recommencing**), being
 **referred to phase 2**, being **decided**, a **public benefit** application
 and its determination, a **ceased** assessment, and a **Tribunal** or
-**Federal Court** review.
+**Federal Court** review, and a **remedy offer** made after filing.
+
+A remedy offer reads "Remedy offered to the ACCC". Each
+offer made after filing is its own milestone, numbered per matter
+(`MN-75031:remedy-offer-1:…`), so a revised offer or one made in the public
+benefit phase is posted too. Not every remedy document is a new offer:
+
+- An offer published within `REMEDY_WITH_FILING_DAYS` (3) calendar days of the
+  original notification was filed with it, and the "Notified" post covers it.
+- The documents published alongside an offer on the same day (a draft s 87B
+  undertaking, its phase 2 and public benefit copies) are the same offer, and
+  so is a re-upload under the same title.
+- Remedy offer questionnaires, and the timeline extensions "following remedy
+  offered by parties", aren't offers.
+
+When the milestone was added, every remedy offer already on the register
+except MN-75031's was seeded into `linkedin_posts.json` and
+`atproto_posts.json`, so turning it on
+didn't post the back catalogue.
 
 Like every other publisher here, it does nothing until it is configured.
 Without its secrets the step prints a reason and exits 0.
@@ -47,6 +65,24 @@ MN-01016 · Phase 1 - initial assessment · 5 Sep 2026
 
 The link to the matter page is the post's **article card**, with the generic
 card image for the matter's latest milestone (see the share links below).
+
+A re-filed notification is posted as **"Refiled with the ACCC"**, with a line
+naming the earlier matter after the headline and its own card
+(`refiled-with-the-accc.png`), and its arrival is held while the
+related-mergers review is open — the same rule and the same window as Bluesky,
+see [atproto.md](atproto.md#refiles):
+
+```
+Refiled with the ACCC: Salesforce – Qualified
+
+Filed after the ACCC refused a notification waiver for the deal (WA-35003).
+
+Salesforce, Inc (Salesforce) proposes to acquire all of the outstanding …
+
+MN-85007 · Phase 1 - initial assessment · 19 Feb 2026
+
+#accc
+```
 
 Make's LinkedIn module passes the post's text to LinkedIn unchanged, and
 LinkedIn reads it in its
@@ -126,12 +162,12 @@ Scenarios map these keys by name, so add new keys rather than renaming existing 
    arrives**, and switch it on.
 6. Add the repo secrets **`LINKEDIN_WEBHOOK_URL`** and, if the webhook has
    one, **`LINKEDIN_WEBHOOK_API_KEY`**. The next
-   `linkedin-share-links.yml` run (after the pipeline, or dispatched by hand)
+   `post-milestones.yml` run (after the pipeline, or dispatched by hand)
    posts whatever is new.
 
 ### How it behaves
 
-- It runs in `linkedin-share-links.yml` with `--wait-for-deploy 900`, like the
+- It runs in `post-milestones.yml` with `--wait-for-deploy 900`, like the
   share links. A milestone goes out only once mergers.fyi serves its matter's
   detail file. If LinkedIn scrapes the link, it gets this run's card.
 - It shares `linkedin_posts.json`, so it continues from the milestones the
@@ -150,6 +186,44 @@ Scenarios map these keys by name, so add new keys rather than renaming existing 
 ```bash
 python -m scripts.linkedin.webhook --dry-run    # print the payloads that are due
 ```
+
+## The weekly digest
+
+`send-weekly-email.yml` also posts the weekly digest to the page, through the
+same webhook, straight after a **production** send
+(`scripts/linkedin/digest.py`). A test send or a dry run never posts: the
+workflow step is gated on both, and the script refuses anything but
+`AUDIENCE=production` too. A manual run can also skip it by unticking
+**Also post the digest to LinkedIn** (`post_to_linkedin`, ticked by default;
+scheduled runs always post).
+
+The post is a headline and the email's summary paragraph (the lede), with
+the link card pointing at [/digest](https://mergers.fyi/digest) and the
+digest's own card, `og/weekly-digest.png` (drawn by `og_cards.py` with the
+milestone cards, from its `PAGE_CARDS`):
+
+```
+42 deals cleared, 4 new ones notified: your week in Australian mergers
+
+The ACCC was notified of 4 new deals this week and cleared 42. 36 assessments
+remain on foot – 33 in phase 1, 2 in phase 2 and 1 in the public benefit phase.
+
+#accc
+```
+
+The headline (`headline()`) leads with the larger of the week's clearances
+and new notifications. A week with a deal blocked or referred to phase 2
+leads with that instead ("One deal sent to phase 2, 42 cleared and 4 new ones
+notified: …"), and an empty week is "A quiet week in Australian mergers".
+The email's own subject line is unchanged.
+
+The payload has the same keys as a milestone's, so the scenario above posts it
+unchanged; it adds `"kind": "digest"` (and an empty `matter_id`) for a
+scenario that wants to tell them apart. Nothing is recorded in
+`linkedin_posts.json`. The step runs only once the email has gone, so if it
+fails, the email is already out: re-running the job would email everyone
+again, so post that week's digest by hand instead. Preview it with
+`python -m scripts.linkedin.digest --dry-run`.
 
 ## Fallback: share links
 
@@ -186,7 +260,7 @@ own post box with the post already written. Nothing goes out until you press
   than reusing last week's. If a preview still looks stale, LinkedIn's
   [Post Inspector](https://www.linkedin.com/post-inspector/) forces a rescrape.
 - That cache is also why the links wait for the deploy. They're sent by their
-  own workflow, `linkedin-share-links.yml`, which runs when `pipeline.yml`
+  own workflow, `post-milestones.yml`, which runs when `pipeline.yml`
   finishes on `main`. It sends a matter's link only once mergers.fyi serves the
   exact detail file on `main` (`--wait-for-deploy 900`). Sent any earlier,
   LinkedIn would scrape the old card, or the home page for a matter not yet

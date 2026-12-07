@@ -19,7 +19,7 @@ Fully static — no backend server. Cloudflare Pages serves the React SPA plus g
 - **Python 3.11/3.12** scripts for scraping, extracting, and generating data
   (most workflows, `pipeline.yml` and `test.yml` among them, pin 3.11;
   `check-deploy-assets.yml` and `scrape-tribunal.yml` pin 3.12)
-- `scrape/scrape.sh` → `extract_mergers.py` → `generate/generate_static_data.py`
+- `scrape/scrape.py` → `extract_mergers.py` → `generate/generate_static_data.py`
 - `scripts/` is a package: entry points run as `python -m scripts.…` from the
   repo root, never by file path (the modules import each other absolutely)
 - Dependencies (`scripts/requirements.txt`): beautifulsoup4, lxml, requests,
@@ -32,7 +32,7 @@ One directory per Worker, each named after the Worker it deploys (the directory 
 
 - `workers/mergers-digest-signup/` — public HTTP API: digest email signup (validates Cloudflare Turnstile tokens, adds to a Resend audience; the Android app's `POST /app-signup` instead emails a signed link to confirm, double opt-in, since the app can't show Turnstile) and `POST /feedback` writes to the `mergers-feedback` D1 database; `POST /event` bumps an aggregate, per-day feature-usage counter in the same database (`utils/trackEvent.js`); `POST /push/topics` subscribes a browser's FCM token to the topics for what it follows, for browser notifications, keeping nothing (`src/push.js`)
 - `workers/accc-register-watcher/` — Email Worker bound to a mailbox subscribed to the ACCC's register update mailing list; fires a `repository_dispatch` (`new_merger_detected`) to trigger `pipeline.yml` immediately on each email. See its README for the Cloudflare Email Routing setup
-- `workers/feedback-admin/` — private read-only viewer over the same feedback D1 database, gated behind an `x-secret` header
+- `workers/feedback-admin/` — private read-only viewer over the same feedback D1 database, gated behind an `x-secret` header; also shows the API's usage and holds its key-admin script (`scripts/api-keys.mjs`, `npm run api-key:create`)
 
 ### ATmosphere publishing (`atproto/`, `scripts/atproto/`)
 
@@ -60,9 +60,19 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
   recommencing once the parties supply what was missing — only for a matter
   announced as notified before the hold — phase 2 referral,
   determination, public benefit application and determination, cessation,
-  Tribunal/Federal Court review). Needs
+  Tribunal/Federal Court review, and a remedy offer made after filing — not
+  one filed with the notification). Needs
   `ATPROTO_POST_ENABLED` on top of the credentials, and the first *enabled* run
   seeds rather than posts, so switching it on can't replay the back catalogue.
+  Posted from `post-milestones.yml` after the pipeline, not from the pipeline
+  itself. A re-filed notification (a pair in `related_mergers.json`) arrives
+  as "Refiled with the ACCC", with a line naming the earlier matter and its
+  own amber card; since the pair is only found by the related-mergers detector
+  after the pipeline's commit, the arrival of a matter that detector suggests
+  or that was just merged is held (`scripts/atproto/refile_hold.py`): until
+  the data is regenerated with the pair, or for `REFILE_HOLD_SECONDS`
+  (default 120) of an unreviewed suggestion, after which it goes out plain.
+  Shared by the LinkedIn posters. See [`docs/atproto.md`](docs/atproto.md#refiles).
 
 ### LinkedIn posting (`scripts/linkedin/`)
 
@@ -75,18 +85,54 @@ webhook only spends Make credits when called). Failing that,
 `share_links.py` (`LINKEDIN_SHARE_LINKS`) pushes each milestone to a phone
 over ntfy as a LinkedIn composer link to post by hand. Both share a seeded
 state file (`data/processed/linkedin_posts.json`), only one acts (the webhook
-wins), and both are inert without their secrets. `text.py` holds the post's
+wins), and both are inert without their secrets. `digest.py` posts the
+weekly digest (its own headline over the email's lede, linking to /digest) through the
+same webhook, from `send-weekly-email.yml` after a production send only —
+never a test send or dry run. `text.py` holds the post's
 wording, including LinkedIn's "little" text-format escaping, which Make's
 LinkedIn module needs. Those links unfurl with a generic card
-for the matter's latest milestone — 16 committed PNGs in `frontend/public/og/`,
+for the matter's latest milestone — 18 committed PNGs in `frontend/public/og/` (plus
+Phase 2 variants of the two clearance cards, `PHASE_2_CARDS`),
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
-`og_card` for the Pages Function, prerenderer and SPA to read. The links are
-sent by `linkedin-share-links.yml` after the pipeline finishes, once the live
+`og_card` for the Pages Function, prerenderer and SPA to read. The same module
+draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,
+/analysis, and /nick-twort with its portrait from
+`scripts/generate/og_assets/`, named in `STATIC_PAGE_META`). /merged is the
+one page card that is not a status card: it is a look rather than a page, so
+`scripts/generate/merged_og.py` draws it in the deck's own Material shapes —
+the same radius-by-angle functions as `frontend/src/utils/materialShapes.js`,
+over the opening card's green, with one refused red among the clearances. No
+figures on it, since the card is redrawn by hand and a number baked into a
+shared image goes stale where nobody is looking and one per quarterly report
+(`og/quarterly/26q3.png`, drawn with the PDFs by `quarterly-report.yml`). The links are
+sent by `post-milestones.yml` after the pipeline finishes, once the live
 site serves that run's data, because LinkedIn caches whatever it scrapes first. See [`docs/linkedin.md`](docs/linkedin.md).
 
 ### Cloudflare Pages Functions (`functions/`)
 
-Run on the Pages project alongside the SPA, not as standalone Workers. Pages requires this directory at the build root, so it stays out of `workers/`. Currently the PDF viewer wrapper for `/mergers/{matter}/*.pdf` (which also redirects a retired duplicate's old path to the copy that replaced it; see `scripts/document_versions.py`), and the Open Graph page served to link-preview bots on merger detail URLs.
+Run on the Pages project alongside the SPA, not as standalone Workers. Pages requires this directory at the build root, so it stays out of `workers/`. Currently the PDF viewer wrapper for `/mergers/{matter}/*.pdf` (which also redirects a retired duplicate's old path to the copy that replaced it; see `scripts/document_versions.py`), the Open Graph page served to link-preview bots on merger detail URLs, and the Function serving the API.
+
+### API (`functions/data/api/`)
+
+One endpoint for clients who want the register as data:
+`/data/api/v1/mergers` (no extension; served from `mergers.json`, whose own URL
+404s), the merger list's entries plus a condensed
+pre-notification estimate (`{kind, start_date, confidence}`, never the raw
+bounds or witnesses). The file is static, written by
+`scripts/generate/static_data/outputs/api.py`; the Pages Function checks
+`Authorization: Bearer <key>` against `api_keys` in the `mergers-feedback` D1
+database (bound as `API_DB` in the root `wrangler.toml`) and counts each request
+per client per day in `api_usage` — a count only, no IP or per-request record.
+Whether a key is required is `API_REQUIRE_KEY` in the root `wrangler.toml`:
+currently `"true"` (a key is required; `"false"` opens it, and keyless requests
+then count as `(open)`), and anything else, including leaving it out, requires one. While required it fails closed
+(`503`) without the binding. `v1` only grows: `API_ENTRY_KEYS`
+pins its fields, so a new `list.json` field fails a test until someone decides
+whether the API should carry it. The condensed estimate has one implementation,
+`pre_notification_summary` in `scripts/generate/static_data/prenotification.py`:
+generation attaches it to each notification as `pre_notification_summary`, and
+the API, the detail page (`PreNotificationEstimate`) and the CLI bundle all read
+that field rather than computing it. See [`docs/api.md`](docs/api.md).
 
 ## Project Structure
 
@@ -105,7 +151,7 @@ Top level:
 ├── LICENSE-DATA              # CC BY 4.0: this project's own data (generated + curated, and
 │                             #   the ATProto records). data/raw/ is third-party material
 │                             #   outside both licences — see data/raw/NOTICE.md
-├── docs/                     # Deployment, walkthrough, ADRs, accessibility, atproto
+├── docs/                     # Deployment, walkthrough, ADRs, accessibility, atproto, api
 └── fixtures/                 # Cross-language test fixtures
     ├── slug-cases.json       # Golden fixture pinning slugify() across all 3 impls
     ├── shard-cases.json      # Golden fixture pinning the party shard hash across both impls
@@ -119,8 +165,24 @@ Frontend:
 
 ```
 frontend/src/
-├── main.jsx              # React root
+├── main.jsx              # React root. A prerendered body that is the page itself
+│                         #   (<main data-prerendered="page">: the homepage's dashboard top and the
+│                         #   pages rendered from their own components) is held until preloadRoute
+│                         #   has the page's chunk and first-render data, then the app mounts in a
+│                         #   transition, so the static HTML gives way to the page, not a spinner.
+│                         #   Any other prerendered body is only a summary for crawlers: index.css
+│                         #   hides it from visitors running JavaScript (the js-app class index.html
+│                         #   sets before first paint) and the app mounts at once, so no reader
+│                         #   watches one layout swap for another.
+│                         #   That first render going straight to the page leans on a React
+│                         #   internal: routes.js tags each chunk's promise fulfilled, as React
+│                         #   tags the promises it tracks, and React reads the tag. jsdom can't
+│                         #   show the difference, so after upgrading React, load a prerendered
+│                         #   page on a throttled connection in Chromium and check no spinner
+│                         #   flashes between the static page and the app
 ├── App.jsx               # Router + layout (Navbar, Footer, KeyboardShortcutsHelp)
+├── routes.js             # Every route and its code-split page (+ any data its first render
+│                         #   waits on), read by App.jsx's <Routes> and by preloadRoute
 ├── config.js             # API endpoint constants, SUBSCRIBE_ENDPOINT, TURNSTILE_SITE_KEY
 ├── pages/                # Route components
 │   ├── Dashboard.jsx     # /
@@ -159,9 +221,35 @@ frontend/src/
 │                         #   with its canonical on that quarter's dated URL, and is
 │                         #   not in the sitemap. Each quarter links its PDF
 │                         #   (data/reports/, below)
+│   ├── Merged.jsx        # /merged and /merged/{n} — Australia Merged, the year in
+│                         #   review (not in the navbar; command palette and `g y`).
+│                         #   The card number in the path is written with
+│                         #   history.replaceState, never a router navigation: a
+│                         #   pathname change is what ScrollToTop answers by scrolling
+│                         #   to the top, which would walk the deck back to card 1.
+│                         #   A deck of tonal cards
+│                         #   in the Android app's Material 3 Expressive language, five
+│                         #   of them guess-the-answer. Draws whatever merged.json says:
+│                         #   no figures and no sentences of its own. The document is the
+│                         #   scroll container (`.merged-snap` on <html> while the page is
+│                         #   mounted) because the page sits inside App's navbar/footer
+│                         #   layout; no auto-advance, since a timed deck of numbers is
+│                         #   both a WCAG 2.2.1 failure and unreadable.
+│                         #   Counting cards are scoped to matters *filed* in the year and
+│                         #   narrative ones to what *happened* in it — except phase 2, which
+│                         #   counts what reached it during the year, or it drops the two
+│                         #   matters the deck talks about most and disagrees with the
+│                         #   refusals card. A quiz whose options arrive ranked has them
+│                         #   scrambled by a digest — stable across runs, so the pipeline
+│                         #   sees no diff — and never leads with its own answer
 │   ├── Phase2.jsx        # /phase-2
 │   ├── RefiledNotifications.jsx # /refiled-notifications
 │   ├── NickTwort.jsx     # /nick-twort
+│   ├── Faq.jsx           # /faq — questions about using the site, drawn from
+│                         #   data/processed/faq.json (hand-written; outputs/faq.py
+│                         #   checks and copies it). Not in the navbar: the command
+│                         #   palette and the footer reach it, and /merged's "your
+│                         #   year" card links to #follow-a-merger
 │   ├── PrivacyPolicy.jsx # /privacy
 │   ├── Copyright.jsx     # /copyright
 │   ├── Feedback.jsx      # /feedback
@@ -282,7 +370,7 @@ frontend/src/
 │                         #   other two surfaces sort by navOrder/paletteOrder.
 │                         #   constants/__tests__/navPages.test.js pins the invariants:
 │                         #   unique paths and chord keys, and every path a real route
-│                         #   in App.jsx),
+│                         #   in routes.js),
 │                         #   mergerStatus.js, appeal.js, judicialReview.js (mirrors
 │                         #   scripts/constants/judicial_review.py), regime.js, cardStyles.js,
 │                         #   chartColors.js, outcomeDotColors.js, outcomeHeader.js,
@@ -318,7 +406,13 @@ frontend/src/
 │                         #   whatever data is currently on screen — on regaining tab
 │                         #   visibility, plus a long fallback interval — via
 │                         #   dataCache.revalidate, so an open tab picks up freshly
-│                         #   published data without a full reload)
+│                         #   published data without a full reload),
+│                         #   useEntrance.js (useEntrance/useCountUp — entrance animations
+│                         #   that play as an element scrolls into view, used by /merged's
+│                         #   counting figures and growing bars. The *finished* state is the
+│                         #   default: reduced motion, no IntersectionObserver, the
+│                         #   prerender and jsdom all render the real figure and never a
+│                         #   zero, and the ramp plays once per value)
 ├── theme/                # m3.js builds the Material 3 colour scheme from the brand green
 │                         #   with Google's material-color-utilities (TonalSpot, 2025 spec;
 │                         #   primary pinned to the brand) and the neutral-palette greys;
@@ -371,7 +465,17 @@ frontend/src/
 │                         #   JSX). Only pages fully known at build time: /nick-twort, /privacy,
 │                         #   /copyright, and /commentary from commentary.json. The hub pages
 │                         #   (/mergers, /industries, /parties) get link-list bodies from their JSON
-│                         #   in prerender.js instead
+│                         #   in prerender.js instead. Also renderFooter (the real Footer, in every
+│                         #   prerendered page's chrome, beside the navbar's links from NAV_PAGES)
+│                         #   and renderHome (components/DashboardTop from stats.json, the top of
+│                         #   the dashboard). The homepage can't be dist/index.html, which Pages also
+│                         #   serves for every URL without a file of its own, so prerender.js writes
+│                         #   it to /prerendered/home and `/  /prerendered/home  200` in
+│                         #   public/_redirects serves it at /. If that rewrite breaks, / silently
+│                         #   falls back to the bare shell: no canonical, JSON-LD or body
+│                         #   (pageMeta.test.js pins the rule). Every prerendered head tag that
+│                         #   <SEO> also writes is marked data-rh, so Helmet replaces rather than
+│                         #   duplicates it on mount (prerender/__tests__/headTags.test.jsx)
 └── data/                 # ACT public holidays JSON
                           #   (act-public-holidays.json — source of truth for both the Python
                           #   pipeline and the frontend; authoritative list published at
@@ -418,8 +522,27 @@ scripts/                  # A Python package — entry points run as `python -m 
 ├── build.sh              # Cloudflare Pages build entry point (`bash scripts/build.sh`):
 │                         #   builds the frontend, then copies data/raw/matters PDFs into dist/
 ├── scrape/
-│   ├── scrape.sh         # Bash wrapper using pup to scrape ACCC register
+│   ├── scrape.py         # Scrape the ACCC register into data/raw/ (curl_cffi via
+│                         #   accc_http, a session per thread, lxml, 24 threads), clean each page's
+│                         #   per-request churn (clean_html_bytes, ported byte-for-byte
+│                         #   from scrape.sh's perl) and drop the site chrome (trim_chrome:
+│                         #   a denylist of skip links, header/megamenu, breadcrumb, footer,
+│                         #   scripts, stylesheets and the subscribe modal; every <meta>,
+│                         #   <link> and <title> and anything it doesn't name are kept, and a
+│                         #   page whose chrome holds matter content is stored whole with a
+│                         #   ::warning::). Every stored page is a fixed point of both.
+│                         #   --clean-file PATH re-cleans one file (pipeline.yml, after
+│                         #   a rebase); --clean-stored re-cleans every stored page without
+│                         #   scraping (run it after changing either); --all ignores cutoff
 │   ├── scrape_targets.py # Decide which matters need re-scraping
+│   ├── expected_matters.py # Which matter IDs the triggering email named that the
+│                         #   listing hasn't served (case numbers read off the cards);
+│                         #   scrape.py re-crawls the listing until none are missing,
+│                         #   since a new matter its unstable sort drops has no stored
+│                         #   URL for scrape_targets to recover. Emailed matters are
+│                         #   also scraped and extracted past cutoff (--include-ids on
+│                         #   scrape_targets and extract_mergers), since the email says
+│                         #   they changed
 │   ├── scrape_summary.py # Human-readable summary of a scrape run for the Actions log
 │   ├── scrape_tribunal.py # Scrape Australian Competition Tribunal matter pages (drives a
 │                         #   real Chrome via nodriver; deps in requirements-tribunal.txt)
@@ -464,7 +587,13 @@ scripts/                  # A Python package — entry points run as `python -m 
 │   ├── og_cards.py       # The generic link-preview cards (frontend/public/og/) and which one
 │                         #   each merger page shows (detail files' og_card). Run by hand
 │                         #   to redraw; a test fails if a card is missing
-│   ├── generate-cli-data.sh  # Build/version-bump the accc-mergers-cli bundle (gitignored) + tracked manifest
+│   ├── site_icons.py     # The favicons, app icons and Apple touch icon in frontend/public/, drawn
+│                         #   from the Android app's launcher mark (copied geometry; favicon.svg is
+│                         #   the vector twin). Run by hand to redraw; a test fails if one is stale
+│   ├── cli_bundle.py     # Build the accc-mergers-cli bundle (gitignored) from generate_static_data's
+│                         #   in-memory records, bumping the tracked cli-manifest.json only when the
+│                         #   bundle's bytes change (--cli-bundle update|force|republish). Also the
+│                         #   only home of the NOCC summaries: the site never served them
 │   ├── build_cli_sqlite.py   # Build cli.sqlite from the CLI bundle
 │   └── static_data/      # Generator package used by generate_static_data.py (outputs/, loaders, enrichment)
 ├── atproto/              # ATmosphere publishing (see docs/atproto.md). client.py is a
@@ -521,6 +650,11 @@ data/
 │                         #   Court judgment, not a file; the scrape follows those to the
 │                         #   judgment's Word document on fedcourt.gov.au and mirrors the DOCX
 │                         #   (converted to PDF by pipeline.yml like any other).
+│                         #   faq.json is the hand-written questions shown at /faq:
+│                         #   {questions: [{id, question, answer: [markdown, …]}]}.
+│                         #   The id is the page's anchor (/faq#follow-a-merger), so
+│                         #   outputs/faq.py fails the build on a duplicate or
+│                         #   malformed one. Edit and push; the pipeline regenerates.
 │                         #   quarterly_commentary.json is hand-written commentary
 │                         #   for the quarterly report, keyed by quarter as the page
 │                         #   URL names it (26Q3): a list of markdown points, each
@@ -589,8 +723,9 @@ data/
 │                         #   atproto_posts.json is the set of milestones already posted
 │                         #   to Bluesky. Both only exist once publishing is configured
 ├── digest-archive/       # Past weekly digest.json snapshots
-└── output/               # Not deployed. Full enriched mergers.json (offline analysis)
-    └── cli/              # Bundled data files for accc-mergers-cli (manifest + bundle)
+└── output/               # Not deployed. Full enriched mergers.json (offline analysis;
+    │                     #   gitignored, written by every local generate_static_data run)
+    └── cli/              # Bundled data files for accc-mergers-cli (only cli-manifest.json tracked)
 ```
 
 ## Common Commands
@@ -608,7 +743,7 @@ npm run theme     # Regenerate src/theme/m3-theme.json (the M3 colour scheme)
 
 # Data pipeline (from repo root)
 pip install -r scripts/requirements.txt
-./scripts/scrape/scrape.sh
+python -m scripts.scrape.scrape
 python -m scripts.extract_mergers
 python -m scripts.generate.generate_static_data
 
@@ -638,6 +773,12 @@ npm run tail         # stream live logs
 - **React**: Function components with hooks. PascalCase for components, camelCase for functions/utilities.
 - **State**: React Context (TrackingContext) for global tracking. localStorage for persistence. URL search params for filter state. Module-level in-memory cache (dataCache.js) to prevent refetch flicker.
 - **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. Elevation is tonal: cards are white (`CARD` in `utils/classNames.js`, 24px corners, no border or shadow) on the `surface-container-low` page; menus and dialogs are surface containers at `shadow-elevated`. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
+- **Material 3 on `/merged`**: the Australia Merged deck predates the site-wide
+  theme and still uses its `m3-*` names (colours, shape scale, the two easings).
+  They are aliases of the same generated scheme in `tailwind.config.js`; new
+  code uses the unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
+  from the generic `MaterialShape`. A Material shape marks an *outcome* or a
+  section; don't spend it as decoration on a card that isn't about one.
 - **Python**: Type hints in function signatures. Docstrings for modules and functions. ProcessPoolExecutor for concurrent extraction in extract_mergers.py.
 - **ESLint**: Flat config (eslint.config.js). Unused vars ignore pattern `^[A-Z_]`.
 - **Accessibility**: WCAG 2.2 AA. Colour families in `tailwind.config.js` keep text on the `dark` shade (the `DEFAULT`s are fills and several fail as small text); badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.
@@ -721,7 +862,7 @@ expected to reach it.
 All data files are pre-generated by `generate_static_data.py` (and other scripts).
 
 Every generated directory below (`mergers/`, `parties/`, `industries/`,
-`questionnaires/`, `noccs/`) is **self-pruning**: each generator
+`questionnaires/`) is **self-pruning**: each generator
 deletes files it no longer writes (`scripts/generate/static_data/prune.py`), so a page
 that stops being generated stops being served. This is what drops a trailing
 paginated page when a list shrinks, and (in `parties/`) what removes a shard
@@ -813,7 +954,8 @@ exists rather than 404ing into the SPA's `index.html`.
 
 | File | Description |
 |------|-------------|
-| `mergers/{id}.json` | Individual merger detail files |
+| `mergers/{id}.json` | Individual merger detail files. A notification with a pre-notification estimate carries both the raw `pre_notification` block and `pre_notification_summary` (`{kind, start_date, confidence}`, the reading the detail page shows and the API publishes; see `static_data/prenotification.py`) |
+| `api/v1/mergers.json` | The API, served as `/data/api/v1/mergers` (`outputs/api.py`, served by `functions/data/api/[[path]].js`, key-gated when `API_REQUIRE_KEY` says so): `list.json`'s entries plus `pre_notification: {kind, start_date, confidence}` (or `null`), under a `{version, updated_at, licence, attribution}` header. Most recently updated first (the site's "Last updated" order: `latest_event_date`, then `page_modified_datetime` within a day — `api.recency_key`), one merger per line. `updated_at` is when the content last changed, not when the generator ran: a content hash and its first-seen time are kept in `data/processed/api_updated.json` (committed by the pipeline), so an unchanged run is still a byte-identical file. See [`docs/api.md`](docs/api.md) |
 | `mergers/list.json` | Lightweight list of every merger, one per line so a pipeline commit diffs per matter. One file, not pages: the /mergers page searches, filters and sorts the whole list in the browser, and it is ~110 KB gzipped. Shared with the command palette under one `dataCache` key (`utils/mergerList.js`) |
 | `manifest.json` | Written by `scripts/build.sh` at deploy time (`scripts/generate/data_manifest.py`), never committed: a 12-hex-digit SHA-256 of each `mergers/{id}.json` and `industries/{division}.json`, plus the current Phase 2 ids. The Android app's background check reads this one file (a 304 when nothing changed) instead of every followed merger, followed industry's file and `list.json`, and recomputes the hash from its cached copy, so the hash rule is shared with that repo. `android-push.yml` diffs it between deploys to push to the app. One file of the 20,000 |
 | `/.well-known/assetlinks.json` | Not data: committed in `frontend/public/.well-known/`. Digital Asset Links for the Android app (`fyi.mergers.app`), naming its release signing key's SHA-256, so mergers.fyi links open in the app without asking. A new signing key needs adding here before the APK it signs ships; `scripts/tests/test_assetlinks.py` pins it |
@@ -825,32 +967,33 @@ exists rather than 404ing into the SPA's `index.html`.
 | `upcoming-events.json` | Future consultation/determination dates |
 | `recent-events.json` | Every register event dated in the last 14 days (Sydney), newest first, each tagged with a `type` by `outputs/recent_events.classify()` (title + event flags). Publishes every type; which ones the dashboard's "Recent events" timeline shows is the `shown` flag per type in `frontend/src/constants/recentEventTypes.js` |
 | `commentary.json` | Mergers with user commentary |
+| `faq.json` | The questions shown at `/faq`, hand-written in `data/processed/faq.json` and passed through by `outputs/faq.py`, which fails the build on a duplicate or unusable `id` (they are the page's anchors) or on an empty file. Each item is `{id, question, answer}`, the answer a list of markdown paragraphs |
 | `digest.json` | Weekly digest of merger activity (from `generate_weekly_digest.py`) |
 | `analysis.json` | Pre-computed analysis data. `current_status` (powering `/current-status`) re-cuts the same durations over rolling windows of recently *decided* matters (30/90 days), plus a per-decision-month series aligned index-for-index with `open_caseload`, so the filing-time question ("what is the ACCC turning around *now*") doesn't have to be answered from the all-time median. Each window's `notifications`/`waivers` block carries its own flat `duration_histogram` (business days → matters decided in exactly that many), the recent-window twin of the all-time histograms below, so the same ECDF can be drawn over just what was decided lately. Each window also carries `notifications_filed` and a `pre_notification` block (keyed by *filing* date, since that stage ends at filing rather than at a decision; the estimate is a calendar-day figure but is published here in business days, like every other duration on the page). Each window also carries `phase_1_speed` (the shape of `stats.json`'s `phase_duration.percentiles`) and `determinations` (`phase_1`/`phase_2`/`waivers` outcome counts for matters decided in the window), feeding the same cards as the dashboard. No waiver inflow is published, since a waiver only reaches the register once decided. `phase1_duration`/`waiver_duration` each carry a `duration_histogram`: a nested count map, business days → calendar days → number of completed reviews with that exact pair. It replaced a flat list holding one object per review — same distribution (the records are anonymous, so a multiset of pairs is exactly the list), a third of the file. Read business days by summing each inner map; read calendar days by folding the inner keys together (`frontend/src/utils/durationEcdf.js`) |
-| `quarterly.json` | One block per calendar quarter since Q1 2026 (`outputs/quarterly.py`). Decisions are bucketed by decision date, notification inflow by filing date; waivers have no inflow (they reach the register only once decided). Each block: notification and waiver counts and outcomes, clearance rates, timing (median/average/p90 and a bucketed histogram, labels in `duration_buckets`), top ANZSIC divisions and the dated post-phase-1 `milestones` (each with the `label` the page and PDF show; a phase 2 outcome is labelled as the outcome itself, and a concluded Tribunal or Federal Court review as how it ended, e.g. "Federal Court review discontinued"). Each block's `pre_notification` is the estimated business days the quarter's notifications spent before filing (keyed by filing date, measured as `current_status` measures it; bucket labels in `pre_notification_buckets`). Each block's `appeals` lists the Tribunal matters live at some point in the quarter, with counts lodged / concluded / open at quarter end and a one-line `note` per matter shared by the page and the PDF. Only complete quarters are published: the quarter in progress appears once it has ended. `url_key` is the short `26Q3` form the page's path uses (`/quarterly/26Q3`); `report_pdf` is the quarter's PDF filename. `commentary` is hand-written points from `data/processed/quarterly_commentary.json` (keyed `26Q3`, each `{commentary, author?, date?}`, markdown), shown in the brief after the generated `findings` on the page and in the PDF. Each block's `findings` are the page's "in brief" sentences, written here so the page and the PDF agree. `version`/`version_date` say which edition of the quarter's report this is: a major version (`3`) when anything else in the block changes, a minor one (`3.1`) when only its histograms moved (history in `data/processed/quarterly_versions.json`), shown as `v3 · 2 Nov 2026` in the PDF's band and beside the page's date range |
+| `merged.json` | Australia Merged, the `/merged` year in review (`outputs/merged.py`). One `cards` array holding every card of the deck — its figures *and* its wording — plus `facts` (every figure, computed once), the `quiz` answers, `as_at`, and `complete`/`coverage` saying whether the year has actually finished. The copy is built from `facts`, so a sentence cannot contradict the data behind it and the page has no arithmetic in it; rewriting a card means editing a string in the copy block of that module. A card's `lede` opens it and renders before the body, its `coda` closes it and renders after — a punchline ("Almost.") is a `coda` or it lands before the thing it is punching. Every matter the copy names in prose is a markdown link to its page (`_link`), except a quiz option, where a link would give the game away; `SHORT_NAMES` gives a handful of matters the name the deck says out loud, checked against the register at generation time. Scope is split on purpose: counting cards (how many matters, how fast, what share cleared) are scoped to matters *filed* in the year, narrative cards (refusals, appeals, records) to what *happened* in it — Coles – Kalgoorlie was notified in the 2025 voluntary window and is the central matter of 2026. `YEAR` is one constant; a 2027 edition changes that line |
+| `quarterly.json` | One block per calendar quarter since Q1 2026 (`outputs/quarterly.py`). Decisions are bucketed by decision date, notification inflow by filing date; waivers have no inflow (they reach the register only once decided). Each block: notification and waiver counts and outcomes, clearance rates, timing (median/average/p90 and a bucketed histogram, labels in `duration_buckets`), top ANZSIC divisions and the dated post-phase-1 `milestones` (each with the `label` the page and PDF show; a phase 2 outcome is labelled as the outcome itself, and a concluded Tribunal or Federal Court review as how it ended, e.g. "Federal Court review discontinued"). Each block's `pre_notification` is the estimated business days the quarter's notifications spent before filing (keyed by filing date, measured as `current_status` measures it; bucket labels in `pre_notification_buckets`). Each block's `appeals` lists the Tribunal matters live at some point in the quarter, with counts lodged / concluded / open at quarter end and a one-line `note` per matter shared by the page and the PDF. Only complete quarters are published: the quarter in progress appears once it has ended. `url_key` is the short `26Q3` form the page's path uses (`/quarterly/26Q3`); `report_pdf` is the quarter's PDF filename. `commentary` is hand-written points from `data/processed/quarterly_commentary.json` (keyed `26Q3`, each `{commentary, author?, date?}`, markdown), shown in the brief after the generated `findings` on the page and in the PDF. Each block's `findings` are the page's "in brief" sentences, written here so the page and the PDF agree. `version`/`version_date` say which edition of the quarter's report this is: a major version (`3`) when anything else in the block changes, a minor one (`3.1`) when only its histograms moved (history in `data/processed/quarterly_versions.json`), shown as `v3 · 2 Nov 2026` in the PDF's band and beside the page's date range; `first_published` is the date of its v1, the page's JSON-LD `datePublished` (`version_date` being its `dateModified`) |
 | `reports/mergers-fyi-quarterly-merger-report-{YYYY}Q{n}.pdf` | The quarterly report as a PDF, one per quarter in `quarterly.json`, drawn from `quarterly.json` by `scripts/generate/quarterly_pdf.py` in `quarterly-report.yml` (not `generate_static_data`). Redrawn whenever `quarterly.json` or the drawing code changes, byte-for-byte deterministic; self-pruning |
-| `referral-probability-by-day.json` | Modelled probability of a Phase 2 referral by elapsed business day |
+| `referral-probability-by-day.json` | Modelled odds of a Phase 2 referral for a live Phase 1 matter (`static_data/referral_model.py`): `probabilities`, the curve by elapsed business day for a reference matter (questionnaire under `many_questions_min` questions, no extension), plus log-odds `adjustments` for a long at-filing questionnaire (`phase_1_estimate.question_count`, never `questionnaire_data`, which holds the latest — often Phase 2 — questionnaire), an unknown count, and a non-remedy timeline extension. Fitted jointly as a discrete-time logistic, every open matter-day weighted alike. `frontend/src/utils/referralOdds.js` applies it for the detail page's press-and-hold reveal; `python -m scripts.generate.static_data.referral_model` prints the fit and a cross-validated backtest |
 | `serial-acquirers.json` | Serial-acquirer ("creeping acquisitions") detection |
 | `theories_of_harm.json` | Keyword-classified theory-of-harm taxonomy |
 | `phase2.json` | Current + completed Phase 2 matters with statutory milestones |
 | `refiled-notifications.json` | Waivers declined then re-filed as notifications, split into current/completed, plus `not_refiled`: declined waivers with no re-filed notification (yet) |
 | `extensions.json` | Phase 1 timeline extensions parsed from register notices (day counts, reasons, per-matter clock totals, Phase 2 correlation). Not read by the frontend since the `/extensions` page was removed |
 | `questionnaires/{id}.json` | Lazy-loaded questionnaire files |
-| `noccs/{id}.json` | Notice of Competition Concerns summaries (consumed by the CLI data bundle, not fetched by the frontend) |
 
 ## GitHub Actions Workflows
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| `pipeline.yml` | Push to `main`, weekdays 4×/day + Sunday once (Sydney time), `repository_dispatch` (email-triggered), manual | End-to-end scrape → extract → convert DOCX → enrich → generate static files (incl. `feed.xml` and `sitemap.xml`) → publish to the ATmosphere and post to Bluesky → commit; publishes `cli.sqlite`, opens tracking issues when needed (including one per notification with no questionnaire document, `missing-questionnaire`, with an ntfy push; a closed issue is never reopened, which is how a confidential matter is marked as expected; likewise one per decided waiver with no determination document, or whose linked determination failed to download, `missing-waiver-determination`, and its notification twin `missing-determination`), then runs all four detectors. The ATmosphere steps are `continue-on-error` and skip without their credentials — an unreachable PDS must not cost the run its scrape |
-| `linkedin-share-links.yml` | `workflow_run` after `pipeline.yml` completes on `main`, manual | Hand each new milestone to the Make.com webhook (`webhook.py`, `LINKEDIN_WEBHOOK_URL`), or failing that send its LinkedIn share link over ntfy, once Cloudflare Pages serves the matter's data as pushed (`share_links.py --wait-for-deploy`; LinkedIn caches the first scrape for a week), then commit `linkedin_posts.json` with `[skip ci]`. A workflow of its own so the wait doesn't hold the pipeline's concurrency group. Inert without `LINKEDIN_WEBHOOK_URL`, or `LINKEDIN_SHARE_LINKS` and `NTFY_TOPIC` |
-| `quarterly-report.yml` | Dispatched by `pipeline.yml` when its commit changes `quarterly.json`, push to `main` touching `quarterly.json`, `quarterly_pdf.py`, `scripts/requirements.txt` or the workflow, manual | Draw the quarterly report PDFs from the committed `quarterly.json` (`python -m scripts.generate.quarterly_pdf`) and commit them if they changed. Its own workflow so typesetting stays out of the pipeline's run and concurrency group. Commits *without* `[skip ci]`, since the PDFs are deployed; the `GITHUB_TOKEN` push doesn't retrigger the pipeline |
+| `pipeline.yml` | Push to `main`, weekdays 4×/day + Sunday once (Sydney time), `repository_dispatch` (email-triggered), manual | End-to-end scrape → extract → convert DOCX → enrich → generate static files (incl. `feed.xml` and `sitemap.xml`) → publish to the ATmosphere → commit; publishes `cli.sqlite`, opens tracking issues when needed (including one per notification with no questionnaire document, `missing-questionnaire`, with an ntfy push; a closed issue is never reopened, which is how a confidential matter is marked as expected; likewise one per decided waiver with no determination document, or whose linked determination failed to download, `missing-waiver-determination`, and its notification twin `missing-determination`), then runs all four detectors. The ATmosphere steps are `continue-on-error` and skip without their credentials — an unreachable PDS must not cost the run its scrape |
+| `post-milestones.yml` | `workflow_run` after `pipeline.yml` completes on `main`, manual | Hold the arrival of any new matter suggested as a refile (`refile_hold.py`, up to `REFILE_HOLD_SECONDS`, watching `main` for the review PR's merge), post new milestones to Bluesky (`post_bluesky.py`), then hand each new milestone to the Make.com webhook (`webhook.py`, `LINKEDIN_WEBHOOK_URL`), or failing that send its LinkedIn share link over ntfy, once Cloudflare Pages serves the matter's data as pushed (`share_links.py --wait-for-deploy`; LinkedIn caches the first scrape for a week), then commit `linkedin_posts.json`, `atproto_posts.json` and `refile_holds.json` with `[skip ci]`. A workflow of its own so the waits don't hold the pipeline's concurrency group. Inert without `LINKEDIN_WEBHOOK_URL`, or `LINKEDIN_SHARE_LINKS` and `NTFY_TOPIC` |
+| `quarterly-report.yml` | Dispatched by `pipeline.yml` when its commit changes `quarterly.json`, push to `main` touching `quarterly.json`, `quarterly_pdf.py`, `og_cards.py`, `card_image.py`, `scripts/requirements.txt` or the workflow, manual | Draw the quarterly report PDFs, and each quarter's link card (`frontend/public/og/quarterly/`), from the committed `quarterly.json` (`python -m scripts.generate.quarterly_pdf`) and commit them if they changed. Its own workflow so typesetting stays out of the pipeline's run and concurrency group. Commits *without* `[skip ci]`, since the PDFs are deployed; the `GITHUB_TOKEN` push doesn't retrigger the pipeline |
 | `android-push.yml` | `workflow_run` after `pipeline.yml` or `scrape-tribunal.yml` completes on `main`, every 3 hours, manual | Push to the Android app, and to browsers that switched notifications on, over Firebase Cloud Messaging topics (`scripts/push/fcm.py`): once Pages serves the checkout's data, compare the live `manifest.json` with the one last seen (kept in the Actions cache, never committed) and message `merger-{id}` / `industry-{stem}` / `list` for each change, or one `all` message past 100. A message only says "check now"; the app's own check decides what's news. Inert without `FCM_SERVICE_ACCOUNT`. See [`docs/android-push.md`](docs/android-push.md) |
-| `publish-cli-sqlite.yml` | Manual | Republish `cli.sqlite` + manifest to the orphan `cli-dist` branch |
+| `publish-cli-sqlite.yml` | Manual | Republish `cli.sqlite` + manifest to the orphan `cli-dist` branch. Regenerates from a fresh checkout (`generate_static_data --cli-bundle republish`), since nothing the bundle is built from is committed as such; publishes at the version main records and warns, rather than fails, if a later-day regeneration differs |
 | `publish-lexicons.yml` | Push to `main` touching `atproto/lexicons/**` or the workflow itself, manual (with a `dry_run` input) | Publish the `fyi.mergers.*` schemas as `com.atproto.lexicon.schema` records. Its own workflow rather than a pipeline step: a lexicon changes only when a person edits one, so a path-filtered push fires exactly then, where `pipeline.yml` would re-read both records several times a day to learn nothing moved. A missing `ATPROTO_APP_PASSWORD` skips a push run and fails a manual one |
 | `scrape-tribunal.yml` | Hourly at :23 from 8am-7pm Sydney time, weekdays only (`23 8-19 * * 1-5` with `timezone: Australia/Sydney`), manual | Scrape Australian Competition Tribunal matter pages into `tribunal_appeals.json`, then Federal Court files from the Commonwealth Courts Portal into `judicial_reviews.json`, and commit. Drives a real Chrome via nodriver (headful under Xvfb) to get past the tribunal site's Cloudflare challenge (and the Federal Court judgments site's), so it runs in CI; the portal itself is plain HTTP. Deps: `scripts/requirements-tribunal.txt` |
 | `weekly-digest.yml` | Weekly (Sunday, Sydney time), manual | Generate `digest.json` |
-| `send-weekly-email.yml` | Manual (schedule currently disabled) | Send the weekly digest email via the Cloudflare Worker |
+| `send-weekly-email.yml` | Manual (schedule currently disabled) | Send the weekly digest email via the Cloudflare Worker, then, on a production send only, post it to LinkedIn through the Make.com webhook (`scripts/linkedin/digest.py`) |
 | `test.yml` | Pull requests touching `scripts/**`, `atproto/**` or `fixtures/*.json`, manual | Run the Python test suite |
 | `frontend-test.yml` | Pull requests touching `frontend/**`, `functions/**` or `fixtures/*.json`, manual | Run the frontend test suite |
 | `check-deploy-assets.yml` | Push touching `data/raw/matters/**`, `frontend/public/**` or the check itself, manual | Guards both Cloudflare Pages limits that fail silently: opens a tracking issue for any asset over the 25 MiB per-file limit, and for the deployment approaching the 20,000-**file** cap (reports at 80%, fails the run once over). See `scripts/check_deploy_assets.py` |

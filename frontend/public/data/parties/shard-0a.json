@@ -212,6 +212,47 @@
         "completed_count": 1
       }
     },
+    "mayne-pharma-group-limited": {
+      "id": "mayne-pharma-group-limited",
+      "canonical_name": "Mayne Pharma Group Limited",
+      "members": [
+        {
+          "name": "MAYNE PHARMA GROUP LIMITED",
+          "identifier": "76 115 832 963",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "MAYNE PHARMA INTERNATIONAL PTY LTD",
+          "identifier": "88 007 870 984",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-50043",
+            "merger_name": "General Pharma - Mayne Pharma",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-25T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "project-potter-holdings-llc": {
       "id": "project-potter-holdings-llc",
       "canonical_name": "Project Potter Holdings, LLC",
@@ -251,6 +292,48 @@
         "median_days": 26,
         "average_business_days": 18.0,
         "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
+    "singer-bidco-pty-ltd": {
+      "id": "singer-bidco-pty-ltd",
+      "canonical_name": "Singer Bidco Pty Ltd",
+      "members": [
+        {
+          "name": "SINGER BIDCO PTY LTD",
+          "identifier": "49 703 275 638",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-20064",
+            "merger_name": "Seidler Equity \u2013 Sunlover",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-02T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
         "completed_count": 1
       }
     },

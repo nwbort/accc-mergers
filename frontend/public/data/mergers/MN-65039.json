@@ -16,8 +16,9 @@
       "identifier_type": null,
       "identifier": "(SE) Reg. no 5591808646",
       "party_page": {
-        "id": "assa-abloy-holding-ab",
-        "name": "ASSA ABLOY Holding AB"
+        "id": "assa-abloy",
+        "name": "ASSA ABLOY",
+        "curated": true
       }
     }
   ],
@@ -151,6 +152,11 @@
     "max_days_witness": "WA-65037",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-09-11",
+    "confidence": "high"
   },
   "og_card": "cleared-by-the-accc.png"
 }

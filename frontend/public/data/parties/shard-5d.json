@@ -170,6 +170,48 @@
         "completed_count": 1
       }
     },
+    "cheyne-walk-master-fund-lp": {
+      "id": "cheyne-walk-master-fund-lp",
+      "canonical_name": "Cheyne Walk Master Fund LP",
+      "members": [
+        {
+          "name": "Cheyne Walk Master Fund LP",
+          "identifier": "Delaware File No.  5087447",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-70054",
+            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-07T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
     "chr-vermont-pty-ltd": {
       "id": "chr-vermont-pty-ltd",
       "canonical_name": "Chr Vermont Pty Ltd",
@@ -251,6 +293,48 @@
         "median_days": 25,
         "average_business_days": 18.0,
         "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
+    "heatley-sales-pty-ltd": {
+      "id": "heatley-sales-pty-ltd",
+      "canonical_name": "Heatley Sales Pty Ltd",
+      "members": [
+        {
+          "name": "HEATLEY SALES PTY LTD",
+          "identifier": "78 009 260 824",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-20062",
+            "merger_name": "Stealth Group Holdings - Pacific Optics",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-14T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 19.0,
+        "median_days": 19,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
         "completed_count": 1
       }
     },
@@ -352,6 +436,18 @@
         "acquirer": [],
         "target": [
           {
+            "merger_id": "WA-95049",
+            "merger_name": "KfW - KNDS N.V.",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-02T12:00:00Z",
+            "determination_date": "2026-11-26T12:00:00Z"
+          },
+          {
             "merger_id": "WA-75024",
             "merger_name": "KfW \u2013 KNDS N.V.",
             "is_waiver": true,
@@ -366,18 +462,18 @@
         ],
         "other": []
       },
-      "merger_count": 1,
+      "merger_count": 2,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 1,
+      "waiver_count": 2,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 13.0,
-        "median_days": 13,
-        "average_business_days": 8.0,
-        "median_business_days": 8,
-        "completed_count": 1
+        "average_days": 18.5,
+        "median_days": 18.5,
+        "average_business_days": 13.0,
+        "median_business_days": 13.0,
+        "completed_count": 2
       }
     },
     "lion-series-2022-1-trust": {
@@ -422,41 +518,47 @@
       },
       "waiver_duration": null
     },
-    "p-o-w-hospital-pty-limited": {
-      "id": "p-o-w-hospital-pty-limited",
-      "canonical_name": "P.O.W. Hospital Pty Limited",
+    "monash-investment-holdings-pty-ltd": {
+      "id": "monash-investment-holdings-pty-ltd",
+      "canonical_name": "Monash Investment Holdings Pty Ltd",
       "members": [
         {
-          "name": "P.O.W. Hospital Pty Limited",
-          "identifier": "28 106 723 871",
-          "identifier_type": "ABN"
+          "name": "Monash Investment Holdings Pty Ltd",
+          "identifier": "099 844 818",
+          "identifier_type": "ACN"
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [
+        "acquirer": [
           {
-            "merger_id": "MN-60052",
-            "merger_name": "Healthe Care - Prince of Wales Private Hospital",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "merger_id": "WA-35059",
+            "merger_name": "Monash University - Hudson Institute of Medical Research",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-02T12:00:00Z",
-            "determination_date": null
+            "phase": "Waiver",
+            "notification_date": "2026-11-10T12:00:00Z",
+            "determination_date": "2026-12-01T12:00:00Z"
           }
         ],
+        "target": [],
         "other": []
       },
       "merger_count": 1,
-      "phase_1_count": 1,
+      "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
+      "waiver_count": 1,
+      "active_count": 0,
       "phase_duration": null,
-      "waiver_duration": null
+      "waiver_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      }
     },
     "red-october-gold-pty-ltd": {
       "id": "red-october-gold-pty-ltd",

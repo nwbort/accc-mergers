@@ -154,48 +154,6 @@
         "completed_count": 1
       }
     },
-    "fidante-partners-holdings-pty-limited": {
-      "id": "fidante-partners-holdings-pty-limited",
-      "canonical_name": "Fidante Partners Holdings Pty Limited",
-      "members": [
-        {
-          "name": "FIDANTE PARTNERS HOLDINGS PTY LIMITED",
-          "identifier": "15 123 318 650",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-65033",
-            "merger_name": "Challenger - Channel Capital and Fidante",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-02T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 21.0,
-        "median_days": 21,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
     "gardior-pty-ltd-as-trustee-for-the-infrastructure-fund": {
       "id": "gardior-pty-ltd-as-trustee-for-the-infrastructure-fund",
       "canonical_name": "GARDIOR PTY LTD as trustee for THE INFRASTRUCTURE FUND",
@@ -655,6 +613,48 @@
         "median_days": 27,
         "average_business_days": 19.0,
         "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
+    "versent-group-pty-ltd-formerly-telstra-purple-pty-ltd": {
+      "id": "versent-group-pty-ltd-formerly-telstra-purple-pty-ltd",
+      "canonical_name": "VERSENT GROUP PTY LTD (formerly Telstra Purple Pty Ltd)",
+      "members": [
+        {
+          "name": "VERSENT GROUP PTY LTD (formerly Telstra Purple Pty Ltd)",
+          "identifier": "13 097 323 781",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-85064",
+            "merger_name": "Infosys \u2013 Versent Group (Telstra Purple)",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-23T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 20,
         "completed_count": 1
       }
     },

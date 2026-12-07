@@ -23,6 +23,11 @@ export default {
         // `surface-container-low` page: M3 tells surfaces apart by tone, not
         // by shadow.
         ...m3.colors,
+        // /merged (the Australia Merged deck) was built before this theme
+        // landed, on the same roles namespaced `m3-*`. Kept as an alias of the
+        // generated scheme so the deck needs no rewrite; new code uses the
+        // unprefixed roles.
+        m3: m3.colors,
         'primary-light': '#4a6d5e',
         'primary-dark': '#223a30',
         accent: '#10b981',
@@ -116,6 +121,13 @@ export default {
         '2xl': '1.5rem',
         '3xl': '2rem',
         '4xl': '2.5rem',
+        // /merged's namespaced copy of the app's AppShapes, from before the
+        // site's own scale was rounded. Kept so the deck needs no rewrite.
+        'm3-xs': '0.5rem',
+        'm3-sm': '0.75rem',
+        'm3-md': '1.25rem',
+        'm3-lg': '1.5rem',
+        'm3-xl': '2rem',
       },
       // M3 motion: the emphasized curve for things that move or fade, and an
       // expressive spring (a little overshoot) for things that grow, press or
@@ -125,6 +137,9 @@ export default {
         DEFAULT: 'cubic-bezier(0.2, 0, 0, 1)',
         'emphasized': 'cubic-bezier(0.2, 0, 0, 1)',
         'spring': 'cubic-bezier(0.34, 1.45, 0.64, 1)',
+        // /merged's names for the same two curves.
+        'm3-emphasized': 'cubic-bezier(0.2, 0, 0, 1)',
+        'm3-spring': 'cubic-bezier(0.34, 1.45, 0.64, 1)',
       },
       backdropBlur: {
         'xs': '2px',
@@ -135,8 +150,60 @@ export default {
         'slide-up': 'slideUp 0.35s cubic-bezier(0.34, 1.45, 0.64, 1)',
         'pop-in': 'popIn 0.4s cubic-bezier(0.34, 1.45, 0.64, 1)',
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+        // /merged: a card's contents springing in as it lands.
+        'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',
+        'm3-pop': 'm3Pop 0.38s cubic-bezier(0.34, 1.45, 0.64, 1) both',
+        'm3-nudge-up': 'm3NudgeUp 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
+        'm3-nudge-down': 'm3NudgeDown 1.9s cubic-bezier(0.2, 0, 0, 1) infinite',
+        // The Australia Merged banner's confetti, bobbing. Each piece sets its
+        // own duration and delay so they never move in step.
+        'm3-drift': 'm3Drift 9s ease-in-out infinite',
+        // /merged: a right answer's confetti, a wrong answer's shake, the
+        // score chip's bump and an outcome watermark's slow turn.
+        'm3-burst': 'm3Burst 0.9s cubic-bezier(0.2, 0, 0, 1) both',
+        'm3-wobble': 'm3Wobble 0.5s cubic-bezier(0.2, 0, 0, 1) both',
+        'm3-bump': 'm3Bump 0.45s cubic-bezier(0.34, 1.45, 0.64, 1) both',
+        'm3-turn': 'm3Turn 80s linear infinite',
       },
       keyframes: {
+        m3Burst: {
+          '0%': { opacity: '0', transform: 'translate(0, 0) scale(0.3) rotate(0deg)' },
+          '15%': { opacity: '1' },
+          '70%': { opacity: '1' },
+          '100%': { opacity: '0', transform: 'translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot))' },
+        },
+        m3Wobble: {
+          '0%, 100%': { transform: 'rotate(0)' },
+          '20%': { transform: 'rotate(-14deg)' },
+          '40%': { transform: 'rotate(11deg)' },
+          '60%': { transform: 'rotate(-7deg)' },
+          '80%': { transform: 'rotate(4deg)' },
+        },
+        m3Bump: {
+          '0%': { transform: 'scale(1)' },
+          '40%': { transform: 'scale(1.22)' },
+          '100%': { transform: 'scale(1)' },
+        },
+        m3Turn: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
+        m3Drift: {
+          '0%, 100%': { transform: 'translate(0, 0)' },
+          '33%': { transform: 'translate(-4px, -7px)' },
+          '66%': { transform: 'translate(3px, 4px)' },
+        },
+        // The deck's start hint: a drift and back, not a bounce, so it reads
+        // as direction rather than as an alert. Up for a swipe on touch, down
+        // for a scroll or the down-arrow key on a desktop.
+        m3NudgeUp: {
+          '0%, 55%, 100%': { transform: 'translateY(0)' },
+          '28%': { transform: 'translateY(-7px)' },
+        },
+        m3NudgeDown: {
+          '0%, 55%, 100%': { transform: 'translateY(0)' },
+          '28%': { transform: 'translateY(7px)' },
+        },
         gradient: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
@@ -156,6 +223,14 @@ export default {
         pulseSoft: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.5' },
+        },
+        m3Rise: {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'none' },
+        },
+        m3Pop: {
+          '0%': { opacity: '0', transform: 'scale(0.5)' },
+          '100%': { opacity: '1', transform: 'none' },
         },
       },
     },

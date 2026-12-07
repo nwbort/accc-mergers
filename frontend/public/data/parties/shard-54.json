@@ -230,6 +230,58 @@
         "completed_count": 1
       }
     },
+    "covetrus": {
+      "id": "covetrus",
+      "canonical_name": "Covetrus",
+      "members": [
+        {
+          "name": "CVET Topco GP, LLC.",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "CVET Topco, L.P.",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Covetrus, Inc.",
+          "identifier": "EIN  831448706",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-55037",
+            "merger_name": "Covetrus \u2014 MWI",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-09-14T12:00:00Z",
+            "determination_date": "2026-10-08T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      },
+      "waiver_duration": null
+    },
     "josdale-pty-ltd": {
       "id": "josdale-pty-ltd",
       "canonical_name": "Josdale Pty Ltd",

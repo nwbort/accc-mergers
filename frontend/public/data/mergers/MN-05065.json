@@ -1,0 +1,172 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/tilt-renewables-%E2%80%93-lotus-creek-wind-farm",
+  "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+  "status": "Under assessment",
+  "merger_id": "MN-05065",
+  "effective_notification_datetime": "2026-11-30T12:00:00Z",
+  "original_notification_datetime": "2026-11-30T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-01-29T12:00:00Z",
+  "consultation_response_due_date": "2026-12-08T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "PISA OBLIGOR CO 1 PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "42 648 537 017",
+      "party_page": {
+        "id": "tilt-renewables",
+        "name": "Tilt Renewables",
+        "curated": true
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "LOTUS CREEK WIND FARM PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "51 633 724 571",
+      "party_page": {
+        "id": "lotus-creek-wind-farm-pty-ltd",
+        "name": "Lotus Creek Wind Farm Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "QUEENSLAND WIND 2 HOLDINGS PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "31 661 087 976",
+      "party_page": {
+        "id": "cs-energy",
+        "name": "CS Energy",
+        "curated": true
+      }
+    },
+    {
+      "name": "C S ENERGY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "54 078 848 745",
+      "party_page": {
+        "id": "cs-energy",
+        "name": "CS Energy",
+        "curated": true
+      }
+    },
+    {
+      "name": "PARF COMPANY 2 PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "59 613 789 772",
+      "party_page": {
+        "id": "tilt-renewables",
+        "name": "Tilt Renewables",
+        "curated": true
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "2611",
+      "name": "Fossil Fuel Electricity Generation"
+    },
+    {
+      "code": "2619",
+      "name": "Other Electricity Generation"
+    }
+  ],
+  "merger_description": "PARF Company 1 Pty Ltd (ABN 40 613 789 692) as trustee for Property Hold Trust 1, and PARF Company 2 Pty Ltd (ABN 59 613 789 772) as trustee for Hold Trust, and their respective subsidiaries (together, **Tilt Renewables**) comprise a renewable energy business in Australia.\n\nTilt Renewables operates a number of wind, solar and Battery Energy Storage System assets across Australia, including the Coopers Gap Wind Farm in Queensland.\n\nTilt Renewables is owned:\n\n* 56.5% by entities ultimately owned by QIC Limited (**QIC**) on behalf of certain of QIC's managed or advised funds and clients;\n* 43.4% by Future Fund Investment Company No. 5 Pty Ltd (ACN 134 338 926), a wholly owned subsidiary of the Future Fund Board of Guardians; and\n* 0.1% by AGL Energy Limited.\n\nLotus Creek Wind Farm Pty Ltd (**Lotus Creek Wind Farm**) owns and is constructing the Lotus Creek Wind Farm near St Lawrence, Queensland, which is expected to start operating in 2027, with a nameplate capacity of 285.2 MW.\n\nTilt Renewables, via its subsidiary Pisa Obligor 1 Pty Ltd, proposes to acquire 100% of the issued shares in Lotus Creek Wind Farm from Queensland Wind 2 Holdings Pty Ltd, a subsidiary of CS Energy Limited (**CS Energy**) (the **Acquisition**).\n\nCS Energy is a Queensland-based Government owned energy company. CS Energy\u2019s core business is generating and selling electricity in the National Electricity Market.",
+  "events": [
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Tilt%20Renewables%20-%20Lotus%20Creek%20Wind%20Farm%20-%20questionnaire.docx",
+      "url_gh": "/mergers/MN-05065/Tilt Renewables - Lotus Creek Wind Farm - questionnaire.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-11-30T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-70021",
+      "merger_name": "Aula Energy \u2013 Additional interest in the Boulder Creek Wind Farm",
+      "acquirers": [
+        "BCWF 2 Holdings Pty Ltd",
+        "AULA ENERGY HOLDINGS PTY LIMITED"
+      ],
+      "targets": [
+        "C S ENERGY LIMITED",
+        "BCWF 2 PTY LIMITED"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-35027",
+      "merger_name": "GPS Energy \u2013 Ryowa's interest in Gladstone Power Station Joint Venture",
+      "acquirers": [
+        "GPS ENERGY PTY LIMITED"
+      ],
+      "targets": [
+        "RYOWA II GPS PTY. LIMITED"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-40053",
+      "merger_name": "Emera \u2013 ATCO and Canadian Utilities",
+      "acquirers": [
+        "Emera Incorporated"
+      ],
+      "targets": [
+        "Canadian Utilities Limited",
+        "ATCO Power (Energy) Holdings Ltd."
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
+    "as_of": "2026-11-30",
+    "estimated_at": "2026-12-01",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 14,
+    "min_days": 0,
+    "max_days": 35,
+    "id_issued_estimated": "2026-11-16",
+    "id_issued_before": "2026-11-30",
+    "id_issued_after": "2026-10-26",
+    "min_days_witness": "MN-05066",
+    "max_days_witness": "WA-05064",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-11-16",
+    "confidence": "medium"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

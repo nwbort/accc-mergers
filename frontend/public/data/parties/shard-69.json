@@ -350,48 +350,6 @@
       },
       "waiver_duration": null
     },
-    "o-g-oil-gas-oceania-pte-ltd": {
-      "id": "o-g-oil-gas-oceania-pte-ltd",
-      "canonical_name": "O.G. Oil & Gas (Oceania) Pte Ltd",
-      "members": [
-        {
-          "name": "O.G. Oil & Gas (Oceania) Pte Ltd",
-          "identifier": "UEN: 201920452R",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-01121",
-            "merger_name": "Amplitude / OG Energy - Artisan Gas Field",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-02T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 21.0,
-        "median_days": 21,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
     "ta-investors-2024-l-p": {
       "id": "ta-investors-2024-l-p",
       "canonical_name": "TA Investors 2024, L.P",
@@ -431,6 +389,48 @@
         "median_days": 25,
         "average_business_days": 18.0,
         "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
+    "the-trustee-for-parkview-leasehold-unit-trust": {
+      "id": "the-trustee-for-parkview-leasehold-unit-trust",
+      "canonical_name": "The Trustee for PARKVIEW LEASEHOLD UNIT TRUST",
+      "members": [
+        {
+          "name": "The Trustee for PARKVIEW LEASEHOLD UNIT TRUST",
+          "identifier": "17 245 206 935",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20063",
+            "merger_name": "Australian Venue Co - Assets of Grand Terminus Hotel, Bairnsdale VIC",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 14.0,
+        "median_days": 14,
+        "average_business_days": 10.0,
+        "median_business_days": 10,
         "completed_count": 1
       }
     },

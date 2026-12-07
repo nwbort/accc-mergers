@@ -286,6 +286,48 @@
       },
       "waiver_duration": null
     },
+    "glr-australia-pty-ltd": {
+      "id": "glr-australia-pty-ltd",
+      "canonical_name": "Glr Australia Pty Ltd",
+      "members": [
+        {
+          "name": "GLR AUSTRALIA PTY LTD",
+          "identifier": "60 653 130 575",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-45042",
+            "merger_name": "Titan Mining \u2013 Global Lithium Resources",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-05T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
+    },
     "peter-terry-nominees-pty-limited": {
       "id": "peter-terry-nominees-pty-limited",
       "canonical_name": "Peter Terry Nominees Pty Limited",
@@ -325,48 +367,6 @@
         "median_days": 15,
         "average_business_days": 10.0,
         "median_business_days": 10,
-        "completed_count": 1
-      }
-    },
-    "qic-investments-no-5-pty-ltd-as-trustee-for-mondrian-hold-trust": {
-      "id": "qic-investments-no-5-pty-ltd-as-trustee-for-mondrian-hold-trust",
-      "canonical_name": "QIC Investments No.5 Pty Ltd as trustee for Mondrian Hold Trust",
-      "members": [
-        {
-          "name": "QIC Investments No.5 Pty Ltd as trustee for Mondrian Hold Trust",
-          "identifier": "66 682 890 035",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-80034",
-            "merger_name": "Australian Retirement Trust \u2013 Westfield Mt Gravatt",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-07-28T12:00:00Z",
-            "determination_date": "2026-08-25T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
         "completed_count": 1
       }
     },

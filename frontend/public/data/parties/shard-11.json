@@ -170,48 +170,6 @@
         "completed_count": 1
       }
     },
-    "covetrus-inc": {
-      "id": "covetrus-inc",
-      "canonical_name": "Covetrus, Inc.",
-      "members": [
-        {
-          "name": "Covetrus, Inc.",
-          "identifier": "EIN  831448706",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-55037",
-            "merger_name": "Covetrus \u2014 MWI",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-08T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
     "ebos-group-limited": {
       "id": "ebos-group-limited",
       "canonical_name": "EBOS Group Limited",
@@ -760,6 +718,53 @@
         "median_days": 22,
         "average_business_days": 14.0,
         "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
+    "tuhu": {
+      "id": "tuhu",
+      "canonical_name": "Tuhu",
+      "members": [
+        {
+          "name": "TUHU Car (Hong Kong) Limited",
+          "identifier": "Company No. 71006223",
+          "identifier_type": null
+        },
+        {
+          "name": "TUHU Car Inc.",
+          "identifier": "Company No. 353269",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-60049",
+            "merger_name": "Tuhu \u2013 Conti Trade Australia",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-29T12:00:00Z",
+            "determination_date": "2026-10-23T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
         "completed_count": 1
       }
     }

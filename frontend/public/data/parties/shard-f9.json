@@ -44,48 +44,6 @@
       },
       "waiver_duration": null
     },
-    "alcoa-of-australia-limited": {
-      "id": "alcoa-of-australia-limited",
-      "canonical_name": "Alcoa Of Australia Limited",
-      "members": [
-        {
-          "name": "ALCOA OF AUSTRALIA LIMITED",
-          "identifier": "93 004 879 298",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-75022",
-            "merger_name": "United States\u2013Australia Gallium",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-05-14T12:00:00Z",
-            "determination_date": "2026-05-21T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 7.0,
-        "median_days": 7,
-        "average_business_days": 5.0,
-        "median_business_days": 5,
-        "completed_count": 1
-      }
-    },
     "bcwf-2-pty-limited": {
       "id": "bcwf-2-pty-limited",
       "canonical_name": "Bcwf 2 Pty Limited",
@@ -174,6 +132,53 @@
         "median_business_days": 8,
         "completed_count": 1
       }
+    },
+    "channel-capital": {
+      "id": "channel-capital",
+      "canonical_name": "Channel Capital",
+      "members": [
+        {
+          "name": "CHANNEL CAPITAL PTY LTD",
+          "identifier": "11 162 591 568",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "CHANNEL GROUP HOLDINGS PTY LTD",
+          "identifier": "699 691 622",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-65033",
+            "merger_name": "Challenger - Channel Capital and Fidante",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-09-11T12:00:00Z",
+            "determination_date": "2026-10-02T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      },
+      "waiver_duration": null
     },
     "conduent-business-services-llc": {
       "id": "conduent-business-services-llc",
@@ -564,48 +569,6 @@
         "median_days": 25,
         "average_business_days": 16.0,
         "median_business_days": 16,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
-    "south32-aluminium-holdings-pty-ltd": {
-      "id": "south32-aluminium-holdings-pty-ltd",
-      "canonical_name": "South32 Aluminium (Holdings) Pty Ltd",
-      "members": [
-        {
-          "name": "SOUTH32 ALUMINIUM (HOLDINGS) PTY LTD",
-          "identifier": "58 169 411 974",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "MN-25047",
-            "merger_name": "Alcoa \u2013 South32 aluminium assets",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-10T12:00:00Z",
-            "determination_date": "2026-11-05T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 56.0,
-        "median_days": 56,
-        "average_business_days": 39.0,
-        "median_business_days": 39,
         "completed_count": 1
       },
       "waiver_duration": null

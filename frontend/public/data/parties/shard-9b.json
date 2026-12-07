@@ -16,15 +16,15 @@
         "acquirer": [
           {
             "merger_id": "MN-25056",
-            "merger_name": "Amwins / Dragoneer / KKR Consortium \u2013 Steadfast",
+            "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
-            "notification_date": "2026-11-10T12:00:00Z",
-            "determination_date": null
+            "notification_date": "2026-11-12T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
           }
         ],
         "target": [],
@@ -34,8 +34,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "golden-goose-group-s-p-a": {
@@ -77,48 +83,6 @@
         "median_days": 17,
         "average_business_days": 13.0,
         "median_business_days": 13,
-        "completed_count": 1
-      }
-    },
-    "imaging-associates-radiology-pty-ltd": {
-      "id": "imaging-associates-radiology-pty-ltd",
-      "canonical_name": "Imaging Associates Radiology Pty Ltd",
-      "members": [
-        {
-          "name": "IMAGING ASSOCIATES RADIOLOGY PTY LTD",
-          "identifier": "23 653 118 211",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-80046",
-            "merger_name": "Imaging Associates Radiology - Sunraysia Radiology in Mildura, VIC",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-23T12:00:00Z",
-            "determination_date": "2026-10-21T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
         "completed_count": 1
       }
     },
@@ -331,6 +295,68 @@
         "median_business_days": 18,
         "completed_count": 1
       }
+    },
+    "south32": {
+      "id": "south32",
+      "canonical_name": "South32",
+      "members": [
+        {
+          "name": "SOUTH32 (BMSA) PTY LTD",
+          "identifier": "44 125 530 949",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SOUTH32 ALUMINIUM (HOLDINGS) PTY LTD",
+          "identifier": "58 169 411 974",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SOUTH32 AUSTRALIA INVESTMENT 3 PTY LTD",
+          "identifier": "31 088 336 976",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SOUTH32 LIMITED",
+          "identifier": "84 093 732 597",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "South32 SA Holdings (Pty) Ltd",
+          "identifier": "Registration number 1896/001358/07",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-25047",
+            "merger_name": "Alcoa \u2013 South32 aluminium assets",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-09-10T12:00:00Z",
+            "determination_date": "2026-11-05T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 56.0,
+        "median_days": 56,
+        "average_business_days": 39.0,
+        "median_business_days": 39,
+        "completed_count": 1
+      },
+      "waiver_duration": null
     },
     "the-trustee-for-17-bw-road-unit-trust": {
       "id": "the-trustee-for-17-bw-road-unit-trust",

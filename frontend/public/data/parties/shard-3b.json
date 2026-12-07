@@ -2,6 +2,42 @@
   "shard": 59,
   "shard_count": 256,
   "parties": {
+    "137-thompson-ave-cowes-pty-ltd": {
+      "id": "137-thompson-ave-cowes-pty-ltd",
+      "canonical_name": "137 Thompson Ave Cowes Pty Ltd",
+      "members": [
+        {
+          "name": "137 THOMPSON AVE COWES PTY LTD",
+          "identifier": "90 652 140 442",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-85069",
+            "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "a-t-b-morton-pty-limited": {
       "id": "a-t-b-morton-pty-limited",
       "canonical_name": "A.T.B. Morton Pty Limited",
@@ -314,13 +350,13 @@
             "merger_id": "MN-60059",
             "merger_name": "Merchant Wealth Partners - minority investment in Ironbark Financial Group",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-02T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-24T12:00:00Z"
           }
         ]
       },
@@ -328,51 +364,15 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
-    "guardian-community-early-learning-centres-pty-ltd": {
-      "id": "guardian-community-early-learning-centres-pty-ltd",
-      "canonical_name": "Guardian Community Early Learning Centres Pty Ltd",
-      "members": [
-        {
-          "name": "GUARDIAN COMMUNITY EARLY LEARNING CENTRES PTY LTD",
-          "identifier": "83 116 020 887",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-01125",
-            "merger_name": "Guardian Childcare & Education \u2013 Mini Masterminds Macquarie Park, NSW",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-18T12:00:00Z",
-            "determination_date": "2026-10-16T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
       "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
+      "phase_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
         "completed_count": 1
-      }
+      },
+      "waiver_duration": null
     },
     "hwasung-cosmetics-co-ltd": {
       "id": "hwasung-cosmetics-co-ltd",
@@ -474,13 +474,13 @@
             "merger_id": "MN-75065",
             "merger_name": "Monadelphous - Tyden Power",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-23T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-17T12:00:00Z"
           },
           {
             "merger_id": "WA-15037",
@@ -502,8 +502,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      },
       "waiver_duration": {
         "average_days": 24.0,
         "median_days": 24,
@@ -709,13 +715,13 @@
             "merger_id": "MN-01072",
             "merger_name": "Saipem S.p.A - Subsea7 S.A.",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 2",
             "notification_date": "2026-04-27T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-12-01T12:00:00Z"
           }
         ],
         "other": []
@@ -724,7 +730,7 @@
       "phase_1_count": 0,
       "phase_2_count": 1,
       "waiver_count": 0,
-      "active_count": 1,
+      "active_count": 0,
       "phase_duration": {
         "average_days": 66.0,
         "median_days": 66,
@@ -774,77 +780,6 @@
         "average_business_days": 23.0,
         "median_business_days": 23,
         "completed_count": 1
-      }
-    },
-    "waymark-hotel-group-pty-ltd": {
-      "id": "waymark-hotel-group-pty-ltd",
-      "canonical_name": "Waymark Hotel Group Pty Ltd",
-      "members": [
-        {
-          "name": "Waymark Hotel Group Pty Limited",
-          "identifier": "92 621 426 999",
-          "identifier_type": "ABN"
-        },
-        {
-          "name": "Waymark Hotel Group Pty Ltd",
-          "identifier": "92 621 426 999",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-90038",
-            "merger_name": "Waymark Hotels Group \u2013 The Queensland Hotel, Goondiwindi, QLD",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-09-30T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-40040",
-            "merger_name": "Waymark Hotels Group \u2013 Criterion Hotel Motel, Rockhampton, QLD",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-08-19T12:00:00Z",
-            "determination_date": "2026-09-03T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-15035",
-            "merger_name": "Waymark Hotels Group \u2013 Howard Springs Tavern, Howard Springs, NT",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-07-27T12:00:00Z",
-            "determination_date": "2026-08-18T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 3,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 3,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 17.666666666666668,
-        "median_days": 16,
-        "average_business_days": 13.0,
-        "median_business_days": 12,
-        "completed_count": 3
       }
     }
   }

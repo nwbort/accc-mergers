@@ -5,9 +5,11 @@ import ReactMarkdown from 'react-markdown';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import ExternalLinkIcon from '../components/ExternalLinkIcon';
+import PromoStack from '../components/PromoStack';
 import SEO from '../components/SEO';
+import { DIGEST_PROMOS } from '../constants/promo';
 import { API_ENDPOINTS, SUBSCRIBE_ENDPOINT } from '../config';
-import { formatDate } from '../utils/dates';
+import { formatDate, formatDigestRange } from '../utils/dates';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTurnstile } from '../hooks/useTurnstile';
 import {
@@ -18,6 +20,7 @@ import {
 import { CARD, SECTION_HEADING } from '../utils/classNames';
 import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL } from '../constants/appeal';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
+import { digestFetch } from '../utils/pageData';
 import MaterialShape from '../components/MaterialShape';
 
 // Each section's own Material shape, on its count card and its heading, as
@@ -329,9 +332,8 @@ function DigestSignup() {
 }
 
 function Digest() {
-  const { data: digest, loading, error } = useFetchData(API_ENDPOINTS.digest, {
-    cacheKey: 'digest',
-  });
+  const [digestKey, digestUrl] = digestFetch();
+  const { data: digest, loading, error } = useFetchData(digestUrl, { cacheKey: digestKey });
   const { hash } = useLocation();
 
   // Section anchors (e.g. /digest#mergers-referred, linked from the weekly
@@ -347,27 +349,6 @@ function Digest() {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [digest, hash]);
-
-  const formatDateRange = (startDate, endDate) => {
-    if (!startDate || !endDate) return '';
-
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-
-    const startDay = start.getDate();
-    const endDay = end.getDate();
-    const startMonth = start.toLocaleDateString('en-AU', { month: 'long' });
-    const endMonth = end.toLocaleDateString('en-AU', { month: 'long' });
-    const year = end.getFullYear();
-
-    if (start.getTime() === end.getTime()) {
-      return `${startDay} ${startMonth} ${year}`;
-    } else if (startMonth === endMonth) {
-      return `${startDay}-${endDay} ${startMonth} ${year}`;
-    } else {
-      return `${startDay} ${startMonth} to ${endDay} ${endMonth} ${year}`;
-    }
-  };
 
   const getFirstParagraph = (description) => {
     if (!description) return '';
@@ -407,7 +388,7 @@ function Digest() {
   if (error) return <ErrorMessage error={error} />;
   if (!digest) return null;
 
-  const dateRange = formatDateRange(digest.period_start, digest.period_end);
+  const dateRange = formatDigestRange(digest.period_start, digest.period_end);
 
   const newMergers = digest.new_deals_notified || [];
   const clearedMergers = digest.deals_cleared || [];
@@ -443,6 +424,8 @@ function Digest() {
         title={PAGE_META.title}
         description={PAGE_META.description}
         url="/digest"
+        image={PAGE_META.image}
+        imageAlt={PAGE_META.imageAlt}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
@@ -457,6 +440,9 @@ function Digest() {
 
         {/* Email signup */}
         <DigestSignup />
+
+        {/* Seasonal banners, the dashboard's (constants/promo.js) */}
+        <PromoStack promos={DIGEST_PROMOS} />
 
         {/* Summary Cards */}
         {summaryCards.length > 0 && (

@@ -23,7 +23,6 @@ import { useFetchData } from '../hooks/useFetchData';
 import { formatDateMedium, formatDateLong } from '../utils/dates';
 import { sortEventsNewestFirst } from '../utils/eventOrder';
 import { eventAnchorId, ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor';
-import { API_ENDPOINTS } from '../config';
 import { PROSE_MARKDOWN, CARD, CARD_TITLE, SECTION_HEADING } from '../utils/classNames';
 import { slugify, mergerPath, industryPath, partyPath } from '../utils/slug';
 import { mergerMeta } from '../utils/pageMeta';
@@ -38,16 +37,27 @@ import {
   getAppealFadeStyle,
   getOutcomeHeaderStyle,
 } from '../constants/outcomeHeader';
+import { mergerDetailFetch } from '../utils/pageData';
 
 // Display text for each related-merger relationship. Keys match the
 // `relationship` values produced by the data pipeline (see
-// scripts/generate/static_data/loaders.py).
+// scripts/generate/static_data/loaders.py). A pair can override its side's
+// text with a hand-written `label` (from_label / to_label in
+// data/processed/related_mergers.json), which wins over these.
 const RELATED_MERGER_LABELS = {
   refiled_as: 'Waiver declined – subsequently notified',
   refiled_from: 'Originally filed as a waiver application',
   suspended_refiled_as: 'Assessment suspended – subsequently refiled',
   suspended_refiled_from: 'Refiled after an earlier assessment was suspended',
+  resubmitted_as: 'Subsequently resubmitted as a separate matter',
+  resubmitted_from: 'Resubmission of an earlier application',
 };
+
+function relatedMergerLabel(related) {
+  return related.label
+    || RELATED_MERGER_LABELS[related.relationship]
+    || RELATED_MERGER_LABELS.refiled_from;
+}
 
 // The document an appeal card links to: the application that started the
 // tribunal matter, rather than the matter page itself. Tribunal document lists
@@ -64,20 +74,28 @@ function appealDocumentUrl(appeal) {
 }
 
 // Tribunal appeal and Federal Court documents tend to arrive in a burst and
-// clutter the timeline. When more than two land back-to-back (most recent
-// first, since sortedEvents is date-descending), keep only the newest one
-// visible and collapse the rest behind a toggle. Both forums' documents count
+// clutter the timeline, as do documents released together under FOI. When more
+// than two of one kind land back-to-back (most recent first, since
+// sortedEvents is date-descending), keep only the newest one visible and
+// collapse the rest behind a toggle. Both review forums' documents count
 // towards one run, since they interleave by date when a decision is before
-// both at once. appealRunLength maps the run's start index to its size;
-// appealRunStart maps every other member of that run back to the start index
-// so it can be hidden until expanded.
+// both at once; an FOI release is a run of its own. appealRunLength maps the
+// run's start index to its size; appealRunStart maps every other member of
+// that run back to the start index so it can be hidden until expanded.
+const collapsibleGroup = (event) => {
+  if (event.is_appeal) return 'review';
+  if (event.is_foi) return `foi:${event.foi_reference ?? ''}`;
+  return null;
+};
+
 function findAppealRuns(sortedEvents) {
   const appealRunLength = new Map();
   const appealRunStart = new Map();
   for (let i = 0; i < sortedEvents.length; i++) {
-    if (!sortedEvents[i].is_appeal) continue;
+    const group = collapsibleGroup(sortedEvents[i]);
+    if (!group) continue;
     let j = i;
-    while (j < sortedEvents.length && sortedEvents[j].is_appeal) j++;
+    while (j < sortedEvents.length && collapsibleGroup(sortedEvents[j]) === group) j++;
     if (j - i > 2) {
       appealRunLength.set(i, j - i);
       for (let k = i + 1; k < j; k++) appealRunStart.set(k, i);
@@ -88,8 +106,9 @@ function findAppealRuns(sortedEvents) {
 }
 
 // What a collapsed run's toggle calls the documents it hides, by where they
-// were filed.
+// came from.
 function reviewDocumentsLabel(events) {
+  if (events.some((e) => e.is_foi)) return 'FOI documents';
   const federalCourt = events.some((e) => e.review_forum === REVIEW_FORUM_FEDERAL_COURT);
   const tribunal = events.some((e) => e.review_forum !== REVIEW_FORUM_FEDERAL_COURT);
   if (federalCourt && tribunal) return 'Tribunal and Federal Court documents';
@@ -107,10 +126,8 @@ function MergerDetail() {
   // so a lowercase/mixed-case URL would otherwise 404. Fetch by the
   // normalised ID and let the effect below fix up the visible URL.
   const normalizedId = id ? id.toUpperCase() : id;
-  const { data: merger, loading, error } = useFetchData(
-    API_ENDPOINTS.mergerDetail(normalizedId),
-    { cacheKey: `merger-${normalizedId}` }
-  );
+  const [mergerKey, mergerUrl] = mergerDetailFetch(id);
+  const { data: merger, loading, error } = useFetchData(mergerUrl, { cacheKey: mergerKey });
   const isNotFound = error === 'HTTP 404';
 
   // Keep the address bar on the canonical `/mergers/{id}/{slug}` form. When the
@@ -615,8 +632,7 @@ function MergerDetail() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-gray-900">
-                {RELATED_MERGER_LABELS[merger.related_merger.relationship]
-                  ?? RELATED_MERGER_LABELS.refiled_from}
+                {relatedMergerLabel(merger.related_merger)}
               </p>
             </div>
           </Link>
@@ -859,6 +875,21 @@ function MergerDetail() {
                                   ? (severalReviews ? event.case_number : null)
                                   : (severalMatters ? event.tribunal_number : null),
                               ].filter(Boolean).join(' · ')}
+                            </p>
+                          )}
+                          {event.is_foi && event.foi_reference && (
+                            <p className="text-xs text-gray-500 mt-0.5">
+                              {event.foi_url ? (
+                                <a
+                                  href={event.foi_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-primary hover:text-primary-dark transition-colors"
+                                >
+                                  ACCC FOI request {event.foi_reference}
+                                </a>
+                              ) : `ACCC FOI request ${event.foi_reference}`}
+                              {event.foi_document_number != null && ` · Document ${event.foi_document_number}`}
                             </p>
                           )}
                           {event.url_gh && (

@@ -44,6 +44,48 @@
         "completed_count": 1
       }
     },
+    "atexon-oy-finland": {
+      "id": "atexon-oy-finland",
+      "canonical_name": "Atexon Oy (Finland)",
+      "members": [
+        {
+          "name": "Atexon Oy (Finland)",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-60067",
+            "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
+    },
     "bottlemart-muswellbrook": {
       "id": "bottlemart-muswellbrook",
       "canonical_name": "Bottlemart Muswellbrook",
@@ -109,13 +151,13 @@
             "merger_id": "MN-60048",
             "merger_name": "Ingenia - Peet - Flagstone JV",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-09T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-13T12:00:00Z"
           }
         ]
       },
@@ -123,8 +165,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 35.0,
+        "median_days": 35,
+        "average_business_days": 25.0,
+        "median_business_days": 25,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "carter-co-quarters-pty-ltd": {
@@ -305,48 +353,6 @@
         "completed_count": 1
       }
     },
-    "hall-contracting-pty-ltd": {
-      "id": "hall-contracting-pty-ltd",
-      "canonical_name": "Hall Contracting Pty. Ltd.",
-      "members": [
-        {
-          "name": "HALL CONTRACTING PTY. LTD.",
-          "identifier": "55 009 786 065",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-65040",
-            "merger_name": "Crescent Capital Partners \u2013 Hall Contracting",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-16T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 32.0,
-        "median_days": 32,
-        "average_business_days": 23.0,
-        "median_business_days": 23,
-        "completed_count": 1
-      }
-    },
     "l-catterton-europe-sas-lcat-europe-a-french-soci-t-par-actions-simplifi-e": {
       "id": "l-catterton-europe-sas-lcat-europe-a-french-soci-t-par-actions-simplifi-e",
       "canonical_name": "L Catterton Europe SAS (LCAT Europe), a French soci\u00e9t\u00e9 par actions simplifi\u00e9e",
@@ -470,6 +476,90 @@
         "median_days": 26,
         "average_business_days": 16.0,
         "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
+    "oak-uk-bidco-limited": {
+      "id": "oak-uk-bidco-limited",
+      "canonical_name": "Oak UK Bidco Limited",
+      "members": [
+        {
+          "name": "Oak UK Bidco Limited",
+          "identifier": "17287251",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-75072",
+            "merger_name": "Wittington Investments & Fairfax Financial \u2013 Boots Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-06T12:00:00Z",
+            "determination_date": "2026-11-23T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 17.0,
+        "median_days": 17,
+        "average_business_days": 11.0,
+        "median_business_days": 11,
+        "completed_count": 1
+      }
+    },
+    "the-trustee-for-blackrock-aware-global-equity-alpha-advantage-fund": {
+      "id": "the-trustee-for-blackrock-aware-global-equity-alpha-advantage-fund",
+      "canonical_name": "The Trustee for BlackRock Aware Global Equity Alpha Advantage Fund",
+      "members": [
+        {
+          "name": "The Trustee for BlackRock Aware Global Equity Alpha Advantage Fund",
+          "identifier": "51 189 956 966",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-75075",
+            "merger_name": "Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 19.0,
+        "median_days": 19,
+        "average_business_days": 13.0,
+        "median_business_days": 13,
         "completed_count": 1
       }
     },

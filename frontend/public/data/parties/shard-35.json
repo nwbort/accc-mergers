@@ -70,13 +70,13 @@
             "merger_id": "MN-55042",
             "merger_name": "AUB \u2013 One Underwriting",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-23T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-13T12:00:00Z"
           },
           {
             "merger_id": "WA-05038",
@@ -103,21 +103,40 @@
             "determination_date": "2026-06-02T12:00:00Z"
           }
         ],
-        "target": [],
+        "target": [
+          {
+            "merger_id": "WA-70051",
+            "merger_name": "Advent Partners \u2013 investment in Procare Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-27T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ],
         "other": []
       },
-      "merger_count": 3,
+      "merger_count": 4,
       "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 1,
-      "phase_duration": null,
+      "waiver_count": 3,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      },
       "waiver_duration": {
-        "average_days": 19.5,
-        "median_days": 19.5,
-        "average_business_days": 13.0,
-        "median_business_days": 13.0,
-        "completed_count": 2
+        "average_days": 21.0,
+        "median_days": 20,
+        "average_business_days": 14.666666666666666,
+        "median_business_days": 14,
+        "completed_count": 3
       }
     },
     "craig-mostyn-farms-pty-ltd": {
@@ -161,48 +180,6 @@
         "completed_count": 1
       },
       "waiver_duration": null
-    },
-    "deepwater-lord-acquisitionco-limited": {
-      "id": "deepwater-lord-acquisitionco-limited",
-      "canonical_name": "Deepwater Lord Acquisitionco Limited",
-      "members": [
-        {
-          "name": "DEEPWATER LORD ACQUISITIONCO LIMITED",
-          "identifier": "Company number  167200",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-90043",
-            "merger_name": "Cerberus \u2013 Mechanical Engineering Business of Goodwin",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-09T12:00:00Z",
-            "determination_date": "2026-10-23T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 14.0,
-        "median_days": 14,
-        "average_business_days": 10.0,
-        "median_business_days": 10,
-        "completed_count": 1
-      }
     },
     "ekahau-oy": {
       "id": "ekahau-oy",
@@ -496,6 +473,42 @@
         "median_business_days": 16,
         "completed_count": 1
       },
+      "waiver_duration": null
+    },
+    "valuations-services-qld-pty-ltd": {
+      "id": "valuations-services-qld-pty-ltd",
+      "canonical_name": "Valuations Services (Qld) Pty Ltd",
+      "members": [
+        {
+          "name": "VALUATIONS SERVICES (QLD) PTY LTD",
+          "identifier": "35 084 750 612",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-40054",
+            "merger_name": "Herron Todd White - Valuation Services (Qld)",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
       "waiver_duration": null
     },
     "yarn-mesh-nz-limited": {

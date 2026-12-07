@@ -1,0 +1,1215 @@
+{
+  "live": true,
+  "year": 2026,
+  "as_at": "2026-12-04",
+  "frozen": true,
+  "complete": false,
+  "coverage": "Figures cover 1 January to 4 December 2026; the year is not over.",
+  "share_text": "{matters} mergers. {refused} refused.\nI got {score} out of {total} on Australia Merged {year}\nhttps://mergers.fyi/merged",
+  "score_lines": {
+    "0": "You got none of them. Don't worry - nobody saw this year coming either ([except us](/digest)).",
+    "1": "You got 1 of 4 right. Study up for next year - [the register is right here](/mergers).",
+    "2": "You got 2 of 4 right. Check out [our analysis](/analysis) to help for next year.",
+    "3": "You got 3 of 4 right. Seriously impressive! But we've always got [room for improvement](/quarterly).",
+    "4": "You got all 4 questions right. You had your [finger on the pulse](/digest) this year."
+  },
+  "quiz_total": 4,
+  "facts": {
+    "volume": {
+      "matters": 933,
+      "notifications": 341,
+      "waivers": 592,
+      "business_days": 227,
+      "per_business_day": 4.1,
+      "quiet_business_days": 4,
+      "busiest_day": "2026-08-14",
+      "busiest_day_count": 13,
+      "by_weekday": [
+        {
+          "day": "Monday",
+          "short": "Mon",
+          "count": 144,
+          "weekend": false
+        },
+        {
+          "day": "Tuesday",
+          "short": "Tue",
+          "count": 197,
+          "weekend": false
+        },
+        {
+          "day": "Wednesday",
+          "short": "Wed",
+          "count": 163,
+          "weekend": false
+        },
+        {
+          "day": "Thursday",
+          "short": "Thu",
+          "count": 185,
+          "weekend": false
+        },
+        {
+          "day": "Friday",
+          "short": "Fri",
+          "count": 224,
+          "weekend": false
+        },
+        {
+          "day": "Saturday",
+          "short": "Sat",
+          "count": 15,
+          "weekend": true
+        },
+        {
+          "day": "Sunday",
+          "short": "Sun",
+          "count": 5,
+          "weekend": true
+        }
+      ],
+      "busiest_weekday": "Friday",
+      "quietest_weekday": "Monday",
+      "weekday_counts": {
+        "Monday": 144,
+        "Tuesday": 197,
+        "Friday": 224,
+        "Thursday": 185,
+        "Wednesday": 163,
+        "Saturday": 15,
+        "Sunday": 5
+      },
+      "weekend_filings": 20,
+      "first_weekend_filing": {
+        "merger_id": "WA-70002",
+        "merger_name": "Ethos (TPG) \u2013 EMIS and certain related assets",
+        "date": "2026-01-03"
+      },
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan",
+          "name": "January",
+          "count": 37,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 2,
+          "label": "Feb",
+          "name": "February",
+          "count": 52,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 3,
+          "label": "Mar",
+          "name": "March",
+          "count": 69,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 4,
+          "label": "Apr",
+          "name": "April",
+          "count": 71,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 5,
+          "label": "May",
+          "name": "May",
+          "count": 100,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 6,
+          "label": "Jun",
+          "name": "June",
+          "count": 97,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 7,
+          "label": "Jul",
+          "name": "July",
+          "count": 116,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 8,
+          "label": "Aug",
+          "name": "August",
+          "count": 107,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 9,
+          "label": "Sep",
+          "name": "September",
+          "count": 86,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 10,
+          "label": "Oct",
+          "name": "October",
+          "count": 116,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 11,
+          "label": "Nov",
+          "name": "November",
+          "count": 74,
+          "estimated": 47,
+          "partial": false
+        },
+        {
+          "month": 12,
+          "label": "Dec",
+          "name": "December",
+          "count": 8,
+          "estimated": 15,
+          "partial": true
+        }
+      ],
+      "busiest_month": {
+        "month": 7,
+        "label": "Jul",
+        "name": "July",
+        "count": 116,
+        "estimated": 0,
+        "partial": false
+      },
+      "opening_month": {
+        "month": 1,
+        "label": "Jan",
+        "name": "January",
+        "count": 37,
+        "estimated": 0,
+        "partial": false
+      }
+    },
+    "durations": {
+      "statutory_phase_1_bd": 30,
+      "notification_median_bd": 18,
+      "notification_fastest_bd": 15,
+      "notification_fastest_count": 62,
+      "waiver_median_bd": 15,
+      "fastest_waiver": {
+        "merger_id": "WA-10054",
+        "merger_name": "Kiwa - CSA Group",
+        "business_days": 1,
+        "determination": "Approved",
+        "ceased": false,
+        "refiled_as": null
+      },
+      "fastest_waiver_filed": "2026-11-23",
+      "fastest_waiver_decided": "2026-11-24",
+      "longest_concluded": [
+        {
+          "merger_id": "MN-01072",
+          "merger_name": "Saipem S.p.A - Subsea7 S.A.",
+          "business_days": 153,
+          "determination": "Approved",
+          "ceased": false,
+          "refiled_as": null
+        },
+        {
+          "merger_id": "MN-01019",
+          "merger_name": "Ampol \u2013 EG Australia",
+          "business_days": 147,
+          "determination": "Approved",
+          "ceased": false,
+          "refiled_as": null
+        },
+        {
+          "merger_id": "MN-01068",
+          "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+          "business_days": 133,
+          "determination": "Not approved",
+          "ceased": false,
+          "refiled_as": null
+        },
+        {
+          "merger_id": "MN-30003",
+          "merger_name": "MicroStar Logistics - Konvoy",
+          "business_days": 114,
+          "determination": "Not approved",
+          "ceased": false,
+          "refiled_as": null
+        }
+      ],
+      "longest_cleared_phase_1": {
+        "merger_id": "MN-90008",
+        "merger_name": "Black Rhino - Club Hotel Motel Roma",
+        "business_days": 56,
+        "determination": "Approved",
+        "has_conditions": true
+      }
+    },
+    "outcomes": {
+      "notifications_completed": 308,
+      "notifications_ceased": 5,
+      "clearance_rate_pct": 97.7,
+      "waivers_decided": 592,
+      "waiver_grant_rate_pct": 95.3,
+      "waivers_declined": 28,
+      "refused": [
+        {
+          "merger_id": "MN-01068",
+          "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+          "date": "2026-07-01",
+          "not_over": false
+        },
+        {
+          "merger_id": "MN-30003",
+          "merger_name": "MicroStar Logistics - Konvoy",
+          "date": "2026-08-07",
+          "not_over": false
+        },
+        {
+          "merger_id": "MN-65005",
+          "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "date": "2026-09-23",
+          "not_over": true
+        }
+      ],
+      "refused_after_phase_2": 3,
+      "refused_all_phase_2": true
+    },
+    "phase_2": {
+      "referred": 11,
+      "completed": 8,
+      "ceased_refiled": 1,
+      "ceased_refiled_matter": {
+        "merger_id": "MN-30002",
+        "merger_name": "Peter Warren - Wakeling Automotive"
+      },
+      "current": [
+        {
+          "merger_id": "MN-05013",
+          "merger_name": "Zoetis \u2013 Neogen Genomics Business"
+        },
+        {
+          "merger_id": "MN-20040",
+          "merger_name": "Tabcorp - BetMakers"
+        },
+        {
+          "merger_id": "MN-55024",
+          "merger_name": "PSP Investments - AAA Egg Company"
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome": "Not approved",
+          "count": 3
+        },
+        {
+          "outcome": "Assessment ceased",
+          "count": 3
+        },
+        {
+          "outcome": "Approved with conditions",
+          "count": 1
+        },
+        {
+          "outcome": "Approved",
+          "count": 1
+        }
+      ],
+      "refused": 3,
+      "ceased": 3,
+      "conditional": {
+        "merger_id": "MN-01019",
+        "merger_name": "Ampol \u2013 EG Australia",
+        "outcome": "Approved",
+        "has_conditions": true
+      }
+    },
+    "extensions": {
+      "matters_extended": 28,
+      "share_extended_pct": 8.1,
+      "events": 47,
+      "total_bd": 522,
+      "longest_single_bd": 33,
+      "longest_single_matter": {
+        "merger_id": "MN-75042",
+        "merger_name": "Coles - supermarket site in Angle Vale, SA"
+      },
+      "by_parties": 33,
+      "by_accc": 6,
+      "for_remedy": 8,
+      "base_phase_2_rate_pct": 3.2,
+      "phase_2_rate_given_extension_pct": 35.7,
+      "phase_2_preceded_by_extension": 10,
+      "phase_2_total": 11,
+      "top": [
+        {
+          "merger_id": "MN-05013",
+          "merger_name": "Zoetis \u2013 Neogen Genomics Business",
+          "business_days": 63,
+          "count": 5
+        },
+        {
+          "merger_id": "MN-01072",
+          "merger_name": "Saipem S.p.A - Subsea7 S.A.",
+          "business_days": 48,
+          "count": 3
+        },
+        {
+          "merger_id": "MN-65005",
+          "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "business_days": 35,
+          "count": 2
+        },
+        {
+          "merger_id": "MN-75042",
+          "merger_name": "Coles - supermarket site in Angle Vale, SA",
+          "business_days": 33,
+          "count": 1
+        }
+      ]
+    },
+    "public_benefit": {
+      "applications": 1,
+      "live": [
+        {
+          "merger_id": "MN-65005",
+          "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "short_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "refused_date": "2026-09-23T12:00:00Z",
+          "applied_date": "2026-10-13T12:00:00Z",
+          "response_date": "2026-12-01T12:00:00Z",
+          "deadline": "2027-02-01T12:00:00Z",
+          "determination": null
+        }
+      ],
+      "decided": [],
+      "business_days": 50,
+      "assessment_bd": 20,
+      "response_bd": 35
+    },
+    "questionnaires": {
+      "published": 339,
+      "questions": 1411,
+      "median": 3,
+      "at_median": 238,
+      "most": {
+        "merger_id": "MN-30002",
+        "merger_name": "Peter Warren - Wakeling Automotive",
+        "count": 16
+      },
+      "fewest": {
+        "merger_id": "MN-40009",
+        "merger_name": "Gilead - Arcellx",
+        "count": 2
+      }
+    },
+    "pre_notification": {
+      "estimated": 341,
+      "median_days": 21,
+      "longest": [
+        {
+          "merger_id": "MN-25024",
+          "merger_name": "Steadfast - Axiom Insurance Brokers",
+          "days": 183
+        },
+        {
+          "merger_id": "MN-80005",
+          "merger_name": "Kimberly-Clark Corporation - Kenvue Inc.",
+          "days": 166
+        },
+        {
+          "merger_id": "MN-60027",
+          "merger_name": "Amadeus - Idemia Public Security",
+          "days": 132
+        }
+      ]
+    },
+    "parties": {
+      "total": 3054,
+      "top": [
+        {
+          "id": "australian-venue-co",
+          "name": "Australian Venue Co",
+          "count": 22
+        },
+        {
+          "id": "coles",
+          "name": "Coles Group",
+          "count": 22
+        },
+        {
+          "id": "eqt-fund-management-s-r-l",
+          "name": "EQT Fund Management",
+          "count": 12
+        },
+        {
+          "id": "genesis-capital",
+          "name": "Genesis Capital",
+          "count": 12
+        }
+      ],
+      "leaders": [
+        "australian-venue-co",
+        "coles"
+      ]
+    },
+    "industries": {
+      "top": [
+        {
+          "name": "Financial Asset Investing",
+          "count": 259
+        },
+        {
+          "name": "Other Auxiliary Finance and Investment Services",
+          "count": 119
+        },
+        {
+          "name": "Computer System Design and Related Services",
+          "count": 94
+        },
+        {
+          "name": "Non-Residential Property Operators",
+          "count": 66
+        }
+      ]
+    },
+    "appeals": {
+      "lodged": [
+        {
+          "merger_id": "MN-01068",
+          "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+          "appellant": "Coles",
+          "number": "ACT 1 of 2026",
+          "filed_date": "2026-07-15",
+          "hearing_date": "2026-11-09",
+          "concluded": false
+        },
+        {
+          "merger_id": "MN-65005",
+          "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "appellant": "IAG",
+          "number": "ACT 3 of 2026",
+          "filed_date": "2026-10-01",
+          "hearing_date": "2027-03-30",
+          "concluded": false
+        },
+        {
+          "merger_id": "MN-65005",
+          "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "appellant": "RACWA",
+          "number": "ACT 4 of 2026",
+          "filed_date": "2026-10-05",
+          "hearing_date": "2027-03-30",
+          "concluded": false
+        }
+      ],
+      "decisions": [
+        {
+          "merger_id": "MN-01068",
+          "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+          "short_name": "Coles \u2013 Kalgoorlie",
+          "appellants": [
+            "Coles"
+          ],
+          "numbers": [
+            "ACT 1 of 2026"
+          ]
+        },
+        {
+          "merger_id": "MN-65005",
+          "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "short_name": "Insurance Australia Group \u2013 RAC Insurance",
+          "appellants": [
+            "IAG",
+            "RACWA"
+          ],
+          "numbers": [
+            "ACT 3 of 2026",
+            "ACT 4 of 2026"
+          ]
+        }
+      ],
+      "undecided": 3,
+      "next_hearing": "2027-03-30",
+      "long_war": {
+        "merger_id": "MN-01068",
+        "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+        "short_name": "Coles \u2013 Kalgoorlie",
+        "events": 74,
+        "filed_date": "2025-11-27",
+        "filed_before_regime": true,
+        "phase_2_referral_date": "2026-01-29T12:00:00Z",
+        "refused_date": "2026-07-01T12:00:00Z",
+        "tribunal_number": "ACT 1 of 2026",
+        "tribunal_filed_date": "2026-07-15",
+        "tribunal_documents": 53,
+        "hearing_date": "2026-11-09",
+        "hearing_end_date": "2026-11-19",
+        "court_case_number": "NSD1310/2026",
+        "court_filed_date": "2026-07-17",
+        "court_outcome": "withdrawn",
+        "court_concluded_date": "2026-08-27"
+      }
+    },
+    "refiles": {
+      "refiled": 20,
+      "completed": 18,
+      "cleared": 17,
+      "first": {
+        "waiver_id": "WA-35003",
+        "name": "Salesforce \u2013 Qualified",
+        "waiver_filed_date": "2026-01-08T12:00:00Z",
+        "waiver_declined_date": "2026-01-21T12:00:00Z",
+        "waiver_business_days": 8,
+        "notification_id": "MN-85007",
+        "notification_filed_date": "2026-02-19T12:00:00Z",
+        "notification_determination_date": "2026-03-17T12:00:00Z",
+        "notification_business_days": 17,
+        "notification_determination": "Approved",
+        "gap_business_days": 20
+      }
+    }
+  },
+  "cards": [
+    {
+      "id": "opening",
+      "kind": "opening",
+      "tone": "primary",
+      "eyebrow": "2026 year in review",
+      "heading": "Australia Merged",
+      "lede": "Year one of mandatory merger control. **933 deals** went to the ACCC. Almost all of them were fine.",
+      "body": [
+        "Almost."
+      ],
+      "index": 1
+    },
+    {
+      "id": "scale",
+      "kind": "stat",
+      "tone": "primary-container",
+      "eyebrow": "The scale",
+      "stat": 933,
+      "heading": "matters came to the ACCC in 2026",
+      "figures": [
+        {
+          "value": 341,
+          "label": "notifications"
+        },
+        {
+          "value": 592,
+          "label": "waiver applications"
+        }
+      ],
+      "body": [
+        "That's **4.1** per business day.",
+        "Only **4** of the year's 227 business days passed without a single filing."
+      ],
+      "index": 2
+    },
+    {
+      "id": "months",
+      "kind": "months",
+      "tone": "surface",
+      "eyebrow": "The shape of the year",
+      "heading": "January was a trickle. By July the ACCC was taking 116 matters a month.",
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan",
+          "name": "January",
+          "count": 37,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 2,
+          "label": "Feb",
+          "name": "February",
+          "count": 52,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 3,
+          "label": "Mar",
+          "name": "March",
+          "count": 69,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 4,
+          "label": "Apr",
+          "name": "April",
+          "count": 71,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 5,
+          "label": "May",
+          "name": "May",
+          "count": 100,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 6,
+          "label": "Jun",
+          "name": "June",
+          "count": 97,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 7,
+          "label": "Jul",
+          "name": "July",
+          "count": 116,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 8,
+          "label": "Aug",
+          "name": "August",
+          "count": 107,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 9,
+          "label": "Sep",
+          "name": "September",
+          "count": 86,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 10,
+          "label": "Oct",
+          "name": "October",
+          "count": 116,
+          "estimated": 0,
+          "partial": false
+        },
+        {
+          "month": 11,
+          "label": "Nov",
+          "name": "November",
+          "count": 74,
+          "estimated": 47,
+          "partial": false
+        },
+        {
+          "month": 12,
+          "label": "Dec",
+          "name": "December",
+          "count": 8,
+          "estimated": 15,
+          "partial": true
+        }
+      ],
+      "body": [],
+      "index": 3
+    },
+    {
+      "id": "quiz-weekday",
+      "kind": "quiz",
+      "tone": "tertiary-container",
+      "eyebrow": "Guess \u00b7 1 of 4",
+      "question": "One day in 2026, 13 matters landed at once. What day of the week was it?",
+      "options": [
+        {
+          "key": "Monday",
+          "label": "Monday"
+        },
+        {
+          "key": "Tuesday",
+          "label": "Tuesday"
+        },
+        {
+          "key": "Wednesday",
+          "label": "Wednesday"
+        },
+        {
+          "key": "Thursday",
+          "label": "Thursday"
+        },
+        {
+          "key": "Friday",
+          "label": "Friday"
+        },
+        {
+          "key": "Saturday",
+          "label": "Saturday"
+        },
+        {
+          "key": "Sunday",
+          "label": "Sunday"
+        }
+      ],
+      "answer": "Friday",
+      "answer_fill": "navy",
+      "weekdays": [
+        {
+          "day": "Monday",
+          "short": "Mon",
+          "count": 144,
+          "weekend": false
+        },
+        {
+          "day": "Tuesday",
+          "short": "Tue",
+          "count": 197,
+          "weekend": false
+        },
+        {
+          "day": "Wednesday",
+          "short": "Wed",
+          "count": 163,
+          "weekend": false
+        },
+        {
+          "day": "Thursday",
+          "short": "Thu",
+          "count": 185,
+          "weekend": false
+        },
+        {
+          "day": "Friday",
+          "short": "Fri",
+          "count": 224,
+          "weekend": false
+        },
+        {
+          "day": "Saturday",
+          "short": "Sat",
+          "count": 15,
+          "weekend": true
+        },
+        {
+          "day": "Sunday",
+          "short": "Sun",
+          "count": 5,
+          "weekend": true
+        }
+      ],
+      "body": [
+        "**Friday 14 August.** Fridays took 224 filings across the year. Mondays took 144.",
+        "20 deals were filed on a **weekend**. 2 lonely souls filed on Saturday 3 January."
+      ],
+      "answers": [
+        "Friday"
+      ],
+      "index": 4
+    },
+    {
+      "id": "industries",
+      "kind": "ranking",
+      "tone": "primary-container",
+      "eyebrow": "What Australia actually bought",
+      "heading": "The most-tagged industry of the year was Financial Asset Investing.",
+      "ranking": [
+        {
+          "label": "Financial Asset Investing",
+          "value": 259
+        },
+        {
+          "label": "Other Auxiliary Finance and Investment Services",
+          "value": 119
+        },
+        {
+          "label": "Computer System Design and Related Services",
+          "value": 94
+        },
+        {
+          "label": "Non-Residential Property Operators",
+          "value": 66
+        }
+      ],
+      "ranking_unit": "Industry",
+      "index": 5
+    },
+    {
+      "id": "quiz-parties",
+      "kind": "quiz",
+      "tone": "surface",
+      "eyebrow": "Guess \u00b7 2 of 4",
+      "question": "3,054 different companies appeared on the register in 2026. Who turned up most?",
+      "options": [
+        {
+          "key": "genesis-capital",
+          "label": "Genesis Capital"
+        },
+        {
+          "key": "coles",
+          "label": "Coles Group"
+        },
+        {
+          "key": "australian-venue-co",
+          "label": "Australian Venue Co"
+        },
+        {
+          "key": "eqt-fund-management-s-r-l",
+          "label": "EQT Fund Management"
+        }
+      ],
+      "answer": "australian-venue-co",
+      "answers": [
+        "australian-venue-co",
+        "coles"
+      ],
+      "body": [
+        "**A dead heat: Australian Venue Co and Coles Group, 22 matters each.** Next was EQT Fund Management, with 12."
+      ],
+      "index": 6
+    },
+    {
+      "id": "pre-notification",
+      "kind": "stat",
+      "tone": "secondary-container",
+      "eyebrow": "Before the clock even starts",
+      "stat": 21,
+      "heading": "estimated median days in pre-notification, before day one",
+      "body": [
+        "The longest: **[Steadfast - Axiom Insurance Brokers](/mergers/MN-25024)**, an estimated **183 days** of conversation with the ACCC before the clock even started. [Kimberly-Clark / Kenvue](/mergers/MN-80005) and [Amadeus / Idemia](/mergers/MN-60027) took the next two places."
+      ],
+      "index": 7
+    },
+    {
+      "id": "quiz-questions",
+      "kind": "quiz",
+      "tone": "surface",
+      "eyebrow": "Guess \u00b7 3 of 4",
+      "question": "The ACCC published 339 market questionnaires in 2026, asking 1,411 questions. The median asked 3. How many did the most-questioned deal get?",
+      "options": [
+        {
+          "key": "8",
+          "label": "8"
+        },
+        {
+          "key": "12",
+          "label": "12"
+        },
+        {
+          "key": "16",
+          "label": "16"
+        },
+        {
+          "key": "32",
+          "label": "32"
+        }
+      ],
+      "answer": "16",
+      "body": [
+        "**16**, for [Peter Warren - Wakeling Automotive](/mergers/MN-30002). The shortest, [Gilead - Arcellx](/mergers/MN-40009), got 2.",
+        "238 of the 339 asked exactly 3 questions, drawing on a standard set."
+      ],
+      "coda": "When the ACCC asks a fourth question, pay attention.",
+      "answers": [
+        "16"
+      ],
+      "index": 8
+    },
+    {
+      "id": "speed",
+      "kind": "rail",
+      "tone": "secondary-container",
+      "eyebrow": "Speed",
+      "heading": "The law gives the ACCC 30 business days. It used a median of 18.",
+      "rail": {
+        "used": 18,
+        "total": 30,
+        "statutory": 30,
+        "mark": 18,
+        "mark_label": "Median 18",
+        "start_label": "Day 1",
+        "end_label": "Day 30"
+      },
+      "body": [
+        "Waivers were a little shorter at **15**. The fastest took only **1** - [Kiwa - CSA Group](/mergers/WA-10054) filed on a Monday and had its answer by Tuesday."
+      ],
+      "index": 9
+    },
+    {
+      "id": "verdict",
+      "kind": "stat",
+      "tone": "cleared",
+      "glyph": "Approved",
+      "eyebrow": "The verdict",
+      "stat": 97.7,
+      "stat_suffix": "%",
+      "heading": "of completed notifications ended in clearance at phase 1 or 2",
+      "body": [
+        "**95.3%** of waiver applications were granted. If you filed a merger in Australia in 2026, you were almost certainly fine."
+      ],
+      "coda": "Almost.",
+      "index": 10
+    },
+    {
+      "id": "extensions",
+      "kind": "stat",
+      "tone": "phase-2",
+      "glyph": "Referred to phase 2",
+      "eyebrow": "Extensions",
+      "stat": 522,
+      "heading": "business days of extra time, across 47 extensions",
+      "body": [
+        "**28 matters** had their phase 1 clock extended, 8.1% of the phase 1 reviews of 2026."
+      ],
+      "figures": [
+        {
+          "value": 3.2,
+          "suffix": "%",
+          "label": "phase 2 referral rate"
+        },
+        {
+          "value": 35.7,
+          "suffix": "%",
+          "label": "referred when extended"
+        }
+      ],
+      "coda": "10 of the 11 matters referred to phase 2 in 2026 had been extended in phase 1.",
+      "index": 11
+    },
+    {
+      "id": "extension-cost",
+      "kind": "rail",
+      "tone": "phase-2",
+      "glyph": "Referred to phase 2",
+      "eyebrow": "What an extension costs",
+      "rail": {
+        "used": 56,
+        "total": 56,
+        "statutory": 30,
+        "mark": 30,
+        "mark_label": "Statutory day 30",
+        "start_label": "Day 1",
+        "end_label": "Day 56"
+      },
+      "merger_id": "MN-90008",
+      "heading": "Black Rhino - Club Hotel Motel Roma spent 56 business days in phase 1.",
+      "lede": "It was the longest review of any deal the ACCC cleared at phase 1.",
+      "index": 12
+    },
+    {
+      "id": "phase-2",
+      "kind": "rows",
+      "tone": "surface",
+      "glyph": "Referred to phase 2",
+      "eyebrow": "Phase 2",
+      "stat": 11,
+      "heading": "matters reached phase 2 in 2026. 8 finished.",
+      "rows": [
+        {
+          "glyph": "Not approved",
+          "text": "**3 not approved**"
+        },
+        {
+          "glyph": "Assessment ceased",
+          "text": "**3 assessments ceased**"
+        },
+        {
+          "glyph": "Approved",
+          "text": "**1 approved with conditions**"
+        },
+        {
+          "glyph": "Approved",
+          "text": "**1 approved**"
+        },
+        {
+          "glyph": "Under assessment",
+          "text": "**3 still running**: [Zoetis / Neogen](/mergers/MN-05013), [Tabcorp - BetMakers](/mergers/MN-20040) and [PSP Investments - AAA Egg Company](/mergers/MN-55024)"
+        }
+      ],
+      "body": [
+        "3 of the 8 completed phase 2 reviews ended with the parties walking away."
+      ],
+      "coda": "But 1 came back.",
+      "coda_merger_id": "MN-30002",
+      "index": 13
+    },
+    {
+      "id": "refusals",
+      "kind": "rows",
+      "tone": "refused",
+      "glyph": "Not approved",
+      "eyebrow": "The exceptions",
+      "heading": "3 deals were declined at phase 2.",
+      "rows": [
+        {
+          "glyph": "Not approved",
+          "merger_id": "MN-01068",
+          "text": "**[Coles \u2013 Kalgoorlie](/mergers/MN-01068)**, declined 1 July."
+        },
+        {
+          "glyph": "Not approved",
+          "merger_id": "MN-30003",
+          "text": "**[MicroStar Logistics - Konvoy](/mergers/MN-30003)**, declined 7 August."
+        },
+        {
+          "glyph": "Not approved",
+          "merger_id": "MN-65005",
+          "text": "**[Insurance Australia Group \u2013 RAC Insurance](/mergers/MN-65005)**, declined 23 September (but not over)."
+        }
+      ],
+      "index": 14
+    },
+    {
+      "id": "long-war",
+      "kind": "timeline",
+      "tone": "appeal",
+      "glyph": "Not approved",
+      "eyebrow": "The long war",
+      "merger_id": "MN-01068",
+      "heading": "Coles \u2013 Kalgoorlie was filed before the regime was mandatory, and it continues.",
+      "timeline": [
+        {
+          "date": "2025-11-27",
+          "label": "**Filed** in the voluntary window"
+        },
+        {
+          "date": "2026-01-29T12:00:00Z",
+          "label": "**Referred to phase 2**"
+        },
+        {
+          "date": "2026-07-01T12:00:00Z",
+          "label": "**Refused**"
+        },
+        {
+          "date": "2026-07-15",
+          "label": "**Tribunal review lodged**, ACT 1 of 2026"
+        },
+        {
+          "date": "2026-07-17",
+          "label": "**Federal Court judicial review filed**, NSD1310/2026"
+        },
+        {
+          "date": "2026-08-27",
+          "label": "**Federal Court review withdrawn**"
+        },
+        {
+          "date": "2026-11-09",
+          "end_date": "2026-11-19",
+          "label": "**Tribunal hearing**"
+        }
+      ],
+      "body": [
+        "Tribunal decision forthcoming."
+      ],
+      "index": 15
+    },
+    {
+      "id": "appeals",
+      "kind": "rows",
+      "tone": "appeal",
+      "glyph": "Appeal",
+      "eyebrow": "Appeals",
+      "stat": 3,
+      "heading": "Tribunal reviews were lodged in 2026, over 2 decisions. None has been decided.",
+      "rows": [
+        {
+          "glyph": "Appeal",
+          "merger_id": "MN-01068",
+          "text": "**Coles** [appealed](/mergers/MN-01068) (ACT 1 of 2026)"
+        },
+        {
+          "glyph": "Appeal",
+          "merger_id": "MN-65005",
+          "text": "**IAG and RACWA** both [appealed](/mergers/MN-65005) (ACT 3 and 4 of 2026)"
+        }
+      ],
+      "body": [],
+      "index": 16
+    },
+    {
+      "id": "quiz-longest",
+      "kind": "quiz",
+      "tone": "refused",
+      "eyebrow": "Guess \u00b7 4 of 4",
+      "question": "Which review concluded in 2026 took the longest?",
+      "options": [
+        {
+          "key": "MN-01019",
+          "label": "Ampol \u2013 EG Australia"
+        },
+        {
+          "key": "MN-01072",
+          "label": "Saipem S.p.A - Subsea7 S.A."
+        },
+        {
+          "key": "MN-01068",
+          "label": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA"
+        },
+        {
+          "key": "MN-30003",
+          "label": "MicroStar Logistics - Konvoy"
+        }
+      ],
+      "answer": "MN-01072",
+      "body": [
+        "**[Saipem / Subsea7](/mergers/MN-01072): 153 business days**, notification to determination. That's more than 8 times the length for a typical phase 1.",
+        "Runners-up: [Ampol \u2013 EG Australia](/mergers/MN-01019) at 147, [Coles \u2013 Kalgoorlie](/mergers/MN-01068) at 133 and [MicroStar Logistics - Konvoy](/mergers/MN-30003) at 114."
+      ],
+      "answers": [
+        "MN-01072"
+      ],
+      "index": 17
+    },
+    {
+      "id": "comeback",
+      "kind": "stat",
+      "tone": "cleared",
+      "glyph": "Refiled",
+      "eyebrow": "The comeback kids",
+      "lede": "Getting knocked back isn't the end.",
+      "stat": 20,
+      "heading": "deals were refused a waiver and came back as a full notification",
+      "body": [
+        "Of the 18 that have finished, **17 were cleared at phase 1.**",
+        "**[Salesforce \u2013 Qualified](/mergers/MN-85007)** was the first knocked back, 8 business days after filing, only to come back stronger a few weeks later."
+      ],
+      "index": 18
+    },
+    {
+      "id": "your-year",
+      "kind": "personal",
+      "tone": "primary",
+      "eyebrow": "Your year on mergers.fyi",
+      "heading": "You followed {followed} this year.",
+      "body": [
+        "Keep it up."
+      ],
+      "industries_line": "You followed {industries}: {names}.",
+      "empty_heading": "You didn't follow any matters this year.",
+      "empty_body": "There's always next year - [learn how here](/faq).",
+      "index": 19
+    },
+    {
+      "id": "closing",
+      "kind": "closing",
+      "tone": "primary",
+      "eyebrow": "That was year one",
+      "heading": "933 matters",
+      "lede": "See you in 2027.",
+      "score_label": "Your quiz results:",
+      "share_label": "Share your result",
+      "copy_label": "Copy your result",
+      "index": 20
+    }
+  ]
+}

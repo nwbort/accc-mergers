@@ -296,48 +296,6 @@
       },
       "waiver_duration": null
     },
-    "metronome-bidco-llc": {
-      "id": "metronome-bidco-llc",
-      "canonical_name": "Metronome Bidco, LLC",
-      "members": [
-        {
-          "name": "Metronome Bidco, LLC",
-          "identifier": "10746764",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-85055",
-            "merger_name": "One Equity Partners \u2013 Myriad360",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-22T12:00:00Z",
-            "determination_date": "2026-09-29T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 7.0,
-        "median_days": 7,
-        "average_business_days": 5.0,
-        "median_business_days": 5,
-        "completed_count": 1
-      }
-    },
     "oak-tree-holdings-pty-ltd": {
       "id": "oak-tree-holdings-pty-ltd",
       "canonical_name": "Oak Tree Holdings Pty Ltd",
@@ -464,6 +422,42 @@
         "completed_count": 1
       }
     },
+    "penumbra-neuro-australia-pty-ltd": {
+      "id": "penumbra-neuro-australia-pty-ltd",
+      "canonical_name": "Penumbra Neuro Australia Pty Ltd",
+      "members": [
+        {
+          "name": "PENUMBRA NEURO AUSTRALIA PTY LTD",
+          "identifier": "86 134 658 218",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-15046",
+            "merger_name": "Boston Scientific Corporation - Penumbra",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-03T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "salesforce-inc": {
       "id": "salesforce-inc",
       "canonical_name": "Salesforce, Inc",
@@ -471,6 +465,11 @@
         {
           "name": "Ireland Acquisition Sub Inc.",
           "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Salesforce Holdings",
+          "identifier": "5673469",
           "identifier_type": null
         },
         {
@@ -546,13 +545,26 @@
           }
         ],
         "target": [],
-        "other": []
+        "other": [
+          {
+            "merger_id": "MN-90047",
+            "merger_name": "Salesforce \u2013 Cresta",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-03T12:00:00Z",
+            "determination_date": null
+          }
+        ]
       },
-      "merger_count": 4,
-      "phase_1_count": 3,
+      "merger_count": 5,
+      "phase_1_count": 4,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": {
         "average_days": 24.0,
         "median_days": 24,

@@ -128,48 +128,6 @@
       },
       "waiver_duration": null
     },
-    "ctrl-security-pty-ltd": {
-      "id": "ctrl-security-pty-ltd",
-      "canonical_name": "Ctrl Security Pty Ltd",
-      "members": [
-        {
-          "name": "CTRL SECURITY PTY LTD",
-          "identifier": "72 619 316 380",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-05061",
-            "merger_name": "ctrl:cyber - Razilio",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-20T12:00:00Z",
-            "determination_date": "2026-11-12T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
     "nationwide-news-pty-limited": {
       "id": "nationwide-news-pty-limited",
       "canonical_name": "Nationwide News Pty. Limited",
@@ -253,6 +211,42 @@
         "median_business_days": 18,
         "completed_count": 1
       }
+    },
+    "the-rise-fund-iv-acacia-lp": {
+      "id": "the-rise-fund-iv-acacia-lp",
+      "canonical_name": "The Rise Fund IV Acacia, LP",
+      "members": [
+        {
+          "name": "The Rise Fund IV Acacia, LP",
+          "identifier": "Registration Number: 139253",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-25063",
+            "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-02T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
     },
     "tobias-oliver-kr-mer": {
       "id": "tobias-oliver-kr-mer",

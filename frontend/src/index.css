@@ -16,6 +16,14 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* A prerendered body that is only a summary for crawlers, not the live page,
+   stays out of sight of visitors running JavaScript: the app mounts at once on
+   such a page and draws the real one (main.jsx). The navbar and footer stay.
+   js-app is set by index.html's head script. */
+.js-app main[data-prerendered="summary"] > * {
+  display: none;
+}
+
 html {
   overflow-y: scroll;
 }
@@ -104,6 +112,39 @@ code {
     font-weight: 750;
     letter-spacing: -0.025em;
   }
+}
+
+/* The /merged deck snaps card to card. The scroll container has to be the
+   document — the page sits inside App's `min-h-screen flex flex-col` with the
+   navbar and footer, so a nested scroller would fight that layout — which
+   means the class goes on <html> while the page is mounted and comes off when
+   it unmounts (see pages/Merged.jsx).
+
+   scroll-padding-top clears the fixed navbar. */
+.merged-snap {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 4rem;
+  scroll-behavior: smooth;
+}
+
+/* One card per swipe: `always` means a scroll cannot pass over a card's snap
+   position, so a flick's momentum is spent at the next card however hard it
+   was. Measured on a 390x844 phone: without it a thumb flick carried four
+   cards past the reader; with it, one.
+  
+   Both halves are load-bearing and the pair is easy to break by halves:
+  
+   - `mandatory`, not `proximity`. Chromium ignores scroll-snap-stop entirely
+     under proximity — the property still computes as `always`, and a flick
+     still crosses four cards — so softening the strictness silently throws
+     the stop away with it.
+   - A card taller than the viewport is still readable to its bottom, which is
+     what `proximity` was originally here to protect. It does not need
+     protecting: the spec gives a snap area larger than the snapport every
+     position that covers the snapport, so a revealed quiz card (1137px in an
+     844px viewport) scrolls through freely and only its neighbours snap. */
+.merged-snap [data-card] {
+  scroll-snap-stop: always;
 }
 
 /* Better focus styles. The ring is solid primary rather than a tint of the

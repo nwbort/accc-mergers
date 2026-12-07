@@ -21,6 +21,12 @@
     "MN-01019:phase-2:2026-01-21": {
       "seeded": true
     },
+    "MN-01019:remedy-offer-1:2026-04-07": {
+      "seeded": true
+    },
+    "MN-01019:remedy-offer-2:2026-04-22": {
+      "seeded": true
+    },
     "MN-01031:determined:2025-11-26": {
       "seeded": true
     },
@@ -83,6 +89,10 @@
     },
     "MN-01071:notified:2025-12-22": {
       "seeded": true
+    },
+    "MN-01072:determined:2026-12-01": {
+      "sentAt": "2026-11-30T23:39:28Z",
+      "webhook": true
     },
     "MN-01072:notified:2026-04-27": {
       "seeded": true
@@ -192,15 +202,27 @@
     "MN-01124:notified:2026-09-08": {
       "seeded": true
     },
+    "MN-01126:determined:2026-11-17": {
+      "sentAt": "2026-11-17T05:05:34Z",
+      "webhook": true
+    },
     "MN-01126:notified:2026-10-19": {
       "sentAt": "2026-10-19T02:46:06Z",
       "shareLink": true
+    },
+    "MN-01127:determined:2026-11-17": {
+      "sentAt": "2026-11-17T07:11:40Z",
+      "webhook": true
     },
     "MN-01127:notified:2026-10-15": {
       "seeded": true
     },
     "MN-01133:notified:2026-11-10": {
       "sentAt": "2026-11-11T05:50:48Z",
+      "webhook": true
+    },
+    "MN-01138:notified:2026-12-07": {
+      "sentAt": "2026-12-07T05:44:15Z",
       "webhook": true
     },
     "MN-05004:determined:2026-04-09": {
@@ -225,6 +247,9 @@
       "seeded": true
     },
     "MN-05013:phase-2:2026-07-17": {
+      "seeded": true
+    },
+    "MN-05013:remedy-offer-1:2026-11-02": {
       "seeded": true
     },
     "MN-05014:determined:2026-06-20": {
@@ -307,6 +332,14 @@
     "MN-05054:notified:2026-10-07": {
       "seeded": true
     },
+    "MN-05065:notified:2026-11-30": {
+      "sentAt": "2026-12-01T05:39:42Z",
+      "webhook": true
+    },
+    "MN-05066:notified:2026-12-01": {
+      "sentAt": "2026-12-02T05:43:35Z",
+      "webhook": true
+    },
     "MN-10001:determined:2026-03-03": {
       "seeded": true
     },
@@ -386,13 +419,29 @@
     "MN-10032:notified:2026-10-02": {
       "seeded": true
     },
+    "MN-10039:determined:2026-11-16": {
+      "sentAt": "2026-11-16T04:07:58Z",
+      "webhook": true
+    },
     "MN-10039:notified:2026-10-16": {
       "sentAt": "2026-10-19T07:07:05Z",
       "shareLink": true
     },
+    "MN-10040:determined:2026-11-25": {
+      "sentAt": "2026-11-24T23:04:38Z",
+      "webhook": true
+    },
     "MN-10040:notified:2026-10-29": {
       "sentAt": "2026-10-29T23:11:56Z",
       "shareLink": true
+    },
+    "MN-10042:notified:2026-11-20": {
+      "sentAt": "2026-11-23T00:02:54Z",
+      "webhook": true
+    },
+    "MN-10043:determined:2026-11-25": {
+      "sentAt": "2026-11-24T23:04:43Z",
+      "webhook": true
     },
     "MN-10043:notified:2026-10-30": {
       "sentAt": "2026-11-01T23:13:37Z",
@@ -474,9 +523,21 @@
     "MN-15034:notified:2026-08-06": {
       "seeded": true
     },
+    "MN-15043:determined:2026-11-17": {
+      "sentAt": "2026-11-17T02:16:19Z",
+      "webhook": true
+    },
     "MN-15043:notified:2026-10-27": {
       "sentAt": "2026-10-27T06:06:08Z",
       "shareLink": true
+    },
+    "MN-15046:notified:2026-12-03": {
+      "sentAt": "2026-12-03T06:51:20Z",
+      "webhook": true
+    },
+    "MN-15048:determined:2026-11-13": {
+      "sentAt": "2026-11-13T05:08:08Z",
+      "webhook": true
     },
     "MN-15048:notified:2026-10-15": {
       "seeded": true
@@ -488,6 +549,14 @@
     "MN-15053:notified:2026-10-20": {
       "sentAt": "2026-10-20T23:21:27Z",
       "shareLink": true
+    },
+    "MN-15054:notified:2026-11-18": {
+      "sentAt": "2026-11-18T05:52:12Z",
+      "webhook": true
+    },
+    "MN-15062:notified:2026-12-01": {
+      "sentAt": "2026-12-01T23:45:58Z",
+      "webhook": true
     },
     "MN-20009:determined:2026-04-01": {
       "seeded": true
@@ -553,13 +622,29 @@
     "MN-20040:notified:2026-10-15": {
       "seeded": true
     },
+    "MN-20040:phase-2:2026-12-02": {
+      "sentAt": "2026-12-01T22:30:02Z",
+      "webhook": true
+    },
+    "MN-20041:determined:2026-11-21": {
+      "sentAt": "2026-11-23T00:13:04Z",
+      "webhook": true
+    },
     "MN-20041:notified:2026-10-26": {
       "sentAt": "2026-10-27T06:16:17Z",
       "shareLink": true
     },
+    "MN-20042:determined:2026-11-19": {
+      "sentAt": "2026-11-19T02:42:58Z",
+      "webhook": true
+    },
     "MN-20042:notified:2026-10-24": {
       "sentAt": "2026-10-26T01:23:20Z",
       "shareLink": true
+    },
+    "MN-20044:determined:2026-11-18": {
+      "sentAt": "2026-11-18T00:35:57Z",
+      "webhook": true
     },
     "MN-20044:notified:2026-10-27": {
       "sentAt": "2026-10-28T04:51:54Z",
@@ -567,6 +652,10 @@
     },
     "MN-20046:notified:2026-11-06": {
       "sentAt": "2026-11-06T05:47:58Z",
+      "webhook": true
+    },
+    "MN-20048:notified:2026-11-19": {
+      "sentAt": "2026-11-19T23:44:19Z",
       "webhook": true
     },
     "MN-25002:determined:2026-02-19": {
@@ -666,8 +755,16 @@
     "MN-25053:notified:2026-10-01": {
       "seeded": true
     },
+    "MN-25056:determined:2026-12-03": {
+      "sentAt": "2026-12-03T06:27:37Z",
+      "webhook": true
+    },
     "MN-25056:notified:2026-11-10": {
       "sentAt": "2026-11-11T06:49:28Z",
+      "webhook": true
+    },
+    "MN-25058:determined:2026-11-25": {
+      "sentAt": "2026-11-24T23:04:49Z",
       "webhook": true
     },
     "MN-25058:notified:2026-11-02": {
@@ -676,6 +773,10 @@
     },
     "MN-25062:notified:2026-11-10": {
       "sentAt": "2026-11-10T05:34:41Z",
+      "webhook": true
+    },
+    "MN-25063:notified:2026-12-02": {
+      "sentAt": "2026-12-03T00:17:45Z",
       "webhook": true
     },
     "MN-30002:ceased:2026-06-15": {
@@ -694,6 +795,9 @@
       "seeded": true
     },
     "MN-30003:phase-2:2026-04-01": {
+      "seeded": true
+    },
+    "MN-30003:remedy-offer-1:2026-06-17": {
       "seeded": true
     },
     "MN-30005:determined:2026-04-10": {
@@ -763,6 +867,10 @@
     "MN-30033:notified:2026-10-07": {
       "seeded": true
     },
+    "MN-30044:notified:2026-11-13": {
+      "sentAt": "2026-11-16T05:56:44Z",
+      "webhook": true
+    },
     "MN-35013:determined:2026-05-04": {
       "seeded": true
     },
@@ -823,6 +931,10 @@
     "MN-35034:notified:2026-08-07": {
       "seeded": true
     },
+    "MN-35035:determined:2026-11-26": {
+      "sentAt": "2026-11-26T02:10:12Z",
+      "webhook": true
+    },
     "MN-35035:notified:2026-10-22": {
       "sentAt": "2026-10-23T01:54:18Z",
       "shareLink": true
@@ -832,6 +944,10 @@
     },
     "MN-35038:notified:2026-08-26": {
       "seeded": true
+    },
+    "MN-35056:notified:2026-12-01": {
+      "sentAt": "2026-12-01T05:34:57Z",
+      "webhook": true
     },
     "MN-40005:determined:2026-03-12": {
       "seeded": true
@@ -926,8 +1042,24 @@
     "MN-40039:notified:2026-08-20": {
       "seeded": true
     },
+    "MN-40047:notified:2026-11-23": {
+      "sentAt": "2026-11-23T04:38:31Z",
+      "webhook": true
+    },
+    "MN-40049:determined:2026-11-25": {
+      "sentAt": "2026-11-25T05:57:22Z",
+      "webhook": true
+    },
     "MN-40049:notified:2026-10-30": {
       "sentAt": "2026-11-01T23:51:45Z",
+      "webhook": true
+    },
+    "MN-40054:notified:2026-11-26": {
+      "sentAt": "2026-11-27T10:22:48Z",
+      "webhook": true
+    },
+    "MN-40056:notified:2026-11-27": {
+      "sentAt": "2026-11-29T23:07:25Z",
       "webhook": true
     },
     "MN-45002:determined:2026-05-12": {
@@ -954,6 +1086,10 @@
     "MN-45024:notified:2026-08-15": {
       "seeded": true
     },
+    "MN-45028:determined:2026-11-19": {
+      "sentAt": "2026-11-19T03:23:51Z",
+      "webhook": true
+    },
     "MN-45028:notified:2026-10-28": {
       "sentAt": "2026-10-28T22:31:06Z",
       "shareLink": true
@@ -972,9 +1108,17 @@
     "MN-45030:notified:2026-10-06": {
       "seeded": true
     },
+    "MN-45032:determined:2026-11-18": {
+      "sentAt": "2026-11-19T05:28:10Z",
+      "webhook": true
+    },
     "MN-45032:notified:2026-10-20": {
       "sentAt": "2026-10-21T01:08:50Z",
       "shareLink": true
+    },
+    "MN-45041:determined:2026-12-01": {
+      "sentAt": "2026-12-01T05:08:19Z",
+      "webhook": true
     },
     "MN-45041:notified:2026-11-10": {
       "sentAt": "2026-11-10T04:50:09Z",
@@ -998,10 +1142,16 @@
     "MN-50009:notified:2026-05-28": {
       "seeded": true
     },
+    "MN-50009:remedy-offer-1:2026-06-29": {
+      "seeded": true
+    },
     "MN-50011:ceased:2026-08-26": {
       "seeded": true
     },
     "MN-50011:notified:2026-07-01": {
+      "seeded": true
+    },
+    "MN-50011:remedy-offer-1:2026-07-30": {
       "seeded": true
     },
     "MN-50012:determined:2026-04-13": {
@@ -1089,6 +1239,10 @@
     "MN-50040:notified:2026-10-13": {
       "seeded": true
     },
+    "MN-50043:notified:2026-11-25": {
+      "sentAt": "2026-11-25T06:15:40Z",
+      "webhook": true
+    },
     "MN-55003:determined:2026-02-24": {
       "seeded": true
     },
@@ -1128,6 +1282,13 @@
     "MN-55024:notified:2026-09-10": {
       "seeded": true
     },
+    "MN-55024:phase-2:2026-12-04": {
+      "sentAt": "2026-12-03T21:51:46Z",
+      "webhook": true
+    },
+    "MN-55024:remedy-offer-1:2026-11-04": {
+      "seeded": true
+    },
     "MN-55029:determined:2026-08-18": {
       "seeded": true
     },
@@ -1159,9 +1320,21 @@
     "MN-55040:notified:2026-10-15": {
       "seeded": true
     },
+    "MN-55042:determined:2026-11-13": {
+      "sentAt": "2026-11-13T06:14:00Z",
+      "webhook": true
+    },
     "MN-55042:notified:2026-10-23": {
       "sentAt": "2026-10-26T05:33:33Z",
       "shareLink": true
+    },
+    "MN-55045:notified:2026-11-26": {
+      "sentAt": "2026-11-26T03:57:39Z",
+      "webhook": true
+    },
+    "MN-55046:determined:2026-12-01": {
+      "sentAt": "2026-12-01T06:04:10Z",
+      "webhook": true
     },
     "MN-55046:incomplete:2026-11-04": {
       "sentAt": "2026-11-04T22:54:04Z",
@@ -1252,15 +1425,31 @@
     "MN-60044:notified:2026-10-06": {
       "seeded": true
     },
+    "MN-60048:determined:2026-11-13": {
+      "sentAt": "2026-11-13T05:54:04Z",
+      "webhook": true
+    },
     "MN-60048:notified:2026-10-09": {
       "seeded": true
+    },
+    "MN-60052:determined:2026-11-25": {
+      "sentAt": "2026-11-24T23:04:55Z",
+      "webhook": true
     },
     "MN-60052:notified:2026-11-02": {
       "sentAt": "2026-11-03T00:14:40Z",
       "webhook": true
     },
+    "MN-60059:determined:2026-11-24": {
+      "sentAt": "2026-11-24T01:03:39Z",
+      "webhook": true
+    },
     "MN-60059:notified:2026-11-02": {
       "sentAt": "2026-11-02T06:46:25Z",
+      "webhook": true
+    },
+    "MN-60068:notified:2026-12-02": {
+      "sentAt": "2026-12-03T01:35:56Z",
       "webhook": true
     },
     "MN-65005:determined:2026-09-23": {
@@ -1273,6 +1462,12 @@
       "seeded": true
     },
     "MN-65005:public-benefit:2026-10-13": {
+      "seeded": true
+    },
+    "MN-65005:remedy-offer-1:2026-07-08": {
+      "seeded": true
+    },
+    "MN-65005:remedy-offer-2:2026-10-14": {
       "seeded": true
     },
     "MN-65005:tribunal:2026-10-01": {
@@ -1370,12 +1565,28 @@
     "MN-65039:notified:2026-10-01": {
       "seeded": true
     },
+    "MN-65041:determined:2026-11-26": {
+      "sentAt": "2026-11-26T05:58:57Z",
+      "webhook": true
+    },
     "MN-65041:notified:2026-10-30": {
       "sentAt": "2026-11-01T22:23:03Z",
       "webhook": true
     },
+    "MN-65042:determined:2026-11-26": {
+      "sentAt": "2026-11-26T05:24:25Z",
+      "webhook": true
+    },
     "MN-65042:notified:2026-11-04": {
       "sentAt": "2026-11-05T01:15:07Z",
+      "webhook": true
+    },
+    "MN-65044:notified:2026-11-20": {
+      "sentAt": "2026-11-23T02:56:32Z",
+      "webhook": true
+    },
+    "MN-65045:determined:2026-12-02": {
+      "sentAt": "2026-12-02T03:31:37Z",
       "webhook": true
     },
     "MN-65045:notified:2026-11-11": {
@@ -1457,6 +1668,10 @@
       "sentAt": "2026-10-19T04:24:30Z",
       "shareLink": true
     },
+    "MN-70049:determined:2026-11-26": {
+      "sentAt": "2026-11-26T00:42:07Z",
+      "webhook": true
+    },
     "MN-70049:notified:2026-11-05": {
       "sentAt": "2026-11-05T23:58:44Z",
       "webhook": true
@@ -1530,6 +1745,10 @@
     "MN-75031:notified:2026-10-09": {
       "seeded": true
     },
+    "MN-75031:remedy-offer-1:2026-11-30": {
+      "sentAt": "2026-11-30T01:50:19Z",
+      "webhook": true
+    },
     "MN-75035:determined:2026-09-03": {
       "seeded": true
     },
@@ -1589,8 +1808,16 @@
     "MN-75056:notified:2026-09-24": {
       "seeded": true
     },
+    "MN-75058:determined:2026-12-01": {
+      "sentAt": "2026-12-01T00:24:39Z",
+      "webhook": true
+    },
     "MN-75058:notified:2026-09-29": {
       "seeded": true
+    },
+    "MN-75059:determined:2026-12-04": {
+      "sentAt": "2026-12-04T13:26:58Z",
+      "webhook": true
     },
     "MN-75059:notified:2026-10-07": {
       "seeded": true
@@ -1603,9 +1830,21 @@
       "sentAt": "2026-10-19T02:56:10Z",
       "shareLink": true
     },
+    "MN-75065:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:31:16Z",
+      "webhook": true
+    },
     "MN-75065:notified:2026-10-23": {
       "sentAt": "2026-10-26T05:55:23Z",
       "shareLink": true
+    },
+    "MN-75068:notified:2026-11-24": {
+      "sentAt": "2026-11-25T05:46:04Z",
+      "webhook": true
+    },
+    "MN-75071:notified:2026-11-27": {
+      "sentAt": "2026-11-30T01:50:13Z",
+      "webhook": true
     },
     "MN-80002:determined:2026-03-03": {
       "seeded": true
@@ -1687,6 +1926,10 @@
     "MN-80047:notified:2026-10-16": {
       "sentAt": "2026-10-18T23:32:28Z",
       "shareLink": true
+    },
+    "MN-80056:notified:2026-11-20": {
+      "sentAt": "2026-11-23T01:23:07Z",
+      "webhook": true
     },
     "MN-85002:determined:2026-02-10": {
       "seeded": true
@@ -1784,6 +2027,22 @@
       "sentAt": "2026-10-19T04:26:58Z",
       "shareLink": true
     },
+    "MN-85063:notified:2026-11-12": {
+      "sentAt": "2026-11-13T05:24:52Z",
+      "webhook": true
+    },
+    "MN-85068:notified:2026-11-26": {
+      "sentAt": "2026-11-26T05:51:51Z",
+      "webhook": true
+    },
+    "MN-85069:notified:2026-11-20": {
+      "sentAt": "2026-11-20T03:03:22Z",
+      "webhook": true
+    },
+    "MN-85073:notified:2026-12-01": {
+      "sentAt": "2026-12-01T07:26:50Z",
+      "webhook": true
+    },
     "MN-90006:determined:2026-03-30": {
       "seeded": true
     },
@@ -1800,6 +2059,9 @@
       "seeded": true
     },
     "MN-90008:notified:2026-05-21": {
+      "seeded": true
+    },
+    "MN-90008:remedy-offer-1:2026-07-09": {
       "seeded": true
     },
     "MN-90009:ceased:2026-07-10": {
@@ -1866,8 +2128,20 @@
     "MN-90037:notified:2026-10-02": {
       "seeded": true
     },
+    "MN-90044:determined:2026-11-25": {
+      "sentAt": "2026-11-25T01:45:48Z",
+      "webhook": true
+    },
     "MN-90044:notified:2026-10-29": {
       "sentAt": "2026-10-30T04:52:11Z",
+      "webhook": true
+    },
+    "MN-90047:notified:2026-12-03": {
+      "sentAt": "2026-12-03T04:44:45Z",
+      "webhook": true
+    },
+    "MN-90048:notified:2026-11-27": {
+      "sentAt": "2026-11-30T03:30:01Z",
       "webhook": true
     },
     "MN-95001:determined:2026-05-06": {
@@ -2030,6 +2304,18 @@
       "sentAt": "2026-10-26T06:41:49Z",
       "shareLink": true
     },
+    "WA-01134:determined:2026-11-18": {
+      "sentAt": "2026-11-18T06:22:15Z",
+      "webhook": true
+    },
+    "WA-01135:determined:2026-11-20": {
+      "sentAt": "2026-11-20T06:33:03Z",
+      "webhook": true
+    },
+    "WA-01136:determined:2026-12-07": {
+      "sentAt": "2026-12-07T05:41:26Z",
+      "webhook": true
+    },
     "WA-05003:determined:2026-01-27": {
       "seeded": true
     },
@@ -2107,8 +2393,28 @@
       "sentAt": "2026-10-19T05:46:33Z",
       "shareLink": true
     },
+    "WA-05057:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:37:25Z",
+      "webhook": true
+    },
+    "WA-05059:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:28:27Z",
+      "webhook": true
+    },
+    "WA-05060:determined:2026-12-02": {
+      "sentAt": "2026-12-02T16:05:41Z",
+      "webhook": true
+    },
     "WA-05061:determined:2026-11-12": {
       "sentAt": "2026-11-12T07:44:55Z",
+      "webhook": true
+    },
+    "WA-05063:determined:2026-11-24": {
+      "sentAt": "2026-11-24T06:14:16Z",
+      "webhook": true
+    },
+    "WA-05064:determined:2026-11-26": {
+      "sentAt": "2026-11-26T07:44:15Z",
       "webhook": true
     },
     "WA-10002:determined:2026-02-13": {
@@ -2176,6 +2482,14 @@
     },
     "WA-10048:determined:2026-11-04": {
       "sentAt": "2026-11-04T06:51:21Z",
+      "webhook": true
+    },
+    "WA-10051:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:18:37Z",
+      "webhook": true
+    },
+    "WA-10054:determined:2026-11-24": {
+      "sentAt": "2026-11-24T06:10:05Z",
       "webhook": true
     },
     "WA-15003:determined:2026-02-13": {
@@ -2264,6 +2578,18 @@
       "sentAt": "2026-10-23T06:08:19Z",
       "shareLink": true
     },
+    "WA-15055:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:36:46Z",
+      "webhook": true
+    },
+    "WA-15056:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:32:40Z",
+      "webhook": true
+    },
+    "WA-15058:determined:2026-11-26": {
+      "sentAt": "2026-11-26T07:37:02Z",
+      "webhook": true
+    },
     "WA-20003:determined:2026-01-30": {
       "seeded": true
     },
@@ -2329,6 +2655,58 @@
     },
     "WA-20047:determined:2026-11-02": {
       "sentAt": "2026-11-02T05:41:37Z",
+      "webhook": true
+    },
+    "WA-20049:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:31:29Z",
+      "webhook": true
+    },
+    "WA-20050:determined:2026-11-18": {
+      "sentAt": "2026-11-18T06:16:07Z",
+      "webhook": true
+    },
+    "WA-20051:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:46:13Z",
+      "webhook": true
+    },
+    "WA-20052:determined:2026-11-19": {
+      "sentAt": "2026-11-19T07:35:16Z",
+      "webhook": true
+    },
+    "WA-20054:determined:2026-11-20": {
+      "sentAt": "2026-11-20T06:42:10Z",
+      "webhook": true
+    },
+    "WA-20056:determined:2026-11-20": {
+      "sentAt": "2026-11-20T06:27:58Z",
+      "webhook": true
+    },
+    "WA-20057:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:06:47Z",
+      "webhook": true
+    },
+    "WA-20058:determined:2026-11-30": {
+      "sentAt": "2026-11-30T05:55:35Z",
+      "webhook": true
+    },
+    "WA-20059:determined:2026-11-30": {
+      "sentAt": "2026-11-30T09:09:26Z",
+      "webhook": true
+    },
+    "WA-20061:determined:2026-12-01": {
+      "sentAt": "2026-12-01T07:23:36Z",
+      "webhook": true
+    },
+    "WA-20062:determined:2026-12-03": {
+      "sentAt": "2026-12-03T07:15:21Z",
+      "webhook": true
+    },
+    "WA-20063:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:01:40Z",
+      "webhook": true
+    },
+    "WA-20064:determined:2026-12-02": {
+      "sentAt": "2026-12-02T06:32:23Z",
       "webhook": true
     },
     "WA-25001:determined:2026-02-05": {
@@ -2432,6 +2810,22 @@
       "sentAt": "2026-11-09T06:47:57Z",
       "webhook": true
     },
+    "WA-25061:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:33:43Z",
+      "webhook": true
+    },
+    "WA-25064:determined:2026-11-20": {
+      "sentAt": "2026-11-20T06:33:08Z",
+      "webhook": true
+    },
+    "WA-25065:determined:2026-11-23": {
+      "sentAt": "2026-11-23T05:43:40Z",
+      "webhook": true
+    },
+    "WA-25068:determined:2026-12-03": {
+      "sentAt": "2026-12-03T07:04:06Z",
+      "webhook": true
+    },
     "WA-30010:determined:2026-05-15": {
       "seeded": true
     },
@@ -2492,6 +2886,18 @@
     "WA-30042:determined:2026-10-28": {
       "sentAt": "2026-10-28T15:06:09Z",
       "shareLink": true
+    },
+    "WA-30043:determined:2026-11-26": {
+      "sentAt": "2026-11-26T07:42:27Z",
+      "webhook": true
+    },
+    "WA-30045:determined:2026-11-24": {
+      "sentAt": "2026-11-24T06:08:00Z",
+      "webhook": true
+    },
+    "WA-30046:determined:2026-11-24": {
+      "sentAt": "2026-11-24T06:35:40Z",
+      "webhook": true
     },
     "WA-35001:determined:2026-01-13": {
       "seeded": true
@@ -2589,6 +2995,14 @@
       "sentAt": "2026-10-28T06:42:55Z",
       "shareLink": true
     },
+    "WA-35057:determined:2026-11-24": {
+      "sentAt": "2026-11-24T06:44:56Z",
+      "webhook": true
+    },
+    "WA-35059:determined:2026-12-01": {
+      "sentAt": "2026-12-01T06:57:58Z",
+      "webhook": true
+    },
     "WA-40002:determined:2026-02-02": {
       "seeded": true
     },
@@ -2678,6 +3092,30 @@
       "sentAt": "2026-11-10T06:36:34Z",
       "webhook": true
     },
+    "WA-40052:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:37:31Z",
+      "webhook": true
+    },
+    "WA-40053:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:31:21Z",
+      "webhook": true
+    },
+    "WA-40055:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:25:27Z",
+      "webhook": true
+    },
+    "WA-40057:determined:2026-12-01": {
+      "sentAt": "2026-12-01T06:35:33Z",
+      "webhook": true
+    },
+    "WA-40058:determined:2026-12-01": {
+      "sentAt": "2026-12-01T06:41:51Z",
+      "webhook": true
+    },
+    "WA-40059:determined:2026-12-01": {
+      "sentAt": "2026-12-01T07:15:18Z",
+      "webhook": true
+    },
     "WA-45001:determined:2026-02-16": {
       "seeded": true
     },
@@ -2761,6 +3199,26 @@
       "sentAt": "2026-11-12T05:48:05Z",
       "webhook": true
     },
+    "WA-45039:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:31:34Z",
+      "webhook": true
+    },
+    "WA-45040:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:24:14Z",
+      "webhook": true
+    },
+    "WA-45042:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:04:06Z",
+      "webhook": true
+    },
+    "WA-45043:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:36:51Z",
+      "webhook": true
+    },
+    "WA-45045:determined:2026-12-07": {
+      "sentAt": "2026-12-07T05:34:15Z",
+      "webhook": true
+    },
     "WA-50003:determined:2026-02-20": {
       "seeded": true
     },
@@ -2811,6 +3269,10 @@
     },
     "WA-50039:determined:2026-09-09": {
       "seeded": true
+    },
+    "WA-50044:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:01:46Z",
+      "webhook": true
     },
     "WA-55004:determined:2026-02-10": {
       "seeded": true
@@ -2883,6 +3345,18 @@
     },
     "WA-55043:determined:2026-11-12": {
       "sentAt": "2026-11-12T05:51:05Z",
+      "webhook": true
+    },
+    "WA-55044:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:35:35Z",
+      "webhook": true
+    },
+    "WA-55049:determined:2026-11-24": {
+      "sentAt": "2026-11-24T08:39:35Z",
+      "webhook": true
+    },
+    "WA-55053:determined:2026-12-03": {
+      "sentAt": "2026-12-03T06:51:25Z",
       "webhook": true
     },
     "WA-60006:determined:2026-01-29": {
@@ -2980,8 +3454,24 @@
       "sentAt": "2026-11-02T05:41:42Z",
       "webhook": true
     },
+    "WA-60060:determined:2026-11-26": {
+      "sentAt": "2026-11-26T07:35:16Z",
+      "webhook": true
+    },
     "WA-60061:determined:2026-11-10": {
       "sentAt": "2026-11-10T05:49:59Z",
+      "webhook": true
+    },
+    "WA-60062:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:33:16Z",
+      "webhook": true
+    },
+    "WA-60063:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:01:51Z",
+      "webhook": true
+    },
+    "WA-60067:determined:2026-12-03": {
+      "sentAt": "2026-12-03T07:02:16Z",
       "webhook": true
     },
     "WA-65003:determined:2026-02-05": {
@@ -3041,6 +3531,10 @@
     },
     "WA-65043:determined:2026-11-12": {
       "sentAt": "2026-11-12T05:48:11Z",
+      "webhook": true
+    },
+    "WA-65047:determined:2026-11-20": {
+      "sentAt": "2026-11-20T06:24:20Z",
       "webhook": true
     },
     "WA-70002:determined:2026-01-13": {
@@ -3149,6 +3643,26 @@
       "sentAt": "2026-11-10T05:53:23Z",
       "webhook": true
     },
+    "WA-70051:determined:2026-11-20": {
+      "sentAt": "2026-11-20T12:46:54Z",
+      "webhook": true
+    },
+    "WA-70052:determined:2026-12-02": {
+      "sentAt": "2026-12-02T16:05:47Z",
+      "webhook": true
+    },
+    "WA-70053:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:31:08Z",
+      "webhook": true
+    },
+    "WA-70054:determined:2026-12-07": {
+      "sentAt": "2026-12-07T05:37:48Z",
+      "webhook": true
+    },
+    "WA-70055:determined:2026-12-07": {
+      "sentAt": "2026-12-07T07:37:44Z",
+      "webhook": true
+    },
     "WA-75006:determined:2026-02-19": {
       "seeded": true
     },
@@ -3230,6 +3744,10 @@
     "WA-75060:determined:2026-10-09": {
       "seeded": true
     },
+    "WA-75063:determined:2026-11-25": {
+      "sentAt": "2026-11-25T06:10:58Z",
+      "webhook": true
+    },
     "WA-75064:determined:2026-10-26": {
       "sentAt": "2026-10-26T06:14:07Z",
       "shareLink": true
@@ -3241,6 +3759,30 @@
     "WA-75069:determined:2026-10-23": {
       "sentAt": "2026-10-23T06:05:40Z",
       "shareLink": true
+    },
+    "WA-75070:determined:2026-11-24": {
+      "sentAt": "2026-11-24T06:35:45Z",
+      "webhook": true
+    },
+    "WA-75072:determined:2026-11-23": {
+      "sentAt": "2026-11-23T05:45:02Z",
+      "webhook": true
+    },
+    "WA-75073:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:16:10Z",
+      "webhook": true
+    },
+    "WA-75074:determined:2026-12-01": {
+      "sentAt": "2026-12-01T06:44:24Z",
+      "webhook": true
+    },
+    "WA-75075:determined:2026-11-30": {
+      "sentAt": "2026-11-30T05:58:13Z",
+      "webhook": true
+    },
+    "WA-75077:determined:2026-11-30": {
+      "sentAt": "2026-11-30T06:01:57Z",
+      "webhook": true
     },
     "WA-80001:determined:2026-01-29": {
       "seeded": true
@@ -3335,6 +3877,10 @@
       "sentAt": "2026-10-21T07:11:24Z",
       "shareLink": true
     },
+    "WA-80048:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:27:20Z",
+      "webhook": true
+    },
     "WA-80049:determined:2026-11-02": {
       "sentAt": "2026-11-02T05:34:23Z",
       "webhook": true
@@ -3345,6 +3891,10 @@
     },
     "WA-80052:determined:2026-10-30": {
       "sentAt": "2026-10-30T06:13:32Z",
+      "webhook": true
+    },
+    "WA-80054:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:27:25Z",
       "webhook": true
     },
     "WA-85004:determined:2026-01-27": {
@@ -3448,6 +3998,22 @@
     },
     "WA-85061:determined:2026-11-10": {
       "sentAt": "2026-11-10T07:38:20Z",
+      "webhook": true
+    },
+    "WA-85064:determined:2026-11-20": {
+      "sentAt": "2026-11-20T12:46:59Z",
+      "webhook": true
+    },
+    "WA-85065:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:27:38Z",
+      "webhook": true
+    },
+    "WA-85066:determined:2026-11-17": {
+      "sentAt": "2026-11-17T06:35:41Z",
+      "webhook": true
+    },
+    "WA-85067:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:25:32Z",
       "webhook": true
     },
     "WA-90002:determined:2026-02-24": {
@@ -3583,6 +4149,18 @@
     "WA-95045:determined:2026-10-23": {
       "sentAt": "2026-10-23T06:18:05Z",
       "shareLink": true
+    },
+    "WA-95047:determined:2026-11-16": {
+      "sentAt": "2026-11-16T06:37:36Z",
+      "webhook": true
+    },
+    "WA-95049:determined:2026-11-26": {
+      "sentAt": "2026-11-26T07:39:50Z",
+      "webhook": true
+    },
+    "WA-95050:determined:2026-11-19": {
+      "sentAt": "2026-11-19T06:31:13Z",
+      "webhook": true
     }
   },
   "version": 1

@@ -3,6 +3,7 @@ import { getBusinessDayProgress } from '../utils/businessDayProgress';
 import { useFetchData } from '../hooks/useFetchData';
 import { API_ENDPOINTS } from '../config';
 import { MERGER_STATUS, PHASES } from '../constants/mergerStatus';
+import { referralOdds } from '../utils/referralOdds';
 
 // How long the badge must be pressed before the hidden estimate appears.
 const LONG_PRESS_MS = 450;
@@ -12,11 +13,12 @@ const LONG_PRESS_MS = 450;
  * hold it (touch or mouse) on a Phase 1 matter that is still under assessment
  * and it reveals that matter's estimated chance of being referred to Phase 2.
  *
- * The estimate reads referral-probability-by-day.json — a survival-style curve
- * giving P(referred to Phase 2 | still undecided at business day N) — and
- * indexes it by how many business days this matter has been running. The longer
- * a live review sits undecided, the more the quick clearances have dropped out
- * of the comparison pool, so the odds ratchet up.
+ * The estimate reads referral-probability-by-day.json — a curve giving
+ * P(referred to Phase 2 | still undecided at business day N) — indexed by how
+ * many business days this matter has been running, then adjusted for a long
+ * at-filing questionnaire and a timeline extension (utils/referralOdds.js).
+ * The longer a live review sits undecided, the more the quick clearances have
+ * dropped out of the comparison pool, so the odds rise.
  *
  * When the matter isn't an eligible Phase 1 assessment (waiver, Phase 2, already
  * decided, or missing dates) the wrapper is inert and simply renders its child
@@ -62,14 +64,12 @@ function Phase2OddsReveal({ merger, children }) {
 
   if (!eligible) return children;
 
-  const probabilities = data?.probabilities;
-  // The curve is positional by business day; clamp into range so a review that
-  // has run longer than the longest completed one reuses the (capped) tail.
-  const probability =
-    Array.isArray(probabilities) && probabilities.length > 0
-      ? probabilities[Math.min(progress.elapsed, probabilities.length - 1)]
-      : null;
-  const percent = probability != null ? Math.round(probability * 100) : null;
+  const odds = referralOdds(data, merger, progress.elapsed);
+  const percent = odds ? Math.round(odds.probability * 100) : null;
+  const factors = odds
+    ? [odds.manyQuestions && 'long questionnaire', odds.extension && 'timeline extended']
+        .filter(Boolean)
+    : [];
 
   return (
     <span
@@ -100,11 +100,16 @@ function Phase2OddsReveal({ merger, children }) {
           {percent != null ? (
             <>
               <span className="block text-xl font-bold leading-tight text-gray-900">
-                {percent}%
+                {percent < 1 ? '<1' : percent}%
               </span>
               <span className="block text-[11px] leading-snug text-gray-500">
                 at business day {progress.elapsed} of {progress.total}
               </span>
+              {factors.length > 0 && (
+                <span className="block text-[11px] leading-snug text-gray-500">
+                  Allows for: {factors.join(', ')}
+                </span>
+              )}
             </>
           ) : (
             <span className="block text-sm text-gray-500">estimating…</span>
