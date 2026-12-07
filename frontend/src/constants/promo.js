@@ -13,69 +13,55 @@
  * in a new tab). One whose wording changes with the clock carries
  * `resolve(now)`, returning the props to show at `now` (merged over the
  * campaign's own) or null to hide it; PromoStack re-reads it every minute.
+ *
+ * A campaign that wants a look of its own names a `component` taking the same
+ * props as PromoCard (plus whatever else it carries); otherwise it is drawn
+ * as a PromoCard.
  */
 
-import { FaYoutube } from 'react-icons/fa6';
-import { hearingPromoTitle, localDate } from '../utils/hearingPromo';
+import { FaArrowRightArrowLeft } from 'react-icons/fa6';
+import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 
-// Coles' Tribunal appeal over Kalgoorlie (MN-01068, ACT 1 of 2026). Sits
-// Monday to Thursday for two weeks. Tuesday 10 November sat in closed court,
-// so the public livestream skips it: the banner's headline stays on the
-// hearing as a whole, and its subline follows the livestream day by day,
-// until the last scheduled day rises. If the hearing finishes early, take it
-// out of DASHBOARD_PROMOS.
-export const COLES_KALGOORLIE_HEARING = {
-  title: 'Coles Kalgoorlie Tribunal appeal hearing continues this week',
-  sittingDays: [
-    '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12',
-    '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19',
-  ],
-  startTime: '10:15',
-  endTime: '16:15',
-  timeZone: 'Australia/Sydney',
+// Waivers the ACCC declined that came back as formal notifications. Links to
+// the /refiled-notifications page (nav label "Refiled waivers").
+export const REFILED_WAIVERS_PROMO = {
+  campaign: 'refiled-waivers',
+  to: '/refiled-notifications',
+  icon: FaArrowRightArrowLeft,
+  title: 'Declined waiver? Often not the end of the road',
+  description: 'See which waivers were re-filed as notifications, and how they fared',
 };
 
-// The days the public can watch: every sitting day bar those in closed court.
-const CLOSED_COURT_DAYS = ['2026-11-10'];
-
-export const COLES_KALGOORLIE_LIVESTREAM = {
-  ...COLES_KALGOORLIE_HEARING,
-  subject: 'The public livestream',
-  sittingDays: COLES_KALGOORLIE_HEARING.sittingDays.filter(
-    (day) => !CLOSED_COURT_DAYS.includes(day),
-  ),
+// Australia Merged, the year in review. Seasonal, so it is a banner rather
+// than a navbar link (see navPages.js), and drawn as the deck's own cover
+// rather than as an ordinary banner.
+export const AUSTRALIA_MERGED_PROMO = {
+  campaign: 'australia-merged-2026',
+  to: '/merged',
+  component: AustraliaMergedPromo,
+  eyebrow: '2026 year in review',
+  title: 'Australia Merged',
+  description: 'Year one of mandatory review. How well do you know what happened?',
+  cta: 'Play the year in review',
 };
 
-// The Federal Court streams each day under a new YouTube link. Add the day's
-// link here (keyed by its Sydney date) once it's published; until then, and on
-// any day without one, the banner links to the court's channel instead.
-export const FEDERAL_COURT_YOUTUBE_CHANNEL = 'https://www.youtube.com/@FederalCourtAus';
+// REFILED_WAIVERS_PROMO is kept for reuse but not currently run.
+export const DASHBOARD_PROMOS = [
+  AUSTRALIA_MERGED_PROMO,
+];
 
-export const COLES_KALGOORLIE_LIVESTREAM_LINKS = {
-  '2026-11-11': 'https://www.youtube.com/watch?v=B8P6fMCkjTg',
-  '2026-11-16': 'https://www.youtube.com/watch?v=ehGRclQmSK4',
-};
+// When the digest page stops carrying the Australia Merged banner: once Friday
+// 8 January is over, Sydney time, so it sees out the holidays. The dashboard
+// keeps it for as long as it stays in DASHBOARD_PROMOS.
+export const MERGED_DIGEST_PROMO_UNTIL = new Date('2027-01-09T00:00:00+11:00');
 
-export function livestreamLink(links, now, timeZone) {
-  return links[localDate(now, timeZone)] ?? FEDERAL_COURT_YOUTUBE_CHANNEL;
-}
-
-export const COLES_KALGOORLIE_HEARING_PROMO = {
-  campaign: 'coles-kalgoorlie-hearing-v2',
-  href: FEDERAL_COURT_YOUTUBE_CHANNEL,
-  icon: FaYoutube,
-  title: COLES_KALGOORLIE_HEARING.title,
-  resolve: (now) => {
-    const line = hearingPromoTitle(COLES_KALGOORLIE_LIVESTREAM, now);
-    return line && {
-      description: `${line}.`,
-      href: livestreamLink(
-        COLES_KALGOORLIE_LIVESTREAM_LINKS,
-        now,
-        COLES_KALGOORLIE_HEARING.timeZone,
-      ),
-    };
+// The promo banners /digest runs, in priority order, as DASHBOARD_PROMOS. The
+// dashboard's banner under a campaign id of its own, so each page is
+// dismissed on its own: closing it on the dashboard leaves it on /digest.
+export const DIGEST_PROMOS = [
+  {
+    ...AUSTRALIA_MERGED_PROMO,
+    campaign: 'australia-merged-2026-digest',
+    resolve: (now) => (now < MERGED_DIGEST_PROMO_UNTIL ? {} : null),
   },
-};
-
-export const DASHBOARD_PROMOS = [COLES_KALGOORLIE_HEARING_PROMO];
+];

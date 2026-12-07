@@ -44,48 +44,6 @@
         "completed_count": 1
       }
     },
-    "ctrl-holdco-pty-ltd": {
-      "id": "ctrl-holdco-pty-ltd",
-      "canonical_name": "Ctrl Holdco Pty Ltd",
-      "members": [
-        {
-          "name": "CTRL HOLDCO PTY LTD",
-          "identifier": "68 678 879 831",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-05061",
-            "merger_name": "ctrl:cyber - Razilio",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-20T12:00:00Z",
-            "determination_date": "2026-11-12T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
     "d-fend-solutions-ad-ltd": {
       "id": "d-fend-solutions-ad-ltd",
       "canonical_name": "D-Fend Solutions AD Ltd.",
@@ -360,48 +318,6 @@
       },
       "waiver_duration": null
     },
-    "matrix-acquisition-topco-ltd": {
-      "id": "matrix-acquisition-topco-ltd",
-      "canonical_name": "Matrix Acquisition TopCo Ltd",
-      "members": [
-        {
-          "name": "Matrix Acquisition TopCo Ltd",
-          "identifier": "17383637",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-40046",
-            "merger_name": "EQT Fund Management S.\u00e0 r.l. \u2013 McGill and Partners Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-29T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 27.0,
-        "median_days": 27,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
-        "completed_count": 1
-      }
-    },
     "novartis-australia-pty-limited": {
       "id": "novartis-australia-pty-limited",
       "canonical_name": "Novartis Australia Pty Limited",
@@ -483,48 +399,6 @@
         "median_days": 17,
         "average_business_days": 13.0,
         "median_business_days": 13,
-        "completed_count": 1
-      }
-    },
-    "tulip-holdco-de-llc": {
-      "id": "tulip-holdco-de-llc",
-      "canonical_name": "Tulip Holdco (DE) LLC",
-      "members": [
-        {
-          "name": "Tulip Holdco (DE) LLC",
-          "identifier": "Delaware file number  10350065",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-45035",
-            "merger_name": "SoftBank \u2013 ABB Robotics",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-14T12:00:00Z",
-            "determination_date": "2026-11-10T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 27.0,
-        "median_days": 27,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
         "completed_count": 1
       }
     }

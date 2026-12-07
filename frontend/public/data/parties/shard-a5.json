@@ -65,7 +65,7 @@
             "determination": null,
             "has_conditions": false,
             "under_appeal": false,
-            "phase": "Phase 1",
+            "phase": "Phase 2",
             "notification_date": "2026-10-15T12:00:00Z",
             "determination_date": null
           }
@@ -73,11 +73,17 @@
         "other": []
       },
       "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
+      "phase_1_count": 0,
+      "phase_2_count": 1,
       "waiver_count": 0,
       "active_count": 1,
-      "phase_duration": null,
+      "phase_duration": {
+        "average_days": 48.0,
+        "median_days": 48,
+        "average_business_days": 34.0,
+        "median_business_days": 34,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "carter-co-motel-pty-ltd-atf-carter-co-motel-unit-trust": {
@@ -468,6 +474,53 @@
         "completed_count": 1
       }
     },
+    "nielsen": {
+      "id": "nielsen",
+      "canonical_name": "Nielsen",
+      "members": [
+        {
+          "name": "Neptune BidCo US Inc.",
+          "identifier": "Company number (Delaware)  6679856",
+          "identifier_type": null
+        },
+        {
+          "name": "Neptune Intermediate LLC",
+          "identifier": "Company number (Delaware)  7159061",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-55036",
+            "merger_name": "Nielsen - DoubleVerify",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-09-21T12:00:00Z",
+            "determination_date": "2026-10-13T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      },
+      "waiver_duration": null
+    },
     "overwatch-bidco-pty-ltd": {
       "id": "overwatch-bidco-pty-ltd",
       "canonical_name": "Overwatch Bidco Pty Ltd",
@@ -526,13 +579,13 @@
             "merger_id": "MN-65041",
             "merger_name": "GLNG Participants \u2013 Greater Meridian CSG Project assets",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-30T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-26T12:00:00Z"
           }
         ],
         "target": [],
@@ -542,8 +595,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "royal-foods-aust-pty-ltd": {

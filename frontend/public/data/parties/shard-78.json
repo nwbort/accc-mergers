@@ -20,6 +20,11 @@
           "name": "ABB Ltd",
           "identifier": "UID  CHE101049653",
           "identifier_type": null
+        },
+        {
+          "name": "ABB Robotics Holdco 1 Ltd",
+          "identifier": "UID  CHE490674143",
+          "identifier_type": null
         }
       ],
       "mergers": {
@@ -155,61 +160,6 @@
         "average_business_days": 11.0,
         "median_business_days": 11,
         "completed_count": 1
-      }
-    },
-    "bhp-group-limited": {
-      "id": "bhp-group-limited",
-      "canonical_name": "Bhp Group Limited",
-      "members": [
-        {
-          "name": "BHP GROUP LIMITED",
-          "identifier": "49 004 028 077",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-65013",
-            "merger_name": "BHP \u2013 expansion of Special Mining Lease at Olympic Dam, SA",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-04-24T12:00:00Z",
-            "determination_date": "2026-05-07T12:00:00Z"
-          }
-        ],
-        "target": [
-          {
-            "merger_id": "WA-45031",
-            "merger_name": "Centurion \u2013 Boundary variation in respect of Red Hill Mining Lease",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-12T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22.0,
-        "average_business_days": 14.0,
-        "median_business_days": 14.0,
-        "completed_count": 2
       }
     },
     "carestream-healthcare-international-company-limited": {
@@ -580,48 +530,6 @@
       },
       "waiver_duration": null
     },
-    "platinum-investment-management-limited": {
-      "id": "platinum-investment-management-limited",
-      "canonical_name": "Platinum Investment Management Limited",
-      "members": [
-        {
-          "name": "PLATINUM INVESTMENT MANAGEMENT LIMITED",
-          "identifier": "25 063 565 006",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-45034",
-            "merger_name": "EQT Holdings \u2013 Platinum Investment Management",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-12T12:00:00Z",
-            "determination_date": "2026-10-30T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 18.0,
-        "median_days": 18,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
-      }
-    },
     "psc-transport-insurance-brokers-pty-ltd": {
       "id": "psc-transport-insurance-brokers-pty-ltd",
       "canonical_name": "Psc Transport Insurance Brokers Pty Ltd",
@@ -661,48 +569,6 @@
         "median_days": 28,
         "average_business_days": 18.0,
         "median_business_days": 18,
-        "completed_count": 1
-      }
-    },
-    "sgl-hotels-pty-ltd": {
-      "id": "sgl-hotels-pty-ltd",
-      "canonical_name": "Sgl Hotels Pty Ltd",
-      "members": [
-        {
-          "name": "SGL HOTELS PTY LTD",
-          "identifier": "74 627 068 526",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-50013",
-            "merger_name": "Star Hotels - Fiveways Hotel Toowoomba",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-03-31T12:00:00Z",
-            "determination_date": "2026-04-23T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
         "completed_count": 1
       }
     },

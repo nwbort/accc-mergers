@@ -1,7 +1,7 @@
 """Decide which register matter pages the scraper should fetch.
 
 The ACCC register listing is paginated at 50 rows per page over a sort that
-is not stable across requests: scrape.sh fetches each page as its own HTTP
+is not stable across requests: the scraper fetches each page as its own HTTP
 request, and rows that tie on the sort key can move between those requests.
 The result is that one crawl serves the same matter on two adjacent pages
 and silently drops another. Observed live on a 12-page crawl: 554 rows
@@ -33,7 +33,8 @@ import os
 import sys
 from urllib.parse import unquote, urlparse
 
-from scripts.cutoff import CUTOFF_WEEKS, should_skip_merger
+from scripts.cutoff import CUTOFF_WEEKS, parse_matter_ids, should_skip_merger
+from scripts.merger_filters import load_mergers_or_empty
 
 
 def normalize_target(path: str) -> str:
@@ -50,7 +51,7 @@ def normalize_target(path: str) -> str:
 
 
 def select_targets(listing_paths, mergers, cutoff_weeks: int = CUTOFF_WEEKS,
-                   scrape_all: bool = False):
+                   scrape_all: bool = False, include_ids=()):
     """Choose the matter paths to fetch.
 
     Args:
@@ -58,6 +59,9 @@ def select_targets(listing_paths, mergers, cutoff_weeks: int = CUTOFF_WEEKS,
         mergers: Records already in mergers.json.
         cutoff_weeks: Weeks after determination at which a matter goes cold.
         scrape_all: Ignore cutoff dates — fetch every matter we know of.
+        include_ids: Merger IDs to fetch even if past cutoff: the matters an
+            ACCC register email says have changed. Cutoff assumes a decided
+            matter has gone quiet, and the email is direct evidence it hasn't.
 
     Returns:
         (paths, stats) where paths preserves listing order (listing links
@@ -68,6 +72,8 @@ def select_targets(listing_paths, mergers, cutoff_weeks: int = CUTOFF_WEEKS,
     ids_by_key = {}
     skip_keys = {}
     known_paths = []
+    include_ids = set(include_ids)
+    included = []
     for merger in mergers:
         url = merger.get('url', '')
         if not url:
@@ -80,7 +86,11 @@ def select_targets(listing_paths, mergers, cutoff_weeks: int = CUTOFF_WEEKS,
         if merger_id:
             ids_by_key[key] = merger_id
         if not scrape_all and should_skip_merger(merger, cutoff_weeks=cutoff_weeks):
-            skip_keys[key] = path
+            if merger_id in include_ids:
+                included.append({'merger_id': merger_id, 'path': path})
+                known_paths.append(path)
+            else:
+                skip_keys[key] = path
         else:
             known_paths.append(path)
 
@@ -99,6 +109,8 @@ def select_targets(listing_paths, mergers, cutoff_weeks: int = CUTOFF_WEEKS,
         'recovered': 0,
         'recovered_paths': [],
         'recovered_mergers': [],
+        'included': len(included),
+        'included_mergers': included,
     }
 
     for path in listing_paths:
@@ -156,23 +168,30 @@ def select_targets(listing_paths, mergers, cutoff_weeks: int = CUTOFF_WEEKS,
     return paths, stats
 
 
-def load_mergers(mergers_json_path: str):
-    """Read mergers.json, treating a missing or unreadable file as empty."""
-    if not os.path.exists(mergers_json_path):
-        return []
-    try:
-        with open(mergers_json_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-    except (json.JSONDecodeError, IOError):
-        return []
-    return data if isinstance(data, list) else []
+def print_selection_report(stats: dict, file=None) -> None:
+    """Describe a selection to stderr (or ``file``), as the scraper logs it."""
+    file = file if file is not None else sys.stderr
+    if stats['duplicates']:
+        print(f"    Listing served {stats['duplicates']} duplicate link(s)", file=file)
+    if stats['skipped']:
+        print(f"    Skipping {stats['skipped']} merger(s) past cutoff", file=file)
+    if stats['skipped_unlisted']:
+        print(f"    {stats['skipped_unlisted']} more past cutoff were missing from the listing", file=file)
+    if stats['included']:
+        names = ', '.join(m['merger_id'] for m in stats['included_mergers'])
+        print(f"    Fetching {stats['included']} emailed merger(s) despite cutoff: {names}",
+              file=file)
+    if stats['recovered']:
+        print(f"    Recovered {stats['recovered']} merger(s) missing from the listing:", file=file)
+        for path in stats['recovered_paths']:
+            print(f"    - {path}", file=file)
 
 
 def main():
     """Read listing paths on stdin, write the paths to fetch on stdout.
 
     Usage:
-        pup ... | python3 scrape_targets.py [--all] [mergers.json]
+        python -m scripts.scrape.scrape_targets [--all] [mergers.json] < links.txt
 
     Progress detail goes to stderr so stdout stays a clean path list.
     """
@@ -199,34 +218,32 @@ def main():
         help=f'Weeks after determination to cut off (default: {CUTOFF_WEEKS})'
     )
     parser.add_argument(
+        '--include-ids',
+        default='',
+        help='Merger IDs (comma/space separated) to fetch even if past cutoff, '
+             'e.g. the matters named in an ACCC register email'
+    )
+    parser.add_argument(
         '--stats-json',
         help='Write the selection stats to this path as JSON (for run summaries)'
     )
     args = parser.parse_args()
 
     listing_paths = [line.strip() for line in sys.stdin if line.strip()]
-    mergers = load_mergers(args.mergers_json)
+    mergers = load_mergers_or_empty(args.mergers_json)
     paths, stats = select_targets(
         listing_paths,
         mergers,
         cutoff_weeks=args.cutoff_weeks,
         scrape_all=args.all,
+        include_ids=parse_matter_ids(args.include_ids),
     )
 
     if args.stats_json:
         with open(args.stats_json, 'w', encoding='utf-8') as f:
             json.dump(stats, f, indent=2)
 
-    if stats['duplicates']:
-        print(f"    Listing served {stats['duplicates']} duplicate link(s)", file=sys.stderr)
-    if stats['skipped']:
-        print(f"    Skipping {stats['skipped']} merger(s) past cutoff", file=sys.stderr)
-    if stats['skipped_unlisted']:
-        print(f"    {stats['skipped_unlisted']} more past cutoff were missing from the listing", file=sys.stderr)
-    if stats['recovered']:
-        print(f"    Recovered {stats['recovered']} merger(s) missing from the listing:", file=sys.stderr)
-        for path in stats['recovered_paths']:
-            print(f"    - {path}", file=sys.stderr)
+    print_selection_report(stats)
 
     for path in paths:
         print(path)

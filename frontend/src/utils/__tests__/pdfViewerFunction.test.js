@@ -293,6 +293,63 @@ describe('matter ID case redirect', () => {
   });
 });
 
+describe('stale slug redirect', () => {
+  // MERGER_JSON's name slugifies to this.
+  const current = 'https://mergers.fyi/mergers/MN-01068/woolworths-coles-kalgoorlie';
+  const env = () => makeEnv({ [dataPath]: jsonResponse(MERGER_JSON) });
+
+  it('sends a slug from an earlier name to the current one', async () => {
+    const response = await onRequest(
+      makeContext({ url: 'https://mergers.fyi/mergers/MN-01068/coles-kalgoorlie?ref=x', env: env() }),
+    );
+
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe(`${current}?ref=x`);
+    // Not cached for good: a name can change back.
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=86400');
+  });
+
+  it('redirects bots too, before the link-preview page', async () => {
+    const response = await onRequest(
+      makeContext({
+        url: 'https://mergers.fyi/mergers/MN-01068/coles-kalgoorlie',
+        env: env(),
+        userAgent: 'LinkedInBot/1.0',
+      }),
+    );
+
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe(current);
+  });
+
+  it('passes the current slug through', async () => {
+    const response = await onRequest(makeContext({ url: current, env: env() }));
+    expect(response.status).toBe(599);
+  });
+
+  it('leaves the bare matter URL alone', async () => {
+    const response = await onRequest(
+      makeContext({ url: 'https://mergers.fyi/mergers/MN-01068', env: env() }),
+    );
+    expect(response.status).toBe(599);
+  });
+
+  it('passes through when the matter has no detail file', async () => {
+    const response = await onRequest(
+      makeContext({ url: 'https://mergers.fyi/mergers/MN-99999/anything', env: env() }),
+    );
+    expect(response.status).toBe(599);
+  });
+
+  it('never treats a document path as a slug', async () => {
+    // A .docx (not .pdf) passes through to the static asset untouched.
+    const response = await onRequest(
+      makeContext({ url: 'https://mergers.fyi/mergers/MN-01068/notice.docx', env: env() }),
+    );
+    expect(response.status).toBe(599);
+  });
+});
+
 describe('link-preview page for bots', () => {
   const detailUrl = 'https://mergers.fyi/mergers/MN-01068';
   const bot = 'LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)';

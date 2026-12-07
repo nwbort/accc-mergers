@@ -14,8 +14,9 @@
       "identifier_type": "ABN",
       "identifier": "98 163 322 914",
       "party_page": {
-        "id": "qib-group-holdings-pty-limited",
-        "name": "Qib Group Holdings Pty Limited"
+        "id": "steadfast-group",
+        "name": "Steadfast Group",
+        "curated": true
       }
     }
   ],
@@ -36,8 +37,9 @@
       "identifier_type": "ABN",
       "identifier": "98 073 659 677",
       "party_page": {
-        "id": "steadfast-group-ltd",
-        "name": "Steadfast Group Ltd"
+        "id": "steadfast-group",
+        "name": "Steadfast Group",
+        "curated": true
       }
     }
   ],
@@ -87,7 +89,7 @@
     },
     {
       "merger_id": "MN-25056",
-      "merger_name": "Amwins / Dragoneer / KKR Consortium \u2013 Steadfast",
+      "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
       "acquirers": [
         "Starboard BidCo Pty Ltd",
         "Amwins Group, Inc"
@@ -95,7 +97,7 @@
       "targets": [
         "STEADFAST GROUP LTD"
       ],
-      "status": "Under assessment"
+      "accc_determination": "Approved"
     },
     {
       "merger_id": "MN-60059",
@@ -106,7 +108,7 @@
       "targets": [
         "IRONBARK INVESTMENT PARTNERS PTY LIMITED"
       ],
-      "status": "Under assessment"
+      "accc_determination": "Approved"
     }
   ],
   "phase_1_estimate": {
@@ -134,6 +136,11 @@
     "max_days_witness": "WA-25023",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-05-13",
+    "confidence": "medium"
   },
   "og_card": "notified-to-the-accc.png"
 }

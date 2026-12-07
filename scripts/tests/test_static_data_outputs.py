@@ -525,6 +525,13 @@ class TestIndustriesGenerateIndex:
         assert payload['total_mergers'] == 3
         assert payload['total_industries'] == 2
 
+    def test_splits_counts_into_notifications_and_waivers(self):
+        payload = industries.generate_index(_enriched_fixture())
+        assert payload['total_notifications'] == 2
+        assert payload['total_waivers'] == 1
+        for i in payload['industries']:
+            assert i['notification_count'] + i['waiver_count'] == i['merger_count']
+
 
 def _division_file(tmp_path, stem):
     with open(tmp_path / 'industries' / f'{stem}.json') as f:
@@ -1838,149 +1845,6 @@ class TestReferralsByQuarter:
 
 
 # ---------------------------------------------------------------------------
-# durations.referral_probability_by_day (not exposed in any output file)
-# ---------------------------------------------------------------------------
-
-def _phase1_notification(mid, det_date, referred=False):
-    """A completed Phase 1 notification notified 2025-02-03, deciding on
-    ``det_date`` — a referral to Phase 2 if ``referred``, otherwise an approval.
-    """
-    events = [{'title': 'Merger notified to ACCC', 'date': '2025-02-03T09:00:00Z'}]
-    if referred:
-        events.append({'title': 'Decision to Proceed to a Phase 2 review', 'date': det_date})
-    else:
-        events.append({'title': 'Phase 1 - Determination', 'date': det_date})
-    return {
-        'merger_id': mid,
-        'merger_name': mid,
-        'status': 'Under assessment' if referred else 'Determined',
-        'accc_determination': None if referred else 'Approved',
-        'stage': 'Phase 2 - detailed assessment' if referred else 'Phase 1 - preliminary assessment',
-        'effective_notification_datetime': '2025-02-03T09:00:00Z',
-        'determination_publication_date': None if referred else det_date,
-        'page_modified_datetime': det_date,
-        'anzsic_codes': [{'code': '0600', 'name': 'Coal Mining'}],
-        'acquirers': ['A'], 'targets': ['B'], 'other_parties': [],
-        'url': f'https://example.com/{mid}',
-        'events': events,
-    }
-
-
-def _referral_probability_fixture():
-    """Completed and excluded Phase 1 matters with controlled durations.
-
-    All notified 2025-02-03; end dates chosen for a known business-day duration:
-
-    - CD-01 cleared, 9 BD
-    - CD-02 cleared, 18 BD
-    - CD-03 cleared, 23 BD
-    - CD-04 referred, 27 BD
-    - CD-05 referred, 35 BD
-    - CD-06 in progress (no outcome) — excluded (no known outcome yet)
-    - CD-07 waiver — excluded entirely
-    """
-    return [
-        _phase1_notification('CD-01', '2025-02-14T12:00:00Z'),              # 9 BD, cleared
-        _phase1_notification('CD-02', '2025-02-27T12:00:00Z'),              # 18 BD, cleared
-        _phase1_notification('CD-03', '2025-03-06T12:00:00Z'),              # 23 BD, cleared
-        _phase1_notification('CD-04', '2025-03-13T12:00:00Z', referred=True),  # 27 BD, referred
-        _phase1_notification('CD-05', '2025-03-25T12:00:00Z', referred=True),  # 35 BD, referred
-        {
-            'merger_id': 'CD-06',
-            'merger_name': 'In progress',
-            'status': 'Under assessment',
-            'accc_determination': None,
-            'stage': 'Phase 1 - preliminary assessment',
-            'effective_notification_datetime': '2025-02-03T09:00:00Z',
-            'determination_publication_date': None,
-            'page_modified_datetime': '2025-02-03T09:30:00Z',
-            'anzsic_codes': [{'code': '0600', 'name': 'Coal Mining'}],
-            'acquirers': ['C'], 'targets': ['D'], 'other_parties': [],
-            'url': 'https://example.com/CD-06',
-            'events': [{'title': 'Merger notified to ACCC', 'date': '2025-02-03T09:00:00Z'}],
-        },
-        {
-            'merger_id': 'CD-07',
-            'merger_name': 'Waiver',
-            'status': 'Determined',
-            'accc_determination': 'Waiver granted',
-            'stage': 'Waiver',
-            'effective_notification_datetime': '2025-02-03T09:00:00Z',
-            'determination_publication_date': '2025-02-14T12:00:00Z',
-            'page_modified_datetime': '2025-02-14T12:30:00Z',
-            'anzsic_codes': [{'code': '0600', 'name': 'Coal Mining'}],
-            'acquirers': ['E'], 'targets': ['F'], 'other_parties': [],
-            'url': 'https://example.com/CD-07',
-            'events': [{'title': 'Waiver application received', 'date': '2025-02-03T09:00:00Z'}],
-        },
-    ]
-
-
-class TestReferralProbabilityByDay:
-    def _probs(self):
-        enriched = [enrich_merger(m) for m in _referral_probability_fixture()]
-        return durations.referral_probability_by_day(enriched)['probabilities']
-
-    def test_output_is_a_positional_probability_list(self):
-        # One float per business day, index == the business day, from day 0 up to
-        # the longest completed review (35 BD) — so 36 entries, day 0 through 35.
-        probs = self._probs()
-        assert all(isinstance(p, float) for p in probs)
-        assert len(probs) == 36
-
-    def test_not_exposed_in_analysis_payload(self):
-        # The curve is a backend building block only — it must not leak into the
-        # published analysis.json.
-        payload = analysis.generate([enrich_merger(m) for m in _referral_probability_fixture()])
-        assert 'referral_probability_by_day' not in payload
-
-    def test_day_zero_and_one_equal_overall_referral_rate(self):
-        # Every completed review is "still open" going into day 0/1: 2 of 5
-        # referred. CD-06 (in progress) and CD-07 (waiver) are excluded.
-        probs = self._probs()
-        assert probs[0] == 0.4
-        assert probs[1] == 0.4
-
-    def test_probability_conditions_on_still_open_pool(self):
-        # Going into day 19 only 23, 27, 35 remain open (2 of them referred);
-        # by day 24 only the two referred matters (27, 35) are left — a raw share
-        # of 1.0, clamped to the 0.99 ceiling.
-        probs = self._probs()
-        assert probs[19] == 0.67  # 2/3, rounded to 2dp
-        assert probs[24] == 0.99
-
-    def test_probability_is_weakly_monotonic(self):
-        probs = self._probs()
-        assert probs == sorted(probs)
-
-    def test_probability_is_capped_at_99_percent(self):
-        assert max(self._probs()) == 0.99
-
-    def test_probabilities_are_rounded_to_two_decimals(self):
-        # The frontend renders these as whole-number percentages, so anything
-        # finer than 2dp is dead weight in the published file.
-        probs = self._probs()
-        assert all(p == round(p, 2) for p in probs)
-
-    def test_ratchet_holds_probability_up_when_raw_share_dips(self):
-        # One referred at 18 BD, two cleared at 9 and 27 BD. The raw share peaks
-        # at 1/2 while both the 18 (referred) and 27 (cleared) matters are open,
-        # then the referral drops out at day 19 leaving only a clearance — a raw
-        # share of 0. The ratchet must hold the exposed probability at 0.5.
-        enriched = [enrich_merger(m) for m in [
-            _phase1_notification('RT-01', '2025-02-14T12:00:00Z'),                 # 9 BD, cleared
-            _phase1_notification('RT-02', '2025-02-27T12:00:00Z', referred=True),  # 18 BD, referred
-            _phase1_notification('RT-03', '2025-03-13T12:00:00Z'),                 # 27 BD, cleared
-        ]]
-        probs = durations.referral_probability_by_day(enriched)['probabilities']
-        assert probs[18] == 0.5
-        assert probs[27] == 0.5  # raw share is 0 here, but ratcheted up
-
-    def test_empty_input(self):
-        assert durations.referral_probability_by_day([]) == {"probabilities": []}
-
-
-# ---------------------------------------------------------------------------
 # analysis.by_commission_division
 # ---------------------------------------------------------------------------
 
@@ -2870,6 +2734,27 @@ class TestTheoriesOfHarmGenerate:
         assert any('meaningfully constrain the merged entity' in e for e in excerpts)
         assert any('compete closely in Western Australia' in e for e in excerpts)
 
+    def test_item_with_sub_items_is_classified_on_its_flattened_text(self):
+        mergers = [{
+            'merger_id': 'MN-20040',
+            'merger_name': 'Tabcorp - BetMakers',
+            'events': [{
+                'phase2_notice_matters_to_investigate': [{
+                    'heading': 'Relevant areas of competition',
+                    'items': [{
+                        'text': 'The extent to which racing and sports wagering are substitutes, including:',
+                        'sub_items': ['whether new entry and expansion is likely, and'],
+                    }],
+                }],
+            }],
+        }]
+        payload = theories_of_harm.generate(mergers, {})
+        excerpts = [m['excerpt'] for m in payload['categories']['entry_barriers']['matters']]
+        assert excerpts == [
+            'The extent to which racing and sports wagering are substitutes, including:'
+            ' whether new entry and expansion is likely, and'
+        ]
+
     def test_coordinated_effects_from_real_nocc_excerpt(self):
         payload = theories_of_harm.generate([], _nocc_fixture())
         matters = payload['categories']['coordinated_effects']['matters']
@@ -3432,6 +3317,13 @@ class TestExtensionsGenerate:
         assert s['phase_2_preceded_by_extension_pct'] == 100.0
         escalated = next(m for m in payload['matters'] if m['merger_id'] == 'MN-0005')
         assert escalated['escalated_to_phase_2'] is True
+
+
+def test_normalise_division_full_commission():
+    from scripts.generate.static_data.outputs.analysis import _normalise_division
+
+    assert _normalise_division('Determination made by the Commission') == 'The Commission'
+    assert _normalise_division('Decision made by the Commission.') == 'The Commission'
 
 
 def test_normalise_division_folds_variants():

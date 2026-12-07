@@ -1,12 +1,14 @@
 {
   "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/macquarie-global-infrastructure-fund-serv",
   "merger_name": "Macquarie Global Infrastructure Fund - SERV",
-  "status": "Under assessment",
+  "status": "Assessment completed",
   "merger_id": "MN-75059",
   "effective_notification_datetime": "2026-10-07T12:00:00Z",
   "original_notification_datetime": "2026-10-07T12:00:00Z",
   "stage": "Phase 1 - initial assessment",
   "end_of_determination_period": "2026-12-07T12:00:00Z",
+  "determination_publication_date": "2026-12-04T12:00:00Z",
+  "accc_determination": "Approved",
   "consultation_response_due_date": "2026-10-15T12:00:00Z",
   "acquirers": [
     {
@@ -97,13 +99,27 @@
       "title": "Timeline extended by 13 business days \u2013 following request by parties",
       "display_title": "Timeline extended by 13 business days \u2013 following request by parties",
       "phase": null
+    },
+    {
+      "date": "2026-12-04T12:00:00Z",
+      "title": "Macquarie Global Infrastructure Fund - SERV - Phase 1 Determination",
+      "display_title": "Phase 1 - initial assessment determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/MGIF%20SERV%20-%20Phase%201%20determination%20-%204%20December%202026.pdf",
+      "determination_table_content": [
+        {
+          "item": "Reasons for determination",
+          "details": "When making a determination in Phase 1, the Australian Competition\nand Consumer Commission (ACCC) undertakes a competition\nassessment and considers whether it is appropriate for an\nacquisition to be approved or subject to further assessment in\nPhase 2 in accordance with section 51ABZJ of the Competition and\nConsumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have\nregard to the object of the Act and all relevant matters, including the\ninterests of consumers.\nFor more information about the ACCC\u2019s approach to considering\nnotified acquisitions, see the ACCC\u2019s merger assessment guidelines\nand interim merger process guidelines.\nIn conducting its competition assessment, the ACCC has considered\nthe information and documents that were submitted with the\nnotification form, information from third partes and publicly available\ninformation.\nThe ACCC has determined that the Acquisition may be put into\neffect as it considers that the Acquisition would be unlikely to have\nthe effect of substantially lessening competition in any market. In\nreaching its decision, and based on the material before it, the ACCC\nmakes the following findings.\n\u2022 Each State or Territory land registry operator is the sole\nauthorised provider of registry services within their State or\nTerritory, and does not compete with other land registry\noperators when providing registry services in their own\njurisdiction.\n\u2022 Some third parties raised concerns that funds managed by MAM\ncurrently have interests in the South Australian, Western\nAustralian and New South Wales land registry operators, and\npost-acquisition would also have an interest in the Victorian land\nregistry operator. They were concerned that MAM and/or funds\nmanaged by MAM, may be able to foreclose downstream\nproviders of property data and information services across\nthese jurisdictions.\n\u2022 On the evidence before it, the ACCC does not consider it is likely\nthat funds managed by MAM, including MGIF, would have the\nability and/or incentive post-Acquisition to foreclose\ndownstream information brokers\u2019 access to land registry data\nused to supply land data products or products derived from\naggregated land data and titles.\n\u2022 Privatised land registry operators are constrained by the pricing\ncontrols on the statutory products they provide and the\nconcession arrangements they operate under, which are\noverseen by the State and require a range of approvals by the\nState.\n\u2022 The varying concession arrangements across different States\nlimit the ability of land registry operators to develop value-added\nproducts derived from land and titles data from different\njurisdictions.\n\u2022 The ACCC notes that how States design concession\narrangements is important to competition. Once those\narrangements are in place, ongoing administration and\nenforcement by the States is critical to maintaining the\nconditions for competition including in the downstream markets\nfor property data and information broking."
+        }
+      ],
+      "url_gh": "/mergers/MN-75059/MGIF SERV - Phase 1 determination - 4 December 2026.pdf",
+      "is_determination_event": true,
+      "phase": "Phase 1"
     }
   ],
   "is_waiver": false,
-  "accc_determination": null,
   "has_conditions": false,
-  "phase_1_determination": null,
-  "phase_1_determination_date": null,
+  "phase_1_determination": "Approved",
+  "phase_1_determination_date": "2026-12-04T12:00:00Z",
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "has_questionnaire": true,
@@ -171,5 +187,10 @@
     "basis": "bracketed",
     "method_version": 1
   },
-  "og_card": "notified-to-the-accc.png"
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-09-11",
+    "confidence": "medium"
+  },
+  "og_card": "cleared-by-the-accc.png"
 }

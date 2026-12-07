@@ -60,8 +60,9 @@
       "identifier_type": "ABN",
       "identifier": "54 688 487 103",
       "party_page": {
-        "id": "sherwood-topco-ltd",
-        "name": "Sherwood Topco Ltd"
+        "id": "johns-lyng-group",
+        "name": "Johns Lyng Group",
+        "curated": true
       }
     }
   ],
@@ -182,6 +183,11 @@
     "max_days_witness": "WA-75034",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-07-17",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

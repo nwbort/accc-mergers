@@ -167,9 +167,9 @@ def strip_event_status(merger: dict) -> dict:
 
 
 # Fields carried by an enriched merger that no page on the site reads. They
-# stay in data/output/mergers.json (the offline artifact, and the CLI bundle's
-# source) and are dropped from the deployed per-merger files by
-# :func:`slim_for_site`.
+# stay in the full record (the CLI bundle, and the gitignored
+# data/output/mergers.json a local run writes for offline analysis) and are
+# dropped from the deployed per-merger files by :func:`slim_for_site`.
 SITE_UNUSED_MERGER_FIELDS = frozenset({
     'accc_determination_raw',        # normalised into accc_determination
     'page_modified_datetime',        # register bookkeeping
@@ -188,8 +188,8 @@ SITE_SPARSE_MERGER_FIELDS = frozenset({
 # related-party group, attached by :func:`link_related_parties`) always equals
 # the party's ``party_page`` link whenever both are present, so the deployed
 # file keeps only ``party_page``, whose ``curated`` flag carries the one fact
-# ``canonical`` added. It stays in data/output/mergers.json, and the list
-# payload keeps its name for search (outputs/list.py).
+# ``canonical`` added. It stays in the full record (the CLI bundle), and the
+# list payload keeps its name for search (outputs/list.py).
 SITE_PARTY_FIELDS = ('acquirers', 'targets', 'other_parties')
 SITE_UNUSED_PARTY_FIELDS = frozenset({'canonical'})
 
@@ -225,9 +225,10 @@ def slim_for_site(merger: dict) -> dict:
     """Return a copy of ``merger`` carrying only what the site renders.
 
     The deployed per-merger file is the merger detail page's payload and
-    nothing else — ``data/output/mergers.json`` keeps the complete record for
-    offline analysis and for the CLI bundle (generate-cli-data.sh), which
-    indexes every determination row into its full-text search. So the deployed
+    nothing else — the complete record goes to the CLI bundle
+    (``scripts/generate/cli_bundle.py``), which indexes every determination row
+    into its full-text search, and to the gitignored ``data/output/mergers.json``
+    a local run writes for offline analysis. So the deployed
     copy drops the fields no page reads and, from each event, the
     determination-table rows the page never renders, and from each party its
     ``canonical`` link (duplicated by ``party_page``). Each event's internal
@@ -1041,6 +1042,70 @@ def link_tribunal_appeals(enriched_mergers: list, appeals: dict) -> int:
     return linked
 
 
+def _foi_event(doc: dict, disclosure: dict, merger_id: str) -> dict:
+    """Turn one document released under FOI into a merger timeline event."""
+    reference = disclosure.get('reference')
+    title = doc.get('display_title') or doc.get('file') or 'FOI document'
+    file_name = doc.get('file')
+    return {
+        # Dated the day the ACCC published the release on its disclosure log,
+        # not the day the document was written, since that is when it became
+        # public and so when it is news on the timeline.
+        'date': _normalise_appeal_date(disclosure.get('published_date')),
+        'title': title,
+        'display_title': f"FOI release – {title}",
+        'url': doc.get('url'),
+        'url_gh': f"/mergers/{merger_id}/{file_name}" if file_name else None,
+        # Flags the event as released under FOI rather than published on the
+        # register, so the frontend can group a release's documents together.
+        'is_foi': True,
+        'foi_reference': reference,
+        'foi_url': disclosure.get('url'),
+        'foi_document_number': doc.get('document'),
+        'phase': None,
+    }
+
+
+def link_foi_disclosures(enriched_mergers: list, disclosures: dict) -> int:
+    """Fold documents released under FOI into each merger's timeline in-place.
+
+    ``disclosures`` is keyed by merger_id (``data/processed/foi_disclosures.json``),
+    each a list of FOI requests. Every released document becomes an event
+    (``is_foi``) dated the day its release was published on the ACCC's
+    disclosure log, and the merger gets ``foi_disclosures``: one entry per
+    request with its reference, log URL and published date. Returns the
+    number of mergers linked.
+    """
+    if not disclosures:
+        return 0
+
+    linked = 0
+    for merger in enriched_mergers:
+        mid = merger.get('merger_id', '')
+        records = disclosures.get(mid)
+        if not records:
+            continue
+        events = [
+            _foi_event(doc, record, mid)
+            for record in records
+            for doc in record.get('documents') or []
+        ]
+        merger['foi_disclosures'] = [
+            {
+                'reference': record.get('reference'),
+                'description': record.get('description'),
+                'url': record.get('url'),
+                'published_date': record.get('published_date'),
+                'document_count': len(record.get('documents') or []),
+            }
+            for record in records
+        ]
+        if events:
+            merger['events'] = list(merger.get('events') or []) + events
+        linked += 1
+    return linked
+
+
 # Federal Court review events are labelled with this prefix on the timeline,
 # as tribunal ones are with "Tribunal appeal –".
 JUDICIAL_REVIEW_EVENT_PREFIX = 'Federal Court'
@@ -1263,5 +1328,10 @@ def link_related_mergers(enriched_mergers: list, related_mergers: dict) -> int:
                 'relationship': related['relationship'],
                 'merger_name': name_lookup.get(related['merger_id'], ''),
             }
+            # Hand-written link text for this side (the pair's from_label /
+            # to_label), shown on the detail page in place of the generic
+            # wording for the relationship.
+            if related.get('label'):
+                m['related_merger']['label'] = related['label']
             linked += 1
     return linked

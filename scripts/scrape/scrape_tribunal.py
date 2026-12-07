@@ -1830,9 +1830,13 @@ def scrape(
         print("No tribunal matters with a tribunal_url to scrape.")
         return 0
 
-    scraped_by_key, failed, unmirrored = uc.loop().run_until_complete(
-        scrape_matters(targets, do_download=download and not dry_run)
-    )
+    # nodriver wants the loop uc.loop() makes (and sets as current). The
+    # Runner closes it afterwards as asyncio.run would: leftover tasks
+    # cancelled, async generators shut down, loop closed.
+    with asyncio.Runner(loop_factory=uc.loop) as runner:
+        scraped_by_key, failed, unmirrored = runner.run(
+            scrape_matters(targets, do_download=download and not dry_run)
+        )
 
     changed = 0
     delisted: list[tuple[str, dict]] = []

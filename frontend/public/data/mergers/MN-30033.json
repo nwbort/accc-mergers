@@ -60,8 +60,9 @@
       "identifier_type": "ABN",
       "identifier": "88 614 717 261",
       "party_page": {
-        "id": "freighter-group-pty-ltd",
-        "name": "Freighter Group Pty Ltd"
+        "id": "schmitz-cargobull",
+        "name": "Schmitz Cargobull",
+        "curated": true
       }
     }
   ],
@@ -182,6 +183,11 @@
     "max_days_witness": "WA-30032",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-08-04",
+    "confidence": "high"
   },
   "og_card": "cleared-by-the-accc.png"
 }

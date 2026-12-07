@@ -138,6 +138,16 @@
       "canonical_name": "Charter Hall",
       "members": [
         {
+          "name": "CHARTER HALL DIRECT SYDNEY AIRPORT FUND",
+          "identifier": "20 437 274 197",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "CHARTER HALL FLK FUNDS MANAGEMENT LIMITED",
+          "identifier": "99 138 125 881",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "CHARTER HALL HOLDINGS PTY. LIMITED",
           "identifier": "15 051 363 547",
           "identifier_type": "ABN"
@@ -168,7 +178,20 @@
             "determination_date": "2026-03-20T12:00:00Z"
           }
         ],
-        "target": [],
+        "target": [
+          {
+            "merger_id": "WA-75069",
+            "merger_name": "Australian Rugby League Commission \u2013 Novotel Sydney International Airport, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-13T12:00:00Z",
+            "determination_date": "2026-10-23T12:00:00Z"
+          }
+        ],
         "other": [
           {
             "merger_id": "WA-25016",
@@ -184,10 +207,10 @@
           }
         ]
       },
-      "merger_count": 2,
+      "merger_count": 3,
       "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 1,
+      "waiver_count": 2,
       "active_count": 0,
       "phase_duration": {
         "average_days": 31.0,
@@ -197,53 +220,11 @@
         "completed_count": 1
       },
       "waiver_duration": {
-        "average_days": 18.0,
-        "median_days": 18,
-        "average_business_days": 11.0,
-        "median_business_days": 11,
-        "completed_count": 1
-      }
-    },
-    "china-national-petroleum-corporation": {
-      "id": "china-national-petroleum-corporation",
-      "canonical_name": "China National Petroleum Corporation",
-      "members": [
-        {
-          "name": "China National Petroleum Corporation",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-55038",
-            "merger_name": "Woodside \u2013 PetroChina\u2019s interest in Browse unincorporated joint venture",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-18T12:00:00Z",
-            "determination_date": "2026-10-20T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 32.0,
-        "median_days": 32,
-        "average_business_days": 21.0,
-        "median_business_days": 21,
-        "completed_count": 1
+        "average_days": 14.0,
+        "median_days": 14.0,
+        "average_business_days": 9.5,
+        "median_business_days": 9.5,
+        "completed_count": 2
       }
     },
     "duxton-vineyards-pty-ltd": {
@@ -315,13 +296,13 @@
             "merger_id": "MN-60059",
             "merger_name": "Merchant Wealth Partners - minority investment in Ironbark Financial Group",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-02T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-24T12:00:00Z"
           }
         ],
         "other": [
@@ -355,8 +336,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 2,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      },
       "waiver_duration": {
         "average_days": 20.5,
         "median_days": 20.5,
@@ -664,6 +651,16 @@
       "canonical_name": "Stichting Pensioenfonds ABP",
       "members": [
         {
+          "name": "APG Asset Management NV",
+          "identifier": "Dutch commercial register number 58476369",
+          "identifier_type": null
+        },
+        {
+          "name": "Labiosa Investments Holding B.V.",
+          "identifier": "KVK number  99673215",
+          "identifier_type": null
+        },
+        {
           "name": "Stichting Pensioenfonds ABP",
           "identifier": "KVK number  41074000",
           "identifier_type": null
@@ -675,7 +672,20 @@
         }
       ],
       "mergers": {
-        "acquirer": [],
+        "acquirer": [
+          {
+            "merger_id": "WA-01130",
+            "merger_name": "ABP - Macquarie Agriculture Fund Crop Australia 2",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-29T12:00:00Z",
+            "determination_date": "2026-10-29T12:00:00Z"
+          }
+        ],
         "target": [],
         "other": [
           {
@@ -689,18 +699,6 @@
             "phase": "Waiver",
             "notification_date": "2026-10-16T12:00:00Z",
             "determination_date": "2026-11-10T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-01130",
-            "merger_name": "ABP - Macquarie Agriculture Fund Crop Australia 2",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-29T12:00:00Z",
-            "determination_date": "2026-10-29T12:00:00Z"
           }
         ]
       },

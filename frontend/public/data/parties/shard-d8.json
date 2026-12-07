@@ -186,25 +186,25 @@
             "merger_id": "MN-25058",
             "merger_name": "Healthe Care \u2013 Knox Private, Ringwood Private, Northpark Private, Victorian Rehabilitation Centre and Geelong Clinic",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-02T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-25T12:00:00Z"
           },
           {
             "merger_id": "MN-60052",
             "merger_name": "Healthe Care - Prince of Wales Private Hospital",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-02T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-25T12:00:00Z"
           }
         ]
       },
@@ -212,8 +212,14 @@
       "phase_1_count": 2,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 2,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 23.0,
+        "median_days": 23.0,
+        "average_business_days": 17.0,
+        "median_business_days": 17.0,
+        "completed_count": 2
+      },
       "waiver_duration": null
     },
     "newcastle-weighing-services-pty-ltd": {
@@ -258,6 +264,42 @@
       },
       "waiver_duration": null
     },
+    "powins-pty-ltd": {
+      "id": "powins-pty-ltd",
+      "canonical_name": "Powins Pty Ltd",
+      "members": [
+        {
+          "name": "POWINS PTY LTD",
+          "identifier": "90 603 450 148",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-85073",
+            "merger_name": "Ampcontrol - POWINS",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "restaurant-brands-australia-holdings-pty-ltd": {
       "id": "restaurant-brands-australia-holdings-pty-ltd",
       "canonical_name": "Restaurant Brands Australia Holdings Pty Ltd",
@@ -299,6 +341,86 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "slb": {
+      "id": "slb",
+      "canonical_name": "SLB",
+      "members": [
+        {
+          "name": "SLB N.V.",
+          "identifier": "Cura\u00e7ao  1674",
+          "identifier_type": null
+        },
+        {
+          "name": "SLB N.V. (SLB Limited)",
+          "identifier": "EIN  520684746",
+          "identifier_type": null
+        },
+        {
+          "name": "Schlumberger B.V.",
+          "identifier": "Kamer van Koophandel  27093931",
+          "identifier_type": null
+        },
+        {
+          "name": "Schlumberger Canada Limited",
+          "identifier": "2025732419",
+          "identifier_type": null
+        },
+        {
+          "name": "Schlumberger Technology Corporation",
+          "identifier": "EIN  221692661",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-75063",
+            "merger_name": "SLB (Schlumberger) - Kelvion",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-01T12:00:00Z",
+            "determination_date": "2026-11-25T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-75027",
+            "merger_name": "SLB \u2013 S&P Global\u2019s Geoscience Software Portfolio",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-06-30T12:00:00Z",
+            "determination_date": "2026-07-22T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 2,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      },
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
     },
     "stahl-netherlands-b-v": {
       "id": "stahl-netherlands-b-v",

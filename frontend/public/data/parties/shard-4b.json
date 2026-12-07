@@ -338,6 +338,90 @@
       },
       "waiver_duration": null
     },
+    "pbt-ostendo-pty-ltd": {
+      "id": "pbt-ostendo-pty-ltd",
+      "canonical_name": "Pbt Ostendo Pty Ltd",
+      "members": [
+        {
+          "name": "PBT OSTENDO PTY LTD",
+          "identifier": "64 632 947 909",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20057",
+            "merger_name": "Pine Australia \u2013 Progressive Business Technologies",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-03T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
+    "stone-finco-pty-ltd": {
+      "id": "stone-finco-pty-ltd",
+      "canonical_name": "Stone FinCo Pty Ltd",
+      "members": [
+        {
+          "name": "Stone FinCo Pty Ltd",
+          "identifier": "692 647 402",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-40055",
+            "merger_name": "Sheffield Group \u2013 Champion Fasteners",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-30T12:00:00Z",
+            "determination_date": "2026-11-19T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
     "united-initiators-opco-llc": {
       "id": "united-initiators-opco-llc",
       "canonical_name": "United Initiators OpCo LLC",
@@ -422,47 +506,41 @@
       },
       "waiver_duration": null
     },
-    "waymark-hotels-properties-no-45-pty-ltd-atf-the-goondiwindi-property-trust": {
-      "id": "waymark-hotels-properties-no-45-pty-ltd-atf-the-goondiwindi-property-trust",
-      "canonical_name": "Waymark Hotels Properties No 45 Pty Ltd ATF the Goondiwindi Property Trust",
+    "zeus-merger-sub-inc": {
+      "id": "zeus-merger-sub-inc",
+      "canonical_name": "Zeus Merger Sub, Inc",
       "members": [
         {
-          "name": "Waymark Hotels Properties No 45 Pty Ltd ATF the Goondiwindi Property Trust",
-          "identifier": "698 797 741",
-          "identifier_type": "ACN"
+          "name": "Zeus Merger Sub, Inc",
+          "identifier": "10765119",
+          "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [
+        "acquirer": [],
+        "target": [],
+        "other": [
           {
-            "merger_id": "WA-90038",
-            "merger_name": "Waymark Hotels Group \u2013 The Queensland Hotel, Goondiwindi, QLD",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
+            "merger_id": "MN-85068",
+            "merger_name": "Galderma - ZO Skin Health",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
             "has_conditions": false,
             "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-09-30T12:00:00Z"
+            "phase": "Phase 1",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": null
           }
-        ],
-        "target": [],
-        "other": []
+        ]
       },
       "merger_count": 1,
-      "phase_1_count": 0,
+      "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
       "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
-        "completed_count": 1
-      }
+      "waiver_duration": null
     }
   }
 }

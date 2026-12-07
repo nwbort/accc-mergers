@@ -3,6 +3,7 @@ import {
   calculateBusinessDays,
   calculateDuration,
   formatDate,
+  formatDigestRange,
   getBusinessDaysRemaining,
   getCalendarDaysUntil,
   getDaysRemaining,
@@ -10,6 +11,7 @@ import {
   isDatePast,
   isEventOngoing,
   isEventPast,
+  trailingMonths,
 } from '../dates';
 
 // Build a local Date constructor for YYYY-MM-DD so that tests are not
@@ -346,5 +348,78 @@ describe('multi-day events (isEventPast / isEventOngoing)', () => {
     expect(isEventPast({ date: '2026-11-09' })).toBe(true);
     expect(isEventPast({ date: '2026-11-10' })).toBe(false);
     expect(isEventOngoing({ date: '2026-11-09' })).toBe(false);
+  });
+});
+
+describe('trailingMonths', () => {
+  const labels = ['2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04',
+    '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
+
+  it('keeps the latest month and the twelve full months before it, slicing aligned series', () => {
+    const block = { labels, counts: labels.map((_, i) => i), as_at: '2026-11-30', other: [1, 2] };
+    const cut = trailingMonths(block);
+    expect(cut.labels).toEqual(labels.slice(1));
+    expect(cut.counts).toEqual(block.counts.slice(1));
+    expect(cut.as_at).toBe('2026-11-30');
+    expect(cut.other).toEqual([1, 2]);
+  });
+
+  it('runs from December last year on 2 December, ending at the as-at month', () => {
+    const block = { labels, n: labels.map(() => 1) };
+    const cut = trailingMonths(block, { end: '2026-12', fill: 0 });
+    expect(cut.labels[0]).toBe('2025-12');
+    expect(cut.labels.at(-1)).toBe('2026-12');
+    expect(cut.labels).toHaveLength(13);
+    expect(cut.n.at(-1)).toBe(0);
+  });
+
+  it('gives a month with no label its own slot, filled', () => {
+    const block = { labels: ['2025-08', '2025-12', '2026-01', '2026-12'], n: [1, 2, 3, 4] };
+    const cut = trailingMonths(block, { fill: 0 });
+    expect(cut.labels).toHaveLength(13);
+    expect(cut.labels[0]).toBe('2025-12');
+    expect(cut.n).toEqual([2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4]);
+  });
+
+  it('starts a short series at its first month rather than padding it', () => {
+    const block = { labels: ['2026-10', '2026-11'], n: [1, 2] };
+    expect(trailingMonths(block)).toEqual(block);
+    expect(trailingMonths(block, { end: '2026-12', fill: 0 }))
+      .toEqual({ labels: ['2026-10', '2026-11', '2026-12'], n: [1, 2, 0] });
+    expect(trailingMonths(undefined)).toBeUndefined();
+  });
+});
+
+describe('formatDigestRange', () => {
+  const START = '2026-11-30T00:00:00+11:00';
+  const END = '2026-12-06T23:59:59.999999+11:00';
+  // vi.stubEnv sets process.env.TZ, which Node honours from the next Date.
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('reads the week off the stored days', () => {
+    expect(formatDigestRange(START, END)).toBe('30 November to 6 December 2026');
+    expect(formatDigestRange('2026-12-07T00:00:00+11:00', '2026-12-13T23:59:59+11:00'))
+      .toBe('7-13 December 2026');
+    expect(formatDigestRange('2026-12-28T00:00:00+11:00', '2027-01-03T23:59:59+11:00'))
+      .toBe('28 December to 3 January 2027');
+    expect(formatDigestRange(END, END)).toBe('6 December 2026');
+  });
+
+  it("is the same week in New Zealand, where Sydney's Sunday night is Monday", () => {
+    vi.stubEnv('TZ', 'Pacific/Auckland');
+    // What the page used to do: the reader's clock, a day late.
+    expect(new Date(END).getDate()).toBe(7);
+    expect(formatDigestRange(START, END)).toBe('30 November to 6 December 2026');
+  });
+
+  it('and west of Sydney, where Monday midnight is still Sunday', () => {
+    vi.stubEnv('TZ', 'Australia/Perth');
+    expect(new Date(START).getDate()).toBe(29);
+    expect(formatDigestRange(START, END)).toBe('30 November to 6 December 2026');
+  });
+
+  it('says nothing rather than a wrong date', () => {
+    expect(formatDigestRange(null, END)).toBe('');
+    expect(formatDigestRange('nonsense', END)).toBe('');
   });
 });

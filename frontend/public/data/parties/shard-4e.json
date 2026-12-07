@@ -432,6 +432,52 @@
         "completed_count": 1
       }
     },
+    "the-star-entertainment-group": {
+      "id": "the-star-entertainment-group",
+      "canonical_name": "The Star Entertainment Group",
+      "members": [
+        {
+          "name": "THE STAR ENTERTAINMENT GC INVESTMENTS NO. 1 PTY LTD",
+          "identifier": "64 615 401 155",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "THE STAR ENTERTAINMENT GROUP LIMITED",
+          "identifier": "85 149 629 023",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "THE STAR ENTERTAINMENT QLD LIMITED",
+          "identifier": "78 010 741 045",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-75068",
+            "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-24T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "vault-minerals-limited": {
       "id": "vault-minerals-limited",
       "canonical_name": "Vault Minerals Limited",
@@ -525,6 +571,48 @@
         "median_days": 30,
         "average_business_days": 22.0,
         "median_business_days": 22,
+        "completed_count": 1
+      }
+    },
+    "yarra-capital-management-limited": {
+      "id": "yarra-capital-management-limited",
+      "canonical_name": "Yarra Capital Management Limited",
+      "members": [
+        {
+          "name": "YARRA CAPITAL MANAGEMENT LIMITED",
+          "identifier": "99 003 376 252",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-75074",
+            "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-01T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
         "completed_count": 1
       }
     }

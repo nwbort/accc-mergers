@@ -44,61 +44,6 @@
       },
       "waiver_duration": null
     },
-    "houma-holdings-pty-ltd": {
-      "id": "houma-holdings-pty-ltd",
-      "canonical_name": "Houma Holdings Pty Ltd",
-      "members": [
-        {
-          "name": "HOUMA HOLDINGS PTY LTD",
-          "identifier": "44 002 590 758",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-65043",
-            "merger_name": "New England Motor Group \u2013 Armidale Automotive Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Not approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-20T12:00:00Z",
-            "determination_date": "2026-11-12T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-05045",
-            "merger_name": "Grafton Motor Group \u2013 Grafton Mazda",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Not approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-07-31T12:00:00Z",
-            "determination_date": "2026-08-27T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25.0,
-        "average_business_days": 18.0,
-        "median_business_days": 18.0,
-        "completed_count": 2
-      }
-    },
     "howard-springs-op-co-pty-ltd": {
       "id": "howard-springs-op-co-pty-ltd",
       "canonical_name": "Howard Springs Op Co Pty Ltd",
@@ -284,6 +229,53 @@
         "completed_count": 2
       },
       "waiver_duration": null
+    },
+    "samsung-biologics": {
+      "id": "samsung-biologics",
+      "canonical_name": "Samsung Biologics",
+      "members": [
+        {
+          "name": "Samsung Biologics",
+          "identifier": "Corporation Registration Number (South Korea) 1201110566317",
+          "identifier_type": null
+        },
+        {
+          "name": "Samsung Peptide AG",
+          "identifier": "CHE 365.366.525",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-15058",
+            "merger_name": "Samsung Biologics - PolyPeptide Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-30T12:00:00Z",
+            "determination_date": "2026-11-26T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      }
     },
     "smile-partners-vic2-pty-ltd": {
       "id": "smile-partners-vic2-pty-ltd",

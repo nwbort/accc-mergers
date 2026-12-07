@@ -18,13 +18,13 @@
             "merger_id": "MN-10043",
             "merger_name": "ACURIO - Nepean, Sydney Southwest, and Campbelltown Private Hospitals",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-30T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-25T12:00:00Z"
           }
         ],
         "target": [],
@@ -34,8 +34,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "atlantic-holdco-limited": {
@@ -285,6 +291,48 @@
         "completed_count": 1
       }
     },
+    "caroline-springs-veterinary-centre-animal-hospital-pty-ltd": {
+      "id": "caroline-springs-veterinary-centre-animal-hospital-pty-ltd",
+      "canonical_name": "Caroline Springs Veterinary Centre & Animal Hospital Pty Ltd",
+      "members": [
+        {
+          "name": "Caroline Springs Veterinary Centre & Animal Hospital Pty Ltd",
+          "identifier": "52 091 016 885",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20056",
+            "merger_name": "Apiam - Caroline Springs Veterinary Centre & Animal Hospital",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-02T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 18.0,
+        "median_days": 18,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
     "datre-pty-ltd": {
       "id": "datre-pty-ltd",
       "canonical_name": "Datre Pty Ltd",
@@ -293,11 +341,28 @@
           "name": "DATRE PTY LTD",
           "identifier": "004 768 512",
           "identifier_type": "ACN"
+        },
+        {
+          "name": "Datre Pty Ltd",
+          "identifier": "004 768 512",
+          "identifier_type": "ACN"
         }
       ],
       "mergers": {
         "acquirer": [],
         "target": [
+          {
+            "merger_id": "MN-90048",
+            "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-27T12:00:00Z",
+            "determination_date": null
+          },
           {
             "merger_id": "WA-70044",
             "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, Melbourne (also known as The Carson)",
@@ -313,11 +378,11 @@
         ],
         "other": []
       },
-      "merger_count": 1,
-      "phase_1_count": 0,
+      "merger_count": 2,
+      "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": null,
       "waiver_duration": {
         "average_days": 32.0,
@@ -922,6 +987,48 @@
         "median_days": 25,
         "average_business_days": 18.0,
         "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
+    "the-trustee-for-kinselas-hotel-trust": {
+      "id": "the-trustee-for-kinselas-hotel-trust",
+      "canonical_name": "The Trustee for Kinselas Hotel Trust",
+      "members": [
+        {
+          "name": "The Trustee for Kinselas Hotel Trust",
+          "identifier": "44 204 559 776",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20049",
+            "merger_name": "Oscars Group - assets of Courthouse Hotel and Kinselas Hotel, Darlinghurst, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-22T12:00:00Z",
+            "determination_date": "2026-11-16T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
         "completed_count": 1
       }
     },

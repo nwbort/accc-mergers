@@ -1,0 +1,144 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ampcontrol-powins",
+  "merger_name": "Ampcontrol - POWINS",
+  "status": "Under assessment",
+  "merger_id": "MN-85073",
+  "effective_notification_datetime": "2026-12-01T12:00:00Z",
+  "original_notification_datetime": "2026-12-01T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-01T12:00:00Z",
+  "consultation_response_due_date": "2026-12-08T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "AMPCONTROL LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "28 000 915 542",
+      "party_page": {
+        "id": "ampcontrol-limited",
+        "name": "Ampcontrol Limited"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "POWINS PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "90 603 450 148",
+      "party_page": {
+        "id": "powins-pty-ltd",
+        "name": "Powins Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "WASHINGTON H. SOUL PATTINSON AND COMPANY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "38 687 534 023",
+      "party_page": {
+        "id": "washington-h-soul-pattinson-and-company-limited",
+        "name": "Washington H. Soul Pattinson And Company Limited"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "2439",
+      "name": "Other Electrical Equipment Manufacturing"
+    }
+  ],
+  "merger_description": "Ampcontrol Limited (**Ampcontrol**), an ultimately wholly owned subsidiary of Washington H. Soul Pattinson and Company Limited (ASX: SOL) (**Soul Patts**, together with its subsidiaries, the **Soul Patts Group**), proposes to acquire 100% of the shares in POWINS Pty Ltd (**POWINS**) (the **Acquisition**).\u00a0  \n\n  \n\nAmpcontrol is an Australian engineering and technology business that designs, manufactures, installs and maintains integrated electrical, electronic and control systems across the energy, resources and infrastructure sectors.\u00a0  \n\n  \n\nPOWINS is an Australian designer, manufacturer and supplier of modular electrical solutions, including transportable switchrooms and containerised solutions, switchgear, and transformers.  \n\n  \n\nSoul Patts Group is an ASX50 diversified investment company with investments across a range of industries and asset classes, including listed equities, private markets, fixed income and real assets.",
+  "events": [
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Ampcontrol%20%E2%80%93%20POWINS%20-%20Questionnaire%20-%201%20December%202026.docx",
+      "url_gh": "/mergers/MN-85073/Ampcontrol \u2013 POWINS - Questionnaire - 1 December 2026.pdf",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-20024",
+      "merger_name": "KK Group Invest - PowerCon",
+      "acquirers": [
+        "KK Group Invest A/S"
+      ],
+      "targets": [
+        "PowerCon Holding ApS"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-90004",
+      "merger_name": "Crossmuller \u2013 GEM",
+      "acquirers": [
+        "CROSSMULLER PTY. LIMITED"
+      ],
+      "targets": [
+        "GEMCORP Holdings Pty Ltd"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-25056",
+      "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
+      "acquirers": [
+        "Starboard BidCo Pty Ltd",
+        "Amwins Group, Inc"
+      ],
+      "targets": [
+        "STEADFAST GROUP LTD"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
+    "as_of": "2026-12-01",
+    "estimated_at": "2026-12-01",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 20,
+    "min_days": null,
+    "max_days": 36,
+    "id_issued_estimated": "2026-11-11",
+    "id_issued_before": null,
+    "id_issued_after": "2026-10-26",
+    "min_days_witness": null,
+    "max_days_witness": "WA-85067",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-11",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

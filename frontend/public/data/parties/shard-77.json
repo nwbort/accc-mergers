@@ -2,6 +2,68 @@
   "shard": 119,
   "shard_count": 256,
   "parties": {
+    "activ-medical-disposable": {
+      "id": "activ-medical-disposable",
+      "canonical_name": "Activ Medical Disposable",
+      "members": [
+        {
+          "name": "Activ Medical Disposables S.A.S.",
+          "identifier": "RCS N\u00eemes  490 199 577",
+          "identifier_type": null
+        },
+        {
+          "name": "Activ Medical Disposables UK Ltd",
+          "identifier": "Company Number  11622667",
+          "identifier_type": null
+        },
+        {
+          "name": "Activ Medical Iberica, S.L.U.",
+          "identifier": "B99499667",
+          "identifier_type": null
+        },
+        {
+          "name": "Active Medical Disposable, S.A.U.",
+          "identifier": "NIF A64247182",
+          "identifier_type": null
+        },
+        {
+          "name": "Financi\u00e8re de la Salicorne S.A.S.",
+          "identifier": "RCS N\u00eemes  903 600 021",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-70042",
+            "merger_name": "Attindas \u2013 Activ Medical Disposable group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-01T12:00:00Z",
+            "determination_date": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "beazley-plc": {
       "id": "beazley-plc",
       "canonical_name": "Beazley plc",
@@ -43,48 +105,6 @@
         "completed_count": 1
       },
       "waiver_duration": null
-    },
-    "bhp-metcoal-holdings-pty-ltd": {
-      "id": "bhp-metcoal-holdings-pty-ltd",
-      "canonical_name": "Bhp Metcoal Holdings Pty Ltd",
-      "members": [
-        {
-          "name": "BHP METCOAL HOLDINGS PTY LTD",
-          "identifier": "77 125 531 017",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-45031",
-            "merger_name": "Centurion \u2013 Boundary variation in respect of Red Hill Mining Lease",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-12T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 31.0,
-        "median_days": 31,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
-        "completed_count": 1
-      }
     },
     "business-and-assets-comprising-newstead-medical-and-kings-meadows-medical-centre": {
       "id": "business-and-assets-comprising-newstead-medical-and-kings-meadows-medical-centre",
@@ -128,6 +148,48 @@
         "completed_count": 1
       }
     },
+    "champion-fasteners-pty-ltd": {
+      "id": "champion-fasteners-pty-ltd",
+      "canonical_name": "Champion Fasteners Pty Ltd",
+      "members": [
+        {
+          "name": "Champion Fasteners Pty Ltd",
+          "identifier": "627 830 513",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-40055",
+            "merger_name": "Sheffield Group \u2013 Champion Fasteners",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-30T12:00:00Z",
+            "determination_date": "2026-11-19T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
     "colevale-estates-pty-ltd-m-t-populin-pty-ltd-twin-rock-pty-ltd": {
       "id": "colevale-estates-pty-ltd-m-t-populin-pty-ltd-twin-rock-pty-ltd",
       "canonical_name": "Colevale Estates Pty Ltd & M & T Populin Pty Ltd & Twin Rock Pty Ltd",
@@ -166,48 +228,6 @@
         "median_days": 36,
         "average_business_days": 25.0,
         "median_business_days": 25,
-        "completed_count": 1
-      },
-      "waiver_duration": null
-    },
-    "cvet-topco-gp-llc": {
-      "id": "cvet-topco-gp-llc",
-      "canonical_name": "CVET Topco GP, LLC.",
-      "members": [
-        {
-          "name": "CVET Topco GP, LLC.",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-55037",
-            "merger_name": "Covetrus \u2014 MWI",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-08T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
         "completed_count": 1
       },
       "waiver_duration": null
@@ -553,13 +573,13 @@
       },
       "waiver_duration": null
     },
-    "qic-limited": {
-      "id": "qic-limited",
-      "canonical_name": "Qic Limited",
+    "photolibrary-pty-limited": {
+      "id": "photolibrary-pty-limited",
+      "canonical_name": "Photolibrary Pty Limited",
       "members": [
         {
-          "name": "QIC LIMITED",
-          "identifier": "95 942 373 762",
+          "name": "PHOTOLIBRARY PTY LIMITED",
+          "identifier": "53 088 535 077",
           "identifier_type": "ABN"
         }
       ],
@@ -568,16 +588,16 @@
         "target": [],
         "other": [
           {
-            "merger_id": "WA-60019",
-            "merger_name": "QIC \u2013 CopperString Project assets from Powerlink Queensland",
+            "merger_id": "WA-70054",
+            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-05-13T12:00:00Z",
-            "determination_date": "2026-06-10T12:00:00Z"
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-07T12:00:00Z"
           }
         ]
       },
@@ -588,8 +608,8 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
+        "average_days": 26.0,
+        "median_days": 26,
         "average_business_days": 18.0,
         "median_business_days": 18,
         "completed_count": 1

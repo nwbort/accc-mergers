@@ -86,6 +86,42 @@
         "completed_count": 1
       }
     },
+    "calytrix-bio-inc": {
+      "id": "calytrix-bio-inc",
+      "canonical_name": "Calytrix Bio, Inc.",
+      "members": [
+        {
+          "name": "Calytrix Bio, Inc.",
+          "identifier": "334254169 (IRS Employer Identification Number)",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-60068",
+            "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-02T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "connecting-families-centred-care-pty-ltd": {
       "id": "connecting-families-centred-care-pty-ltd",
       "canonical_name": "Connecting Families Centred Care Pty Ltd",
@@ -212,6 +248,48 @@
         "completed_count": 1
       }
     },
+    "iep-technologies-gmbh-germany": {
+      "id": "iep-technologies-gmbh-germany",
+      "canonical_name": "IEP Technologies GmbH (Germany)",
+      "members": [
+        {
+          "name": "IEP Technologies GmbH (Germany)",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-60067",
+            "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
+    },
     "mosman-prestige-cars-pty-ltd": {
       "id": "mosman-prestige-cars-pty-ltd",
       "canonical_name": "Mosman Prestige Cars Pty Ltd",
@@ -248,33 +326,33 @@
       "phase_duration": null,
       "waiver_duration": null
     },
-    "pearson-plc": {
-      "id": "pearson-plc",
-      "canonical_name": "Pearson plc.",
+    "proven-air-conditioning-pty-ltd": {
+      "id": "proven-air-conditioning-pty-ltd",
+      "canonical_name": "Proven Air Conditioning Pty Ltd",
       "members": [
         {
-          "name": "Pearson plc.",
-          "identifier": "UK Company Number  00053723",
-          "identifier_type": null
+          "name": "PROVEN AIR CONDITIONING PTY LTD",
+          "identifier": "36 641 645 936",
+          "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
-            "merger_id": "WA-80050",
-            "merger_name": "Pearson plc \u2013 Workera Corp",
+            "merger_id": "WA-75070",
+            "merger_name": "Lighthouse \u2013 Proven Air Conditioning",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-10-05T12:00:00Z",
-            "determination_date": "2026-11-02T12:00:00Z"
+            "notification_date": "2026-11-03T12:00:00Z",
+            "determination_date": "2026-11-24T12:00:00Z"
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,
@@ -283,10 +361,10 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
         "completed_count": 1
       }
     },

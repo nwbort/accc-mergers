@@ -11,7 +11,7 @@ This project's own data is licensed under CC BY 4.0 (see
 
 ### `raw/`
 
-Raw data scraped from the ACCC website by `scripts/scrape/scrape.sh`:
+Raw data scraped from the ACCC website by `scripts/scrape/scrape.py`:
 
 - `acquisitions-register.html` — main acquisitions register listing page.
   This is a transient working artifact: it is re-fetched fresh at the start
@@ -19,7 +19,12 @@ Raw data scraped from the ACCC website by `scripts/scrape/scrape.sh`:
   so it is **git-ignored** rather than committed (it changes on every fetch
   even when no merger data has).
 - `matters/MN-*.html`, `matters/WA-*.html` — individual merger detail pages
-  (one HTML file per matter)
+  (one HTML file per matter), stored without the ACCC site chrome: the
+  scraper drops the skip links, header and megamenu, breadcrumb, footer,
+  scripts, stylesheets and the subscribe modal (`trim_chrome` in
+  `scripts/scrape/scrape.py`), keeping every `<meta>`, `<link>` and `<title>`
+  in `<head>` and everything else on the page. Not a byte-for-byte copy of
+  what the ACCC served: the markup is reserialised by lxml
 - `matters/MN-*/`, `matters/WA-*/` — subdirectories containing supporting
   documents (determinations, questionnaires, submissions) as PDFs and DOCX
   files
@@ -38,14 +43,22 @@ Intermediate JSON written by the extraction pipeline (mainly
   2's (see `scripts/stage_determinations.py`)
 - `questionnaire_data.json` — parsed questionnaire metadata
 - `nocc_data.json` — parsed Notice of Competition Concerns summaries, keyed
-  by `merger_id` (source of the generated `noccs/{id}.json`)
+  by `merger_id` (carried into the CLI bundle; the site has no NOCC files)
 - `phase1_estimates.json` — frozen filing-time Phase 1 duration estimates,
   keyed by `merger_id` (written by
   `scripts/generate/static_data/phase1_estimate.py`)
 - `commentary.json` — hand-authored commentary keyed by `merger_id`
   (edited via `scripts/tools/commentary.py`)
-- `related_mergers.json` — manual `WA-*` → `MN-*` pairs for waivers that
-  were re-filed as formal notifications, plus a `rejected` list of
+- `faq.json` — hand-written questions shown at `/faq`. Each needs a unique
+  `id` (it becomes the page's anchor), a `question` and an `answer` as a list
+  of markdown paragraphs; `outputs/faq.py` fails the build on a duplicate or
+  malformed id, so a typo stops the deploy rather than breaking a link
+- `related_mergers.json` — pairs of matters where one was re-filed as
+  another: a declined waiver re-filed as a notification (`waiver_refiled`),
+  a suspended matter re-filed (`suspended_refiled`), or the same transaction
+  resubmitted as the same kind of matter after its acquirer or scope changed
+  (`resubmitted`, e.g. WA-35048 → WA-10054). A pair may carry hand-written
+  `from_label` / `to_label` text for each side's detail-page link. Plus a `rejected` list of
   suggested pairs reviewed and found not to be refiles (the detector never
   suggests those again)
 - `related_parties.json` — canonical party groups (same real-world entity),
@@ -69,6 +82,10 @@ Intermediate JSON written by the extraction pipeline (mainly
   histograms moved, major (`v3`) otherwise (written by
   `scripts/generate/static_data/quarterly_versions.py`; delete a quarter to
   restart it at v1)
+- `api_updated.json` — the API's `updated_at`: a hash of the API response
+  and the time that hash was first seen, so the stamp moves only when the
+  content does (written by `scripts/generate/static_data/outputs/api.py`;
+  delete it to restamp with the next run's time)
 - `advisors.json.enc` — encrypted advisor data, backend-only and created by
   the first save in `scripts/tools/advisors.py` (see
   [`scripts/tools/README.md`](../scripts/tools/README.md)); the cleartext
@@ -91,19 +108,23 @@ Intermediate JSON written by the extraction pipeline (mainly
 
 ### `output/`
 
-Generated artefacts that are **not** deployed to the frontend. Used for
-offline analysis and external consumers.
+Generated artefacts that are **not** deployed to the frontend, all written by
+`python -m scripts.generate.generate_static_data`. Only one file here is
+tracked.
 
-- `mergers.json` — full enriched merger data (the same shape served to
-  the frontend, but as one file)
+- `mergers.json` — full enriched merger data (every field, including the ones
+  the deployed per-merger files drop), as one file, for offline analysis.
+  **Gitignored, not committed**: run the generator locally to get a copy.
+  Nothing in the pipeline reads it.
 - `cli/` — build inputs for the
-  [`accc-mergers-cli`](https://github.com/nwbort/accc-mergers-cli) tool.
-  Only `cli-manifest.json` is tracked; it holds the version counter and
-  bundle checksum that `generate-cli-data.sh` uses to detect change between
-  runs. `cli-bundle.json` and `cli-merger-manifest.json` are gitignored —
-  regenerate them with `./scripts/generate/generate-cli-data.sh`. The CLI itself
-  downloads `cli.sqlite` from the orphan `cli-dist` branch, built from the
-  bundle during the pipeline run; nothing consumes these files from `main`.
+  [`accc-mergers-cli`](https://github.com/nwbort/accc-mergers-cli) tool,
+  written by `scripts/generate/cli_bundle.py` from the generator's in-memory
+  records. Only `cli-manifest.json` is tracked; it holds the version counter
+  and bundle checksum used to detect change between runs, and changes only when
+  the bundle's content does. `cli-bundle.json` and `cli-merger-manifest.json`
+  are gitignored. The CLI itself downloads `cli.sqlite` from the orphan
+  `cli-dist` branch, built from the bundle during the pipeline run; nothing
+  consumes these files from `main`.
 
 ### `digest-archive/`
 
@@ -134,7 +155,7 @@ data/raw/
 data/processed/
     │  python -m scripts.generate.generate_static_data
     ├──────────────► frontend/public/data/                  (deployed)
-    └──────────────► data/output/                           (offline analysis)
+    └──────────────► data/output/        (CLI bundle; offline analysis, gitignored)
 ```
 
 1. **Scrape**: ACCC register and matter pages → `raw/`

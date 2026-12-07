@@ -69,7 +69,11 @@ const RADII = {
   // A soft 8-pointed seal.
   sunny: (t) => 1 + 0.07 * Math.cos(8 * (t + Math.PI / 2)),
   softBurst: (t) => 1 + 0.07 * Math.cos(10 * (t + Math.PI / 2)),
-  cookie4: cookie(4, 0.12, Math.PI / 4),
+  // Compose's Cookie4Sided puts its valleys at 0.40 of its peaks — a clover,
+  // not a squircle. At 0.12 the sides barely dipped and a refused matter read
+  // as a rounded square; 0.45 is as deep as the lobes go while still holding a
+  // glyph at tile size.
+  cookie4: cookie(4, 0.45, Math.PI / 4),
   cookie6: cookie(6, 0.09),
   cookie9: cookie(9, 0.07),
   cookie12: cookie(12, 0.06),
@@ -77,14 +81,17 @@ const RADII = {
   clover4: (t) => 0.62 + 0.38 * Math.abs(Math.cos(2 * (t - Math.PI / 4))) ** 0.6,
   square: polygon(4, 0.45, Math.PI / 4),
   pentagon: polygon(5, 0.35),
-  // A tall hexagonal gem.
+  // A rounded hexagon. Compose's Gem is near enough regular, so this is not
+  // stretched: squashed to 0.8 of its width it read as a tall diamond rather
+  // than the gem it stands for.
   gem: polygon(6, 0.3),
   // A pill on its side, as the loading indicator's last frame.
   oval: (t) => 1 / Math.sqrt((Math.cos(t) / 1) ** 2 + (Math.sin(t) / 0.66) ** 2),
 };
 
-// Per-shape stretch: the gem stands taller than it is wide.
-const STRETCH = { gem: [0.8, 1] };
+// Per-shape stretch, for any shape that is not as wide as it is tall. None
+// is, currently.
+const STRETCH = {};
 
 function points(name) {
   const r = RADII[name];
@@ -152,6 +159,11 @@ export const LOADING_SEQUENCE = ['softBurst', 'cookie9', 'pentagon', 'oval', 'su
  * the same outcome on a phone and on the site.
  */
 const OUTCOME_SHAPES = {
+  // Not outcomes: an appeal and a re-filing are things that happen *to* a
+  // matter. The app gives an event the six-sided cookie, so they take that
+  // rather than borrowing the outline of a result they are not.
+  Appeal: 'cookie6',
+  Refiled: 'cookie6',
   [MERGER_STATUS.APPROVED]: 'sunny',
   [MERGER_STATUS.NOT_OPPOSED]: 'sunny',
   [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'sunny',

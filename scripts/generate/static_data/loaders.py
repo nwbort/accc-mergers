@@ -9,12 +9,14 @@ from scripts.paths import REPO_ROOT
 MERGERS_JSON = REPO_ROOT / "data" / "processed" / "mergers.json"
 COMMENTARY_JSON = REPO_ROOT / "data" / "processed" / "commentary.json"
 QUARTERLY_COMMENTARY_JSON = REPO_ROOT / "data" / "processed" / "quarterly_commentary.json"
+FAQ_JSON = REPO_ROOT / "data" / "processed" / "faq.json"
 QUESTIONNAIRE_JSON = REPO_ROOT / "data" / "processed" / "questionnaire_data.json"
 NOCC_JSON = REPO_ROOT / "data" / "processed" / "nocc_data.json"
 RELATED_MERGERS_JSON = REPO_ROOT / "data" / "processed" / "related_mergers.json"
 RELATED_PARTIES_JSON = REPO_ROOT / "data" / "processed" / "related_parties.json"
 SIMILAR_MERGERS_JSON = REPO_ROOT / "data" / "processed" / "similar_mergers.json"
 TRIBUNAL_APPEALS_JSON = REPO_ROOT / "data" / "processed" / "tribunal_appeals.json"
+FOI_DISCLOSURES_JSON = REPO_ROOT / "data" / "processed" / "foi_disclosures.json"
 JUDICIAL_REVIEWS_JSON = REPO_ROOT / "data" / "processed" / "judicial_reviews.json"
 
 
@@ -28,11 +30,18 @@ def load_mergers() -> list:
 
 
 # Relationship labels emitted for each pair type, as (source_label,
-# target_label). The source is the earlier matter (waiver / suspended); the
-# target is what it was re-filed as. The frontend maps these to display text.
+# target_label). The source is the earlier matter (waiver / suspended /
+# resubmitted); the target is what it was re-filed as. The frontend maps these
+# to display text, unless the pair carries its own (``from_label`` /
+# ``to_label``, see ``build_relationship_map``).
 _RELATIONSHIP_LABELS = {
     'waiver_refiled': ('refiled_as', 'refiled_from'),
     'suspended_refiled': ('suspended_refiled_as', 'suspended_refiled_from'),
+    # The same transaction filed again as the same kind of matter (a waiver
+    # as a waiver, say) after its acquiring entity or scope changed — e.g.
+    # WA-35048 -> WA-10054, Kiwa's bid for CSA Group re-filed by another Kiwa
+    # subsidiary. The earlier matter was decided, not declined or suspended.
+    'resubmitted': ('resubmitted_as', 'resubmitted_from'),
 }
 
 
@@ -52,6 +61,11 @@ def build_relationship_map(data: dict) -> dict:
     Each pair has the shape ``{"from", "to", "type"}`` where ``from`` is the
     earlier matter and ``to`` is what it was re-filed as. Returns a dict keyed
     by merger_id mapping to ``{'merger_id': ..., 'relationship': ...}``.
+
+    A pair may also carry ``from_label`` and/or ``to_label``: hand-written
+    text for the related-merger link on that side's detail page, used in
+    place of the relationship's generic wording. Each lands on its own side
+    as ``label`` (and is omitted when absent or blank).
     """
     result = {}
     for pair in data.get('pairs', []):
@@ -63,9 +77,17 @@ def build_relationship_map(data: dict) -> dict:
         source_rel, target_rel = _RELATIONSHIP_LABELS.get(
             pair_type, _RELATIONSHIP_LABELS['waiver_refiled']
         )
-        result[source] = {'merger_id': target, 'relationship': source_rel}
-        result[target] = {'merger_id': source, 'relationship': target_rel}
+        result[source] = _relationship(target, source_rel, pair.get('from_label'))
+        result[target] = _relationship(source, target_rel, pair.get('to_label'))
     return result
+
+
+def _relationship(merger_id: str, relationship: str, label) -> dict:
+    """One side's entry in the relationship map, with its label if it has one."""
+    entry = {'merger_id': merger_id, 'relationship': relationship}
+    if isinstance(label, str) and label.strip():
+        entry['label'] = label.strip()
+    return entry
 
 
 def load_related_mergers() -> dict:
@@ -152,6 +174,30 @@ def load_tribunal_appeals() -> dict:
         return {}
 
 
+def load_foi_disclosures() -> dict:
+    """Load FOI disclosure log releases from foi_disclosures.json.
+
+    Returns a dict keyed by merger_id mapping to the list of FOI requests whose
+    released documents concern that merger (reference, log URL, published date
+    and documents). Metadata keys (starting with ``_``) are stripped. Returns
+    an empty dict if the file is missing or malformed.
+    """
+    if not FOI_DISCLOSURES_JSON.exists():
+        return {}
+
+    try:
+        with open(FOI_DISCLOSURES_JSON, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        return {
+            k: v if isinstance(v, list) else [v]
+            for k, v in data.items()
+            if not k.startswith('_')
+        }
+    except (json.JSONDecodeError, IOError) as e:
+        print(f"Warning: Could not load foi_disclosures.json: {e}")
+        return {}
+
+
 def load_judicial_reviews() -> dict:
     """Load Federal Court judicial review data from judicial_reviews.json.
 
@@ -176,6 +222,19 @@ def load_judicial_reviews() -> dict:
     except (json.JSONDecodeError, IOError) as e:
         print(f"Warning: Could not load judicial_reviews.json: {e}")
         return {}
+
+
+def load_faq() -> dict:
+    """Load the hand-written site questions shown at /faq.
+
+    Unlike the commentary overlays, a missing or broken file is not survivable
+    silence: /faq is a route in the sitemap and the deck links to it, so the
+    page has to have something on it. The output module does the checking; this
+    only reads.
+    """
+    with open(FAQ_JSON, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
 def load_commentary() -> dict:

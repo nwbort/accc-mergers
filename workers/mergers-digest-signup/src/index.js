@@ -63,11 +63,35 @@ const TRACK_MERGER_EVENT_RE = /^track_merger_(MN|WA)-\d{5}$/;
 // same reason as the merger counter.
 const TRACK_INDUSTRY_EVENT_RE = /^track_industry_([A-S]|\d{2,4})$/;
 
+// Australia Merged (/merged), the year in review. Counts only, like every
+// other event: how many readers opened the deck, moved past its first card
+// and reached its last, which option each quiz question drew, and the final
+// score. Each pick is one bump of `merged_answer_{question}_{option}`
+// (e.g. merged_answer_quiz-weekday_Friday) and a finished quiz one bump of
+// `merged_score_{n}_of_{total}`, and each share by method; nothing ties one
+// reader's answers together.
+const MERGED_DECK_EVENTS = new Set([
+  "merged_open",
+  "merged_start",
+  "merged_complete",
+  // The closing card's share button, by how the reader shared.
+  "merged_share_copy",
+  "merged_share_native",
+  "merged_share_linkedin",
+  "merged_share_bluesky",
+  "merged_share_email",
+]);
+const MERGED_ANSWER_EVENT_RE = /^merged_answer_quiz-[a-z0-9-]{1,32}_[A-Za-z0-9-]{1,64}$/;
+const MERGED_SCORE_EVENT_RE = /^merged_score_\d{1,2}_of_\d{1,2}$/;
+
 function isAllowedEventType(type) {
   return (
     ALLOWED_EVENT_TYPES.has(type) ||
     TRACK_MERGER_EVENT_RE.test(type) ||
-    TRACK_INDUSTRY_EVENT_RE.test(type)
+    TRACK_INDUSTRY_EVENT_RE.test(type) ||
+    MERGED_DECK_EVENTS.has(type) ||
+    MERGED_ANSWER_EVENT_RE.test(type) ||
+    MERGED_SCORE_EVENT_RE.test(type)
   );
 }
 

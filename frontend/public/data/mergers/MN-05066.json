@@ -1,0 +1,167 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/hibv-and-f7-%E2%80%93-greenstone",
+  "merger_name": "HIBV and F7 \u2013 Greenstone",
+  "status": "Under assessment",
+  "merger_id": "MN-05066",
+  "effective_notification_datetime": "2026-12-01T12:00:00Z",
+  "original_notification_datetime": "2026-12-01T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-01T12:00:00Z",
+  "consultation_response_due_date": "2026-12-09T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "SUMMIT BIDCO PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "20 700 424 675",
+      "party_page": {
+        "id": "summit-bidco-pty-ltd",
+        "name": "Summit Bidco Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "GREENSTONE HOLDCO PTY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "38 612 810 232",
+      "party_page": {
+        "id": "greenstone-holdco-pty-limited",
+        "name": "Greenstone Holdco Pty Limited"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Summit BidCo I Pte. Ltd",
+      "identifier_type": null,
+      "identifier": "UEN  202633038Z",
+      "party_page": {
+        "id": "summit-bidco-i-pte-ltd",
+        "name": "Summit BidCo I Pte. Ltd"
+      }
+    },
+    {
+      "name": "Hollard Investments B.V.",
+      "identifier_type": null,
+      "identifier": "Netherlands company code  55862640",
+      "party_page": {
+        "id": "hollard-investments-b-v",
+        "name": "Hollard Investments B.V."
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "6310",
+      "name": "Life Insurance"
+    },
+    {
+      "code": "6322",
+      "name": "General Insurance"
+    },
+    {
+      "code": "6419",
+      "name": "Other Auxiliary Finance and Investment Services"
+    }
+  ],
+  "merger_description": "Hollard Investments BV (**HIBV**) and Summit BidCo I Pte. Ltd. (**F7**), through a jointly held entity, propose to indirectly acquire 100% of the shares in Greenstone Holdco Pty Ltd, the holding company of Greenstone Financial Services Pty Ltd (**Greenstone**) (the **Acquisition**). HIBV currently owns a 32.5% interest in Greenstone, with the Acquisition increasing HIBV's interest in Greenstone to approximately 57.5%, and F7 acquiring an interest of approximately 42.5%.\n\nThrough entities it controls, HIBV holds 100% of The Hollard Insurance Company Pty Ltd and Hollard Insurance Partners Ltd, both APRA-regulated general insurers (**Hollard**). Hollard underwrites motor, home, contents, business and pet insurance products across Australia through third-party distributors, such as Greenstone via Australian Seniors and Real Insurance, and has white labelling arrangements with Commonwealth Bank and Woolworths via Everyday Insurance.\n\nHIBV also indirectly holds 100% of PetSure (Australia) Pty Ltd (**PetSure**), an APRA-regulated general insurer underwriting and administering pet insurance products in Australia. PetSure distributes pet insurance products directly and through third-party distributors in Australia, including Everyday Insurance, Petbarn, Guide Dogs and Medibank.\n\nF7 is an entity owned and controlled by funds managed and advised by Ares Management Asia (Singapore) Pte. Ltd, which is ultimately controlled by Ares Management Corporation (**Ares**). Ares is a global investment manager offering clients complementary primary and secondary investment solutions across credit, private equity, real estate and infrastructure asset classes. Another fund within the Ares group holds a non-controlling stake in the NEOS Group (**NEOS**), a specialist financial services distribution, administration and technology business for financial advisers. NEOS administers and distributes life insurance products on behalf of insurers and trustees of superannuation funds across Australia.\n\nGreenstone is a direct to consumer distributor and administrator of life insurance, and a distributor of general insurance, pet insurance, health insurance and travel insurance across Australia, New Zealand and Canada. Greenstone distributes insurance products in Australia through its own brands, including Real Insurance, Buddy Pet Insurance, Australian Seniors and Guardian Insurance, and through affinity and partner arrangements.",
+  "events": [
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-02T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/HIBV%20%26%20F7%20and%20Greenstone%20%E2%80%93%20Questionnaire%20%E2%80%93%20December%202026.docx",
+      "url_gh": "/mergers/MN-05066/HIBV and F7 and Greenstone \u2013 Questionnaire \u2013 December 2026.pdf",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-01119",
+      "merger_name": "Triton - Bureau Veritas Fuel & Coal Testing, Inspection and Certification Division",
+      "acquirers": [
+        "Power BidCo US LLC",
+        "Power BidCo Netherlands B.V."
+      ],
+      "targets": [
+        "IOL Investments B.V.",
+        "Inspectorate International Ltd"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-15055",
+      "merger_name": "Pemba \u2013 SuperGuardian",
+      "acquirers": [
+        "Maui BidCo Pty Ltd"
+      ],
+      "targets": [
+        "SuperGuardian Corporation",
+        "SuperGuardian Pty Ltd"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-05041",
+      "merger_name": "Pemba - Hewison Private Wealth",
+      "acquirers": [
+        "Elevate BidCo Pty Ltd"
+      ],
+      "targets": [
+        "Hewison & Associates Pty. Ltd."
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
+    "as_of": "2026-12-01",
+    "estimated_at": "2026-12-02",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 15,
+    "min_days": null,
+    "max_days": 36,
+    "id_issued_estimated": "2026-11-16",
+    "id_issued_before": null,
+    "id_issued_after": "2026-10-26",
+    "min_days_witness": null,
+    "max_days_witness": "WA-05064",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-16",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

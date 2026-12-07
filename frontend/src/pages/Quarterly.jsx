@@ -23,6 +23,7 @@ import {
   previousQuarter,
   versionLabel,
 } from '../utils/quarterlyReport';
+import { quarterlyFetch } from '../utils/pageData';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
@@ -600,7 +601,8 @@ function MilestonesCard({ quarter }) {
  * quarter. The sitemap lists only the dated pages (see generate_sitemap.py).
  */
 function Quarterly() {
-  const { data, loading, error } = useFetchData(API_ENDPOINTS.quarterly, { cacheKey: 'quarterly-data' });
+  const [quarterlyKey, quarterlyUrl] = quarterlyFetch();
+  const { data, loading, error } = useFetchData(quarterlyUrl, { cacheKey: quarterlyKey });
   const { quarter: quarterParam } = useParams();
   const navigate = useNavigate();
 
@@ -645,7 +647,14 @@ function Quarterly() {
 
   return (
     <>
-      <SEO title={meta.title} description={meta.description} url={meta.path} structuredData={meta.structuredData} />
+      <SEO
+        title={meta.title}
+        description={meta.description}
+        url={meta.path}
+        image={meta.image}
+        imageAlt={meta.imageAlt}
+        structuredData={meta.structuredData}
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>

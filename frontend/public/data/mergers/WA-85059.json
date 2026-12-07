@@ -14,8 +14,9 @@
       "identifier_type": "ABN",
       "identifier": "93 683 639 465",
       "party_page": {
-        "id": "smm-perth-pty-ltd",
-        "name": "Smm Perth Pty Ltd"
+        "id": "sumitomo-metal-mining",
+        "name": "Sumitomo Metal Mining",
+        "curated": true
       }
     }
   ],
@@ -25,8 +26,9 @@
       "identifier_type": "ABN",
       "identifier": "63 128 066 777",
       "party_page": {
-        "id": "rio-tinto-winu-pty-limited",
-        "name": "Rio Tinto Winu Pty Limited"
+        "id": "rio-tinto-aluminium-limited",
+        "name": "Rio Tinto",
+        "curated": true
       }
     }
   ],
@@ -36,8 +38,9 @@
       "identifier_type": null,
       "identifier": "TSE  5713",
       "party_page": {
-        "id": "sumitomo-metal-mining-co-ltd",
-        "name": "Sumitomo Metal Mining Co Ltd"
+        "id": "sumitomo-metal-mining",
+        "name": "Sumitomo Metal Mining",
+        "curated": true
       }
     },
     {
@@ -45,8 +48,9 @@
       "identifier_type": "ABN",
       "identifier": "96 004 458 404",
       "party_page": {
-        "id": "rio-tinto-limited",
-        "name": "Rio Tinto Limited"
+        "id": "rio-tinto-aluminium-limited",
+        "name": "Rio Tinto",
+        "curated": true
       }
     }
   ],
@@ -115,7 +119,7 @@
       "targets": [
         "Italtractor ITM S.p.A."
       ],
-      "status": "Under assessment"
+      "accc_determination": "Approved"
     },
     {
       "merger_id": "WA-60043",

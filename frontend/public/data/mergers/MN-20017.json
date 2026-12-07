@@ -396,7 +396,7 @@
       "targets": [
         "Subsea7 S.A."
       ],
-      "status": "Under assessment"
+      "accc_determination": "Approved"
     }
   ],
   "phase_1_estimate": {
@@ -424,6 +424,11 @@
     "max_days_witness": "WA-20015",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-04-25",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

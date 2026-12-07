@@ -1,29 +1,29 @@
 {
   "summary": {
-    "notifications_total": 328,
-    "matters_extended": 27,
-    "share_extended_pct": 8.2,
-    "extension_events_total": 43,
-    "total_extension_bd": 490,
-    "median_matter_extension_bd": 13.5,
+    "notifications_total": 355,
+    "matters_extended": 28,
+    "share_extended_pct": 7.9,
+    "extension_events_total": 47,
+    "total_extension_bd": 522,
+    "median_matter_extension_bd": 15,
     "longest_single_bd": 33,
-    "phase_2_total": 9,
-    "extended_escalated_to_phase_2": 8,
-    "escalation_rate_given_extension_pct": 29.6,
-    "phase_2_preceded_by_extension_pct": 88.9,
-    "base_phase_2_rate_pct": 2.7,
+    "phase_2_total": 11,
+    "extended_escalated_to_phase_2": 10,
+    "escalation_rate_given_extension_pct": 35.7,
+    "phase_2_preceded_by_extension_pct": 90.9,
+    "base_phase_2_rate_pct": 3.1,
     "statutory_phase_1_bd": 30
   },
   "reasons": [
     {
       "category": "Requested by the merger parties",
-      "events": 30,
-      "business_days": 343
+      "events": 33,
+      "business_days": 360
     },
     {
       "category": "Remedy under consideration",
-      "events": 7,
-      "business_days": 99
+      "events": 8,
+      "business_days": 114
     },
     {
       "category": "ACCC information request",
@@ -70,7 +70,7 @@
     },
     {
       "month": "2026-11",
-      "count": 7
+      "count": 11
     }
   ],
   "matters": [
@@ -127,7 +127,7 @@
       "merger_id": "MN-01072",
       "merger_name": "Saipem S.p.A - Subsea7 S.A.",
       "stage": "Phase 2 - detailed assessment",
-      "status": "Under assessment",
+      "status": "Assessment completed",
       "notification_date": "2026-04-27T12:00:00Z",
       "phase_1_determination": "Referred to phase 2",
       "phase_1_determination_date": "2026-07-02T12:00:00Z",
@@ -210,12 +210,12 @@
     {
       "merger_id": "MN-55024",
       "merger_name": "PSP Investments - AAA Egg Company",
-      "stage": "Phase 1 - initial assessment",
+      "stage": "Phase 2 - detailed assessment",
       "status": "Under assessment",
       "notification_date": "2026-09-10T12:00:00Z",
-      "phase_1_determination": null,
-      "phase_1_determination_date": null,
-      "escalated_to_phase_2": false,
+      "phase_1_determination": "Referred to phase 2",
+      "phase_1_determination_date": "2026-12-04T12:00:00Z",
+      "escalated_to_phase_2": true,
       "total_extension_bd": 30,
       "extension_count": 2,
       "extensions": [
@@ -227,7 +227,7 @@
           "title": "Timeline extended by 15 business days \u2013 following request by parties"
         },
         {
-          "date": "2026-11-04T12:00:00Z",
+          "date": "2026-11-03T12:00:00Z",
           "business_days": 15,
           "reason_category": "Remedy under consideration",
           "reason_detail": "remedy offered by parties",
@@ -288,6 +288,48 @@
           "reason_category": "Remedy under consideration",
           "reason_detail": "remedy offered by parties",
           "title": "Timeline extended by 15 business days - following remedy offered by parties"
+        }
+      ]
+    },
+    {
+      "merger_id": "MN-75031",
+      "merger_name": "VetPartners \u2013 VetLove",
+      "stage": "Phase 1 - initial assessment",
+      "status": "Under assessment",
+      "notification_date": "2026-10-09T12:00:00Z",
+      "phase_1_determination": null,
+      "phase_1_determination_date": null,
+      "escalated_to_phase_2": false,
+      "total_extension_bd": 29,
+      "extension_count": 4,
+      "extensions": [
+        {
+          "date": "2026-11-05T12:00:00Z",
+          "business_days": 5,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 5 business days \u2013 following request by parties"
+        },
+        {
+          "date": "2026-11-12T12:00:00Z",
+          "business_days": 2,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 2 business days \u2013 following request by parties"
+        },
+        {
+          "date": "2026-11-25T12:00:00Z",
+          "business_days": 7,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 7 business days \u2013 following request by parties"
+        },
+        {
+          "date": "2026-11-30T12:00:00Z",
+          "business_days": 15,
+          "reason_category": "Remedy under consideration",
+          "reason_detail": "remedy offered by parties",
+          "title": "Timeline extended by 15 business days \u2013 following remedy offered by parties"
         }
       ]
     },
@@ -376,6 +418,34 @@
       ]
     },
     {
+      "merger_id": "MN-75058",
+      "merger_name": "Kinetic - Tassielink",
+      "stage": "Phase 1 - initial assessment",
+      "status": "Assessment completed",
+      "notification_date": "2026-09-29T12:00:00Z",
+      "phase_1_determination": "Approved",
+      "phase_1_determination_date": "2026-12-01T12:00:00Z",
+      "escalated_to_phase_2": false,
+      "total_extension_bd": 15,
+      "extension_count": 2,
+      "extensions": [
+        {
+          "date": "2026-10-29T12:00:00Z",
+          "business_days": 10,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 10 business days - following request by parties"
+        },
+        {
+          "date": "2026-11-20T12:00:00Z",
+          "business_days": 5,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 5 business days - following request by parties"
+        }
+      ]
+    },
+    {
       "merger_id": "MN-50011",
       "merger_name": "Journey Beyond - SeaLink Rottnest",
       "stage": "Phase 1 - initial assessment",
@@ -456,10 +526,10 @@
       "merger_id": "MN-75059",
       "merger_name": "Macquarie Global Infrastructure Fund - SERV",
       "stage": "Phase 1 - initial assessment",
-      "status": "Under assessment",
+      "status": "Assessment completed",
       "notification_date": "2026-10-07T12:00:00Z",
-      "phase_1_determination": null,
-      "phase_1_determination_date": null,
+      "phase_1_determination": "Approved",
+      "phase_1_determination_date": "2026-12-04T12:00:00Z",
       "escalated_to_phase_2": false,
       "total_extension_bd": 13,
       "extension_count": 1,
@@ -491,27 +561,6 @@
           "reason_category": "Requested by the merger parties",
           "reason_detail": "request by parties",
           "title": "Timeline extended by 12 business days \u2013 following request by parties"
-        }
-      ]
-    },
-    {
-      "merger_id": "MN-75058",
-      "merger_name": "Kinetic - Tassielink",
-      "stage": "Phase 1 - initial assessment",
-      "status": "Under assessment",
-      "notification_date": "2026-09-29T12:00:00Z",
-      "phase_1_determination": null,
-      "phase_1_determination_date": null,
-      "escalated_to_phase_2": false,
-      "total_extension_bd": 10,
-      "extension_count": 1,
-      "extensions": [
-        {
-          "date": "2026-10-29T12:00:00Z",
-          "business_days": 10,
-          "reason_category": "Requested by the merger parties",
-          "reason_detail": "request by parties",
-          "title": "Timeline extended by 10 business days - following request by parties"
         }
       ]
     },
@@ -600,34 +649,6 @@
       ]
     },
     {
-      "merger_id": "MN-75031",
-      "merger_name": "VetPartners \u2013 VetLove",
-      "stage": "Phase 1 - initial assessment",
-      "status": "Under assessment",
-      "notification_date": "2026-10-09T12:00:00Z",
-      "phase_1_determination": null,
-      "phase_1_determination_date": null,
-      "escalated_to_phase_2": false,
-      "total_extension_bd": 7,
-      "extension_count": 2,
-      "extensions": [
-        {
-          "date": "2026-11-05T12:00:00Z",
-          "business_days": 5,
-          "reason_category": "Requested by the merger parties",
-          "reason_detail": "request by parties",
-          "title": "Timeline extended by 5 business days \u2013 following request by parties"
-        },
-        {
-          "date": "2026-11-12T12:00:00Z",
-          "business_days": 2,
-          "reason_category": "Requested by the merger parties",
-          "reason_detail": "request by parties",
-          "title": "Timeline extended by 2 business days \u2013 following request by parties"
-        }
-      ]
-    },
-    {
       "merger_id": "MN-30022",
       "merger_name": "VSA - SprayLine",
       "stage": "Phase 1 - initial assessment",
@@ -649,14 +670,35 @@
       ]
     },
     {
-      "merger_id": "MN-20040",
-      "merger_name": "Tabcorp - BetMakers",
+      "merger_id": "MN-10044",
+      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
       "stage": "Phase 1 - initial assessment",
       "status": "Under assessment",
-      "notification_date": "2026-10-15T12:00:00Z",
+      "notification_date": "2026-10-28T12:00:00Z",
       "phase_1_determination": null,
       "phase_1_determination_date": null,
       "escalated_to_phase_2": false,
+      "total_extension_bd": 5,
+      "extension_count": 1,
+      "extensions": [
+        {
+          "date": "2026-11-20T12:00:00Z",
+          "business_days": 5,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 5 business days \u2013 following request by parties"
+        }
+      ]
+    },
+    {
+      "merger_id": "MN-20040",
+      "merger_name": "Tabcorp - BetMakers",
+      "stage": "Phase 2 - detailed assessment",
+      "status": "Under assessment",
+      "notification_date": "2026-10-15T12:00:00Z",
+      "phase_1_determination": "Referred to phase 2",
+      "phase_1_determination_date": "2026-12-02T12:00:00Z",
+      "escalated_to_phase_2": true,
       "total_extension_bd": 5,
       "extension_count": 1,
       "extensions": [

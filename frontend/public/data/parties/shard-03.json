@@ -144,9 +144,29 @@
           "identifier_type": null
         },
         {
+          "name": "Isotope Bidco Limited",
+          "identifier": "17264475",
+          "identifier_type": null
+        },
+        {
+          "name": "Matrix Acquisition Bidco Ltd",
+          "identifier": "17383901",
+          "identifier_type": null
+        },
+        {
+          "name": "Matrix Acquisition TopCo Ltd",
+          "identifier": "17383637",
+          "identifier_type": null
+        },
+        {
           "name": "Ruby BidCo GmbH",
           "identifier": "679581i",
           "identifier_type": null
+        },
+        {
+          "name": "SEDUM GROUP PTY LIMITED",
+          "identifier": "88 690 687 631",
+          "identifier_type": "ABN"
         },
         {
           "name": "Seal US Holdings Inc.",
@@ -167,6 +187,42 @@
             "phase": "Phase 1",
             "notification_date": "2026-10-09T12:00:00Z",
             "determination_date": null
+          },
+          {
+            "merger_id": "WA-20059",
+            "merger_name": "EQT Fund Management \u2013 Cleanaway",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-06T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-40046",
+            "merger_name": "EQT Fund Management S.\u00e0 r.l. \u2013 McGill and Partners Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-29T12:00:00Z",
+            "determination_date": "2026-10-26T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-75045",
+            "merger_name": "EQT Fund Management - Intertek",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-09-14T12:00:00Z",
+            "determination_date": "2026-10-21T12:00:00Z"
           },
           {
             "merger_id": "MN-70027",
@@ -195,30 +251,6 @@
         ],
         "target": [],
         "other": [
-          {
-            "merger_id": "WA-40046",
-            "merger_name": "EQT Fund Management S.\u00e0 r.l. \u2013 McGill and Partners Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-29T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          },
-          {
-            "merger_id": "MN-75045",
-            "merger_name": "EQT Fund Management - Intertek",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-21T12:00:00Z"
-          },
           {
             "merger_id": "MN-01122",
             "merger_name": "Flick \u2013 GC Pest Control",
@@ -293,10 +325,10 @@
           }
         ]
       },
-      "merger_count": 11,
+      "merger_count": 12,
       "phase_1_count": 4,
       "phase_2_count": 1,
-      "waiver_count": 6,
+      "waiver_count": 7,
       "active_count": 1,
       "phase_duration": {
         "average_days": 41.5,
@@ -306,11 +338,11 @@
         "completed_count": 4
       },
       "waiver_duration": {
-        "average_days": 19.666666666666668,
-        "median_days": 20.0,
-        "average_business_days": 13.5,
-        "median_business_days": 14.0,
-        "completed_count": 6
+        "average_days": 20.285714285714285,
+        "median_days": 20,
+        "average_business_days": 13.857142857142858,
+        "median_business_days": 14,
+        "completed_count": 7
       }
     },
     "etc-group": {
@@ -425,42 +457,6 @@
         "completed_count": 2
       }
     },
-    "itr-pacific-pty-ltd": {
-      "id": "itr-pacific-pty-ltd",
-      "canonical_name": "ITR Pacific Pty. Ltd.",
-      "members": [
-        {
-          "name": "ITR Pacific Pty. Ltd.",
-          "identifier": "75 122 293 065",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-55046",
-            "merger_name": "USCO \u2013 ITM",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-05T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
     "ocp-nutricrops-s-a": {
       "id": "ocp-nutricrops-s-a",
       "canonical_name": "OCP Nutricrops S.A.",
@@ -478,13 +474,13 @@
             "merger_id": "MN-10039",
             "merger_name": "Koch \u2013 50% interest in certain assets of OCP Nutricrops",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-16T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-16T12:00:00Z"
           }
         ],
         "other": []
@@ -493,8 +489,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 31.0,
+        "median_days": 31,
+        "average_business_days": 21.0,
+        "median_business_days": 21,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "project-evergreen-buyer-inc": {

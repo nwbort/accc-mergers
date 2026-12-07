@@ -1,0 +1,139 @@
+name: Post milestones
+
+# Posts each new milestone to Bluesky (scripts/atproto/post_bluesky.py, see
+# docs/atproto.md) and to LinkedIn one of two ways (see docs/linkedin.md):
+#
+# - LINKEDIN_WEBHOOK_URL: hand it to a Make.com scenario that posts it to the
+#   company page (scripts/linkedin/webhook.py).
+# - LINKEDIN_SHARE_LINKS + NTFY_TOPIC: the manual fallback, pushing it to a
+#   phone over ntfy as a ready-to-post LinkedIn link
+#   (scripts/linkedin/share_links.py).
+#
+# The webhook wins when both are set; with neither configured nothing happens.
+#
+# First, a new matter the related-mergers detector suggests is a refile has
+# its arrival held (scripts/atproto/refile_hold.py): REFILE_HOLD_SECONDS
+# (default 120) from when the suggestion was first seen, watching main for the
+# review PR to be merged. Merged in time, or auto-merged by the pipeline, and
+# the arrival is left for the run that merge starts, which posts it as
+# "Refiled with the ACCC" with its own card. Not reviewed in time (or the PR
+# closed unmerged), and it is posted as an ordinary notification. Every other
+# milestone goes out as usual. That review only exists once the pipeline has
+# finished, which is why Bluesky posts from here rather than from the pipeline.
+#
+# A workflow of its own, run after pipeline.yml rather than as a step of it,
+# because it has to wait for the deploy. LinkedIn scrapes a link the moment it
+# is pasted and caches what it finds for about a week, so a link sent before
+# Cloudflare Pages serves the pipeline's push unfurls with the matter's old
+# card, or the home page for a matter not yet deployed. --wait-for-deploy
+# sends a matter's link only once mergers.fyi serves the exact detail file
+# checked out here, and leaves one still not live after 15 minutes for the
+# next run. Waiting inside pipeline.yml would hold its concurrency group (and
+# its 15-minute job timeout) for that long, queueing an email-triggered run
+# behind a wait for Cloudflare.
+#
+# workflow_run fires even though the pipeline pushes with GITHUB_TOKEN, which
+# a push trigger would not. It runs whatever the pipeline's conclusion: the
+# comparison against the live site is what decides, not how the run ended.
+
+on:
+  workflow_run:
+    workflows: [Merger Pipeline]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: post-milestones
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements.txt
+
+      # Waits only when an arrival is due and suggested as a refile; fetches
+      # main itself to see the review land. If it fails, the posters still
+      # run and hold any unseen suggestion rather than post it plainly.
+      - name: Hold arrivals that may be refiles
+        env:
+          REFILE_HOLD_SECONDS: ${{ vars.REFILE_HOLD_SECONDS }}
+        run: python -m scripts.atproto.refile_hold
+
+      # Needs ATPROTO_POST_ENABLED on top of the credentials (see
+      # docs/atproto.md). Can't fail the run: the state commit below must
+      # still happen for whatever did go out.
+      - name: Post new milestones to Bluesky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          ATPROTO_APP_PASSWORD: ${{ secrets.ATPROTO_APP_PASSWORD }}
+          ATPROTO_IDENTIFIER: ${{ vars.ATPROTO_IDENTIFIER }}
+          ATPROTO_POST_ENABLED: ${{ vars.ATPROTO_POST_ENABLED }}
+        run: python -m scripts.atproto.post_bluesky
+
+      - name: Post LinkedIn milestones via webhook
+        if: ${{ !cancelled() }}
+        env:
+          LINKEDIN_WEBHOOK_URL: ${{ secrets.LINKEDIN_WEBHOOK_URL }}
+          LINKEDIN_WEBHOOK_API_KEY: ${{ secrets.LINKEDIN_WEBHOOK_API_KEY }}
+        run: python -m scripts.linkedin.webhook --wait-for-deploy 900
+
+      # Stands down while LINKEDIN_WEBHOOK_URL is set, so it needs the secret
+      # too, to know. Runs even if the webhook step failed: it would only
+      # skip, and the state commit below must still happen.
+      - name: Send LinkedIn share links
+        if: ${{ !cancelled() }}
+        env:
+          LINKEDIN_WEBHOOK_URL: ${{ secrets.LINKEDIN_WEBHOOK_URL }}
+          LINKEDIN_SHARE_LINKS: ${{ vars.LINKEDIN_SHARE_LINKS }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+        run: python -m scripts.linkedin.share_links --wait-for-deploy 900
+
+      # "[skip ci]" keeps Pages from rebuilding for a file it doesn't deploy.
+      # Runs even if some failed to send, so the ones that went out are
+      # recorded. If this push is lost, they are sent again next time: a
+      # duplicate notification (or, through the webhook, a duplicate post),
+      # not a missing one.
+      # Only the state files are staged: the hold step may have written
+      # main's newer related_mergers.json into the working tree, which
+      # --autostash carries over the rebase untouched.
+      - name: Commit posting state
+        if: always()
+        run: |
+          for state in data/processed/linkedin_posts.json \
+                       data/processed/atproto_posts.json \
+                       data/processed/refile_holds.json; do
+            if [ -f "$state" ]; then git add "$state"; fi
+          done
+          if git diff --staged --quiet; then
+            echo "No posting state to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record milestones posted [skip ci]"
+          git pull --rebase --autostash origin main
+          git push

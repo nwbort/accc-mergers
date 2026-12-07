@@ -44,48 +44,6 @@
       },
       "waiver_duration": null
     },
-    "anz-staff-superannuation-australia-pty-limited": {
-      "id": "anz-staff-superannuation-australia-pty-limited",
-      "canonical_name": "Anz Staff Superannuation (Australia) Pty. Limited",
-      "members": [
-        {
-          "name": "ANZ STAFF SUPERANNUATION (AUSTRALIA) PTY. LIMITED",
-          "identifier": "92 006 680 664",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-45033",
-            "merger_name": "ANZ Australian Staff Superannuation Scheme \u2013 further investment in Vinva Australian Equities Fund unit trust",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-01T12:00:00Z",
-            "determination_date": "2026-10-23T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      }
-    },
     "apollo-australia-bidco-pty-ltd": {
       "id": "apollo-australia-bidco-pty-ltd",
       "canonical_name": "Apollo Australia Bidco Pty Ltd",
@@ -169,48 +127,6 @@
         "median_business_days": 12,
         "completed_count": 1
       }
-    },
-    "channel-capital-pty-ltd": {
-      "id": "channel-capital-pty-ltd",
-      "canonical_name": "Channel Capital Pty Ltd",
-      "members": [
-        {
-          "name": "CHANNEL CAPITAL PTY LTD",
-          "identifier": "11 162 591 568",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-65033",
-            "merger_name": "Challenger - Channel Capital and Fidante",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-11T12:00:00Z",
-            "determination_date": "2026-10-02T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 21.0,
-        "median_days": 21,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      },
-      "waiver_duration": null
     },
     "collins-foods-limited": {
       "id": "collins-foods-limited",
@@ -338,6 +254,42 @@
         "completed_count": 1
       }
     },
+    "holiday-lifestyle-villages-pty-ltd": {
+      "id": "holiday-lifestyle-villages-pty-ltd",
+      "canonical_name": "Holiday Lifestyle Villages Pty Ltd",
+      "members": [
+        {
+          "name": "HOLIDAY LIFESTYLE VILLAGES PTY LTD",
+          "identifier": "29 618 243 315",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-85069",
+            "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "mj-topco-llc": {
       "id": "mj-topco-llc",
       "canonical_name": "MJ TopCo, LLC",
@@ -378,131 +330,6 @@
         "average_business_days": 21.0,
         "median_business_days": 21,
         "completed_count": 1
-      }
-    },
-    "qic-tt-company-pty-ltd": {
-      "id": "qic-tt-company-pty-ltd",
-      "canonical_name": "Qic Tt Company Pty Ltd",
-      "members": [
-        {
-          "name": "QIC TT COMPANY PTY LTD",
-          "identifier": "27 694 380 973",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-15004",
-            "merger_name": "Australian Retirement Trust \u2013 Interests in non-rental income (Westfield Sydney)",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-01-24T12:00:00Z",
-            "determination_date": "2026-02-20T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 27.0,
-        "median_days": 27,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
-        "completed_count": 1
-      }
-    },
-    "redwood-services-group-australia-pty-ltd": {
-      "id": "redwood-services-group-australia-pty-ltd",
-      "canonical_name": "Redwood Services Group Australia Pty Ltd",
-      "members": [
-        {
-          "name": "REDWOOD SERVICES GROUP AUSTRALIA PTY LTD",
-          "identifier": "15 675 368 162",
-          "identifier_type": "ABN"
-        },
-        {
-          "name": "Redwood Services Group Australia Pty Ltd",
-          "identifier": "15 675 368 162",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-85058",
-            "merger_name": "Redwood Services Group \u2013 Virtual IT Department",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-29T12:00:00Z",
-            "determination_date": "2026-10-27T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-05047",
-            "merger_name": "Redwood Services Group \u2013 Concept Data and Voice Select",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-08-07T12:00:00Z",
-            "determination_date": "2026-09-03T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-15024",
-            "merger_name": "Redwood Services Group \u2013 All IT Australia",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-06-09T12:00:00Z",
-            "determination_date": "2026-06-25T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-60024",
-            "merger_name": "Redwood Services Group \u2013 Newtrend I.T. Specialists",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-06-09T12:00:00Z",
-            "determination_date": "2026-06-25T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 4,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 4,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 21.75,
-        "median_days": 21.5,
-        "average_business_days": 15.5,
-        "median_business_days": 15.5,
-        "completed_count": 4
       }
     },
     "searock-property-pty-ltd": {
@@ -711,6 +538,65 @@
         "median_days": 21,
         "average_business_days": 15.0,
         "median_business_days": 15,
+        "completed_count": 1
+      },
+      "waiver_duration": null
+    },
+    "zagame-automotive-group": {
+      "id": "zagame-automotive-group",
+      "canonical_name": "Zagame Automotive Group",
+      "members": [
+        {
+          "name": "ZAG AUTO PTY LTD",
+          "identifier": "28 701 934 189",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Zagame Automotive Group Pty Ltd",
+          "identifier": "85 085 950 063",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-01133",
+            "merger_name": "Eagers - Zagame",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-10T12:00:00Z",
+            "determination_date": null
+          },
+          {
+            "merger_id": "MN-05012",
+            "merger_name": "Eagers - Audi Melbourne and Audi Richmond",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-03-31T12:00:00Z",
+            "determination_date": "2026-05-05T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 2,
+      "phase_1_count": 2,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": {
+        "average_days": 35.0,
+        "median_days": 35,
+        "average_business_days": 22.0,
+        "median_business_days": 22,
         "completed_count": 1
       },
       "waiver_duration": null

@@ -1,0 +1,162 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/adbri-karreman-quarries",
+  "merger_name": "Adbri - Karreman Quarries",
+  "status": "Under assessment",
+  "merger_id": "MN-35056",
+  "effective_notification_datetime": "2026-12-01T12:00:00Z",
+  "original_notification_datetime": "2026-12-01T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-01T12:00:00Z",
+  "consultation_response_due_date": "2026-12-08T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "ADBRI PTY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "15 007 596 018",
+      "party_page": {
+        "id": "adbri",
+        "name": "Adbri",
+        "curated": true
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Karreman Quarries",
+      "identifier_type": null,
+      "identifier": "",
+      "party_page": {
+        "id": "karreman-quarries",
+        "name": "Karreman Quarries"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "ADBRI CONCRETE AND QUARRIES QLD PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "54 102 801 061",
+      "party_page": {
+        "id": "adbri",
+        "name": "Adbri",
+        "curated": true
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "0911",
+      "name": "Gravel and Sand Quarrying"
+    },
+    {
+      "code": "0919",
+      "name": "Other Construction Material Mining"
+    },
+    {
+      "code": "2031",
+      "name": "Cement and Lime Manufacturing"
+    },
+    {
+      "code": "2033",
+      "name": "Ready-Mixed Concrete Manufacturing"
+    },
+    {
+      "code": "2034",
+      "name": "Concrete Product Manufacturing"
+    }
+  ],
+  "merger_description": "Adbri Pty Ltd (**Adbri**) proposes to acquire the business and assets of Karreman Quarries (**Karreman Quarries**) (the **Acquisition**).\n\nKarreman is owned and operated through Karreman Resources Pty Ltd, Karreman Construction Pty Ltd, Two Thirty One Pty Ltd (**231**) and Karreman Quarries Pty Ltd as trustee for Karreman Quarries Trust (**KQT**) (together, the **Karreman Quarries Entities**).\n\nThe Acquisition is to be given effect through Adbri\u2019s acquisition of:\n\n* the freehold properties, which constitute the hard rock quarries of Karreman Quarries, located at Mount Cotton and Harlin in Queensland from the Karreman Quarries Entities and Dirk Karreman, and\n* the business and assets of the hard rock quarry operations of Karreman Quarries from 231 and KQT.\n\nAdbri supplies cement, RMX and aggregates (i.e., both hard rock and sand quarry products) nationally. In Queensland, it primarily supplies aggregates and RMX through its wholly owned subsidiary, Adbri Concrete and Quarries Qld Pty Ltd.\n\nKarreman Quarries is a supplier of hard rock quarry products in southeast Queensland from its two quarries in Mount Cotton and Harlin.",
+  "events": [
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Adbri-Karreman%20-%20Questionnaire.docx",
+      "url_gh": "/mergers/MN-35056/Adbri-Karreman - Questionnaire.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-01T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-01083",
+      "merger_name": "Civilmart \u2013 Taylex",
+      "acquirers": [
+        "CTC PRECAST PTY LTD"
+      ],
+      "targets": [
+        "TAYLEX GROUP HOLDING CO PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-50021",
+      "merger_name": "Adbri - Eureka Concrete",
+      "acquirers": [
+        "ADBRI PTY LIMITED"
+      ],
+      "targets": [
+        "Eureka Concrete (Holdings) Pty. Ltd."
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-60011",
+      "merger_name": "Barro Group - BQC Quarries and Burdekin Concrete",
+      "acquirers": [
+        "BQC Group Pty Ltd [yet to be incorporated]"
+      ],
+      "targets": [
+        "M&T Populin Pty Ltd",
+        "BQC Registrations Pty Ltd"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 218,
+    "as_of": "2026-12-01",
+    "estimated_at": "2026-12-01",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 42,
+    "min_days": 32,
+    "max_days": 68,
+    "id_issued_estimated": "2026-10-20",
+    "id_issued_before": "2026-10-30",
+    "id_issued_after": "2026-09-24",
+    "min_days_witness": "WA-35057",
+    "max_days_witness": "WA-35054",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-10-20",
+    "confidence": "medium"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

@@ -28,8 +28,9 @@
       "identifier_type": "ABN",
       "identifier": "85 085 950 063",
       "party_page": {
-        "id": "zagame-automotive-group-pty-ltd",
-        "name": "Zagame Automotive Group Pty Ltd"
+        "id": "zagame-automotive-group",
+        "name": "Zagame Automotive Group",
+        "curated": true
       }
     }
   ],
@@ -145,6 +146,11 @@
     "max_days_witness": "WA-05007",
     "basis": "bracketed",
     "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-03-20",
+    "confidence": "medium"
   },
   "og_card": "cleared-by-the-accc.png"
 }

@@ -3,7 +3,7 @@
   <!-- Homepage / Dashboard -->
   <url>
     <loc>https://mergers.fyi/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,7 +11,7 @@
   <!-- All Mergers Page -->
   <url>
     <loc>https://mergers.fyi/mergers</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -19,7 +19,7 @@
   <!-- Industries Page -->
   <url>
     <loc>https://mergers.fyi/industries</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -27,7 +27,7 @@
   <!-- Parties Page -->
   <url>
     <loc>https://mergers.fyi/parties</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -35,7 +35,7 @@
   <!-- Analysis Page -->
   <url>
     <loc>https://mergers.fyi/analysis</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -43,7 +43,7 @@
   <!-- Phase 2 Tracker Page -->
   <url>
     <loc>https://mergers.fyi/phase-2</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -51,7 +51,7 @@
   <!-- Refiled Notifications Page -->
   <url>
     <loc>https://mergers.fyi/refiled-notifications</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -59,7 +59,7 @@
   <!-- Current Status Page -->
   <url>
     <loc>https://mergers.fyi/current-status</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -67,7 +67,7 @@
   <!-- Commentary Page -->
   <url>
     <loc>https://mergers.fyi/commentary</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -75,15 +75,23 @@
   <!-- Digest Page -->
   <url>
     <loc>https://mergers.fyi/digest</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <!-- Australia Merged: the year in review -->
+  <url>
+    <loc>https://mergers.fyi/merged</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <!-- About / Author Page -->
   <url>
     <loc>https://mergers.fyi/nick-twort</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -91,7 +99,7 @@
   <!-- Privacy Policy -->
   <url>
     <loc>https://mergers.fyi/privacy</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -99,7 +107,15 @@
   <!-- Copyright and Licensing -->
   <url>
     <loc>https://mergers.fyi/copyright</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Questions -->
+  <url>
+    <loc>https://mergers.fyi/faq</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -127,7 +143,7 @@
   <!-- Industry Detail Pages (ANZSIC nodes with merger activity) -->
   <url>
     <loc>https://mergers.fyi/industries/01/agriculture</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -157,7 +173,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/013/fruit-and-tree-nut-growing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -180,14 +196,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/industries/0139/other-fruit-and-tree-nut-growing</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/industries/014/sheep-beef-cattle-and-grain-farming</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0142/beef-cattle-farming-specialised</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -217,19 +239,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/016/dairy-cattle-farming</loc>
-    <lastmod>2026-04-01</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0160/dairy-cattle-farming</loc>
-    <lastmod>2026-04-01</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/017/poultry-farming</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -241,19 +263,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0172/poultry-farming-eggs</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/019/other-livestock-farming</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0191/horse-farming</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -289,13 +311,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/05/agriculture-forestry-and-fishing-support-services</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/052/agriculture-and-fishing-support-services</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -307,55 +329,55 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0529/other-agriculture-and-fishing-support-services</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/06/coal-mining</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/060/coal-mining</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0600/coal-mining</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/07/oil-and-gas-extraction</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/070/oil-and-gas-extraction</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0700/oil-and-gas-extraction</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/08/metal-ore-mining</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/080/metal-ore-mining</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -379,13 +401,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0804/gold-ore-mining</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0806/nickel-ore-mining</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -403,25 +425,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/09/non-metallic-mineral-mining-and-quarrying</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/091/construction-material-mining</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0911/gravel-and-sand-quarrying</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/0919/other-construction-material-mining</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -439,49 +461,49 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/10/exploration-and-other-mining-support-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/101/exploration</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1011/petroleum-exploration</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1012/mineral-exploration</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/109/other-mining-support-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1090/other-mining-support-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/11/food-product-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/111/meat-and-meat-product-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -499,25 +521,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1113/cured-meat-and-smallgoods-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/113/dairy-product-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1131/milk-and-cream-processing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1133/cheese-and-other-dairy-product-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -559,7 +581,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/119/other-food-product-manufacturing</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -571,19 +593,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1199/other-food-product-manufacturing-n-e-c</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/12/beverage-and-tobacco-product-manufacturing</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/121/beverage-manufacturing</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -607,7 +629,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1214/wine-and-other-alcoholic-beverage-manufacturing</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -757,7 +779,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/18/basic-chemical-and-chemical-product-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -799,13 +821,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/183/fertiliser-and-pesticide-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1831/fertiliser-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -817,13 +839,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/184/pharmaceutical-and-medicinal-product-manufacturing</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1841/human-pharmaceutical-and-medicinal-product-manufacturing</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -835,7 +857,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/185/cleaning-compound-and-toiletry-preparation-manufacturing</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -847,7 +869,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/1852/cosmetic-and-toiletry-preparation-manufacturing</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -925,7 +947,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/20/non-metallic-mineral-product-manufacturing</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -955,13 +977,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/203/cement-lime-plaster-and-concrete-product-manufacturing</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2031/cement-and-lime-manufacturing</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -973,13 +995,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2033/ready-mixed-concrete-manufacturing</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2034/concrete-product-manufacturing</loc>
-    <lastmod>2026-04-02</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -997,7 +1019,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/21/primary-metal-and-metal-product-manufacturing</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1027,7 +1049,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/213/basic-non-ferrous-metal-manufacturing</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1046,6 +1068,12 @@
   <url>
     <loc>https://mergers.fyi/industries/2133/copper-silver-lead-and-zinc-smelting-and-refining</loc>
     <lastmod>2026-05-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/industries/2139/other-basic-non-ferrous-metal-manufacturing</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1123,13 +1151,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/23/transport-equipment-manufacturing</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/231/motor-vehicle-and-motor-vehicle-part-manufacturing</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1147,7 +1175,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2313/automotive-electrical-component-manufacturing</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1189,19 +1217,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/24/machinery-and-equipment-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/241/professional-and-scientific-equipment-manufacturing</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2412/medical-and-surgical-equipment-manufacturing</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1237,7 +1265,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/243/electrical-equipment-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1255,7 +1283,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2439/other-electrical-equipment-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1279,7 +1307,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/245/pump-compressor-heating-and-ventilation-equipment-manufacturing</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1291,25 +1319,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2452/fixed-space-heating-cooling-and-ventilation-equipment-manufacturing</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/246/specialised-machinery-and-equipment-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2461/agricultural-machinery-and-equipment-manufacturing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2462/mining-and-construction-machinery-manufacturing</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1321,13 +1349,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2469/other-specialised-machinery-and-equipment-manufacturing</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/249/other-machinery-and-equipment-manufacturing</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1339,13 +1367,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2499/other-machinery-and-equipment-manufacturing-n-e-c</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/25/furniture-and-other-manufacturing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1369,7 +1397,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/259/other-manufacturing</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1381,25 +1409,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2599/other-manufacturing-n-e-c</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/26/electricity-supply</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/261/electricity-generation</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2611/fossil-fuel-electricity-generation</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1411,7 +1439,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2619/other-electricity-generation</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1429,43 +1457,43 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/263/electricity-distribution</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2630/electricity-distribution</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/264/on-selling-electricity-and-electricity-market-operation</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2640/on-selling-electricity-and-electricity-market-operation</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/27/gas-supply</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/270/gas-supply</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2700/gas-supply</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1495,55 +1523,55 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/29/waste-collection-treatment-and-disposal-services</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/291/waste-collection-services</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2911/solid-waste-collection-services</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2919/other-waste-collection-services</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/292/waste-treatment-disposal-and-remediation-services</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2921/waste-treatment-and-disposal-services</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/2922/waste-remediation-and-materials-recovery-services</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/30/building-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/301/residential-building-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1555,31 +1583,31 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3019/other-residential-building-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/302/non-residential-building-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3020/non-residential-building-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/31/heavy-and-civil-engineering-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/310/heavy-and-civil-engineering-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1591,31 +1619,31 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3109/other-heavy-and-civil-engineering-construction</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/32/construction-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/321/land-development-and-site-preparation-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3211/land-development-and-subdivision</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3212/site-preparation-services</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1633,49 +1661,49 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/323/building-installation-services</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3231/plumbing-services</loc>
-    <lastmod>2026-04-13</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3232/electrical-services</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3233/air-conditioning-and-heating-services</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3234/fire-and-security-alarm-installation-services</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3239/other-building-installation-services</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/324/building-completion-services</loc>
-    <lastmod>2026-04-13</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3242/carpentry-services</loc>
-    <lastmod>2026-04-13</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1705,7 +1733,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/33/basic-material-wholesaling</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1723,13 +1751,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/332/mineral-metal-and-chemical-wholesaling</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3321/petroleum-product-wholesaling</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1741,49 +1769,49 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3323/industrial-and-agricultural-chemical-product-wholesaling</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/333/timber-and-hardware-goods-wholesaling</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3331/timber-wholesaling</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3332/plumbing-goods-wholesaling</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3339/other-hardware-goods-wholesaling</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/34/machinery-and-equipment-wholesaling</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/341/specialised-industrial-machinery-and-equipment-wholesaling</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3411/agricultural-and-construction-machinery-wholesaling</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1795,7 +1823,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/349/other-machinery-and-equipment-wholesaling</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1813,13 +1841,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3493/telecommunication-goods-wholesaling</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3494/other-electrical-and-electronic-goods-wholesaling</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1855,13 +1883,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/36/grocery-liquor-and-tobacco-product-wholesaling</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/360/grocery-liquor-and-tobacco-product-wholesaling</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1873,7 +1901,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3603/dairy-produce-wholesaling</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1885,19 +1913,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3606/liquor-and-tobacco-product-wholesaling</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3609/other-grocery-wholesaling</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/37/other-goods-wholesaling</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1921,19 +1949,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/372/pharmaceutical-and-toiletry-goods-wholesaling</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3720/pharmaceutical-and-toiletry-goods-wholesaling</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/373/furniture-floor-covering-and-other-goods-wholesaling</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1951,43 +1979,43 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3739/other-goods-wholesaling-n-e-c</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/38/commission-based-wholesaling</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/380/commission-based-wholesaling</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3800/commission-based-wholesaling</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/39/motor-vehicle-and-motor-vehicle-parts-retailing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/391/motor-vehicle-retailing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3911/car-retailing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1999,19 +2027,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3913/trailer-and-other-motor-vehicle-retailing</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/392/motor-vehicle-parts-and-tyre-retailing</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/3921/motor-vehicle-parts-retailing</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2041,43 +2069,43 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/41/food-retailing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/411/supermarket-and-grocery-stores</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4110/supermarket-and-grocery-stores</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/412/specialised-food-retailing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4122/fruit-and-vegetable-retailing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4123/liquor-retailing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/42/other-store-based-retailing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2137,19 +2165,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/423/hardware-building-and-garden-supplies-retailing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4231/hardware-and-building-supplies-retailing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4232/garden-supplies-retailing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2209,13 +2237,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/427/pharmaceutical-and-other-store-based-retailing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4271/pharmaceutical-cosmetic-and-toiletry-goods-retailing</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2227,25 +2255,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4279/other-store-based-retailing-n-e-c</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/43/non-store-retailing-and-retail-commission-based-buying-and-or-selling</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/431/non-store-retailing</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4310/non-store-retailing</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2263,37 +2291,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/44/accommodation</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/440/accommodation</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4400/accommodation</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/45/food-and-beverage-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/451/cafes-restaurants-and-takeaway-food-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4511/cafes-and-restaurants</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2311,13 +2339,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/452/pubs-taverns-and-bars</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4520/pubs-taverns-and-bars</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2335,37 +2363,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/46/road-transport</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/461/road-freight-transport</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4610/road-freight-transport</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/462/road-passenger-transport</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4621/interurban-and-rural-bus-transport</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4622/urban-bus-transport-including-tramway</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2377,7 +2405,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/47/rail-transport</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2395,31 +2423,31 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/472/rail-passenger-transport</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4720/rail-passenger-transport</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/48/water-transport</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/481/water-freight-transport</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/4810/water-freight-transport</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2503,7 +2531,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/52/transport-support-services</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2545,19 +2573,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/529/other-transport-support-services</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5292/freight-forwarding-services</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5299/other-transport-support-services-n-e-c</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2587,13 +2615,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/54/publishing-except-internet-and-music-publishing</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/541/newspaper-periodical-book-and-directory-publishing</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2610,20 +2638,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/industries/5419/other-publishing-except-software-music-and-internet</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/industries/542/software-publishing</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5420/software-publishing</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/55/motion-picture-and-sound-recording-activities</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2653,7 +2687,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/552/sound-recording-and-music-publishing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2665,7 +2699,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5522/music-and-other-sound-recording-activities</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2707,31 +2741,31 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/57/internet-publishing-and-broadcasting</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/570/internet-publishing-and-broadcasting</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5700/internet-publishing-and-broadcasting</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/58/telecommunications-services</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/580/telecommunications-services</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2743,19 +2777,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5802/other-telecommunications-network-operation</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5809/other-telecommunications-services</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/59/internet-service-providers-web-search-portals-and-data-processing-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2773,13 +2807,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/592/data-processing-web-hosting-and-electronic-information-storage-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/5921/data-processing-and-web-hosting-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2809,19 +2843,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/62/finance</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/622/depository-financial-intermediation</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6221/banking</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2833,49 +2867,49 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/623/non-depository-financing</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6230/non-depository-financing</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/624/financial-asset-investing</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6240/financial-asset-investing</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/63/insurance-and-superannuation-funds</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/631/life-insurance</loc>
-    <lastmod>2026-06-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6310/life-insurance</loc>
-    <lastmod>2026-06-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/632/health-and-general-insurance</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2887,97 +2921,97 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6322/general-insurance</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/633/superannuation-funds</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6330/superannuation-funds</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/64/auxiliary-finance-and-insurance-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/641/auxiliary-finance-and-investment-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6411/financial-asset-broking-services</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6419/other-auxiliary-finance-and-investment-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/642/auxiliary-insurance-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6420/auxiliary-insurance-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/66/rental-and-hiring-services-except-real-estate</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/661/motor-vehicle-and-transport-equipment-rental-and-hiring</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6611/passenger-car-rental-and-hiring</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6619/other-motor-vehicle-and-transport-equipment-rental-and-hiring</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/663/other-goods-and-equipment-rental-and-hiring</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6631/heavy-machinery-and-scaffolding-rental-and-hiring</loc>
-    <lastmod>2026-08-10</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6639/other-goods-and-equipment-rental-and-hiring-n-e-c</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2995,61 +3029,61 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/67/property-operators-and-real-estate-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/671/property-operators</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6711/residential-property-operators</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6712/non-residential-property-operators</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/672/real-estate-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6720/real-estate-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/69/professional-scientific-and-technical-services-except-computer-system-design-and</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/691/scientific-research-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6910/scientific-research-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/692/architectural-engineering-and-technical-services</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3067,7 +3101,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6923/engineering-design-and-engineering-consulting-services</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3079,25 +3113,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6925/scientific-testing-and-analysis-services</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/693/legal-and-accounting-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6931/legal-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6932/accounting-services</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3127,37 +3161,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/696/management-and-related-consulting-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6961/corporate-head-office-management-services</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6962/management-advice-and-related-consulting-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/697/veterinary-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6970/veterinary-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/699/other-professional-scientific-and-technical-services</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3169,49 +3203,49 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/6999/other-professional-scientific-and-technical-services-n-e-c</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/70/computer-system-design-and-related-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/700/computer-system-design-and-related-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/7000/computer-system-design-and-related-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/72/administrative-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/721/employment-services</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/7211/employment-placement-and-recruitment-services</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/7212/labour-supply-services</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3289,43 +3323,43 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/75/public-administration</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/751/central-government-administration</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/7510/central-government-administration</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/752/state-government-administration</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/7520/state-government-administration</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/753/local-government-administration</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/7530/local-government-administration</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3349,13 +3383,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/77/public-order-safety-and-regulatory-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/771/public-order-and-safety-services</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/industries/7712/investigation-and-security-services</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3367,19 +3407,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/772/regulatory-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/7720/regulatory-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/80/preschool-and-school-education</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3397,7 +3437,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/802/school-education</loc>
-    <lastmod>2026-06-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/industries/8023/combined-primary-and-secondary-education</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3409,13 +3455,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/81/tertiary-education</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/810/tertiary-education</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3427,7 +3473,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8102/higher-education</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3469,43 +3515,43 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/84/hospitals</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/840/hospitals</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8401/hospitals-except-psychiatric-hospitals</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8402/psychiatric-hospitals</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/85/medical-and-other-health-care-services</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/851/medical-services</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8511/general-practice-medical-services</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3517,19 +3563,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/852/pathology-and-diagnostic-imaging-services</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8520/pathology-and-diagnostic-imaging-services</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/853/allied-health-services</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3559,37 +3605,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8539/other-allied-health-services</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/859/other-health-care-services</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8599/other-health-care-services-n-e-c</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/86/residential-care-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/860/residential-care-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8601/aged-care-residential-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3601,31 +3647,31 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/87/social-assistance-services</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/871/child-care-services</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8710/child-care-services</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/879/other-social-assistance-services</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/8790/other-social-assistance-services</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3644,6 +3690,24 @@
   <url>
     <loc>https://mergers.fyi/industries/8922/nature-reserves-and-conservation-parks-operation</loc>
     <lastmod>2026-04-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/industries/90/creative-and-performing-arts-activities</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/industries/900/creative-and-performing-arts-activities</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/industries/9003/performing-arts-venue-operation</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3691,37 +3755,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/92/gambling-activities</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/920/gambling-activities</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/9201/casino-operation</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/9209/other-gambling-activities</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/94/repair-and-maintenance</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/941/automotive-repair-and-maintenance</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3733,19 +3797,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/9412/automotive-body-paint-and-interior-repair</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/9419/other-automotive-repair-and-maintenance</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/942/machinery-and-equipment-repair-and-maintenance</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3763,7 +3827,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/9429/other-machinery-and-equipment-repair-and-maintenance</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3781,19 +3845,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/industries/95/personal-and-other-services</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/953/other-personal-services</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/9533/parking-services</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3804,128 +3868,140 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/industries/954/religious-services</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/industries/9540/religious-services</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/industries/955/civic-professional-and-other-interest-group-services</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/9559/other-interest-group-services-n-e-c</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/A/agriculture-forestry-and-fishing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/B/mining</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/C/manufacturing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/D/electricity-gas-water-and-waste-services</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/E/construction</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/F/wholesale-trade</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/G/retail-trade</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/H/accommodation-and-food-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/I/transport-postal-and-warehousing</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/J/information-media-and-telecommunications</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/K/financial-and-insurance-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/L/rental-hiring-and-real-estate-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/M/professional-scientific-and-technical-services</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/N/administrative-and-support-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/O/public-administration-and-safety</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/P/education-and-training</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/Q/health-care-and-social-assistance</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/R/arts-and-recreation-services</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/industries/S/other-services</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3933,7 +4009,7 @@
   <!-- Party Pages (canonical groups + repeat parties) -->
   <url>
     <loc>https://mergers.fyi/parties/4k-automotive-group/4k-automotive-group</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3946,6 +4022,12 @@
   <url>
     <loc>https://mergers.fyi/parties/abbvie/abbvie</loc>
     <lastmod>2026-08-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/accel-kkr/accel-kkr</loc>
+    <lastmod>2026-10-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3980,8 +4062,20 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/adbri-pty-limited/adbri-pty-limited</loc>
-    <lastmod>2026-07-10</lastmod>
+    <loc>https://mergers.fyi/parties/activ-medical-disposable/activ-medical-disposable</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/adbri/adbri</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/adcome/adcome</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4052,6 +4146,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/alcoa/alcoa</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/alexon-and-jetfire/alexon-and-jetfire</loc>
     <lastmod>2026-10-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -4059,7 +4159,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/allegro-funds/allegro-funds</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4070,8 +4170,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/alpin-investments/alpin-investments</loc>
+    <lastmod>2026-10-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/altius-group/altius-group</loc>
     <lastmod>2026-10-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/altus-medical-imaging/altus-medical-imaging</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4088,8 +4200,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/amplitude-energy/amplitude-energy</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/ampol-petroleum-pty-ltd/ampol</loc>
-    <lastmod>2026-06-15</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4107,7 +4225,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/anz-hospitals-pty-ltd/anz-hospitals-pty-ltd</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/anz-staff-superannuation/anz-staff-superannuation</loc>
+    <lastmod>2026-10-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4119,7 +4243,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/apiam/apiam</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4155,7 +4279,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/argo-qld-pty-ltd/mercuria-argo</loc>
-    <lastmod>2026-04-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4166,14 +4290,38 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/aspect-engineering/aspect-engineering</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/assa-abloy/assa-abloy</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/atco-ltd/atco-ltd</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/atlas-holdings/atlas-holdings</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/aub-group/aub-group</loc>
+    <loc>https://mergers.fyi/parties/attindas/attindas</loc>
     <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/aub-group/aub-group</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4209,7 +4357,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/australian-venue-co/australian-venue-co</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4239,7 +4387,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/aware-super-pty-limited/aware-super-pty-limited</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4270,12 +4418,6 @@
   <url>
     <loc>https://mergers.fyi/parties/az-nga-holdings-pty-ltd/az-nga-holdings-pty-ltd</loc>
     <lastmod>2026-08-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mergers.fyi/parties/b-m-d-constructions-pty-limited/b-m-d-constructions-pty-limited</loc>
-    <lastmod>2026-10-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4311,13 +4453,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/bgis-pty-ltd/bgis-pty-ltd</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/bhp-group-limited/bhp-group-limited</loc>
-    <lastmod>2026-10-12</lastmod>
+    <loc>https://mergers.fyi/parties/bhp/bhp</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4335,13 +4477,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/blackbird-ventures/blackbird-ventures</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/blackline-safety-corp/blackline-safety-corp</loc>
     <lastmod>2026-05-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/blackrock/blackrock</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4358,20 +4506,50 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/bluestar/bluestar</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/bmd-group/bmd-group</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/boots/boots</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/boston-scientific-pty-ltd/boston-scientific-pty-ltd</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/bowen-coking-coal-limited/bowen-coking-coal-limited</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/bp-plc/bp-plc</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/bridgepoint-group-plc/bridgepoint-group-plc</loc>
+    <loc>https://mergers.fyi/parties/bridgepoint/bridgepoint</loc>
     <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/brookfield-corporation/brookfield-corporation</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4383,7 +4561,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/brown-neaves-investment/brown-neaves-investment</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4425,7 +4603,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/calvary/calvary</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4437,7 +4615,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/camp-australia/camp-australia</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4448,8 +4626,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/carlisle-health/carlisle-health</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/carruthers-jonathan-julian/carruthers-jonathan-julian</loc>
     <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/cbre/cbre</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4466,8 +4656,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/challenger/challenger</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/channel-capital/channel-capital</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/charter-hall/charter-hall</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-10-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4526,6 +4728,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/cognizant-technology-solutions/cognizant-technology-solutions</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/colas/colas</loc>
     <lastmod>2026-10-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -4533,7 +4741,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/coles/coles-group</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4557,7 +4765,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/constellation-software-inc/constellation-software-inc</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4580,8 +4788,38 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/covetrus/covetrus</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/crescent-capital-partners/crescent-capital-partners</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/crestlink-group/crestlink-group</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/crh/crh</loc>
     <lastmod>2026-08-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/cs-energy/cs-energy</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/csa-group-testing-certification-inc/csa-group-testing-certification-inc</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4598,6 +4836,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/ctrl-cyber/ctrl-cyber</loc>
+    <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/cvc-capital-partners/cvc-capital-partners</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -4605,7 +4849,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/cvs-vets/cvs-group</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4634,14 +4878,32 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/datre-pty-ltd/datre-pty-ltd</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/dcp-general-partner-ii-ltd/dcp-general-partner-ii-ltd</loc>
     <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/delivery-hero/delivery-hero</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/derbysoft-inc/derbysoft</loc>
     <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/destination-gold-coast-consortium/destination-gold-coast-consortium</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4688,14 +4950,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/dyflex/dyflex</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/eagers-automotive/eagers-automotive</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/ebay/ebay</loc>
     <lastmod>2026-05-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/eco-outdoor/eco-outdoor</loc>
+    <lastmod>2026-10-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4707,7 +4981,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/edl/edl</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4719,13 +4993,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/eli-lilly-and-company/eli-lilly</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/endeavour-group-limited/endeavour-group-limited</loc>
-    <lastmod>2026-10-29</lastmod>
+    <loc>https://mergers.fyi/parties/elphinstone-group/elphinstone-group</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/emapta/emapta</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/endeavour/endeavour-group</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4749,7 +5035,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/eqt-fund-management-s-r-l/eqt-fund-management</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4766,8 +5052,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/evergreen-services-group-topco-llc/evergreen-services-group-topco-llc</loc>
-    <lastmod>2026-06-25</lastmod>
+    <loc>https://mergers.fyi/parties/evergreen-services-group/evergreen-services-group</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4826,8 +5112,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/first-sentier/first-sentier</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/flow-controls/flow-controls</loc>
     <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/foresight-kinetic-cv-uk-holdco-limited/foresight-group</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4868,6 +5166,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/galderma/galderma</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/genea/genea</loc>
     <lastmod>2026-07-23</lastmod>
     <changefreq>weekly</changefreq>
@@ -4886,8 +5190,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/general-pharma/general-pharma</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/genesis-capital/genesis-capital</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4904,6 +5214,24 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/german-federal-ministry-of-defence/german-federal-ministry-of-defence</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/german-federal-ministry-of-economic-affairs-and-energy/german-federal-ministry-of-economic-affairs-and-energy</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/getty-images-pty-ltd/getty-images-pty-ltd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/gilead-sciences-inc/gilead-sciences-inc</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -4916,8 +5244,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/gl1-holdco-no-3-pty-ltd/gl1-holdco-no-3-pty-ltd</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/glenn-ype-buikstra-family-will-trust/glenn-ype-buikstra-family-will-trust</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/global-lithium-resources-limited/global-lithium-resources-limited</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/gold-fields/gold-fields</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4946,6 +5292,30 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/guardian-childcare-education/guardian-childcare-education</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/hall-contracting/hall-contracting</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/halter-usa-inc/halter-usa-inc</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/hamilton-lane/hamilton-lane</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/hammondcare/hammondcare</loc>
     <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -4953,7 +5323,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/harrington-investment-management/harrington-investment-management</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4971,13 +5341,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/healthe-care-group/healthe-care-group</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/healthscope/healthscope</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5006,14 +5376,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/herron-todd-white-bidco-pty-ltd/herron-todd-white-bidco-pty-ltd</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mergers.fyi/parties/herron-todd-white-holdings-pty-ltd/herron-todd-white-holdings-pty-ltd</loc>
-    <lastmod>2026-10-02</lastmod>
+    <loc>https://mergers.fyi/parties/herron-todd-white/herron-todd-white</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5036,12 +5400,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/houma-holdings-pty-ltd/houma-holdings-pty-ltd</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mergers.fyi/parties/hudson-global-resources-aust-pty-limited/hudson-global-resources-aust-pty-limited</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -5055,7 +5413,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/i-squared-capital/i-squared-capital</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/idemia/idemia</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5073,7 +5437,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/igo-nova-pty-ltd/igo-nova-pty-ltd</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5084,8 +5448,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/infosys-technologies-limited/infosys-technologies-limited</loc>
-    <lastmod>2026-04-17</lastmod>
+    <loc>https://mergers.fyi/parties/infosys/infosys</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5097,7 +5461,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/inpex-corporation/inpex-corporation</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5133,7 +5497,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/ipliving/ipliving</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5145,13 +5509,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/ironbark-investment-partners-pty-ltd/ironbark-investment-partners-pty-ltd</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/itm/itm</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/itr/itr</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5211,7 +5581,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/keith-crawford-ors/keith-crawford-ors</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5235,7 +5605,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/kinetic/kinetic</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/kinetic-uk-holdco-limited/kinetic-uk-holdco-limited</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5258,6 +5634,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/kiwa/kiwa</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/kjo-property-pty-ltd/kjo-property-pty-ltd</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5270,8 +5652,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/knds-n-v/knds-n-v</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/koch-inc/koch-inc</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5282,14 +5670,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/kreditanstalt-f-r-wiederaufbau/kreditanstalt-f-r-wiederaufbau</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/l-oreal/l-oreal</loc>
     <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/l1-group/l1-group</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/lactalis/lactalis</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5324,6 +5724,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/lighthouse-service-partners/lighthouse-service-partners</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/lockheed-martin/lockheed-martin</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
@@ -5337,19 +5743,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/ma-financial-group-limited/ma-financial-group-limited</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mergers.fyi/parties/ma-redcape-hotel-fund-re-limited/ma-redcape-hotel-fund-re-limited</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/macquarie-group/macquarie-group</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5374,6 +5774,12 @@
   <url>
     <loc>https://mergers.fyi/parties/mastercard-incorporated/mastercard</loc>
     <lastmod>2026-06-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/mayne-pharma-group-limited/mayne-pharma-group-limited</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5409,7 +5815,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/merchant-wealth-partners-llc/merchant-wealth-partners-llc</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/mercuria-energy-group-limited/mercuria-energy-group-limited</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5432,20 +5844,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/metcash/metcash</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/midea-group-co-ltd/midea-group-co-ltd</loc>
     <lastmod>2026-07-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/migaloo-qld-pty-ltd/migaloo-qld-pty-ltd</loc>
-    <lastmod>2026-09-14</lastmod>
+    <loc>https://mergers.fyi/parties/mitsubishi-electric-corporation/mitsubishi-electric-corporation</loc>
+    <lastmod>2026-10-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/mitsubishi-electric-corporation/mitsubishi-electric-corporation</loc>
-    <lastmod>2026-10-29</lastmod>
+    <loc>https://mergers.fyi/parties/mitsubishi-ufj-financial-group-inc/mitsubishi-ufj-financial-group-inc</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5463,7 +5881,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/monadelphous-group-limited/monadelphous-group-limited</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/monson-logistics/monson-logistics</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5498,6 +5922,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/new-england-motor-group/new-england-motor-group</loc>
+    <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/new-forests/new-forests</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -5512,6 +5942,12 @@
   <url>
     <loc>https://mergers.fyi/parties/nib/nib</loc>
     <lastmod>2026-07-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/nielsen/nielsen</loc>
+    <lastmod>2026-10-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5546,6 +5982,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/northpharm/northpharm</loc>
+    <lastmod>2026-10-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/oakley-capital-manager-s-a-r-l/oakley-capital-manager-s-a-r-l</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -5576,13 +6018,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/ocu-group/ocu-group</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/oeconnection/oeconnection</loc>
     <lastmod>2026-09-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/ogog-otway-pty-ltd/ogog-otway-pty-ltd</loc>
+    <loc>https://mergers.fyi/parties/ogog-otway-pty-ltd/o-g-energy</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -5590,6 +6038,24 @@
   <url>
     <loc>https://mergers.fyi/parties/olaplex-inc/olaplex-inc</loc>
     <lastmod>2026-06-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/omers/omers</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/one-equity-partners/one-equity-partners</loc>
+    <lastmod>2026-09-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/onnec/onnec</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5606,14 +6072,38 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/optionco-pty-ltd/optionco-pty-ltd</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/origin-energy-limited/origin-energy-limited</loc>
     <lastmod>2026-08-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/orix/orix</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/oscars-hotels/oscars-hotels</loc>
     <lastmod>2026-07-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/p-n-bank/p-n-bank</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/paine-schwartz-partners/paine-schwartz-partners</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5648,8 +6138,14 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/pemba-capital-fund-iii-lp/pemba-capital-fund-iii-lp</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://mergers.fyi/parties/pearson/pearson</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/pemba-capital-fund-iii-lp/pemba-capital</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5672,6 +6168,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/petrochina/petrochina</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/ph-medical-centres-pty-ltd/ph-medical-centres-pty-ltd</loc>
     <lastmod>2026-08-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -5684,8 +6186,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/platinum-equity-advisors-llc-2/platinum-equity-advisors-llc</loc>
-    <lastmod>2026-08-31</lastmod>
+    <loc>https://mergers.fyi/parties/platinum-equity/platinum-equity</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5696,8 +6198,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/plenary-group/plenary-group</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/premier-fresh-australia-pty-ltd/premier-fresh-australia-pty-ltd</loc>
     <lastmod>2026-07-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/psp-investments/psp-investments</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5714,12 +6228,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/public-sector-pension-investment-board/public-sector-pension-investment-board</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mergers.fyi/parties/publicis-groupe/publicis-groupe</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -5732,8 +6240,14 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/qpe-no-7a-pty-limited/qpe-no-7a-pty-limited</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://mergers.fyi/parties/qic/qic</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/quadrant-private-equity/quadrant-private-equity</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5746,6 +6260,18 @@
   <url>
     <loc>https://mergers.fyi/parties/rac/rac</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/racing-bidco-inc/racing-bidco-inc</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/radia-group/radia-group-imaging-associates</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5763,25 +6289,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/redcape-fund/redcape-fund</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mergers.fyi/parties/redcape-hospitality-pty-ltd/redcape-hospitality-pty-ltd</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/redirect-holdings-pty-limited/redirect-holdings-pty-limited</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mergers.fyi/parties/redwood-services-group-australia-pty-ltd/redwood-services-group-australia-pty-ltd</loc>
-    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5799,7 +6313,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/respect-group-limited/respect-group-limited</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5816,13 +6330,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/rio-tinto-aluminium-limited/rio-tinto-aluminium-limited</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mergers.fyi/parties/rio-tinto-limited/rio-tinto-limited</loc>
+    <loc>https://mergers.fyi/parties/rio-tinto-aluminium-limited/rio-tinto</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -5834,6 +6342,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/russell-investments/russell-investments</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/ryowa-ii-gps-pty-limited/ryowa-ii-gps-pty-limited</loc>
     <lastmod>2026-06-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -5841,7 +6355,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/salesforce-inc/salesforce-inc</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/samsung-biologics/samsung-biologics</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/samsung-c-t/samsung-c-t</loc>
+    <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5853,7 +6379,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/saputo/saputo</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5870,12 +6396,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/schf-pty-ltd/schf-pty-ltd</loc>
-    <lastmod>2026-06-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mergers.fyi/parties/schmitz-cargobull/schmitz-cargobull</loc>
     <lastmod>2026-10-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -5883,7 +6403,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/schneider-electric/schneider-electric</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/seidler-equity/seidler-equity</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5894,8 +6420,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/sekisui-chemical/sekisui-chemical</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/serv/serv</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5930,12 +6462,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/sherwood-topco-ltd/sherwood-topco-ltd</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mergers.fyi/parties/shrika-pty-ltd/shrika-pty-ltd</loc>
     <lastmod>2026-06-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -5943,7 +6469,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/si-phuong-trust/si-phuong-trust</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5956,6 +6482,12 @@
   <url>
     <loc>https://mergers.fyi/parties/sims-limited/sims-limited</loc>
     <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/slb/slb</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5984,8 +6516,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/south32/south32</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/springwood-living-group/springwood-living-group</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6002,8 +6540,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/star-consolidated-holdings-pty-ltd/star-consolidated-holdings-pty-ltd</loc>
-    <lastmod>2026-04-02</lastmod>
+    <loc>https://mergers.fyi/parties/star-hotels-group/star-hotels-group</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6014,8 +6552,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/steadfast-group-ltd/steadfast-group-ltd</loc>
-    <lastmod>2026-11-13</lastmod>
+    <loc>https://mergers.fyi/parties/steadfast-group/steadfast-group</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6044,6 +6582,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/parties/sumitomo-metal-mining/sumitomo-metal-mining</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/parties/sumitomo-mitsui-trust-bank-limited/sumitomo-mitsui-trust-bank-limited</loc>
     <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -6051,7 +6595,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/sun-pharma/sun-pharma</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/superguardian-pty-ltd/superguardian-pty-ltd</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6099,13 +6649,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/tassielink/tassielink</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/tcl-electronics/tcl-electronics</loc>
     <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/td-synnex/td-synnex</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/tdr-capital/tdr-capital</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6117,7 +6679,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/tetra-tech-inc/tetra-tech-inc</loc>
-    <lastmod>2026-04-01</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6136,6 +6698,12 @@
   <url>
     <loc>https://mergers.fyi/parties/the-independents-group/the-independents-group</loc>
     <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/the-star-entertainment-group/the-star-entertainment-group</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6171,13 +6739,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/thoma-bravo/thoma-bravo</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/tilt-renewables/tilt-renewables</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/time-design-international-pte-ltd/kakaku-com</loc>
     <lastmod>2026-08-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/titan-mining-holdings-ltd/titan-mining-holdings-ltd</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/tony-white-group/tony-white-group</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/totalenergies/totalenergies</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6189,7 +6781,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/tpg-inc/tpg-inc</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6201,13 +6793,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/trevi-group/trevi-group</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/parties/triton-fund-6-gp-sarl/triton</loc>
     <lastmod>2026-09-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/tuhu/tuhu</loc>
+    <lastmod>2026-10-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6219,7 +6817,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/tyden-power-pty-limited/tyden-power-pty-limited</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6261,7 +6859,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/vetpartners/vetpartners</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6279,7 +6877,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/vista-equity-partners-management-llc/vista-equity-partners-management-llc</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6320,7 +6918,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/waymark-hotel-group-pty-ltd/waymark-hotel-group-pty-ltd</loc>
+    <loc>https://mergers.fyi/parties/waterfront-logistics/waterfront-logistics</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/waymark-hotels-group/waymark-hotels-group</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -6357,7 +6961,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/parties/woodside-energy/woodside-energy</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/parties/woolworths-group/woolworths-group</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6374,7 +6984,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/parties/zagame-automotive-group-pty-ltd/zagame-automotive-group-pty-ltd</loc>
+    <loc>https://mergers.fyi/parties/zagame-automotive-group/zagame-automotive-group</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -6479,7 +7089,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-01072/saipem-s-p-a-subsea7-s-a</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6587,19 +7197,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-01126/ipliving-springwood-living-group</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-01127/cvs-group-karrinyup-small-animal-hospital</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-01133/eagers-zagame</loc>
     <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-01138/sg-fleet-fleetpartners</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6706,6 +7322,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/MN-05065/tilt-renewables-lotus-creek-wind-farm</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-05066/hibv-and-f7-greenstone</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/MN-10001/ibm-confluent</loc>
     <lastmod>2026-03-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -6785,25 +7413,31 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-10039/koch-50-interest-in-certain-assets-of-ocp-nutricrops</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-10040/calvary-14-healthscope-hospitals-and-healthscope-independence-services</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-10042/endeavour-group-retail-liquor-site-in-forster-nsw</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-10043/acurio-nepean-sydney-southwest-and-campbelltown-private-hospitals</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-10044/octa-woodside-edl-lng-jv</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6881,19 +7515,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-15043/nyk-ns-united</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-15046/boston-scientific-corporation-penumbra</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-15048/camp-australia-jabiru</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-15053/fruitico-lease-and-option-to-purchase-terra-farm-and-sunsweet-farm</loc>
     <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-15054/endeavour-group-retail-liquor-store-and-adjacent-property-on-russell-island-qld</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-15062/ara-group-optic-security-group</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6959,31 +7611,37 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-20040/tabcorp-betmakers</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-20041/hopper-motor-group-essendon-kia</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-20042/webuild-trevi-group</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-20044/4k-automotive-group-peninsula-motor-group</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-20046/autosports-group-mercedes-benz-parramatta-and-castle-hill-chery-castle-hill</loc>
     <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-20048/endeavour-group-retail-liquor-site-in-darch-wa</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7084,20 +7742,26 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mergers.fyi/mergers/MN-25056/amwins-dragoneer-kkr-consortium-steadfast</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://mergers.fyi/mergers/MN-25056/amwins-dragoneer-kkr-temasek-consortium-steadfast</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-25058/healthe-care-knox-private-ringwood-private-northpark-private-victorian-rehabilit</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-25062/coles-supermarket-site-in-rainbow-beach-nsw</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-25063/tpg-the-rise-fund-iv-acacia-alayacare</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7180,6 +7844,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/MN-30044/ampol-evie-networks</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/MN-35013/estia-health-norsan-residential-aged-care-business</loc>
     <lastmod>2026-05-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -7241,13 +7911,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-35035/sun-pharma-organon</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-35038/wsp-e2m</loc>
     <lastmod>2026-09-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-35056/adbri-karreman-quarries</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7342,8 +8018,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/MN-40047/repurpose-it-delta-skipz</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/MN-40049/coles-supermarket-site-in-cannonvale-central-qld</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-40054/herron-todd-white-valuation-services-qld</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-40056/coles-supermarket-site-in-narangba-east-qld</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7373,7 +8067,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-45028/endeavour-group-retail-liquor-site-in-penrith-nsw</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7391,13 +8085,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-45032/novotech-agilex</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-45041/lactalis-saputo-dairy-uk</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7510,6 +8204,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/MN-50043/general-pharma-mayne-pharma</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/MN-55003/symal-group-80-acquisition-of-davison-earthmovers</loc>
     <lastmod>2026-02-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -7547,7 +8247,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-55024/psp-investments-aaa-egg-company</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7583,13 +8283,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-55042/aub-one-underwriting</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-55045/coles-supermarket-site-in-salisbury-south-sa</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-55046/usco-itm</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7673,19 +8379,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-60048/ingenia-peet-flagstone-jv</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-60052/healthe-care-prince-of-wales-private-hospital</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-60059/merchant-wealth-partners-minority-investment-in-ironbark-financial-group</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-60068/eli-lilly-and-company-calytrix-bio-inc</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7787,19 +8499,25 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-65041/glng-participants-greater-meridian-csg-project-assets</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-65042/thoma-bravo-varonis</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-65044/tdr-capital-ocu-group</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-65045/too-lost-xelon-entertainment</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7877,7 +8595,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-70049/total-ventilation-hygiene-alphacool</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7949,7 +8667,7 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-75031/vetpartners-vetlove</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8015,13 +8733,13 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-75058/kinetic-tassielink</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-75059/macquarie-global-infrastructure-fund-serv</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8033,7 +8751,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-75065/monadelphous-tyden-power</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-75068/the-star-increased-interest-in-destination-gold-coast-consortium-far-east-consor</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-75071/ag-warehouse-brown-s-fertilisers</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8112,6 +8842,12 @@
   <url>
     <loc>https://mergers.fyi/mergers/MN-80047/thoma-bravo-tanda</loc>
     <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-80056/cognizant-dyflex</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8206,6 +8942,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/MN-85063/william-adams-clennett-hire</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-85068/galderma-zo-skin-health</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-85069/endeavour-group-retail-liquor-site-in-cowes-vic</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-85073/ampcontrol-powins</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/MN-90006/care-motorone-autobody</loc>
     <lastmod>2026-03-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -8285,7 +9045,19 @@
   </url>
   <url>
     <loc>https://mergers.fyi/mergers/MN-90044/stellex-and-ona-score</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-90047/salesforce-cresta</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/MN-90048/australian-venue-co-assets-of-318-little-collins-street-the-carson-melbourne</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8512,6 +9284,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-01134/australian-venue-co-assets-of-the-king-o-malley-s-venue-canberra-act</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-01135/vista-equity-partners-enterprise-trust-business-of-hid-global-corporation</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-01136/mercuria-dry-bulk-assets-of-argo-bowen</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-05003/kkr-led-consortium-saviynt</loc>
     <lastmod>2026-01-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -8662,8 +9452,38 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-05057/gold-fields-bhp-nickel-west-kambalda-exploration-assets</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-05059/plenary-ground-lease-for-delivery-of-the-gabba-entertainment-and-housing-precinc</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-05060/sawicki-motor-vehicle-dealership-business-skoda-deepal-and-foton-in-frankston-vi</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-05061/ctrl-cyber-razilio</loc>
     <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-05063/waterfront-logistics-monson-logistics</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-05064/woolworths-supermarket-site-in-lakeview-street-mariginiup-wa</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8790,6 +9610,18 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-10048/ta-associates-medenvision</loc>
     <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-10051/tony-white-group-stewart-automotive-group-toyota-lexus-and-hyundai-sydney-nsw</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-10054/kiwa-csa-group</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8962,6 +9794,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-15055/pemba-superguardian</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-15056/inpex-further-interest-in-bonaparte-ccs-jv</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-15058/samsung-biologics-polypeptide-group</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-20003/carlyle-peloton-computer-enterprises</loc>
     <lastmod>2026-01-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -9090,6 +9940,84 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-20047/macquarie-korea-asset-management-hwasung-cosmetics-and-nowcos</loc>
     <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20049/oscars-group-assets-of-courthouse-hotel-and-kinselas-hotel-darlinghurst-nsw</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20050/aware-super-interest-in-foresight-kinetic-cv</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20051/tetra-tech-pitt-sherry</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20052/home-timber-hardware-mitre-10-picton-nsw</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20054/exponent-group-crane-building-services-and-utilities</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20056/apiam-caroline-springs-veterinary-centre-animal-hospital</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20057/pine-australia-progressive-business-technologies</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20058/star-hotels-group-withcott-estate-hotel-withcott-qld</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20059/eqt-fund-management-cleanaway</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20061/bupa-health-centres-complete-family-care-medical-centre-in-newport-vic</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20062/stealth-group-holdings-pacific-optics</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20063/australian-venue-co-assets-of-grand-terminus-hotel-bairnsdale-vic</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-20064/seidler-equity-sunlover</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9292,6 +10220,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-25061/volaris-group-spinifexit</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-25064/adcome-iga-allora-qld</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-25065/carlisle-health-altus-medical-imaging</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-25068/merchant-wealth-partners-minority-investment-in-smith-coffey</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-30010/mag-south-coast-country-motor-company-kinghorn-motors</loc>
     <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -9408,6 +10360,24 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-30042/goldman-sachs-noja-power</loc>
     <lastmod>2026-10-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-30043/woolworths-supermarket-site-in-shepparton-north-vic</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-30045/platinum-equity-group-trime</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-30046/omers-la-trobe-financial</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9598,6 +10568,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-35057/apiam-south-west-equine-veterinary-group</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-35059/monash-university-hudson-institute-of-medical-research</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-40002/star-hotels-group-yandina-hotel-qld</loc>
     <lastmod>2026-02-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -9766,6 +10748,42 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-40052/russell-investment-group-flag-index-plus-fund-v</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-40053/emera-atco-and-canadian-utilities</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-40055/sheffield-group-champion-fasteners</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-40057/bgis-western-aire</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-40058/blackbird-ventures-halter</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-40059/pai-partners-elemis</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-45001/paragon-care-presidental</loc>
     <lastmod>2026-02-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -9922,6 +10940,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-45039/psp-interest-in-amp-grapes-investments-limited</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-45040/forhealth-mackay-family-medical-practice-qld</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-45042/titan-mining-global-lithium-resources</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-45043/pemba-accelagen</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-45045/schneider-electric-ptc-inc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-50003/francisco-partners-sermo</loc>
     <lastmod>2026-02-20</lastmod>
     <changefreq>weekly</changefreq>
@@ -10020,6 +11068,12 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-50039/brookfield-corporation-ltd-brookfield-corporation-and-brookfield-wealth-solution</loc>
     <lastmod>2026-09-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-50044/tdr-capital-lovehoney-group</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10158,6 +11212,24 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-55043/the-borg-group-programmed-timber</loc>
     <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-55044/foresight-group-kinetic</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-55049/woolworths-supermarket-e-commerce-hub-in-muswellbrook-nsw</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-55053/merchant-wealth-partners-minority-investment-in-esencia-wealth</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10342,8 +11414,32 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-60060/hamilton-lane-foresight-kinetic-cv</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-60061/blackbird-ventures-baseten-labs</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-60062/coles-supermarket-site-in-broulee-nsw</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-60063/cbre-onnec</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-60067/bastion-hoerbiger-safety-business-unit</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10458,6 +11554,12 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-65043/new-england-motor-group-armidale-automotive-group</loc>
     <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-65047/emapta-toa-global</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10660,6 +11762,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-70051/advent-partners-investment-in-procare-group</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-70052/herron-todd-white-apv-valuers-and-asset-management</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-70053/australian-venue-co-assets-of-central-hotel-beaconsfield-vic</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-70054/koch-and-cheyne-walk-trust-financing-restructuring-of-getty-images</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-70055/coles-expansion-of-supermarket-located-in-melbourne-central-vic</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-75006/playlist-egym</loc>
     <lastmod>2026-02-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -10822,6 +11954,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-75063/slb-schlumberger-kelvion</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-75064/bmd-fleet-east-coast-commercial-vehicles-dealerships</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -10836,6 +11974,42 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-75069/australian-rugby-league-commission-novotel-sydney-international-airport-nsw</loc>
     <lastmod>2026-10-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-75070/lighthouse-proven-air-conditioning</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-75072/wittington-investments-fairfax-financial-boots-group</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-75073/respect-group-alino-living-rumbalara-house-aged-care-and-adelene-village-retirem</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-75074/royal-bank-of-canada-yarra-capital-management</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-75075/aware-super-units-in-the-blackrock-aware-global-equity-alpha-advantage-fund</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-75077/bank-australia-police-and-nurses-bank</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11020,6 +12194,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mergers.fyi/mergers/WA-80048/waveconn-acquisition-of-certain-optus-towers-and-sites</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mergers.fyi/mergers/WA-80049/samsung-c-t-powertech</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -11034,6 +12214,12 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-80052/scee-group-entire-group</loc>
     <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-80054/equans-credible-audio-visual-solutions</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11232,6 +12418,30 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-85061/wddp-consortium-wambo-cattle-company</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-85064/infosys-versent-group-telstra-purple</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-85065/dexus-ldk-healthcare-unit-trust</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-85066/pemba-bio101</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-85067/respect-group-clifton-co-op-hospital-aged-care-support-at-home-care-and-communit</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11490,6 +12700,24 @@
   <url>
     <loc>https://mergers.fyi/mergers/WA-95045/aerfin-acquisition-of-aircraft-from-qantas</loc>
     <lastmod>2026-10-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-95047/gold-fields-bhp-nickel-west-kambalda-nickel-concentrator</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-95049/kfw-knds-n-v</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mergers.fyi/mergers/WA-95050/ma-financial-redcape-fund-hotel-canobolas</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

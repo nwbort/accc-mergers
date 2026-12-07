@@ -48,13 +48,13 @@
             "merger_id": "MN-20044",
             "merger_name": "4K Automotive Group \u2013 Peninsula Motor Group",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-27T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-18T12:00:00Z"
           }
         ],
         "target": [],
@@ -64,8 +64,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "ames-hunter-holdings-corporation": {
@@ -428,6 +434,47 @@
         "completed_count": 1
       }
     },
+    "ocu-group": {
+      "id": "ocu-group",
+      "canonical_name": "OCU Group",
+      "members": [
+        {
+          "name": "Oat MidCo SARL",
+          "identifier": "Luxembourg Business Register  B265218",
+          "identifier_type": null
+        },
+        {
+          "name": "Oat TopCo Limited",
+          "identifier": "UK Company Number  14175008",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-65044",
+            "merger_name": "TDR Capital - OCU Group",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "psd-global-holdings-pty-ltd": {
       "id": "psd-global-holdings-pty-ltd",
       "canonical_name": "PSD Global Holdings Pty Ltd",
@@ -469,6 +516,48 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "sycamore-partners-management-l-p": {
+      "id": "sycamore-partners-management-l-p",
+      "canonical_name": "Sycamore Partners Management, L.P.",
+      "members": [
+        {
+          "name": "Sycamore Partners Management, L.P.",
+          "identifier": "4945170",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-75072",
+            "merger_name": "Wittington Investments & Fairfax Financial \u2013 Boots Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-06T12:00:00Z",
+            "determination_date": "2026-11-23T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 17.0,
+        "median_days": 17,
+        "average_business_days": 11.0,
+        "median_business_days": 11,
+        "completed_count": 1
+      }
     },
     "visa": {
       "id": "visa",

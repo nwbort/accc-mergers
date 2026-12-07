@@ -86,66 +86,6 @@
         "completed_count": 1
       }
     },
-    "herron-todd-white-bidco-pty-ltd": {
-      "id": "herron-todd-white-bidco-pty-ltd",
-      "canonical_name": "Herron Todd White (Bidco) Pty Ltd",
-      "members": [
-        {
-          "name": "HERRON TODD WHITE (BIDCO) PTY LTD",
-          "identifier": "74 665 809 665",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-75036",
-            "merger_name": "Herron Todd White \u2013 CJA Lee Property Valuers",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-08-25T12:00:00Z",
-            "determination_date": "2026-09-15T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-20015",
-            "merger_name": "Herron Todd White \u2013 CJA Lee Property Valuers",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Not approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-04-13T12:00:00Z",
-            "determination_date": "2026-05-07T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 2,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 21.0,
-        "median_days": 21,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      },
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
     "hospitality-purveyors-inc-bahamas": {
       "id": "hospitality-purveyors-inc-bahamas",
       "canonical_name": "Hospitality Purveyors, Inc. (Bahamas)",
@@ -398,6 +338,90 @@
       },
       "waiver_duration": null
     },
+    "optus-mobile-pty-ltd": {
+      "id": "optus-mobile-pty-ltd",
+      "canonical_name": "Optus Mobile Pty Ltd",
+      "members": [
+        {
+          "name": "Optus Mobile Pty Ltd",
+          "identifier": "65 054 365 696",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-80048",
+            "merger_name": "Waveconn - acquisition of certain Optus towers and sites",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-15T12:00:00Z",
+            "determination_date": "2026-11-17T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 33.0,
+        "median_days": 33,
+        "average_business_days": 23.0,
+        "median_business_days": 23,
+        "completed_count": 1
+      }
+    },
+    "stealth-group-holdings-ltd": {
+      "id": "stealth-group-holdings-ltd",
+      "canonical_name": "Stealth Group Holdings Ltd",
+      "members": [
+        {
+          "name": "STEALTH GROUP HOLDINGS LTD",
+          "identifier": "25 615 518 020",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-20062",
+            "merger_name": "Stealth Group Holdings - Pacific Optics",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-14T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 19.0,
+        "median_days": 19,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
     "stone-homes-pty-ltd": {
       "id": "stone-homes-pty-ltd",
       "canonical_name": "Stone Homes Pty Ltd",
@@ -437,6 +461,53 @@
         "median_days": 21,
         "average_business_days": 15.0,
         "median_business_days": 15,
+        "completed_count": 1
+      }
+    },
+    "superguardian-pty-ltd": {
+      "id": "superguardian-pty-ltd",
+      "canonical_name": "SuperGuardian Pty Ltd",
+      "members": [
+        {
+          "name": "SuperGuardian Corporation",
+          "identifier": "Identifying number: SEC Registration No. CS200800567), a company incorporated in the Philippines",
+          "identifier_type": null
+        },
+        {
+          "name": "SuperGuardian Pty Ltd",
+          "identifier": "57 113 986 968",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-15055",
+            "merger_name": "Pemba \u2013 SuperGuardian",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-22T12:00:00Z",
+            "determination_date": "2026-11-19T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 20,
         "completed_count": 1
       }
     },

@@ -170,48 +170,6 @@
       },
       "waiver_duration": null
     },
-    "herron-todd-white-one-pty-ltd": {
-      "id": "herron-todd-white-one-pty-ltd",
-      "canonical_name": "Herron Todd White (One) Pty Ltd",
-      "members": [
-        {
-          "name": "HERRON TODD WHITE (ONE) PTY LTD",
-          "identifier": "35 698 784 628",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-70038",
-            "merger_name": "Herron Todd White Group - Mitchell Brandtman",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-10T12:00:00Z",
-            "determination_date": "2026-10-02T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "hudson-global-resources-aust-pty-limited": {
       "id": "hudson-global-resources-aust-pty-limited",
       "canonical_name": "Hudson Global Resources (Aust) Pty Limited",
@@ -294,6 +252,11 @@
         },
         {
           "name": "Koch, Inc.",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Koch, Inc.",
           "identifier": "Company number  992449504",
           "identifier_type": null
         },
@@ -314,13 +277,13 @@
             "merger_id": "MN-10039",
             "merger_name": "Koch \u2013 50% interest in certain assets of OCP Nutricrops",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-16T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-11-16T12:00:00Z"
           },
           {
             "merger_id": "WA-50033",
@@ -338,6 +301,18 @@
         "target": [],
         "other": [
           {
+            "merger_id": "WA-70054",
+            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-07T12:00:00Z"
+          },
+          {
             "merger_id": "MN-01061",
             "merger_name": "Molex \u2013 Smiths Interconnect",
             "is_waiver": false,
@@ -351,24 +326,24 @@
           }
         ]
       },
-      "merger_count": 3,
+      "merger_count": 4,
       "phase_1_count": 2,
       "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 1,
+      "waiver_count": 2,
+      "active_count": 0,
       "phase_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
+        "average_days": 26.5,
+        "median_days": 26.5,
+        "average_business_days": 18.5,
+        "median_business_days": 18.5,
+        "completed_count": 2
       },
       "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
+        "average_days": 25.5,
+        "median_days": 25.5,
+        "average_business_days": 17.5,
+        "median_business_days": 17.5,
+        "completed_count": 2
       }
     },
     "oakley-capital-vi-aggregator-scsp": {
@@ -502,6 +477,16 @@
       "canonical_name": "Redcape Fund",
       "members": [
         {
+          "name": "MA REDCAPE HOTEL FUND RE LIMITED",
+          "identifier": "87 610 990 004",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "MA Redcape Hotel Fund RE Limited",
+          "identifier": "87 610 990 004",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "MAHF CUSTODIAN PTY LTD",
           "identifier": "96 619 512 060",
           "identifier_type": "ABN"
@@ -512,8 +497,18 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "REDCAPE HOSPITALITY PTY LTD",
+          "identifier": "34 619 297 228",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "REDCAPE HOTEL GROUP PTY LTD",
           "identifier": "43 139 067 244",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Redcape Hospitality Pty Ltd",
+          "identifier": "34 619 297 228",
           "identifier_type": "ABN"
         },
         {
@@ -524,6 +519,18 @@
       ],
       "mergers": {
         "acquirer": [
+          {
+            "merger_id": "WA-95050",
+            "merger_name": "MA Financial (Redcape Fund) \u2013 Hotel Canobolas",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-03T12:00:00Z",
+            "determination_date": "2026-11-19T12:00:00Z"
+          },
           {
             "merger_id": "WA-01131",
             "merger_name": "MA Financial (Redcape Fund) \u2013 Caves Coastal Bar & Bungalows",
@@ -587,6 +594,18 @@
         ],
         "target": [
           {
+            "merger_id": "WA-20049",
+            "merger_name": "Oscars Group - assets of Courthouse Hotel and Kinselas Hotel, Darlinghurst, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-22T12:00:00Z",
+            "determination_date": "2026-11-16T12:00:00Z"
+          },
+          {
             "merger_id": "WA-85039",
             "merger_name": "Iris Capital \u2013 Revesby Pacific Hotel and Crown Hotel",
             "is_waiver": true,
@@ -613,18 +632,18 @@
         ],
         "other": []
       },
-      "merger_count": 7,
+      "merger_count": 9,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 7,
+      "waiver_count": 9,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 19.142857142857142,
+        "average_days": 19.444444444444443,
         "median_days": 19,
-        "average_business_days": 13.0,
+        "average_business_days": 13.333333333333334,
         "median_business_days": 13,
-        "completed_count": 7
+        "completed_count": 9
       }
     },
     "rissafety-enterprises-pty-ltd": {

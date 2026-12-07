@@ -212,6 +212,53 @@
         "completed_count": 5
       }
     },
+    "attindas": {
+      "id": "attindas",
+      "canonical_name": "Attindas",
+      "members": [
+        {
+          "name": "Journey Personal Care France SAS",
+          "identifier": "RCS Paris  105 814 206",
+          "identifier_type": null
+        },
+        {
+          "name": "Journey Personal Care Holdings Ltd.  (t/a Attindas)",
+          "identifier": "UK  12957651",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-70042",
+            "merger_name": "Attindas \u2013 Activ Medical Disposable group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-01T12:00:00Z",
+            "determination_date": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "aurizon-network-pty-ltd": {
       "id": "aurizon-network-pty-ltd",
       "canonical_name": "Aurizon Network Pty Ltd",
@@ -252,6 +299,100 @@
         "average_business_days": 17.0,
         "median_business_days": 17,
         "completed_count": 1
+      }
+    },
+    "bhp": {
+      "id": "bhp",
+      "canonical_name": "BHP",
+      "members": [
+        {
+          "name": "BHP GROUP LIMITED",
+          "identifier": "49 004 028 077",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "BHP METCOAL HOLDINGS PTY LTD",
+          "identifier": "77 125 531 017",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "BHP NICKEL WEST PTY LTD",
+          "identifier": "76 004 184 598",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "BHP OLYMPIC DAM CORPORATION PTY LTD",
+          "identifier": "99 007 835 761",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-65013",
+            "merger_name": "BHP \u2013 expansion of Special Mining Lease at Olympic Dam, SA",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-04-24T12:00:00Z",
+            "determination_date": "2026-05-07T12:00:00Z"
+          }
+        ],
+        "target": [
+          {
+            "merger_id": "WA-05057",
+            "merger_name": "Gold Fields \u2013 BHP Nickel West (Kambalda exploration assets)",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-15T12:00:00Z",
+            "determination_date": "2026-11-16T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-95047",
+            "merger_name": "Gold Fields - BHP Nickel West (Kambalda nickel concentrator)",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-15T12:00:00Z",
+            "determination_date": "2026-11-16T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-45031",
+            "merger_name": "Centurion \u2013 Boundary variation in respect of Red Hill Mining Lease",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-11T12:00:00Z",
+            "determination_date": "2026-10-12T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 4,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 4,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 27.0,
+        "median_days": 31.5,
+        "average_business_days": 18.0,
+        "median_business_days": 21.0,
+        "completed_count": 4
       }
     },
     "big-post-pty-ltd": {

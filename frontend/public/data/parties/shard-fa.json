@@ -145,6 +145,90 @@
         "completed_count": 1
       }
     },
+    "infrastructure-capital-services-pty-limited-as-trustee-for-the-icg-kinetic-trust": {
+      "id": "infrastructure-capital-services-pty-limited-as-trustee-for-the-icg-kinetic-trust",
+      "canonical_name": "INFRASTRUCTURE CAPITAL SERVICES PTY LIMITED as trustee for the ICG KINETIC TRUST",
+      "members": [
+        {
+          "name": "INFRASTRUCTURE CAPITAL SERVICES PTY LIMITED as trustee for the ICG KINETIC TRUST",
+          "identifier": "88 608 017 303",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-55044",
+            "merger_name": "Foresight Group \u2013 Kinetic",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-16T12:00:00Z",
+            "determination_date": "2026-11-17T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 32.0,
+        "median_days": 32,
+        "average_business_days": 22.0,
+        "median_business_days": 22,
+        "completed_count": 1
+      }
+    },
+    "light-holding-s-p-a": {
+      "id": "light-holding-s-p-a",
+      "canonical_name": "Light Holding S.p.A.",
+      "members": [
+        {
+          "name": "Light Holding S.p.A.",
+          "identifier": "REA MI2675853",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-30045",
+            "merger_name": "Platinum Equity Group \u2013 Trime",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-28T12:00:00Z",
+            "determination_date": "2026-11-24T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 27.0,
+        "median_days": 27,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
     "mccarroll-s-automotive-group": {
       "id": "mccarroll-s-automotive-group",
       "canonical_name": "McCarroll's Automotive Group",
@@ -210,48 +294,6 @@
       "waiver_duration": {
         "average_days": 25.0,
         "median_days": 25,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
-        "completed_count": 1
-      }
-    },
-    "northpharm-services-pty-ltd": {
-      "id": "northpharm-services-pty-ltd",
-      "canonical_name": "Northpharm Services Pty Ltd",
-      "members": [
-        {
-          "name": "NORTHPHARM SERVICES PTY LTD",
-          "identifier": "39 670 424 370",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-35054",
-            "merger_name": "Northpharm Services - Wesley Pharmacy Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-01T12:00:00Z",
-            "determination_date": "2026-10-28T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 27.0,
-        "median_days": 27,
         "average_business_days": 18.0,
         "median_business_days": 18,
         "completed_count": 1

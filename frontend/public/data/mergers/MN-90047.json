@@ -1,0 +1,163 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/salesforce-%E2%80%93-cresta",
+  "merger_name": "Salesforce \u2013 Cresta",
+  "status": "Under assessment",
+  "merger_id": "MN-90047",
+  "effective_notification_datetime": "2026-12-03T12:00:00Z",
+  "original_notification_datetime": "2026-12-03T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-03T12:00:00Z",
+  "consultation_response_due_date": "2026-12-10T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "Crescendo Acquisition Sub Inc.",
+      "identifier_type": null,
+      "identifier": "",
+      "party_page": {
+        "id": "crescendo-acquisition-sub-inc",
+        "name": "Crescendo Acquisition Sub Inc."
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Cresta Intelligence Inc.",
+      "identifier_type": null,
+      "identifier": "4153468",
+      "party_page": {
+        "id": "cresta-intelligence-inc",
+        "name": "Cresta Intelligence Inc."
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Salesforce Holdings",
+      "identifier_type": null,
+      "identifier": "5673469",
+      "party_page": {
+        "id": "salesforce-inc",
+        "name": "Salesforce, Inc",
+        "curated": true
+      }
+    },
+    {
+      "name": "Salesforce, Inc.",
+      "identifier_type": null,
+      "identifier": "0001108524",
+      "party_page": {
+        "id": "salesforce-inc",
+        "name": "Salesforce, Inc",
+        "curated": true
+      }
+    },
+    {
+      "name": "CRESTA AI PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "17 698 067 622",
+      "party_page": {
+        "id": "cresta-ai-pty-ltd",
+        "name": "Cresta Ai Pty Ltd"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "7000",
+      "name": "Computer System Design and Related Services"
+    }
+  ],
+  "merger_description": "Salesforce Inc. (**Salesforce**), through its wholly owned subsidiary, proposes to acquire all outstanding voting securities of Cresta Intelligence, Inc. (**Cresta**) (the **Acquisition**).\n\nSalesforce is a global supplier of customer relationship management (**CRM**) software and other software-as-a-service solutions that enable companies to manage and improve their relationships with customers. Salesforce\u2019s core offerings are CRM solutions designed for the sales, service, marketing and commerce functions within a company.\n\nCresta is a global supplier of AI software for customer contact centres, with a primary focus on voice interactions. Cresta\u2019s core products are:\n\n* **AI virtual agents** that can interact autonomously with customers across different channels,\n* **AI coaching and support** for human agents in real time, during live customer service and sales conversations, and\n* **AI analysis, trend identification and insight development** based on analysis of customer interactions,\n\neach with a particular focus on voice calls. Cresta\u2019s products are designed to be deployed on top of and integrate with a customer\u2019s existing contact centre and CRM infrastructure.\n\nWithin CRM solutions, Salesforce and Cresta both offer CRM products that\u00a0aim to\u00a0optimise customer service interactions including for analytics, assisting human representatives, and agentic AI customer service solutions.",
+  "events": [
+    {
+      "date": "2026-12-03T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Salesforce%20-%20Cresta%20-%20Third%20party%20questionnaire.docx",
+      "url_gh": "/mergers/MN-90047/Salesforce - Cresta - Third party questionnaire.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-03T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-85007",
+      "merger_name": "Salesforce \u2013 Qualified",
+      "acquirers": [
+        "Salesforce, Inc"
+      ],
+      "targets": [
+        "Qualified.com, Inc"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-95025",
+      "merger_name": "Salesforce - Contentful",
+      "acquirers": [
+        "Salesforce, Inc."
+      ],
+      "targets": [
+        "Contentful Global, Inc."
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-35003",
+      "merger_name": "Salesforce \u2013 Qualified",
+      "acquirers": [
+        "Salesforce, Inc"
+      ],
+      "targets": [
+        "Qualified.com, Inc"
+      ],
+      "accc_determination": "Not approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      15,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 220,
+    "as_of": "2026-12-03",
+    "estimated_at": "2026-12-03",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 31,
+    "min_days": 6,
+    "max_days": 62,
+    "id_issued_estimated": "2026-11-02",
+    "id_issued_before": "2026-11-27",
+    "id_issued_after": "2026-10-02",
+    "min_days_witness": "MN-90048",
+    "max_days_witness": "WA-90043",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-11-02",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

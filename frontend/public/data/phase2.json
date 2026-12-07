@@ -1,23 +1,6 @@
 {
   "current": [
     {
-      "merger_id": "MN-01072",
-      "merger_name": "Saipem S.p.A - Subsea7 S.A.",
-      "referral_date": "2026-07-02T12:00:00Z",
-      "nocc_date": "2026-08-10T12:00:00Z",
-      "nocc_issued": true,
-      "end_of_determination_period": "2026-12-22T12:00:00Z",
-      "determination": null,
-      "determination_date": null,
-      "has_conditions": false,
-      "phase_2_inferred": false,
-      "public_benefit_in_progress": false,
-      "public_benefits_determination": null,
-      "under_appeal": false,
-      "under_judicial_review": false,
-      "is_refiled": false
-    },
-    {
       "merger_id": "MN-05013",
       "merger_name": "Zoetis \u2013 Neogen Genomics Business",
       "referral_date": "2026-07-17T12:00:00Z",
@@ -33,9 +16,60 @@
       "under_appeal": false,
       "under_judicial_review": false,
       "is_refiled": false
+    },
+    {
+      "merger_id": "MN-20040",
+      "merger_name": "Tabcorp - BetMakers",
+      "referral_date": "2026-12-02T12:00:00Z",
+      "nocc_date": "2027-01-27T12:00:00Z",
+      "nocc_issued": false,
+      "end_of_determination_period": "2027-05-04T12:00:00Z",
+      "determination": null,
+      "determination_date": null,
+      "has_conditions": false,
+      "phase_2_inferred": false,
+      "public_benefit_in_progress": false,
+      "public_benefits_determination": null,
+      "under_appeal": false,
+      "under_judicial_review": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-55024",
+      "merger_name": "PSP Investments - AAA Egg Company",
+      "referral_date": "2026-12-04T12:00:00Z",
+      "nocc_date": "2027-01-28T12:00:00Z",
+      "nocc_issued": false,
+      "end_of_determination_period": "2027-05-05T12:00:00Z",
+      "determination": null,
+      "determination_date": null,
+      "has_conditions": false,
+      "phase_2_inferred": false,
+      "public_benefit_in_progress": false,
+      "public_benefits_determination": null,
+      "under_appeal": false,
+      "under_judicial_review": false,
+      "is_refiled": false
     }
   ],
   "completed": [
+    {
+      "merger_id": "MN-01072",
+      "merger_name": "Saipem S.p.A - Subsea7 S.A.",
+      "referral_date": "2026-07-02T12:00:00Z",
+      "nocc_date": "2026-08-10T12:00:00Z",
+      "nocc_issued": true,
+      "end_of_determination_period": "2026-12-22T12:00:00Z",
+      "determination": "Approved",
+      "determination_date": "2026-12-01T12:00:00Z",
+      "has_conditions": false,
+      "phase_2_inferred": false,
+      "public_benefit_in_progress": false,
+      "public_benefits_determination": null,
+      "under_appeal": false,
+      "under_judicial_review": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-65005",
       "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
@@ -157,7 +191,7 @@
     }
   ],
   "count": {
-    "current": 2,
-    "completed": 7
+    "current": 3,
+    "completed": 8
   }
 }

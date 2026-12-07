@@ -15,7 +15,9 @@
         "MN-05046",
         "MN-75042",
         "MN-40049",
-        "MN-25062"
+        "MN-25062",
+        "MN-55045",
+        "MN-40056"
       ],
       "dates": [
         "2025-11-27T12:00:00Z",
@@ -27,9 +29,38 @@
         "2026-08-19T12:00:00Z",
         "2026-09-30T12:00:00Z",
         "2026-10-30T12:00:00Z",
-        "2026-11-10T12:00:00Z"
+        "2026-11-10T12:00:00Z",
+        "2026-11-26T12:00:00Z",
+        "2026-11-27T12:00:00Z"
       ],
-      "count": 10
+      "count": 12
+    },
+    {
+      "acquirer_name": "Endeavour Group",
+      "canonical_id": "endeavour",
+      "anzsic_code": "412",
+      "anzsic_name": "Specialised Food Retailing",
+      "merger_ids": [
+        "MN-30012",
+        "MN-50027",
+        "MN-10027",
+        "MN-45028",
+        "MN-15054",
+        "MN-20048",
+        "MN-10042",
+        "MN-85069"
+      ],
+      "dates": [
+        "2026-05-22T12:00:00Z",
+        "2026-06-22T12:00:00Z",
+        "2026-08-14T12:00:00Z",
+        "2026-10-28T12:00:00Z",
+        "2026-11-18T12:00:00Z",
+        "2026-11-19T12:00:00Z",
+        "2026-11-20T12:00:00Z",
+        "2026-11-20T12:00:00Z"
+      ],
+      "count": 8
     },
     {
       "acquirer_name": "Coles Group",
@@ -42,7 +73,8 @@
         "MN-05046",
         "MN-75042",
         "MN-40049",
-        "MN-25062"
+        "MN-25062",
+        "MN-40056"
       ],
       "dates": [
         "2025-11-27T12:00:00Z",
@@ -50,7 +82,54 @@
         "2026-08-19T12:00:00Z",
         "2026-09-30T12:00:00Z",
         "2026-10-30T12:00:00Z",
-        "2026-11-10T12:00:00Z"
+        "2026-11-10T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 7
+    },
+    {
+      "acquirer_name": "Eli Lilly",
+      "canonical_id": "eli-lilly-and-company",
+      "anzsic_code": "184",
+      "anzsic_name": "Pharmaceutical and Medicinal Product Manufacturing",
+      "merger_ids": [
+        "MN-20013",
+        "MN-40012",
+        "MN-95016",
+        "MN-30030",
+        "MN-80042",
+        "MN-60068"
+      ],
+      "dates": [
+        "2026-04-08T12:00:00Z",
+        "2026-04-14T12:00:00Z",
+        "2026-05-18T12:00:00Z",
+        "2026-08-05T12:00:00Z",
+        "2026-09-10T12:00:00Z",
+        "2026-12-02T12:00:00Z"
+      ],
+      "count": 6
+    },
+    {
+      "acquirer_name": "Eli Lilly",
+      "canonical_id": "eli-lilly-and-company",
+      "anzsic_code": "691",
+      "anzsic_name": "Scientific Research Services",
+      "merger_ids": [
+        "MN-20013",
+        "MN-40012",
+        "MN-95016",
+        "MN-30030",
+        "MN-80042",
+        "MN-60068"
+      ],
+      "dates": [
+        "2026-04-08T12:00:00Z",
+        "2026-04-14T12:00:00Z",
+        "2026-05-18T12:00:00Z",
+        "2026-08-05T12:00:00Z",
+        "2026-09-10T12:00:00Z",
+        "2026-12-02T12:00:00Z"
       ],
       "count": 6
     },
@@ -64,16 +143,18 @@
         "MN-05046",
         "MN-75042",
         "MN-40049",
-        "MN-25062"
+        "MN-25062",
+        "MN-40056"
       ],
       "dates": [
         "2025-11-27T12:00:00Z",
         "2026-08-19T12:00:00Z",
         "2026-09-30T12:00:00Z",
         "2026-10-30T12:00:00Z",
-        "2026-11-10T12:00:00Z"
+        "2026-11-10T12:00:00Z",
+        "2026-11-27T12:00:00Z"
       ],
-      "count": 5
+      "count": 6
     },
     {
       "acquirer_name": "Coles Group",
@@ -85,16 +166,18 @@
         "MN-05046",
         "MN-75042",
         "MN-40049",
-        "MN-25062"
+        "MN-25062",
+        "MN-40056"
       ],
       "dates": [
         "2026-07-09T12:00:00Z",
         "2026-08-19T12:00:00Z",
         "2026-09-30T12:00:00Z",
         "2026-10-30T12:00:00Z",
-        "2026-11-10T12:00:00Z"
+        "2026-11-10T12:00:00Z",
+        "2026-11-27T12:00:00Z"
       ],
-      "count": 5
+      "count": 6
     },
     {
       "acquirer_name": "Australian Venue Co",
@@ -106,16 +189,18 @@
         "MN-65007",
         "MN-15034",
         "MN-70047",
-        "MN-85060"
+        "MN-85060",
+        "MN-90048"
       ],
       "dates": [
         "2026-02-06T12:00:00Z",
         "2026-02-23T12:00:00Z",
         "2026-08-06T12:00:00Z",
         "2026-10-16T12:00:00Z",
-        "2026-10-19T12:00:00Z"
+        "2026-10-19T12:00:00Z",
+        "2026-11-27T12:00:00Z"
       ],
-      "count": 5
+      "count": 6
     },
     {
       "acquirer_name": "Australian Venue Co",
@@ -127,58 +212,110 @@
         "MN-65007",
         "MN-15034",
         "MN-70047",
-        "MN-85060"
+        "MN-85060",
+        "MN-90048"
       ],
       "dates": [
         "2026-02-06T12:00:00Z",
         "2026-02-23T12:00:00Z",
         "2026-08-06T12:00:00Z",
         "2026-10-16T12:00:00Z",
-        "2026-10-19T12:00:00Z"
+        "2026-10-19T12:00:00Z",
+        "2026-11-27T12:00:00Z"
       ],
-      "count": 5
+      "count": 6
     },
     {
-      "acquirer_name": "Eli Lilly",
-      "canonical_id": "eli-lilly-and-company",
-      "anzsic_code": "184",
-      "anzsic_name": "Pharmaceutical and Medicinal Product Manufacturing",
+      "acquirer_name": "Endeavour Group",
+      "canonical_id": "endeavour",
+      "anzsic_code": "121",
+      "anzsic_name": "Beverage Manufacturing",
       "merger_ids": [
-        "MN-20013",
-        "MN-40012",
-        "MN-95016",
-        "MN-30030",
-        "MN-80042"
+        "MN-10027",
+        "MN-45028",
+        "MN-15054",
+        "MN-20048",
+        "MN-10042",
+        "MN-85069"
       ],
       "dates": [
-        "2026-04-08T12:00:00Z",
-        "2026-04-14T12:00:00Z",
-        "2026-05-18T12:00:00Z",
-        "2026-08-05T12:00:00Z",
-        "2026-09-10T12:00:00Z"
+        "2026-08-14T12:00:00Z",
+        "2026-10-28T12:00:00Z",
+        "2026-11-18T12:00:00Z",
+        "2026-11-19T12:00:00Z",
+        "2026-11-20T12:00:00Z",
+        "2026-11-20T12:00:00Z"
       ],
-      "count": 5
+      "count": 6
     },
     {
-      "acquirer_name": "Eli Lilly",
-      "canonical_id": "eli-lilly-and-company",
-      "anzsic_code": "691",
-      "anzsic_name": "Scientific Research Services",
+      "acquirer_name": "Endeavour Group",
+      "canonical_id": "endeavour",
+      "anzsic_code": "360",
+      "anzsic_name": "Grocery, Liquor and Tobacco Product Wholesaling",
       "merger_ids": [
-        "MN-20013",
-        "MN-40012",
-        "MN-95016",
-        "MN-30030",
-        "MN-80042"
+        "MN-10027",
+        "MN-45028",
+        "MN-15054",
+        "MN-20048",
+        "MN-10042",
+        "MN-85069"
       ],
       "dates": [
-        "2026-04-08T12:00:00Z",
-        "2026-04-14T12:00:00Z",
-        "2026-05-18T12:00:00Z",
-        "2026-08-05T12:00:00Z",
-        "2026-09-10T12:00:00Z"
+        "2026-08-14T12:00:00Z",
+        "2026-10-28T12:00:00Z",
+        "2026-11-18T12:00:00Z",
+        "2026-11-19T12:00:00Z",
+        "2026-11-20T12:00:00Z",
+        "2026-11-20T12:00:00Z"
       ],
-      "count": 5
+      "count": 6
+    },
+    {
+      "acquirer_name": "Endeavour Group",
+      "canonical_id": "endeavour",
+      "anzsic_code": "452",
+      "anzsic_name": "Pubs, Taverns and Bars",
+      "merger_ids": [
+        "MN-10027",
+        "MN-45028",
+        "MN-15054",
+        "MN-20048",
+        "MN-10042",
+        "MN-85069"
+      ],
+      "dates": [
+        "2026-08-14T12:00:00Z",
+        "2026-10-28T12:00:00Z",
+        "2026-11-18T12:00:00Z",
+        "2026-11-19T12:00:00Z",
+        "2026-11-20T12:00:00Z",
+        "2026-11-20T12:00:00Z"
+      ],
+      "count": 6
+    },
+    {
+      "acquirer_name": "Endeavour Group",
+      "canonical_id": "endeavour",
+      "anzsic_code": "671",
+      "anzsic_name": "Property Operators",
+      "merger_ids": [
+        "MN-10027",
+        "MN-45028",
+        "MN-15054",
+        "MN-20048",
+        "MN-10042",
+        "MN-85069"
+      ],
+      "dates": [
+        "2026-08-14T12:00:00Z",
+        "2026-10-28T12:00:00Z",
+        "2026-11-18T12:00:00Z",
+        "2026-11-19T12:00:00Z",
+        "2026-11-20T12:00:00Z",
+        "2026-11-20T12:00:00Z"
+      ],
+      "count": 6
     },
     {
       "acquirer_name": "Calvary",
@@ -200,25 +337,6 @@
       "count": 4
     },
     {
-      "acquirer_name": "ENDEAVOUR GROUP LIMITED",
-      "canonical_id": null,
-      "anzsic_code": "412",
-      "anzsic_name": "Specialised Food Retailing",
-      "merger_ids": [
-        "MN-30012",
-        "MN-50027",
-        "MN-10027",
-        "MN-45028"
-      ],
-      "dates": [
-        "2026-05-22T12:00:00Z",
-        "2026-06-22T12:00:00Z",
-        "2026-08-14T12:00:00Z",
-        "2026-10-28T12:00:00Z"
-      ],
-      "count": 4
-    },
-    {
       "acquirer_name": "Opal HealthCare",
       "canonical_id": "opal-healthcare",
       "anzsic_code": "860",
@@ -236,6 +354,74 @@
         "2026-08-12T12:00:00Z"
       ],
       "count": 4
+    },
+    {
+      "acquirer_name": "Eli Lilly",
+      "canonical_id": "eli-lilly-and-company",
+      "anzsic_code": "624",
+      "anzsic_name": "Financial Asset Investing",
+      "merger_ids": [
+        "MN-30030",
+        "MN-80042",
+        "MN-60068"
+      ],
+      "dates": [
+        "2026-08-05T12:00:00Z",
+        "2026-09-10T12:00:00Z",
+        "2026-12-02T12:00:00Z"
+      ],
+      "count": 3
+    },
+    {
+      "acquirer_name": "Coles Group",
+      "canonical_id": "coles",
+      "anzsic_code": "302",
+      "anzsic_name": "Non-Residential Building Construction",
+      "merger_ids": [
+        "MN-05046",
+        "MN-40049",
+        "MN-40056"
+      ],
+      "dates": [
+        "2026-08-19T12:00:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 3
+    },
+    {
+      "acquirer_name": "Coles Group",
+      "canonical_id": "coles",
+      "anzsic_code": "321",
+      "anzsic_name": "Land Development and Site Preparation Services",
+      "merger_ids": [
+        "MN-05046",
+        "MN-40049",
+        "MN-40056"
+      ],
+      "dates": [
+        "2026-08-19T12:00:00Z",
+        "2026-10-30T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 3
+    },
+    {
+      "acquirer_name": "Australian Venue Co",
+      "canonical_id": "australian-venue-co",
+      "anzsic_code": "412",
+      "anzsic_name": "Specialised Food Retailing",
+      "merger_ids": [
+        "MN-15034",
+        "MN-85060",
+        "MN-90048"
+      ],
+      "dates": [
+        "2026-08-06T12:00:00Z",
+        "2026-10-19T12:00:00Z",
+        "2026-11-27T12:00:00Z"
+      ],
+      "count": 3
     },
     {
       "acquirer_name": "Calvary",
@@ -268,6 +454,23 @@
         "2026-02-13T12:00:00Z",
         "2026-06-02T12:00:00Z",
         "2026-10-15T12:00:00Z"
+      ],
+      "count": 3
+    },
+    {
+      "acquirer_name": "EQT Fund Management",
+      "canonical_id": "eqt-fund-management-s-r-l",
+      "anzsic_code": "624",
+      "anzsic_name": "Financial Asset Investing",
+      "merger_ids": [
+        "MN-70027",
+        "MN-75045",
+        "MN-75031"
+      ],
+      "dates": [
+        "2026-07-30T12:00:00Z",
+        "2026-09-14T12:00:00Z",
+        "2026-10-09T12:00:00Z"
       ],
       "count": 3
     },
@@ -321,6 +524,36 @@
         "2026-07-28T12:00:00Z"
       ],
       "count": 3
+    },
+    {
+      "acquirer_name": "Adbri",
+      "canonical_id": "adbri",
+      "anzsic_code": "203",
+      "anzsic_name": "Cement, Lime, Plaster and Concrete Product Manufacturing",
+      "merger_ids": [
+        "MN-50021",
+        "MN-35056"
+      ],
+      "dates": [
+        "2026-06-17T12:00:00Z",
+        "2026-12-01T12:00:00Z"
+      ],
+      "count": 2
+    },
+    {
+      "acquirer_name": "Herron Todd White",
+      "canonical_id": "herron-todd-white",
+      "anzsic_code": "672",
+      "anzsic_name": "Real Estate Services",
+      "merger_ids": [
+        "MN-75036",
+        "MN-40054"
+      ],
+      "dates": [
+        "2026-08-25T12:00:00Z",
+        "2026-11-26T12:00:00Z"
+      ],
+      "count": 2
     },
     {
       "acquirer_name": "Eagers Automotive",
@@ -439,126 +672,6 @@
       "dates": [
         "2026-11-02T12:00:00Z",
         "2026-11-02T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "Coles Group",
-      "canonical_id": "coles",
-      "anzsic_code": "302",
-      "anzsic_name": "Non-Residential Building Construction",
-      "merger_ids": [
-        "MN-05046",
-        "MN-40049"
-      ],
-      "dates": [
-        "2026-08-19T12:00:00Z",
-        "2026-10-30T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "Coles Group",
-      "canonical_id": "coles",
-      "anzsic_code": "321",
-      "anzsic_name": "Land Development and Site Preparation Services",
-      "merger_ids": [
-        "MN-05046",
-        "MN-40049"
-      ],
-      "dates": [
-        "2026-08-19T12:00:00Z",
-        "2026-10-30T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "ENDEAVOUR GROUP LIMITED",
-      "canonical_id": null,
-      "anzsic_code": "121",
-      "anzsic_name": "Beverage Manufacturing",
-      "merger_ids": [
-        "MN-10027",
-        "MN-45028"
-      ],
-      "dates": [
-        "2026-08-14T12:00:00Z",
-        "2026-10-28T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "ENDEAVOUR GROUP LIMITED",
-      "canonical_id": null,
-      "anzsic_code": "360",
-      "anzsic_name": "Grocery, Liquor and Tobacco Product Wholesaling",
-      "merger_ids": [
-        "MN-10027",
-        "MN-45028"
-      ],
-      "dates": [
-        "2026-08-14T12:00:00Z",
-        "2026-10-28T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "ENDEAVOUR GROUP LIMITED",
-      "canonical_id": null,
-      "anzsic_code": "452",
-      "anzsic_name": "Pubs, Taverns and Bars",
-      "merger_ids": [
-        "MN-10027",
-        "MN-45028"
-      ],
-      "dates": [
-        "2026-08-14T12:00:00Z",
-        "2026-10-28T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "ENDEAVOUR GROUP LIMITED",
-      "canonical_id": null,
-      "anzsic_code": "671",
-      "anzsic_name": "Property Operators",
-      "merger_ids": [
-        "MN-10027",
-        "MN-45028"
-      ],
-      "dates": [
-        "2026-08-14T12:00:00Z",
-        "2026-10-28T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "Australian Venue Co",
-      "canonical_id": "australian-venue-co",
-      "anzsic_code": "412",
-      "anzsic_name": "Specialised Food Retailing",
-      "merger_ids": [
-        "MN-15034",
-        "MN-85060"
-      ],
-      "dates": [
-        "2026-08-06T12:00:00Z",
-        "2026-10-19T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "EQT Fund Management",
-      "canonical_id": "eqt-fund-management-s-r-l",
-      "anzsic_code": "624",
-      "anzsic_name": "Financial Asset Investing",
-      "merger_ids": [
-        "MN-70027",
-        "MN-75031"
-      ],
-      "dates": [
-        "2026-07-30T12:00:00Z",
-        "2026-10-09T12:00:00Z"
       ],
       "count": 2
     },
@@ -694,21 +807,6 @@
       "dates": [
         "2026-07-01T12:00:00Z",
         "2026-09-25T12:00:00Z"
-      ],
-      "count": 2
-    },
-    {
-      "acquirer_name": "Eli Lilly",
-      "canonical_id": "eli-lilly-and-company",
-      "anzsic_code": "624",
-      "anzsic_name": "Financial Asset Investing",
-      "merger_ids": [
-        "MN-30030",
-        "MN-80042"
-      ],
-      "dates": [
-        "2026-08-05T12:00:00Z",
-        "2026-09-10T12:00:00Z"
       ],
       "count": 2
     },
@@ -1103,5 +1201,5 @@
       "count": 2
     }
   ],
-  "count": 68
+  "count": 70
 }

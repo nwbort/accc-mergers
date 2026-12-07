@@ -41,12 +41,17 @@ def decided(**overrides):
 
 
 def test_every_card_is_committed():
-    missing = [name for name in og_cards._FILES.values() if not (OG_DIR / name).is_file()]
+    missing = [name for name in og_cards.ALL_FILES if not (OG_DIR / name).is_file()]
     assert not missing, f"run `python -m scripts.generate.og_cards` to draw {missing}"
 
 
 def test_no_stray_cards_are_deployed():
-    assert {p.name for p in OG_DIR.glob("*.png")} == set(og_cards._FILES.values())
+    assert {p.name for p in OG_DIR.glob("*.png")} == set(og_cards.ALL_FILES)
+
+
+def test_the_digest_has_its_own_card():
+    assert og_cards.DIGEST_CARD in og_cards.PAGE_CARDS
+    assert og_cards.DIGEST_CARD not in og_cards._FILES.values()
 
 
 def test_every_outcome_headline_has_a_card():
@@ -59,6 +64,33 @@ def test_every_outcome_headline_has_a_card():
     # The conditional variants are built by string, not looked up.
     assert "Cleared with conditions by the ACCC" in headlines
     assert "Cleared with conditions by the ACCC on public benefit grounds" in headlines
+
+
+def test_every_milestone_headline_has_a_card():
+    # A headline with no card leaves the page on the shared image, as every
+    # matter with a remedy offer did when that milestone was first posted.
+    offered = matter(
+        effective_notification_datetime="2026-08-15T12:00:00Z",
+        events=[{"date": "2026-10-01T12:00:00Z", "title": "Remedy offer - Asahi - Warehouse"}],
+    )
+    headlines = {headline for _, headline in CARDS}
+    for record in (matter(), decided(), offered):
+        for m in post_bluesky.milestones(record):
+            assert m.headline in headlines, m.headline
+
+
+def test_a_remedy_offer_after_filing_shows_its_card():
+    offered = matter(
+        events=[{"date": "2026-10-01T12:00:00Z", "title": "Remedy offer - Asahi - Warehouse"}],
+    )
+    assert current_card(offered) == "remedy-offered-to-the-accc.png"
+
+
+def test_a_remedy_offer_is_drawn_in_the_referral_amber():
+    from scripts.atproto.card_image import tone_for
+
+    assert tone_for("_:remedy-offer:_", "Remedy offered to the ACCC") == "phase-2"
+    assert tone_for("MN-01016:remedy-offer-2:2026-10-01", "Remedy offered to the ACCC") == "phase-2"
 
 
 def test_an_open_matter_shows_the_notified_card():
@@ -129,3 +161,132 @@ def test_status_cards_render_as_open_graph_pngs(kind, headline):
     # Function's tags declare for a card.
     assert int.from_bytes(png[16:20], "big") == 2400
     assert int.from_bytes(png[20:24], "big") == 1260
+
+
+def test_every_published_quarter_has_a_committed_card():
+    payload = json.loads((og_cards.REPO_ROOT / "frontend/public/data/quarterly.json").read_text())
+    expected = {og_cards.quarter_card(q) for q in payload["quarters"]}
+    assert expected, "quarterly.json has no quarters"
+    committed = {p.name for p in og_cards.QUARTER_DIR.glob("*.png")}
+    assert committed == expected, "run `python -m scripts.generate.quarterly_pdf` to redraw them"
+
+
+def test_quarter_cards_are_named_like_the_page_path():
+    assert og_cards.quarter_card({"url_key": "26Q3", "label": "Q3 2026"}) == "26q3.png"
+
+
+def test_writing_quarter_cards_prunes_and_leaves_unchanged_files_alone(tmp_path):
+    payload = {"quarters": [{"url_key": "26Q1", "label": "Q1 2026"}]}
+    (tmp_path / "25q4.png").write_bytes(b"stale")
+    assert og_cards.write_quarter_cards(payload, tmp_path) == ["26q1.png"]
+    assert not (tmp_path / "25q4.png").exists()
+    mtime = (tmp_path / "26q1.png").stat().st_mtime_ns
+    og_cards.write_quarter_cards(payload, tmp_path)
+    assert (tmp_path / "26q1.png").stat().st_mtime_ns == mtime
+
+
+# --------------------------------------------------------------------------
+# the /merged card, drawn in the deck's own shapes
+# --------------------------------------------------------------------------
+
+def test_the_merged_card_is_drawn_and_is_a_png():
+    from scripts.generate import merged_og
+
+    png = merged_og.render()
+    assert png is not None, "no usable font found"
+    assert png.startswith(b"\x89PNG")
+
+
+def test_every_piece_of_the_scatter_lands_on_the_card():
+    """A piece centred past the edge by its own radius draws nothing at all."""
+    from scripts.generate import merged_og
+
+    for shape, colour, cx, cy, size, _turn in merged_og.PIECES:
+        assert colour in merged_og.CONFETTI, colour
+        assert shape in merged_og.SHAPES, shape
+        assert cx - size < merged_og.WIDTH and cx + size > 0, (shape, cx)
+        assert cy - size < merged_og.HEIGHT and cy + size > 0, (shape, cy)
+
+
+def test_the_scatter_keeps_clear_of_the_text_column():
+    """The left half below the rule is type all the way to the footer."""
+    from scripts.generate import merged_og
+
+    for shape, _colour, cx, cy, size, _turn in merged_og.PIECES:
+        overlaps_x = cx - size < 700
+        overlaps_y = cy + size > 240 and cy - size < merged_og.HEIGHT
+        assert not (overlaps_x and overlaps_y), f"{shape} sits under the text"
+
+
+def test_the_shapes_are_the_ones_the_deck_wears():
+    """Same names as frontend/src/utils/materialShapes.js, same silhouettes."""
+    import math
+    import pathlib
+
+    from scripts.generate import merged_og
+
+    js = (
+        pathlib.Path(__file__).resolve().parents[2]
+        / "frontend" / "src" / "utils" / "materialShapes.js"
+    ).read_text(encoding="utf-8")
+    for name in merged_og.SHAPES:
+        assert f"  {name}:" in js, f"{name} is not a shape the deck has"
+
+    # The sunny seal is the one with a closed form on both sides, so it can be
+    # checked outright rather than by name: 1 + 0.07cos(8(t + pi/2)).
+    for t in (0.0, 0.7, 2.1, 4.9):
+        assert merged_og.SHAPES["sunny"](t) == pytest.approx(
+            1 + 0.07 * math.cos(8 * (t + math.pi / 2))
+        )
+    # And every shape stays near the unit circle, or it is not a tile.
+    for name, radius in merged_og.SHAPES.items():
+        values = [radius(i / 48 * 2 * math.pi) for i in range(48)]
+        assert 0.4 < min(values) <= max(values) < 1.2, name
+
+
+def test_a_phase_2_clearance_shows_its_own_card():
+    phase_2 = decided(
+        phase_1_determination="Referred to phase 2",
+        phase_2_determination="Approved",
+        phase_2_determination_date="2026-12-01T12:00:00Z",
+        accc_determination="Approved",
+        stage="Phase 2 - detailed assessment",
+    )
+    assert current_card(phase_2) == "cleared-by-the-accc-after-phase-2.png"
+    assert current_card({**phase_2, "has_conditions": True}) == (
+        "cleared-with-conditions-by-the-accc-after-phase-2.png"
+    )
+    # A phase 2 refusal keeps the one refusal card.
+    refused = {**phase_2, "phase_2_determination": "Not approved", "accc_determination": "Not approved"}
+    assert current_card(refused) == "not-approved-by-the-accc.png"
+    # Still referred, not yet decided: the referral card.
+    referred = {**phase_2, "phase_2_determination": None, "accc_determination": None,
+                "status": "Under assessment"}
+    assert current_card(referred) == "referred-to-phase-2.png"
+
+
+def test_a_phase_1_clearance_keeps_the_plain_card():
+    assert current_card(decided()) == "cleared-by-the-accc.png"
+
+
+# --------------------------------------------------------------------------
+# the digest email's Australia Merged promo art
+# --------------------------------------------------------------------------
+
+def test_the_email_promo_art_is_committed_as_drawn():
+    """Redraw with `python -m scripts.generate.og_cards` when this fails."""
+    from scripts.generate import merged_og
+
+    committed = og_cards.EMAIL_DIR / og_cards.MERGED_EMAIL_ART
+    assert committed.read_bytes() == merged_og.render_email_art()
+
+
+def test_every_piece_of_the_email_art_lands_on_it():
+    from scripts.generate import merged_og
+
+    for shape, colour, cx, cy, size, _turn in merged_og.EMAIL_PIECES:
+        assert colour in merged_og.CONFETTI and shape in merged_og.SHAPES
+        assert cx - size < merged_og.EMAIL_ART_WIDTH and cx + size > 0, (shape, cx)
+        assert cy - size < merged_og.EMAIL_ART_HEIGHT and cy + size > 0, (shape, cy)
+        # The left edge borders the card's text, so nothing crosses it.
+        assert cx - size >= 0, (shape, cx)

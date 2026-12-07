@@ -128,6 +128,65 @@
         "completed_count": 1
       }
     },
+    "kiwa": {
+      "id": "kiwa",
+      "canonical_name": "Kiwa",
+      "members": [
+        {
+          "name": "Intega Canada Holdings Ltd.",
+          "identifier": "British Columbia Registration Number  A0096813",
+          "identifier_type": null
+        },
+        {
+          "name": "Kiwa Holding Canada Inc.",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-10054",
+            "merger_name": "Kiwa - CSA Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-23T12:00:00Z",
+            "determination_date": "2026-11-24T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-35048",
+            "merger_name": "Kiwa - CSA Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-10T12:00:00Z",
+            "determination_date": "2026-10-02T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 2,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 2,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 11.5,
+        "median_days": 11.5,
+        "average_business_days": 8.5,
+        "median_business_days": 8.5,
+        "completed_count": 2
+      }
+    },
     "l-catterton-management-limited": {
       "id": "l-catterton-management-limited",
       "canonical_name": "L Catterton Management Limited",
@@ -167,48 +226,6 @@
         "median_days": 13,
         "average_business_days": 8.0,
         "median_business_days": 8,
-        "completed_count": 1
-      }
-    },
-    "labiosa-investments-holding-b-v": {
-      "id": "labiosa-investments-holding-b-v",
-      "canonical_name": "Labiosa Investments Holding B.V.",
-      "members": [
-        {
-          "name": "Labiosa Investments Holding B.V.",
-          "identifier": "KVK number  99673215",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-01130",
-            "merger_name": "ABP - Macquarie Agriculture Fund Crop Australia 2",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-29T12:00:00Z",
-            "determination_date": "2026-10-29T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 30.0,
-        "median_days": 30,
-        "average_business_days": 21.0,
-        "median_business_days": 21,
         "completed_count": 1
       }
     },
@@ -354,6 +371,48 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "taylor-square-fund-pty-ltd": {
+      "id": "taylor-square-fund-pty-ltd",
+      "canonical_name": "Taylor Square Fund Pty Ltd",
+      "members": [
+        {
+          "name": "TAYLOR SQUARE FUND PTY LTD",
+          "identifier": "84 646 594 069",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-20049",
+            "merger_name": "Oscars Group - assets of Courthouse Hotel and Kinselas Hotel, Darlinghurst, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-22T12:00:00Z",
+            "determination_date": "2026-11-16T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
     },
     "tc-skyward-aviation-u-s-inc": {
       "id": "tc-skyward-aviation-u-s-inc",

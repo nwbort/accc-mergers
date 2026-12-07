@@ -86,6 +86,48 @@
         "completed_count": 1
       }
     },
+    "ford-rd-enterprises-pty-ltd": {
+      "id": "ford-rd-enterprises-pty-ltd",
+      "canonical_name": "Ford Rd Enterprises Pty Ltd",
+      "members": [
+        {
+          "name": "Ford Rd Enterprises Pty Ltd",
+          "identifier": "660 640 577",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-30043",
+            "merger_name": "Woolworths \u2013 supermarket site in Shepparton North, VIC",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Not approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-03T12:00:00Z",
+            "determination_date": "2026-11-26T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.0,
+        "median_days": 23,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
+    },
     "hartley-financial-pty-ltd": {
       "id": "hartley-financial-pty-ltd",
       "canonical_name": "Hartley Financial Pty. Ltd.",
@@ -127,84 +169,6 @@
         "median_business_days": 21,
         "completed_count": 1
       }
-    },
-    "idemia-finance-sas": {
-      "id": "idemia-finance-sas",
-      "canonical_name": "Idemia Finance SAS",
-      "members": [
-        {
-          "name": "Idemia Finance SAS",
-          "identifier": "533 958 617  R.C.S. Nanterre",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-60027",
-            "merger_name": "Amadeus - Idemia Public Security",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
-    "isotope-bidco-limited": {
-      "id": "isotope-bidco-limited",
-      "canonical_name": "Isotope Bidco Limited",
-      "members": [
-        {
-          "name": "Isotope Bidco Limited",
-          "identifier": "17264475",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-75045",
-            "merger_name": "EQT Fund Management - Intertek",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-21T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 37.0,
-        "median_days": 37,
-        "average_business_days": 26.0,
-        "median_business_days": 26,
-        "completed_count": 1
-      },
-      "waiver_duration": null
     },
     "openai": {
       "id": "openai",
@@ -317,77 +281,6 @@
         "completed_count": 1
       }
     },
-    "redcape-hospitality-pty-ltd": {
-      "id": "redcape-hospitality-pty-ltd",
-      "canonical_name": "Redcape Hospitality Pty Ltd",
-      "members": [
-        {
-          "name": "REDCAPE HOSPITALITY PTY LTD",
-          "identifier": "34 619 297 228",
-          "identifier_type": "ABN"
-        },
-        {
-          "name": "Redcape Hospitality Pty Ltd",
-          "identifier": "34 619 297 228",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-01131",
-            "merger_name": "MA Financial (Redcape Fund) \u2013 Caves Coastal Bar & Bungalows",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-09T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-25027",
-            "merger_name": "MA Financial Group (Redcape Fund) \u2013 The Arthouse Hotel",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-06-01T12:00:00Z",
-            "determination_date": "2026-06-22T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-60017",
-            "merger_name": "MA Financial Group (Redcape Fund) \u2013 The Entrance Social Club",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-04-16T12:00:00Z",
-            "determination_date": "2026-04-30T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 3,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 3,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 17.333333333333332,
-        "median_days": 17,
-        "average_business_days": 11.333333333333334,
-        "median_business_days": 11,
-        "completed_count": 3
-      }
-    },
     "redcat-bidco-pty-ltd": {
       "id": "redcat-bidco-pty-ltd",
       "canonical_name": "Redcat Bidco Pty Ltd",
@@ -429,6 +322,90 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "sawicki-group-pty-ltd": {
+      "id": "sawicki-group-pty-ltd",
+      "canonical_name": "Sawicki Group Pty Ltd",
+      "members": [
+        {
+          "name": "Sawicki Group Pty Ltd",
+          "identifier": "39 004 855 949",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-05060",
+            "merger_name": "Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-04T12:00:00Z",
+            "determination_date": "2026-12-02T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 20,
+        "completed_count": 1
+      }
+    },
+    "seidler-equity-partners": {
+      "id": "seidler-equity-partners",
+      "canonical_name": "Seidler Equity Partners",
+      "members": [
+        {
+          "name": "Seidler Equity Partners",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-20064",
+            "merger_name": "Seidler Equity \u2013 Sunlover",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-02T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
     },
     "the-trustee-for-energy-bay-kappa-fund": {
       "id": "the-trustee-for-energy-bay-kappa-fund",

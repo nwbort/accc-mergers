@@ -170,48 +170,6 @@
         "completed_count": 1
       }
     },
-    "delivery-hero-se": {
-      "id": "delivery-hero-se",
-      "canonical_name": "Delivery Hero SE",
-      "members": [
-        {
-          "name": "Delivery Hero SE",
-          "identifier": "HRB 198015 B",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-90039",
-            "merger_name": "Uber \u2013 Delivery Hero",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Not approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-24T12:00:00Z",
-            "determination_date": "2026-10-22T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
-        "completed_count": 1
-      }
-    },
     "fdh-group": {
       "id": "fdh-group",
       "canonical_name": "FDH Group",
@@ -263,42 +221,6 @@
         "median_business_days": 6,
         "completed_count": 1
       }
-    },
-    "idemia-australasia-pty-ltd-and-or-idemia-australasia-consolidated-group": {
-      "id": "idemia-australasia-pty-ltd-and-or-idemia-australasia-consolidated-group",
-      "canonical_name": "Idemia Australasia Pty Ltd and/or Idemia Australasia consolidated group",
-      "members": [
-        {
-          "name": "Idemia Australasia Pty Ltd and/or Idemia Australasia consolidated group",
-          "identifier": "43 003 099 812",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "MN-60027",
-            "merger_name": "Amadeus - Idemia Public Security",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": null
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
     },
     "insight-venture-partners-llc": {
       "id": "insight-venture-partners-llc",
@@ -383,48 +305,6 @@
         "completed_count": 1
       },
       "waiver_duration": null
-    },
-    "ncs-pearson-inc": {
-      "id": "ncs-pearson-inc",
-      "canonical_name": "NCS Pearson, Inc.",
-      "members": [
-        {
-          "name": "NCS Pearson, Inc.",
-          "identifier": "1B519",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-80050",
-            "merger_name": "Pearson plc \u2013 Workera Corp",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-05T12:00:00Z",
-            "determination_date": "2026-11-02T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
-        "completed_count": 1
-      }
     },
     "oakley-capital-manager-s-a-r-l": {
       "id": "oakley-capital-manager-s-a-r-l",

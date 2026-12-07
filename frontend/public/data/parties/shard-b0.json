@@ -44,6 +44,48 @@
       },
       "waiver_duration": null
     },
+    "fairfax-financial-holdings-limited": {
+      "id": "fairfax-financial-holdings-limited",
+      "canonical_name": "Fairfax Financial Holdings Limited",
+      "members": [
+        {
+          "name": "Fairfax Financial Holdings Limited",
+          "identifier": "0130052",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-75072",
+            "merger_name": "Wittington Investments & Fairfax Financial \u2013 Boots Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-06T12:00:00Z",
+            "determination_date": "2026-11-23T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 17.0,
+        "median_days": 17,
+        "average_business_days": 11.0,
+        "median_business_days": 11,
+        "completed_count": 1
+      }
+    },
     "ferntree-gully-auto-sales-pty-ltd": {
       "id": "ferntree-gully-auto-sales-pty-ltd",
       "canonical_name": "Ferntree Gully Auto Sales Pty Ltd",
@@ -83,48 +125,6 @@
         "median_days": 15,
         "average_business_days": 10.0,
         "median_business_days": 10,
-        "completed_count": 1
-      }
-    },
-    "hall-civil-contracting-pty-ltd": {
-      "id": "hall-civil-contracting-pty-ltd",
-      "canonical_name": "Hall Civil Contracting Pty Ltd",
-      "members": [
-        {
-          "name": "HALL CIVIL CONTRACTING PTY LTD",
-          "identifier": "25 162 052 959",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-65040",
-            "merger_name": "Crescent Capital Partners \u2013 Hall Contracting",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-09-14T12:00:00Z",
-            "determination_date": "2026-10-16T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 32.0,
-        "median_days": 32,
-        "average_business_days": 23.0,
-        "median_business_days": 23,
         "completed_count": 1
       }
     },
@@ -170,14 +170,14 @@
         "completed_count": 1
       }
     },
-    "neptune-intermediate-llc": {
-      "id": "neptune-intermediate-llc",
-      "canonical_name": "Neptune Intermediate LLC",
+    "national-home-loans-pty-ltd": {
+      "id": "national-home-loans-pty-ltd",
+      "canonical_name": "National Home Loans Pty Ltd",
       "members": [
         {
-          "name": "Neptune Intermediate LLC",
-          "identifier": "Company number (Delaware)  7159061",
-          "identifier_type": null
+          "name": "NATIONAL HOME LOANS PTY LTD",
+          "identifier": "87 008 913 817",
+          "identifier_type": "ABN"
         }
       ],
       "mergers": {
@@ -185,32 +185,32 @@
         "target": [],
         "other": [
           {
-            "merger_id": "MN-55036",
-            "merger_name": "Nielsen - DoubleVerify",
-            "is_waiver": false,
+            "merger_id": "WA-75077",
+            "merger_name": "Bank Australia - Police and Nurses Bank",
+            "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-09-21T12:00:00Z",
-            "determination_date": "2026-10-13T12:00:00Z"
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-11-30T12:00:00Z"
           }
         ]
       },
       "merger_count": 1,
-      "phase_1_count": 1,
+      "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 0,
+      "waiver_count": 1,
       "active_count": 0,
-      "phase_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 14.0,
+        "median_days": 14,
+        "average_business_days": 10.0,
+        "median_business_days": 10,
         "completed_count": 1
-      },
-      "waiver_duration": null
+      }
     },
     "semrush-holdings-inc": {
       "id": "semrush-holdings-inc",

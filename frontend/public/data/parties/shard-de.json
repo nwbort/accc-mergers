@@ -7,15 +7,23 @@
       "canonical_name": "Accel-KKR",
       "members": [
         {
+          "name": "AKKR LW Holdings, LP",
+          "identifier": "922878860",
+          "identifier_type": null
+        },
+        {
           "name": "Accel-KKR",
           "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Avocet Bidco Limited",
+          "identifier": "UK Companies House  17443451",
           "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "WA-01129",
             "merger_name": "Accel-KKR - Eleco",
@@ -27,21 +35,35 @@
             "phase": "Waiver",
             "notification_date": "2026-09-28T12:00:00Z",
             "determination_date": "2026-10-26T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-40044",
+            "merger_name": "Loftware - Seagull Software",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-18T12:00:00Z",
+            "determination_date": "2026-10-15T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
-      "merger_count": 1,
+      "merger_count": 2,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 1,
+      "waiver_count": 2,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
-        "completed_count": 1
+        "average_days": 27.5,
+        "median_days": 27.5,
+        "average_business_days": 18.5,
+        "median_business_days": 18.5,
+        "completed_count": 2
       }
     },
     "ar-elik-a": {
@@ -128,48 +150,6 @@
       },
       "waiver_duration": null
     },
-    "bmd-fleet-pty-ltd": {
-      "id": "bmd-fleet-pty-ltd",
-      "canonical_name": "Bmd Fleet Pty Ltd",
-      "members": [
-        {
-          "name": "BMD FLEET PTY LTD",
-          "identifier": "75 660 011 512",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-75064",
-            "merger_name": "BMD Fleet \u2013 East Coast Commercial Vehicles dealerships",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-06T12:00:00Z",
-            "determination_date": "2026-10-26T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
-      }
-    },
     "brunswick-hotel-tt-pty-ltd": {
       "id": "brunswick-hotel-tt-pty-ltd",
       "canonical_name": "Brunswick Hotel Tt Pty Ltd",
@@ -251,6 +231,53 @@
         "median_days": 13,
         "average_business_days": 9.0,
         "median_business_days": 9,
+        "completed_count": 1
+      }
+    },
+    "crestlink-group": {
+      "id": "crestlink-group",
+      "canonical_name": "Crestlink Group",
+      "members": [
+        {
+          "name": "CRESTLINK COCKATOO PTY LTD",
+          "identifier": "91 615 631 386",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "CRESTLINK KOOLAN PTY LTD",
+          "identifier": "25 692 844 394",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-80044",
+            "merger_name": "Crestlink \u2013 Aztec Resources",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-09-11T12:00:00Z",
+            "determination_date": "2026-10-16T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 35.0,
+        "median_days": 35,
+        "average_business_days": 24.0,
+        "median_business_days": 24,
         "completed_count": 1
       }
     },
@@ -571,6 +598,42 @@
         "median_business_days": 19,
         "completed_count": 1
       },
+      "waiver_duration": null
+    },
+    "lotus-creek-wind-farm-pty-ltd": {
+      "id": "lotus-creek-wind-farm-pty-ltd",
+      "canonical_name": "Lotus Creek Wind Farm Pty Ltd",
+      "members": [
+        {
+          "name": "LOTUS CREEK WIND FARM PTY LTD",
+          "identifier": "51 633 724 571",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-05065",
+            "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-30T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
       "waiver_duration": null
     },
     "m-t-populin-pty-ltd": {
