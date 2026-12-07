@@ -1,6 +1,6 @@
 {
   "total_mergers": 355,
-  "total_waivers": 595,
+  "total_waivers": 596,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 311,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 567,
+    "Approved": 568,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.04705882352941,
-    "median_days": 21,
-    "average_business_days": 14.484033613445378,
-    "median_business_days": 15
+    "average_days": 21.052013422818792,
+    "median_days": 21.0,
+    "average_business_days": 14.486577181208053,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 68
+      "count": 69
     },
     {
       "name": "Software Publishing",
@@ -81,7 +81,7 @@
     },
     {
       "name": "Supermarket and Grocery Stores",
-      "count": 34
+      "count": 35
     },
     {
       "name": "Cafes and Restaurants",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-70055",
+      "merger_name": "Coles \u2013 expansion of supermarket located in Melbourne Central, Vic",
+      "determination": "Approved",
+      "determination_date": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T18:34:46+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-01136",
       "merger_name": "Mercuria Dry Bulk \u2013 Assets of Argo Bowen",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-02T12:00:00Z",
       "page_modified_datetime": "2026-12-02T17:31:55+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-70052",
-      "merger_name": "Herron Todd White - APV Valuers and Asset Management",
-      "determination": "Approved",
-      "determination_date": "2026-12-02T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T17:30:28+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
