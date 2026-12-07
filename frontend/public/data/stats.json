@@ -1,6 +1,6 @@
 {
   "total_mergers": 354,
-  "total_waivers": 593,
+  "total_waivers": 594,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 311,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 565,
+    "Approved": 566,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.040472175379428,
-    "median_days": 21,
-    "average_business_days": 14.478920741989882,
-    "median_business_days": 15
+    "average_days": 21.04882154882155,
+    "median_days": 21.0,
+    "average_business_days": 14.484848484848484,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 260
+      "count": 261
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-70054",
+      "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
+      "determination": "Approved",
+      "determination_date": "2026-12-07T12:00:00Z",
+      "page_modified_datetime": "2026-12-07T16:34:56+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-45045",
       "merger_name": "Schneider Electric \u2013 PTC Inc.",
       "determination": "Approved",
@@ -337,17 +348,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-65045",
-      "merger_name": "Too Lost \u2013 Xelon Entertainment",
-      "determination": "Approved",
-      "determination_date": "2026-12-02T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T13:17:12+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

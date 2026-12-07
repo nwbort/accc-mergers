@@ -212,6 +212,48 @@
       },
       "waiver_duration": null
     },
+    "ked-icon-holdings-llc": {
+      "id": "ked-icon-holdings-llc",
+      "canonical_name": "KED Icon Holdings, LLC",
+      "members": [
+        {
+          "name": "KED Icon Holdings, LLC",
+          "identifier": "SEC CIK  0002102300",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-70054",
+            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-07T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
     "merck-life-science-pty-ltd": {
       "id": "merck-life-science-pty-ltd",
       "canonical_name": "Merck Life Science Pty Ltd",
