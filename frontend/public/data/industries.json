@@ -3,8 +3,8 @@
     {
       "code": "6240",
       "name": "Financial Asset Investing",
-      "merger_count": 261,
-      "notification_count": 66,
+      "merger_count": 262,
+      "notification_count": 67,
       "waiver_count": 195
     },
     {
@@ -309,6 +309,13 @@
       "waiver_count": 7
     },
     {
+      "code": "6230",
+      "name": "Non-Depository Financing",
+      "merger_count": 13,
+      "notification_count": 3,
+      "waiver_count": 10
+    },
+    {
       "code": "2412",
       "name": "Medical and Surgical Equipment Manufacturing",
       "merger_count": 13,
@@ -335,13 +342,6 @@
       "merger_count": 12,
       "notification_count": 6,
       "waiver_count": 6
-    },
-    {
-      "code": "6230",
-      "name": "Non-Depository Financing",
-      "merger_count": 12,
-      "notification_count": 2,
-      "waiver_count": 10
     },
     {
       "code": "4271",
@@ -769,6 +769,13 @@
       "merger_count": 5,
       "notification_count": 1,
       "waiver_count": 4
+    },
+    {
+      "code": "6619",
+      "name": "Other Motor Vehicle and Transport Equipment Rental and Hiring",
+      "merger_count": 5,
+      "notification_count": 2,
+      "waiver_count": 3
     },
     {
       "code": "0911",
@@ -1205,13 +1212,6 @@
       "waiver_count": 2
     },
     {
-      "code": "6619",
-      "name": "Other Motor Vehicle and Transport Equipment Rental and Hiring",
-      "merger_count": 4,
-      "notification_count": 1,
-      "waiver_count": 3
-    },
-    {
       "code": "8102",
       "name": "Higher Education",
       "merger_count": 4,
@@ -1543,6 +1543,13 @@
     {
       "code": "2122",
       "name": "Steel Pipe and Tube Manufacturing",
+      "merger_count": 2,
+      "notification_count": 2,
+      "waiver_count": 0
+    },
+    {
+      "code": "6611",
+      "name": "Passenger Car Rental and Hiring",
       "merger_count": 2,
       "notification_count": 2,
       "waiver_count": 0
@@ -2052,13 +2059,6 @@
       "waiver_count": 0
     },
     {
-      "code": "6611",
-      "name": "Passenger Car Rental and Hiring",
-      "merger_count": 1,
-      "notification_count": 1,
-      "waiver_count": 0
-    },
-    {
       "code": "7712",
       "name": "Investigation and Security Services",
       "merger_count": 1,
@@ -2514,8 +2514,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 949,
-  "total_notifications": 354,
+  "total_mergers": 950,
+  "total_notifications": 355,
   "total_waivers": 595,
   "total_industries": 359
 }

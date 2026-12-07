@@ -1,6 +1,25 @@
 {
   "events": [
     {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-07T12:00:00Z",
+      "merger_id": "MN-01138",
+      "merger_name": "SG Fleet - FleetPartners",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-07T12:00:00Z",
+      "merger_id": "MN-01138",
+      "merger_name": "SG Fleet - FleetPartners",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-01138/Questionnaire - SG Fleet - FleetPartners.pdf"
+    },
+    {
       "type": "waiver_determination",
       "title": "Waiver application determination: Approved",
       "date": "2026-12-07T12:00:00Z",
@@ -1070,6 +1089,6 @@
       "url_gh": "/mergers/WA-75072/Wittington Investments and Fairfax Financial - Boots Group (WA-75072) - Notification waiver determination - 23 November 2026.pdf"
     }
   ],
-  "count": 109,
+  "count": 111,
   "days_back": 14
 }

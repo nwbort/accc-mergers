@@ -1,0 +1,166 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/sg-fleet-fleetpartners",
+  "merger_name": "SG Fleet - FleetPartners",
+  "status": "Under assessment",
+  "merger_id": "MN-01138",
+  "effective_notification_datetime": "2026-12-07T12:00:00Z",
+  "original_notification_datetime": "2026-12-07T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-05T12:00:00Z",
+  "consultation_response_due_date": "2026-12-14T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "SG FLEET MANAGEMENT PTY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "50 108 174 296",
+      "party_page": {
+        "id": "sg-fleet-management-pty-limited",
+        "name": "Sg Fleet Management Pty Limited"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "FLEETPARTNERS GROUP LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "85 131 557 901",
+      "party_page": {
+        "id": "fleetpartners-group-limited",
+        "name": "Fleetpartners Group Limited"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "SG FLEET TOPCO LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "59 682 621 003",
+      "party_page": {
+        "id": "sg-fleet-topco-limited",
+        "name": "Sg Fleet Topco Limited"
+      }
+    },
+    {
+      "name": "SG FLEET AUSTRALIA PTY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "15 003 429 356",
+      "party_page": {
+        "id": "sg-fleet-australia-pty-limited",
+        "name": "Sg Fleet Australia Pty Limited"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "6230",
+      "name": "Non-Depository Financing"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "6611",
+      "name": "Passenger Car Rental and Hiring"
+    },
+    {
+      "code": "6619",
+      "name": "Other Motor Vehicle and Transport Equipment Rental and Hiring"
+    }
+  ],
+  "merger_description": "SG Fleet Management Pty Limited (**SG Fleet**) proposes to acquire 100% of the issued capital in FleetPartners Group Limited (ASX:FPR) (**FleetPartners**) via a Scheme of Arrangement.\n\nSG Fleet is a provider of fleet leasing and management services for motor vehicles and yellow goods (heavy machinery and equipment used in construction, earth-moving and similar applications). SG Fleet has operations across Australia, New Zealand and the United Kingdom.\u00a0SG Fleet is majority owned by funds managed or advised by Pacific Equity Partners (**PEP**). PEP does not hold interests in other portfolio companies that provide fleet leasing services, fleet management services or other related products or services.\n\nFleetPartners is an ASX-listed fleet leasing and management business, operating across Australia and New Zealand.",
+  "events": [
+    {
+      "date": "2026-12-07T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Questionnaire%20-%20SG%20Fleet%20-%20FleetPartners.docx",
+      "url_gh": "/mergers/MN-01138/Questionnaire - SG Fleet - FleetPartners.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-07T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-75031",
+      "merger_name": "VetPartners \u2013 VetLove",
+      "acquirers": [
+        "VETPARTNERS AUSTRALIA PTY LTD",
+        "Unity HoldCo Pty Ltd"
+      ],
+      "targets": [
+        "VetLove Holdings Pty Ltd"
+      ],
+      "status": "Under assessment"
+    },
+    {
+      "merger_id": "WA-70048",
+      "merger_name": "ABP \u2013 investments in Octopus Australia Sustainable Investments Fund",
+      "acquirers": [
+        "AMAL Trustees Limited as trustee for APG Infrastructure Investments Holding Trust",
+        "AMAL Trustees Limited as trustee for AOP Investment Trust"
+      ],
+      "targets": [
+        "Equity Trustees Limited atf the Octopus Australia Sustainable Investments Fund"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-40052",
+      "merger_name": "Russell Investment Group \u2013 Flag Index Plus Fund V",
+      "acquirers": [
+        "TOTAL RISK MANAGEMENT PTY LIMITED AS TRUSTEE FOR RUSSELL INVESTMENTS POOLED SUPERANNUATION TRUST"
+      ],
+      "targets": [
+        "Equity Trustees Limited as trustee for the Flag Index Plus Fund V"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 19,
+    "range_business_days": [
+      17,
+      22
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "4-5",
+    "question_count": 4,
+    "sample_size": 42,
+    "as_of": "2026-12-07",
+    "estimated_at": "2026-12-07",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 20,
+    "min_days": null,
+    "max_days": 27,
+    "id_issued_estimated": "2026-11-17",
+    "id_issued_before": null,
+    "id_issued_after": "2026-11-10",
+    "min_days_witness": null,
+    "max_days_witness": "WA-01136",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-17",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

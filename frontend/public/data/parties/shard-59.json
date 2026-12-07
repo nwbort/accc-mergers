@@ -667,6 +667,42 @@
         "completed_count": 1
       }
     },
+    "sg-fleet-topco-limited": {
+      "id": "sg-fleet-topco-limited",
+      "canonical_name": "Sg Fleet Topco Limited",
+      "members": [
+        {
+          "name": "SG FLEET TOPCO LIMITED",
+          "identifier": "59 682 621 003",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-01138",
+            "merger_name": "SG Fleet - FleetPartners",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-07T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "shape-australia-corporation-limited": {
       "id": "shape-australia-corporation-limited",
       "canonical_name": "Shape Australia Corporation Limited",

@@ -5105,6 +5105,80 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/sg-fleet-fleetpartners",
+    "merger_name": "SG Fleet - FleetPartners",
+    "status": "Under assessment",
+    "merger_id": "MN-01138",
+    "effective_notification_datetime": "2026-12-07T12:00:00Z",
+    "original_notification_datetime": "2026-12-07T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-05T12:00:00Z",
+    "page_modified_datetime": "2026-12-07T16:39:41+11:00",
+    "consultation_response_due_date": "2026-12-14T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "SG FLEET MANAGEMENT PTY LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "50 108 174 296"
+      }
+    ],
+    "targets": [
+      {
+        "name": "FLEETPARTNERS GROUP LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "85 131 557 901"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "SG FLEET TOPCO LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "59 682 621 003"
+      },
+      {
+        "name": "SG FLEET AUSTRALIA PTY LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "15 003 429 356"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "6230",
+        "name": "Non-Depository Financing"
+      },
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      },
+      {
+        "code": "6611",
+        "name": "Passenger Car Rental and Hiring"
+      },
+      {
+        "code": "6619",
+        "name": "Other Motor Vehicle and Transport Equipment Rental and Hiring"
+      }
+    ],
+    "merger_description": "SG Fleet Management Pty Limited (**SG Fleet**) proposes to acquire 100% of the issued capital in FleetPartners Group Limited (ASX:FPR) (**FleetPartners**) via a Scheme of Arrangement.\n\nSG Fleet is a provider of fleet leasing and management services for motor vehicles and yellow goods (heavy machinery and equipment used in construction, earth-moving and similar applications). SG Fleet has operations across Australia, New Zealand and the United Kingdom.\u00a0SG Fleet is majority owned by funds managed or advised by Pacific Equity Partners (**PEP**). PEP does not hold interests in other portfolio companies that provide fleet leasing services, fleet management services or other related products or services.\n\nFleetPartners is an ASX-listed fleet leasing and management business, operating across Australia and New Zealand.",
+    "events": [
+      {
+        "date": "2026-12-07T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Questionnaire%20-%20SG%20Fleet%20-%20FleetPartners.docx",
+        "url_gh": "/mergers/MN-01138/Questionnaire - SG Fleet - FleetPartners.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-07T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/midocean-energy-%E2%80%93-jera-gorgon",
     "merger_name": "MidOcean Energy \u2013 JERA Gorgon",
     "status": "Assessment completed",
