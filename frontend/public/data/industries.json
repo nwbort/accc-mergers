@@ -10,9 +10,9 @@
     {
       "code": "6419",
       "name": "Other Auxiliary Finance and Investment Services",
-      "merger_count": 120,
+      "merger_count": 121,
       "notification_count": 29,
-      "waiver_count": 91
+      "waiver_count": 92
     },
     {
       "code": "7000",
@@ -323,11 +323,25 @@
       "waiver_count": 8
     },
     {
+      "code": "0600",
+      "name": "Coal Mining",
+      "merger_count": 12,
+      "notification_count": 3,
+      "waiver_count": 9
+    },
+    {
       "code": "2469",
       "name": "Other Specialised Machinery and Equipment Manufacturing",
       "merger_count": 12,
       "notification_count": 6,
       "waiver_count": 6
+    },
+    {
+      "code": "6230",
+      "name": "Non-Depository Financing",
+      "merger_count": 12,
+      "notification_count": 2,
+      "waiver_count": 10
     },
     {
       "code": "4271",
@@ -365,13 +379,6 @@
       "waiver_count": 6
     },
     {
-      "code": "0600",
-      "name": "Coal Mining",
-      "merger_count": 11,
-      "notification_count": 3,
-      "waiver_count": 8
-    },
-    {
       "code": "6322",
       "name": "General Insurance",
       "merger_count": 11,
@@ -398,13 +405,6 @@
       "merger_count": 11,
       "notification_count": 3,
       "waiver_count": 8
-    },
-    {
-      "code": "6230",
-      "name": "Non-Depository Financing",
-      "merger_count": 11,
-      "notification_count": 2,
-      "waiver_count": 9
     },
     {
       "code": "3233",
@@ -2514,8 +2514,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 948,
+  "total_mergers": 949,
   "total_notifications": 354,
-  "total_waivers": 594,
+  "total_waivers": 595,
   "total_industries": 359
 }
