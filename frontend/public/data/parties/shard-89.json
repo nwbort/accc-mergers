@@ -44,6 +44,42 @@
         "completed_count": 1
       }
     },
+    "blue-lm-acquisition-llc": {
+      "id": "blue-lm-acquisition-llc",
+      "canonical_name": "Blue LM Acquisition LLC",
+      "members": [
+        {
+          "name": "Blue LM Acquisition LLC",
+          "identifier": "Delaware File Number: 10789400",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-85072",
+            "merger_name": "Landmark Structures \u2013 CST Industries",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-05T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "click-europe-bidco-gmbh": {
       "id": "click-europe-bidco-gmbh",
       "canonical_name": "Click Europe Bidco GmbH",

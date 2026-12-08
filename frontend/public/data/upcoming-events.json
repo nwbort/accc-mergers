@@ -101,6 +101,16 @@
       "effective_notification_datetime": "2026-12-07T12:00:00Z"
     },
     {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-15T12:00:00Z",
+      "merger_id": "MN-85072",
+      "merger_name": "Landmark Structures \u2013 CST Industries",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-05T12:00:00Z"
+    },
+    {
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2026-12-16T12:00:00Z",
@@ -483,6 +493,16 @@
     {
       "type": "determination_due",
       "event_type_display": "Determination due",
+      "date": "2027-02-04T12:00:00Z",
+      "merger_id": "MN-85072",
+      "merger_name": "Landmark Structures \u2013 CST Industries",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-05T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
       "date": "2027-02-05T12:00:00Z",
       "merger_id": "MN-01138",
       "merger_name": "SG Fleet - FleetPartners",
@@ -503,6 +523,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 50,
+  "count": 52,
   "days_ahead": 60
 }
