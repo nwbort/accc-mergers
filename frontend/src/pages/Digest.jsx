@@ -156,7 +156,7 @@ function DigestSectionCard({ id, title, colorKey, columns, children }) {
   const c = COLOR_CLASSES[colorKey];
   return (
     <div id={id} className="bg-white rounded-2xl overflow-hidden scroll-mt-20">
-      <div className={`px-5 sm:px-6 py-4 bg-gradient-to-r ${c.headerBg} to-transparent`}>
+      <div className={`px-5 sm:px-6 py-4 ${c.tint}`}>
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-3 text-lg font-semibold tracking-tight text-gray-900">
             <SectionGlyph id={id} className={`h-7 w-7 ${c.text}`} />
@@ -524,7 +524,7 @@ function Digest() {
                 <button
                   key={id}
                   onClick={() => scrollToSection(id)}
-                  className={`press-morph relative overflow-hidden bg-gradient-to-br ${c.cardFrom} ${c.cardTo} rounded-3xl p-4 hover:rounded-2xl hover:shadow-card-hover cursor-pointer text-left group`}
+                  className={`press-morph relative overflow-hidden ${c.tint} rounded-3xl p-4 hover:rounded-2xl hover:shadow-card-hover cursor-pointer text-left group`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className={`text-3xl type-emphasized ${c.text} ${c.groupHoverText} transition-colors`}>
