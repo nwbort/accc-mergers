@@ -244,6 +244,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "WA-55051",
+            "merger_name": "Redwood Services Group \u2013 Affinity MSP",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-14T12:00:00Z",
+            "determination_date": "2026-12-08T12:00:00Z"
+          },
+          {
             "merger_id": "WA-20057",
             "merger_name": "Pine Australia \u2013 Progressive Business Technologies",
             "is_waiver": true,
@@ -319,18 +331,18 @@
         "target": [],
         "other": []
       },
-      "merger_count": 6,
+      "merger_count": 7,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 6,
+      "waiver_count": 7,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22.5,
-        "average_business_days": 15.5,
-        "median_business_days": 15.5,
-        "completed_count": 6
+        "average_days": 22.285714285714285,
+        "median_days": 24,
+        "average_business_days": 15.714285714285714,
+        "median_business_days": 17,
+        "completed_count": 7
       }
     },
     "idemitsu-europe-ltd": {
