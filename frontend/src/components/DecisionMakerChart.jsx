@@ -2,7 +2,7 @@ import { Bar } from 'react-chartjs-2';
 import '../utils/chartSetup';
 import { CHART_PALETTE as COLORS, DETERMINATION_COLORS } from '../constants/chartColors';
 import { MERGER_STATUS } from '../constants/mergerStatus';
-import { CARD } from '../utils/classNames';
+import { CARD, CARD_TITLE } from '../utils/classNames';
 
 const SERIES = [
   { key: 'approved', label: 'Approved', color: DETERMINATION_COLORS[MERGER_STATUS.APPROVED] },
@@ -107,10 +107,10 @@ function DecisionMakerChart({ id, title, rows: sourceRows, medianLabel }) {
   return (
     <section className="mb-8">
       <div className={`${CARD} overflow-hidden`}>
-        <div className="px-6 py-5 border-b border-gray-100">
-          <h2 id={`${id}-title`} className="text-base font-semibold text-gray-900">{title}</h2>
+        <div className="px-6 pt-6">
+          <h2 id={`${id}-title`} className={CARD_TITLE}>{title}</h2>
         </div>
-        <div className="p-6">
+        <div className="px-6 pb-6 pt-4">
           <div
             style={{ height: `${Math.max(240, rows.length * 48 + 90)}px` }}
             role="img"

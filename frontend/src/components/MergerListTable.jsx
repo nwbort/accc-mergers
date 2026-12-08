@@ -71,7 +71,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
     <div className={`${CARD} overflow-x-auto`}>
       <table className="min-w-full text-sm">
         <caption className="sr-only">Mergers</caption>
-        <thead className="bg-gray-50 text-left border-b border-gray-100">
+        <thead className="bg-surface-container-low text-left">
           <tr>
             <SortableHeader field="name" label="Merger" {...sortProps} />
             <th scope="col" className={HEADER_CELL}>Outcome</th>
@@ -80,7 +80,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
             <th scope="col" className={`${HEADER_CELL} hidden lg:table-cell`}>Stage</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-surface-container-high">
           {mergers.map((merger, idx) => {
             const path = mergerPath(merger.merger_id, merger.merger_name);
             const tracked = isTracked(merger.merger_id);
@@ -95,7 +95,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
                   if (e.target.closest('a, button')) return;
                   navigate(path);
                 }}
-                className={`align-top cursor-pointer transition-colors hover:bg-gray-50 ${
+                className={`align-top cursor-pointer transition-colors hover:bg-gray-900/[0.04] ${
                   idx === selectedIndex ? 'bg-primary/5' : ''
                 }`}
               >

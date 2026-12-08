@@ -25,10 +25,10 @@ const UPCOMING_EVENT_TYPES = new Set([
 // clickable. The plain row's negative margins cancel its padding, so the
 // hover box grows around the text without shifting it.
 function eventRowClass(isNew) {
-  return `flex items-start gap-2 group/event rounded-md transition-colors ${
+  return `flex items-start gap-2 group/event rounded-lg transition-colors ${
     isNew
-      ? 'bg-emerald-50 ring-1 ring-emerald-200 px-2 py-1.5 -mx-1 hover:bg-emerald-100/60 hover:ring-emerald-300'
-      : 'px-2 py-1 -mx-2 -my-1 hover:bg-gray-50 hover:ring-1 hover:ring-gray-200'
+      ? 'bg-emerald-50 px-2 py-1.5 -mx-1 hover:bg-emerald-100'
+      : 'px-2 py-1 -mx-2 -my-1 hover:bg-gray-900/[0.04]'
   }`;
 }
 
@@ -81,11 +81,11 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
   seenPastEvents.sort((a, b) => new Date(b.date) - new Date(a.date));
 
   return (
-    <div className="p-4">
+    <div className="p-4 bg-white rounded-2xl">
       <Link
         to={mergerPath(group.merger_id, group.merger_name)}
         onClick={onClose}
-        className="block hover:bg-gray-50/80 -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-xl transition-colors"
+        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-2xl transition-colors"
       >
         <h3 className="text-sm font-medium text-gray-900 hover:text-primary transition-colors line-clamp-2">
           {group.merger_name}
@@ -253,11 +253,11 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
   );
 
   return (
-    <div className="p-4">
+    <div className="p-4 bg-white rounded-2xl">
       <Link
         to={industryPath(group.industry_code, group.industry_name)}
         onClick={onClose}
-        className="block hover:bg-gray-50/80 -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-xl transition-colors"
+        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-2xl transition-colors"
       >
         <h3 className="text-sm font-medium text-gray-900 hover:text-primary transition-colors line-clamp-2">
           {group.industry_name}
@@ -472,7 +472,7 @@ function NotificationPanel({ isOpen, onClose }) {
       </div>
 
       {/* Content */}
-      <div className="overflow-y-auto flex-1">
+      <div className="overflow-y-auto flex-1 pb-3">
         {nothingTracked ? (
           <PanelEmptyState
             iconBg="bg-gray-50"
@@ -498,12 +498,12 @@ function NotificationPanel({ isOpen, onClose }) {
           <>
             {mergerGroups.length > 0 && (
               <>
-                <div className="px-5 py-2 bg-gray-50/60 border-y border-gray-100">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                <div className="px-5 pt-3 pb-2">
+                  <h3 className="text-xs font-semibold tracking-wide text-gray-500">
                     Tracked mergers
                   </h3>
                 </div>
-                <div className="divide-y divide-gray-50">
+                <div className="px-3 space-y-2">
                   {mergerGroups.map((group) => (
                     <MergerEventGroup
                       key={group.merger_id}
@@ -518,12 +518,12 @@ function NotificationPanel({ isOpen, onClose }) {
 
             {industryGroups.length > 0 && (
               <>
-                <div className="px-5 py-2 bg-gray-50/60 border-y border-gray-100">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                <div className="px-5 pt-3 pb-2">
+                  <h3 className="text-xs font-semibold tracking-wide text-gray-500">
                     Followed industries
                   </h3>
                 </div>
-                <div className="divide-y divide-gray-50">
+                <div className="px-3 space-y-2">
                   {industryGroups.map((group) => (
                     <IndustryEventGroup
                       key={group.industry_code}
@@ -541,7 +541,7 @@ function NotificationPanel({ isOpen, onClose }) {
 
       {/* Footer */}
       {!nothingTracked && (
-        <div className="px-5 py-3 border-t border-gray-100 bg-gray-50/80 flex-shrink-0">
+        <div className="px-5 py-3 mt-1 bg-surface-container flex-shrink-0">
           <PushToggle />
           <div className="flex items-center gap-1.5 text-xs font-medium">
             <Link

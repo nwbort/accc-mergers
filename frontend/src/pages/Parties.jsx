@@ -123,12 +123,12 @@ function Parties() {
                   No parties match &ldquo;{debouncedSearch.trim()}&rdquo;
                 </p>
               ) : (
-                <ul className="divide-y divide-gray-50">
+                <ul className="divide-y divide-surface-container-high">
                   {results.map((party) => (
                     <li key={party.id}>
                       <Link
                         to={partyPath(party.id, party.name)}
-                        className="group flex items-center justify-between gap-3 py-3 px-2 -mx-2 rounded-lg hover:bg-gray-50/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="group flex items-center justify-between gap-3 py-3 px-2 -mx-2 rounded-lg hover:bg-gray-900/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <span className="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors truncate">
                           {party.name}

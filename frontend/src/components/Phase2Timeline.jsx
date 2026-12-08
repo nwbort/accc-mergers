@@ -29,7 +29,7 @@ function MatterBar({ matter }) {
   };
 
   return (
-    <li className="group relative -mx-3 rounded-xl px-3 py-4 transition-colors hover:bg-gray-50/70 first:pt-0 last:pb-0">
+    <li className="group relative -mx-3 rounded-xl px-3 py-4 transition-colors hover:bg-gray-900/[0.04] first:pt-0 last:pb-0">
       <Link
         to={mergerPath(merger_id, merger_name)}
         className="block text-sm font-semibold text-gray-900 transition-colors truncate mb-3 group-hover:text-primary after:absolute after:inset-0"
@@ -101,7 +101,7 @@ function Phase2Timeline({ matters }) {
 
   return (
     <div className={`${CARD} p-5 sm:p-6`}>
-      <ul className="divide-y divide-gray-100">
+      <ul className="divide-y divide-surface-container-high">
         {matters.map((matter) => (
           <MatterBar key={matter.merger_id} matter={matter} />
         ))}

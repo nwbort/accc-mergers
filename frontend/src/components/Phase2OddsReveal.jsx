@@ -92,7 +92,7 @@ function Phase2OddsReveal({ merger, children }) {
           // is the detail page's heading line, which is uppercase, wide-tracked
           // and bold — inherited, that stretches the label and shouts the
           // figures. Each line below sets the weight and case it wants.
-          className="absolute right-0 top-full mt-2 z-30 w-48 rounded-xl border border-amber-200/70 bg-white px-3 py-2.5 text-left normal-case tracking-normal font-normal shadow-lg animate-fade-in"
+          className="absolute right-0 top-full mt-2 z-30 w-52 rounded-2xl bg-surface-container px-4 py-3 text-left normal-case tracking-normal font-normal shadow-elevated animate-pop-in origin-top-right"
         >
           <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-700">
             Est. probability of Phase 2 referral

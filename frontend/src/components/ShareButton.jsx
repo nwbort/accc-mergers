@@ -13,7 +13,7 @@ const TARGET_ICONS = {
 const MENU_WIDTH = 256; // w-64
 
 const ITEM_CLASS =
-  'flex w-full items-center gap-2.5 px-3 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 focus:outline-none focus-visible:bg-gray-100 focus-visible:ring-2 focus-visible:ring-primary';
+  'flex w-full items-center gap-2.5 px-3 py-2.5 text-sm font-medium text-gray-700 rounded-xl hover:bg-gray-900/[0.08] hover:text-gray-900 focus:outline-none focus-visible:bg-gray-900/[0.08] focus-visible:ring-2 focus-visible:ring-primary';
 
 /**
  * "Share" pill that sits beside TrackButton in a page header.
@@ -194,7 +194,7 @@ function ShareButton({ path, title, onDark = false, tone, label, className, copy
           role="dialog"
           aria-label="Share this page"
           onBlur={handleBlur}
-          className="absolute z-50 w-64 p-2 bg-white rounded-xl border border-gray-200 shadow-lg animate-fade-in"
+          className="absolute z-50 w-64 p-2 bg-surface-container rounded-2xl shadow-elevated animate-pop-in origin-top"
           style={{ top: position.top, left: position.left }}
         >
           <button type="button" onClick={copyLink} className={ITEM_CLASS}>
@@ -209,9 +209,9 @@ function ShareButton({ path, title, onDark = false, tone, label, className, copy
             value={url}
             aria-label="Link to this page"
             onFocus={(e) => e.target.select()}
-            className="mt-1 mb-2 w-full px-2 py-1 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="mt-1 mb-2 w-full h-8 px-3 text-xs text-gray-600 bg-surface-container-highest rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           />
-          <div className="border-t border-gray-100 pt-1">
+          <div>
             {shareTargets({ url, title }).map(({ id, label, href }) => {
               const Icon = TARGET_ICONS[id];
               const external = !href.startsWith('mailto:');

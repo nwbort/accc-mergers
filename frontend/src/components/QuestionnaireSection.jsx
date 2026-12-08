@@ -131,10 +131,10 @@ function QuestionnaireSection({ mergerId, events }) {
                     type="button"
                     onClick={() => setSelectedIndex(i)}
                     aria-pressed={i === selectedIndex}
-                    className={`text-xs px-3 py-1 rounded-full border transition-colors ${
+                    className={`press-morph inline-flex items-center h-8 px-3 rounded-lg text-xs font-medium transition-colors ${
                       i === selectedIndex
-                        ? 'bg-amber-100 border-amber-300 text-amber-800 font-medium'
-                        : 'border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'text-gray-600 border border-outline-variant hover:bg-gray-900/[0.04] hover:text-gray-900'
                     }`}
                   >
                     {getVersionLabel(q, i, allVersions.length)}

@@ -1,6 +1,6 @@
 import { Doughnut } from 'react-chartjs-2';
 import '../utils/chartSetup';
-import { CARD } from '../utils/classNames';
+import { CARD, STAT_TILE } from '../utils/classNames';
 import { CHART_PALETTE, CHART_PALETTE_ORDER, DETERMINATION_COLORS } from '../constants/chartColors';
 import { MERGER_STATUS, PHASE_2_OUTCOME_ORDER } from '../constants/mergerStatus';
 
@@ -144,24 +144,28 @@ function OutcomeSummaryCards({
           <h2 className="text-base font-semibold text-gray-900 mb-5">
             Phase 1 speed{titleSuffix}
           </h2>
-          <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 flex-1 content-around">
+          <div className="grid gap-2 flex-1 content-around">
             {[
               { label: 'By day 15', data: speed.day15 },
               { label: 'By day 20', data: speed.day20 },
               { label: 'By day 30', data: speed.day30 },
-            ].flatMap(({ label, data }, index) => [
-              <span key={`${label}-label`} className={`text-sm text-gray-600 py-3 ${index < 2 ? 'border-b border-gray-50' : ''}`}>{label}</span>,
-              <div key={`${label}-bar`} className="bg-gray-100 rounded-full h-1.5 overflow-hidden">
-                <div
-                  className="bg-primary h-1.5 rounded-full transition-all duration-500"
-                  style={{ width: `${data.percentage}%` }}
-                />
-              </div>,
-              <span key={`${label}-pct`} className={`text-sm font-semibold text-gray-900 tabular-nums text-right py-3 whitespace-nowrap ${index < 2 ? 'border-b border-gray-50' : ''}`}>
-                {data.percentage}%
-                <span className="text-gray-500 font-normal ml-1">({data.count})</span>
-              </span>,
-            ])}
+            ].map(({ label, data }) => (
+              <div key={label} className={`${STAT_TILE} px-4 py-3`}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-sm text-gray-600">{label}</span>
+                  <span className="text-sm font-semibold text-gray-900 tabular-nums whitespace-nowrap">
+                    {data.percentage}%
+                    <span className="text-gray-500 font-normal ml-1">({data.count})</span>
+                  </span>
+                </div>
+                <div className="mt-2 bg-white rounded-full h-1.5 overflow-hidden">
+                  <div
+                    className="bg-primary h-1.5 rounded-full transition-all duration-500"
+                    style={{ width: `${data.percentage}%` }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       ) : emptyMessages.speed ? (

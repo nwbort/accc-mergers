@@ -120,7 +120,7 @@ function HintPanel({ hint, onClose }) {
   return (
     <div
       id={HINT_PANEL_ID}
-      className="mt-3 w-full sm:max-w-sm rounded-xl border border-gray-200 bg-gray-50/80 p-3"
+      className="mt-3 w-full sm:max-w-sm rounded-xl bg-surface-container-low px-4 py-3"
     >
       <div className="flex items-start gap-2">
         <p className="flex-1 text-xs font-semibold uppercase tracking-wider text-phase-1-dark">

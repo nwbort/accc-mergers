@@ -51,7 +51,7 @@ function CollapsibleListCard({ items, renderItem, limit }) {
   return (
     <>
       <div className={`${CARD} p-5 sm:p-6`}>
-        <ul className="divide-y divide-gray-100">{shown.map(renderItem)}</ul>
+        <ul className="divide-y divide-surface-container-high">{shown.map(renderItem)}</ul>
       </div>
       {collapsible && (
         <ShowMoreDivider expanded={expanded} onToggle={() => setExpanded((prev) => !prev)} />

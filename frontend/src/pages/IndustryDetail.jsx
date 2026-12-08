@@ -236,7 +236,7 @@ function IndustryDetail() {
             <h2 className={`${CARD_TITLE} mb-3`}>
               Sub-industries
             </h2>
-            <ul className="divide-y divide-gray-50">
+            <ul className="divide-y divide-surface-container-high">
               {children.map((child) => (
                 <li key={child.code}>
                   <Link
