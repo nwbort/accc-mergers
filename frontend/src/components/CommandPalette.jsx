@@ -115,7 +115,7 @@ function ResultGroup({ group, first, selectedKey, onHover, onSelect }) {
         {group.heading}
       </li>
       {group.loading && group.rows.length === 0 && (
-        <li className="px-4 py-2 text-sm text-gray-500" role="presentation">
+        <li className="px-6 py-2 text-sm text-gray-500" role="presentation">
           Loading {group.heading.toLowerCase()}…
         </li>
       )}
@@ -130,7 +130,7 @@ function ResultGroup({ group, first, selectedKey, onHover, onSelect }) {
             data-selected={selected}
             onMouseEnter={() => onHover(row.key)}
             onClick={() => onSelect(row.path)}
-            className={`px-4 py-2 text-sm cursor-pointer ${group.truncate ? 'truncate ' : ''}${
+            className={`mx-2 px-4 py-2 rounded-full text-sm cursor-pointer ${group.truncate ? 'truncate ' : ''}${
               selected ? 'bg-primary/10 text-primary' : 'text-gray-700'
             }`}
           >
@@ -355,7 +355,7 @@ export default function CommandPalette({ isOpen, onClose }) {
         className="relative bg-surface-container-low rounded-3xl shadow-elevated max-w-lg w-full overflow-hidden animate-pop-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 mx-3 mt-3 mb-1 px-4 h-12 rounded-full bg-surface-container-high">
+        <div className="flex items-center gap-3 mx-3 mt-3 mb-1 px-4 h-12 rounded-full bg-surface-container-high focus-within:ring-2 focus-within:ring-primary">
           <FaSearch className="w-4 h-4 text-gray-600 shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -364,7 +364,7 @@ export default function CommandPalette({ isOpen, onClose }) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search…"
-            className="flex-1 bg-transparent text-sm text-gray-900 placeholder-gray-500 focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             role="combobox"
             aria-expanded="true"
             aria-controls="command-palette-listbox"

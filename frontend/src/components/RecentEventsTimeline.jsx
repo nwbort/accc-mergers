@@ -39,7 +39,7 @@ function compareWithinDay(a, b) {
   return a.merger_name.localeCompare(b.merger_name);
 }
 
-// After the chip: the matter, then on a line of its own the register's title
+// After the type's label: the matter, then on a line of its own the register's title
 // for the event, which names the document or says what changed (its own line
 // because it is often long enough to wrap anyway).
 function renderDetail(event) {

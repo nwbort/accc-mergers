@@ -178,7 +178,9 @@ export const DIGEST_COLOR_KEYS = {
 };
 
 // Digest.jsx: color key → grouped Tailwind classes used across section headers,
-// summary cards, and table rows. Full class names are required so Tailwind's
+// summary cards, and table rows. `tint` is the section's flat tone (its fill at
+// 16% over white, as the merger cards tint theirs at 18%), worn by its heading
+// band and its summary card. Full class names are required so Tailwind's
 // scanner can detect them at build time (dynamic interpolation gets purged).
 //
 // `text` is the link colour inside the tables, so it uses each family's `dark`
@@ -192,11 +194,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.NEW_MERGER]: {
     borderLeft: 'border-l-new-merger',
     borderLight: 'border-new-merger-light/20',
-    headerBg: 'from-new-merger-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#5B3758_16%,white)]',
     text: 'text-new-merger-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-new-merger-pale',
-    cardTo: 'to-new-merger-pale/50',
     cardBorder: 'border-new-merger-light/30',
     groupHoverText: 'group-hover:text-new-merger-dark',
     labelText: 'text-new-merger-dark',
@@ -204,11 +204,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CLEARED]: {
     borderLeft: 'border-l-cleared',
     borderLight: 'border-cleared-light/20',
-    headerBg: 'from-cleared-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#10b981_16%,white)]',
     text: 'text-cleared-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-cleared-pale',
-    cardTo: 'to-cleared-pale/50',
     cardBorder: 'border-cleared-light/30',
     groupHoverText: 'group-hover:text-cleared-dark',
     labelText: 'text-cleared-dark',
@@ -216,11 +214,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.DECLINED]: {
     borderLeft: 'border-l-declined',
     borderLight: 'border-declined-light/20',
-    headerBg: 'from-declined-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#f49097_16%,white)]',
     text: 'text-declined-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-declined-pale',
-    cardTo: 'to-declined-pale/50',
     cardBorder: 'border-declined-light/30',
     groupHoverText: 'group-hover:text-declined-dark',
     labelText: 'text-declined-dark',
@@ -228,11 +224,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CEASED]: {
     borderLeft: 'border-l-ceased',
     borderLight: 'border-ceased-light/20',
-    headerBg: 'from-ceased-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#9333ea_16%,white)]',
     text: 'text-ceased-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-ceased-pale',
-    cardTo: 'to-ceased-pale/50',
     cardBorder: 'border-ceased-light/30',
     groupHoverText: 'group-hover:text-ceased-dark',
     labelText: 'text-ceased-dark',
@@ -240,11 +234,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL]: {
     borderLeft: 'border-l-tribunal-appeal',
     borderLight: 'border-tribunal-appeal-light/20',
-    headerBg: 'from-tribunal-appeal-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#2563eb_16%,white)]',
     text: 'text-tribunal-appeal-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-tribunal-appeal-pale',
-    cardTo: 'to-tribunal-appeal-pale/50',
     cardBorder: 'border-tribunal-appeal-light/30',
     groupHoverText: 'group-hover:text-tribunal-appeal-dark',
     labelText: 'text-tribunal-appeal-dark',
@@ -252,23 +244,21 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2_REFERRAL]: {
     borderLeft: 'border-l-phase-2-referral',
     borderLight: 'border-phase-2-referral-light/20',
-    headerBg: 'from-phase-2-referral-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#d97706_16%,white)]',
     text: 'text-phase-2-referral-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-phase-2-referral-pale',
-    cardTo: 'to-phase-2-referral-pale/50',
     cardBorder: 'border-phase-2-referral-light/30',
     groupHoverText: 'group-hover:text-phase-2-referral-dark',
-    labelText: 'text-phase-2-referral-dark',
+    // A step darker than the family's own dark: that clears 4.5:1 on white
+    // but only 4.2:1 on the section's amber tint, where this label sits.
+    labelText: 'text-amber-800',
   },
   [DIGEST_COLOR_KEYS.PHASE_1]: {
     borderLeft: 'border-l-phase-1',
     borderLight: 'border-phase-1-light/20',
-    headerBg: 'from-phase-1-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#B8935C_16%,white)]',
     text: 'text-phase-1-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-phase-1-pale',
-    cardTo: 'to-phase-1-pale/50',
     cardBorder: 'border-phase-1-light/30',
     groupHoverText: 'group-hover:text-phase-1-dark',
     labelText: 'text-phase-1-dark',
@@ -276,11 +266,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2]: {
     borderLeft: 'border-l-phase-2',
     borderLight: 'border-phase-2-light/20',
-    headerBg: 'from-phase-2-pale/50',
+    tint: 'bg-[color-mix(in_srgb,#52489c_16%,white)]',
     text: 'text-phase-2-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-phase-2-pale',
-    cardTo: 'to-phase-2-pale/50',
     cardBorder: 'border-phase-2-light/30',
     groupHoverText: 'group-hover:text-phase-2-dark',
     labelText: 'text-phase-2-dark',

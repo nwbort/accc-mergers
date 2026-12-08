@@ -96,7 +96,7 @@ Phase 2 variants of the two clearance cards, `PHASE_2_CARDS`),
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
 `og_card` for the Pages Function, prerenderer and SPA to read. The same module
 draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,
-/analysis, and /nick-twort with its portrait from
+/stats, and /nick-twort with its portrait from
 `scripts/generate/og_assets/`, named in `STATIC_PAGE_META`). /merged is the
 one page card that is not a status card: it is a look rather than a page, so
 `scripts/generate/merged_og.py` draws it in the deck's own Material shapes —
@@ -208,7 +208,7 @@ frontend/src/
 │   ├── PartyDetail.jsx   # /parties/:id and /parties/:id/:slug
 │   ├── Commentary.jsx    # /commentary
 │   ├── Digest.jsx        # /digest
-│   ├── Analysis.jsx      # /analysis
+│   ├── Statistics.jsx    # /stats ("Stats" in the navbar; /analysis 301s here)
 │   ├── CurrentStatus.jsx # /current-status (recent decision times vs the all-time
 │                         #   baseline). Deliberately bare: the two medians, each
 │                         #   coloured by whether it is running slower or faster than
@@ -341,8 +341,9 @@ frontend/src/
 │                         #     the name and one meta line (id, dates, business
 │                         #     day). Two to a row from `lg`. StatusBadge and
 │                         #     StatusGlyph resolve the outcome through the same
-│                         #     utils/statusDisplay.js. The compact industry rows
-│                         #     and commentary keep the edge rail
+│                         #     utils/statusDisplay.js. /commentary wears the
+│                         #     same card, with its notes on a white panel inside.
+│                         #     The compact industry rows keep the edge rail
 │                         #     (constants/outcomeRail.js).
 │                         #   - Tracking/notifications: TrackButton, NotificationPanel,
 │                         #     BellIcon
@@ -387,7 +388,9 @@ frontend/src/
 │                         #   promo.js (the dashboard's promo banners, in priority order),
 │                         #   recentEventTypes.js (label/icon/colour per recent-events.json
 │                         #   type, and whether the dashboard's Recent events timeline shows it;
-│                         #   key order is significance within a day)
+│                         #   key order is significance within a day),
+│                         #   eventAccents.js (each colour family's tile, label and hover on
+│                         #   both dashboard timelines: a row lights up in its event's colour)
 ├── context/              # TrackingContext.jsx — global merger + industry follow state via localStorage
 │                         #   (industry follows flag only new filings/determinations). What a follow
 │                         #   surfaces and each event's key are utils/trackedEvents.js, shared with
@@ -783,7 +786,7 @@ npm run tail         # stream live logs
 
 - **React**: Function components with hooks. PascalCase for components, camelCase for functions/utilities.
 - **State**: React Context (TrackingContext) for global tracking. localStorage for persistence. URL search params for filter state. Module-level in-memory cache (dataCache.js) to prevent refetch flicker.
-- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. Elevation is tonal: cards are white (`CARD` in `utils/classNames.js`, 24px corners, no border or shadow) on the `surface-container-low` page; menus and dialogs are surface containers at `shadow-elevated`. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
+- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. Elevation is tonal: cards are white (`CARD` in `utils/classNames.js`, 24px corners, no border or shadow) on the `surface-container-low` page; menus and dialogs are surface containers at `shadow-elevated`. A figure inside a card (a median, a count) sits on a tonal `STAT_TILE`, not between hairline dividers; a card's title is `CARD_TITLE` with no rule beneath it. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
 - **Material 3 on `/merged`**: the Australia Merged deck predates the site-wide
   theme and still uses its `m3-*` names (colours, shape scale, the two easings).
   They are aliases of the same generated scheme in `tailwind.config.js`; new

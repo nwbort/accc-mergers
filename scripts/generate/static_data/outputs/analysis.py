@@ -1053,7 +1053,7 @@ def referrals_by_quarter(notification_mergers: list) -> list[dict]:
 class _DurationHistogram:
     """Counts of completed reviews by (business days, calendar days) pair.
 
-    The page these feed (the two ECDF curves on /analysis) only ever asks "how
+    The page these feed (the two ECDF curves on /stats) only ever asks "how
     many reviews took exactly N days", never which matter took them — the
     records carry no id and are read as an unordered bag. So publishing one
     JSON object per review was pure repetition: ~600 of them, two thirds of

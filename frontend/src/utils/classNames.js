@@ -41,3 +41,11 @@ export const BUTTON_TONAL = "press-morph inline-flex items-center justify-center
  */
 export const CALLOUT_CARD = "flex items-center gap-4 rounded-2xl px-6 py-4 mb-6 bg-[color-mix(in_srgb,#fbbf24_22%,white)]";
 export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`;
+
+/**
+ * A figure inside a card (a median, a count): a tonal tile on the white card,
+ * told apart from its neighbours by tone and a gap rather than by the hairline
+ * dividers the pages used before the Material 3 redesign. Bring your own
+ * padding.
+ */
+export const STAT_TILE = "rounded-xl bg-surface-container-low";

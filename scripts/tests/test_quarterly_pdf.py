@@ -96,7 +96,7 @@ def test_report_links_each_matter_and_its_own_page(tmp_path):
 def test_report_links_back_into_the_site(tmp_path):
     quarterly_pdf.generate(_payload(), tmp_path)
     raw = (tmp_path / 'mergers-fyi-quarterly-merger-report-2026Q3.pdf').read_bytes()
-    for path in (b'/analysis', b'/current-status', b'/industries/K/', b'/phase-2', b'/mergers'):
+    for path in (b'/stats', b'/current-status', b'/industries/K/', b'/phase-2', b'/mergers'):
         assert b'https://mergers.fyi' + path in raw, path
 
 
@@ -146,7 +146,7 @@ def test_footer_links_the_site_and_there_are_no_notes(tmp_path):
     quarterly_pdf.generate(_payload(), tmp_path)
     raw = (tmp_path / 'mergers-fyi-quarterly-merger-report-2026Q3.pdf').read_bytes()
     assert b'/URI (https://mergers.fyi)' in raw
-    # The notes' pointer links (e.g. to mergers.fyi/analysis as a sentence) are gone.
+    # The notes' pointer links (e.g. to mergers.fyi/stats as a sentence) are gone.
     assert b'The interactive version' not in raw
 
 

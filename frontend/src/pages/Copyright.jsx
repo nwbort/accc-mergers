@@ -20,7 +20,7 @@ function ExternalLink({ href, children }) {
 
 function Credit({ children }) {
   return (
-    <p className="font-mono text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-md px-4 py-3 mt-3">
+    <p className="font-mono text-sm text-gray-800 bg-surface-container-low rounded-lg px-4 py-3 mt-3">
       {children}
     </p>
   );

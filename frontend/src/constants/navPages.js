@@ -25,7 +25,7 @@ export const NAV_PAGES = [
   // navbar to make room for Current status without a seventh link.
   { label: 'Industries', path: '/industries', shortcut: 'i', inNavbar: false, inPalette: true, paletteOrder: 4 },
   { label: 'Parties', path: '/parties', shortcut: 'p', inNavbar: false, inPalette: true, paletteOrder: 5 },
-  { label: 'Analysis', path: '/analysis', shortcut: 'a', inNavbar: true, navOrder: 5, inPalette: true, paletteOrder: 6 },
+  { label: 'Statistics', navbarLabel: 'Stats', path: '/stats', shortcut: 'a', inNavbar: true, navOrder: 5, inPalette: true, paletteOrder: 6 },
   { label: 'Commentary', path: '/commentary', shortcut: 'c', inNavbar: false, inPalette: true, paletteOrder: 7 },
   {
     label: 'Digest',

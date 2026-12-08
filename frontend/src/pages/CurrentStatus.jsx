@@ -8,7 +8,7 @@ import DurationEcdfChart from '../components/DurationEcdfChart';
 import OutcomeSummaryCards from '../components/OutcomeSummaryCards';
 import { useFetchData } from '../hooks/useFetchData';
 import { formatMedian } from '../utils/formatMedian';
-import { CARD, SECTION_HEADING } from '../utils/classNames';
+import { CARD, CARD_TITLE, SECTION_HEADING, STAT_TILE } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { computeEcdfFromCounts } from '../utils/durationEcdf';
 import { CHART_PALETTE as COLORS } from '../constants/chartColors';
@@ -49,7 +49,7 @@ function Headline({ label, value, delta, footnote }) {
   const tone = !delta ? 'text-gray-900' : delta > 0 ? 'text-declined-dark' : 'text-cleared-dark';
 
   return (
-    <div className="p-6">
+    <div className={`${STAT_TILE} p-5`}>
       <p className={SECTION_HEADING}>{label}</p>
       {value === null ? (
         <p className="text-sm text-gray-500 mt-3">Nothing decided in this window.</p>
@@ -77,7 +77,7 @@ function Headline({ label, value, delta, footnote }) {
 /**
  * One window's duration curve, in the same card frame as the trend chart.
  *
- * The /analysis page draws this curve over every matter ever decided; here it
+ * The /stats page draws this curve over every matter ever decided; here it
  * is cut to the matters decided in the selected window, which is what makes it
  * worth showing twice. The median headline above says where the middle of that
  * window landed; this says how the rest of it was spread — whether the tail
@@ -93,8 +93,8 @@ function EcdfCard({ title, stats, deadline, color, seriesLabel, caption, countHe
   return (
     <section className="mb-6">
       <div className={`${CARD} overflow-hidden`}>
-        <div className="px-6 py-5 border-b border-gray-100">
-          <h2 id={`${id}-title`} className="text-base font-semibold text-gray-900">
+        <div className="px-6 pt-6">
+          <h2 id={`${id}-title`} className={CARD_TITLE}>
             {title}
           </h2>
         </div>
@@ -179,7 +179,7 @@ function CurrentStatus() {
         </header>
 
         <div className={`${CARD} overflow-hidden mb-6`}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3">
             <Headline
               label="Waiver"
               value={entry.waivers.median}
@@ -194,7 +194,7 @@ function CurrentStatus() {
             />
           </div>
           {pre && pre.median !== null && (
-            <p className="border-t border-gray-100 bg-gray-50/60 px-6 py-4 text-sm text-gray-700">
+            <p className="px-6 pt-2 pb-5 text-sm text-gray-700">
               Average <strong>{formatMedian(pre.median)} business days</strong> in pre-notification
             </p>
           )}
@@ -246,8 +246,8 @@ function CurrentStatus() {
 
         <section>
           <div className={`${CARD} overflow-hidden`}>
-            <div className="px-6 py-5 border-b border-gray-100">
-              <h2 id="chart-turnaround-trend-title" className="text-base font-semibold text-gray-900">
+            <div className="px-6 pt-6">
+              <h2 id="chart-turnaround-trend-title" className={CARD_TITLE}>
                 ACCC decision times &ndash; phase 1 and waivers &ndash; last 13 months
               </h2>
             </div>

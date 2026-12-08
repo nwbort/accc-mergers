@@ -70,7 +70,7 @@ const PartyDetail = page(() => import('./pages/PartyDetail'));
 const Commentary = page(() => import('./pages/Commentary'));
 const Digest = page(() => import('./pages/Digest'));
 const NickTwort = page(() => import('./pages/NickTwort'));
-const Analysis = page(() => import('./pages/Analysis'));
+const Statistics = page(() => import('./pages/Statistics'));
 const Phase2 = page(() => import('./pages/Phase2'));
 const RefiledNotifications = page(() => import('./pages/RefiledNotifications'));
 const CurrentStatus = page(() => import('./pages/CurrentStatus'));
@@ -115,7 +115,7 @@ export const ROUTES = [
   { path: '/parties/:id/:slug', page: PartyDetail, data: party },
   { path: '/commentary', page: Commentary, data: () => [commentaryFetch()] },
   { path: '/digest', page: Digest, data: () => [digestFetch()] },
-  { path: '/analysis', page: Analysis, data: () => [analysisFetch()] },
+  { path: '/stats', page: Statistics, data: () => [analysisFetch()] },
   { path: '/phase-2', page: Phase2, data: () => [phase2Fetch()] },
   { path: '/refiled-notifications', page: RefiledNotifications, data: () => [refiledNotificationsFetch()] },
   { path: '/current-status', page: CurrentStatus, data: () => [analysisFetch()] },

@@ -69,7 +69,7 @@ describe('Digest', () => {
     expect(section).not.toBeNull();
     expect(section).toHaveTextContent('Mergers moved to the public benefit phase');
     expect(section).toHaveTextContent('Insurance Australia Group – RAC Insurance');
-    expect(section).toHaveTextContent('13/10/2026');
+    expect(section).toHaveTextContent('13 Oct 2026');
     expect(section).toHaveTextContent('Not approved');
   });
 

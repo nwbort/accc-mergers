@@ -242,7 +242,7 @@ def _volume(filed_this_year: list, notifications: list, waivers: list, all_matte
     )
 
     # Waivers reach the register only once decided, so the last month or two
-    # read low. The /analysis monthly-volume chart tops them up with a nowcast
+    # read low. The /stats monthly-volume chart tops them up with a nowcast
     # of the waivers already filed but still undecided; this is the same
     # figure, stacked on the same bars, so the deck's shape of the year does
     # not show a collapse in November that is only the ACCC's in-tray.
@@ -874,7 +874,7 @@ SCORE_LINES_BY_SCORE = {
         "either ([except us](/digest))."),
     1: ("You got {score} of {total} right. Study up for next year - "
         "[the register is right here](/mergers)."),
-    2: ("You got {score} of {total} right. Check out [our analysis](/analysis) "
+    2: ("You got {score} of {total} right. Check out [our statistics](/stats) "
         "to help for next year."),
     3: ("You got {score} of {total} right. Seriously impressive! But we've "
         "always got [room for improvement](/quarterly)."),
