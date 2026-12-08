@@ -35,10 +35,9 @@ export const BUTTON_TONAL = "press-morph inline-flex items-center justify-center
  * A card on the merger detail page that points somewhere else: the matter a
  * notification is paired with, an appeal's application, a Federal Court file.
  * A tonal amber surface (the waiver/referral amber at 22% over white), no
- * border or shadow, led by a round icon in the solid amber. The whole card is
+ * border or shadow, led by a SectionIcon in the solid amber. The whole card is
  * the link, so it lifts to level 2 on hover. gray-600 secondary text keeps
  * well over 4.5:1 on the tint. Full class strings so Tailwind keeps them.
  */
 export const CALLOUT_CARD = "flex items-center gap-4 rounded-2xl p-4 mb-6 bg-[color-mix(in_srgb,#fbbf24_22%,white)]";
 export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`;
-export const CALLOUT_ICON = "flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-amber-400 text-amber-950";

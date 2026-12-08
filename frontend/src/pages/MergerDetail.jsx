@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef, useId } from 'react';
 import { flushSync } from 'react-dom';
 import { useParams, useNavigate, useLocation, Link } from 'react-router';
-import { FaChevronDown, FaChevronLeft, FaChevronRight, FaLink, FaComment, FaGavel, FaRegFileAlt } from 'react-icons/fa';
+import { FaChevronDown, FaChevronLeft, FaChevronRight, FaGavel } from 'react-icons/fa';
+import { MdChatBubble, MdDescription, MdLink } from 'react-icons/md';
+import SectionIcon from '../components/SectionIcon';
 import ReactMarkdown from 'react-markdown';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorCard from '../components/ErrorCard';
@@ -27,7 +29,7 @@ import { useFetchData } from '../hooks/useFetchData';
 import { formatDateMedium, formatDateLong } from '../utils/dates';
 import { sortEventsNewestFirst } from '../utils/eventOrder';
 import { eventAnchorId, ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor';
-import { PROSE_MARKDOWN, CARD, CARD_TITLE, SECTION_HEADING, CALLOUT_CARD_LINK, CALLOUT_ICON } from '../utils/classNames';
+import { PROSE_MARKDOWN, CARD, CARD_TITLE, SECTION_HEADING, CALLOUT_CARD_LINK } from '../utils/classNames';
 import { slugify, mergerPath, industryPath, partyPath } from '../utils/slug';
 import { mergerMeta } from '../utils/pageMeta';
 import { getDecidedOutcome, getHeaderStatus, getPhaseStatus, getDeterminationDocUrl, determinationForEvent } from '../utils/mergerOutcome';
@@ -598,9 +600,7 @@ function MergerDetail() {
             to={mergerPath(merger.related_merger.merger_id, merger.related_merger.merger_name)}
             className={`${CALLOUT_CARD_LINK} group`}
           >
-            <div className={CALLOUT_ICON}>
-              <FaLink className="h-4 w-4" aria-hidden="true" />
-            </div>
+            <SectionIcon shape="square" icon={MdLink} tone="amber" turn />
             {/* As the app's related-merger card: the pair's own wording, then
                 the other matter's name and number. */}
             <div className="flex-1 min-w-0">
@@ -632,9 +632,8 @@ function MergerDetail() {
               className={`${CALLOUT_CARD_LINK} group`}
               aria-label={`View the appeal document${appeal.appellant ? ` filed by ${appeal.appellant}` : ''}${appeal.tribunal_number ? ` (${appeal.tribunal_number})` : ''}`}
             >
-              <div className={CALLOUT_ICON}>
-                <FaGavel className="h-4 w-4" aria-hidden="true" />
-              </div>
+              {/* The digest's appeal pentagon, with the gavel AppealBadge wears. */}
+              <SectionIcon shape="pentagon" icon={FaGavel} tone="amber" turn />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-gray-900">
                   {appeal.appellant ? `Decision appealed by ${appeal.appellant}` : (APPEAL_TYPE_LABELS[appeal.appeal_type] || DEFAULT_APPEAL_LABEL)}
@@ -683,9 +682,7 @@ function MergerDetail() {
               .map((comment, commentIdx) => (
               <div key={commentIdx} className="p-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
-                    <FaComment className="h-4 w-4" aria-hidden="true" />
-                  </div>
+                  <SectionIcon shape="cookie9" icon={MdChatBubble} tone="deep" />
                   <div className="flex-1 min-w-0">
                     {commentIdx === 0 && (
                       <h2 className={`${CARD_TITLE} mb-3 pt-2`}>
@@ -855,7 +852,7 @@ function MergerDetail() {
                                 className="press-morph inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 aria-label={`View document: ${event.display_title || event.title}`}
                               >
-                                <FaRegFileAlt className="h-3 w-3" aria-hidden="true" />
+                                <MdDescription className="h-3.5 w-3.5" aria-hidden="true" />
                                 View document
                               </a>
                             </div>

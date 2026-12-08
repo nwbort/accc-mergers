@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { FaChevronDown } from 'react-icons/fa';
 import { CARD, CARD_TITLE } from '../utils/classNames';
 
-function CollapsibleCard({ icon, iconBgClass = 'bg-gray-100', title, subtitle, onExpand, children }) {
+function CollapsibleCard({ icon, title, subtitle, onExpand, children }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const panelId = useId();
 
@@ -17,14 +17,13 @@ function CollapsibleCard({ icon, iconBgClass = 'bg-gray-100', title, subtitle, o
       <button
         type="button"
         onClick={handleToggle}
-        className="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-primary/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+        className="group w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-primary/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         aria-expanded={isExpanded}
         aria-controls={panelId}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${iconBgClass}`}>
-            {icon}
-          </div>
+          {/* A SectionIcon, its shape turning as the header is hovered. */}
+          {icon}
           <div className="min-w-0">
             <h2 className={CARD_TITLE}>
               {title}

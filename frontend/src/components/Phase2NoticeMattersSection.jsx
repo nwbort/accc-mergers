@@ -1,11 +1,10 @@
-import { FaSearch } from 'react-icons/fa';
+import { MdManageSearch } from 'react-icons/md';
+import SectionIcon from './SectionIcon';
 import CollapsibleCard from './CollapsibleCard';
 import ExternalLinkIcon from './ExternalLinkIcon';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 
-const MattersIcon = () => (
-  <FaSearch className="h-5 w-5 text-amber-700" aria-hidden="true" />
-);
+const MattersIcon = () => <SectionIcon shape="pentagon" icon={MdManageSearch} tone="secondary" turn />;
 
 // Find the event carrying the parsed "Matters the ACCC intends to
 // investigate in Phase 2" boxes from the Phase 2 Notice PDF. A matter can
@@ -57,7 +56,6 @@ function Phase2NoticeMattersSection({ merger }) {
   return (
     <CollapsibleCard
       icon={<MattersIcon />}
-      iconBgClass="bg-amber-100"
       title="Matters the ACCC Intends to Investigate"
       subtitle="Click to view the areas the ACCC flagged for further investigation in Phase 2"
     >
