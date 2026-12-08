@@ -1,6 +1,6 @@
 {
   "total_mergers": 356,
-  "total_waivers": 597,
+  "total_waivers": 598,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 569,
+    "Approved": 570,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.056951423785595,
-    "median_days": 21,
-    "average_business_days": 14.490787269681743,
-    "median_business_days": 15
+    "average_days": 21.066889632107024,
+    "median_days": 21.0,
+    "average_business_days": 14.498327759197325,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 264
+      "count": 265
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -65,7 +65,7 @@
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 97
+      "count": 98
     },
     {
       "name": "Non-Residential Property Operators",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-05068",
+      "merger_name": "Redwood Services Group - Pinpoint Australia",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T17:14:54+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-10044",
       "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-03T12:00:00Z",
       "page_modified_datetime": "2026-12-03T17:58:53+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-55053",
-      "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
-      "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T17:25:50+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
