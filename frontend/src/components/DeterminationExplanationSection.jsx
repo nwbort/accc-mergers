@@ -1,10 +1,9 @@
-import { FaFileAlt } from 'react-icons/fa';
+import { MdDescription } from 'react-icons/md';
+import SectionIcon from './SectionIcon';
 import CollapsibleCard from './CollapsibleCard';
 import ExternalLinkIcon from './ExternalLinkIcon';
 
-const ExplanationIcon = () => (
-  <FaFileAlt className="h-5 w-5 text-emerald-700" aria-hidden="true" />
-);
+const ExplanationIcon = () => <SectionIcon shape="cookie9" icon={MdDescription} tone="primary" turn />;
 
 // Clean up PDF-extracted text by distinguishing layout line-breaks from real ones.
 // Heuristics (in order of priority):
@@ -240,7 +239,6 @@ function DeterminationExplanationSection({ merger }) {
   return (
     <CollapsibleCard
       icon={<ExplanationIcon />}
-      iconBgClass="bg-emerald-100"
       title={title}
       subtitle={subtitle}
     >

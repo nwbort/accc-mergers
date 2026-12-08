@@ -12,7 +12,8 @@
  *     result is what the reader came for, and the colour is the page's loudest
  *     statement.
  *   - **Live** matters take a pale tint of their status colour with dark text
- *     (ON_LIGHT), close to the white the header used to be. A matter that has
+ *     (ON_LIGHT): a pale container of its status colour (the brand's mint while
+ *     under assessment). A matter that has
  *     not finished has nothing to announce yet; shouting a provisional status
  *     in the same voice as a determination would tell the reader the wrong
  *     thing, and nine pages in ten are live.
@@ -24,12 +25,12 @@
  * its own somewhere else on the page.
  *
  * The deep fills are the ones the dashboard card grids use for the same
- * outcomes (constants/cardStyles.js) and the pale ones are StatusBadge's tints
- * (constants/mergerStatus.js), so a result reads as the same colour everywhere
- * on the site. They are kept separate from both because those tables serve
- * smaller surfaces, and because the header needs three things they don't: an
- * accent colour for the card's leading-edge indicator, a link treatment, and a focus-ring
- * treatment for the controls that sit on the fill.
+ * outcomes (constants/cardStyles.js) and the pale ones mostly the merger list
+ * cards' tints (constants/outcomeCard.js), so a matter reads as the same colour
+ * on its card and on its page. They are kept separate from both because the
+ * header needs things they don't: a link treatment, a focus-ring treatment
+ * and a `tone` for the Track and Share pills that sit on the fill
+ * (constants/headerButton.js).
  *
  * The contrast rules from cardStyles carry over — every layer has to clear
  * 4.5:1 against the block it sits on (WCAG 1.4.3). On the deep fills that means
@@ -39,13 +40,12 @@
  * rather than the site-wide primary green, which would sit under the 3:1 a
  * focus indicator needs (WCAG 1.4.11). On the pale fills the binding constraint
  * is the other way up: `sub` is gray-600, not the gray-500 it would be on
- * white, which lands at 4.47:1 on the under-assessment tint.
+ * white, which stays over 5.9:1 on the deepest tint (see outcomeCard.js) and
+ * 6.2:1 on the primary container.
  *
- * `accent` is a plain hex because it is fed to the `--card-accent` custom
- * property that repaints `.card-accent`'s leading-edge indicator (see index.css); the values
- * are the Tailwind shades named alongside them. A pale fill keeps the saturated
- * shade here, so the card is still marked with its status colour in a form you
- * can actually see in a 4px indicator.
+ * `accent` is the status colour as a plain hex, the Tailwind shade named
+ * alongside it: the deep fill's own colour, which the appeal fade below starts
+ * from, since a gradient can't be built from a class.
  */
 
 import { MERGER_STATUS } from './mergerStatus';
@@ -57,6 +57,7 @@ import { MERGER_STATUS } from './mergerStatus';
 // on the fill and the appeal fade below both need to know.
 const ON_DARK = {
   text: 'text-white',
+  tone: 'dark',
   heading: '',
   link: 'text-white underline decoration-white/60 underline-offset-2 hover:decoration-white',
   focus: 'focus-visible:ring-white focus-visible:ring-offset-0',
@@ -65,6 +66,7 @@ const ON_DARK = {
 
 const ON_LIGHT = {
   text: 'text-gray-900',
+  tone: 'tint',
   sub: 'text-gray-600',
   link: 'text-primary hover:text-primary-dark',
   // The site-wide focus ring is already right on a pale fill.
@@ -110,19 +112,22 @@ export const OUTCOME_HEADER_STYLES = {
   // statuses: the matter is still running and the header should say so in the
   // same voice.
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
-    bg: 'bg-amber-50',
+    bg: 'bg-[color-mix(in_srgb,#fbbf24_35%,white)]',
     heading: 'text-amber-800',
     accent: '#b45309', // amber-700
     ...ON_LIGHT,
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
-    bg: 'bg-primary/5',
-    heading: 'text-primary',
+    // The scheme's primary container rather than the list card's grey-green
+    // tint: the brand's own mint, so a running matter's page reads as alive
+    // rather than as a grey slab. Every layer on it is over 6:1.
+    bg: 'bg-primary-container',
+    heading: 'text-on-primary-container',
     accent: '#335145', // primary
     ...ON_LIGHT,
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
-    bg: 'bg-orange-50',
+    bg: 'bg-[color-mix(in_srgb,#c2410c_18%,white)]',
     heading: 'text-orange-800',
     accent: '#c2410c', // orange-700
     ...ON_LIGHT,
@@ -202,13 +207,4 @@ export function getAppealFadeStyle(style) {
     backgroundColor: style.accent,
     backgroundImage: appealFadeImage(style),
   };
-}
-
-/**
- * The matching value for `--card-accent`, so the card's leading-edge indicator runs the
- * same fade instead of sitting as a solid bar above a graded block.
- */
-export function getAppealFadeAccent(style) {
-  if (!style?.onDark) return null;
-  return appealFadeImage(style);
 }

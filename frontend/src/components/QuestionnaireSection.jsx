@@ -1,13 +1,13 @@
 import { useState, useCallback } from 'react';
-import { FaQuestionCircle, FaSpinner } from 'react-icons/fa';
+import { FaSpinner } from 'react-icons/fa';
+import { MdQuiz } from 'react-icons/md';
+import SectionIcon from './SectionIcon';
 import { formatDate, getDaysRemaining, isDatePast } from '../utils/dates';
 import CollapsibleCard from './CollapsibleCard';
 import ExternalLinkIcon from './ExternalLinkIcon';
 import { API_ENDPOINTS } from '../config';
 
-const QuestionnaireIcon = () => (
-  <FaQuestionCircle className="h-5 w-5 text-amber-700" aria-hidden="true" />
-);
+const QuestionnaireIcon = () => <SectionIcon shape="clover4" icon={MdQuiz} tone="tertiary" turn />;
 
 function QuestionnaireSection({ mergerId, events }) {
   const [questionnaire, setQuestionnaire] = useState(null);
@@ -94,7 +94,6 @@ function QuestionnaireSection({ mergerId, events }) {
   return (
     <CollapsibleCard
       icon={<QuestionnaireIcon />}
-      iconBgClass="bg-amber-100"
       title="ACCC Questionnaire"
       subtitle="Click to view the questions asked by the ACCC"
       onExpand={fetchQuestionnaire}

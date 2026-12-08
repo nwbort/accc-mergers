@@ -10,8 +10,9 @@ function TrackButton({
   inactiveAriaLabel,
   title,
   onDark = false,
+  tone,
 }) {
-  const variant = onDark ? HEADER_BUTTON_VARIANTS.dark : HEADER_BUTTON_VARIANTS.light;
+  const variant = HEADER_BUTTON_VARIANTS[tone ?? (onDark ? 'dark' : 'light')];
 
   return (
     <button

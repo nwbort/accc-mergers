@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { MdAutoAwesome } from 'react-icons/md';
+import SectionIcon from './SectionIcon';
 import { FaRegQuestionCircle } from 'react-icons/fa';
 import { formatDateLong } from '../utils/dates';
 import {
@@ -168,10 +170,8 @@ function PreNotificationEstimate({ merger }) {
   };
 
   return (
-    <div className="flex items-center gap-3 bg-gray-50/80 rounded-2xl border border-gray-200/60 shadow-card p-4 mb-6">
-      <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center">
-        <span className="text-lg leading-none" aria-hidden="true">✨</span>
-      </div>
+    <div className="flex items-center gap-4 bg-white rounded-2xl px-6 py-4 mb-6">
+      <SectionIcon shape="softBurst" icon={MdAutoAwesome} tone="tertiary" />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900">
           Our market intelligence suggests that {claim.lead}
