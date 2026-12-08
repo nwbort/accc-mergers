@@ -1,6 +1,6 @@
 {
   "total_mergers": 356,
-  "total_waivers": 599,
+  "total_waivers": 600,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 571,
+    "Approved": 572,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.075125208681136,
-    "median_days": 21,
-    "average_business_days": 14.504173622704508,
-    "median_business_days": 15
+    "average_days": 21.083333333333332,
+    "median_days": 21.0,
+    "average_business_days": 14.51,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -61,7 +61,7 @@
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 123
+      "count": 124
     },
     {
       "name": "Computer System Design and Related Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-05069",
+      "merger_name": "Count \u2013 Apiary Financial",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T18:21:05+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-90046",
       "merger_name": "Count - Skybridge Financial Group",
       "determination": "Approved",
@@ -334,17 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-03T12:00:00Z",
       "page_modified_datetime": "2026-12-03T18:12:17+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-25068",
-      "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
-      "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T18:00:56+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
