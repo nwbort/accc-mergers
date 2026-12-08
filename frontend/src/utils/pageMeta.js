@@ -912,12 +912,12 @@ export const STATIC_PAGE_META = {
     description:
       'Explore the companies and investors behind Australian merger activity. See which acquirers and targets appear most often in ACCC merger reviews, and search for any party.',
   },
-  '/analysis': {
-    title: 'Analysis',
+  '/stats': {
+    title: 'Statistics',
     description:
       'Data-driven analysis of ACCC merger reviews: Phase 1 and Phase 2 durations, waiver processing times, clearance rates, and year-on-year determination trends.',
-    image: `${SITE_URL}/og/analysis.png`,
-    imageAlt: 'Analysis: how the ACCC reviews mergers, in numbers',
+    image: `${SITE_URL}/og/statistics.png`,
+    imageAlt: 'Statistics: how the ACCC reviews mergers, in numbers',
   },
   '/phase-2': {
     title: 'Phase 2 tracker',

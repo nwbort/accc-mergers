@@ -354,7 +354,7 @@ describe('STATIC_PAGE_META', () => {
   it('points every page card at a committed file under public/og/', () => {
     // Drawn by scripts/generate/og_cards.py (PAGE_CARDS); a renamed or
     // undrawn card would unfurl as a broken image.
-    for (const path of ['/digest', '/current-status', '/phase-2', '/analysis', '/nick-twort']) {
+    for (const path of ['/digest', '/current-status', '/phase-2', '/stats', '/nick-twort']) {
       expect(STATIC_PAGE_META[path].image, `${path} image`).toBeTruthy();
       expect(STATIC_PAGE_META[path].imageAlt, `${path} imageAlt`).toBeTruthy();
     }
@@ -393,7 +393,7 @@ describe('STATIC_PAGE_META', () => {
       '/mergers': 'Mergers.jsx',
       '/industries': 'Industries.jsx',
       '/parties': 'Parties.jsx',
-      '/analysis': 'Analysis.jsx',
+      '/stats': 'Statistics.jsx',
       '/phase-2': 'Phase2.jsx',
       '/refiled-notifications': 'RefiledNotifications.jsx',
       '/current-status': 'CurrentStatus.jsx',
@@ -814,9 +814,9 @@ describe('hub page bodies', () => {
   it("puts the page's own navbar copy in its static bar", () => {
     const top = (body) => body.slice(0, body.indexOf('<main'));
     expect(top(staticBody({ title: 'T', description: 'D' }))).toContain('australian merger tracker');
-    setStaticNavbars({ '': '<nav>plain</nav>', '/analysis': '<nav>analysis</nav>', '/': '<nav>home</nav>' });
+    setStaticNavbars({ '': '<nav>plain</nav>', '/stats': '<nav>stats</nav>', '/': '<nav>home</nav>' });
     try {
-      expect(top(staticBody({ title: 'T', description: 'D', path: '/analysis' }))).toContain('<nav>analysis</nav>');
+      expect(top(staticBody({ title: 'T', description: 'D', path: '/stats' }))).toContain('<nav>stats</nav>');
       expect(top(staticBody({ title: 'T', description: 'D', path: '/faq' }))).toContain('<nav>plain</nav>');
       expect(top(componentBody('page', '/privacy'))).toContain('<nav>plain</nav>');
       expect(top(homeBody({ description: 'D' }, '<div>top</div>'))).toContain('<nav>home</nav>');

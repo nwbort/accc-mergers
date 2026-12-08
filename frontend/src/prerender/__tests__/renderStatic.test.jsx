@@ -101,7 +101,7 @@ describe('renderStaticRoute', () => {
     expect(navbars['/'].match(/aria-current="page"/g)).toHaveLength(3);
     expect(navbars['/'].match(/<a [^>]*aria-current="page"[^>]*>/)[0]).toContain('href="/"');
     // Analysis has no bottom-bar slot: only its full-layout pill.
-    expect(navbars['/analysis'].match(/aria-current="page"/g)).toHaveLength(1);
+    expect(navbars['/stats'].match(/aria-current="page"/g)).toHaveLength(1);
   });
 
   it('renders the footer with a plain link to the author page', () => {
@@ -138,6 +138,6 @@ describe('renderStaticRoute', () => {
   });
 
   it('returns null for a route it does not render', () => {
-    expect(renderStaticRoute('/analysis')).toBeNull();
+    expect(renderStaticRoute('/stats')).toBeNull();
   });
 });

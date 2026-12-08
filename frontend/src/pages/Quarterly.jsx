@@ -172,7 +172,7 @@ function VolumeChart({ quarters, selected }) {
         <CardHeader
           id="chart-quarterly-volume-title"
           title="Volume by quarter"
-          to="/analysis"
+          to="/stats"
           subtitle="Waivers reach the ACCC's register only once decided, so they are counted when decided"
         />
         <div className="p-6">

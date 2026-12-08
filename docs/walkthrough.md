@@ -442,7 +442,7 @@ sed -n '56,80p' frontend/src/App.jsx
             <Route path="/parties/:id/:slug" element={<PartyDetail />} />
             <Route path="/commentary" element={<Commentary />} />
             <Route path="/digest" element={<Digest />} />
-            <Route path="/analysis" element={<Analysis />} />
+            <Route path="/stats" element={<Statistics />} />
             <Route path="/phase-2" element={<Phase2 />} />
             <Route path="/refiled-notifications" element={<RefiledNotifications />} />
             <Route path="/current-status" element={<CurrentStatus />} />

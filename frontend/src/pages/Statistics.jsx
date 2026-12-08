@@ -20,7 +20,7 @@ import { analysisFetch } from '../utils/pageData';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
-const PAGE_META = STATIC_PAGE_META['/analysis'];
+const PAGE_META = STATIC_PAGE_META['/stats'];
 
 const PENDING_WAIVERS_LABEL = 'Waivers under assessment (estimated)';
 // The caseload chart's estimate, named to match its counted "Open waivers".
@@ -127,7 +127,7 @@ function DurationSummaryCard({ title, stats }) {
   );
 }
 
-function Analysis() {
+function Statistics() {
   const [analysisKey, analysisUrl] = analysisFetch();
   const { data, loading, error } = useFetchData(analysisUrl, { cacheKey: analysisKey });
   const navigate = useNavigate();
@@ -544,20 +544,15 @@ function Analysis() {
       <SEO
         title={PAGE_META.title}
         description={PAGE_META.description}
-        url="/analysis"
+        url="/stats"
         image={PAGE_META.image}
         imageAlt={PAGE_META.imageAlt}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
-        <header className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
-              Analysis
-            </h1>
-            <p className="mt-1 text-sm text-gray-500 max-w-xl">
-              How long the ACCC takes, how much it has on, and who decides.
-            </p>
-          </div>
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
+            Statistics
+          </h1>
           <SegmentedToggle
             ariaLabel="Day count"
             options={[
@@ -839,4 +834,4 @@ function Analysis() {
   );
 }
 
-export default Analysis;
+export default Statistics;

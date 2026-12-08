@@ -13,6 +13,10 @@
 /about   /nick-twort  301
 /about/  /nick-twort  301
 
+# The statistics page was /analysis until it was renamed
+/analysis   /stats  301
+/analysis/  /stats  301
+
 # Short links to the social profiles
 /bluesky   https://bsky.app/profile/mergers.fyi                301
 /linkedin  https://www.linkedin.com/company/mergers-fyi       301

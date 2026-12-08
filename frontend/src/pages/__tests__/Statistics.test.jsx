@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
-import Analysis from '../Analysis';
+import Statistics from '../Statistics';
 import { dataCache } from '../../utils/dataCache';
 
 function ok(json) {
@@ -44,7 +44,7 @@ function renderAnalysis() {
   return render(
     <HelmetProvider>
       <MemoryRouter>
-        <Analysis />
+        <Statistics />
       </MemoryRouter>
     </HelmetProvider>
   );

@@ -96,7 +96,7 @@ Phase 2 variants of the two clearance cards, `PHASE_2_CARDS`),
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
 `og_card` for the Pages Function, prerenderer and SPA to read. The same module
 draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,
-/analysis, and /nick-twort with its portrait from
+/stats, and /nick-twort with its portrait from
 `scripts/generate/og_assets/`, named in `STATIC_PAGE_META`). /merged is the
 one page card that is not a status card: it is a look rather than a page, so
 `scripts/generate/merged_og.py` draws it in the deck's own Material shapes —
@@ -208,7 +208,7 @@ frontend/src/
 │   ├── PartyDetail.jsx   # /parties/:id and /parties/:id/:slug
 │   ├── Commentary.jsx    # /commentary
 │   ├── Digest.jsx        # /digest
-│   ├── Analysis.jsx      # /analysis
+│   ├── Statistics.jsx    # /stats ("Stats" in the navbar; /analysis 301s here)
 │   ├── CurrentStatus.jsx # /current-status (recent decision times vs the all-time
 │                         #   baseline). Deliberately bare: the two medians, each
 │                         #   coloured by whether it is running slower or faster than

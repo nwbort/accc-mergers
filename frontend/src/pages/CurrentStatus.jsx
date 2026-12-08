@@ -77,7 +77,7 @@ function Headline({ label, value, delta, footnote }) {
 /**
  * One window's duration curve, in the same card frame as the trend chart.
  *
- * The /analysis page draws this curve over every matter ever decided; here it
+ * The /stats page draws this curve over every matter ever decided; here it
  * is cut to the matters decided in the selected window, which is what makes it
  * worth showing twice. The median headline above says where the middle of that
  * window landed; this says how the rest of it was spread — whether the tail
