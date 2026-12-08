@@ -53,7 +53,7 @@ export default function NickTwort() {
               <FaEnvelope size={28} />
             </a>
           </div>
-          <p className="text-lg text-emerald-700 font-medium">Competition Economist – Australia &amp; New Zealand</p>
+          <p className="text-lg text-primary font-medium">Competition Economist – Australia &amp; New Zealand</p>
         </header>
 
         {/* Overview */}
@@ -82,7 +82,7 @@ export default function NickTwort() {
               href="https://econicpartners.com/people/nick-twort"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald-700 font-medium hover:underline"
+              className="text-primary font-medium underline underline-offset-2 decoration-primary/40 hover:decoration-primary"
             >
               Econic Partners
             </a>{' '}
@@ -158,7 +158,7 @@ export default function NickTwort() {
                 body: "Economic submissions and analysis for ACCC market studies and public inquiries, including digital platforms, retail fuel, and grocery sector inquiries."
               },
             ].map(({ heading, body }) => (
-              <div key={heading} className="bg-gray-50 rounded-xl p-5">
+              <div key={heading} className="bg-surface-container-low rounded-xl p-5">
                 <h3 className="font-semibold text-gray-800 mb-2">{heading}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">{body}</p>
               </div>
@@ -186,7 +186,7 @@ export default function NickTwort() {
             ].map((industry) => (
               <span
                 key={industry}
-                className="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium bg-primary/5 text-primary border border-primary/20 transition-colors hover:bg-primary/10 hover:border-primary/40"
+                className="inline-flex items-center min-h-8 py-1 px-3 rounded-lg text-sm font-medium text-gray-700 border border-outline-variant"
               >
                 {industry}
               </span>
@@ -222,10 +222,10 @@ export default function NickTwort() {
         </section>
 
         {/* About this site */}
-        <section className="bg-emerald-50 rounded-2xl border border-emerald-200 p-8">
+        <section className="bg-[color-mix(in_srgb,#aff0d5_50%,white)] rounded-2xl p-8">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">About this site</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            Nick is the creator of <a href="https://mergers.fyi" className="text-emerald-700 font-medium hover:underline">mergers.fyi</a>,
+            Nick is the creator of <a href="https://mergers.fyi" className="text-primary font-medium underline underline-offset-2 decoration-primary/40 hover:decoration-primary">mergers.fyi</a>,
             the Australian Merger Tracker – a public tool that tracks merger reviews by the ACCC in real time.
             The site provides searchable access to ACCC merger decisions, phase durations, industry breakdowns,
             and upcoming consultation deadlines.

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { mergerPath } from '../utils/slug';
-import { FaComment } from 'react-icons/fa';
+import { MdChatBubble } from 'react-icons/md';
 import ReactMarkdown from 'react-markdown';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
@@ -9,6 +9,7 @@ import WaiverBadge from '../components/WaiverBadge';
 import AppealBadge from '../components/AppealBadge';
 import JudicialReviewBadge from '../components/JudicialReviewBadge';
 import ExternalLinkIcon from '../components/ExternalLinkIcon';
+import SectionIcon from '../components/SectionIcon';
 import SEO from '../components/SEO';
 import { formatDate } from '../utils/dates';
 import { useFetchData } from '../hooks/useFetchData';
@@ -53,17 +54,21 @@ export function CommentaryList({ items }) {
   return (
     <>
       <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8${fadeIn}`}>
-        {/* The page leads straight into content, so the document's h1 is
-            visually hidden rather than dropped: it names the page for screen
-            readers and keeps the heading outline starting at level 1. */}
-        <h1 className="sr-only">Commentary</h1>
-
-        {/* Results count */}
-        <div className="mb-4">
-          <p className="text-sm text-gray-500">
-            {items.length} {items.length === 1 ? 'entry' : 'entries'}
-          </p>
-        </div>
+        <header className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
+              Commentary
+            </h1>
+            <p className="mt-1 text-sm text-gray-500 max-w-xl">
+              Notes on the matters worth a closer look: firsts under the new
+              regime, appeals, and what the ACCC's decisions say.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <div className="text-2xl font-bold tracking-tight text-gray-900 tabular-nums">{items.length}</div>
+            <div className="text-xs text-gray-500">{items.length === 1 ? 'entry' : 'entries'}</div>
+          </div>
+        </header>
 
         {/* Commentary List */}
         <div className="space-y-4">
@@ -87,7 +92,7 @@ export function CommentaryList({ items }) {
                   aria-hidden="true"
                 />
                 {/* Header */}
-                <div className="p-5 pl-6 border-b border-gray-50">
+                <div className="p-5 pl-6">
                   <div className="flex flex-wrap items-center gap-1.5 mb-2">
                     <StatusBadge
                       status={item.status}
@@ -101,7 +106,7 @@ export function CommentaryList({ items }) {
                   </div>
                   <Link
                     to={mergerPath(item.merger_id, item.merger_name)}
-                    className="block text-base font-semibold text-gray-900 hover:text-primary transition-colors truncate"
+                    className="block text-base font-semibold text-gray-900 hover:text-primary transition-colors"
                   >
                     {item.merger_name}
                   </Link>
@@ -129,16 +134,15 @@ export function CommentaryList({ items }) {
                   </p>
                 </div>
 
-                {/* Comments */}
+                {/* Comments: the site's own voice, in the same primary
+                    container the merger page's Commentary card wears */}
                 {item.comments && item.comments.length > 0 && (
-                  <div className="divide-y divide-blue-100/60">
+                  <div className="bg-[color-mix(in_srgb,#aff0d5_50%,white)] divide-y divide-primary/10">
                     {item.comments.map((comment, commentIdx) => (
-                      <div key={commentIdx} className="p-5 bg-gradient-to-r from-blue-50/80 to-indigo-50/30">
-                        <div className="flex items-start gap-3">
-                          <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
-                            <FaComment className="h-4 w-4 text-blue-600" aria-hidden="true" />
-                          </div>
-                          <div className="flex-1 min-w-0">
+                      <div key={commentIdx} className="p-5 pl-6">
+                        <div className="flex items-start gap-4">
+                          <SectionIcon shape="cookie9" icon={MdChatBubble} tone="deep" />
+                          <div className="flex-1 min-w-0 pt-1">
                             {comment.commentary && (
                               <div className={PROSE_MARKDOWN} role="article" aria-label={`Commentary on ${item.merger_name}`}>
                                 <ReactMarkdown>{comment.commentary}</ReactMarkdown>
@@ -149,7 +153,7 @@ export function CommentaryList({ items }) {
                                 {comment.tags.map((tag, tagIdx) => (
                                   <span
                                     key={`tag-${tag}-${tagIdx}`}
-                                    className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium leading-none bg-blue-100/80 text-blue-700"
+                                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold leading-none bg-white/80 text-on-primary-container"
                                   >
                                     {tag}
                                   </span>
@@ -158,12 +162,12 @@ export function CommentaryList({ items }) {
                             )}
                             <div className="flex items-center gap-3 mt-3">
                               {comment.date && (
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-gray-600">
                                   Updated {formatDate(comment.date)}
                                 </p>
                               )}
                               {comment.author && (
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-gray-600">
                                   by {comment.author}
                                 </p>
                               )}

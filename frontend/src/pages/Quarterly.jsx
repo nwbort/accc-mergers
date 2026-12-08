@@ -11,7 +11,7 @@ import { useFetchData } from '../hooks/useFetchData';
 import { formatDateLong, formatDateMedium } from '../utils/dates';
 import { formatMedian } from '../utils/formatMedian';
 import { industryPath, mergerPath } from '../utils/slug';
-import { CARD, SECTION_HEADING } from '../utils/classNames';
+import { CARD, CARD_TITLE, SECTION_HEADING, STAT_TILE } from '../utils/classNames';
 import { STATIC_PAGE_META, quarterlyMeta } from '../utils/pageMeta';
 import NotFound from './NotFound';
 import { CHART_PALETTE as COLORS } from '../constants/chartColors';
@@ -61,7 +61,7 @@ function Delta({ children, tone = 'neutral' }) {
 function VolumeTile({ label, value, previous, previousLabel, compare }) {
   const change = compare ? percentChange(value, previous) : null;
   return (
-    <div className="p-5">
+    <div className={`${STAT_TILE} p-4`}>
       <p className={SECTION_HEADING}>{label}</p>
       <p className="mt-1.5 text-3xl font-bold tracking-tight text-gray-900">{value}</p>
       {change !== null && (
@@ -76,7 +76,7 @@ function VolumeTile({ label, value, previous, previousLabel, compare }) {
 function TimingTile({ label, value, previous, previousLabel }) {
   const delta = value != null && previous != null ? Math.round((value - previous) * 10) / 10 : null;
   return (
-    <div className="p-5">
+    <div className={`${STAT_TILE} p-4`}>
       <p className={SECTION_HEADING}>{label}</p>
       <p className="mt-1.5 text-3xl font-bold tracking-tight text-gray-900">
         {value == null ? '–' : formatMedian(value)}
@@ -103,8 +103,8 @@ const INLINE_LINK = 'text-primary underline underline-offset-2 decoration-primar
 
 function CardHeader({ id, title, subtitle, to }) {
   return (
-    <div className="px-6 py-5 border-b border-gray-100">
-      <h2 id={id} className="text-base font-semibold text-gray-900">
+    <div className="px-6 pt-6">
+      <h2 id={id} className={CARD_TITLE}>
         {to ? <Link to={to} className={QUIET_LINK}>{title}</Link> : title}
       </h2>
       {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
@@ -216,16 +216,14 @@ function VolumeChart({ quarters, selected }) {
 function OutcomeCard({ title, rate, granted, decided, rows, footnote }) {
   return (
     <div className={`${CARD} overflow-hidden`}>
-      <div className="px-5 py-3 bg-primary">
-        <h3 className="text-sm font-semibold text-white">{title}</h3>
-      </div>
-      <div className="p-5">
-        <p className={SECTION_HEADING}>Clearance rate</p>
+      <div className="p-6">
+        <h3 className={CARD_TITLE}>{title}</h3>
+        <p className={`${SECTION_HEADING} mt-4`}>Clearance rate</p>
         <p className="mt-1.5 text-5xl font-bold tracking-tight leading-none text-gray-900">{formatRate(rate)}</p>
         <p className="mt-2 text-sm text-gray-500">
           {granted} of {decided} approved
         </p>
-        <dl className="mt-5 divide-y divide-gray-100 border-t border-gray-100 text-sm">
+        <dl className="mt-5 divide-y divide-gray-100 text-sm">
           {rows.map(({ label, key, value }) => (
             <div key={key ?? label} className="flex items-baseline justify-between gap-4 py-2.5">
               <dt className="text-gray-600">{label}</dt>
@@ -372,9 +370,9 @@ function PreNotificationCard({ quarter, previous, buckets }) {
           to="/current-status"
           subtitle={`Estimated time notifications filed this quarter spent with the ACCC before filing \u2013 ${pre.count} notifications`}
         />
-        <div className="grid grid-cols-3 divide-x divide-gray-100 border-b border-gray-100">
+        <div className="grid grid-cols-3 gap-3 px-6 pt-5">
           {stats.map(({ label, value }) => (
-            <div key={label} className="p-5">
+            <div key={label} className={`${STAT_TILE} p-4`}>
               <p className={SECTION_HEADING}>{label}</p>
               <p className="mt-1.5 text-2xl font-bold tracking-tight text-gray-900">
                 {value == null ? '\u2013' : formatMedian(value)}
@@ -488,10 +486,10 @@ function AppealsCard({ quarter }) {
           <p className="p-6 text-sm text-gray-500">No Tribunal reviews were live this quarter.</p>
         ) : (
           <>
-            <dl className="grid grid-cols-3 divide-x divide-gray-100 border-b border-gray-100">
+            <dl className="grid grid-cols-3 gap-3 px-6 pt-5 pb-2">
               {counts.map(({ label, value }) => (
                 // Bottom-aligned so the counts line up when a long label wraps.
-                <div key={label} className="flex flex-col justify-between p-5">
+                <div key={label} className={`flex flex-col justify-between ${STAT_TILE} p-4`}>
                   <dt className={SECTION_HEADING}>{label}</dt>
                   <dd className="mt-1.5 text-2xl font-bold tracking-tight text-gray-900">{value}</dd>
                 </div>
@@ -670,7 +668,7 @@ function Quarterly() {
                   see which version each one is. Same short form as the PDF. */}
               {version && (
                 <span
-                  className="inline-flex items-center rounded-full border border-gray-200 bg-white px-2 py-0.5 text-xs font-medium text-gray-600 tabular-nums"
+                  className="inline-flex items-center rounded-full bg-surface-container px-2.5 py-0.5 text-xs font-semibold text-gray-700 tabular-nums"
                   title={version.long}
                 >
                   <span className="sr-only">{version.long}</span>
@@ -683,7 +681,7 @@ function Quarterly() {
             <a
                 href={API_ENDPOINTS.quarterlyReportPdf(quarter.report_pdf)}
                 download={quarter.report_pdf}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 hover:border-primary hover:text-primary"
+                className="press-morph inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container h-9 px-4 text-sm font-semibold hover:shadow-card-hover"
               >
                 <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                   <path d="M10 2a1 1 0 011 1v8.59l2.3-2.3a1 1 0 111.4 1.42l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.42L9 11.59V3a1 1 0 011-1zM4 15a1 1 0 011 1v1h10v-1a1 1 0 112 0v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2a1 1 0 011-1z" />
@@ -700,7 +698,7 @@ function Quarterly() {
         </header>
 
         <div className={`${CARD} overflow-hidden mb-6`}>
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-gray-100">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 p-3">
             <VolumeTile
               label="Notifications filed"
               value={n.filed}
@@ -729,7 +727,7 @@ function Quarterly() {
             />
           </div>
           {(findings.length > 0 || commentary.length > 0) && (
-            <div className="border-t border-gray-100 bg-gray-50/60 px-6 py-5">
+            <div className="px-6 pt-3 pb-6">
               <h2 className={SECTION_HEADING}>The quarter in brief</h2>
               <ul className="mt-3 space-y-2 text-sm text-gray-800 list-disc pl-5 marker:text-primary">
                 {findings.map((finding) => (

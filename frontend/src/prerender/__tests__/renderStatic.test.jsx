@@ -133,7 +133,8 @@ describe('renderStaticRoute', () => {
     });
     expect(html).toContain('href="/mergers/MN-01037/anglo-american-teck-resources"');
     expect(html).toContain('Cleared with <strong>no</strong> overlaps.');
-    expect(html).toContain('1 entry');
+    // The count is a figure over its label, as on the other hub pages.
+    expect(html).toMatch(/>1<\/div><div[^>]*>entry</);
   });
 
   it('returns null for a route it does not render', () => {
