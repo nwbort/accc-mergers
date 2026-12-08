@@ -223,7 +223,7 @@ function OutcomeCard({ title, rate, granted, decided, rows, footnote }) {
         <p className="mt-2 text-sm text-gray-500">
           {granted} of {decided} approved
         </p>
-        <dl className="mt-5 divide-y divide-gray-100 text-sm">
+        <dl className="mt-5 divide-y divide-surface-container-high text-sm">
           {rows.map(({ label, key, value }) => (
             <div key={key ?? label} className="flex items-baseline justify-between gap-4 py-2.5">
               <dt className="text-gray-600">{label}</dt>
@@ -495,7 +495,7 @@ function AppealsCard({ quarter }) {
                 </div>
               ))}
             </dl>
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-surface-container-high">
               {appeals.matters.map((m) => (
                 <li key={m.tribunal_number} className="px-6 py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -553,7 +553,7 @@ function MilestonesCard({ quarter }) {
         ) : (
           // One entry per matter, named once beside its run of milestones.
           // Earlier steps in the matter (context rows) are set in italics.
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-surface-container-high">
             {groupByMatter(quarter.milestones).map((group) => (
               <li
                 key={group.merger_id}

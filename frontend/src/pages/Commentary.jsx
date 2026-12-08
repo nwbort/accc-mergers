@@ -135,7 +135,7 @@ function CommentaryCard({ item }) {
       />
 
       {item.comments && item.comments.length > 0 && (
-        <div className="mt-4 rounded-xl bg-white divide-y divide-gray-100">
+        <div className="mt-4 rounded-xl bg-white divide-y divide-surface-container-high">
           {item.comments.map((comment, commentIdx) => (
             <div key={commentIdx} className="p-4 sm:p-5">
               <div className="flex items-start gap-4">

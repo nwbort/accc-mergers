@@ -222,12 +222,12 @@ function Industries() {
 
       {/* Industries Table */}
       <div className="bg-white rounded-2xl overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-100">
+        <table className="min-w-full divide-y divide-surface-container-high">
           <caption className="sr-only">
             {`Industry breakdown of Australian merger ${typeConfig.noun} by ANZSIC code, showing counts and each industry's share of all ${typeConfig.noun}`}
           </caption>
           <thead>
-            <tr className="bg-gray-50/80">
+            <tr className="bg-surface-container-low">
               <th className={`px-6 py-3.5 text-left ${SECTION_HEADING}`}>
                 Industry name
               </th>
@@ -236,7 +236,7 @@ function Industries() {
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-50">
+          <tbody className="divide-y divide-surface-container-high">
             {filteredIndustries.map((industry) => {
               // Share of all mergers. A merger can sit in several industries,
               // so these intentionally sum to more than 100%.
@@ -251,7 +251,7 @@ function Industries() {
               return (
                 <Fragment key={industry.code}>
                   <tr
-                    className="hover:bg-gray-50/50 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    className="hover:bg-gray-900/[0.04] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                     onClick={() => toggleIndustry(industry.code, industry.name)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -310,7 +310,7 @@ function Industries() {
                     <tr id={`industry-details-${industry.code}`}>
                       {/* max-w-0 lets the long, non-wrapping merger titles truncate
                           instead of stretching the table past the viewport on mobile. */}
-                      <td colSpan="2" className="px-6 py-5 bg-gray-100 border-t border-gray-200 shadow-inner max-w-0">
+                      <td colSpan="2" className="px-6 py-5 bg-surface-container-low max-w-0">
                         <div className="space-y-2">
                           <p className={`${SECTION_HEADING} mb-3`}>
                             Mergers in this industry

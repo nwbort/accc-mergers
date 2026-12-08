@@ -172,7 +172,7 @@ function DigestSectionCard({ id, title, colorKey, columns, children }) {
           phone doesn't show carry `hidden sm:table-cell`, so the stacking
           rules leave any `.hidden` cell alone. */}
       <div className="sm:overflow-x-auto">
-        <table className={`min-w-full divide-y divide-gray-100 ${STACK_ON_PHONE}`}>
+        <table className={`min-w-full divide-y divide-surface-container-high ${STACK_ON_PHONE}`}>
           <thead>
             <tr>
               {columns.map((col) => {
@@ -186,7 +186,7 @@ function DigestSectionCard({ id, title, colorKey, columns, children }) {
               })}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-50">{children}</tbody>
+          <tbody className="divide-y divide-surface-container-high">{children}</tbody>
         </table>
       </div>
     </div>

@@ -83,14 +83,14 @@ function DateRangeFilter({ range, timeline, ranges, counts, onRangeChange }) {
               type="button"
               aria-pressed={active}
               onClick={() => onRangeChange(active ? null : { from: r.from, to: r.to })}
-              className={`px-3 py-1 rounded-full text-sm border transition-colors ${
+              className={`press-morph inline-flex items-center h-8 px-3 rounded-lg text-sm font-medium transition-colors ${
                 active
-                  ? 'bg-primary text-white border-primary'
-                  : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
+                  ? 'bg-secondary-container text-on-secondary-container'
+                  : 'text-gray-700 border border-outline-variant hover:bg-gray-900/[0.04]'
               }`}
             >
               {r.label}
-              <span className={`ml-1.5 tabular-nums ${active ? 'text-white/80' : 'text-gray-500'}`}>{counts.ranges[i]}</span>
+              <span className={`ml-1.5 tabular-nums ${active ? 'text-on-secondary-container/80' : 'text-gray-500'}`}>{counts.ranges[i]}</span>
             </button>
           );
         })}
@@ -104,7 +104,7 @@ function DateRangeFilter({ range, timeline, ranges, counts, onRangeChange }) {
           <button
             type="button"
             onClick={() => onRangeChange(null)}
-            className="text-xs text-gray-500 hover:text-gray-700 underline p-1"
+            className="press-morph h-8 px-3 rounded-full text-sm font-semibold text-primary hover:bg-primary/[0.08] transition-colors"
           >
             Clear dates
           </button>
@@ -131,7 +131,7 @@ function DateRangeFilter({ range, timeline, ranges, counts, onRangeChange }) {
                 key={b.from}
                 title={`${unitLabel} ${formatDateMedium(b.from)}: ${n}`.trim()}
                 className={`rounded-t-sm ${
-                  n === 0 ? 'border-b border-gray-200' : on ? 'bg-primary' : 'bg-primary/20'
+                  n === 0 ? 'bg-surface-container-highest' : on ? 'bg-primary' : 'bg-primary/20'
                 }`}
                 style={{ height: n === 0 ? '1px' : `${Math.max(4, (n / maxCount) * 100)}%` }}
               />

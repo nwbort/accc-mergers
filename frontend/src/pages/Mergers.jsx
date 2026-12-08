@@ -36,9 +36,9 @@ const NO_MERGERS = [];
 // Whether this document has shown the list before — see restoredPosition.
 let listShownThisDocument = false;
 
-// An M3 outlined field: a 12px-cornered outline that thickens to the
-// primary colour while set or focused.
-const SELECT_CLASSES = 'w-full h-12 px-4 bg-white border rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-all appearance-none';
+// A filled field in the search box's tone, 12px corners, that takes the
+// secondary container while set (as the switches beside it do when on).
+const SELECT_CLASSES = 'w-full h-12 px-4 rounded-lg text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors appearance-none';
 
 const withCount = (label, count) => `${label} (${count})`;
 
@@ -51,7 +51,7 @@ function FilterSelect({ id, label, value, allLabel, options, onChange }) {
       </label>
       <select
         id={id}
-        className={`${SELECT_CLASSES} ${value ? 'border-primary border-2' : 'border-outline'}`}
+        className={`${SELECT_CLASSES} ${value ? 'bg-secondary-container text-on-secondary-container font-semibold' : 'bg-surface-container-high text-gray-700 hover:bg-surface-container-highest'}`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -84,8 +84,8 @@ function FilterSwitch({ heading, label, checked, onToggle }) {
         onClick={onToggle}
         className={`group flex items-center justify-between gap-3 w-full h-12 px-4 rounded-lg text-sm transition-all ${
           checked
-            ? 'bg-secondary-container border border-transparent text-on-secondary-container'
-            : 'bg-white border border-outline text-gray-700 hover:bg-gray-900/[0.04]'
+            ? 'bg-secondary-container text-on-secondary-container'
+            : 'bg-surface-container-high text-gray-700 hover:bg-surface-container-highest'
         }`}
       >
         {/* M3's switch: the handle grows when on, and springs across. */}
@@ -452,7 +452,7 @@ function Mergers() {
           {/* Collapsible filter panel. Each count is what picking that option
               would leave, given the search and the other filters. */}
           {filtersOpen && options && (
-            <div className="mt-4 pt-4 border-t border-gray-100 animate-fade-in">
+            <div className="mt-5 animate-fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <FilterSelect
                   id="phase"
@@ -492,7 +492,7 @@ function Mergers() {
                 />
               </div>
               {dateAxis && (
-                <div className="mt-4 pt-4 border-t border-gray-100">
+                <div className="mt-5">
                   <DateRangeFilter
                     range={dateRange}
                     timeline={dateAxis.timeline}
@@ -503,14 +503,14 @@ function Mergers() {
                 </div>
               )}
               {activeFilterCount > 0 && (
-                <div className="mt-3 pt-3 border-t border-gray-100 flex justify-end">
+                <div className="mt-4 flex justify-end">
                   <button
                     onClick={() => {
                       const params = new URLSearchParams(searchParams);
                       FILTER_PARAMS.forEach((k) => params.delete(k));
                       setSearchParams(params, { replace: true });
                     }}
-                    className="text-xs text-gray-500 hover:text-gray-700 transition-colors"
+                    className="press-morph h-9 px-4 rounded-full text-sm font-semibold text-primary hover:bg-primary/[0.08] transition-colors"
                   >
                     Clear all filters
                   </button>
