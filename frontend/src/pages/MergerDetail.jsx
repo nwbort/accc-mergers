@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { useParams, useNavigate, useLocation, Link } from 'react-router';
-import { FaChevronLeft, FaLink, FaComment, FaGavel } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaLink, FaComment, FaGavel, FaRegFileAlt } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorCard from '../components/ErrorCard';
@@ -18,12 +18,13 @@ import Phase2NoticeMattersSection from '../components/Phase2NoticeMattersSection
 import MergerTimeline from '../components/MergerTimeline';
 import MergerOutcomeHeading from '../components/MergerOutcomeHeading';
 import JudicialReviewCard from '../components/JudicialReviewCard';
+import StatusGlyph from '../components/StatusGlyph';
 import { useTracking } from '../context/TrackingContext';
 import { useFetchData } from '../hooks/useFetchData';
 import { formatDateMedium, formatDateLong } from '../utils/dates';
 import { sortEventsNewestFirst } from '../utils/eventOrder';
 import { eventAnchorId, ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor';
-import { PROSE_MARKDOWN, CARD, CARD_TITLE, SECTION_HEADING } from '../utils/classNames';
+import { PROSE_MARKDOWN, CARD, CARD_TITLE, SECTION_HEADING, CALLOUT_CARD_LINK, CALLOUT_ICON } from '../utils/classNames';
 import { slugify, mergerPath, industryPath, partyPath } from '../utils/slug';
 import { mergerMeta } from '../utils/pageMeta';
 import { getDecidedOutcome, getHeaderStatus, getPhaseStatus, getDeterminationDocUrl, determinationForEvent } from '../utils/mergerOutcome';
@@ -32,11 +33,7 @@ import { RESTORE_LIST_POSITION_STATE } from '../utils/mergerListPosition';
 import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL, APPEAL_STATUS, APPEAL_OUTCOME_LABELS } from '../constants/appeal';
 import { REVIEW_FORUM_FEDERAL_COURT, judicialReviewsOf, judicialReviewState } from '../constants/judicialReview';
 import { OUTCOME_DOT_COLORS, DEFAULT_OUTCOME_DOT, APPEAL_DOT, getOutcomeDot } from '../constants/outcomeDotColors';
-import {
-  getAppealFadeAccent,
-  getAppealFadeStyle,
-  getOutcomeHeaderStyle,
-} from '../constants/outcomeHeader';
+import { getAppealFadeStyle, getOutcomeHeaderStyle } from '../constants/outcomeHeader';
 import { mergerDetailFetch } from '../utils/pageData';
 
 // Display text for each related-merger relationship. Keys match the
@@ -348,9 +345,8 @@ function MergerDetail() {
   // until then — and MergerOutcomeHeading states that above the title. A
   // decided matter gets the deep fill and everything in the block flips to its
   // on-dark treatment; a live one gets a pale tint and keeps the light one.
-  // Either way the card's top rule takes the status colour, and the status
-  // badge and "Determination" field stand down rather than repeat what the
-  // block already says.
+  // Either way the status badge and "Determination" field stand down rather
+  // than repeat what the block already says.
   const headerStatus = getHeaderStatus(merger);
   const headerStyle = getOutcomeHeaderStyle(headerStatus?.label);
   const decidedOutcome = getDecidedOutcome(merger);
@@ -420,96 +416,90 @@ function MergerDetail() {
           Back to all mergers
         </Link>
 
-        {/* Header */}
-        <div
-          className={`${CARD} p-6 mb-6 card-accent`}
-          style={{ '--card-accent': getAppealFadeAccent(appealFade) ?? headerStyle.accent }}
+        {/* Header: as the Android app's, a hero block of its own filled with
+            the matter's colour, then the clock and timeline on a white card
+            joined to it. The pair is an M3 Expressive connected group: full
+            corners on the outside, small ones where they meet, 4px apart. */}
+        <header
+          className={`rounded-t-3xl rounded-b-md px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 ${headerBlockStyle ? '' : headerStyle.bg} ${headerStyle.text}`}
+          style={headerBlockStyle ?? undefined}
         >
-          {/* Title block: pulled out to the card's edges and filled with the
-              matter's colour, so where it stands is the first thing the page
-              says; the card's own p-6 keeps the padding identical. */}
-          <div
-            className={`-mt-6 -mx-6 px-6 pt-6 pb-6 ${headerBlockStyle ? '' : headerStyle.bg} ${headerStyle.text}`}
-            style={headerBlockStyle ?? undefined}
-          >
-            <div className="flex items-start justify-between gap-4 pt-1">
-              <div className="min-w-0">
-                <MergerOutcomeHeading merger={merger} />
-                <h1 className="mb-2 text-2xl sm:text-3xl type-emphasized">
-                  {merger.merger_name}
-                </h1>
-                <div className="flex items-center gap-4 flex-wrap">
-                  <p className={`text-sm ${headerStyle.sub}`}>
-                    {merger.merger_id}
-                  </p>
-                  {merger.url && (
-                    <a
-                      href={merger.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={headerLinkClass}
-                      aria-label={`View ${merger.merger_name} on ACCC website`}
-                    >
-                      View on ACCC website
-                      <ExternalLinkIcon />
-                    </a>
-                  )}
-                  {/* The determination document moves up here for a decided
-                      matter, since the "Determination" field that used to
-                      carry it stands down below. */}
-                  {decidedOutcome && determinationDocUrl && (
-                    <a
-                      href={determinationDocUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={headerLinkClass}
-                      aria-label={`View the determination document for ${merger.merger_name}`}
-                    >
-                      View determination
-                      <ExternalLinkIcon />
-                    </a>
-                  )}
-                </div>
-              </div>
-              {/* The status badge that used to sit here, and the appeal badge
-                  beside it, both stand down: the heading above states the
-                  status and carries the appeal as a chip, so the corner is the
-                  Track and Share buttons alone, stacked on a phone so they don't
-                  squeeze the title. */}
-              <div className="flex flex-shrink-0 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-                <TrackButton
-                  active={tracked}
-                  onClick={() => toggleTracking(normalizedId)}
-                  activeLabel="Tracking"
-                  inactiveLabel="Track"
-                  activeAriaLabel="Stop tracking this merger"
-                  inactiveAriaLabel="Track this merger for updates"
-                  onDark={headerStyle.onDark}
-                />
-                <ShareButton
-                  path={meta.path}
-                  title={shareTitle}
-                  onDark={headerStyle.onDark}
-                />
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
+              <MergerOutcomeHeading merger={merger} />
+              <h1 className="mt-3 text-[1.75rem] leading-tight sm:text-4xl sm:leading-tight type-emphasized text-balance">
+                {merger.merger_name}
+              </h1>
+              <div className="mt-4 flex items-center gap-x-4 gap-y-2 flex-wrap">
+                <p className={`text-sm font-medium tabular-nums ${headerStyle.sub}`}>
+                  {merger.merger_id}
+                </p>
+                {merger.url && (
+                  <a
+                    href={merger.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={headerLinkClass}
+                    aria-label={`View ${merger.merger_name} on ACCC website`}
+                  >
+                    View on ACCC website
+                    <ExternalLinkIcon />
+                  </a>
+                )}
+                {/* The determination document moves up here for a decided
+                    matter, since the "Determination" field that used to
+                    carry it stands down below. */}
+                {decidedOutcome && determinationDocUrl && (
+                  <a
+                    href={determinationDocUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={headerLinkClass}
+                    aria-label={`View the determination document for ${merger.merger_name}`}
+                  >
+                    View determination
+                    <ExternalLinkIcon />
+                  </a>
+                )}
               </div>
             </div>
+            {/* The status badge that used to sit here, and the appeal badge
+                beside it, both stand down: the heading above states the
+                status and carries the appeal, so the corner is the Track and
+                Share buttons alone, in a row under the title on a phone. */}
+            <div className="flex flex-shrink-0 items-center gap-2">
+              <TrackButton
+                active={tracked}
+                onClick={() => toggleTracking(normalizedId)}
+                activeLabel="Tracking"
+                inactiveLabel="Track"
+                activeAriaLabel="Stop tracking this merger"
+                inactiveAriaLabel="Track this merger for updates"
+                tone={headerStyle.tone}
+              />
+              <ShareButton
+                path={meta.path}
+                title={shareTitle}
+                tone={headerStyle.tone}
+              />
+            </div>
           </div>
+        </header>
 
+        <div className="bg-white rounded-t-md rounded-b-3xl p-6 sm:px-8 mt-1 mb-6">
           {/* Business day progress (non-waiver matters under assessment) */}
           {businessDayProgress && (
-            <div className="mt-4">
+            <div className="mb-4">
               <BusinessDayProgress merger={merger} />
             </div>
           )}
 
           {/* Assessment timeline */}
-          {/* A deep fill's bottom edge is its own separator; a pale one is too
-              close to the card to divide anything, so it keeps the rule. */}
           <div
             id={ASSESSMENT_TIMELINE_ANCHOR}
             className={`scroll-mt-24 rounded-lg transition-shadow duration-500 ${
-              headerStyle.onDark ? 'mt-6' : 'mt-6 pt-6 border-t border-gray-100'
-            } ${highlightedAnchor === ASSESSMENT_TIMELINE_ANCHOR ? 'ring-2 ring-accent ring-offset-4' : ''}`}
+              highlightedAnchor === ASSESSMENT_TIMELINE_ANCHOR ? 'ring-2 ring-accent ring-offset-4' : ''
+            }`}
           >
             <MergerTimeline merger={merger} />
           </div>
@@ -519,7 +509,7 @@ function MergerDetail() {
           {(showDeterminationField || reviewFields > 0) && (
             <div className={`grid grid-cols-1 ${
               (showDeterminationField ? 1 : 0) + reviewFields > 1 ? 'md:grid-cols-2' : 'md:grid-cols-1'
-            } gap-6 mt-6 pt-6 border-t border-gray-100`}>
+            } gap-6 mt-6 pt-6 border-t border-surface-container-high`}>
               {showDeterminationField && (
                 <div>
                   <h2 className={`${SECTION_HEADING} mb-1.5`}>
@@ -625,16 +615,22 @@ function MergerDetail() {
         {merger.related_merger && (
           <Link
             to={mergerPath(merger.related_merger.merger_id, merger.related_merger.merger_name)}
-            className="flex items-center gap-3 bg-amber-50/80 rounded-2xl border border-amber-200/60 shadow-card p-4 mb-6 hover:bg-amber-50 hover:border-amber-300/60 transition-all group"
+            className={`${CALLOUT_CARD_LINK} group`}
           >
-            <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center">
-              <FaLink className="h-5 w-5 text-amber-700" aria-hidden="true" />
+            <div className={CALLOUT_ICON}>
+              <FaLink className="h-4 w-4" aria-hidden="true" />
             </div>
+            {/* As the app's related-merger card: the pair's own wording, then
+                the other matter's name and number. */}
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900">
+              <p className="text-sm font-semibold text-gray-900">
                 {relatedMergerLabel(merger.related_merger)}
               </p>
+              <p className="text-xs text-gray-600 mt-0.5 truncate">
+                {[merger.related_merger.merger_name, merger.related_merger.merger_id].filter(Boolean).join(' · ')}
+              </p>
             </div>
+            <FaChevronRight className="h-3.5 w-3.5 text-amber-900 flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         )}
 
@@ -652,23 +648,23 @@ function MergerDetail() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-amber-50/80 rounded-2xl border border-amber-200/60 shadow-card p-4 mb-6 hover:bg-amber-50 hover:border-amber-300/60 transition-all group"
+              className={`${CALLOUT_CARD_LINK} group`}
               aria-label={`View the appeal document${appeal.appellant ? ` filed by ${appeal.appellant}` : ''}${appeal.tribunal_number ? ` (${appeal.tribunal_number})` : ''}`}
             >
-              <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center">
-                <FaGavel className="h-4 w-4 text-amber-700" aria-hidden="true" />
+              <div className={CALLOUT_ICON}>
+                <FaGavel className="h-4 w-4" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900">
+                <p className="text-sm font-semibold text-gray-900">
                   {appeal.appellant ? `Decision appealed by ${appeal.appellant}` : (APPEAL_TYPE_LABELS[appeal.appeal_type] || DEFAULT_APPEAL_LABEL)}
                   {appeal.filed_date ? ` on ${formatDateLong(appeal.filed_date)}` : ''}
                   {appeal.status === APPEAL_STATUS.CONCLUDED && (
-                    <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600 align-middle">
+                    <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/70 text-gray-700 align-middle">
                       Concluded
                     </span>
                   )}
                 </p>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-gray-600 mt-0.5">
                   Australian Competition Tribunal
                   {appeal.tribunal_number ? ` · ${appeal.tribunal_number}` : ''}
                   {appeal.status === APPEAL_STATUS.CONCLUDED && appeal.outcome
@@ -676,7 +672,7 @@ function MergerDetail() {
                     : ''}
                 </p>
               </div>
-              <ExternalLinkIcon className="h-3.5 w-3.5 text-amber-700 flex-shrink-0" />
+              <ExternalLinkIcon className="h-3.5 w-3.5 text-amber-900 flex-shrink-0" />
             </a>
           );
         })}
@@ -697,18 +693,21 @@ function MergerDetail() {
 
         {/* Commentary */}
         {merger.comments && merger.comments.length > 0 && (
-          <div className="bg-gradient-to-r from-blue-50 to-indigo-50/50 rounded-2xl border border-blue-100/60 shadow-card mb-6 overflow-hidden divide-y divide-blue-100/60">
+          // The site's own voice, so it takes the scheme's primary container
+          // (as the app's commentary does), softened halfway to white so the
+          // prose's gray-600 keeps its contrast.
+          <div className="bg-[color-mix(in_srgb,#aff0d5_50%,white)] rounded-2xl mb-6 overflow-hidden divide-y divide-primary/10">
             {[...merger.comments]
               .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
               .map((comment, commentIdx) => (
               <div key={commentIdx} className="p-6">
-                <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center">
-                    <FaComment className="h-5 w-5 text-blue-600" aria-hidden="true" />
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+                    <FaComment className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     {commentIdx === 0 && (
-                      <h2 className={`${CARD_TITLE} mb-3`}>
+                      <h2 className={`${CARD_TITLE} mb-3 pt-2`}>
                         Commentary
                       </h2>
                     )}
@@ -722,7 +721,7 @@ function MergerDetail() {
                         {comment.tags.map((tag, idx) => (
                           <span
                             key={`tag-${tag}-${idx}`}
-                            className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium leading-none bg-blue-100/80 text-blue-700"
+                            className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold leading-none bg-white/80 text-on-primary-container"
                           >
                             {tag}
                           </span>
@@ -731,12 +730,12 @@ function MergerDetail() {
                     )}
                     <div className="flex items-center gap-3 mt-3">
                       {comment.date && (
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-600">
                           Updated {formatDateMedium(comment.date)}
                         </p>
                       )}
                       {comment.author && (
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-600">
                           by {comment.author}
                         </p>
                       )}
@@ -785,7 +784,7 @@ function MergerDetail() {
                 <Link
                   key={`anzsic-${code.code || code.name}`}
                   to={code.code ? industryPath(code.code, code.name) : `/mergers?q=${encodeURIComponent(code.name)}`}
-                  className="inline-flex items-center px-3 py-1.5 rounded-lg text-sm bg-gray-50 text-gray-600 border border-gray-100 hover:bg-primary/5 hover:text-primary hover:border-primary/20 transition-all"
+                  className="press-morph inline-flex items-center h-8 px-3 rounded-lg text-sm font-medium text-gray-700 border border-outline-variant hover:bg-primary/[0.08] hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {code.name}
                 </Link>
@@ -800,13 +799,15 @@ function MergerDetail() {
             <h2 className={`${CARD_TITLE} mb-6`}>
               Timeline & Events
             </h2>
+            {/* As the app's timeline: a small dot on a thin rail, the date above
+                the title, the document as a tonal chip. */}
             <div className="flow-root">
-              <ul className="-mb-8">
+              <ul className="-mb-6">
                 {timelineRows.map((row, rowIdx) => {
                   const isLastRow = rowIdx === timelineRows.length - 1;
                   const connector = !isLastRow && (
                     <span
-                      className="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-100"
+                      className="absolute top-3 left-3 -ml-px h-full w-0.5 bg-surface-container-high"
                       aria-hidden="true"
                     />
                   );
@@ -814,15 +815,15 @@ function MergerDetail() {
                   if (row.type === 'appeal-toggle') {
                     return (
                       <li key={`appeal-toggle-${row.idx}`}>
-                        <div className="relative pb-8">
+                        <div className="relative pb-6">
                           {connector}
-                          <div className="relative flex space-x-3">
-                            <div className="h-8 w-8 flex items-center justify-center" aria-hidden="true" />
-                            <div className="min-w-0 flex-1 pt-1">
+                          <div className="relative flex gap-4">
+                            <div className="h-6 w-6 flex-shrink-0" aria-hidden="true" />
+                            <div className="min-w-0 flex-1 -mt-1">
                               <button
                                 type="button"
                                 onClick={() => toggleAppealRun(row.idx)}
-                                className="text-xs font-medium text-primary hover:text-primary-dark transition-colors"
+                                className="press-morph inline-flex items-center h-8 -ml-3 px-3 rounded-full text-xs font-semibold text-primary hover:bg-primary/[0.08]"
                                 aria-expanded={row.expanded}
                               >
                                 {row.expanded
@@ -845,25 +846,23 @@ function MergerDetail() {
                     id={anchor}
                     className="scroll-mt-24"
                   >
-                    <div className="relative pb-8">
+                    <div className="relative pb-6">
                       {connector}
-                      <div className="relative flex space-x-3">
-                        <div>
-                          <span className={`h-8 w-8 rounded-full flex items-center justify-center ring-4 ring-white ${dot.ring}`}>
-                            <div className={`h-2.5 w-2.5 rounded-full ${dot.dot}`} />
-                          </span>
-                        </div>
-                        <div className={`min-w-0 flex-1 pt-1 rounded-md transition-colors duration-500 ${
+                      <div className="relative flex gap-4">
+                        <span className={`h-6 w-6 flex-shrink-0 rounded-full flex items-center justify-center ring-4 ring-white ${dot.ring}`}>
+                          <span className={`h-2.5 w-2.5 rounded-full ${dot.dot}`} />
+                        </span>
+                        <div className={`min-w-0 flex-1 rounded-lg transition-colors duration-500 ${
                           anchor && highlightedAnchor === anchor ? 'bg-accent/10 ring-2 ring-accent/40 ring-offset-2' : ''
                         }`}>
-                          <p className="text-sm font-medium text-gray-900">
-                            {event.display_title || event.title}
-                          </p>
-                          <p className="text-xs text-gray-500 mt-0.5">
+                          <p className="text-xs font-medium text-gray-500 tabular-nums leading-6">
                             {formatDateMedium(event.date)}
                           </p>
+                          <p className={`text-sm text-gray-900 ${event.is_determination_event ? 'font-semibold' : 'font-medium'}`}>
+                            {event.display_title || event.title}
+                          </p>
                           {event.is_appeal && (event.appeal_filed_by || event.appeal_confidentiality || event.court_outcome) && (
-                            <p className="text-xs text-gray-500 mt-0.5">
+                            <p className="text-xs text-gray-600 mt-0.5">
                               {[
                                 event.appeal_filed_by,
                                 event.appeal_confidentiality,
@@ -878,7 +877,7 @@ function MergerDetail() {
                             </p>
                           )}
                           {event.is_foi && event.foi_reference && (
-                            <p className="text-xs text-gray-500 mt-0.5">
+                            <p className="text-xs text-gray-600 mt-0.5">
                               {event.foi_url ? (
                                 <a
                                   href={event.foi_url}
@@ -893,16 +892,16 @@ function MergerDetail() {
                             </p>
                           )}
                           {event.url_gh && (
-                            <div className="mt-1.5">
+                            <div className="mt-2">
                               <a
                                 href={event.url_gh}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs text-primary hover:text-primary-dark transition-colors"
+                                className="press-morph inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 aria-label={`View document: ${event.display_title || event.title}`}
                               >
+                                <FaRegFileAlt className="h-3 w-3" aria-hidden="true" />
                                 View document
-                                <ExternalLinkIcon className="h-3 w-3" />
                               </a>
                             </div>
                           )}
@@ -923,33 +922,41 @@ function MergerDetail() {
             <h2 className={`${CARD_TITLE} mb-4`}>
               You might be interested in
             </h2>
-            <div className="divide-y divide-gray-50">
+            {/* As the app's list rows: the outcome's shape leading, the name
+                and parties, and the outcome in words at the end. */}
+            <ul className="-mx-3 space-y-1">
               {merger.similar_mergers.map((similar) => (
-                <Link
-                  key={similar.merger_id}
-                  to={mergerPath(similar.merger_id, similar.merger_name)}
-                  className="flex items-start gap-3 py-3 first:pt-0 last:pb-0 hover:opacity-75 transition-opacity group"
-                >
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors truncate">
-                      {similar.merger_name}
-                    </p>
-                    <p className="text-xs text-gray-500 mt-0.5 truncate">
-                      {[
-                        ...(similar.acquirers || []),
-                        '→',
-                        ...(similar.targets || []),
-                      ].join(' ')}
-                    </p>
-                  </div>
-                  {similar.accc_determination ? (
-                    <span className="flex-shrink-0 text-xs text-gray-500 mt-0.5">{similar.accc_determination}</span>
-                  ) : similar.status ? (
-                    <span className="flex-shrink-0 text-xs text-gray-500 mt-0.5">{similar.status}</span>
-                  ) : null}
-                </Link>
+                <li key={similar.merger_id}>
+                  <Link
+                    to={mergerPath(similar.merger_id, similar.merger_name)}
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-primary/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors group"
+                  >
+                    <StatusGlyph
+                      status={similar.status}
+                      determination={similar.accc_determination}
+                      decorative
+                    />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors truncate">
+                        {similar.merger_name}
+                      </p>
+                      <p className="text-xs text-gray-600 mt-0.5 truncate">
+                        {[
+                          ...(similar.acquirers || []),
+                          '→',
+                          ...(similar.targets || []),
+                        ].join(' ')}
+                      </p>
+                    </div>
+                    {(similar.accc_determination || similar.status) && (
+                      <span className="flex-shrink-0 text-xs font-medium text-gray-600">
+                        {similar.accc_determination || similar.status}
+                      </span>
+                    )}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
       </div>

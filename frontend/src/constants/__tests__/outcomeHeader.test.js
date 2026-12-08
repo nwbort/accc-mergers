@@ -3,7 +3,6 @@ import {
   APPEAL_FADE_COLOR,
   DEFAULT_OUTCOME_HEADER_STYLE,
   OUTCOME_HEADER_STYLES,
-  getAppealFadeAccent,
   getAppealFadeStyle,
   getOutcomeHeaderStyle,
 } from '../outcomeHeader';
@@ -41,13 +40,6 @@ describe('getAppealFadeStyle', () => {
 
   it('leaves a settled matter alone, so the fade only ever means "under appeal"', () => {
     expect(getAppealFadeStyle(null)).toBeNull();
-    expect(getAppealFadeAccent(null)).toBeNull();
-  });
-
-  it('runs the same fade along the card top rule', () => {
-    expect(getAppealFadeAccent(getOutcomeHeaderStyle('Approved'))).toBe(
-      'linear-gradient(90deg, #047857 0%, #047857 35%, #4338ca 100%)'
-    );
   });
 
   it('keeps white text legible at every point of every ramp (WCAG 1.4.3)', () => {
@@ -69,7 +61,6 @@ describe('getAppealFadeStyle', () => {
     const live = getOutcomeHeaderStyle('Under assessment');
     expect(live.onDark).toBe(false);
     expect(getAppealFadeStyle(live)).toBeNull();
-    expect(getAppealFadeAccent(live)).toBeNull();
   });
 });
 
@@ -92,6 +83,7 @@ describe('the two registers', () => {
       }
       expect(style.focus).toBeDefined();
       expect(style.heading).toBeDefined();
+      expect(['dark', 'tint']).toContain(style.tone);
     }
   });
 });

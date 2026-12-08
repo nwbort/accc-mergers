@@ -17,12 +17,12 @@ function CollapsibleCard({ icon, iconBgClass = 'bg-gray-100', title, subtitle, o
       <button
         type="button"
         onClick={handleToggle}
-        className="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-gray-50/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+        className="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-primary/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         aria-expanded={isExpanded}
         aria-controls={panelId}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className={`flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center ${iconBgClass}`}>
+          <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${iconBgClass}`}>
             {icon}
           </div>
           <div className="min-w-0">
@@ -34,14 +34,17 @@ function CollapsibleCard({ icon, iconBgClass = 'bg-gray-100', title, subtitle, o
             )}
           </div>
         </div>
-        <FaChevronDown
-          className={`w-5 h-5 text-gray-500 flex-shrink-0 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
+        {/* M3's expand affordance: the chevron in a tonal circle, turning
+            on the spring as the card opens. */}
+        <span className="flex-shrink-0 w-9 h-9 rounded-full bg-surface-container flex items-center justify-center" aria-hidden="true">
+          <FaChevronDown
+            className={`w-4 h-4 text-gray-700 transition-transform duration-300 ease-spring ${isExpanded ? 'rotate-180' : ''}`}
+          />
+        </span>
       </button>
 
       {isExpanded && (
-        <div id={panelId} className="px-6 pb-6 border-t border-gray-100">
+        <div id={panelId} className="px-6 pb-6 border-t border-surface-container-high">
           {children}
         </div>
       )}

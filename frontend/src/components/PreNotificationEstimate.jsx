@@ -168,8 +168,8 @@ function PreNotificationEstimate({ merger }) {
   };
 
   return (
-    <div className="flex items-center gap-3 bg-gray-50/80 rounded-2xl border border-gray-200/60 shadow-card p-4 mb-6">
-      <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center">
+    <div className="flex items-center gap-4 bg-white rounded-2xl p-4 mb-6">
+      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center">
         <span className="text-lg leading-none" aria-hidden="true">✨</span>
       </div>
       <div className="flex-1 min-w-0">

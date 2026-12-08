@@ -22,13 +22,15 @@ const ITEM_CLASS =
  * small menu: copy the link, or share it to LinkedIn, Bluesky or email.
  *
  * The menu is portalled to <body> because the headers it sits in clip their
- * overflow (the merger detail card's `.card-accent` does), which would cut a
+ * overflow (the detail pages' `.card-accent` cards do), which would cut a
  * dropdown off at the card's edge. Focus moves into the menu when it opens and
  * back to the button when it closes, so the portal doesn't strand keyboard
  * users at the end of the document.
  *
  * @param {string} path  Site path to share; made absolute against SITE_URL.
  * @param {string} title What the link is — the post text / email subject.
+ * @param {'light'|'dark'|'tint'} [tone] Which header surface the pill sits on
+ *   (constants/headerButton.js). Overrides `onDark`.
  * @param {string} [label] The button's own text and accessible name.
  *   Defaults to "Share", named "Share this page" for a screen reader.
  * @param {string} [className] Replaces the header-pill classes outright, for
@@ -51,14 +53,14 @@ const ITEM_CLASS =
  *   or a menu target's id ('linkedin', 'bluesky', 'email'). For a page that
  *   counts its shares; the button behaves the same without it.
  */
-function ShareButton({ path, title, onDark = false, label, className, copy, copyOnOpen = false, onShare }) {
+function ShareButton({ path, title, onDark = false, tone, label, className, copy, copyOnOpen = false, onShare }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [position, setPosition] = useState(null);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
   const menuId = useId();
-  const variant = onDark ? HEADER_BUTTON_VARIANTS.dark : HEADER_BUTTON_VARIANTS.light;
+  const variant = HEADER_BUTTON_VARIANTS[tone ?? (onDark ? 'dark' : 'light')];
   const url = shareUrl(path);
   const copyItem = copy || { text: url, label: 'Copy link', done: 'Link copied' };
   // The visible text has to appear in the accessible name (WCAG 2.5.3), so a

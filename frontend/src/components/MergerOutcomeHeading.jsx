@@ -43,8 +43,10 @@ function MergerOutcomeHeading({ merger }) {
   const stage = getStageLabel(merger);
 
   return (
-    <p className={`flex items-center gap-x-4 gap-y-2 flex-wrap mb-2 text-sm font-bold uppercase tracking-widest ${style.heading}`}>
-      <span className="inline-flex items-center gap-2">
+    <p className={`flex items-center gap-x-4 gap-y-2 flex-wrap mb-2 text-xs sm:text-sm font-bold uppercase tracking-wider sm:tracking-widest ${style.heading}`}>
+      {/* Wraps as a line of text would, so a long status and stage on a
+          phone break between words rather than into two columns. */}
+      <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
         {Icon && <Icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />}
         {/* Without this the line reads as a bare adjective ahead of the merger's
             name. A determination and a live status are different claims, so they

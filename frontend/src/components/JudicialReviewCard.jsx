@@ -1,5 +1,6 @@
 import { FaBalanceScale } from 'react-icons/fa';
 import ExternalLinkIcon from './ExternalLinkIcon';
+import { CALLOUT_CARD, CALLOUT_CARD_LINK, CALLOUT_ICON } from '../utils/classNames';
 import { formatDateLong } from '../utils/dates';
 import {
   JUDICIAL_REVIEW_STATUS,
@@ -27,12 +28,12 @@ function JudicialReviewCard({ review }) {
     : null;
   const body = (
     <>
-      <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center">
-        <FaBalanceScale className="h-4 w-4 text-amber-700" aria-hidden="true" />
+      <div className={CALLOUT_ICON}>
+        <FaBalanceScale className="h-4 w-4" aria-hidden="true" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-gray-900">{heading}</p>
-        <p className="text-xs text-gray-500 mt-0.5">
+        <p className="text-sm font-semibold text-gray-900">{heading}</p>
+        <p className="text-xs text-gray-600 mt-0.5">
           {['Federal Court of Australia', review.case_number, ending].filter(Boolean).join(' · ')}
         </p>
         {nextHearing && (
@@ -47,22 +48,19 @@ function JudicialReviewCard({ review }) {
       </div>
     </>
   );
-  const className =
-    'flex items-center gap-3 bg-amber-50/80 rounded-2xl border border-amber-200/60 shadow-card p-4 mb-6';
-
-  if (!review.case_url) return <div className={className}>{body}</div>;
+  if (!review.case_url) return <div className={CALLOUT_CARD}>{body}</div>;
   return (
     <a
       href={review.case_url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${className} hover:bg-amber-50 hover:border-amber-300/60 transition-all group`}
+      className={`${CALLOUT_CARD_LINK} group`}
     >
       {/* No aria-label: the card's own text, outcome and next hearing
           included, is the link's name, with where it goes appended. */}
       {body}
       <span className="sr-only">(Commonwealth Courts Portal, opens in new tab)</span>
-      <ExternalLinkIcon className="h-3.5 w-3.5 text-amber-700 flex-shrink-0" />
+      <ExternalLinkIcon className="h-3.5 w-3.5 text-amber-900 flex-shrink-0" />
     </a>
   );
 }
