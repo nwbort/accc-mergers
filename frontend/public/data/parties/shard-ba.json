@@ -2,6 +2,42 @@
   "shard": 186,
   "shard_count": 256,
   "parties": {
+    "allens-operations-pty-ltd": {
+      "id": "allens-operations-pty-ltd",
+      "canonical_name": "Allens Operations Pty Ltd",
+      "members": [
+        {
+          "name": "ALLENS OPERATIONS PTY LTD",
+          "identifier": "87 004 992 607",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-90040",
+            "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-08T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "allied-beef-group-pty-ltd": {
       "id": "allied-beef-group-pty-ltd",
       "canonical_name": "Allied Beef Group Pty Ltd",

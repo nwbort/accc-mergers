@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "questionnaire",
+      "title": "Phase 1 Consultation",
+      "date": "2026-12-09T12:00:00Z",
+      "merger_id": "MN-90040",
+      "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-90040/FPA Patent Attorneys - Allens' Patent Attorney Practice - third-party questionnaire_1.pdf"
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-12-08T12:00:00Z",
@@ -19,6 +29,15 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-85072/Landmark Structures - CST - third-party questionnaire_0.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-90040",
+      "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
     },
     {
       "type": "waiver_determination",
@@ -991,6 +1010,6 @@
       "url_gh": "/mergers/WA-75063/SLB (Schlumberger) - Kelvion (WA-75063) - Notification waiver determination - 25 November 2026.pdf"
     }
   ],
-  "count": 101,
+  "count": 103,
   "days_back": 14
 }
