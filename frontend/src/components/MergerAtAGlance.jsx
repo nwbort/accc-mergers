@@ -49,10 +49,9 @@ function factRows(merger) {
   if (estimate?.expected_business_days && !merger.is_waiver
       && !merger.determination_publication_date && !merger.phase_1_determination
       && merger.status === MERGER_STATUS.UNDER_ASSESSMENT) {
-    const range = estimate.range_business_days?.length === 2
-      ? ` (${estimate.range_business_days[0]}–${estimate.range_business_days[1]})`
-      : '';
-    add('Typical phase 1', `${estimate.expected_business_days} business days${range}`);
+    // A forecast, so it reads as one: "about 20", not a figure with its
+    // spread in brackets.
+    add('Typical phase 1', `About ${estimate.expected_business_days} business days`);
   }
   return rows;
 }

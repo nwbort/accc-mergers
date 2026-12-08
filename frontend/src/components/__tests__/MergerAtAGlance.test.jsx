@@ -50,7 +50,7 @@ describe('MergerAtAGlance', () => {
       effective_notification_datetime: '2026-10-09T12:00:00Z',
       phase_1_estimate: { expected_business_days: 20, range_business_days: [16, 26] },
     });
-    expect(within(row('Typical phase 1')).getByText('20 business days (16–26)')).toBeInTheDocument();
+    expect(within(row('Typical phase 1')).getByText('About 20 business days')).toBeInTheDocument();
   });
 });
 
