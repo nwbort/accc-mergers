@@ -388,7 +388,9 @@ frontend/src/
 │                         #   promo.js (the dashboard's promo banners, in priority order),
 │                         #   recentEventTypes.js (label/icon/colour per recent-events.json
 │                         #   type, and whether the dashboard's Recent events timeline shows it;
-│                         #   key order is significance within a day)
+│                         #   key order is significance within a day),
+│                         #   eventAccents.js (each colour family's tile, label and hover on
+│                         #   both dashboard timelines: a row lights up in its event's colour)
 ├── context/              # TrackingContext.jsx — global merger + industry follow state via localStorage
 │                         #   (industry follows flag only new filings/determinations). What a follow
 │                         #   surfaces and each event's key are utils/trackedEvents.js, shared with

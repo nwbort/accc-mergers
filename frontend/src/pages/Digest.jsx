@@ -9,7 +9,7 @@ import PromoStack from '../components/PromoStack';
 import SEO from '../components/SEO';
 import { DIGEST_PROMOS } from '../constants/promo';
 import { API_ENDPOINTS, SUBSCRIBE_ENDPOINT } from '../config';
-import { formatDate, formatDigestRange } from '../utils/dates';
+import { formatDateMedium, formatDigestRange } from '../utils/dates';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTurnstile } from '../hooks/useTurnstile';
 import {
@@ -96,6 +96,21 @@ const SUMMARY_GRID_COLS = {
 const summaryGridCols = (cardCount) =>
   SUMMARY_GRID_COLS[cardCount > 7 ? Math.ceil(cardCount / 2) : cardCount] || '';
 
+// The navbar slides away while the page scrolls down and comes back while
+// it scrolls up, so where a section card should stop depends on which way
+// the jump goes: just under the top of the window going down (a fixed
+// scroll-margin left the end of the section before showing above it), and
+// clear of the returning navbar going up.
+const NAVBAR_HEIGHT_PX = 64;
+const SECTION_GAP_PX = 16;
+
+function scrollToSectionCard(element) {
+  const top = element.getBoundingClientRect().top + window.scrollY;
+  const goingDown = top - SECTION_GAP_PX > window.scrollY;
+  const offset = goingDown ? SECTION_GAP_PX : NAVBAR_HEIGHT_PX + SECTION_GAP_PX;
+  window.scrollTo({ top: Math.max(0, top - offset), behavior: 'smooth' });
+}
+
 const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
@@ -137,7 +152,7 @@ function DigestSectionCard({ id, title, colorKey, columns, children }) {
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-100">
           <thead>
-            <tr className="bg-gray-50/80">
+            <tr>
               {columns.map((col) => {
                 const label = typeof col === 'string' ? col : col.label;
                 const thClassName = typeof col === 'string' ? '' : (col.thClassName || '');
@@ -243,14 +258,14 @@ function GroupedDeterminationSection({
         mobileMeta={
           <span>
             Determined {merger.determination_publication_date
-              ? formatDate(merger.determination_publication_date)
+              ? formatDateMedium(merger.determination_publication_date)
               : 'N/A'}
           </span>
         }
       />
       <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
         {merger.determination_publication_date
-          ? formatDate(merger.determination_publication_date)
+          ? formatDateMedium(merger.determination_publication_date)
           : 'N/A'}
       </td>
       <DeterminationCell
@@ -267,7 +282,7 @@ function GroupedDeterminationSection({
       {groups.map((group) => (
         <Fragment key={group.label}>
           <tr>
-            <td colSpan={3} className={`px-5 sm:px-6 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider ${groupHeaderBgClass} border-t border-gray-100`}>
+            <td colSpan={3} className={`px-5 sm:px-6 py-2 ${SECTION_HEADING} ${groupHeaderBgClass}`}>
               {group.label}
             </td>
           </tr>
@@ -377,9 +392,7 @@ function Digest() {
   useEffect(() => {
     if (!digest || !hash) return;
     const element = document.getElementById(hash.slice(1));
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (element) scrollToSectionCard(element);
   }, [digest, hash]);
 
   const getFirstParagraph = (description) => {
@@ -411,9 +424,7 @@ function Digest() {
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (element) scrollToSectionCard(element);
   };
 
   if (loading) return <LoadingSpinner />;
@@ -530,14 +541,14 @@ function Digest() {
                     mobileMeta={
                       <span>
                         Notified {merger.effective_notification_datetime
-                          ? formatDate(merger.effective_notification_datetime)
+                          ? formatDateMedium(merger.effective_notification_datetime)
                           : 'N/A'}
                       </span>
                     }
                   />
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.effective_notification_datetime
-                      ? formatDate(merger.effective_notification_datetime)
+                      ? formatDateMedium(merger.effective_notification_datetime)
                       : 'N/A'}
                   </td>
                   <td className="px-5 sm:px-6 py-4 text-sm text-gray-600">
@@ -577,7 +588,7 @@ function Digest() {
                 <tr key={merger.merger_id} className="relative hover:bg-ceased-pale/40 transition-colors">
                   <MergerNameCell merger={merger} colorKey={DIGEST_COLOR_KEYS.CEASED} />
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-                    {merger.ceased_date ? formatDate(merger.ceased_date) : 'N/A'}
+                    {merger.ceased_date ? formatDateMedium(merger.ceased_date) : 'N/A'}
                   </td>
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                     {merger.stage || 'N/A'}
@@ -599,7 +610,7 @@ function Digest() {
                   <MergerNameCell merger={merger} colorKey={DIGEST_COLOR_KEYS.PHASE_2_REFERRAL} />
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                     {merger.phase_1_determination_date
-                      ? formatDate(merger.phase_1_determination_date)
+                      ? formatDateMedium(merger.phase_1_determination_date)
                       : 'N/A'}
                   </td>
                   <DeterminationCell merger={merger} colorKey={DIGEST_COLOR_KEYS.PHASE_2_REFERRAL} defaultDetermination={MERGER_STATUS.REFERRED_TO_PHASE_2} getDeterminationPdf={getDeterminationPdf} />
@@ -620,7 +631,7 @@ function Digest() {
                   <MergerNameCell merger={merger} colorKey={DIGEST_COLOR_KEYS.PHASE_2} />
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                     {merger.public_benefit_application_date
-                      ? formatDate(merger.public_benefit_application_date)
+                      ? formatDateMedium(merger.public_benefit_application_date)
                       : 'N/A'}
                   </td>
                   {/* The determination the application seeks to overturn: the
@@ -661,10 +672,10 @@ function Digest() {
                     <MergerNameCell
                       merger={merger}
                       colorKey={DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL}
-                      mobileMeta={<span>Filed {appeal.filed_date ? formatDate(appeal.filed_date) : 'N/A'}</span>}
+                      mobileMeta={<span>Filed {appeal.filed_date ? formatDateMedium(appeal.filed_date) : 'N/A'}</span>}
                     />
                     <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
-                      {appeal.filed_date ? formatDate(appeal.filed_date) : 'N/A'}
+                      {appeal.filed_date ? formatDateMedium(appeal.filed_date) : 'N/A'}
                     </td>
                     <td className="px-5 sm:px-6 py-4 text-sm text-gray-600">
                       <div>{APPEAL_TYPE_LABELS[appeal.appeal_type] || DEFAULT_APPEAL_LABEL}</div>
@@ -699,12 +710,12 @@ function Digest() {
                       <>
                         <div>
                           Notified {merger.effective_notification_datetime
-                            ? formatDate(merger.effective_notification_datetime)
+                            ? formatDateMedium(merger.effective_notification_datetime)
                             : 'N/A'}
                         </div>
                         <div>
                           Determination due {merger.end_of_determination_period
-                            ? formatDate(merger.end_of_determination_period)
+                            ? formatDateMedium(merger.end_of_determination_period)
                             : 'N/A'}
                         </div>
                       </>
@@ -712,12 +723,12 @@ function Digest() {
                   />
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.effective_notification_datetime
-                      ? formatDate(merger.effective_notification_datetime)
+                      ? formatDateMedium(merger.effective_notification_datetime)
                       : 'N/A'}
                   </td>
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.end_of_determination_period
-                      ? formatDate(merger.end_of_determination_period)
+                      ? formatDateMedium(merger.end_of_determination_period)
                       : 'N/A'}
                   </td>
                   <td className="px-5 sm:px-6 py-4 text-sm text-gray-600">
@@ -754,12 +765,12 @@ function Digest() {
                       <>
                         <div>
                           Notified {merger.effective_notification_datetime
-                            ? formatDate(merger.effective_notification_datetime)
+                            ? formatDateMedium(merger.effective_notification_datetime)
                             : 'N/A'}
                         </div>
                         <div>
                           Determination due {merger.end_of_determination_period
-                            ? formatDate(merger.end_of_determination_period)
+                            ? formatDateMedium(merger.end_of_determination_period)
                             : 'N/A'}
                         </div>
                       </>
@@ -767,12 +778,12 @@ function Digest() {
                   />
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.effective_notification_datetime
-                      ? formatDate(merger.effective_notification_datetime)
+                      ? formatDateMedium(merger.effective_notification_datetime)
                       : 'N/A'}
                   </td>
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.end_of_determination_period
-                      ? formatDate(merger.end_of_determination_period)
+                      ? formatDateMedium(merger.end_of_determination_period)
                       : 'N/A'}
                   </td>
                   <td className="px-5 sm:px-6 py-4 text-sm text-gray-600">
@@ -803,16 +814,16 @@ function Digest() {
                       colorKey={DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL}
                       mobileMeta={
                         <>
-                          <div>Filed {appeal.filed_date ? formatDate(appeal.filed_date) : 'N/A'}</div>
-                          <div>Hearing {appeal.hearing_date ? formatDate(appeal.hearing_date) : 'TBC'}</div>
+                          <div>Filed {appeal.filed_date ? formatDateMedium(appeal.filed_date) : 'N/A'}</div>
+                          <div>Hearing {appeal.hearing_date ? formatDateMedium(appeal.hearing_date) : 'TBC'}</div>
                         </>
                       }
                     />
                     <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
-                      {appeal.filed_date ? formatDate(appeal.filed_date) : 'N/A'}
+                      {appeal.filed_date ? formatDateMedium(appeal.filed_date) : 'N/A'}
                     </td>
                     <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
-                      {appeal.hearing_date ? formatDate(appeal.hearing_date) : 'TBC'}
+                      {appeal.hearing_date ? formatDateMedium(appeal.hearing_date) : 'TBC'}
                     </td>
                     <td className="px-5 sm:px-6 py-4 text-sm text-gray-600">
                       <div>{APPEAL_TYPE_LABELS[appeal.appeal_type] || DEFAULT_APPEAL_LABEL}</div>

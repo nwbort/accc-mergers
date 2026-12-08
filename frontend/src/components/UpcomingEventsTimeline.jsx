@@ -17,6 +17,7 @@ import { PHASES, isPublicBenefitStage } from '../constants/mergerStatus';
 import EmptyStateCard from './EmptyStateCard';
 import EventDayTimeline from './EventDayTimeline';
 import { mergerPath } from '../utils/slug';
+import { EVENT_ACCENTS } from '../constants/eventAccents';
 import { ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor';
 
 // A day with this many or more events of the same type collapses into a
@@ -28,60 +29,52 @@ import { ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor';
 const GROUP_COLLAPSE_THRESHOLD = 3;
 const LATER_GROUP_COLLAPSE_THRESHOLD = 2;
 
-// Each event type carries its own accent (icon tile + chip) so the kind of
-// deadline is recognisable at a glance, independent of the urgency colouring
-// that drives the day markers. Full class strings keep Tailwind's scanner happy.
+// Each event type carries its own colour family (constants/eventAccents.js:
+// icon tile, label, hover) so the kind of deadline is recognisable at a
+// glance, independent of the urgency colouring that drives the day markers.
 const EVENT_TYPES = {
   consultation_due: {
     label: 'Consultation',
     Icon: FaRegComments,
-    tile: 'bg-blue-50 text-blue-600',
-    chip: 'bg-blue-50 text-blue-700 border-blue-200/60',
+    ...EVENT_ACCENTS.blue,
   },
   notice_of_competition_concerns: {
     label: 'Concerns notice',
     Icon: FaTriangleExclamation,
-    tile: 'bg-amber-50 text-amber-700',
-    chip: 'bg-amber-50 text-amber-700 border-amber-200/60',
+    ...EVENT_ACCENTS.amber,
   },
   public_benefit_assessment: {
     label: 'Public benefit assessment',
     Icon: FaScaleBalanced,
-    tile: 'bg-teal-50 text-teal-700',
-    chip: 'bg-teal-50 text-teal-700 border-teal-200/60',
+    ...EVENT_ACCENTS.teal,
   },
   public_benefit_response_due: {
     label: 'Public benefit responses',
     Icon: FaRegComments,
-    tile: 'bg-teal-50 text-teal-700',
-    chip: 'bg-teal-50 text-teal-700 border-teal-200/60',
+    ...EVENT_ACCENTS.teal,
   },
   determination_due: {
     label: 'Determination',
     Icon: FaGavel,
-    tile: 'bg-purple-50 text-purple-600',
-    chip: 'bg-purple-50 text-purple-700 border-purple-200/60',
+    ...EVENT_ACCENTS.purple,
   },
   tribunal_hearing: {
     label: 'Tribunal hearing',
     Icon: FaScaleBalanced,
-    tile: 'bg-rose-50 text-rose-600',
-    chip: 'bg-rose-50 text-rose-700 border-rose-200/60',
+    ...EVENT_ACCENTS.rose,
   },
   // The other review of an ACCC decision, styled as its peer.
   federal_court_hearing: {
     label: 'Federal Court hearing',
     Icon: FaScaleBalanced,
-    tile: 'bg-rose-50 text-rose-600',
-    chip: 'bg-rose-50 text-rose-700 border-rose-200/60',
+    ...EVENT_ACCENTS.rose,
   },
 };
 
 const DEFAULT_EVENT_TYPE = {
   label: 'Event',
   Icon: FaGavel,
-  tile: 'bg-gray-100 text-gray-600',
-  chip: 'bg-gray-50 text-gray-700 border-gray-200/60',
+  ...EVENT_ACCENTS.gray,
 };
 
 const getEventType = (type) => EVENT_TYPES[type] || DEFAULT_EVENT_TYPE;
@@ -152,7 +145,7 @@ function listedDay(event) {
   return event.date.slice(0, 10);
 }
 
-// How a multi-day event's span reads beside its chip: "Ongoing until 19 Nov"
+// How a multi-day event's span reads beside its label: "Ongoing until 19 Nov"
 // once it has begun, "9 Nov – 19 Nov" before then.
 function spanLabel(event) {
   if (!event.end_date) return null;
@@ -162,12 +155,17 @@ function spanLabel(event) {
   return formatDateRange(event.date, event.end_date);
 }
 
-// The meta line after the chip: a multi-day event's span, then the matter.
+// The meta line after the type's label: a multi-day event's span, then the matter.
 function renderDetail(event) {
   const span = spanLabel(event);
   return (
     <>
-      {span && <span className="font-medium text-gray-700">{span}</span>}
+      {span && (
+        <>
+          <span className="font-medium text-gray-700">{span}</span>
+          <span aria-hidden="true">·</span>
+        </>
+      )}
       <span>{event.merger_id}</span>
       <span aria-hidden="true">·</span>
       <span className="truncate">{event.stage}</span>
