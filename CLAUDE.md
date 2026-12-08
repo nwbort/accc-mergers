@@ -192,7 +192,15 @@ frontend/src/
 │                         #   choice is a per-reader localStorage preference
 │                         #   (utils/mergerListView.js), not a URL param. Infinite scroll,
 │                         #   50 at a time
-│   ├── MergerDetail.jsx  # /mergers/:id and /mergers/:id/:slug
+│   ├── MergerDetail.jsx  # /mergers/:id and /mergers/:id/:slug. A hero in the matter's
+│                         #   colour with every action a pill (Track, Share, ACCC register,
+│                         #   determination), the assessment clock joined beneath it, then
+│                         #   two columns from lg: the story (callouts, commentary, the
+│                         #   description behind "Read more", the ACCC sections, the event
+│                         #   timeline) and the record (MergerComingUp, MergerAtAGlance,
+│                         #   parties, industries). On a phone the record's column is
+│                         #   `contents`, so its cards are ordered around the story. Similar
+│                         #   mergers close the page as list cards (SimilarMergerCards)
 │   ├── Industries.jsx    # /industries (not in the navbar; reachable from the command
 │                         #   palette and the `g i` shortcut)
 │   ├── IndustryDetail.jsx # /industries/:code and /industries/:code/:slug

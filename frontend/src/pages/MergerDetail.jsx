@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { flushSync } from 'react-dom';
 import { useParams, useNavigate, useLocation, Link } from 'react-router';
-import { FaChevronLeft, FaChevronRight, FaLink, FaComment, FaGavel, FaRegFileAlt } from 'react-icons/fa';
+import { FaChevronDown, FaChevronLeft, FaChevronRight, FaLink, FaComment, FaGavel, FaRegFileAlt } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorCard from '../components/ErrorCard';
@@ -18,7 +18,10 @@ import Phase2NoticeMattersSection from '../components/Phase2NoticeMattersSection
 import MergerTimeline from '../components/MergerTimeline';
 import MergerOutcomeHeading from '../components/MergerOutcomeHeading';
 import JudicialReviewCard from '../components/JudicialReviewCard';
-import StatusGlyph from '../components/StatusGlyph';
+import MergerComingUp from '../components/MergerComingUp';
+import MergerAtAGlance from '../components/MergerAtAGlance';
+import SimilarMergerCards from '../components/SimilarMergerCards';
+import { HEADER_BUTTON_BASE, HEADER_BUTTON_VARIANTS } from '../constants/headerButton';
 import { useTracking } from '../context/TrackingContext';
 import { useFetchData } from '../hooks/useFetchData';
 import { formatDateMedium, formatDateLong } from '../utils/dates';
@@ -31,7 +34,7 @@ import { getDecidedOutcome, getHeaderStatus, getPhaseStatus, getDeterminationDoc
 import { MERGER_STATUS } from '../constants/mergerStatus';
 import { RESTORE_LIST_POSITION_STATE } from '../utils/mergerListPosition';
 import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL, APPEAL_STATUS, APPEAL_OUTCOME_LABELS } from '../constants/appeal';
-import { REVIEW_FORUM_FEDERAL_COURT, judicialReviewsOf, judicialReviewState } from '../constants/judicialReview';
+import { REVIEW_FORUM_FEDERAL_COURT, judicialReviewsOf } from '../constants/judicialReview';
 import { OUTCOME_DOT_COLORS, DEFAULT_OUTCOME_DOT, APPEAL_DOT, getOutcomeDot } from '../constants/outcomeDotColors';
 import { getAppealFadeStyle, getOutcomeHeaderStyle } from '../constants/outcomeHeader';
 import { mergerDetailFetch } from '../utils/pageData';
@@ -110,6 +113,45 @@ function reviewDocumentsLabel(events) {
   const tribunal = events.some((e) => e.review_forum !== REVIEW_FORUM_FEDERAL_COURT);
   if (federalCourt && tribunal) return 'Tribunal and Federal Court documents';
   return federalCourt ? 'Federal Court documents' : 'tribunal appeal documents';
+}
+
+// A main-column section's title, set outside its card as the dashboard's
+// and the app's are: M3's title-large, emphasized.
+const SECTION_TITLE = 'text-xl type-emphasized text-gray-900 mb-3';
+
+// Past this many characters a description folds to its first part, behind
+// "Read more", as the app's does.
+const LONG_PROSE = 1200;
+
+function ExpandableProse({ text }) {
+  const [expanded, setExpanded] = useState(false);
+  const long = text.length > LONG_PROSE;
+  const panelId = useId();
+  return (
+    <>
+      <div
+        id={panelId}
+        className={`${PROSE_MARKDOWN} relative ${long && !expanded ? 'max-h-72 overflow-hidden' : ''}`}
+      >
+        <ReactMarkdown>{text}</ReactMarkdown>
+        {long && !expanded && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white" aria-hidden="true" />
+        )}
+      </div>
+      {long && (
+        <button
+          type="button"
+          onClick={() => setExpanded((open) => !open)}
+          className="press-morph mt-2 inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-secondary-container text-on-secondary-container text-sm font-semibold hover:shadow-card-hover"
+          aria-expanded={expanded}
+          aria-controls={panelId}
+        >
+          {expanded ? 'Show less' : 'Read more'}
+          <FaChevronDown className={`h-3 w-3 transition-transform duration-300 ease-spring ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      )}
+    </>
+  );
 }
 
 // How long a row reached from a notification link stays highlighted.
@@ -216,25 +258,25 @@ function MergerDetail() {
     const hiddenCount = parties.length - VISIBLE_COUNT;
 
     return (
-      <div className={`${CARD} p-6`}>
-        <h2 className={`${CARD_TITLE} mb-4`}>{title}</h2>
+      <div>
+        <h3 className={`${SECTION_HEADING} mb-2`}>{title}</h3>
         {visibleParties.map((party, idx) => (
-          <div key={`${partyType}-${party.name}-${party.identifier || idx}`} className="mb-3 last:mb-0">
+          <div key={`${partyType}-${party.name}-${party.identifier || idx}`} className="mb-2.5 last:mb-0">
             {party.party_page?.id ? (
               <Link
                 to={partyPath(party.party_page.id, party.party_page.name)}
                 className={party.party_page.curated
-                  ? 'font-medium text-primary hover:text-primary-dark transition-colors'
-                  : 'font-medium text-gray-900 hover:text-primary transition-colors'}
+                  ? 'text-sm font-semibold text-primary hover:text-primary-dark transition-colors'
+                  : 'text-sm font-semibold text-gray-900 hover:text-primary transition-colors'}
                 title={`View the party page for ${party.party_page.name || party.name}`}
               >
                 {party.name}
               </Link>
             ) : (
-              <span className="font-medium text-gray-900">{party.name}</span>
+              <span className="text-sm font-semibold text-gray-900">{party.name}</span>
             )}
             {party.identifier && (
-              <p className="text-sm text-gray-500">
+              <p className="text-xs text-gray-600">
                 {party.identifier_type ? `${party.identifier_type}: ` : ''}{party.identifier}
               </p>
             )}
@@ -244,7 +286,7 @@ function MergerDetail() {
           <button
             type="button"
             onClick={() => togglePartyExpand(partyType)}
-            className="text-sm text-primary hover:text-primary-dark font-medium mt-2 transition-colors"
+            className="press-morph inline-flex items-center h-8 -ml-3 px-3 mt-1 rounded-full text-xs font-semibold text-primary hover:bg-primary/[0.08]"
             aria-expanded={isExpanded}
           >
             {isExpanded ? 'Show less' : `Show ${hiddenCount} more`}
@@ -364,8 +406,9 @@ function MergerDetail() {
   // place the outcome appears.
   const showDeterminationField = Boolean(merger.accc_determination) && !decidedOutcome;
   const determinationDocUrl = getDeterminationDocUrl(merger);
-  const headerLinkClass =
-    `inline-flex items-center gap-1 text-sm transition-colors ${headerStyle.link} ${headerStyle.focus}`;
+  // The hero's links are pills beside Track and Share, in the same tone.
+  const heroButtons = HEADER_BUTTON_VARIANTS[headerStyle.tone];
+  const heroLinkClass = `${HEADER_BUTTON_BASE} ${heroButtons.inactive} ${heroButtons.focus || ''}`;
 
   // One entry per tribunal matter: each applicant can lodge its own (both
   // parties to MN-65005 did), and each has its own number, page and outcome.
@@ -378,7 +421,6 @@ function MergerDetail() {
   // Likewise one entry per Federal Court file.
   const judicialReviews = judicialReviewsOf(merger);
   const severalReviews = judicialReviews.length > 1;
-  const reviewFields = (tribunalMatters.length > 0 ? 1 : 0) + (judicialReviews.length > 0 ? 1 : 0);
 
   // Built by the same helper the build-time prerenderer uses, so the raw HTML
   // crawlers read and the head React renders here cannot drift apart.
@@ -404,7 +446,7 @@ function MergerDetail() {
         section={meta.section}
         structuredData={meta.structuredData}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         {/* Back button */}
         <Link
           to={backToMergers}
@@ -416,85 +458,74 @@ function MergerDetail() {
           Back to all mergers
         </Link>
 
-        {/* Header: as the Android app's, a hero block of its own filled with
-            the matter's colour, then the clock and timeline on a white card
-            joined to it. The pair is an M3 Expressive connected group: full
-            corners on the outside, small ones where they meet, 4px apart. */}
+        {/* Hero: as the Android app's, a block of its own filled with the
+            matter's colour (deep once decided, a tint while it runs), the
+            name set large, and every action a pill in one row beneath it.
+            The assessment clock hangs off it as an M3 Expressive connected
+            group: full corners outside, small ones where the two meet. */}
         <header
-          className={`rounded-t-3xl rounded-b-md px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8 ${headerBlockStyle ? '' : headerStyle.bg} ${headerStyle.text}`}
+          className={`rounded-t-3xl rounded-b-md px-6 pt-7 pb-6 sm:px-10 sm:pt-9 sm:pb-8 ${headerBlockStyle ? '' : headerStyle.bg} ${headerStyle.text}`}
           style={headerBlockStyle ?? undefined}
         >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <MergerOutcomeHeading merger={merger} />
-              <h1 className="mt-3 text-[1.75rem] leading-tight sm:text-4xl sm:leading-tight type-emphasized text-balance">
-                {merger.merger_name}
-              </h1>
-              <div className="mt-4 flex items-center gap-x-4 gap-y-2 flex-wrap">
-                <p className={`text-sm font-medium tabular-nums ${headerStyle.sub}`}>
-                  {merger.merger_id}
-                </p>
-                {merger.url && (
-                  <a
-                    href={merger.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={headerLinkClass}
-                    aria-label={`View ${merger.merger_name} on ACCC website`}
-                  >
-                    View on ACCC website
-                    <ExternalLinkIcon />
-                  </a>
-                )}
-                {/* The determination document moves up here for a decided
-                    matter, since the "Determination" field that used to
-                    carry it stands down below. */}
-                {decidedOutcome && determinationDocUrl && (
-                  <a
-                    href={determinationDocUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={headerLinkClass}
-                    aria-label={`View the determination document for ${merger.merger_name}`}
-                  >
-                    View determination
-                    <ExternalLinkIcon />
-                  </a>
-                )}
-              </div>
-            </div>
-            {/* The status badge that used to sit here, and the appeal badge
-                beside it, both stand down: the heading above states the
-                status and carries the appeal, so the corner is the Track and
-                Share buttons alone, in a row under the title on a phone. */}
-            <div className="flex flex-shrink-0 items-center gap-2">
-              <TrackButton
-                active={tracked}
-                onClick={() => toggleTracking(normalizedId)}
-                activeLabel="Tracking"
-                inactiveLabel="Track"
-                activeAriaLabel="Stop tracking this merger"
-                inactiveAriaLabel="Track this merger for updates"
-                tone={headerStyle.tone}
-              />
-              <ShareButton
-                path={meta.path}
-                title={shareTitle}
-                tone={headerStyle.tone}
-              />
-            </div>
+          <MergerOutcomeHeading merger={merger} />
+          <h1 className="mt-3 max-w-4xl text-[2rem] leading-[1.1] sm:text-[2.75rem] sm:leading-[1.08] type-emphasized text-balance">
+            {merger.merger_name}
+          </h1>
+          <p className={`mt-3 text-sm font-semibold tabular-nums tracking-wide ${headerStyle.sub}`}>
+            {merger.merger_id}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <TrackButton
+              active={tracked}
+              onClick={() => toggleTracking(normalizedId)}
+              activeLabel="Tracking"
+              inactiveLabel="Track"
+              activeAriaLabel="Stop tracking this merger"
+              inactiveAriaLabel="Track this merger for updates"
+              tone={headerStyle.tone}
+            />
+            <ShareButton
+              path={meta.path}
+              title={shareTitle}
+              tone={headerStyle.tone}
+            />
+            {merger.url && (
+              <a
+                href={merger.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={heroLinkClass}
+                aria-label={`View ${merger.merger_name} on ACCC website`}
+              >
+                ACCC register
+                <ExternalLinkIcon />
+              </a>
+            )}
+            {/* The determination document, for a decided matter: the
+                "Determination" field that used to carry it stands down. */}
+            {decidedOutcome && determinationDocUrl && (
+              <a
+                href={determinationDocUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={heroLinkClass}
+                aria-label={`View the determination document for ${merger.merger_name}`}
+              >
+                Determination
+                <ExternalLinkIcon />
+              </a>
+            )}
           </div>
         </header>
 
-        <div className="bg-white rounded-t-md rounded-b-3xl p-6 sm:px-8 mt-1 mb-6">
-          {/* Business day progress (non-waiver matters under assessment) */}
-          {businessDayProgress && (
-            <div className="mb-4">
-              <BusinessDayProgress merger={merger} />
-            </div>
-          )}
-
-          {/* Assessment timeline */}
+        <section
+          className="bg-white rounded-t-md rounded-b-3xl px-6 pt-5 pb-6 sm:px-10 mt-1 mb-8"
+          aria-labelledby="assessment-timeline-heading"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h2 id="assessment-timeline-heading" className={SECTION_HEADING}>Assessment timeline</h2>
+            {businessDayProgress && <BusinessDayProgress merger={merger} />}
+          </div>
           <div
             id={ASSESSMENT_TIMELINE_ANCHOR}
             className={`scroll-mt-24 rounded-lg transition-shadow duration-500 ${
@@ -503,110 +534,60 @@ function MergerDetail() {
           >
             <MergerTimeline merger={merger} />
           </div>
+        </section>
 
-          {/* Determination & appeal. The stage that used to lead this row
-              now rides on the status line above the title. */}
-          {(showDeterminationField || reviewFields > 0) && (
-            <div className={`grid grid-cols-1 ${
-              (showDeterminationField ? 1 : 0) + reviewFields > 1 ? 'md:grid-cols-2' : 'md:grid-cols-1'
-            } gap-6 mt-6 pt-6 border-t border-surface-container-high`}>
-              {showDeterminationField && (
-                <div>
-                  <h2 className={`${SECTION_HEADING} mb-1.5`}>
-                    Determination
-                  </h2>
-                  <p className="text-sm font-medium text-gray-900">
-                    {determinationDocUrl ? (
-                      <a
-                        href={determinationDocUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-primary hover:text-primary-dark transition-colors"
-                        aria-label={`View determination document: ${merger.accc_determination} (opens in new tab)`}
-                      >
-                        {merger.accc_determination}
-                        <ExternalLinkIcon />
-                      </a>
-                    ) : (
-                      merger.accc_determination
-                    )}
-                  </p>
-                </div>
-              )}
-              {tribunalMatters.length > 0 && (
-                <div>
-                  <h2 className={`${SECTION_HEADING} mb-1.5`}>
-                    {severalMatters ? 'Tribunal appeals' : 'Tribunal appeal'}
-                  </h2>
-                  <ul className="space-y-1">
-                    {tribunalMatters.map((appeal, i) => {
-                      const state = appeal.status === APPEAL_STATUS.CONCLUDED
-                        ? (APPEAL_OUTCOME_LABELS[appeal.outcome] || 'Concluded')
-                        : 'Ongoing';
-                      // With several matters, each says which it is.
-                      const text = severalMatters && appeal.tribunal_number
-                        ? `${appeal.tribunal_number}: ${state}`
-                        : state;
-                      return (
-                        <li key={appeal.tribunal_number || i} className="text-sm font-medium text-gray-900">
-                          {appeal.tribunal_url ? (
-                            <a
-                              href={appeal.tribunal_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-primary hover:text-primary-dark transition-colors"
-                              aria-label={`View this matter on the Australian Competition Tribunal website${appeal.tribunal_number ? ` (${appeal.tribunal_number})` : ''}: ${state}`}
-                            >
-                              {text}
-                              <ExternalLinkIcon />
-                            </a>
-                          ) : (
-                            text
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
-              {judicialReviews.length > 0 && (
-                <div>
-                  <h2 className={`${SECTION_HEADING} mb-1.5`}>
-                    {severalReviews ? 'Judicial reviews' : 'Judicial review'}
-                  </h2>
-                  <ul className="space-y-1">
-                    {judicialReviews.map((review, i) => {
-                      const state = judicialReviewState(review);
-                      // As for the Tribunal: with several files, each says which it is.
-                      const text = severalReviews && review.case_number
-                        ? `${review.case_number}: ${state}`
-                        : state;
-                      return (
-                        <li key={review.case_number || i} className="text-sm font-medium text-gray-900">
-                          {review.case_url ? (
-                            <a
-                              href={review.case_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-primary hover:text-primary-dark transition-colors"
-                              aria-label={`View this file on the Commonwealth Courts Portal${review.case_number ? ` (${review.case_number})` : ''}: ${state}`}
-                            >
-                              {text}
-                              <ExternalLinkIcon />
-                            </a>
-                          ) : (
-                            text
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
+        {/* Two columns from lg: the story on the left, the record on the
+            right. On a phone the right column dissolves (`contents`) so its
+            cards can be ordered around the story: what's coming and the
+            facts straight after the clock, the parties and industries after
+            the reading. Each card is a labelled section of its own, so the
+            column needs no landmark. */}
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:items-start">
+          <div className="contents lg:flex lg:flex-col lg:gap-6 lg:col-start-2 lg:row-start-1">
+            <div className="order-1 flex flex-col gap-6 empty:hidden">
+            <MergerComingUp merger={merger} />
+
+            <MergerAtAGlance
+              merger={merger}
+              showDeterminationField={showDeterminationField}
+              determinationDocUrl={determinationDocUrl}
+              tribunalMatters={tribunalMatters}
+              judicialReviews={judicialReviews}
+            />
             </div>
-          )}
-        </div>
 
+            <div className="order-3 flex flex-col gap-6">
+            <section className={`${CARD} p-6`} aria-labelledby="parties-heading">
+              <h2 id="parties-heading" className={`${CARD_TITLE} mb-4`}>Parties</h2>
+              <div className="space-y-5">
+                {renderPartyList(merger.acquirers, 'acquirers', 'Acquirers')}
+                {renderPartyList(merger.targets, 'targets', 'Targets')}
+                {merger.other_parties && merger.other_parties.length > 0 &&
+                  renderPartyList(merger.other_parties, 'other_parties', 'Other parties')
+                }
+              </div>
+            </section>
+
+            {merger.anzsic_codes && merger.anzsic_codes.length > 0 && (
+              <section className={`${CARD} p-6`} aria-labelledby="industries-heading">
+                <h2 id="industries-heading" className={`${CARD_TITLE} mb-4`}>Industries</h2>
+            <div className="flex flex-wrap gap-2">
+              {merger.anzsic_codes.map((code) => (
+                <Link
+                  key={`anzsic-${code.code || code.name}`}
+                  to={code.code ? industryPath(code.code, code.name) : `/mergers?q=${encodeURIComponent(code.name)}`}
+                  className="press-morph inline-flex items-center min-h-8 py-1 px-3 rounded-lg text-sm font-medium text-gray-700 border border-outline-variant hover:bg-primary/[0.08] hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {code.name}
+                </Link>
+              ))}
+            </div>
+              </section>
+            )}
+            </div>
+          </div>
+
+          <div className="order-2 min-w-0 lg:col-start-1 lg:row-start-1 [&>*:last-child]:mb-0">
         {/* Estimated start of pre-notification (inferred, mandatory-regime
             notifications only) */}
         <PreNotificationEstimate merger={merger} />
@@ -747,25 +728,14 @@ function MergerDetail() {
           </div>
         )}
 
-        {/* Parties */}
-        <div className={`grid grid-cols-1 ${merger.other_parties && merger.other_parties.length > 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4 mb-6`}>
-          {renderPartyList(merger.acquirers, 'acquirers', 'Acquirers')}
-          {renderPartyList(merger.targets, 'targets', 'Targets')}
-          {merger.other_parties && merger.other_parties.length > 0 &&
-            renderPartyList(merger.other_parties, 'other_parties', 'Other parties')
-          }
-        </div>
-
         {/* Description */}
         {merger.merger_description && (
-          <div className={`${CARD} p-6 mb-6`}>
-            <h2 className={`${CARD_TITLE} mb-4`}>
-              Description
-            </h2>
-            <div className={PROSE_MARKDOWN}>
-              <ReactMarkdown>{merger.merger_description}</ReactMarkdown>
+          <section className="mb-6" aria-labelledby="description-heading">
+            <h2 id="description-heading" className={SECTION_TITLE}>About the acquisition</h2>
+            <div className={`${CARD} p-6 sm:p-7`}>
+              <ExpandableProse text={merger.merger_description} />
             </div>
-          </div>
+          </section>
         )}
 
         {/* Questionnaire */}
@@ -773,32 +743,11 @@ function MergerDetail() {
           <QuestionnaireSection mergerId={merger.merger_id} events={merger.events} />
         )}
 
-        {/* Industries */}
-        {merger.anzsic_codes && merger.anzsic_codes.length > 0 && (
-          <div className={`${CARD} p-6 mb-6`}>
-            <h2 className={`${CARD_TITLE} mb-4`}>
-              Industries
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {merger.anzsic_codes.map((code) => (
-                <Link
-                  key={`anzsic-${code.code || code.name}`}
-                  to={code.code ? industryPath(code.code, code.name) : `/mergers?q=${encodeURIComponent(code.name)}`}
-                  className="press-morph inline-flex items-center h-8 px-3 rounded-lg text-sm font-medium text-gray-700 border border-outline-variant hover:bg-primary/[0.08] hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  {code.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Timeline */}
         {sortedEvents.length > 0 && (
-          <div className={`${CARD} p-6`}>
-            <h2 className={`${CARD_TITLE} mb-6`}>
-              Timeline & Events
-            </h2>
+          <section aria-labelledby="events-heading">
+            <h2 id="events-heading" className={SECTION_TITLE}>Timeline</h2>
+            <div className={`${CARD} p-6 sm:p-7`}>
             {/* As the app's timeline: a small dot on a thin rail, the date above
                 the title, the document as a tonal chip. */}
             <div className="flow-root">
@@ -807,7 +756,7 @@ function MergerDetail() {
                   const isLastRow = rowIdx === timelineRows.length - 1;
                   const connector = !isLastRow && (
                     <span
-                      className="absolute top-3 left-3 -ml-px h-full w-0.5 bg-surface-container-high"
+                      className="absolute top-3 left-3 sm:left-[7.75rem] -ml-px h-full w-0.5 bg-surface-container-high"
                       aria-hidden="true"
                     />
                   );
@@ -818,6 +767,7 @@ function MergerDetail() {
                         <div className="relative pb-6">
                           {connector}
                           <div className="relative flex gap-4">
+                            <div className="hidden sm:block w-24 flex-shrink-0" aria-hidden="true" />
                             <div className="h-6 w-6 flex-shrink-0" aria-hidden="true" />
                             <div className="min-w-0 flex-1 -mt-1">
                               <button
@@ -849,16 +799,21 @@ function MergerDetail() {
                     <div className="relative pb-6">
                       {connector}
                       <div className="relative flex gap-4">
+                        {/* From sm the date takes a column of its own, so the
+                            list reads down its dates as an agenda does. */}
+                        <p className="hidden sm:block w-24 flex-shrink-0 text-right text-xs font-semibold text-gray-600 tabular-nums leading-6">
+                          {formatDateMedium(event.date)}
+                        </p>
                         <span className={`h-6 w-6 flex-shrink-0 rounded-full flex items-center justify-center ring-4 ring-white ${dot.ring}`}>
                           <span className={`h-2.5 w-2.5 rounded-full ${dot.dot}`} />
                         </span>
                         <div className={`min-w-0 flex-1 rounded-lg transition-colors duration-500 ${
                           anchor && highlightedAnchor === anchor ? 'bg-accent/10 ring-2 ring-accent/40 ring-offset-2' : ''
                         }`}>
-                          <p className="text-xs font-medium text-gray-500 tabular-nums leading-6">
+                          <p className="sm:hidden text-xs font-medium text-gray-600 tabular-nums leading-6">
                             {formatDateMedium(event.date)}
                           </p>
-                          <p className={`text-sm text-gray-900 ${event.is_determination_event ? 'font-semibold' : 'font-medium'}`}>
+                          <p className={`text-sm leading-6 text-gray-900 ${event.is_determination_event ? 'font-semibold' : 'font-medium'}`}>
                             {event.display_title || event.title}
                           </p>
                           {event.is_appeal && (event.appeal_filed_by || event.appeal_confidentiality || event.court_outcome) && (
@@ -913,51 +868,18 @@ function MergerDetail() {
                 })}
               </ul>
             </div>
-          </div>
+            </div>
+          </section>
         )}
+          </div>
+        </div>
 
         {/* Similar Mergers */}
         {merger.similar_mergers && merger.similar_mergers.length > 0 && (
-          <div className={`${CARD} p-6 mt-6`}>
-            <h2 className={`${CARD_TITLE} mb-4`}>
-              You might be interested in
-            </h2>
-            {/* As the app's list rows: the outcome's shape leading, the name
-                and parties, and the outcome in words at the end. */}
-            <ul className="-mx-3 space-y-1">
-              {merger.similar_mergers.map((similar) => (
-                <li key={similar.merger_id}>
-                  <Link
-                    to={mergerPath(similar.merger_id, similar.merger_name)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-primary/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors group"
-                  >
-                    <StatusGlyph
-                      status={similar.status}
-                      determination={similar.accc_determination}
-                      decorative
-                    />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors truncate">
-                        {similar.merger_name}
-                      </p>
-                      <p className="text-xs text-gray-600 mt-0.5 truncate">
-                        {[
-                          ...(similar.acquirers || []),
-                          '→',
-                          ...(similar.targets || []),
-                        ].join(' ')}
-                      </p>
-                    </div>
-                    {(similar.accc_determination || similar.status) && (
-                      <span className="flex-shrink-0 text-xs font-medium text-gray-600">
-                        {similar.accc_determination || similar.status}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <section className="mt-10" aria-labelledby="similar-heading">
+            <h2 id="similar-heading" className={SECTION_TITLE}>Similar mergers</h2>
+            <SimilarMergerCards mergers={merger.similar_mergers} />
+          </section>
         )}
       </div>
     </>

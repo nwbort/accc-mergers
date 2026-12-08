@@ -12,7 +12,9 @@ function BusinessDayProgress({ merger }) {
   const { elapsed, total, overdue } = progress;
 
   return (
-    <p className={`text-xs font-medium ${overdue ? 'text-amber-700' : 'text-gray-500'}`}>
+    <p className={`inline-flex items-center h-7 px-3 rounded-full text-xs font-semibold tabular-nums ${
+      overdue ? 'bg-amber-100 text-amber-800' : 'bg-surface-container text-gray-700'
+    }`}>
       {overdue ? 'Determination overdue' : `Business day ${elapsed} of ${total}`}
     </p>
   );

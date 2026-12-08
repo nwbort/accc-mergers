@@ -12,7 +12,8 @@
  *     result is what the reader came for, and the colour is the page's loudest
  *     statement.
  *   - **Live** matters take a pale tint of their status colour with dark text
- *     (ON_LIGHT): the same tint the merger list's card for it wears. A matter that has
+ *     (ON_LIGHT): a pale container of its status colour (the brand's mint while
+ *     under assessment). A matter that has
  *     not finished has nothing to announce yet; shouting a provisional status
  *     in the same voice as a determination would tell the reader the wrong
  *     thing, and nine pages in ten are live.
@@ -24,7 +25,7 @@
  * its own somewhere else on the page.
  *
  * The deep fills are the ones the dashboard card grids use for the same
- * outcomes (constants/cardStyles.js) and the pale ones are the merger list
+ * outcomes (constants/cardStyles.js) and the pale ones mostly the merger list
  * cards' tints (constants/outcomeCard.js), so a matter reads as the same colour
  * on its card and on its page. They are kept separate from both because the
  * header needs things they don't: a link treatment, a focus-ring treatment
@@ -39,7 +40,8 @@
  * rather than the site-wide primary green, which would sit under the 3:1 a
  * focus indicator needs (WCAG 1.4.11). On the pale fills the binding constraint
  * is the other way up: `sub` is gray-600, not the gray-500 it would be on
- * white, which stays over 5.9:1 on the deepest tint (see outcomeCard.js).
+ * white, which stays over 5.9:1 on the deepest tint (see outcomeCard.js) and
+ * 6.2:1 on the primary container.
  *
  * `accent` is the status colour as a plain hex, the Tailwind shade named
  * alongside it: the deep fill's own colour, which the appeal fade below starts
@@ -116,8 +118,11 @@ export const OUTCOME_HEADER_STYLES = {
     ...ON_LIGHT,
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
-    bg: 'bg-[color-mix(in_srgb,#335145_18%,white)]',
-    heading: 'text-primary',
+    // The scheme's primary container rather than the list card's grey-green
+    // tint: the brand's own mint, so a running matter's page reads as alive
+    // rather than as a grey slab. Every layer on it is over 6:1.
+    bg: 'bg-primary-container',
+    heading: 'text-on-primary-container',
     accent: '#335145', // primary
     ...ON_LIGHT,
   },
