@@ -19,6 +19,14 @@ const UNDER_ASSESSMENT_STYLE = {
   chip: 'bg-primary/5 text-primary border border-primary/20',
 };
 
+// The same card when it is new: its grey border would sit just inside the blue
+// ring as a second line, so the border goes transparent and the ring alone
+// outlines it.
+const UNDER_ASSESSMENT_NEW_STYLE = {
+  ...UNDER_ASSESSMENT_STYLE,
+  bg: 'bg-white border border-transparent',
+};
+
 // Tribunal appeal activity cards get their own indigo treatment (matching the
 // "Under appeal" badge) so they read as a distinct kind of event among the
 // recent notifications.
@@ -31,16 +39,17 @@ const APPEAL_CARD_STYLE = {
 
 function getMergerCardStyle(merger) {
   if (merger.is_appeal) return APPEAL_CARD_STYLE;
+  const isNew = isNewItem(merger.merger_id);
   const base =
     !merger.accc_determination && merger.status === MERGER_STATUS.UNDER_ASSESSMENT
-      ? UNDER_ASSESSMENT_STYLE
+      ? isNew ? UNDER_ASSESSMENT_NEW_STYLE : UNDER_ASSESSMENT_STYLE
       : getCardStyle({
           determination: merger.accc_determination,
           status: merger.status,
         });
   // Highlight recently notified mergers the visitor hasn't seen yet (those that
   // also show a "New" badge) with a blue ring so they stand out.
-  return isNewItem(merger.merger_id) ? { ...base, border: NEW_ITEM_BORDER } : base;
+  return isNew ? { ...base, border: NEW_ITEM_BORDER } : base;
 }
 
 // A merger and its appeal can both land in the list; the appeal card gets a
