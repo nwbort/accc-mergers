@@ -341,8 +341,9 @@ frontend/src/
 │                         #     the name and one meta line (id, dates, business
 │                         #     day). Two to a row from `lg`. StatusBadge and
 │                         #     StatusGlyph resolve the outcome through the same
-│                         #     utils/statusDisplay.js. The compact industry rows
-│                         #     and commentary keep the edge rail
+│                         #     utils/statusDisplay.js. /commentary wears the
+│                         #     same card, with its notes on a white panel inside.
+│                         #     The compact industry rows keep the edge rail
 │                         #     (constants/outcomeRail.js).
 │                         #   - Tracking/notifications: TrackButton, NotificationPanel,
 │                         #     BellIcon

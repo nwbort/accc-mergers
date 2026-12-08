@@ -1,5 +1,7 @@
 """Commentary index — ``commentary.json``."""
 
+from ..loaders import FORWARD_REFILE_RELATIONSHIPS
+
 
 def _appeal_summary(m: dict) -> dict | None:
     """Slim appeal fields needed to render the status badge's appeal suffix.
@@ -39,6 +41,7 @@ def generate(mergers: list, commentary: dict) -> dict:
                 "merger_name": m.get('merger_name'),
                 "status": m.get('status'),
                 "accc_determination": m.get('accc_determination'),
+                "has_conditions": m.get('has_conditions', False),
                 "is_waiver": m.get('is_waiver', False),
                 "effective_notification_datetime": m.get('effective_notification_datetime'),
                 "determination_publication_date": m.get('determination_publication_date'),
@@ -56,6 +59,10 @@ def generate(mergers: list, commentary: dict) -> dict:
                     item["appeal"] = appeal
             if m.get('under_judicial_review'):
                 item["under_judicial_review"] = True
+            # Refiled from a declined waiver, as list.py reads it, for the
+            # card's Refiled flag.
+            if (m.get('related_merger') or {}).get('relationship') in FORWARD_REFILE_RELATIONSHIPS:
+                item["is_refiled"] = True
             items.append(item)
 
     # Sort by most recent comment date descending
