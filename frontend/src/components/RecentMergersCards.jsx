@@ -8,23 +8,16 @@ import WaiverBadge from './WaiverBadge';
 import RefiledBadge from './RefiledBadge';
 import EmptyStateCard from './EmptyStateCard';
 
-// Mergers still under assessment stay calm: a white card with a green
-// (primary) border, the inline chips tinted green to sit on the white
-// surface. Anything with a determination (e.g. approved) falls through to
-// getCardStyle so it renders identically to the recent determinations cards.
+// Mergers still under assessment stay calm: a tonal primary-container card,
+// pale beside the deep fills of decided matters, with its chips a lighter
+// tone of the same container. Anything with a determination (e.g. approved)
+// falls through to getCardStyle so it renders identically to the recent
+// determinations cards. A new one takes the blue ring like any other card.
 const UNDER_ASSESSMENT_STYLE = {
-  bg: 'bg-white border border-primary/40 hover:border-primary',
+  bg: 'bg-primary-container hover:shadow-card-hover',
   text: 'text-gray-900',
-  sub: 'text-gray-500',
-  chip: 'bg-primary/5 text-primary border border-primary/20',
-};
-
-// The same card when it is new: its grey border would sit just inside the blue
-// ring as a second line, so the border goes transparent and the ring alone
-// outlines it.
-const UNDER_ASSESSMENT_NEW_STYLE = {
-  ...UNDER_ASSESSMENT_STYLE,
-  bg: 'bg-white border border-transparent',
+  sub: 'text-on-primary-container',
+  chip: 'bg-white/70 text-on-primary-container',
 };
 
 // Tribunal appeal activity cards get their own indigo treatment (matching the
@@ -42,7 +35,7 @@ function getMergerCardStyle(merger) {
   const isNew = isNewItem(merger.merger_id);
   const base =
     !merger.accc_determination && merger.status === MERGER_STATUS.UNDER_ASSESSMENT
-      ? isNew ? UNDER_ASSESSMENT_NEW_STYLE : UNDER_ASSESSMENT_STYLE
+      ? UNDER_ASSESSMENT_STYLE
       : getCardStyle({
           determination: merger.accc_determination,
           status: merger.status,

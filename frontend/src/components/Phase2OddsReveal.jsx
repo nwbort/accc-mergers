@@ -94,7 +94,7 @@ function Phase2OddsReveal({ merger, children }) {
           // figures. Each line below sets the weight and case it wants.
           className="absolute right-0 top-full mt-2 z-30 w-52 rounded-2xl bg-surface-container px-4 py-3 text-left normal-case tracking-normal font-normal shadow-elevated animate-pop-in origin-top-right"
         >
-          <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-700">
+          <span className="block text-xs font-semibold tracking-wide text-amber-800">
             Est. probability of Phase 2 referral
           </span>
           {percent != null ? (

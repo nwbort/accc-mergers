@@ -212,13 +212,8 @@ code {
   /* Remove card shadows for cleaner print */
   .shadow-card,
   .shadow-card-hover,
-  .shadow-glass {
+  .shadow-elevated {
     box-shadow: none !important;
-  }
-
-  /* Ensure cards have visible borders when printed */
-  .border-gray-100 {
-    border-color: #d1d5db !important;
   }
 
   /* Cards are told from the page by tone on screen; paper has no tint. */

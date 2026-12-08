@@ -11,7 +11,7 @@ import { formatDate } from '../utils/dates';
 import { mergerPath } from '../utils/slug';
 import { CARD } from '../utils/classNames';
 
-const HEADER_CELL = 'px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap';
+const HEADER_CELL = 'px-4 py-3 text-xs font-semibold text-gray-600 tracking-wide whitespace-nowrap';
 
 // A column header that sorts the list by its field. The sort itself lives in
 // ?sort=, shared with the select above the list, so the two never disagree.
@@ -26,8 +26,8 @@ function SortableHeader({ field, label, sortField, sortDir, onSort, className = 
       <button
         type="button"
         onClick={() => onSort(field)}
-        className={`inline-flex items-center gap-1.5 uppercase tracking-wider hover:text-gray-700 transition-colors ${
-          active ? 'text-gray-700' : ''
+        className={`inline-flex items-center gap-1.5 hover:text-gray-900 transition-colors ${
+          active ? 'text-gray-900' : ''
         }`}
       >
         {label}

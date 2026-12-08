@@ -17,7 +17,7 @@ import {
   DIGEST_COLOR_CLASSES as COLOR_CLASSES,
   MERGER_STATUS,
 } from '../constants/mergerStatus';
-import { CARD, SECTION_HEADING } from '../utils/classNames';
+import { CARD, SECTION_HEADING, TEXT_FIELD } from '../utils/classNames';
 import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL } from '../constants/appeal';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { digestFetch } from '../utils/pageData';
@@ -386,7 +386,7 @@ function DigestSignup() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={status === 'loading'}
-              className="w-full rounded-lg border border-outline px-4 py-3 text-sm text-gray-900 placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
+              className={`w-full ${TEXT_FIELD}`}
             />
           </div>
           <button

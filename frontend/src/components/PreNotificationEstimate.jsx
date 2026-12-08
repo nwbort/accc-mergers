@@ -79,7 +79,7 @@ function ConfidenceMark({ confidence, children }) {
         // above would put the label over the words it is annotating.
         <span
           aria-hidden="true"
-          className="absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white shadow-lg"
+          className="absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded bg-gray-800 px-2 h-6 inline-flex items-center text-xs font-medium text-white"
         >
           {label}
         </span>

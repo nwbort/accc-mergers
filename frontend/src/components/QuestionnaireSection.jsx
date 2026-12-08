@@ -181,7 +181,7 @@ function QuestionnaireSection({ mergerId, events }) {
                 return (
                   <li key={q.number}>
                     {showSectionHeader && (
-                      <p className={`text-xs font-semibold text-gray-500 uppercase tracking-wider ${idx > 0 ? 'mt-3' : ''} mb-3`}>
+                      <p className={`text-xs font-semibold text-gray-500 tracking-wide ${idx > 0 ? 'mt-3' : ''} mb-3`}>
                         {q.section}
                       </p>
                     )}

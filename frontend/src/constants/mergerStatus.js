@@ -96,20 +96,23 @@ export const PHASE_2_OUTCOME_ORDER = [
 ];
 
 // Fallback Tailwind classes for StatusBadge when no specific status matches.
-export const DEFAULT_STATUS_STYLE = 'bg-gray-50 text-gray-600 border-gray-200/60';
+export const DEFAULT_STATUS_STYLE = 'bg-gray-100 text-gray-700 border-transparent';
 
-// StatusBadge: status/determination → Tailwind classes.
+// StatusBadge: status/determination → Tailwind classes. Tonal chips, as
+// M3's: a 100-tone fill with no outline (the border is transparent so a
+// badge keeps its footprint beside a solid one), text on the 700/800 shade
+// so it clears 4.5:1 on the fill.
 // Determinations take precedence over statuses in StatusBadge (see component).
 export const STATUS_COLORS = {
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-50 text-emerald-700 border-emerald-200/60',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-50 text-emerald-700 border-emerald-200/60',
-  [MERGER_STATUS.DECLINED]: 'bg-red-50 text-red-700 border-red-200/60',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-50 text-red-700 border-red-200/60',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-50 text-amber-700 border-amber-200/60',
-  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary/5 text-primary border-primary/20',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-50 text-orange-700 border-orange-200/60',
+  [MERGER_STATUS.APPROVED]: 'bg-emerald-100 text-emerald-700 border-transparent',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-100 text-emerald-700 border-transparent',
+  [MERGER_STATUS.DECLINED]: 'bg-red-100 text-red-700 border-transparent',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-100 text-red-700 border-transparent',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-100 text-amber-800 border-transparent',
+  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary-container text-on-primary-container border-transparent',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-100 text-orange-800 border-transparent',
   [MERGER_STATUS.ASSESSMENT_COMPLETED]: DEFAULT_STATUS_STYLE,
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-50 text-purple-700 border-purple-200/60',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-100 text-purple-700 border-transparent',
 };
 
 // StatusBadge: status/determination → the solid treatment.
@@ -151,6 +154,11 @@ export const SOLID_BADGE_SHAPE_CLASSES = 'px-2.5 py-1 rounded-full text-xs font-
 // symbol-only square, for the merger table at phone width where the worded
 // chips don't fit. 24px, so it also clears WCAG 2.5.8's target size should a
 // glyph ever become interactive. Shared for the same reason as the shape above.
+// Shape/typography of the flag badges' tinted form (Waiver, Refiled, Under
+// appeal, judicial review, materially incomplete): the same 8px-cornered
+// tonal chip StatusBadge's tint uses.
+export const TINT_BADGE_SHAPE_CLASSES = 'px-2.5 py-1 rounded-lg text-xs font-medium leading-none';
+
 export const GLYPH_BADGE_SHAPE_CLASSES = 'w-6 h-6 rounded-full justify-center text-xs font-bold leading-none';
 
 // The outcomes that take the solid treatment even on the tinted badge. A

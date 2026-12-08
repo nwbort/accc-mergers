@@ -123,7 +123,7 @@ function HintPanel({ hint, onClose }) {
       className="mt-3 w-full sm:max-w-sm rounded-xl bg-surface-container-low px-4 py-3"
     >
       <div className="flex items-start gap-2">
-        <p className="flex-1 text-xs font-semibold uppercase tracking-wider text-phase-1-dark">
+        <p className="flex-1 text-sm font-semibold text-phase-1-dark">
           {hint.title}
         </p>
         <button
@@ -670,7 +670,7 @@ function MergerTimeline({ merger }) {
           {midPct !== null && (
             <span
               className={`${aboveLine} ${
-                midIsDetermination ? labelClass : 'text-xs font-semibold text-primary uppercase tracking-wider'
+                midIsDetermination ? labelClass : 'text-xs font-semibold text-primary tracking-wide'
               }`}
               style={midStyle}
             >
@@ -682,7 +682,7 @@ function MergerTimeline({ merger }) {
               the "Today" label above. */}
           {showExpectedLabel && (
             <span
-              className={`${aboveLine} text-[10px] font-semibold text-phase-1-dark uppercase tracking-wider leading-tight`}
+              className={`${aboveLine} text-[11px] font-semibold text-phase-1-dark tracking-wide leading-tight`}
               style={expectedStyle}
             >
               Expected determination
@@ -693,7 +693,7 @@ function MergerTimeline({ merger }) {
               "Today" label. */}
           {showSoonLabel && (
             <span
-              className={`${aboveLine} text-[10px] font-semibold text-phase-1-dark uppercase tracking-wider leading-tight`}
+              className={`${aboveLine} text-[11px] font-semibold text-phase-1-dark tracking-wide leading-tight`}
               style={soonLabelStyle}
             >
               Expected determination soon
@@ -821,7 +821,7 @@ function MergerTimeline({ merger }) {
                 visible if the determination landed on or past the deadline */}
             {decisionPct !== null && (
               <span
-                className={`absolute top-1/2 h-3.5 w-3.5 rounded-full ring-2 ring-white shadow-sm ${outcomeDot}`}
+                className={`absolute top-1/2 h-3.5 w-3.5 rounded-full ring-2 ring-white ${outcomeDot}`}
                 style={{ left: `${decisionPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Determination"
@@ -830,7 +830,7 @@ function MergerTimeline({ merger }) {
             {/* Today marker */}
             {todayPct !== null && (
               <span
-                className="absolute top-1/2 h-3.5 w-3.5 rounded-full bg-white ring-2 ring-primary shadow-sm"
+                className="absolute top-1/2 h-3.5 w-3.5 rounded-full bg-white ring-2 ring-primary"
                 style={{ left: `${todayPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Today"
