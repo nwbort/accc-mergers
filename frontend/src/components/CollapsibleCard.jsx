@@ -17,11 +17,11 @@ function CollapsibleCard({ icon, title, subtitle, onExpand, children }) {
       <button
         type="button"
         onClick={handleToggle}
-        className="group w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-primary/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+        className="group w-full text-left px-6 py-4 flex items-center justify-between gap-4 hover:bg-primary/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         aria-expanded={isExpanded}
         aria-controls={panelId}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-4 min-w-0">
           {/* A SectionIcon, its shape turning as the header is hovered. */}
           {icon}
           <div className="min-w-0">
