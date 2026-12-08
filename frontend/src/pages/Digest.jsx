@@ -22,6 +22,7 @@ import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL } from '../constants/appeal';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { digestFetch } from '../utils/pageData';
 import MaterialShape from '../components/MaterialShape';
+import { FaBan, FaCheck, FaGavel, FaLevelUpAlt, FaPlus, FaRegClock, FaTimes, FaUsers } from 'react-icons/fa';
 
 // Each section's own Material shape, on its count card and its heading, as
 // the app's Catch me up screen (DigestSection.shape() in DigestScreen.kt). A
@@ -41,6 +42,37 @@ const SECTION_SHAPES = {
   'ongoing-phase-2': 'cookie12',
   'ongoing-public-benefit': 'cookie12',
 };
+
+// The glyph inside each section's shape, so the shape says what the section
+// is rather than only decorating it. Decisions take their outcome's glyph
+// (constants/outcomeIcons.js), appeals the gavel AppealBadge wears, and
+// whatever is still running the clock the merger list's StatusGlyph gives a
+// live matter.
+const SECTION_ICONS = {
+  'new-mergers': FaPlus,
+  'mergers-approved': FaCheck,
+  'mergers-declined': FaTimes,
+  'mergers-ceased': FaBan,
+  'mergers-to-public-benefit': FaUsers,
+  'mergers-appealed': FaGavel,
+  'ongoing-tribunal-appeals': FaGavel,
+  'mergers-referred': FaLevelUpAlt,
+  'ongoing-phase-1': FaRegClock,
+  'ongoing-phase-2': FaRegClock,
+  'ongoing-public-benefit': FaRegClock,
+};
+
+// A section's shape in its colour with its glyph in white on top, as the
+// merger list's StatusGlyph. Decorative: the section's name is always beside it.
+function SectionGlyph({ id, className = '', shapeClassName = '', iconClassName = 'h-3 w-3' }) {
+  const Icon = SECTION_ICONS[id];
+  return (
+    <span className={`relative inline-flex flex-shrink-0 items-center justify-center ${className}`} aria-hidden="true">
+      <MaterialShape shape={SECTION_SHAPES[id]} className={`absolute inset-0 h-full w-full ${shapeClassName}`} />
+      {Icon && <Icon className={`relative text-white ${iconClassName}`} />}
+    </span>
+  );
+}
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
@@ -96,7 +128,7 @@ function DigestSectionCard({ id, title, colorKey, columns, children }) {
       <div className={`px-5 sm:px-6 py-4 bg-gradient-to-r ${c.headerBg} to-transparent`}>
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-3 text-lg font-semibold tracking-tight text-gray-900">
-            <MaterialShape shape={SECTION_SHAPES[id]} className={`h-6 w-6 flex-shrink-0 ${c.text}`} />
+            <SectionGlyph id={id} className={`h-7 w-7 ${c.text}`} />
             {title}
           </h2>
           <ScrollToTopButton />
@@ -459,9 +491,11 @@ function Digest() {
                     <div className={`text-3xl type-emphasized ${c.text} ${c.groupHoverText} transition-colors`}>
                       {count}
                     </div>
-                    <MaterialShape
-                      shape={SECTION_SHAPES[id]}
-                      className={`h-7 w-7 flex-shrink-0 ${c.text} transition-transform duration-500 ease-spring group-hover:rotate-45`}
+                    <SectionGlyph
+                      id={id}
+                      className={`h-8 w-8 ${c.text}`}
+                      shapeClassName="transition-transform duration-500 ease-spring group-hover:rotate-45"
+                      iconClassName="h-3.5 w-3.5"
                     />
                   </div>
                   <div className={`text-sm ${c.labelText} font-medium`}>{label}</div>

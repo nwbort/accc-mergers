@@ -15,7 +15,8 @@ import { MemoryRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import DashboardTop, { DASHBOARD_WRAP } from '../components/DashboardTop';
 import Footer from '../components/Footer';
-import StaticNavbarActions from './StaticNavbarActions';
+import StaticNavbar from './StaticNavbar';
+import { navLinks } from '../constants/navbar';
 import NickTwort from '../pages/NickTwort';
 import PrivacyPolicy from '../pages/PrivacyPolicy';
 import Copyright from '../pages/Copyright';
@@ -53,23 +54,16 @@ export function renderFooter() {
 }
 
 /**
- * The navbar's right-hand controls as static HTML, for the prerendered top
- * bar: the full layout from lg up, the phone layout below (see
- * StaticNavbarActions).
+ * The navbar as static HTML, for the prerendered chrome around every page
+ * (see StaticNavbar): one copy per navbar destination, with that page
+ * highlighted, keyed by its path, plus '' for every other page, where nothing
+ * is highlighted, as the Navbar highlights only an exact match.
  *
- * @returns {string}
+ * @returns {Record<string, string>}
  */
-export function renderNavActions() {
-  return renderToStaticMarkup(
-    <>
-      <div className="hidden lg:flex items-center gap-1">
-        <StaticNavbarActions compact={false} menu={false} />
-      </div>
-      <div className="flex lg:hidden items-center">
-        <StaticNavbarActions compact menu />
-      </div>
-    </>,
-  );
+export function renderNavbars() {
+  const paths = ['', ...navLinks.map((l) => l.path)];
+  return Object.fromEntries(paths.map((path) => [path, renderToStaticMarkup(<StaticNavbar path={path} />)]));
 }
 
 /**

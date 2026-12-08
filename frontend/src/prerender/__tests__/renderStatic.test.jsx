@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Rendered as the build renders it: in Node, with no window or storage.
 import { describe, expect, it } from 'vitest';
-import { COMPONENT_ROUTES, renderFooter, renderHome, renderNavActions, renderStaticRoute } from '../renderStatic.jsx';
+import { COMPONENT_ROUTES, renderFooter, renderHome, renderNavbars, renderStaticRoute } from '../renderStatic.jsx';
 import { NAVBAR_SOCIAL_PROFILE } from '../../constants/socialProfiles';
 import { STATIC_PAGE_META } from '../../utils/pageMeta.js';
 import realStats from '../../../public/data/stats.json';
@@ -83,20 +83,25 @@ describe('renderStaticRoute', () => {
     }
   });
 
-  // The navbar's right-hand controls, so they don't pop in on mount: the full
-  // layout from lg up, the phone layout (with the menu button) below.
-  it("renders the navbar's controls for both its layouts", () => {
-    const html = renderNavActions();
-    const [desktop, phone] = html.split('</div><div');
-    expect(desktop).toContain('hidden lg:flex');
-    expect(phone).toContain('lg:hidden');
-    for (const layout of [desktop, phone]) {
-      expect(layout).toContain(`href="${NAVBAR_SOCIAL_PROFILE.href}"`);
-      expect(layout).toContain('aria-label="Search"');
-      expect(layout).toContain('aria-label="Notifications"');
-    }
-    expect(desktop).not.toContain('Open main menu');
-    expect(phone).toContain('aria-label="Open main menu"');
+  // The navbar as the real Navbar draws it, so nothing changes on mount:
+  // every link from lg up, the condensed layout at md, the bottom bar below,
+  // and the page highlighted only on its own copy.
+  it('renders the navbar for every layout, highlighting only the current page', () => {
+    const navbars = renderNavbars();
+    const plain = navbars[''];
+    expect(plain).toContain('hidden lg:flex');
+    expect(plain).toContain('hidden md:flex lg:hidden');
+    expect(plain).toContain('aria-label="Mobile navigation"');
+    expect(plain).toContain(`href="${NAVBAR_SOCIAL_PROFILE.href}"`);
+    expect(plain).toContain('aria-label="Search"');
+    expect(plain).toContain('aria-label="Notifications"');
+    expect(plain).toContain('href="/digest"');
+    expect(plain).not.toContain('aria-current="page"');
+    // Dashboard: its pill in the full and condensed layouts, its bottom-bar slot.
+    expect(navbars['/'].match(/aria-current="page"/g)).toHaveLength(3);
+    expect(navbars['/'].match(/<a [^>]*aria-current="page"[^>]*>/)[0]).toContain('href="/"');
+    // Analysis has no bottom-bar slot: only its full-layout pill.
+    expect(navbars['/analysis'].match(/aria-current="page"/g)).toHaveLength(1);
   });
 
   it('renders the footer with a plain link to the author page', () => {

@@ -44,9 +44,10 @@ export const DEFAULT_CARD_STYLE = { bg: 'bg-gray-600 hover:bg-gray-700', sub: 't
 // Blue ring applied to cards for items the visitor hasn't seen yet (those that
 // also show a "New" badge), so recent arrivals stand out from the grid. A ring
 // (rather than a border) avoids shifting the card's layout. Full class string
-// required so Tailwind's scanner keeps it at build time. The offset sets the
-// ring a step off the card, as M3 marks a selected item.
-export const NEW_ITEM_BORDER = 'ring-2 ring-blue-600 ring-offset-2 ring-offset-surface-container-low';
+// required so Tailwind's scanner keeps it at build time. No ring offset: the
+// grid's gap is 8px, so an offset ring (2px + 2px gap) on two neighbouring new
+// cards met its neighbour's and read as one doubled line between them.
+export const NEW_ITEM_BORDER = 'ring-2 ring-blue-600';
 
 // The same fills, without the hover step, for surfaces that colour something
 // smaller than a card by outcome: the Phase 2 tracker's outcome split bar and

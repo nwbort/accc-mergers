@@ -466,7 +466,10 @@ frontend/src/
 │                         #   /copyright, and /commentary from commentary.json. The hub pages
 │                         #   (/mergers, /industries, /parties) get link-list bodies from their JSON
 │                         #   in prerender.js instead. Also renderFooter (the real Footer, in every
-│                         #   prerendered page's chrome, beside the navbar's links from NAV_PAGES)
+│                         #   prerendered page's chrome), renderNavbars (StaticNavbar.jsx: the
+│                         #   Navbar's markup from constants/navbar.js, one copy per highlighted
+│                         #   destination, its three layouts chosen by breakpoint, so the bar is
+│                         #   pixel-identical before and after mount — change the two together)
 │                         #   and renderHome (components/DashboardTop from stats.json, the top of
 │                         #   the dashboard). The homepage can't be dist/index.html, which Pages also
 │                         #   serves for every URL without a file of its own, so prerender.js writes

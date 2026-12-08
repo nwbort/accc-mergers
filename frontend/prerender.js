@@ -41,7 +41,6 @@ import { industryPath, mergerPath, partyPath } from './src/utils/slug.js';
 import { partyShardName } from './src/utils/shard.js';
 import { divisionFileName } from './src/utils/industryDivision.js';
 import { readIndustryNode } from './src/utils/industryNode.js';
-import { NAV_PAGES } from './src/constants/navPages.js';
 import { PROMO_DISMISSED_PREFIX, PROMO_HIDE_STYLE_ID } from './src/utils/promoDismissal.js';
 
 // Per-merger data files are named by matter id, e.g. MN-01016.json / WA-70017.json.
@@ -204,37 +203,35 @@ export function setStaticFooter(html) {
   staticFooter = html || '';
 }
 
-// The navbar's right-hand controls (renderNavActions in renderStatic.jsx),
-// set the same way as the footer; empty if that render fails.
-let staticNavActions = '';
+// The navbar (renderNavbars in renderStatic.jsx: the real Navbar's markup,
+// one copy per highlighted destination), set the same way as the footer. If
+// that render fails, a bar holding only the brand stands in, so content still
+// sits at the same offset.
+let staticNavbars = {};
 
-/** Set the navbar controls HTML every prerendered page's top bar carries. */
-export function setStaticNavActions(html) {
-  staticNavActions = html || '';
+/** Set the navbar HTML every prerendered page's chrome carries, keyed by path. */
+export function setStaticNavbars(navbars) {
+  staticNavbars = navbars || {};
 }
 
-// The navbar's own links, from the table the real Navbar reads (so they can't
-// go stale), styled as its unhighlighted desktop links. Shown from `lg` up
-// only: the Navbar measures its width and collapses into a "More" menu or a
-// hamburger when they don't fit, which a static bar can't, and every link
-// fits at `lg`. Nothing is highlighted, since the bar doesn't know the page.
-const STATIC_NAV =
-  `<nav aria-label="Main" class="ml-10 hidden lg:flex space-x-1">` +
-  NAV_PAGES.filter((p) => p.inNavbar)
-    .sort((a, b) => a.navOrder - b.navOrder)
-    .map(
-      ({ path, label, navbarLabel }) =>
-        `<a href="${escapeHtml(path)}" class="relative inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium text-gray-500">${escapeHtml(navbarLabel || label)}</a>`,
-    )
-    .join('') +
-  `</nav>`;
+const FALLBACK_NAVBAR =
+  `<nav aria-label="Main" class="fixed top-0 left-0 right-0 z-50 bg-surface-container-low">` +
+  `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between h-16 relative">` +
+  `<div class="flex items-center min-w-0"><a href="/" class="flex items-center rounded-full min-w-0">` +
+  `<span class="text-lg font-bold text-primary tracking-tight truncate">australian merger tracker</span></a></div>` +
+  `</div></div></nav>`;
 
-// Mirrors App.jsx's shell: the gradient background, and a fixed bar matching
-// the navbar's height, brand and links (STATIC_NAV) so content sits at the
-// same offset and the bar reads the same before and after React mounts. The
-// footer is the real component (setStaticFooter): its links are plain ones,
-// so the pages they lead to (the author page among them) are linked from the
-// raw HTML of every page.
+function staticNavbar(path) {
+  return staticNavbars[path] ?? staticNavbars[''] ?? FALLBACK_NAVBAR;
+}
+
+// Mirrors App.jsx's shell: the gradient background, the real Navbar's markup
+// (staticNavbar, with `path` highlighted when it is a navbar destination) so
+// content sits at the same offset and the bar is the same before and after
+// React mounts, and room for the phone layout's bottom bar, which App.jsx
+// leaves through --bottom-bar. The footer is the real component
+// (setStaticFooter): its links are plain ones, so the pages they lead to (the
+// author page among them) are linked from the raw HTML of every page.
 //
 // `page` says whether the body is the page itself, drawn by its own
 // components (componentBody, the homepage's dashboard top), or a summary for
@@ -243,18 +240,10 @@ const STATIC_NAV =
 // is hidden from visitors who run JavaScript (the js-app rule in index.css,
 // switched on by index.html's head script) and the app mounts at once, so no
 // visitor watches one layout swap for another.
-function shell(inner, { wrap = true, page = false } = {}) {
+function shell(inner, { wrap = true, page = false, path = '' } = {}) {
   return (
-    `<div class="min-h-screen gradient-mesh flex flex-col">` +
-    `<div class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100">` +
-    `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">` +
-    `<div class="flex justify-between h-16">` +
-    `<div class="flex items-center">` +
-    `<a href="/" class="flex items-center gap-2.5 group"><span class="text-lg font-bold text-primary tracking-tight">australian merger tracker</span></a>` +
-    STATIC_NAV +
-    `</div>` +
-    staticNavActions +
-    `</div></div></div>` +
+    `<div class="min-h-screen gradient-mesh flex flex-col pb-20 md:pb-0">` +
+    staticNavbar(path) +
     `<main id="main-content" class="flex-grow pt-16" data-prerendered="${page ? 'page' : 'summary'}">` +
     (wrap ? `<div class="${PAGE_WRAP}">${inner}</div>` : inner) +
     `</main>` +
@@ -418,6 +407,7 @@ export function staticBody(meta) {
       '',
       `<p class="text-sm text-gray-600 mt-3">${escapeHtml(meta.description)}</p>`,
     ),
+    { path: meta.path },
   );
 }
 
@@ -460,14 +450,14 @@ export function homeBody(meta, top) {
           `<p class="text-sm text-gray-600 mt-3">${escapeHtml(meta.description)}</p>`,
         ) +
         `</div>`,
-    { wrap: false, page: Boolean(top) },
+    { wrap: false, page: Boolean(top), path: '/' },
   );
 }
 
 // A page rendered from its real React component (src/prerender/renderStatic.jsx).
 // The component brings its own page wrapper, so only the app chrome is added.
-export function componentBody(html) {
-  return shell(html, { wrap: false, page: true });
+export function componentBody(html, path) {
+  return shell(html, { wrap: false, page: true, path });
 }
 
 // The hub pages (/mergers, /industries, /parties) draw their lists in the
@@ -505,7 +495,7 @@ export function mergersHubBody(list, meta) {
         (outcome ? `<span class="text-sm text-gray-500"> · ${escapeHtml(outcome)}</span>` : '')
       );
     });
-  return shell(hubHeader(meta) + section(`All ${rows.length} mergers, newest first`, linkList(rows)));
+  return shell(hubHeader(meta) + section(`All ${rows.length} mergers, newest first`, linkList(rows)), { path: meta.path });
 }
 
 /**
@@ -703,13 +693,13 @@ async function loadComponentRenderer(root, warn) {
     } catch (err) {
       warn(`prerender: could not render the footer (${err.message}); pages go without it`);
     }
-    let navActions = '';
+    let navbars = null;
     try {
-      navActions = mod.renderNavActions();
+      navbars = mod.renderNavbars();
     } catch (err) {
-      warn(`prerender: could not render the navbar controls (${err.message}); pages go without them`);
+      warn(`prerender: could not render the navbar (${err.message}); pages carry only its brand`);
     }
-    return { routes: mod.COMPONENT_ROUTES, render: mod.renderStaticRoute, home: mod.renderHome, footer, navActions };
+    return { routes: mod.COMPONENT_ROUTES, render: mod.renderStaticRoute, home: mod.renderHome, footer, navbars };
   } catch (err) {
     warn(`prerender: could not load component renderer (${err.message}); those pages keep plain bodies`);
     return null;
@@ -737,7 +727,7 @@ export default function prerenderMergers() {
       // Loaded first: every page's chrome carries the rendered footer.
       const componentPages = await loadComponentRenderer(root, (msg) => this.warn(msg));
       setStaticFooter(componentPages?.footer);
-      setStaticNavActions(componentPages?.navActions);
+      setStaticNavbars(componentPages?.navbars);
       const dataDir = join(publicDir, 'data');
       // NOTE: scripts/check_deploy_assets.py derives this same count from the
       // data files, without running a build, to check the deployment against
@@ -959,7 +949,7 @@ export default function prerenderMergers() {
                 : {};
           try {
             const html = componentPages.render(path, data);
-            if (html) return componentBody(html);
+            if (html) return componentBody(html, path);
           } catch (err) {
             this.warn(`prerender: rendering ${path} from its component failed (${err.message}), using plain body`);
           }

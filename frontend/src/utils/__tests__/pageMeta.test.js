@@ -23,7 +23,6 @@ import {
   quarterlyMeta,
   serialiseJsonLd,
 } from '../pageMeta.js';
-import { NAV_PAGES } from '../../constants/navPages.js';
 import { BLUESKY_PROFILE_URL, LINKEDIN_PROFILE_URL } from '../../config.js';
 import { mergerOgImage as fnMergerOgImage } from '../../../../functions/mergers/[matter]/[[path]].js';
 import {
@@ -40,6 +39,7 @@ import {
   partyBody,
   renderPage,
   setStaticFooter,
+  setStaticNavbars,
   staticBody,
 } from '../../../prerender.js';
 
@@ -807,15 +807,22 @@ describe('hub page bodies', () => {
     expect(homeBody(meta, '')).toMatch(/<h1[^>]*>Australian Merger Tracker<\/h1>/);
   });
 
-  it("puts the navbar's own links in every page's static bar", () => {
-    const body = staticBody({ title: 'T', description: 'D' });
-    const nav = body.match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/);
-    expect(nav).toBeTruthy();
-    const hrefs = [...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    const expected = NAV_PAGES.filter((p) => p.inNavbar)
-      .sort((x, y) => x.navOrder - y.navOrder)
-      .map((p) => p.path);
-    expect(hrefs).toEqual(expected);
+  // The navbar markup itself is the real one (renderNavbars, tested in
+  // prerender/__tests__/renderStatic.test.jsx); the shell picks the copy with
+  // the page highlighted, the plain copy for any other page, and a brand-only
+  // bar if the renderer failed.
+  it("puts the page's own navbar copy in its static bar", () => {
+    const top = (body) => body.slice(0, body.indexOf('<main'));
+    expect(top(staticBody({ title: 'T', description: 'D' }))).toContain('australian merger tracker');
+    setStaticNavbars({ '': '<nav>plain</nav>', '/analysis': '<nav>analysis</nav>', '/': '<nav>home</nav>' });
+    try {
+      expect(top(staticBody({ title: 'T', description: 'D', path: '/analysis' }))).toContain('<nav>analysis</nav>');
+      expect(top(staticBody({ title: 'T', description: 'D', path: '/faq' }))).toContain('<nav>plain</nav>');
+      expect(top(componentBody('page', '/privacy'))).toContain('<nav>plain</nav>');
+      expect(top(homeBody({ description: 'D' }, '<div>top</div>'))).toContain('<nav>home</nav>');
+    } finally {
+      setStaticNavbars(null);
+    }
   });
 
   it('closes every page with the footer once one is set', () => {

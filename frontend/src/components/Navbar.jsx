@@ -1,41 +1,30 @@
 import { Link, useLocation } from 'react-router';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { FaSearch, FaChevronDown } from 'react-icons/fa';
-import { FaHouse, FaListUl, FaScaleBalanced, FaNewspaper, FaEllipsis } from 'react-icons/fa6';
+import { FaEllipsis } from 'react-icons/fa6';
 import { useTracking } from '../context/TrackingContext';
 import NotificationPanel from './NotificationPanel';
 import BellIcon from './BellIcon';
 import { NAVBAR_SOCIAL_PROFILE } from '../constants/socialProfiles';
-import { NAV_PAGES } from '../constants/navPages';
+import NavLabel from './NavLabel';
+import {
+  navLinks,
+  mainNavLinks,
+  moreNavLinks,
+  BOTTOM_BAR_ICONS,
+  bottomBarLinks,
+  bottomMoreLinks,
+  BOTTOM_BAR_HEIGHT,
+  ICON_BUTTON,
+  NAV_PILL,
+  NAV_PILL_ACTIVE,
+  NAV_PILL_IDLE,
+  BOTTOM_ITEM,
+  bottomIndicatorClass,
+  bottomLabelClass,
+} from '../constants/navbar';
 
 const SCROLL_HIDE_THRESHOLD_PX = 50;
-
-const navLinks = NAV_PAGES.filter((p) => p.inNavbar)
-  .sort((a, b) => a.navOrder - b.navOrder)
-  .map(({ path, label, navbarLabel, shortcut }) => ({ path, label: navbarLabel || label, shortcut }));
-
-const mainNavLinks = navLinks.slice(0, 2);
-const moreNavLinks = navLinks.slice(2);
-
-// On a phone the navbar's links move to a bottom navigation bar, as the
-// Android app's tabs do: these destinations get a slot each (in navbar order)
-// and the rest go under "More". Four plus More is what fits at 360px.
-const BOTTOM_BAR_ICONS = {
-  '/': FaHouse,
-  '/mergers': FaListUl,
-  '/phase-2': FaScaleBalanced,
-  '/digest': FaNewspaper,
-};
-const bottomBarLinks = navLinks.filter(({ path }) => BOTTOM_BAR_ICONS[path]);
-const bottomMoreLinks = navLinks.filter(({ path }) => !BOTTOM_BAR_ICONS[path]);
-
-// The height the bottom bar takes, published as --bottom-bar so the page can
-// leave room for it (App.jsx pads the layout by it).
-const BOTTOM_BAR_HEIGHT = '5rem';
-
-// An M3 icon button: a 40px circle with a state layer on hover.
-const ICON_BUTTON =
-  'press-morph inline-flex items-center justify-center h-10 w-10 rounded-full text-gray-600 hover:text-gray-900 hover:bg-gray-900/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
 
 // One desktop nav link. Full mode renders the whole of navLinks with it and
 // condensed mode the first two, which is why it is a component rather than
@@ -45,13 +34,9 @@ function DesktopNavLink({ path, label, shortcut, active, showShortcutHint }) {
     <Link
       to={path}
       aria-current={active ? 'page' : undefined}
-      className={`press-morph relative inline-flex items-center h-10 px-4 rounded-full text-sm ${
-        active
-          ? 'bg-secondary-container text-on-secondary-container font-semibold'
-          : 'text-gray-600 font-medium hover:text-gray-900 hover:bg-gray-900/[0.08]'
-      }`}
+      className={`${NAV_PILL} ${active ? NAV_PILL_ACTIVE : NAV_PILL_IDLE}`}
     >
-      {label}
+      <NavLabel>{label}</NavLabel>
       {shortcut && showShortcutHint && (
         <span className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full bg-primary text-[10px] font-bold text-white animate-pop-in">
           {shortcut}
@@ -353,15 +338,11 @@ function Navbar({ onOpenSearch }) {
                   <button
                     ref={moreButtonRef}
                     onClick={() => setMoreOpen(!moreOpen)}
-                    className={`press-morph inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                      isMoreActive || moreOpen
-                        ? 'bg-secondary-container text-on-secondary-container font-semibold'
-                        : 'text-gray-600 font-medium hover:text-gray-900 hover:bg-gray-900/[0.08]'
-                    }`}
+                    className={`${NAV_PILL} gap-1.5 ${isMoreActive || moreOpen ? NAV_PILL_ACTIVE : NAV_PILL_IDLE}`}
                     aria-expanded={moreOpen}
                     aria-haspopup="true"
                   >
-                    More
+                    <NavLabel>More</NavLabel>
                     <FaChevronDown
                       className={`h-3 w-3 transition-transform duration-300 ease-spring ${moreOpen ? 'rotate-180' : ''}`}
                       aria-hidden="true"
@@ -488,20 +469,12 @@ function Navbar({ onOpenSearch }) {
                 <Link
                   to={path}
                   aria-current={active ? 'page' : undefined}
-                  className="group flex h-full flex-col items-center justify-center gap-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className={BOTTOM_ITEM}
                 >
-                  <span
-                    className={`flex h-8 w-14 items-center justify-center rounded-full transition-all duration-300 ease-spring ${
-                      active
-                        ? 'bg-secondary-container text-on-secondary-container'
-                        : 'text-gray-600 group-hover:bg-gray-900/[0.08]'
-                    }`}
-                  >
+                  <span className={bottomIndicatorClass(active)}>
                     <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
-                  <span className={`text-[11px] sm:text-xs whitespace-nowrap ${active ? 'font-bold text-gray-900' : 'font-medium text-gray-600'}`}>
-                    {label}
-                  </span>
+                  <span className={bottomLabelClass(active)}>{label}</span>
                 </Link>
               </li>
             );
@@ -514,18 +487,12 @@ function Navbar({ onOpenSearch }) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
               aria-label={mobileMenuOpen ? 'Close main menu' : 'Open main menu'}
-              className="group flex h-full w-full flex-col items-center justify-center gap-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className={BOTTOM_ITEM}
             >
-              <span
-                className={`flex h-8 w-14 items-center justify-center rounded-full transition-all duration-300 ease-spring ${
-                  mobileMenuOpen || isBottomMoreActive
-                    ? 'bg-secondary-container text-on-secondary-container'
-                    : 'text-gray-600 group-hover:bg-gray-900/[0.08]'
-                }`}
-              >
+              <span className={bottomIndicatorClass(mobileMenuOpen || isBottomMoreActive)}>
                 <FaEllipsis className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
-              <span className={`text-[11px] sm:text-xs ${mobileMenuOpen || isBottomMoreActive ? 'font-bold text-gray-900' : 'font-medium text-gray-600'}`} aria-hidden="true">
+              <span className={bottomLabelClass(mobileMenuOpen || isBottomMoreActive)} aria-hidden="true">
                 More
               </span>
             </button>
