@@ -130,6 +130,22 @@ function ScrollToTopButton() {
   );
 }
 
+// Below `sm`, turn a digest table into a stack of row blocks: no header row,
+// each visible cell on its own line, the row's padding on its first and last
+// cell and a small gap between. Full class strings for Tailwind's scanner.
+const STACK_ON_PHONE = [
+  'max-sm:block',
+  'max-sm:[&_thead]:hidden',
+  'max-sm:[&_tbody]:block',
+  'max-sm:[&_tr]:block',
+  'max-sm:[&_td:not(.hidden)]:block',
+  'max-sm:[&_td]:py-0',
+  'max-sm:[&_td:first-child]:pt-4',
+  'max-sm:[&_td:last-child]:pb-4',
+  'max-sm:[&_td:not(:first-child)]:pt-2',
+  'max-sm:[&_td]:whitespace-normal',
+].join(' ');
+
 // The card shell every digest section wears: coloured left rail, header with
 // the back-to-top control, and the table head. Only the tbody differs between
 // the flat and grouped sections, so it comes in as children.
@@ -149,8 +165,14 @@ function DigestSectionCard({ id, title, colorKey, columns, children }) {
           <ScrollToTopButton />
         </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-100">
+      {/* A table from `sm` up. On a phone it stacks instead: each row is a
+          block, its cells one under another (the name with its dates, then
+          the summary or outcome at full width), since two columns at 390px
+          squeezed names into a strip and summaries into a ribbon. Cells the
+          phone doesn't show carry `hidden sm:table-cell`, so the stacking
+          rules leave any `.hidden` cell alone. */}
+      <div className="sm:overflow-x-auto">
+        <table className={`min-w-full divide-y divide-gray-100 ${STACK_ON_PHONE}`}>
           <thead>
             <tr>
               {columns.map((col) => {
@@ -192,12 +214,18 @@ function MergerNameCell({ merger, colorKey, mobileMeta }) {
           {merger.merger_name}
         </Link>
       </div>
-      <div className="text-xs text-gray-500 mt-0.5">
-        <span>{merger.merger_id}</span>
+      {/* The id, then on a phone the dates the hidden columns hold, as one
+          wrapping line like a merger card's: each date a flex item of this
+          line (the wrapper is display: contents), a middot after each but the
+          last, so a wrapped line never starts with one. */}
+      <div className="mt-0.5 flex flex-wrap gap-x-1.5 text-xs text-gray-500">
+        <span className={mobileMeta ? "max-sm:after:ml-1.5 max-sm:after:content-['·']" : undefined}>{merger.merger_id}</span>
+        {mobileMeta && (
+          <span className="max-sm:contents sm:hidden [&>*:not(:last-child)]:after:ml-1.5 [&>*:not(:last-child)]:after:content-['·']">
+            {mobileMeta}
+          </span>
+        )}
       </div>
-      {mobileMeta && (
-        <div className="text-xs text-gray-500 mt-1 sm:hidden">{mobileMeta}</div>
-      )}
     </td>
   );
 }
@@ -282,7 +310,7 @@ function GroupedDeterminationSection({
       {groups.map((group) => (
         <Fragment key={group.label}>
           <tr>
-            <td colSpan={3} className={`px-5 sm:px-6 py-2 ${SECTION_HEADING} ${groupHeaderBgClass}`}>
+            <td colSpan={3} className={`px-5 sm:px-6 py-2 max-sm:!py-2 ${SECTION_HEADING} ${groupHeaderBgClass}`}>
               {group.label}
             </td>
           </tr>
@@ -583,11 +611,15 @@ function Digest() {
               title="Assessment ceased"
               colorKey={DIGEST_COLOR_KEYS.CEASED}
               mergers={ceasedMergers}
-              columns={['Merger', 'Date ceased', 'Stage']}
+              columns={['Merger', { label: 'Date ceased', thClassName: 'hidden sm:table-cell' }, 'Stage']}
               renderRow={(merger) => (
                 <tr key={merger.merger_id} className="relative hover:bg-ceased-pale/40 transition-colors">
-                  <MergerNameCell merger={merger} colorKey={DIGEST_COLOR_KEYS.CEASED} />
-                  <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                  <MergerNameCell
+                    merger={merger}
+                    colorKey={DIGEST_COLOR_KEYS.CEASED}
+                    mobileMeta={<span>Ceased {merger.ceased_date ? formatDateMedium(merger.ceased_date) : 'N/A'}</span>}
+                  />
+                  <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.ceased_date ? formatDateMedium(merger.ceased_date) : 'N/A'}
                   </td>
                   <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
@@ -604,11 +636,19 @@ function Digest() {
               title="Mergers referred to phase 2"
               colorKey={DIGEST_COLOR_KEYS.PHASE_2_REFERRAL}
               mergers={referredMergers}
-              columns={['Merger', 'Referral date', 'Determination']}
+              columns={['Merger', { label: 'Referral date', thClassName: 'hidden sm:table-cell' }, 'Determination']}
               renderRow={(merger) => (
                 <tr key={merger.merger_id} className="relative hover:bg-phase-2-referral-pale/40 transition-colors">
-                  <MergerNameCell merger={merger} colorKey={DIGEST_COLOR_KEYS.PHASE_2_REFERRAL} />
-                  <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                  <MergerNameCell
+                    merger={merger}
+                    colorKey={DIGEST_COLOR_KEYS.PHASE_2_REFERRAL}
+                    mobileMeta={
+                      <span>
+                        Referred {merger.phase_1_determination_date ? formatDateMedium(merger.phase_1_determination_date) : 'N/A'}
+                      </span>
+                    }
+                  />
+                  <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.phase_1_determination_date
                       ? formatDateMedium(merger.phase_1_determination_date)
                       : 'N/A'}
@@ -625,11 +665,19 @@ function Digest() {
               title="Mergers moved to the public benefit phase"
               colorKey={DIGEST_COLOR_KEYS.PHASE_2}
               mergers={toPublicBenefitMergers}
-              columns={['Merger', 'Application date', 'Determination']}
+              columns={['Merger', { label: 'Application date', thClassName: 'hidden sm:table-cell' }, 'Determination']}
               renderRow={(merger) => (
                 <tr key={merger.merger_id} className="relative hover:bg-phase-2-pale/40 transition-colors">
-                  <MergerNameCell merger={merger} colorKey={DIGEST_COLOR_KEYS.PHASE_2} />
-                  <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                  <MergerNameCell
+                    merger={merger}
+                    colorKey={DIGEST_COLOR_KEYS.PHASE_2}
+                    mobileMeta={
+                      <span>
+                        Applied {merger.public_benefit_application_date ? formatDateMedium(merger.public_benefit_application_date) : 'N/A'}
+                      </span>
+                    }
+                  />
+                  <td className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
                     {merger.public_benefit_application_date
                       ? formatDateMedium(merger.public_benefit_application_date)
                       : 'N/A'}
@@ -714,7 +762,7 @@ function Digest() {
                             : 'N/A'}
                         </div>
                         <div>
-                          Determination due {merger.end_of_determination_period
+                          Due {merger.end_of_determination_period
                             ? formatDateMedium(merger.end_of_determination_period)
                             : 'N/A'}
                         </div>
@@ -769,7 +817,7 @@ function Digest() {
                             : 'N/A'}
                         </div>
                         <div>
-                          Determination due {merger.end_of_determination_period
+                          Due {merger.end_of_determination_period
                             ? formatDateMedium(merger.end_of_determination_period)
                             : 'N/A'}
                         </div>
