@@ -3,12 +3,12 @@
   "total_waivers": 597,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 311,
-    "Under assessment": 40,
+    "Assessment completed": 312,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 303,
+    "Approved": 304,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,16 +23,16 @@
     "Not approved": 28
   },
   "clearance_rate": {
-    "cleared": 309,
+    "cleared": 310,
     "not_cleared": 2,
-    "total": 311,
+    "total": 312,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.4874213836478,
-    "median_days": 26.0,
-    "average_business_days": 20.18553459119497,
-    "median_business_days": 18.0,
+    "average_days": 29.523510971786834,
+    "median_days": 26,
+    "average_business_days": 20.213166144200628,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
         "count": 65,
@@ -40,10 +40,10 @@
       },
       "day20": {
         "count": 229,
-        "percentage": 72.0
+        "percentage": 71.8
       },
       "day30": {
-        "count": 296,
+        "count": 297,
         "percentage": 93.1
       }
     }
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-10044",
+      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T17:01:57+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-55051",
       "merger_name": "Redwood Services Group \u2013 Affinity MSP",
       "determination": "Approved",
@@ -337,17 +348,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-25056",
-      "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
-      "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T16:18:52+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

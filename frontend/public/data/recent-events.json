@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-10044",
+      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-10044/OCTA - Woodside-EDL LNG JV - Phase 1 Determination.pdf"
+    },
+    {
       "type": "questionnaire",
       "title": "Phase 1 Consultation",
       "date": "2026-12-08T12:00:00Z",
@@ -1050,6 +1060,6 @@
       "url_gh": "/mergers/WA-75070/Lighthouse \u2013 Proven Air Conditioning (WA-75070) - Notification waiver determination - 24 November 2026.pdf"
     }
   ],
-  "count": 107,
+  "count": 108,
   "days_back": 14
 }
