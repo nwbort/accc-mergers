@@ -1,6 +1,6 @@
 {
   "total_mergers": 357,
-  "total_waivers": 604,
+  "total_waivers": 605,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 576,
+    "Approved": 577,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.0976821192053,
-    "median_days": 21.0,
-    "average_business_days": 14.524834437086092,
-    "median_business_days": 15.0
+    "average_days": 21.10082644628099,
+    "median_days": 21,
+    "average_business_days": 14.52892561983471,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-15059",
+      "merger_name": "Worsley Joint Venture \u2013 Mining sublease tenement renewal, WA",
+      "determination": "Approved",
+      "determination_date": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T16:56:58+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-55052",
       "merger_name": "FORGE Group - Alliance Metal Solutions",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-07T12:00:00Z",
       "page_modified_datetime": "2026-12-07T16:38:01+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-70054",
-      "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
-      "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T16:34:56+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

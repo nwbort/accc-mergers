@@ -750,6 +750,13 @@
       "waiver_count": 5
     },
     {
+      "code": "7520",
+      "name": "State Government Administration",
+      "merger_count": 6,
+      "notification_count": 1,
+      "waiver_count": 5
+    },
+    {
       "code": "2620",
       "name": "Electricity Transmission",
       "merger_count": 5,
@@ -967,13 +974,6 @@
       "waiver_count": 4
     },
     {
-      "code": "7520",
-      "name": "State Government Administration",
-      "merger_count": 5,
-      "notification_count": 1,
-      "waiver_count": 4
-    },
-    {
       "code": "3419",
       "name": "Other Specialised Industrial Machinery and Equipment Wholesaling",
       "merger_count": 5,
@@ -1098,6 +1098,20 @@
       "merger_count": 4,
       "notification_count": 2,
       "waiver_count": 2
+    },
+    {
+      "code": "0802",
+      "name": "Bauxite Mining",
+      "merger_count": 4,
+      "notification_count": 1,
+      "waiver_count": 3
+    },
+    {
+      "code": "2131",
+      "name": "Alumina Production",
+      "merger_count": 4,
+      "notification_count": 1,
+      "waiver_count": 3
     },
     {
       "code": "8599",
@@ -1361,20 +1375,6 @@
     {
       "code": "7299",
       "name": "Other Administrative Services n.e.c.",
-      "merger_count": 3,
-      "notification_count": 1,
-      "waiver_count": 2
-    },
-    {
-      "code": "0802",
-      "name": "Bauxite Mining",
-      "merger_count": 3,
-      "notification_count": 1,
-      "waiver_count": 2
-    },
-    {
-      "code": "2131",
-      "name": "Alumina Production",
       "merger_count": 3,
       "notification_count": 1,
       "waiver_count": 2
@@ -2528,8 +2528,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 961,
+  "total_mergers": 962,
   "total_notifications": 357,
-  "total_waivers": 604,
+  "total_waivers": 605,
   "total_industries": 361
 }
