@@ -307,7 +307,13 @@ frontend/src/
 │                         #     BusinessDayProgress. The dashboard's upcoming and
 │                         #     recent timelines both draw through EventDayTimeline
 │                         #     (day rail, rows, same-type collapsing), so a change
-│                         #     to either's look goes there
+│                         #     to either's look goes there. MergerTimeline is
+│                         #     drawn as M3 Expressive's progress indicator: the
+│                         #     active indicator (wavy while the matter is live,
+│                         #     flat once decided), a gap, the secondary-container
+│                         #     track with its stop dot, and today as the slider's
+│                         #     handle. The wave is still, not animated: a looping
+│                         #     animation would need a pause control (WCAG 2.2.2)
 │                         #   - Outcome: MergerOutcomeHeading — the status line
 │                         #     above every merger's title, stating the outcome
 │                         #     once decided and the live status until then
