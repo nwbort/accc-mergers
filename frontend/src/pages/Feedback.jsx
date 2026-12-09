@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { FaCheckCircle } from 'react-icons/fa';
+import { CheckCircleIcon } from '../icons';
 import { FEEDBACK_ENDPOINT } from '../config';
 import SEO from '../components/SEO';
 import { useTurnstile } from '../hooks/useTurnstile';
@@ -80,7 +80,7 @@ export default function Feedback() {
         <div className={`${CARD} p-8`}>
           {status === 'success' ? (
             <div className="flex items-center gap-3 py-2" role="status">
-              <FaCheckCircle className="h-6 w-6 text-primary shrink-0" aria-hidden="true" />
+              <CheckCircleIcon className="h-6 w-6 text-primary shrink-0" aria-hidden="true" />
               <p className="text-gray-700">Thanks for your feedback!</p>
             </div>
           ) : (

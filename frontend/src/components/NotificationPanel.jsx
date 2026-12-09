@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router';
 import { mergerPath, industryPath } from '../utils/slug';
-import { FaBell, FaCheckCircle } from 'react-icons/fa';
+import { CheckCircleIcon, NotificationsFilledIcon } from '../icons';
 import { useTracking } from '../context/TrackingContext';
 import { Spinner } from './LoadingSpinner';
 import PushToggle from './PushToggle';
@@ -477,7 +477,7 @@ function NotificationPanel({ isOpen, onClose }) {
           <PanelEmptyState
             iconBg="bg-gray-50"
             iconColor="text-gray-300"
-            Icon={FaBell}
+            Icon={NotificationsFilledIcon}
             title="Nothing tracked yet"
             subtitle="Track a merger, or follow an industry to hear about new filings and determinations"
           />
@@ -490,7 +490,7 @@ function NotificationPanel({ isOpen, onClose }) {
           <PanelEmptyState
             iconBg="bg-emerald-50"
             iconColor="text-emerald-400"
-            Icon={FaCheckCircle}
+            Icon={CheckCircleIcon}
             title="No recent events"
             subtitle="Events for your tracked mergers and industries will appear here"
           />

@@ -412,6 +412,13 @@ frontend/src/
 │                         #   service worker, built to /sw.js by vite.config.js: no fetch handler,
 │                         #   no caching). Inert until FIREBASE_WEB_CONFIG and FIREBASE_VAPID_KEY in
 │                         #   config.js are filled in
+├── icons/                # Every non-brand icon: Material Symbols Rounded (weight 400) from the
+│                         #   @material-symbols/svg-400 devDependency, inlined at build time by
+│                         #   Vite's `?raw` import (index.js names each one; createSymbol.jsx
+│                         #   gives it react-icons' props and crops the viewBox to the 800-unit
+│                         #   live area). Filled on a tonal tile or shape and for a selected
+│                         #   state, outlined in buttons and menus. Brand marks (LinkedIn,
+│                         #   Bluesky, GitHub) are the only react-icons left
 ├── hooks/                # useDebounce.js, useFetchData.js, useKeyboardShortcuts.js,
 │                         #   useDecodedParam.js, useTurnstile.js (the Cloudflare
 │                         #   Turnstile widget lifecycle — script injection, explicit
@@ -801,6 +808,7 @@ npm run tail         # stream live logs
   code uses the unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
   from the generic `MaterialShape`. A Material shape marks an *outcome* or a
   section; don't spend it as decoration on a card that isn't about one.
+- **Icons**: Material Symbols Rounded from `src/icons`, never Font Awesome.
 - **Python**: Type hints in function signatures. Docstrings for modules and functions. ProcessPoolExecutor for concurrent extraction in extract_mergers.py.
 - **ESLint**: Flat config (eslint.config.js). Unused vars ignore pattern `^[A-Z_]`.
 - **Accessibility**: WCAG 2.2 AA. Colour families in `tailwind.config.js` keep text on the `dark` shade (the `DEFAULT`s are fills and several fail as small text); badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.

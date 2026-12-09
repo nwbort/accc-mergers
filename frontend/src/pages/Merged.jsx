@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { FaArrowDown, FaArrowLeft, FaArrowUp, FaRedo } from 'react-icons/fa';
+import { ArrowBackIcon, ArrowDownwardIcon, ArrowUpwardIcon, RedoIcon } from '../icons';
 import ReactMarkdown from 'react-markdown';
 import ConfettiBurst from '../components/ConfettiBurst';
 import ErrorMessage from '../components/ErrorMessage';
@@ -260,7 +260,7 @@ function ComingSoon({ card }) {
             to="/"
             className="inline-flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant hover:text-m3-on-surface"
           >
-            <FaArrowLeft aria-hidden="true" />
+            <ArrowBackIcon aria-hidden="true" />
             Back to the dashboard
           </Link>
         }
@@ -279,7 +279,7 @@ function ComingSoon({ card }) {
  * the scroll or the key on a desktop. `motion-reduce` stops the nudge.
  */
 function NudgeArrow({ coarse }) {
-  const Arrow = coarse ? FaArrowUp : FaArrowDown;
+  const Arrow = coarse ? ArrowUpwardIcon : ArrowDownwardIcon;
   return (
     <Arrow
       aria-hidden="true"
@@ -594,7 +594,7 @@ export default function Merged() {
                   onClick={startAgain}
                   className={`${PILL_BUTTON} mt-6 border border-current/25 bg-transparent text-m3-on-surface`}
                 >
-                  <FaRedo aria-hidden="true" />
+                  <RedoIcon aria-hidden="true" />
                   Start again
                 </button>
               ) : (
@@ -625,7 +625,7 @@ export default function Merged() {
           aria-label="Previous card"
           className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
-          <FaArrowUp aria-hidden="true" />
+          <ArrowUpwardIcon aria-hidden="true" />
         </button>
         <span
           // Keyed on the score, so each point remounts it and it bumps.
@@ -645,7 +645,7 @@ export default function Merged() {
           aria-label="Next card"
           className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
-          <FaArrowDown aria-hidden="true" />
+          <ArrowDownwardIcon aria-hidden="true" />
         </button>
       </div>
     </>

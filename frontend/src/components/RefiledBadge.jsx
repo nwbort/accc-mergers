@@ -1,4 +1,4 @@
-import { FaRedo } from 'react-icons/fa';
+import { RedoIcon } from '../icons';
 import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Subsequently refiled as a separate matter';
@@ -26,7 +26,7 @@ function RefiledBadge({ className = '', solid = false, glyph = false }) {
         aria-label={ARIA_LABEL}
         title="Refiled"
       >
-        <FaRedo className="w-3 h-3" aria-hidden="true" />
+        <RedoIcon className="w-3 h-3" aria-hidden="true" />
       </span>
     );
   }

@@ -1,13 +1,12 @@
 import { useState, useCallback } from 'react';
-import { FaSpinner } from 'react-icons/fa';
-import { MdQuiz } from 'react-icons/md';
+import { ProgressActivityIcon, QuizIcon } from '../icons';
 import SectionIcon from './SectionIcon';
 import { formatDate, getDaysRemaining, isDatePast } from '../utils/dates';
 import CollapsibleCard from './CollapsibleCard';
 import ExternalLinkIcon from './ExternalLinkIcon';
 import { API_ENDPOINTS } from '../config';
 
-const QuestionnaireIcon = () => <SectionIcon shape="clover4" icon={MdQuiz} tone="tertiary" turn />;
+const QuestionnaireIcon = () => <SectionIcon shape="clover4" icon={QuizIcon} tone="tertiary" turn />;
 
 function QuestionnaireSection({ mergerId, events }) {
   const [questionnaire, setQuestionnaire] = useState(null);
@@ -100,7 +99,7 @@ function QuestionnaireSection({ mergerId, events }) {
     >
       {loading && (
         <div className="flex items-center gap-2 mt-4 text-sm text-gray-500">
-          <FaSpinner className="animate-spin h-4 w-4" aria-hidden="true" />
+          <ProgressActivityIcon className="animate-spin h-4 w-4" aria-hidden="true" />
           Loading questionnaire...
         </div>
       )}

@@ -1,7 +1,8 @@
-import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import SEO from '../components/SEO';
 import { CARD } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
+import { MailIcon } from '../icons';
 import { useFadeIn } from '../hooks/useFadeIn';
 
 // Title and description live in the shared table so this page and the
@@ -50,7 +51,7 @@ export default function NickTwort() {
               aria-label="Email Nick"
               className="text-primary hover:opacity-75 transition-opacity"
             >
-              <FaEnvelope size={28} />
+              <MailIcon size={28} />
             </a>
           </div>
           <p className="text-lg text-primary font-medium">Competition Economist – Australia &amp; New Zealand</p>

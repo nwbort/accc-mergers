@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
-import { FaArrowRightLong } from 'react-icons/fa6';
+import { ArrowRightAltIcon } from '../icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import Treemap from '../components/Treemap';
@@ -137,7 +137,7 @@ function Parties() {
                           <span className="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-lg text-xs font-semibold bg-primary/10 text-primary tabular-nums">
                             {party.merger_count}
                           </span>
-                          <FaArrowRightLong className="h-3 w-3 text-gray-300 group-hover:text-primary transition-colors" />
+                          <ArrowRightAltIcon className="h-3 w-3 text-gray-300 group-hover:text-primary transition-colors" />
                         </span>
                       </Link>
                     </li>

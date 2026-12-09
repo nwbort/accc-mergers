@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import { FaSearch } from 'react-icons/fa';
+import { SearchIcon } from '../icons';
 import { API_ENDPOINTS } from '../config';
 import { dataCache } from '../utils/dataCache';
 import { MERGERS_LIST_KEY } from '../utils/mergerList';
@@ -356,7 +356,7 @@ export default function CommandPalette({ isOpen, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 mx-3 mt-3 mb-1 px-4 h-12 rounded-full bg-surface-container-high focus-within:ring-2 focus-within:ring-primary">
-          <FaSearch className="w-4 h-4 text-gray-600 shrink-0" aria-hidden="true" />
+          <SearchIcon className="w-4 h-4 text-gray-600 shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"

@@ -1,9 +1,9 @@
-import { MdDescription } from 'react-icons/md';
+import { DescriptionIcon } from '../icons';
 import SectionIcon from './SectionIcon';
 import CollapsibleCard from './CollapsibleCard';
 import ExternalLinkIcon from './ExternalLinkIcon';
 
-const ExplanationIcon = () => <SectionIcon shape="cookie9" icon={MdDescription} tone="primary" turn />;
+const ExplanationIcon = () => <SectionIcon shape="cookie9" icon={DescriptionIcon} tone="primary" turn />;
 
 // Clean up PDF-extracted text by distinguishing layout line-breaks from real ones.
 // Heuristics (in order of priority):

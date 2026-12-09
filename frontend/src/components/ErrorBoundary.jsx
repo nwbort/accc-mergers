@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { FaExclamationTriangle } from 'react-icons/fa';
+import { WarningIcon } from '../icons';
 import ErrorCard from './ErrorCard';
 
 class ErrorBoundary extends Component {
@@ -27,7 +27,7 @@ class ErrorBoundary extends Component {
         <div className="min-h-screen gradient-mesh flex items-center">
           <div className="w-full">
             <ErrorCard
-              icon={FaExclamationTriangle}
+              icon={WarningIcon}
               title="Something went wrong"
               message="An unexpected error occurred. Please try refreshing the page."
               primaryAction={{ label: 'Refresh page', onClick: () => window.location.reload() }}

@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef, useId } from 'react';
 import { flushSync } from 'react-dom';
 import { useParams, useNavigate, useLocation, Link } from 'react-router';
-import { FaChevronDown, FaChevronLeft, FaChevronRight, FaGavel } from 'react-icons/fa';
-import { MdChatBubble, MdDescription, MdLink } from 'react-icons/md';
+import { ChatBubbleIcon, ChevronLeftIcon, ChevronRightIcon, DescriptionIcon, GavelIcon, KeyboardArrowDownIcon, LinkIcon } from '../icons';
 import SectionIcon from '../components/SectionIcon';
 import ReactMarkdown from 'react-markdown';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -153,7 +152,7 @@ function ExpandableProse({ text }) {
           aria-controls={panelId}
         >
           {expanded ? 'Show less' : 'Read more'}
-          <FaChevronDown className={`h-3 w-3 transition-transform duration-300 ease-spring ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+          <KeyboardArrowDownIcon className={`h-3 w-3 transition-transform duration-300 ease-spring ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
       )}
     </>
@@ -460,7 +459,7 @@ function MergerDetail() {
           className="press-morph inline-flex items-center gap-2 h-10 -ml-3 px-3 rounded-full text-sm font-semibold text-primary hover:bg-primary/[0.08] mb-4"
           aria-label="Return to all mergers list"
         >
-          <FaChevronLeft className="w-4 h-4" aria-hidden="true" />
+          <ChevronLeftIcon className="w-4 h-4" aria-hidden="true" />
           Back to all mergers
         </Link>
 
@@ -575,7 +574,7 @@ function MergerDetail() {
             to={mergerPath(merger.related_merger.merger_id, merger.related_merger.merger_name)}
             className={`${CALLOUT_CARD_LINK} group`}
           >
-            <SectionIcon shape="square" icon={MdLink} tone="amber" turn />
+            <SectionIcon shape="square" icon={LinkIcon} tone="amber" turn />
             {/* As the app's related-merger card: the pair's own wording, then
                 the other matter's name and number. */}
             <div className="flex-1 min-w-0">
@@ -586,7 +585,7 @@ function MergerDetail() {
                 {[merger.related_merger.merger_name, merger.related_merger.merger_id].filter(Boolean).join(' · ')}
               </p>
             </div>
-            <FaChevronRight className="h-3.5 w-3.5 text-amber-900 flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            <ChevronRightIcon className="h-3.5 w-3.5 text-amber-900 flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         )}
 
@@ -608,7 +607,7 @@ function MergerDetail() {
               aria-label={`View the appeal document${appeal.appellant ? ` filed by ${appeal.appellant}` : ''}${appeal.tribunal_number ? ` (${appeal.tribunal_number})` : ''}`}
             >
               {/* The digest's appeal pentagon, with the gavel AppealBadge wears. */}
-              <SectionIcon shape="pentagon" icon={FaGavel} tone="amber" turn />
+              <SectionIcon shape="pentagon" icon={GavelIcon} tone="amber" turn />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-gray-900">
                   {appeal.appellant ? `Decision appealed by ${appeal.appellant}` : (APPEAL_TYPE_LABELS[appeal.appeal_type] || DEFAULT_APPEAL_LABEL)}
@@ -657,7 +656,7 @@ function MergerDetail() {
               .map((comment, commentIdx) => (
               <div key={commentIdx} className="p-6">
                 <div className="flex items-start gap-4">
-                  <SectionIcon shape="cookie9" icon={MdChatBubble} tone="deep" />
+                  <SectionIcon shape="cookie9" icon={ChatBubbleIcon} tone="deep" />
                   <div className="flex-1 min-w-0">
                     {commentIdx === 0 && (
                       <h2 className={`${CARD_TITLE} mb-3 pt-2`}>
@@ -827,7 +826,7 @@ function MergerDetail() {
                                 className="press-morph inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 aria-label={`View document: ${event.display_title || event.title} (opens in new tab)`}
                               >
-                                <MdDescription className="h-3.5 w-3.5" aria-hidden="true" />
+                                <DescriptionIcon className="h-3.5 w-3.5" aria-hidden="true" />
                                 View document
                                 <ExternalLinkIcon className="h-3 w-3" />
                               </a>

@@ -22,7 +22,7 @@ import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL } from '../constants/appeal';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { digestFetch } from '../utils/pageData';
 import MaterialShape from '../components/MaterialShape';
-import { FaBan, FaCheck, FaGavel, FaLevelUpAlt, FaPlus, FaRegClock, FaTimes, FaUsers } from 'react-icons/fa';
+import { AddIcon, ArrowOutwardIcon, BlockIcon, CheckIcon, CloseIcon, GavelIcon, GroupIcon, ScheduleIcon } from '../icons';
 
 // Each section's own Material shape, on its count card and its heading, as
 // the app's Catch me up screen (DigestSection.shape() in DigestScreen.kt). A
@@ -49,17 +49,17 @@ const SECTION_SHAPES = {
 // whatever is still running the clock the merger list's StatusGlyph gives a
 // live matter.
 const SECTION_ICONS = {
-  'new-mergers': FaPlus,
-  'mergers-approved': FaCheck,
-  'mergers-declined': FaTimes,
-  'mergers-ceased': FaBan,
-  'mergers-to-public-benefit': FaUsers,
-  'mergers-appealed': FaGavel,
-  'ongoing-tribunal-appeals': FaGavel,
-  'mergers-referred': FaLevelUpAlt,
-  'ongoing-phase-1': FaRegClock,
-  'ongoing-phase-2': FaRegClock,
-  'ongoing-public-benefit': FaRegClock,
+  'new-mergers': AddIcon,
+  'mergers-approved': CheckIcon,
+  'mergers-declined': CloseIcon,
+  'mergers-ceased': BlockIcon,
+  'mergers-to-public-benefit': GroupIcon,
+  'mergers-appealed': GavelIcon,
+  'ongoing-tribunal-appeals': GavelIcon,
+  'mergers-referred': ArrowOutwardIcon,
+  'ongoing-phase-1': ScheduleIcon,
+  'ongoing-phase-2': ScheduleIcon,
+  'ongoing-public-benefit': ScheduleIcon,
 };
 
 // A section's shape in its colour with its glyph in white on top, as the

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { FaChevronDown } from 'react-icons/fa6';
+import { KeyboardArrowDownIcon } from '../icons';
 import { mergerPath } from '../utils/slug';
 import { CARD } from '../utils/classNames';
 import { shapeClipPath } from '../utils/materialShapes';
@@ -90,7 +90,7 @@ function EventGroupSummary({ label, eventType, expanded, onToggle, panelId }) {
         <Icon className="h-3.5 w-3.5" />
       </span>
       <div className="min-w-0 flex-1 text-sm font-semibold text-gray-900">{label}</div>
-      <FaChevronDown
+      <KeyboardArrowDownIcon
         className={`h-3.5 w-3.5 flex-none text-gray-500 transition-transform ${expanded ? 'rotate-180' : ''}`}
         aria-hidden="true"
       />

@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router';
-import { FaFile } from 'react-icons/fa';
+import { DraftIcon } from '../icons';
 import SEO from '../components/SEO';
 import ErrorCard from '../components/ErrorCard';
 
@@ -21,7 +21,7 @@ function NotFound() {
           description="This ACCC document is not currently available."
         />
         <ErrorCard
-          icon={FaFile}
+          icon={DraftIcon}
           title="Document not found"
           message="This document isn't currently available. The ACCC may not have made it publicly accessible yet. Try checking on the ACCC website directly."
           backTo={`/mergers/${matterId}`}

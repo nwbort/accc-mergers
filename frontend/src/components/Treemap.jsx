@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router';
-import { FaArrowRightLong } from 'react-icons/fa6';
+import { ArrowRightAltIcon } from '../icons';
 import { tailCellsToHide } from '../utils/treemapTail';
 
 // A treemap-style heatmap: cells packed by deal volume (flex-grow
@@ -109,7 +109,7 @@ function Treemap({
               <span className="mt-1 text-2xl font-bold tabular-nums leading-none">
                 {item.merger_count}
               </span>
-              <FaArrowRightLong className="absolute top-3 right-3 h-3 w-3 opacity-0 group-hover:opacity-70 transition-opacity" />
+              <ArrowRightAltIcon className="absolute top-3 right-3 h-3 w-3 opacity-0 group-hover:opacity-70 transition-opacity" />
             </Link>
           );
         })}

@@ -1,4 +1,4 @@
-import { FaHourglassHalf } from 'react-icons/fa';
+import { HourglassIcon } from '../icons';
 import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Notification materially incomplete: no effective notification date yet';
@@ -23,7 +23,7 @@ function MateriallyIncompleteBadge({ className = '', solid = false, glyph = fals
         aria-label={ARIA_LABEL}
         title="Materially incomplete"
       >
-        <FaHourglassHalf className="w-3 h-3" aria-hidden="true" />
+        <HourglassIcon className="w-3 h-3" aria-hidden="true" />
       </span>
     );
   }

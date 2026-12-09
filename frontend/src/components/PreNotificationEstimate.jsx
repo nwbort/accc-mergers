@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { MdAutoAwesome } from 'react-icons/md';
+import { HelpIcon, StarShineIcon } from '../icons';
 import SectionIcon from './SectionIcon';
-import { FaRegQuestionCircle } from 'react-icons/fa';
 import { formatDateLong } from '../utils/dates';
 import {
   PRE_NOTIFICATION_AFTER,
@@ -139,7 +138,7 @@ function CorrectionLink({ mergerId, className, onClick }) {
       onClick={onClick}
       className={`p-1 -m-1 text-red-500/60 hover:text-red-600 transition-colors ${className}`}
     >
-      <FaRegQuestionCircle className="h-3.5 w-3.5" aria-hidden="true" />
+      <HelpIcon className="h-3.5 w-3.5" aria-hidden="true" />
     </Link>
   );
 }
@@ -171,7 +170,7 @@ function PreNotificationEstimate({ merger }) {
 
   return (
     <div className="flex items-center gap-4 bg-white rounded-2xl px-6 py-4 mb-6">
-      <SectionIcon shape="softBurst" icon={MdAutoAwesome} tone="tertiary" />
+      <SectionIcon shape="softBurst" icon={StarShineIcon} tone="tertiary" />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900">
           Our market intelligence suggests that {claim.lead}

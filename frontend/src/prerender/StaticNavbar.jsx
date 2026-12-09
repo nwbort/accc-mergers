@@ -1,5 +1,4 @@
-import { FaSearch, FaChevronDown } from 'react-icons/fa';
-import { FaEllipsis } from 'react-icons/fa6';
+import { KeyboardArrowDownIcon, MoreHorizIcon, SearchIcon } from '../icons';
 import BellIcon from '../components/BellIcon';
 import NavLabel from '../components/NavLabel';
 import { NAVBAR_SOCIAL_PROFILE } from '../constants/socialProfiles';
@@ -76,7 +75,7 @@ export default function StaticNavbar({ path = '' }) {
                   aria-haspopup="true"
                 >
                   <NavLabel>More</NavLabel>
-                  <FaChevronDown className="h-3 w-3" aria-hidden="true" />
+                  <KeyboardArrowDownIcon className="h-3 w-3" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -92,7 +91,7 @@ export default function StaticNavbar({ path = '' }) {
                 <NAVBAR_SOCIAL_PROFILE.Icon className="h-5 w-5" aria-hidden="true" />
               </a>
               <button type="button" className={ICON_BUTTON} aria-label="Search">
-                <FaSearch className="h-[18px] w-[18px]" aria-hidden="true" />
+                <SearchIcon className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
               <div className="relative">
                 <button type="button" className={`relative ${ICON_BUTTON}`} aria-label="Notifications">
@@ -110,13 +109,13 @@ export default function StaticNavbar({ path = '' }) {
       >
         <ul className="flex h-20 items-stretch justify-around px-1">
           {bottomBarLinks.map(({ path: p, label }) => {
-            const Icon = BOTTOM_BAR_ICONS[p];
             const active = isActive(p);
+            const Icon = BOTTOM_BAR_ICONS[p][active ? 1 : 0];
             return (
               <li key={p} className="flex-1 min-w-0">
                 <a href={p} aria-current={active ? 'page' : undefined} className={BOTTOM_ITEM}>
                   <span className={bottomIndicatorClass(active)}>
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className={bottomLabelClass(active)}>{label}</span>
                 </a>
@@ -126,7 +125,7 @@ export default function StaticNavbar({ path = '' }) {
           <li className="flex-1 min-w-0">
             <button type="button" aria-expanded="false" className={BOTTOM_ITEM}>
               <span className={bottomIndicatorClass(bottomMoreActive)}>
-                <FaEllipsis className="h-[18px] w-[18px]" aria-hidden="true" />
+                <MoreHorizIcon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className={bottomLabelClass(bottomMoreActive)}>More</span>
             </button>

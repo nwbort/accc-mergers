@@ -1,4 +1,4 @@
-import { FaGavel } from 'react-icons/fa';
+import { GavelIcon } from '../icons';
 import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Under appeal at the Australian Competition Tribunal';
@@ -25,7 +25,7 @@ function AppealBadge({ className = '', solid = false, glyph = false }) {
         aria-label={ARIA_LABEL}
         title="Under appeal"
       >
-        <FaGavel className="w-3 h-3" aria-hidden="true" />
+        <GavelIcon className="w-3 h-3" aria-hidden="true" />
       </span>
     );
   }
@@ -43,7 +43,7 @@ function AppealBadge({ className = '', solid = false, glyph = false }) {
       {/* The same glyph, and the same treatment of it, StatusBadge gives a
           determination — so an appeal standing next to an outcome reads as its
           peer rather than as an afterthought pinned beside it. */}
-      <FaGavel className="w-3 h-3 mr-1.5 flex-shrink-0" aria-hidden="true" />
+      <GavelIcon className="w-3 h-3 mr-1.5 flex-shrink-0" aria-hidden="true" />
       Under appeal
     </span>
   );

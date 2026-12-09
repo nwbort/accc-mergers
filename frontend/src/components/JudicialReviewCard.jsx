@@ -1,4 +1,4 @@
-import { FaBalanceScale } from 'react-icons/fa';
+import { BalanceIcon } from '../icons';
 import ExternalLinkIcon from './ExternalLinkIcon';
 import SectionIcon from './SectionIcon';
 import { CALLOUT_CARD, CALLOUT_CARD_LINK } from '../utils/classNames';
@@ -31,7 +31,7 @@ function JudicialReviewCard({ review }) {
     <>
       {/* The pentagon the digest gives appeals; the balance scale is the
           review's own glyph (JudicialReviewBadge). */}
-      <SectionIcon shape="pentagon" icon={FaBalanceScale} tone="amber" turn={Boolean(review.case_url)} />
+      <SectionIcon shape="pentagon" icon={BalanceIcon} tone="amber" turn={Boolean(review.case_url)} />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-gray-900">{heading}</p>
         <p className="text-xs text-gray-600 mt-0.5">

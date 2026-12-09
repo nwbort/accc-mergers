@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { FaChevronDown } from 'react-icons/fa';
+import { KeyboardArrowDownIcon } from '../icons';
 import { CARD, CARD_TITLE } from '../utils/classNames';
 
 function CollapsibleCard({ icon, title, subtitle, onExpand, children }) {
@@ -36,7 +36,7 @@ function CollapsibleCard({ icon, title, subtitle, onExpand, children }) {
         {/* M3's expand affordance: the chevron in a tonal circle, turning
             on the spring as the card opens. */}
         <span className="flex-shrink-0 w-9 h-9 rounded-full bg-surface-container flex items-center justify-center" aria-hidden="true">
-          <FaChevronDown
+          <KeyboardArrowDownIcon
             className={`w-4 h-4 text-gray-700 transition-transform duration-300 ease-spring ${isExpanded ? 'rotate-180' : ''}`}
           />
         </span>

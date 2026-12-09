@@ -14,7 +14,7 @@
  *
  * Full class strings throughout, so Tailwind's scanner keeps them.
  */
-import { FaGavel, FaRedo, FaRegClock } from 'react-icons/fa';
+import { GavelIcon, RedoIcon, ScheduleIcon } from '../icons';
 import { MERGER_STATUS } from './mergerStatus';
 import { OUTCOME_ICONS } from './outcomeIcons';
 
@@ -77,11 +77,11 @@ export function sheetTone(tone) {
 // component reads to the linter as one created during render.
 export const GLYPH_ICONS = {
   ...OUTCOME_ICONS,
-  [MERGER_STATUS.UNDER_ASSESSMENT]: FaRegClock,
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: FaRegClock,
+  [MERGER_STATUS.UNDER_ASSESSMENT]: ScheduleIcon,
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: ScheduleIcon,
   // The gavel an appeal wears everywhere, and the arrow a re-filing does.
-  Appeal: FaGavel,
-  Refiled: FaRedo,
+  Appeal: GavelIcon,
+  Refiled: RedoIcon,
 };
 
 /**

@@ -1,4 +1,4 @@
-import { FaLayerGroup, FaHourglassHalf } from 'react-icons/fa6';
+import { HourglassIcon, StacksIcon } from '../icons';
 import StatCard from './StatCard';
 import { getOutcomeFill } from '../constants/cardStyles';
 import { summarisePhase2 } from '../utils/phase2Summary';
@@ -33,13 +33,13 @@ function Phase2SummaryCards({ current = [], completed = [] }) {
         <StatCard
           title="Referred to Phase 2"
           value={total}
-          icon={<FaLayerGroup />}
+          icon={<StacksIcon />}
           reserveTitleLines={false}
         />
         <StatCard
           title="Average time in Phase 2"
           value={averageDays === null ? 'N/A' : `${averageDays} days`}
-          icon={<FaHourglassHalf />}
+          icon={<HourglassIcon />}
           reserveTitleLines={false}
         />
       </div>

@@ -1,4 +1,4 @@
-import { FaChevronDown } from 'react-icons/fa6';
+import { KeyboardArrowDownIcon } from '../icons';
 
 // A thin horizontal rule with the toggle set in the middle of the line: an
 // M3 tonal button, whose pill sits over the rule.
@@ -16,7 +16,7 @@ function ShowMoreDivider({ expanded, onToggle, className = '' }) {
           className="press-morph inline-flex items-center gap-1.5 h-10 rounded-full bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container ring-4 ring-surface-container-low hover:shadow-card-hover"
         >
           {expanded ? 'Show less' : 'Show more'}
-          <FaChevronDown
+          <KeyboardArrowDownIcon
             className={`h-3 w-3 transition-transform duration-300 ease-spring ${expanded ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />

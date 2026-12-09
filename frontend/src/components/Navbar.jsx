@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { FaSearch, FaChevronDown } from 'react-icons/fa';
-import { FaEllipsis } from 'react-icons/fa6';
+import { KeyboardArrowDownIcon, MoreHorizIcon, SearchIcon } from '../icons';
 import { useTracking } from '../context/TrackingContext';
 import NotificationPanel from './NotificationPanel';
 import BellIcon from './BellIcon';
@@ -364,7 +363,7 @@ function Navbar({ onOpenSearch }) {
                     aria-haspopup="true"
                   >
                     <NavLabel>More</NavLabel>
-                    <FaChevronDown
+                    <KeyboardArrowDownIcon
                       className={`h-3 w-3 transition-transform duration-300 ease-spring ${moreOpen ? 'rotate-180' : ''}`}
                       aria-hidden="true"
                     />
@@ -415,7 +414,7 @@ function Navbar({ onOpenSearch }) {
               className={ICON_BUTTON}
               aria-label="Search"
             >
-              <FaSearch className="h-[18px] w-[18px]" aria-hidden="true" />
+              <SearchIcon className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
             <div className="relative">
               <button
@@ -483,8 +482,8 @@ function Navbar({ onOpenSearch }) {
         )}
         <ul className="flex h-20 items-stretch justify-around px-1">
           {bottomBarLinks.map(({ path, label }) => {
-            const Icon = BOTTOM_BAR_ICONS[path];
             const active = isActive(path);
+            const Icon = BOTTOM_BAR_ICONS[path][active ? 1 : 0];
             return (
               <li key={path} className="flex-1 min-w-0">
                 <Link
@@ -493,7 +492,7 @@ function Navbar({ onOpenSearch }) {
                   className={BOTTOM_ITEM}
                 >
                   <span className={bottomIndicatorClass(active)}>
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className={bottomLabelClass(active)}>{label}</span>
                 </Link>
@@ -510,7 +509,7 @@ function Navbar({ onOpenSearch }) {
               className={BOTTOM_ITEM}
             >
               <span className={bottomIndicatorClass(mobileMenuOpen || isBottomMoreActive)}>
-                <FaEllipsis className="h-[18px] w-[18px]" aria-hidden="true" />
+                <MoreHorizIcon className="h-5 w-5" aria-hidden="true" />
               </span>
               {/* Its name is the word on it, so a voice-control user can say
                   what they see; aria-expanded says whether the sheet is open. */}

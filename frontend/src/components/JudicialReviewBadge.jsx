@@ -1,4 +1,4 @@
-import { FaBalanceScale } from 'react-icons/fa';
+import { BalanceIcon } from '../icons';
 import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 import { UNDER_JUDICIAL_REVIEW_LABEL } from '../constants/judicialReview';
 
@@ -21,7 +21,7 @@ function JudicialReviewBadge({ className = '', solid = false, glyph = false }) {
         aria-label={ARIA_LABEL}
         title={UNDER_JUDICIAL_REVIEW_LABEL}
       >
-        <FaBalanceScale className="w-3 h-3" aria-hidden="true" />
+        <BalanceIcon className="w-3 h-3" aria-hidden="true" />
       </span>
     );
   }
@@ -36,7 +36,7 @@ function JudicialReviewBadge({ className = '', solid = false, glyph = false }) {
       role="img"
       aria-label={ARIA_LABEL}
     >
-      <FaBalanceScale className="w-3 h-3 mr-1.5 flex-shrink-0" aria-hidden="true" />
+      <BalanceIcon className="w-3 h-3 mr-1.5 flex-shrink-0" aria-hidden="true" />
       {UNDER_JUDICIAL_REVIEW_LABEL}
     </span>
   );
