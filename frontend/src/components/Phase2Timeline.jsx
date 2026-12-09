@@ -15,6 +15,14 @@ const NOCC_BOX = '9.5rem';
 const NOCC_HALF = '4.75rem';
 const NOCC_EDGE_ALIGN = 10; // within this % of an end, align text to that end
 
+// The bar is M3 Expressive's linear progress indicator, as on the detail
+// page's assessment timeline: the elapsed stretch is the active indicator, a
+// gap, then the remaining track ending in its stop indicator, with today as
+// the slider's handle in the gap. Flat rather than wavy — this is a list of
+// matters, and a column of waves would compete with the one on each matter's
+// own page. Half the handle's width plus the gap either side of it:
+const TODAY_CUT_PX = 2 + 4;
+
 function MatterBar({ matter }) {
   const { merger_id, merger_name, referral_date, nocc_date, nocc_issued, end_of_determination_period } = matter;
 
@@ -56,18 +64,31 @@ function MatterBar({ matter }) {
           )}
 
           <div
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-3 rounded-full bg-phase-2-pale"
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2"
             role="img"
             aria-label={`Phase 2 timeline for ${merger_name}, from referral ${formatDateMedium(referral_date)} to determination ${formatDateMedium(end_of_determination_period)}`}
           >
-            <div className="absolute inset-0 rounded-full bg-phase-2/25" />
+            {/* Remaining track, with the stop indicator at the determination
+                date. */}
+            <div
+              className="absolute inset-y-0 right-0 rounded-full bg-phase-2/25"
+              style={{ left: todayPercent === null ? 0 : `calc(${todayPercent}% + ${TODAY_CUT_PX}px)` }}
+            >
+              <span className="absolute right-0.5 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-phase-2" />
+            </div>
 
             {todayPercent !== null && (
-              <div
-                className="absolute top-1/2 -translate-y-1/2 h-5 w-0.5 bg-gray-900"
-                style={{ left: `${todayPercent}%` }}
-                title="Today"
-              />
+              <>
+                <div
+                  className="absolute inset-y-0 left-0 rounded-full bg-phase-2"
+                  style={{ width: `max(0px, calc(${todayPercent}% - ${TODAY_CUT_PX}px))` }}
+                />
+                <div
+                  className="absolute top-1/2 h-5 w-1 rounded-full bg-phase-2"
+                  style={{ left: `${todayPercent}%`, transform: 'translate(-50%, -50%)' }}
+                  title="Today"
+                />
+              </>
             )}
 
             {noccPercent !== null && (
