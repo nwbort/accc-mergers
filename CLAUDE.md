@@ -452,7 +452,11 @@ frontend/src/
 │                         #   from any module that draws a chart; registering per page instead
 │                         #   silently breaks a chart reused on a page that registered less,
 │                         #   and jsdom cannot catch it, so utils/__tests__/chartSetup.test.js
-│                         #   guards both halves), dates.js, dataCache.js, lastVisit.js,
+│                         #   guards both halves. It also sets every chart's M3 look — Inter,
+│                         #   on-surface-variant text, surface-container grid, M3's plain
+│                         #   tooltip, rounded bars, gapped doughnut segments — so a chart's
+│                         #   own options carry only what is particular to it),
+│                         #   dates.js, dataCache.js, lastVisit.js,
 │                         #   classNames.js, searchIndex.js,
 │                         #   businessDayProgress.js, formatMedian.js, phase2Summary.js,
 │                         #   industryGroups.js, slug.js, shard.js, preNotification.js, pageMeta.js,

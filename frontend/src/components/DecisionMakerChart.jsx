@@ -64,10 +64,7 @@ function DecisionMakerChart({ id, title, rows: sourceRows, medianLabel }) {
       legend: {
         position: 'bottom',
         labels: {
-          usePointStyle: true,
           pointStyle: 'rectRounded',
-          padding: 16,
-          font: { size: 12, family: 'Inter, sans-serif' },
         },
       },
       tooltip: {
@@ -90,16 +87,11 @@ function DecisionMakerChart({ id, title, rows: sourceRows, medianLabel }) {
         title: {
           display: true,
           text: 'Matters decided',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
-        grid: { color: 'rgba(0,0,0,0.04)' },
-        ticks: { font: { size: 11 } },
       },
       y: {
         stacked: true,
         grid: { display: false },
-        ticks: { font: { size: 11 } },
       },
     },
   };
