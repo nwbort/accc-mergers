@@ -206,7 +206,7 @@ function ScoreTile({ label, score, total, line }) {
         className="relative inline-flex min-w-0 flex-col rounded-m3-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-5 py-3.5"
       >
         {entered && score === total && <ConfettiBurst scale={1.8} />}
-        <span className="text-sm font-semibold opacity-80">{label}</span>
+        <span className="text-xs font-semibold uppercase tracking-wide opacity-80">{label}</span>
         <span
           role="img"
           aria-label={`${score} out of ${total}`}
