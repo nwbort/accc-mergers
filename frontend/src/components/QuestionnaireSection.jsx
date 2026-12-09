@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { ProgressActivityIcon, QuizIcon } from '../icons';
+import { CheckIcon, ProgressActivityIcon, QuizIcon } from '../icons';
 import SectionIcon from './SectionIcon';
 import { formatDate, getDaysRemaining, isDatePast } from '../utils/dates';
 import CollapsibleCard from './CollapsibleCard';
@@ -123,22 +123,29 @@ function QuestionnaireSection({ mergerId, events }) {
         return (
           <>
             {allVersions.length > 1 && (
-              <div className="flex gap-2 mt-4 flex-wrap">
-                {allVersions.map((q, i) => (
-                  <button
-                    key={q.deadline_iso ?? i}
-                    type="button"
-                    onClick={() => setSelectedIndex(i)}
-                    aria-pressed={i === selectedIndex}
-                    className={`press-morph inline-flex items-center h-8 px-3 rounded-lg text-xs font-medium transition-colors ${
-                      i === selectedIndex
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'text-gray-600 border border-outline-variant hover:bg-gray-900/[0.04] hover:text-gray-900'
-                    }`}
-                  >
-                    {getVersionLabel(q, i, allVersions.length)}
-                  </button>
-                ))}
+              // M3 filter chips: 8px corners, outlined until selected, then
+              // secondary-container with a leading check (the padding before
+              // the label shrinks to make room for it, as the spec draws it).
+              <div role="group" aria-label="Questionnaire versions" className="flex gap-2 mt-4 flex-wrap">
+                {allVersions.map((q, i) => {
+                  const selected = i === selectedIndex;
+                  return (
+                    <button
+                      key={q.deadline_iso ?? i}
+                      type="button"
+                      onClick={() => setSelectedIndex(i)}
+                      aria-pressed={selected}
+                      className={`press-morph inline-flex items-center gap-1 h-8 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+                        selected
+                          ? 'pl-2 pr-3 bg-secondary-container text-on-secondary-container hover:bg-[color-mix(in_srgb,theme(colors.on-secondary-container)_8%,theme(colors.secondary-container))]'
+                          : 'px-3 text-gray-700 border border-outline-variant hover:bg-gray-900/[0.08] hover:text-gray-900'
+                      }`}
+                    >
+                      {selected && <CheckIcon className="h-[18px] w-[18px]" aria-hidden="true" />}
+                      {getVersionLabel(q, i, allVersions.length)}
+                    </button>
+                  );
+                })}
               </div>
             )}
             {(() => {
