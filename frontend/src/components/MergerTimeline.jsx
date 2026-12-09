@@ -64,11 +64,8 @@ const SOON_PIP_GAP_PX = 10;
 
 // The line is M3 Expressive's linear progress indicator: an active indicator
 // in primary up to where the matter has got, a gap, then the rest of the track
-// in secondary-container, ending on a stop indicator. While the matter is
-// still running the active indicator is wavy, M3's mark of something in
-// progress; once decided it lies flat. The wave never moves: a looping
-// animation on a page someone is reading would need a pause control (WCAG
-// 2.2.2), and the wave's shape alone says "still going".
+// in secondary-container, ending on a stop indicator. Flat throughout, not the
+// wavy variant.
 const TRACK_PX = 8;
 // Clear space between the active indicator, the marker at its end and the
 // track that resumes after it.
@@ -77,39 +74,12 @@ const TRACK_GAP_PX = 4;
 const HANDLE_HALF_PX = 2;
 // The determination dot (h-4 w-4).
 const DOT_HALF_PX = 8;
-// The wave: amplitude and the wavelength it is fitted to, so a whole number of
-// half-waves spans the indicator and it ends at rest on the centre line.
-const WAVE_AMPLITUDE_PX = 3.5;
-const WAVE_HALF_LENGTH_PX = 30;
-const WAVE_HEIGHT_PX = TRACK_PX + 2 * WAVE_AMPLITUDE_PX + 2;
-
-/**
- * The wave's centre line as an SVG path, `length` px long: quadratic half-waves
- * alternating above and below the line, a whole number of them, so both ends
- * sit on the line where the round caps meet the flat track's height.
- */
-function wavePath(length) {
-  const cap = TRACK_PX / 2;
-  const span = length - 2 * cap;
-  const mid = WAVE_HEIGHT_PX / 2;
-  const count = Math.max(1, Math.round(span / WAVE_HALF_LENGTH_PX));
-  const half = span / count;
-  // A quadratic's control point sits twice as far off the line as its peak.
-  const reach = 2 * WAVE_AMPLITUDE_PX;
-  let d = `M${cap} ${mid}`;
-  for (let i = 0; i < count; i += 1) {
-    const x = cap + i * half;
-    const dir = i % 2 === 0 ? -1 : 1;
-    d += ` Q${(x + half / 2).toFixed(2)} ${mid + dir * reach} ${(x + half).toFixed(2)} ${mid}`;
-  }
-  return d;
-}
 
 // Extensions are a band laid behind the line rather than a mark on it: time
 // added to the clock, not an event, so they read apart from both the dots and
 // the forecast pill. A tonal tertiary pill, outlined so it still clears 3:1
 // against the card (WCAG 1.4.11), with the line running through it.
-const EXTENSION_BAND_PX = WAVE_HEIGHT_PX + 2;
+const EXTENSION_BAND_PX = TRACK_PX + 8;
 
 // Centre of a fixed-width label box, in px along the track, clamped to keep the
 // box inside the track exactly as the CSS clamp() on midStyle does.
@@ -318,7 +288,7 @@ function MergerTimeline({ merger }) {
   // Measured so the prediction label can stand down when it would collide with
   // the "Today" label: both are fixed-width boxes on a fluid track, so whether
   // they overlap depends on the rendered width and can't be decided in
-  // percentages alone. The wavy active indicator is fitted to it too. Declared before any early return so the hook order
+  // percentages alone. Declared before any early return so the hook order
   // holds for the fallback view too. Width stays 0 where ResizeObserver and
   // layout are unavailable, which reads as "can't tell" and shows the label.
   const trackRef = useRef(null);
@@ -602,15 +572,6 @@ function MergerTimeline({ merger }) {
   if (todayPct !== null) cutPx = HANDLE_HALF_PX + TRACK_GAP_PX;
   else if (decisionPct !== null || endIsOutcome) cutPx = DOT_HALF_PX + TRACK_GAP_PX;
 
-  // The wave needs the active indicator's length in pixels, so it is drawn
-  // once the track has been measured; until then (and in the prerender) the
-  // indicator lies flat. Only while the matter is running, and only when there
-  // is room for at least a half-wave.
-  const activePx = trackWidth > 0 ? (fillPct / 100) * trackWidth - cutPx : 0;
-  const waveLength = !isComplete && activePx >= WAVE_HALF_LENGTH_PX + TRACK_PX
-    ? Math.round(activePx)
-    : null;
-
   // A single mid-axis marker: the determination (decided) or "today" (running).
   // These are mutually exclusive.
   const midPct = decisionPct !== null ? decisionPct : todayPct;
@@ -792,29 +753,10 @@ function MergerTimeline({ merger }) {
               </div>
             )}
             {/* The active indicator, up to the gap before the marker. */}
-            {waveLength !== null ? (
-              <svg
-                className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-primary"
-                width={waveLength}
-                height={WAVE_HEIGHT_PX}
-                viewBox={`0 0 ${waveLength} ${WAVE_HEIGHT_PX}`}
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d={wavePath(waveLength)}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={TRACK_PX}
-                  strokeLinecap="round"
-                />
-              </svg>
-            ) : (
-              <div
-                className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary"
-                style={{ width: `max(0px, calc(${fillPct}% - ${cutPx}px))`, height: `${TRACK_PX}px` }}
-              />
-            )}
+            <div
+              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary"
+              style={{ width: `max(0px, calc(${fillPct}% - ${cutPx}px))`, height: `${TRACK_PX}px` }}
+            />
             {/* Phase 1 determination marker (referred to Phase 2). Smaller and
                 unlabelled — details shown on hover via the title tooltip. */}
             {phase1Pct !== null && (

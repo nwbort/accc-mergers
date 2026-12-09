@@ -18,9 +18,8 @@ const NOCC_EDGE_ALIGN = 10; // within this % of an end, align text to that end
 // The bar is M3 Expressive's linear progress indicator, as on the detail
 // page's assessment timeline: the elapsed stretch is the active indicator, a
 // gap, then the remaining track ending in its stop indicator, with today as
-// the slider's handle in the gap. Flat rather than wavy — this is a list of
-// matters, and a column of waves would compete with the one on each matter's
-// own page. Half the handle's width plus the gap either side of it:
+// the slider's handle in the gap. Half the handle's width plus the gap either
+// side of it:
 const TODAY_CUT_PX = 2 + 4;
 
 function MatterBar({ matter }) {
