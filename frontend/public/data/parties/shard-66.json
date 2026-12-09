@@ -2,6 +2,48 @@
   "shard": 102,
   "shard_count": 256,
   "parties": {
+    "262-bay-road-pty-ltd": {
+      "id": "262-bay-road-pty-ltd",
+      "canonical_name": "262 Bay Road Pty Ltd",
+      "members": [
+        {
+          "name": "262 Bay Road Pty Ltd",
+          "identifier": "145 000 282",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-15060",
+            "merger_name": "Extra Space Asia \u2013 Wilson Storage business",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "abry-partners-vii-co-investment-fund-lp": {
       "id": "abry-partners-vii-co-investment-fund-lp",
       "canonical_name": "ABRY Partners VII Co-Investment Fund, LP",

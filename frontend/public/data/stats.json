@@ -1,6 +1,6 @@
 {
   "total_mergers": 357,
-  "total_waivers": 605,
+  "total_waivers": 606,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 577,
+    "Approved": 578,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.10082644628099,
-    "median_days": 21,
-    "average_business_days": 14.52892561983471,
-    "median_business_days": 15
+    "average_days": 21.102310231023104,
+    "median_days": 21.0,
+    "average_business_days": 14.531353135313532,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 70
+      "count": 71
     },
     {
       "name": "Software Publishing",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-15060",
+      "merger_name": "Extra Space Asia \u2013 Wilson Storage business",
+      "determination": "Approved",
+      "determination_date": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T16:58:25+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-15059",
       "merger_name": "Worsley Joint Venture \u2013 Mining sublease tenement renewal, WA",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-07T12:00:00Z",
       "page_modified_datetime": "2026-12-07T18:34:46+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-01136",
-      "merger_name": "Mercuria Dry Bulk \u2013 Assets of Argo Bowen",
-      "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T16:38:01+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
