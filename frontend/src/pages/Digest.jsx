@@ -400,7 +400,7 @@ function DigestSignup() {
         <div ref={turnstileRef} />
       </form>
       {status === 'error' && (
-        <p className="mt-2 text-xs text-red-600" role="alert">{errorMsg}</p>
+        <p className="mt-2 text-xs text-error" role="alert">{errorMsg}</p>
       )}
     </div>
   );

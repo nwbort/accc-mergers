@@ -25,9 +25,9 @@ export const SHEET_TONES = {
   'secondary-container': 'bg-m3-secondary-container text-m3-on-secondary-container',
   'tertiary-container': 'bg-m3-tertiary-container text-m3-on-tertiary-container',
   surface: 'bg-m3-surface-container-high text-m3-on-surface',
-  cleared: 'bg-[color-mix(in_srgb,#047857_10%,white)] text-m3-on-surface',
-  refused: 'bg-[color-mix(in_srgb,#b91c1c_10%,white)] text-m3-on-surface',
-  'phase-2': 'bg-[color-mix(in_srgb,#fbbf24_16%,white)] text-m3-on-surface',
+  cleared: 'bg-[color-mix(in_srgb,theme(colors.approved)_10%,white)] text-m3-on-surface',
+  refused: 'bg-[color-mix(in_srgb,theme(colors.refused)_10%,white)] text-m3-on-surface',
+  'phase-2': 'bg-[color-mix(in_srgb,theme(colors.referral-fixed-dim)_16%,white)] text-m3-on-surface',
   appeal: 'bg-[color-mix(in_srgb,#4338ca_10%,white)] text-m3-on-surface',
 };
 
@@ -43,15 +43,15 @@ export const GLYPH_TONES = {
   // everywhere else on the site: AppealBadge's indigo, RefiledBadge's amber.
   Appeal: 'bg-indigo-700 text-white',
   Refiled: 'bg-amber-700 text-white',
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-700 text-white',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-700 text-white',
-  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-emerald-700 text-white',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-700 text-white',
-  [MERGER_STATUS.DECLINED]: 'bg-red-700 text-white',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-400 text-amber-950',
+  [MERGER_STATUS.APPROVED]: 'bg-approved text-on-approved',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved text-on-approved',
+  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-approved text-on-approved',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused text-on-refused',
+  [MERGER_STATUS.DECLINED]: 'bg-refused text-on-refused',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-fixed-dim text-on-referral-fixed',
   [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-m3-primary text-white',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-700 text-white',
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-700 text-white',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-suspended text-on-suspended',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased text-on-ceased',
 };
 
 export const DEFAULT_GLYPH_TONE = 'bg-gray-600 text-white';

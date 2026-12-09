@@ -2,52 +2,74 @@
  * Solid-colour card treatments keyed by determination or status, used by the
  * dashboard card grids (recent determinations + recently notified mergers).
  *
- * Each entry is a saturated block with text laid directly on top, echoing the
- * Industries treemap cells. `sub` tints secondary text and `chip` styles the
- * inline badges so they sit on the coloured surface. Most use white text; the
- * amber "referred to phase 2" block reads better with dark text. Full class
- * strings are required so Tailwind's scanner keeps them at build time.
+ * Each entry is an outcome's M3 colour role (src/theme/m3.js) with its
+ * on-colour ink laid directly on top, echoing the Industries treemap cells.
+ * `sub` is the secondary text and `chip` styles the inline badges so they sit
+ * on the coloured surface. Most use white ink; the referral's yellow is M3's
+ * fixed-dim tone and takes its dark ink. Hover is M3's state layer: the ink
+ * at 8% over the fill. Full class strings are required so Tailwind's scanner
+ * keeps them at build time.
  *
  * Every layer here has to clear 4.5:1 against the block it sits on (WCAG
- * 1.4.3), which sets three constraints: the fill is deep enough for white
- * body text, `sub` is a full-opacity tint rather than a faded one (an /80
- * tint blends back toward the fill and loses ~1.3:1), and the chip darkens
- * the fill instead of lightening it — a white/20 wash moves the chip's
- * background toward its own white text.
+ * 1.4.3), hovered or not, which sets three constraints: the fill is deep
+ * enough for white body text, `sub` is the full-opacity ink rather than a
+ * faded one (an /80 tint blends back toward the fill and loses ~1.3:1), and
+ * the chip darkens the fill instead of lightening it — a white/20 wash moves
+ * the chip's background toward its own white text.
  */
 
 import { MERGER_STATUS } from './mergerStatus';
 
-const ON_DARK = { text: 'text-white', chip: 'bg-black/20 text-white' };
+const ON_DARK = { text: 'text-white', sub: 'text-white', chip: 'bg-black/20 text-white' };
 
 export const CARD_STYLES = {
   // Determinations
-  [MERGER_STATUS.APPROVED]: { bg: 'bg-emerald-700 hover:bg-emerald-800', sub: 'text-emerald-50', ...ON_DARK },
-  [MERGER_STATUS.DECLINED]: { bg: 'bg-red-700 hover:bg-red-800', sub: 'text-red-100', ...ON_DARK },
-  [MERGER_STATUS.NOT_APPROVED]: { bg: 'bg-red-700 hover:bg-red-800', sub: 'text-red-100', ...ON_DARK },
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
-    bg: 'bg-amber-400 hover:bg-amber-500',
-    text: 'text-amber-950',
-    sub: 'text-amber-900',
-    chip: 'bg-black/10 text-amber-950',
+  [MERGER_STATUS.APPROVED]: {
+    bg: 'bg-approved hover:bg-[color-mix(in_srgb,theme(colors.on-approved)_8%,theme(colors.approved))]',
+    ...ON_DARK,
   },
-  [MERGER_STATUS.ASSESSMENT_CEASED]: { bg: 'bg-purple-700 hover:bg-purple-800', sub: 'text-purple-100', ...ON_DARK },
+  [MERGER_STATUS.DECLINED]: {
+    bg: 'bg-refused hover:bg-[color-mix(in_srgb,theme(colors.on-refused)_8%,theme(colors.refused))]',
+    ...ON_DARK,
+  },
+  [MERGER_STATUS.NOT_APPROVED]: {
+    bg: 'bg-refused hover:bg-[color-mix(in_srgb,theme(colors.on-refused)_8%,theme(colors.refused))]',
+    ...ON_DARK,
+  },
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
+    bg: 'bg-referral-fixed-dim hover:bg-[color-mix(in_srgb,theme(colors.on-referral-fixed)_8%,theme(colors.referral-fixed-dim))]',
+    text: 'text-on-referral-fixed',
+    sub: 'text-on-referral-fixed',
+    chip: 'bg-black/10 text-on-referral-fixed',
+  },
+  [MERGER_STATUS.ASSESSMENT_CEASED]: {
+    bg: 'bg-ceased hover:bg-[color-mix(in_srgb,theme(colors.on-ceased)_8%,theme(colors.ceased.DEFAULT))]',
+    ...ON_DARK,
+  },
 
   // Statuses (recently notified mergers)
-  [MERGER_STATUS.UNDER_ASSESSMENT]: { bg: 'bg-primary hover:bg-primary-dark', sub: 'text-white/80', ...ON_DARK },
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: { bg: 'bg-orange-700 hover:bg-orange-800', sub: 'text-orange-100', ...ON_DARK },
-  [MERGER_STATUS.ASSESSMENT_COMPLETED]: { bg: 'bg-gray-600 hover:bg-gray-700', sub: 'text-gray-100', ...ON_DARK },
+  [MERGER_STATUS.UNDER_ASSESSMENT]: {
+    bg: 'bg-primary hover:bg-[color-mix(in_srgb,theme(colors.on-primary)_8%,theme(colors.primary))]',
+    ...ON_DARK,
+  },
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
+    bg: 'bg-suspended hover:bg-[color-mix(in_srgb,theme(colors.on-suspended)_8%,theme(colors.suspended))]',
+    ...ON_DARK,
+  },
+  [MERGER_STATUS.ASSESSMENT_COMPLETED]: { bg: 'bg-gray-600 hover:bg-gray-700', ...ON_DARK, sub: 'text-gray-100' },
 };
 
-export const DEFAULT_CARD_STYLE = { bg: 'bg-gray-600 hover:bg-gray-700', sub: 'text-gray-100', ...ON_DARK };
+export const DEFAULT_CARD_STYLE = { bg: 'bg-gray-600 hover:bg-gray-700', ...ON_DARK, sub: 'text-gray-100' };
 
-// Blue ring applied to cards for items the visitor hasn't seen yet (those that
-// also show a "New" badge), so recent arrivals stand out from the grid. A ring
+// Ring applied to cards for items the visitor hasn't seen yet (those that
+// also show a "New" badge), so recent arrivals stand out from the grid. The
+// scheme's tertiary container, M3's colour for an accent that sets something
+// apart, at the tone that shows against the deep card fills it outlines. A ring
 // (rather than a border) avoids shifting the card's layout. Full class string
 // required so Tailwind's scanner keeps it at build time. No ring offset: the
 // grid's gap is 8px, so an offset ring (2px + 2px gap) on two neighbouring new
 // cards met its neighbour's and read as one doubled line between them.
-export const NEW_ITEM_BORDER = 'ring-2 ring-blue-600';
+export const NEW_ITEM_BORDER = 'ring-2 ring-tertiary-container';
 
 // The same fills, without the hover step, for surfaces that colour something
 // smaller than a card by outcome: the Phase 2 tracker's outcome split bar and
@@ -64,13 +86,13 @@ export const NEW_ITEM_BORDER = 'ring-2 ring-blue-600';
 // fill. A neighbouring shade (emerald-600) is not a distinction anyone reads,
 // and a pale tint reads as a colour of its own rather than as a green.
 export const OUTCOME_FILLS = {
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-700',
+  [MERGER_STATUS.APPROVED]: 'bg-approved',
   [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-emerald-500',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-700',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-700',
-  [MERGER_STATUS.DECLINED]: 'bg-red-700',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-400',
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-700',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused',
+  [MERGER_STATUS.DECLINED]: 'bg-refused',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-fixed-dim',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased',
 };
 
 export const DEFAULT_OUTCOME_FILL = 'bg-gray-600';

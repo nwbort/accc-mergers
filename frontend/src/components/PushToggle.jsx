@@ -65,7 +65,7 @@ function PushToggle() {
         {dismissButton(dismiss)}
       </div>
       {error && (
-        <p className="mt-1.5 text-xs text-red-700" role="alert">
+        <p className="mt-1.5 text-xs text-error" role="alert">
           {error}
         </p>
       )}

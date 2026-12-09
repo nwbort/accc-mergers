@@ -136,7 +136,7 @@ function CorrectionLink({ mergerId, className, onClick }) {
       title={CORRECTION_PROMPT}
       aria-label={`${CORRECTION_PROMPT} — pre-notification estimate for ${mergerId}`}
       onClick={onClick}
-      className={`p-1 -m-1 text-red-500/60 hover:text-red-600 transition-colors ${className}`}
+      className={`p-1 -m-1 text-error/60 hover:text-error transition-colors ${className}`}
     >
       <HelpIcon className="h-3.5 w-3.5" aria-hidden="true" />
     </Link>
@@ -187,7 +187,7 @@ function PreNotificationEstimate({ merger }) {
         {promptShown && (
           <Link
             to={correctionLink(merger.merger_id)}
-            className="sm:hidden block mt-1.5 text-xs text-red-500/80 hover:text-red-600 transition-colors"
+            className="sm:hidden block mt-1.5 text-xs text-error/80 hover:text-error transition-colors"
           >
             {CORRECTION_PROMPT} →
           </Link>

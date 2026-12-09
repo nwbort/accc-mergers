@@ -3,9 +3,9 @@
  * MergerCard (ui/Common.kt):
  *
  * - `glyph`: the solid fill and ink of the outcome's shape at the head of the
- *   card (StatusGlyph). The same fills as SOLID_STATUS_COLORS, which are the
- *   app's statusColors.
- * - `tint`: the card itself, that fill at 18% over white (35% for the pale
+ *   card (StatusGlyph). The same M3 colour roles as SOLID_STATUS_COLORS,
+ *   built from the app's statusColors (src/theme/m3.js).
+ * - `tint`: the card itself, that role at 18% over white (35% for the pale
  *   amber). The app tints its cards at 10%, but on the web the page behind
  *   them is surface-container-low, itself a pale green, and at 10% the green
  *   and grey cards all but vanished into it (1.04:1). Still light enough that
@@ -19,12 +19,12 @@ import { MERGER_STATUS } from './mergerStatus';
 import { resolveStatusDisplay } from '../utils/statusDisplay';
 
 const EMERALD = {
-  glyph: 'bg-emerald-700 text-white',
-  tint: 'bg-[color-mix(in_srgb,#047857_18%,white)]',
+  glyph: 'bg-approved text-on-approved',
+  tint: 'bg-[color-mix(in_srgb,theme(colors.approved)_18%,white)]',
 };
 const RED = {
-  glyph: 'bg-red-700 text-white',
-  tint: 'bg-[color-mix(in_srgb,#b91c1c_18%,white)]',
+  glyph: 'bg-refused text-on-refused',
+  tint: 'bg-[color-mix(in_srgb,theme(colors.refused)_18%,white)]',
 };
 
 export const OUTCOME_CARD_STYLES = {
@@ -33,20 +33,20 @@ export const OUTCOME_CARD_STYLES = {
   [MERGER_STATUS.NOT_APPROVED]: RED,
   [MERGER_STATUS.DECLINED]: RED,
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
-    glyph: 'bg-amber-400 text-amber-950',
-    tint: 'bg-[color-mix(in_srgb,#fbbf24_35%,white)]',
+    glyph: 'bg-referral-fixed-dim text-on-referral-fixed',
+    tint: 'bg-[color-mix(in_srgb,theme(colors.referral-fixed-dim)_35%,white)]',
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
-    glyph: 'bg-primary text-white',
-    tint: 'bg-[color-mix(in_srgb,#335145_18%,white)]',
+    glyph: 'bg-primary text-on-primary',
+    tint: 'bg-[color-mix(in_srgb,theme(colors.primary)_18%,white)]',
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
-    glyph: 'bg-orange-700 text-white',
-    tint: 'bg-[color-mix(in_srgb,#c2410c_18%,white)]',
+    glyph: 'bg-suspended text-on-suspended',
+    tint: 'bg-[color-mix(in_srgb,theme(colors.suspended)_18%,white)]',
   },
   [MERGER_STATUS.ASSESSMENT_CEASED]: {
-    glyph: 'bg-purple-700 text-white',
-    tint: 'bg-[color-mix(in_srgb,#7e22ce_18%,white)]',
+    glyph: 'bg-ceased text-on-ceased',
+    tint: 'bg-[color-mix(in_srgb,theme(colors.ceased.DEFAULT)_18%,white)]',
   },
 };
 

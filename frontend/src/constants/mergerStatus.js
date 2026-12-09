@@ -99,20 +99,21 @@ export const PHASE_2_OUTCOME_ORDER = [
 export const DEFAULT_STATUS_STYLE = 'bg-gray-100 text-gray-700 border-transparent';
 
 // StatusBadge: status/determination → Tailwind classes. Tonal chips, as
-// M3's: a 100-tone fill with no outline (the border is transparent so a
-// badge keeps its footprint beside a solid one), text on the 700/800 shade
-// so it clears 4.5:1 on the fill.
+// M3's: each outcome's container role with its on-container ink (src/theme/
+// m3.js), with no outline (the border is transparent so a badge keeps its
+// footprint beside a solid one). Container and ink are tones 90 and 30 of one
+// palette, so every pair clears 4.5:1.
 // Determinations take precedence over statuses in StatusBadge (see component).
 export const STATUS_COLORS = {
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-100 text-emerald-700 border-transparent',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-100 text-emerald-700 border-transparent',
-  [MERGER_STATUS.DECLINED]: 'bg-red-100 text-red-700 border-transparent',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-100 text-red-700 border-transparent',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-100 text-amber-800 border-transparent',
+  [MERGER_STATUS.APPROVED]: 'bg-approved-container text-on-approved-container border-transparent',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved-container text-on-approved-container border-transparent',
+  [MERGER_STATUS.DECLINED]: 'bg-refused-container text-on-refused-container border-transparent',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused-container text-on-refused-container border-transparent',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-container text-on-referral-container border-transparent',
   [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary-container text-on-primary-container border-transparent',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-100 text-orange-800 border-transparent',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-suspended-container text-on-suspended-container border-transparent',
   [MERGER_STATUS.ASSESSMENT_COMPLETED]: DEFAULT_STATUS_STYLE,
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-100 text-purple-700 border-transparent',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased-container text-on-ceased-container border-transparent',
 };
 
 // StatusBadge: status/determination → the solid treatment.
@@ -126,19 +127,21 @@ export const STATUS_COLORS = {
 // These are the same fills the detail page paints its header with
 // (constants/outcomeHeader.js) and the dashboard uses for its card grids
 // (constants/cardStyles.js), so a result reads as the same colour everywhere.
-// White text clears 4.5:1 on all of them (WCAG 1.4.3) except amber, which
-// takes dark text for the same reason cardStyles gives it dark text. The
-// border is set to the fill so a badge keeps its footprint in either form.
+// Each is an outcome's colour role with its on-colour ink (tone 40 and white),
+// which clears 4.5:1 (WCAG 1.4.3), except the referral's yellow, which wears
+// M3's fixed-dim tone with its dark ink for the same reason cardStyles gives
+// it dark text. The border is set to the fill so a badge keeps its footprint
+// in either form.
 export const SOLID_STATUS_COLORS = {
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-700 text-white border-emerald-700',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-700 text-white border-emerald-700',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-700 text-white border-red-700',
-  [MERGER_STATUS.DECLINED]: 'bg-red-700 text-white border-red-700',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-400 text-amber-950 border-amber-400',
-  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary text-white border-primary',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-700 text-white border-orange-700',
+  [MERGER_STATUS.APPROVED]: 'bg-approved text-on-approved border-approved',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved text-on-approved border-approved',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused text-on-refused border-refused',
+  [MERGER_STATUS.DECLINED]: 'bg-refused text-on-refused border-refused',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-fixed-dim text-on-referral-fixed border-referral-fixed-dim',
+  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary text-on-primary border-primary',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-suspended text-on-suspended border-suspended',
   [MERGER_STATUS.ASSESSMENT_COMPLETED]: 'bg-gray-600 text-white border-gray-600',
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-700 text-white border-purple-700',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased text-on-ceased border-ceased',
 };
 
 export const DEFAULT_SOLID_STATUS_STYLE = 'bg-gray-600 text-white border-gray-600';

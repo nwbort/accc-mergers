@@ -87,7 +87,7 @@ export default function Feedback() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <div>
                 <label htmlFor="feedback-message" className="block text-sm font-medium text-gray-700 mb-1">
-                  Message <span className="text-red-600" aria-hidden="true">*</span>
+                  Message <span className="text-error" aria-hidden="true">*</span>
                   <span className="sr-only">(required)</span>
                 </label>
                 <textarea
@@ -119,7 +119,7 @@ export default function Feedback() {
               </div>
               <div ref={turnstileRef} />
               {status === 'error' && (
-                <p className="text-sm text-red-600" role="alert">{errorMsg}</p>
+                <p className="text-sm text-error" role="alert">{errorMsg}</p>
               )}
               <button
                 type="submit"

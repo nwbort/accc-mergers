@@ -65,8 +65,8 @@ describe('Phase2SummaryCards', () => {
       completedMatter({ merger_id: 'MN-1' }),
       completedMatter({ merger_id: 'MN-2', has_conditions: true }),
     ]);
-    const greens = [...container.querySelectorAll('[class*="bg-emerald-"]')]
-      .map((el) => el.className.match(/bg-emerald-\d+/)[0]);
+    const greens = [...container.querySelectorAll('[class*="bg-approved"], [class*="bg-emerald-"]')]
+      .map((el) => el.className.match(/bg-(approved|emerald-\d+)\b/)[0]);
     // A segment and a legend dot each, for both clearances.
     expect(greens).toHaveLength(4);
     expect(new Set(greens).size).toBe(2);
