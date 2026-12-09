@@ -12,6 +12,10 @@
 //                              what the navbar draws as a hint badge while `g`
 //                              is held. Must be unique across this table;
 //                              navPages.test.js enforces that.
+//   aliases                  — other words the command palette finds the page
+//                              by, besides its label and navbarLabel: a name
+//                              it used to go by, say, so a returning reader
+//                              typing the old one still finds it.
 //
 // Array order is itself meaningful: it is the order the keyboard-shortcut help
 // overlay lists the chords in, so keep this list in a sensible reading order.
@@ -25,7 +29,8 @@ export const NAV_PAGES = [
   // navbar to make room for Current status without a seventh link.
   { label: 'Industries', path: '/industries', shortcut: 'i', inNavbar: false, inPalette: true, paletteOrder: 4 },
   { label: 'Parties', path: '/parties', shortcut: 'p', inNavbar: false, inPalette: true, paletteOrder: 5 },
-  { label: 'Statistics', navbarLabel: 'Stats', path: '/stats', shortcut: 'a', inNavbar: true, navOrder: 5, inPalette: true, paletteOrder: 6 },
+  // Was "Analysis" at /analysis (which 301s here), hence its `g a` chord.
+  { label: 'Statistics', navbarLabel: 'Stats', aliases: ['Analysis'], path: '/stats', shortcut: 'a', inNavbar: true, navOrder: 5, inPalette: true, paletteOrder: 6 },
   { label: 'Commentary', path: '/commentary', shortcut: 'c', inNavbar: false, inPalette: true, paletteOrder: 7 },
   {
     label: 'Digest',
