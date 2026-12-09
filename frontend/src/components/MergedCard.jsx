@@ -651,7 +651,12 @@ export default function MergedCard({ card, year, answer, onAnswer, fresh, slot, 
       // No scroll-mt here: `.merged-snap` sets scroll-padding-top on the
       // document (index.css), and a margin as well would land every card a
       // second navbar's height down the page.
-      className="flex min-h-[calc(100svh-4rem)] snap-start flex-col items-center justify-center px-4 pb-24 pt-14 sm:px-6"
+      //
+      // The height is what lies between the top navbar and the phone bottom
+      // navigation bar (--bottom-bar, unset from md), so a card that fits is
+      // centred in what the reader can see, and pb-24 still clears the
+      // floating toolbar, which sits just above that bar.
+      className="flex min-h-[calc(100svh-4rem-var(--bottom-bar,0px))] snap-start flex-col items-center justify-center px-4 pb-24 pt-14 sm:px-6"
     >
       <article
         className={`group relative mx-auto w-full min-w-0 max-w-2xl overflow-hidden rounded-m3-xl p-6 sm:p-10 ${sheetTone(card.tone)}`}

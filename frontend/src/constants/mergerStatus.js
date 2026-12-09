@@ -154,12 +154,12 @@ export const SOLID_BADGE_SHAPE_CLASSES = 'px-2.5 py-1 rounded-full text-xs font-
 // symbol-only square, for the merger table at phone width where the worded
 // chips don't fit. 24px, so it also clears WCAG 2.5.8's target size should a
 // glyph ever become interactive. Shared for the same reason as the shape above.
+export const GLYPH_BADGE_SHAPE_CLASSES = 'w-6 h-6 rounded-full justify-center text-xs font-bold leading-none';
+
 // Shape/typography of the flag badges' tinted form (Waiver, Refiled, Under
 // appeal, judicial review, materially incomplete): the same 8px-cornered
 // tonal chip StatusBadge's tint uses.
 export const TINT_BADGE_SHAPE_CLASSES = 'px-2.5 py-1 rounded-lg text-xs font-medium leading-none';
-
-export const GLYPH_BADGE_SHAPE_CLASSES = 'w-6 h-6 rounded-full justify-center text-xs font-bold leading-none';
 
 // The outcomes that take the solid treatment even on the tinted badge. A
 // refused or ceased matter is the one a reader is scanning a mixed list for,

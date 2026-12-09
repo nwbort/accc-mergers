@@ -614,8 +614,10 @@ export default function Merged() {
         ))}
       </div>
 
-      {/* The app's floating toolbar: where you are, and the way out of here. */}
-      <div className="fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-m3-surface-container-highest p-1.5 shadow-card-hover">
+      {/* The app's floating toolbar: where you are, and the way out of here.
+          It floats above the phone bottom navigation bar (--bottom-bar, set
+          by Navbar), as FeedbackPopup does, or the bar covers it. */}
+      <div className="fixed bottom-[calc(var(--bottom-bar,0px)+1rem)] left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-m3-surface-container-highest p-1.5 shadow-card-hover">
         <button
           type="button"
           onClick={() => go(current - 1)}

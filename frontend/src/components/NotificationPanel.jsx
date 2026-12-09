@@ -460,7 +460,7 @@ function NotificationPanel({ isOpen, onClose }) {
   return (
     <div
       ref={panelRef}
-      className="fixed left-1/2 -translate-x-1/2 top-16 sm:absolute sm:left-auto sm:translate-x-0 sm:right-0 sm:top-full sm:mt-2 w-[calc(100vw-1rem)] sm:w-96 bg-surface-container-low rounded-3xl shadow-elevated z-50 animate-pop-in origin-top-right max-h-[70vh] sm:max-h-[80vh] overflow-hidden flex flex-col"
+      className="fixed inset-x-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-surface-container-low rounded-3xl shadow-elevated z-50 animate-pop-in origin-top-right max-h-[70vh] sm:max-h-[80vh] overflow-hidden flex flex-col"
       role="dialog"
       aria-label="Notifications panel"
     >
