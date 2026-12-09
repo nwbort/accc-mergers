@@ -131,9 +131,13 @@ function ExpandableProse({ text }) {
   const panelId = useId();
   return (
     <>
+      {/* Folded, the rest is clipped rather than removed, so a screen reader
+          still reads it all; but a link in it can still take keyboard focus,
+          so the text unfolds when one does rather than hide the focus. */}
       <div
         id={panelId}
         className={`${PROSE_MARKDOWN} relative ${long && !expanded ? 'max-h-72 overflow-hidden' : ''}`}
+        onFocus={long && !expanded ? () => setExpanded(true) : undefined}
       >
         <ReactMarkdown>{text}</ReactMarkdown>
         {long && !expanded && (
@@ -539,14 +543,16 @@ function MergerDetail() {
         </section>
 
         {/* Two columns from lg: the story on the left, the record on the
-            right. On a phone the right column dissolves (`contents`) so its
-            cards can be ordered around the story: what's coming and the
-            facts straight after the clock, the parties and industries after
-            the reading. Each card is a labelled section of its own, so the
-            column needs no landmark. */}
-        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:items-start">
-          <div className="contents lg:flex lg:flex-col lg:gap-6 lg:col-start-2 lg:row-start-1">
-            <div className="order-1 flex flex-col gap-6 empty:hidden">
+            right. The record comes in two parts, so the page reads in one
+            order at every width, the order a phone stacks it in: what's
+            coming and the facts straight after the clock, then the story,
+            then the parties and industries. From lg both parts sit in the
+            right column and the story spans its two rows; the second row
+            takes up any slack, so the parties stay right under the facts.
+            Each card is a labelled section of its own, so neither part
+            needs a landmark. */}
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6 lg:items-start">
+          <div className="flex flex-col gap-6 empty:hidden lg:col-start-2 lg:row-start-1">
             <MergerComingUp merger={merger} />
 
             <MergerAtAGlance
@@ -556,40 +562,9 @@ function MergerDetail() {
               tribunalMatters={tribunalMatters}
               judicialReviews={judicialReviews}
             />
-            </div>
-
-            <div className="order-3 flex flex-col gap-6">
-            <section className={`${CARD} p-6`} aria-labelledby="parties-heading">
-              <h2 id="parties-heading" className={`${CARD_TITLE} mb-4`}>Parties</h2>
-              <div className="space-y-5">
-                {renderPartyList(merger.acquirers, 'acquirers', 'Acquirers')}
-                {renderPartyList(merger.targets, 'targets', 'Targets')}
-                {merger.other_parties && merger.other_parties.length > 0 &&
-                  renderPartyList(merger.other_parties, 'other_parties', 'Other parties')
-                }
-              </div>
-            </section>
-
-            {merger.anzsic_codes && merger.anzsic_codes.length > 0 && (
-              <section className={`${CARD} p-6`} aria-labelledby="industries-heading">
-                <h2 id="industries-heading" className={`${CARD_TITLE} mb-4`}>Industries</h2>
-            <div className="flex flex-wrap gap-2">
-              {merger.anzsic_codes.map((code) => (
-                <Link
-                  key={`anzsic-${code.code || code.name}`}
-                  to={code.code ? industryPath(code.code, code.name) : `/mergers?q=${encodeURIComponent(code.name)}`}
-                  className="press-morph inline-flex items-center min-h-8 py-1 px-3 rounded-lg text-sm font-medium text-gray-700 border border-outline-variant hover:bg-primary/[0.08] hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  {code.name}
-                </Link>
-              ))}
-            </div>
-              </section>
-            )}
-            </div>
           </div>
 
-          <div className="order-2 min-w-0 lg:col-start-1 lg:row-start-1 [&>*:last-child]:mb-0">
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-2 [&>*:last-child]:mb-0">
         {/* Estimated start of pre-notification (inferred, mandatory-regime
             notifications only) */}
         <PreNotificationEstimate merger={merger} />
@@ -850,10 +825,11 @@ function MergerDetail() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="press-morph inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                                aria-label={`View document: ${event.display_title || event.title}`}
+                                aria-label={`View document: ${event.display_title || event.title} (opens in new tab)`}
                               >
                                 <MdDescription className="h-3.5 w-3.5" aria-hidden="true" />
                                 View document
+                                <ExternalLinkIcon className="h-3 w-3" />
                               </a>
                             </div>
                           )}
@@ -868,6 +844,36 @@ function MergerDetail() {
             </div>
           </section>
         )}
+          </div>
+
+          <div className="flex flex-col gap-6 lg:col-start-2 lg:row-start-2">
+            <section className={`${CARD} p-6`} aria-labelledby="parties-heading">
+              <h2 id="parties-heading" className={`${CARD_TITLE} mb-4`}>Parties</h2>
+              <div className="space-y-5">
+                {renderPartyList(merger.acquirers, 'acquirers', 'Acquirers')}
+                {renderPartyList(merger.targets, 'targets', 'Targets')}
+                {merger.other_parties && merger.other_parties.length > 0 &&
+                  renderPartyList(merger.other_parties, 'other_parties', 'Other parties')
+                }
+              </div>
+            </section>
+
+            {merger.anzsic_codes && merger.anzsic_codes.length > 0 && (
+              <section className={`${CARD} p-6`} aria-labelledby="industries-heading">
+                <h2 id="industries-heading" className={`${CARD_TITLE} mb-4`}>Industries</h2>
+                <div className="flex flex-wrap gap-2">
+                  {merger.anzsic_codes.map((code) => (
+                    <Link
+                      key={`anzsic-${code.code || code.name}`}
+                      to={code.code ? industryPath(code.code, code.name) : `/mergers?q=${encodeURIComponent(code.name)}`}
+                      className="press-morph inline-flex items-center min-h-8 py-1 px-3 rounded-lg text-sm font-medium text-gray-700 border border-outline-variant hover:bg-primary/[0.08] hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      {code.name}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         </div>
 

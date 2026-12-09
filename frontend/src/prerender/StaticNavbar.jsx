@@ -37,11 +37,12 @@ function Pill({ path, label, active }) {
  * the page it is on. Same table, classes and icons (constants/navbar.js), so
  * the bar doesn't change when React mounts and replaces it.
  *
- * The Navbar picks its layout by measuring itself, which static HTML can't,
- * so this draws all three and lets breakpoints choose: every link from lg up,
- * Dashboard + Mergers + More from md, and below that the phone layout (the
- * links in the bottom bar). The social link is left out of the condensed
- * layout, as the Navbar leaves it out. Until React mounts the buttons do
+ * The Navbar picks its layout from the viewport's width
+ * (constants/navScreens.js), so this draws all three and lets the same widths
+ * choose, as Tailwind screens: every link from `nav-full` up, Dashboard +
+ * Mergers + More from `md`, and below that the phone layout (the links in the
+ * bottom bar). The social link is left out of the condensed layout and below
+ * `nav-social`, as the Navbar leaves it out. Until React mounts the buttons do
  * nothing; the links work.
  */
 export default function StaticNavbar({ path = '' }) {
@@ -59,12 +60,12 @@ export default function StaticNavbar({ path = '' }) {
                   australian merger tracker
                 </span>
               </a>
-              <div className="ml-8 hidden lg:flex gap-1">
+              <div className="ml-8 hidden nav-full:flex gap-1">
                 {navLinks.map((l) => (
                   <Pill key={l.path} {...l} active={isActive(l.path)} />
                 ))}
               </div>
-              <div className="ml-8 hidden md:flex lg:hidden items-center gap-1">
+              <div className="ml-8 hidden md:flex nav-full:hidden items-center gap-1">
                 {mainNavLinks.map((l) => (
                   <Pill key={l.path} {...l} active={isActive(l.path)} />
                 ))}
@@ -84,7 +85,7 @@ export default function StaticNavbar({ path = '' }) {
                 href={NAVBAR_SOCIAL_PROFILE.href}
                 target="_blank"
                 rel="noopener noreferrer me"
-                className={`${ICON_BUTTON} ${NAVBAR_SOCIAL_PROFILE.hoverClass} md:hidden lg:inline-flex`}
+                className={`${ICON_BUTTON} ${NAVBAR_SOCIAL_PROFILE.hoverClass} hidden nav-social:inline-flex md:hidden nav-full:inline-flex`}
                 aria-label={`mergers.fyi on ${NAVBAR_SOCIAL_PROFILE.name} (opens in a new tab)`}
                 title={`Follow on ${NAVBAR_SOCIAL_PROFILE.name}`}
               >
@@ -123,13 +124,11 @@ export default function StaticNavbar({ path = '' }) {
             );
           })}
           <li className="flex-1 min-w-0">
-            <button type="button" aria-expanded="false" aria-label="Open main menu" className={BOTTOM_ITEM}>
+            <button type="button" aria-expanded="false" className={BOTTOM_ITEM}>
               <span className={bottomIndicatorClass(bottomMoreActive)}>
                 <FaEllipsis className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
-              <span className={bottomLabelClass(bottomMoreActive)} aria-hidden="true">
-                More
-              </span>
+              <span className={bottomLabelClass(bottomMoreActive)}>More</span>
             </button>
           </li>
         </ul>

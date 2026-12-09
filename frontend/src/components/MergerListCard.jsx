@@ -27,9 +27,12 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
   const progress = getBusinessDayProgress(merger);
   const suspended = merger.status === MERGER_STATUS.ASSESSMENT_SUSPENDED;
 
-  // The one line under the name: id, when it was filed, when it was (or is
-  // due to be) decided, and how far through its clock a live matter is.
+  // The one line under the name: id, the register's stage, when it was
+  // filed, when it was (or is due to be) decided, and how far through its
+  // clock a live matter is. A waiver's stage is only ever "Waiver
+  // application", which the Waiver badge above already says.
   const meta = [<span key="id">{merger.merger_id}</span>];
+  if (merger.stage && !merger.is_waiver) meta.push(<span key="stage">{merger.stage}</span>);
   if (merger.materially_incomplete) {
     meta.push(<MateriallyIncompletePending key="pending" />);
   } else if (merger.effective_notification_datetime) {
@@ -63,6 +66,11 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
       tabIndex={0}
       aria-label={`View merger details for ${merger.merger_name}`}
       onClick={() => navigate(path)}
+      // A middle press opens the matter in a new tab (onAuxClick); stop it
+      // also starting the browser's autoscroll.
+      onMouseDown={(e) => {
+        if (e.button === 1) e.preventDefault();
+      }}
       onAuxClick={(e) => {
         if (e.button === 1) window.open(path, '_blank');
       }}

@@ -13,9 +13,11 @@
 /about   /nick-twort  301
 /about/  /nick-twort  301
 
-# The statistics page was /analysis until it was renamed
+# The statistics page was /analysis until it was renamed, and its link card
+# was og/analysis.png: previews cached before the rename still point there
 /analysis   /stats  301
 /analysis/  /stats  301
+/og/analysis.png  /og/statistics.png  301
 
 # Short links to the social profiles
 /bluesky   https://bsky.app/profile/mergers.fyi                301

@@ -780,7 +780,7 @@ describe('hub page bodies', () => {
     expect(pageHeading(author)).toBe('Nick Twort – Competition Economist, Sydney');
     // The plain body the author page falls back to if its component render fails.
     expect(staticBody(author)).toContain('>Nick Twort – Competition Economist, Sydney</h1>');
-    expect(pageHeading({ title: 'Analysis' })).toBe('Analysis');
+    expect(pageHeading({ title: 'Statistics' })).toBe('Statistics');
   });
 
   // A body that is the page itself is held on screen until the app can
