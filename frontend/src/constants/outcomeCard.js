@@ -20,11 +20,11 @@ import { resolveStatusDisplay } from '../utils/statusDisplay';
 
 const EMERALD = {
   glyph: 'bg-approved text-on-approved',
-  tint: 'bg-[color-mix(in_srgb,theme(colors.approved)_18%,white)]',
+  tint: 'bg-[#d1e5e0]',  // approved #006c50 at 18% over white
 };
 const RED = {
   glyph: 'bg-refused text-on-refused',
-  tint: 'bg-[color-mix(in_srgb,theme(colors.refused)_18%,white)]',
+  tint: 'bg-[#efdbda]',  // refused #a73830 at 18% over white
 };
 
 export const OUTCOME_CARD_STYLES = {
@@ -34,19 +34,19 @@ export const OUTCOME_CARD_STYLES = {
   [MERGER_STATUS.DECLINED]: RED,
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
     glyph: 'bg-referral-fixed-dim text-on-referral-fixed',
-    tint: 'bg-[color-mix(in_srgb,theme(colors.referral-fixed-dim)_35%,white)]',
+    tint: 'bg-[#fde8b2]',  // referral-fixed-dim #f9bd22 at 35% over white
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
     glyph: 'bg-primary text-on-primary',
-    tint: 'bg-[color-mix(in_srgb,theme(colors.primary)_18%,white)]',
+    tint: 'bg-[#dae0de]',  // primary #335145 at 18% over white
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
     glyph: 'bg-suspended text-on-suspended',
-    tint: 'bg-[color-mix(in_srgb,theme(colors.suspended)_18%,white)]',
+    tint: 'bg-[#efdcd5]',  // suspended #a53c14 at 18% over white
   },
   [MERGER_STATUS.ASSESSMENT_CEASED]: {
     glyph: 'bg-ceased text-on-ceased',
-    tint: 'bg-[color-mix(in_srgb,theme(colors.ceased.DEFAULT)_18%,white)]',
+    tint: 'bg-[#e7ddf1]',  // ceased #7a42b2 at 18% over white
   },
 };
 

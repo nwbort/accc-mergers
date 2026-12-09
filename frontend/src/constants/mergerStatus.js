@@ -205,7 +205,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.NEW_MERGER]: {
     borderLeft: 'border-l-new-merger',
     borderLight: 'border-new-merger-light/20',
-    tint: 'bg-[color-mix(in_srgb,#5B3758_16%,white)]',
+    tint: 'bg-[#e5dfe4]',  // #5B3758 at 16% over white
     text: 'text-new-merger-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-new-merger-light/30',
@@ -215,7 +215,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CLEARED]: {
     borderLeft: 'border-l-cleared',
     borderLight: 'border-cleared-light/20',
-    tint: 'bg-[color-mix(in_srgb,#10b981_16%,white)]',
+    tint: 'bg-[#d9f4eb]',  // #10b981 at 16% over white
     text: 'text-cleared-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-cleared-light/30',
@@ -225,7 +225,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.DECLINED]: {
     borderLeft: 'border-l-declined',
     borderLight: 'border-declined-light/20',
-    tint: 'bg-[color-mix(in_srgb,#f49097_16%,white)]',
+    tint: 'bg-[#fdedee]',  // #f49097 at 16% over white
     text: 'text-declined-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-declined-light/30',
@@ -235,7 +235,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CEASED]: {
     borderLeft: 'border-l-ceased',
     borderLight: 'border-ceased-light/20',
-    tint: 'bg-[color-mix(in_srgb,#9333ea_16%,white)]',
+    tint: 'bg-[#eedefc]',  // #9333ea at 16% over white
     text: 'text-ceased-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-ceased-light/30',
@@ -245,7 +245,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL]: {
     borderLeft: 'border-l-tribunal-appeal',
     borderLight: 'border-tribunal-appeal-light/20',
-    tint: 'bg-[color-mix(in_srgb,#2563eb_16%,white)]',
+    tint: 'bg-[#dce6fc]',  // #2563eb at 16% over white
     text: 'text-tribunal-appeal-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-tribunal-appeal-light/30',
@@ -255,7 +255,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2_REFERRAL]: {
     borderLeft: 'border-l-phase-2-referral',
     borderLight: 'border-phase-2-referral-light/20',
-    tint: 'bg-[color-mix(in_srgb,#d97706_16%,white)]',
+    tint: 'bg-[#f9e9d7]',  // #d97706 at 16% over white
     text: 'text-phase-2-referral-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-phase-2-referral-light/30',
@@ -267,7 +267,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_1]: {
     borderLeft: 'border-l-phase-1',
     borderLight: 'border-phase-1-light/20',
-    tint: 'bg-[color-mix(in_srgb,#B8935C_16%,white)]',
+    tint: 'bg-[#f4eee5]',  // #B8935C at 16% over white
     text: 'text-phase-1-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-phase-1-light/30',
@@ -277,7 +277,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2]: {
     borderLeft: 'border-l-phase-2',
     borderLight: 'border-phase-2-light/20',
-    tint: 'bg-[color-mix(in_srgb,#52489c_16%,white)]',
+    tint: 'bg-[#e3e2ef]',  // #52489c at 16% over white
     text: 'text-phase-2-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-phase-2-light/30',

@@ -453,33 +453,16 @@ function Navbar({ onOpenSearch }) {
         aria-label="Mobile navigation"
         className="fixed bottom-0 left-0 right-0 z-50 bg-surface-container"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        // Tabbing on out of the sheet closes it, rather than leaving it open
+        // over the page focus has moved to. Only a move to somewhere else:
+        // a press that focuses nothing (relatedTarget null) is the
+        // outside-press handler's to judge.
+        onBlur={(e) => {
+          if (mobileMenuOpen && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+            setMobileMenuOpen(false);
+          }
+        }}
       >
-        {mobileMenuOpen && (
-          <div
-            ref={mobileMenuRef}
-            id="mobile-menu"
-            className="absolute bottom-full left-0 right-0 bg-surface-container-low rounded-t-3xl shadow-elevated px-3 pt-2 pb-3 animate-slide-up"
-          >
-            <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-outline-variant" aria-hidden="true" />
-            <ul className="space-y-1">
-              {bottomMoreLinks.map(({ path, label }) => (
-                <li key={path}>
-                  <Link
-                    to={path}
-                    aria-current={isActive(path) ? 'page' : undefined}
-                    className={`flex items-center h-14 px-5 rounded-full text-base ${
-                      isActive(path)
-                        ? 'bg-secondary-container text-on-secondary-container font-semibold'
-                        : 'text-gray-700 font-medium hover:bg-gray-900/[0.08]'
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
         <ul className="flex h-20 items-stretch justify-around px-1">
           {bottomBarLinks.map(({ path, label }) => {
             const active = isActive(path);
@@ -517,6 +500,39 @@ function Navbar({ onOpenSearch }) {
             </button>
           </li>
         </ul>
+        {/* The sheet comes after the bar, so after its More button, in the
+            source: it is drawn above the bar (bottom-full), but a keyboard or
+            screen reader meets it straight after the button that opened it,
+            as a disclosure's content should follow its button. */}
+        {mobileMenuOpen && (
+          <div
+            ref={mobileMenuRef}
+            id="mobile-menu"
+            className="absolute bottom-full left-0 right-0 bg-surface-container-low rounded-t-3xl shadow-elevated px-3 pt-2 pb-3 animate-slide-up"
+          >
+            <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-outline-variant" aria-hidden="true" />
+            <ul className="space-y-1">
+              {bottomMoreLinks.map(({ path, label }) => (
+                <li key={path}>
+                  <Link
+                    to={path}
+                    aria-current={isActive(path) ? 'page' : undefined}
+                    // The route change closes the sheet too, but not a tap
+                    // on the page already showing.
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center h-14 px-5 rounded-full text-base ${
+                      isActive(path)
+                        ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                        : 'text-gray-700 font-medium hover:bg-gray-900/[0.08]'
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
     )}
     </>

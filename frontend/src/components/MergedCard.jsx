@@ -273,8 +273,9 @@ function Bars({ bars, caption, unit, height = 'h-44' }) {
   );
 }
 
+// Stripes of #335145, solid and at 35%.
 const PARTIAL_FILL =
-  'bg-[repeating-linear-gradient(135deg,#335145_0_5px,color-mix(in_srgb,#335145_35%,transparent)_5px_10px)]';
+  'bg-[repeating-linear-gradient(135deg,#335145_0_5px,rgb(51_81_69/0.35)_5px_10px)]';
 
 /** The year's inflow, month by month. */
 function Months({ months, year }) {

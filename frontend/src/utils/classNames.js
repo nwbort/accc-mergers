@@ -39,7 +39,7 @@ export const BUTTON_TONAL = "press-morph inline-flex items-center justify-center
  * the link, so it lifts to level 2 on hover. gray-600 secondary text keeps
  * well over 4.5:1 on the tint. Full class strings so Tailwind keeps them.
  */
-export const CALLOUT_CARD = "flex items-center gap-4 rounded-2xl px-6 py-4 mb-6 bg-[color-mix(in_srgb,theme(colors.referral-fixed-dim)_22%,white)]";
+export const CALLOUT_CARD = "flex items-center gap-4 rounded-2xl px-6 py-4 mb-6 bg-[#fef0ce]";  // referral-fixed-dim #f9bd22 at 22% over white
 export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`;
 
 /**
@@ -51,8 +51,11 @@ export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow
 export const STAT_TILE = "rounded-xl bg-surface-container-low";
 
 /**
- * A text input or textarea: a filled field in the tone of the search box and
- * the merger list's filters, 12px corners, no outline until focused. Bring
- * your own width and any `resize-none`.
+ * A text input or textarea: M3's filled field, in the tone of the merger
+ * list's filters, its top corners rounded. The fill alone is too faint to find
+ * the field by (about 1.2:1 on a white card), so, as in M3, an active
+ * indicator runs along the bottom edge in `outline`, which clears 3:1 against
+ * the fill, its hover tone and the card (WCAG 1.4.11); it turns primary on
+ * focus. Bring your own width and any `resize-none`.
  */
-export const TEXT_FIELD = "rounded-lg bg-surface-container-high px-4 py-3 text-sm text-gray-900 placeholder-gray-500 hover:bg-surface-container-highest focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors disabled:opacity-50";
+export const TEXT_FIELD = "rounded-t-lg border-b border-outline bg-surface-container-high px-4 py-3 text-sm text-gray-900 placeholder-gray-500 hover:bg-surface-container-highest focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors disabled:opacity-50";

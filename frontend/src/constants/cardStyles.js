@@ -7,8 +7,9 @@
  * `sub` is the secondary text and `chip` styles the inline badges so they sit
  * on the coloured surface. Most use white ink; the referral's yellow is M3's
  * fixed-dim tone and takes its dark ink. Hover is M3's state layer: the ink
- * at 8% over the fill. Full class strings are required so Tailwind's scanner
- * keeps them at build time.
+ * at 8% over the fill, written out as the mixed hex with its recipe beside it
+ * (see precomputedTints.test.js). Full class strings are required so
+ * Tailwind's scanner keeps them at build time.
  *
  * Every layer here has to clear 4.5:1 against the block it sits on (WCAG
  * 1.4.3), hovered or not, which sets three constraints: the fill is deep
@@ -25,35 +26,35 @@ const ON_DARK = { text: 'text-white', sub: 'text-white', chip: 'bg-black/20 text
 export const CARD_STYLES = {
   // Determinations
   [MERGER_STATUS.APPROVED]: {
-    bg: 'bg-approved hover:bg-[color-mix(in_srgb,theme(colors.on-approved)_8%,theme(colors.approved))]',
+    bg: 'bg-approved hover:bg-[#14785e]',  // on-approved #ffffff at 8% over approved #006c50
     ...ON_DARK,
   },
   [MERGER_STATUS.DECLINED]: {
-    bg: 'bg-refused hover:bg-[color-mix(in_srgb,theme(colors.on-refused)_8%,theme(colors.refused))]',
+    bg: 'bg-refused hover:bg-[#ae4841]',  // on-refused #ffffff at 8% over refused #a73830
     ...ON_DARK,
   },
   [MERGER_STATUS.NOT_APPROVED]: {
-    bg: 'bg-refused hover:bg-[color-mix(in_srgb,theme(colors.on-refused)_8%,theme(colors.refused))]',
+    bg: 'bg-refused hover:bg-[#ae4841]',  // on-refused #ffffff at 8% over refused #a73830
     ...ON_DARK,
   },
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
-    bg: 'bg-referral-fixed-dim hover:bg-[color-mix(in_srgb,theme(colors.on-referral-fixed)_8%,theme(colors.referral-fixed-dim))]',
+    bg: 'bg-referral-fixed-dim hover:bg-[#e8b01f]',  // on-referral-fixed #261a00 at 8% over referral-fixed-dim #f9bd22
     text: 'text-on-referral-fixed',
     sub: 'text-on-referral-fixed',
     chip: 'bg-black/10 text-on-referral-fixed',
   },
   [MERGER_STATUS.ASSESSMENT_CEASED]: {
-    bg: 'bg-ceased hover:bg-[color-mix(in_srgb,theme(colors.on-ceased)_8%,theme(colors.ceased.DEFAULT))]',
+    bg: 'bg-ceased hover:bg-[#8551b8]',  // on-ceased #ffffff at 8% over ceased #7a42b2
     ...ON_DARK,
   },
 
   // Statuses (recently notified mergers)
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
-    bg: 'bg-primary hover:bg-[color-mix(in_srgb,theme(colors.on-primary)_8%,theme(colors.primary))]',
+    bg: 'bg-primary hover:bg-[#435f54]',  // on-primary #ffffff at 8% over primary #335145
     ...ON_DARK,
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
-    bg: 'bg-suspended hover:bg-[color-mix(in_srgb,theme(colors.on-suspended)_8%,theme(colors.suspended))]',
+    bg: 'bg-suspended hover:bg-[#ac4c27]',  // on-suspended #ffffff at 8% over suspended #a53c14
     ...ON_DARK,
   },
   [MERGER_STATUS.ASSESSMENT_COMPLETED]: { bg: 'bg-gray-600 hover:bg-gray-700', ...ON_DARK, sub: 'text-gray-100' },

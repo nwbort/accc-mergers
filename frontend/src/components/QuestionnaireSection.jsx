@@ -137,7 +137,7 @@ function QuestionnaireSection({ mergerId, events }) {
                       aria-pressed={selected}
                       className={`press-morph inline-flex items-center gap-1 h-8 rounded-md text-xs sm:text-sm font-medium transition-colors ${
                         selected
-                          ? 'pl-2 pr-3 bg-secondary-container text-on-secondary-container hover:bg-[color-mix(in_srgb,theme(colors.on-secondary-container)_8%,theme(colors.secondary-container))]'
+                          ? 'pl-2 pr-3 bg-secondary-container text-on-secondary-container hover:bg-[#c3ddd0]' // on-secondary-container #3f574d at 8% over secondary-container #cee9db
                           : 'px-3 text-gray-700 border border-outline-variant hover:bg-gray-900/[0.08] hover:text-gray-900'
                       }`}
                     >

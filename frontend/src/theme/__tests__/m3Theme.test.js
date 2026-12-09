@@ -63,9 +63,15 @@ describe('scheme contrast (WCAG 2.2 AA)', () => {
     expect(contrast(c['on-surface-variant'], c[bg])).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each(surfaces)('a field outline clears 3:1 on %s (WCAG 1.4.11)', (bg) => {
-    expect(contrast(c.outline, c[bg])).toBeGreaterThanOrEqual(3);
-  });
+  // A filled field's active indicator (TEXT_FIELD, the merger list's filter
+  // selects) sits between the field's fill and the surface it is on, so it
+  // has to clear the fill's hover tone and a set filter's tone as well.
+  it.each([...surfaces, 'surface-container-highest', 'secondary-container'])(
+    'a field outline clears 3:1 on %s (WCAG 1.4.11)',
+    (bg) => {
+      expect(contrast(c.outline, c[bg])).toBeGreaterThanOrEqual(3);
+    },
+  );
 
   it('keeps gray-600 and darker as body text on the darkest container', () => {
     for (const step of [600, 700, 800, 900]) {
@@ -77,7 +83,7 @@ describe('scheme contrast (WCAG 2.2 AA)', () => {
 describe('custom colour contrast (WCAG 2.2 AA)', () => {
   const c = theme.colors;
   const mix = (hex, share) => {
-    // `hex` at `share` over white, as the cards' color-mix() tints paint it.
+    // `hex` at `share` over white, as the cards' precomputed tints are mixed.
     const channel = (i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * share + 255 * (1 - share));
     return `#${[1, 3, 5].map((i) => channel(i).toString(16).padStart(2, '0')).join('')}`;
   };

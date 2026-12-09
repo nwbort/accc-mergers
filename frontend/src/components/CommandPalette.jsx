@@ -8,9 +8,15 @@ import { buildSearchIndex, searchMergers } from '../utils/searchIndex';
 import { industryPath, mergerPath, partyPath } from '../utils/slug';
 import { NAV_PAGES } from '../constants/navPages';
 
+// Each page is found by its label, the label the navbar gives it ("Stats",
+// "Catch me up") and any aliases (constants/navPages.js).
 const PAGES = NAV_PAGES.filter((p) => p.inPalette)
   .sort((a, b) => a.paletteOrder - b.paletteOrder)
-  .map(({ path, label }) => ({ path, label }));
+  .map(({ path, label, navbarLabel, aliases = [] }) => ({
+    path,
+    label,
+    terms: [label, navbarLabel, ...aliases].filter(Boolean).map((t) => t.toLowerCase()),
+  }));
 
 // Mergers, parties and industries share one combined budget of rows. Each
 // group is guaranteed an even share, and the rest is handed round-robin to
@@ -175,7 +181,7 @@ export default function CommandPalette({ isOpen, onClose }) {
   const pageResults = useMemo(() => {
     if (!trimmedQuery) return PAGES;
     const q = trimmedQuery.toLowerCase();
-    return PAGES.filter((p) => p.label.toLowerCase().includes(q));
+    return PAGES.filter((p) => p.terms.some((term) => term.includes(q)));
   }, [trimmedQuery]);
 
   // Full match sets, each capped at the combined budget (no single group can

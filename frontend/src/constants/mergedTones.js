@@ -25,10 +25,10 @@ export const SHEET_TONES = {
   'secondary-container': 'bg-m3-secondary-container text-m3-on-secondary-container',
   'tertiary-container': 'bg-m3-tertiary-container text-m3-on-tertiary-container',
   surface: 'bg-m3-surface-container-high text-m3-on-surface',
-  cleared: 'bg-[color-mix(in_srgb,theme(colors.approved)_10%,white)] text-m3-on-surface',
-  refused: 'bg-[color-mix(in_srgb,theme(colors.refused)_10%,white)] text-m3-on-surface',
-  'phase-2': 'bg-[color-mix(in_srgb,theme(colors.referral-fixed-dim)_16%,white)] text-m3-on-surface',
-  appeal: 'bg-[color-mix(in_srgb,#4338ca_10%,white)] text-m3-on-surface',
+  cleared: 'bg-[#e6f0ee] text-m3-on-surface',  // approved #006c50 at 10% over white
+  refused: 'bg-[#f6ebea] text-m3-on-surface',  // refused #a73830 at 10% over white
+  'phase-2': 'bg-[#fef4dc] text-m3-on-surface',  // referral-fixed-dim #f9bd22 at 16% over white
+  appeal: 'bg-[#ecebfa] text-m3-on-surface',  // #4338ca at 10% over white
 };
 
 export const DEFAULT_SHEET_TONE = SHEET_TONES.surface;
