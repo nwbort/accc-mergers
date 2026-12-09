@@ -1,6 +1,6 @@
 {
   "total_mergers": 357,
-  "total_waivers": 607,
+  "total_waivers": 608,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 579,
+    "Approved": 580,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.102141680395388,
-    "median_days": 21,
-    "average_business_days": 14.532125205930807,
-    "median_business_days": 15
+    "average_days": 21.098684210526315,
+    "median_days": 21.0,
+    "average_business_days": 14.529605263157896,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-65050",
+      "merger_name": "Gemini Gregory Crinum \u2013 Gregory Crinum Mine, Lilyvale, QLD",
+      "determination": "Approved",
+      "determination_date": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T17:00:47+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-85071",
       "merger_name": "GMHBA \u2013 Reserve Bank Health Society",
       "determination": "Approved",
@@ -338,17 +349,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-55051",
-      "merger_name": "Redwood Services Group \u2013 Affinity MSP",
-      "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T16:57:25+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]

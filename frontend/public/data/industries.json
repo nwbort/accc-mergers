@@ -316,6 +316,13 @@
       "waiver_count": 10
     },
     {
+      "code": "0600",
+      "name": "Coal Mining",
+      "merger_count": 13,
+      "notification_count": 3,
+      "waiver_count": 10
+    },
+    {
       "code": "2412",
       "name": "Medical and Surgical Equipment Manufacturing",
       "merger_count": 13,
@@ -335,13 +342,6 @@
       "merger_count": 12,
       "notification_count": 4,
       "waiver_count": 8
-    },
-    {
-      "code": "0600",
-      "name": "Coal Mining",
-      "merger_count": 12,
-      "notification_count": 3,
-      "waiver_count": 9
     },
     {
       "code": "2469",
@@ -2528,8 +2528,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 964,
+  "total_mergers": 965,
   "total_notifications": 357,
-  "total_waivers": 607,
+  "total_waivers": 608,
   "total_industries": 361
 }

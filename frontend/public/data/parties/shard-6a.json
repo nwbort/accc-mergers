@@ -416,6 +416,48 @@
       },
       "waiver_duration": null
     },
+    "sojitz-gregory-crinum-pty-ltd": {
+      "id": "sojitz-gregory-crinum-pty-ltd",
+      "canonical_name": "Sojitz Gregory Crinum Pty Ltd",
+      "members": [
+        {
+          "name": "SOJITZ GREGORY CRINUM PTY LTD",
+          "identifier": "55 626 424 048",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-65050",
+            "merger_name": "Gemini Gregory Crinum \u2013 Gregory Crinum Mine, Lilyvale, QLD",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 19.0,
+        "median_days": 19,
+        "average_business_days": 13.0,
+        "median_business_days": 13,
+        "completed_count": 1
+      }
+    },
     "summit-partners-l-p": {
       "id": "summit-partners-l-p",
       "canonical_name": "Summit Partners, L.P.",
