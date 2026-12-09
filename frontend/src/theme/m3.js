@@ -21,14 +21,47 @@
  * land in the same tonal family as the surfaces. Each step is the M3 tone
  * nearest the lightness of the Tailwind grey it replaces, nudged where text
  * contrast needs it (gray-500 is the muted text on every surface).
+ *
+ * The colours that carry meaning (an outcome, an event's kind) are M3 custom
+ * colours, each worked out from the colour the site and the Android app drew
+ * it in before, the way M3 adds a colour of its own to a scheme:
+ *
+ * - Harmonised. The source's hue is turned toward the seed with the library's
+ *   Blend.harmonize (half the gap, at most 15°), so it sits in the brand
+ *   green's family rather than Tailwind's. That is the greens and blues. The
+ *   warm colours and purple are left alone, as the scheme's own error colour
+ *   is: harmonising pulls red toward orange, orange toward yellow, yellow
+ *   toward lime and purple toward indigo, and each of those is told apart
+ *   from its neighbour by hue (a refusal from a suspension, a cessation from
+ *   an appeal).
+ * - Tonal. Each becomes one tonal palette (one hue, one chroma), its chroma
+ *   capped at the scheme's error palette's, so no custom colour is louder than
+ *   the loudest colour M3 put in the scheme.
+ * - Roles at fixed tones, as the scheme's own: the colour at 40 with white on
+ *   it, its container at 90 with its ink at 30. An outcome gets all four
+ *   (`approved`, `on-approved`, `approved-container`, `on-approved-container`;
+ *   likewise `refused`, `ceased`, `suspended`, `referral`). The dashboard's
+ *   event kinds, named after their hue (`blue`, `teal`, …), need only the
+ *   container and its ink.
+ *
+ * Yellow is the one colour tone 40 can't carry: there it is brown. The
+ * referral's solid form is M3's fixed-dim tone (80) with the on-fixed ink
+ * (10) instead, the same yellow it always was.
+ *
+ * Tailwind's own hue scales are left as they are: rebuilt as single tonal
+ * palettes, amber goes peach at the light end, and harmonised step by step,
+ * sky, cyan and teal close up on each other, and those are told apart by hue.
  */
 import {
+  Blend,
   Hct,
   argbFromHex,
   hexFromArgb,
   SchemeTonalSpot,
+  TonalPalette,
   MaterialDynamicColors,
 } from '@material/material-color-utilities';
+import tailwindColors from 'tailwindcss/colors';
 
 export const SEED = '#335145';
 
@@ -39,6 +72,7 @@ const ROLES = {
   'secondary-container': 'secondaryContainer',
   'on-secondary-container': 'onSecondaryContainer',
   tertiary: 'tertiary',
+  'on-tertiary': 'onTertiary',
   'tertiary-container': 'tertiaryContainer',
   'on-tertiary-container': 'onTertiaryContainer',
   error: 'error',
@@ -63,6 +97,46 @@ const GRAY_TONES = {
   600: 34, 700: 26, 800: 17, 900: 10, 950: 5,
 };
 
+// M3 custom colours, each from the colour the site and the Android app drew
+// it in before (the app's statusColors are these same Tailwind fills).
+// Outcomes get the four roles a scheme colour has; the dashboard's event
+// categories, named after their hue, need only the container pair.
+const OUTCOMES = {
+  approved: tailwindColors.emerald[700],
+  refused: tailwindColors.red[700],
+  ceased: tailwindColors.purple[700],
+  suspended: tailwindColors.orange[700],
+  referral: tailwindColors.amber[400],
+};
+const CATEGORIES = ['blue', 'sky', 'teal', 'emerald', 'amber', 'orange', 'rose', 'purple'];
+
+// Left unharmonised, as M3 leaves its error colour, wherever the turn toward
+// the seed would carry a colour toward a neighbour it is told apart from:
+// red toward orange, the referral's yellow toward lime, the suspension's
+// orange toward that yellow, the cessation's purple toward the appeal indigo.
+const UNHARMONISED = new Set(['refused', 'referral', 'suspended', 'ceased', 'rose', 'amber', 'orange', 'purple']);
+
+// A role is a fixed tone, as in the scheme. `fixed-dim` and its ink are the
+// one pair outside the usual four, for the referral's yellow: see the top.
+const ROLE_TONES = [['%s', 40], ['on-%s', 100], ['%s-container', 90], ['on-%s-container', 30]];
+const CONTAINER_TONES = ROLE_TONES.slice(2);
+const FIXED_TONES = [['%s-fixed-dim', 80], ['on-%s-fixed', 10]];
+
+// No custom colour is louder than the loudest palette in the scheme, its
+// error palette (chroma 60 on the 2025 spec).
+const chromaCap = (scheme) => scheme.errorPalette.chroma;
+
+/** A custom colour's tonal palette, harmonised toward the seed unless exempt. */
+function customPalette(name, hex, seed, cap) {
+  const argb = UNHARMONISED.has(name) ? argbFromHex(hex) : Blend.harmonize(argbFromHex(hex), seed);
+  const hct = Hct.fromInt(argb);
+  return TonalPalette.fromHueAndChroma(hct.hue, Math.min(hct.chroma, cap));
+}
+
+function addRoles(colors, name, palette, tones) {
+  for (const [role, t] of tones) colors[role.replace('%s', name)] = hexFromArgb(palette.tone(t));
+}
+
 export function buildTheme() {
   const scheme = new SchemeTonalSpot(Hct.fromInt(argbFromHex(SEED)), false, 0, '2025', 'phone');
   const colors = { primary: SEED, 'on-primary': '#ffffff' };
@@ -70,8 +144,21 @@ export function buildTheme() {
     colors[name] = hexFromArgb(MaterialDynamicColors[role].getArgb(scheme));
   }
   const gray = {};
-  for (const [step, tone] of Object.entries(GRAY_TONES)) {
-    gray[step] = hexFromArgb(scheme.neutralPalette.tone(tone));
+  for (const [step, t] of Object.entries(GRAY_TONES)) {
+    gray[step] = hexFromArgb(scheme.neutralPalette.tone(t));
   }
+
+  const seed = argbFromHex(SEED);
+  const cap = chromaCap(scheme);
+  for (const [name, hex] of Object.entries(OUTCOMES)) {
+    addRoles(colors, name, customPalette(name, hex, seed, cap), ROLE_TONES);
+  }
+  addRoles(colors, 'referral', customPalette('referral', OUTCOMES.referral, seed, cap), FIXED_TONES);
+  for (const hue of CATEGORIES) {
+    // Amber is the referral's yellow, which the 700 step has already left.
+    const source = hue === 'amber' ? OUTCOMES.referral : tailwindColors[hue][700];
+    addRoles(colors, hue, customPalette(hue, source, seed, cap), CONTAINER_TONES);
+  }
+
   return { seed: SEED, variant: 'tonalSpot', spec: '2025', colors, gray };
 }

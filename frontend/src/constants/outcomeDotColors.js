@@ -5,25 +5,30 @@
  * (pages/MergerDetail.jsx), and the Phase 2 tracker's outcome split
  * (components/Phase2SummaryCards.jsx).
  *
- * `dot` is the plain marker fill; `ring` is the tinted halo used behind dots
- * in the Timeline & Events list. Full class strings are required so
- * Tailwind's scanner keeps them at build time.
+ * `dot` is the plain marker fill, the outcome's M3 colour role (src/theme/
+ * m3.js), which also clears the 3:1 a marker needs on white (WCAG 1.4.11);
+ * `ring` is the tinted halo used behind dots in the Timeline & Events list.
+ * Full class strings are required so Tailwind's scanner keeps them at build
+ * time.
  */
 
 import { MERGER_STATUS } from './mergerStatus';
 
 export const OUTCOME_DOT_COLORS = {
-  [MERGER_STATUS.APPROVED]: { dot: 'bg-emerald-500', ring: 'bg-emerald-500/10' },
+  [MERGER_STATUS.APPROVED]: { dot: 'bg-approved', ring: 'bg-approved/10' },
   // A display-only label (the register publishes a conditional clearance as a
   // plain "Approved"), so it never reaches the timeline views — the Phase 2
   // outcome split is what asks for it, and it takes a lighter shade of the
   // approval green so the two read as one family.
   [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: { dot: 'bg-emerald-300', ring: 'bg-emerald-300/10' },
-  [MERGER_STATUS.NOT_OPPOSED]: { dot: 'bg-emerald-500', ring: 'bg-emerald-500/10' },
-  [MERGER_STATUS.DECLINED]: { dot: 'bg-red-500', ring: 'bg-red-500/10' },
-  [MERGER_STATUS.NOT_APPROVED]: { dot: 'bg-red-500', ring: 'bg-red-500/10' },
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: { dot: 'bg-amber-500', ring: 'bg-amber-500/10' },
-  [MERGER_STATUS.ASSESSMENT_CEASED]: { dot: 'bg-purple-500', ring: 'bg-purple-500/10' },
+  [MERGER_STATUS.NOT_OPPOSED]: { dot: 'bg-approved', ring: 'bg-approved/10' },
+  [MERGER_STATUS.DECLINED]: { dot: 'bg-refused', ring: 'bg-refused/10' },
+  [MERGER_STATUS.NOT_APPROVED]: { dot: 'bg-refused', ring: 'bg-refused/10' },
+  // The referral's yellow is the one fill under 3:1 on white. It is kept for
+  // what the colour means everywhere else; the marker is never the only
+  // place the referral is said (its event title, its tooltip).
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: { dot: 'bg-referral-fixed-dim', ring: 'bg-referral-fixed-dim/10' },
+  [MERGER_STATUS.ASSESSMENT_CEASED]: { dot: 'bg-ceased', ring: 'bg-ceased/10' },
 };
 
 export const DEFAULT_OUTCOME_DOT = { dot: 'bg-primary', ring: 'bg-primary/10' };

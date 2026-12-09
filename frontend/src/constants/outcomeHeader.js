@@ -43,12 +43,19 @@
  * white, which stays over 5.9:1 on the deepest tint (see outcomeCard.js) and
  * 6.2:1 on the primary container.
  *
- * `accent` is the status colour as a plain hex, the Tailwind shade named
- * alongside it: the deep fill's own colour, which the appeal fade below starts
- * from, since a gradient can't be built from a class.
+ * Every colour is an M3 role from src/theme/m3.js: a decided matter's deep
+ * fill is its outcome's colour role, a live one's pale fill that colour's
+ * container, its heading the container's ink.
+ *
+ * `accent` is the status colour as a plain hex, read from the generated theme:
+ * the deep fill's own colour, which the appeal fade below starts from, since a
+ * gradient can't be built from a class.
  */
 
 import { MERGER_STATUS } from './mergerStatus';
+import m3 from '../theme/m3-theme.json';
+
+const ROLE = m3.colors;
 
 // `heading` is the status line's own colour. It is empty on a deep fill, where
 // the line inherits the block's white; on a pale one it carries the status
@@ -77,33 +84,33 @@ const ON_LIGHT = {
 export const OUTCOME_HEADER_STYLES = {
   // Determinations
   [MERGER_STATUS.APPROVED]: {
-    bg: 'bg-emerald-700',
-    sub: 'text-emerald-50',
-    accent: '#047857', // emerald-700
+    bg: 'bg-approved',
+    sub: 'text-on-approved',
+    accent: ROLE.approved,
     ...ON_DARK,
   },
   [MERGER_STATUS.NOT_OPPOSED]: {
-    bg: 'bg-emerald-700',
-    sub: 'text-emerald-50',
-    accent: '#047857', // emerald-700
+    bg: 'bg-approved',
+    sub: 'text-on-approved',
+    accent: ROLE.approved,
     ...ON_DARK,
   },
   [MERGER_STATUS.NOT_APPROVED]: {
-    bg: 'bg-red-700',
-    sub: 'text-red-100',
-    accent: '#b91c1c', // red-700
+    bg: 'bg-refused',
+    sub: 'text-on-refused',
+    accent: ROLE.refused,
     ...ON_DARK,
   },
   [MERGER_STATUS.DECLINED]: {
-    bg: 'bg-red-700',
-    sub: 'text-red-100',
-    accent: '#b91c1c', // red-700
+    bg: 'bg-refused',
+    sub: 'text-on-refused',
+    accent: ROLE.refused,
     ...ON_DARK,
   },
   [MERGER_STATUS.ASSESSMENT_CEASED]: {
-    bg: 'bg-purple-700',
-    sub: 'text-purple-100',
-    accent: '#7e22ce', // purple-700
+    bg: 'bg-ceased',
+    sub: 'text-on-ceased',
+    accent: ROLE.ceased,
     ...ON_DARK,
   },
 
@@ -112,9 +119,9 @@ export const OUTCOME_HEADER_STYLES = {
   // statuses: the matter is still running and the header should say so in the
   // same voice.
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
-    bg: 'bg-[#fee9b2]',  // #fbbf24 at 35% over white
-    heading: 'text-amber-800',
-    accent: '#b45309', // amber-700
+    bg: 'bg-referral-container',
+    heading: 'text-on-referral-container',
+    accent: ROLE.referral,
     ...ON_LIGHT,
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
@@ -123,13 +130,13 @@ export const OUTCOME_HEADER_STYLES = {
     // rather than as a grey slab. Every layer on it is over 6:1.
     bg: 'bg-primary-container',
     heading: 'text-on-primary-container',
-    accent: '#335145', // primary
+    accent: ROLE.primary,
     ...ON_LIGHT,
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
-    bg: 'bg-[#f4ddd3]',  // #c2410c at 18% over white
-    heading: 'text-orange-800',
-    accent: '#c2410c', // orange-700
+    bg: 'bg-suspended-container',
+    heading: 'text-on-suspended-container',
+    accent: ROLE.suspended,
     ...ON_LIGHT,
   },
 };

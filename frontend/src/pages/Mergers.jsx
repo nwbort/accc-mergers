@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from 'react';
-import { FaSearch, FaTimes, FaSlidersH, FaArrowDown, FaList, FaTable } from 'react-icons/fa';
+import { ArrowDownwardIcon, CloseIcon, SearchIcon, TableIcon, TuneIcon, ViewAgendaIcon } from '../icons';
 import { useSearchParams, useNavigate, useLocation, useNavigationType } from 'react-router';
 import { mergerPath } from '../utils/slug';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -388,7 +388,7 @@ function Mergers() {
           {/* Search row with filter toggle */}
           <div className="flex gap-3">
             <div className="flex-1 relative">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600" aria-hidden="true" />
+              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600" aria-hidden="true" />
               <input
                 type="text"
                 id="search"
@@ -415,7 +415,7 @@ function Mergers() {
                   aria-label="Clear search"
                   type="button"
                 >
-                  <FaTimes className="h-4 w-4" aria-hidden="true" />
+                  <CloseIcon className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -430,7 +430,7 @@ function Mergers() {
               aria-expanded={filtersOpen}
             >
               <span className="relative">
-                <FaSlidersH className="h-4 w-4" aria-hidden="true" />
+                <TuneIcon className="h-4 w-4" aria-hidden="true" />
                 {activeFilterCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 text-[10px] font-bold text-white leading-none">
                     {activeFilterCount}
@@ -526,8 +526,8 @@ function Mergers() {
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <div role="group" aria-label="View" className="flex flex-shrink-0 gap-0.5">
               {[
-                { value: 'cards', label: 'Cards', Icon: FaList },
-                { value: 'table', label: 'Table', Icon: FaTable },
+                { value: 'cards', label: 'Cards', Icon: ViewAgendaIcon },
+                { value: 'table', label: 'Table', Icon: TableIcon },
               ].map(({ value, label, Icon }) => {
                 const active = value === listView;
                 return (
@@ -579,7 +579,7 @@ function Mergers() {
                 aria-label={`Change sort order to ${sortDir === 'asc' ? directionLabels.desc : directionLabels.asc}`}
                 title={`${sortDir === 'asc' ? directionLabels.asc : directionLabels.desc} — click for ${sortDir === 'asc' ? directionLabels.desc : directionLabels.asc}`}
               >
-                <FaArrowDown className={`h-4 w-4 transition-transform ${sortDir === 'asc' ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <ArrowDownwardIcon className={`h-4 w-4 transition-transform ${sortDir === 'asc' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -621,7 +621,7 @@ function Mergers() {
         {sortedMergers.length === 0 && (
           <div className="text-center py-16">
             <div className="w-16 h-16 mx-auto mb-4 rounded-3xl bg-primary-container flex items-center justify-center">
-              <FaSearch className="w-8 h-8 text-gray-500" aria-hidden="true" />
+              <SearchIcon className="w-8 h-8 text-gray-500" aria-hidden="true" />
             </div>
             <p className="text-gray-500 font-medium">
               {trackedOnly ? 'No tracked mergers yet' : 'No mergers found'}

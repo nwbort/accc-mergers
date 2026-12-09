@@ -10,18 +10,7 @@ const CHART_OPTIONS = {
   animation: false,
   cutout: '65%',
   plugins: {
-    legend: {
-      position: 'bottom',
-      labels: {
-        padding: 16,
-        usePointStyle: true,
-        pointStyle: 'circle',
-        font: {
-          size: 12,
-          family: 'Inter, sans-serif',
-        },
-      },
-    },
+    legend: { position: 'bottom' },
     tooltip: {
       callbacks: {
         label: (item) => {
@@ -43,8 +32,6 @@ function doughnutData(labels, counts, fallbackColor) {
         backgroundColor: labels.map((label, i) =>
           DETERMINATION_COLORS[label] || fallbackColor(i)
         ),
-        borderWidth: 0,
-        borderRadius: 4,
       },
     ],
   };

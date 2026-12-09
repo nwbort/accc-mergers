@@ -169,14 +169,12 @@ function Statistics() {
         label: 'Notifications',
         data: monthly_volume.notifications,
         backgroundColor: COLORS.primary,
-        borderRadius: 4,
         maxBarThickness: 40,
       },
       {
         label: 'Waivers',
         data: monthly_volume.waivers,
         backgroundColor: COLORS.teal,
-        borderRadius: 4,
         maxBarThickness: 40,
       },
       // Waivers only reach the register once decided, so the recent months
@@ -188,7 +186,6 @@ function Statistics() {
         backgroundColor: pendingWaiversFill(),
         borderColor: COLORS.teal,
         borderWidth: 1.5,
-        borderRadius: 4,
         maxBarThickness: 40,
       }] : []),
     ],
@@ -202,10 +199,7 @@ function Statistics() {
       legend: {
         position: 'bottom',
         labels: {
-          usePointStyle: true,
           pointStyle: 'rectRounded',
-          padding: 16,
-          font: { size: 12, family: 'Inter, sans-serif' },
         },
       },
       tooltip: {
@@ -220,18 +214,14 @@ function Statistics() {
       x: {
         stacked: true,
         grid: { display: false },
-        ticks: { font: { size: 11 } },
       },
       y: {
         stacked: true,
         beginAtZero: true,
-        ticks: { stepSize: 5, font: { size: 11 } },
-        grid: { color: 'rgba(0,0,0,0.04)' },
+        ticks: { stepSize: 5 },
         title: {
           display: true,
           text: 'Count',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
       },
     },
@@ -387,10 +377,9 @@ function Statistics() {
           // fill and the estimate's stripes show in the key.
           labels: {
             filter: (item) => item.text !== CASELOAD_WAIVER_OUTLINE,
+            usePointStyle: false,
             boxWidth: 14,
             boxHeight: 14,
-            padding: 16,
-            font: { size: 12, family: 'Inter, sans-serif' },
           },
         },
         tooltip: {
@@ -432,18 +421,14 @@ function Statistics() {
       scales: {
         x: {
           grid: { display: false },
-          ticks: { font: { size: 11 } },
         },
         y: {
           stacked: true,
           beginAtZero: true,
-          ticks: { precision: 0, font: { size: 11 } },
-          grid: { color: 'rgba(0,0,0,0.04)' },
+          ticks: { precision: 0 },
           title: {
             display: true,
             text: hasCaseloadWaivers ? 'Open matters' : 'Open notifications',
-            font: { size: 12, family: 'Inter, sans-serif' },
-            color: '#6b7280',
           },
         },
       },
@@ -480,7 +465,6 @@ function Statistics() {
         label: `Avg phase 1 duration (${dayLabel})`,
         data: industryChartRows.map(d => d[industryDurationField]),
         backgroundColor: industryChartRows.map(d => d.code === null ? COLORS.accent : COLORS.primary),
-        borderRadius: 4,
         maxBarThickness: 22,
       },
     ],
@@ -526,15 +510,10 @@ function Statistics() {
         title: {
           display: true,
           text: calendarDays ? 'Average calendar days' : 'Average business days',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
-        grid: { color: 'rgba(0,0,0,0.04)' },
-        ticks: { font: { size: 11 } },
       },
       y: {
         grid: { display: false },
-        ticks: { font: { size: 11 } },
       },
     },
   };

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { FaTimes } from 'react-icons/fa';
+import { CloseIcon } from '../icons';
 import { SHORTCUT_PAGES } from '../constants/navPages';
 
 // The `g` chords are read from the same table useKeyboardShortcuts handles them
@@ -102,7 +102,7 @@ export default function KeyboardShortcutsHelp({ isOpen, onClose }) {
             className="inline-flex h-10 w-10 items-center justify-center -mr-2 text-gray-600 hover:bg-gray-900/[0.08] transition-colors rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             aria-label="Close shortcuts help"
           >
-            <FaTimes className="w-5 h-5" aria-hidden="true" />
+            <CloseIcon className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
         <ul className="space-y-3">

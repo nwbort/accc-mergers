@@ -14,7 +14,7 @@
  *
  * Full class strings throughout, so Tailwind's scanner keeps them.
  */
-import { FaGavel, FaRedo, FaRegClock } from 'react-icons/fa';
+import { GavelIcon, RedoIcon, ScheduleIcon } from '../icons';
 import { MERGER_STATUS } from './mergerStatus';
 import { OUTCOME_ICONS } from './outcomeIcons';
 
@@ -25,9 +25,9 @@ export const SHEET_TONES = {
   'secondary-container': 'bg-m3-secondary-container text-m3-on-secondary-container',
   'tertiary-container': 'bg-m3-tertiary-container text-m3-on-tertiary-container',
   surface: 'bg-m3-surface-container-high text-m3-on-surface',
-  cleared: 'bg-[#e6f2ee] text-m3-on-surface',  // #047857 at 10% over white
-  refused: 'bg-[#f8e8e8] text-m3-on-surface',  // #b91c1c at 10% over white
-  'phase-2': 'bg-[#fef5dc] text-m3-on-surface',  // #fbbf24 at 16% over white
+  cleared: 'bg-[#e6f0ee] text-m3-on-surface',  // approved #006c50 at 10% over white
+  refused: 'bg-[#f6ebea] text-m3-on-surface',  // refused #a73830 at 10% over white
+  'phase-2': 'bg-[#fef4dc] text-m3-on-surface',  // referral-fixed-dim #f9bd22 at 16% over white
   appeal: 'bg-[#ecebfa] text-m3-on-surface',  // #4338ca at 10% over white
 };
 
@@ -43,15 +43,15 @@ export const GLYPH_TONES = {
   // everywhere else on the site: AppealBadge's indigo, RefiledBadge's amber.
   Appeal: 'bg-indigo-700 text-white',
   Refiled: 'bg-amber-700 text-white',
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-700 text-white',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-700 text-white',
-  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-emerald-700 text-white',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-700 text-white',
-  [MERGER_STATUS.DECLINED]: 'bg-red-700 text-white',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-400 text-amber-950',
+  [MERGER_STATUS.APPROVED]: 'bg-approved text-on-approved',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved text-on-approved',
+  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-approved text-on-approved',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused text-on-refused',
+  [MERGER_STATUS.DECLINED]: 'bg-refused text-on-refused',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-fixed-dim text-on-referral-fixed',
   [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-m3-primary text-white',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-700 text-white',
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-700 text-white',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-suspended text-on-suspended',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased text-on-ceased',
 };
 
 export const DEFAULT_GLYPH_TONE = 'bg-gray-600 text-white';
@@ -77,11 +77,11 @@ export function sheetTone(tone) {
 // component reads to the linter as one created during render.
 export const GLYPH_ICONS = {
   ...OUTCOME_ICONS,
-  [MERGER_STATUS.UNDER_ASSESSMENT]: FaRegClock,
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: FaRegClock,
+  [MERGER_STATUS.UNDER_ASSESSMENT]: ScheduleIcon,
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: ScheduleIcon,
   // The gavel an appeal wears everywhere, and the arrow a re-filing does.
-  Appeal: FaGavel,
-  Refiled: FaRedo,
+  Appeal: GavelIcon,
+  Refiled: RedoIcon,
 };
 
 /**

@@ -1,4 +1,4 @@
-import { FaArrowUp, FaArrowDown } from 'react-icons/fa';
+import { ArrowDownwardIcon, ArrowUpwardIcon } from '../icons';
 import { CARD, SECTION_HEADING, CARD_TITLE } from '../utils/classNames';
 
 // A single horizontal bar with its value to the right and a caption (plus an
@@ -42,9 +42,9 @@ function DeltaChip({ current, comparison }) {
       }`}
     >
       {longer ? (
-        <FaArrowUp className="w-2.5 h-2.5" aria-hidden="true" />
+        <ArrowUpwardIcon className="w-2.5 h-2.5" aria-hidden="true" />
       ) : (
-        <FaArrowDown className="w-2.5 h-2.5" aria-hidden="true" />
+        <ArrowDownwardIcon className="w-2.5 h-2.5" aria-hidden="true" />
       )}
       {Math.abs(delta)} {Math.abs(delta) === 1 ? 'day' : 'days'} {longer ? 'longer' : 'shorter'}
       {pct != null && pct !== 0 && <span className="text-gray-500">({Math.abs(pct)}%)</span>}

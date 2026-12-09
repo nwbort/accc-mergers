@@ -1,10 +1,10 @@
-import { MdManageSearch } from 'react-icons/md';
+import { ManageSearchIcon } from '../icons';
 import SectionIcon from './SectionIcon';
 import CollapsibleCard from './CollapsibleCard';
 import ExternalLinkIcon from './ExternalLinkIcon';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 
-const MattersIcon = () => <SectionIcon shape="pentagon" icon={MdManageSearch} tone="secondary" turn />;
+const MattersIcon = () => <SectionIcon shape="pentagon" icon={ManageSearchIcon} tone="secondary" turn />;
 
 // Find the event carrying the parsed "Matters the ACCC intends to
 // investigate in Phase 2" boxes from the Phase 2 Notice PDF. A matter can

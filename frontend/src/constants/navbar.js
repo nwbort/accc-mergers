@@ -4,7 +4,7 @@
  * shows before React mounts is drawn from the same table and classes as the
  * bar that replaces it.
  */
-import { FaHouse, FaListUl, FaScaleBalanced, FaNewspaper } from 'react-icons/fa6';
+import { BalanceIcon, HomeFilledIcon, HomeIcon, ListIcon, NewspaperFilledIcon, NewspaperIcon } from '../icons';
 import { NAV_PAGES } from './navPages';
 
 export const navLinks = NAV_PAGES.filter((p) => p.inNavbar)
@@ -17,11 +17,13 @@ export const moreNavLinks = navLinks.slice(2);
 // On a phone the navbar's links move to a bottom navigation bar, as the
 // Android app's tabs do: these destinations get a slot each (in navbar order)
 // and the rest go under "More". Four plus More is what fits at 360px.
+// Each is [idle, active]: as in M3's navigation bar, the selected
+// destination's icon is filled. (The list and the scales have no filled form.)
 export const BOTTOM_BAR_ICONS = {
-  '/': FaHouse,
-  '/mergers': FaListUl,
-  '/phase-2': FaScaleBalanced,
-  '/digest': FaNewspaper,
+  '/': [HomeIcon, HomeFilledIcon],
+  '/mergers': [ListIcon, ListIcon],
+  '/phase-2': [BalanceIcon, BalanceIcon],
+  '/digest': [NewspaperIcon, NewspaperFilledIcon],
 };
 export const bottomBarLinks = navLinks.filter(({ path }) => BOTTOM_BAR_ICONS[path]);
 export const bottomMoreLinks = navLinks.filter(({ path }) => !BOTTOM_BAR_ICONS[path]);

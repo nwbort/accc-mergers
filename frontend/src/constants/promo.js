@@ -19,7 +19,7 @@
  * as a PromoCard.
  */
 
-import { FaArrowRightArrowLeft } from 'react-icons/fa6';
+import { SwapHorizIcon } from '../icons';
 import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 
 // Waivers the ACCC declined that came back as formal notifications. Links to
@@ -27,7 +27,7 @@ import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 export const REFILED_WAIVERS_PROMO = {
   campaign: 'refiled-waivers',
   to: '/refiled-notifications',
-  icon: FaArrowRightArrowLeft,
+  icon: SwapHorizIcon,
   title: 'Declined waiver? Often not the end of the road',
   description: 'See which waivers were re-filed as notifications, and how they fared',
 };

@@ -50,32 +50,32 @@ describe('StatusBadge', () => {
     expect(screen.getByText('Approved')).toBeInTheDocument();
     expect(screen.getByText('· on appeal')).toBeInTheDocument();
     // ... and the badge is colour-coded by that effective determination.
-    expect(screen.getByRole('img').className).toMatch(/emerald/);
+    expect(screen.getByRole('img').className).toMatch(/approved/);
   });
 
   it('gives the few adverse outcomes a solid badge, not the tint the clearances get', () => {
     const { container: refused } = render(
       <StatusBadge status="Assessment completed" determination="Not approved" />
     );
-    expect(refused.querySelector('[role="img"]').className).toMatch(/bg-red-700/);
-    expect(refused.querySelector('[role="img"]').className).toMatch(/text-white/);
+    expect(refused.querySelector('[role="img"]').className).toMatch(/bg-refused\b/);
+    expect(refused.querySelector('[role="img"]').className).toMatch(/text-on-refused\b/);
 
     const { container: ceased } = render(<StatusBadge status="Assessment ceased" />);
-    expect(ceased.querySelector('[role="img"]').className).toMatch(/bg-purple-700/);
+    expect(ceased.querySelector('[role="img"]').className).toMatch(/bg-ceased\b/);
   });
 
   it('leaves a clearance on the tint, since nine in ten matters are one', () => {
     const { container } = render(
       <StatusBadge status="Assessment completed" determination="Approved" />
     );
-    expect(container.querySelector('[role="img"]').className).toMatch(/bg-emerald-100/);
+    expect(container.querySelector('[role="img"]').className).toMatch(/bg-approved-container/);
   });
 
   it('fills every outcome when asked for the solid form, clearances included', () => {
     const { container: cleared } = render(
       <StatusBadge status="Assessment completed" determination="Approved" solid />
     );
-    expect(cleared.querySelector('[role="img"]').className).toMatch(/bg-emerald-700/);
+    expect(cleared.querySelector('[role="img"]').className).toMatch(/bg-approved\b/);
 
     const { container: live } = render(<StatusBadge status="Under assessment" solid />);
     expect(live.querySelector('[role="img"]').className).toMatch(/bg-primary/);
@@ -118,7 +118,7 @@ describe('StatusBadge', () => {
     );
     expect(screen.getByText('Not approved')).toBeInTheDocument();
     expect(screen.getByText('· on appeal')).toBeInTheDocument();
-    expect(screen.getByRole('img').className).toMatch(/red/);
+    expect(screen.getByRole('img').className).toMatch(/bg-refused\b/);
   });
 
   describe('glyph form', () => {
@@ -136,7 +136,7 @@ describe('StatusBadge', () => {
     });
 
     it('fills every outcome in its solid colour', () => {
-      expect(glyph({ status: 'Assessment completed', determination: 'Approved' })).toHaveClass('bg-emerald-700');
+      expect(glyph({ status: 'Assessment completed', determination: 'Approved' })).toHaveClass('bg-approved');
     });
 
     it('gives a live matter a symbol too, since there is no text beside it', () => {
@@ -148,7 +148,7 @@ describe('StatusBadge', () => {
     it('shows a Phase 2 referral as the clock, in amber', () => {
       const badge = glyph({ status: 'Under assessment', determination: 'Referred to phase 2' });
       expect(badge.querySelector('svg')).not.toBeNull();
-      expect(badge).toHaveClass('bg-amber-400');
+      expect(badge).toHaveClass('bg-referral-fixed-dim');
       expect(badge).toHaveAccessibleName('Determination: Referred to phase 2');
     });
 

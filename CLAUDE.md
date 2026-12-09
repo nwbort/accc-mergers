@@ -307,7 +307,11 @@ frontend/src/
 │                         #     BusinessDayProgress. The dashboard's upcoming and
 │                         #     recent timelines both draw through EventDayTimeline
 │                         #     (day rail, rows, same-type collapsing), so a change
-│                         #     to either's look goes there
+│                         #     to either's look goes there. MergerTimeline is
+│                         #     drawn as M3 Expressive's progress indicator: the
+│                         #     active indicator, a gap, the secondary-container
+│                         #     track with its stop dot, and today as the slider's
+│                         #     handle. Flat, not the wavy variant
 │                         #   - Outcome: MergerOutcomeHeading — the status line
 │                         #     above every merger's title, stating the outcome
 │                         #     once decided and the live status until then
@@ -412,6 +416,13 @@ frontend/src/
 │                         #   service worker, built to /sw.js by vite.config.js: no fetch handler,
 │                         #   no caching). Inert until FIREBASE_WEB_CONFIG and FIREBASE_VAPID_KEY in
 │                         #   config.js are filled in
+├── icons/                # Every non-brand icon: Material Symbols Rounded (weight 400) from the
+│                         #   @material-symbols/svg-400 devDependency, inlined at build time by
+│                         #   Vite's `?raw` import (index.js names each one; createSymbol.jsx
+│                         #   gives it react-icons' props and crops the viewBox to the 800-unit
+│                         #   live area). Filled on a tonal tile or shape and for a selected
+│                         #   state, outlined in buttons and menus. Brand marks (LinkedIn,
+│                         #   Bluesky, GitHub) are the only react-icons left
 ├── hooks/                # useDebounce.js, useFetchData.js, useKeyboardShortcuts.js,
 │                         #   useDecodedParam.js, useTurnstile.js (the Cloudflare
 │                         #   Turnstile widget lifecycle — script injection, explicit
@@ -439,7 +450,11 @@ frontend/src/
 │                         #   from any module that draws a chart; registering per page instead
 │                         #   silently breaks a chart reused on a page that registered less,
 │                         #   and jsdom cannot catch it, so utils/__tests__/chartSetup.test.js
-│                         #   guards both halves), dates.js, dataCache.js, lastVisit.js,
+│                         #   guards both halves. It also sets every chart's M3 look — Inter,
+│                         #   on-surface-variant text, surface-container grid, M3's plain
+│                         #   tooltip, rounded bars, gapped doughnut segments — so a chart's
+│                         #   own options carry only what is particular to it),
+│                         #   dates.js, dataCache.js, lastVisit.js,
 │                         #   classNames.js, searchIndex.js,
 │                         #   businessDayProgress.js, formatMedian.js, phase2Summary.js,
 │                         #   industryGroups.js, slug.js, shard.js, preNotification.js, pageMeta.js,
@@ -794,13 +809,14 @@ npm run tail         # stream live logs
 
 - **React**: Function components with hooks. PascalCase for components, camelCase for functions/utilities.
 - **State**: React Context (TrackingContext) for global tracking. localStorage for persistence. URL search params for filter state. Module-level in-memory cache (dataCache.js) to prevent refetch flicker.
-- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. Elevation is tonal: cards are white (`CARD` in `utils/classNames.js`, 24px corners, no border or shadow) on the `surface-container-low` page; menus and dialogs are surface containers at `shadow-elevated`. A figure inside a card (a median, a count) sits on a tonal `STAT_TILE`, not between hairline dividers; a card's title is `CARD_TITLE` with no rule beneath it. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
+- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. An outcome is an M3 custom colour with its own roles (`approved`, `refused`, `ceased`, `suspended`: the colour with `on-*` ink, and `*-container` with `on-*-container`; the referral's yellow is `referral-fixed-dim` with `on-referral-fixed`), and each dashboard event kind a container pair named after its hue (`blue-container`, `on-blue-container`, …), all built in `src/theme/m3.js` from the colours the app uses — harmonised toward the brand green except where that would move a colour toward the neighbour it is told apart from. Badges, card fills, the detail header and event tiles use these, not Tailwind's hue scales; hover on a filled surface is M3's state layer (the ink at 8%), and error text is `text-error`. A mix of fixed colours (a tint over white, a state layer) is written out as its hex with the recipe, naming the role, in a comment beside it, never as `color-mix()`, which older browsers drop with the whole background; `constants/__tests__/precomputedTints.test.js` checks each against its recipe and the theme. Elevation is tonal: cards are white (`CARD` in `utils/classNames.js`, 24px corners, no border or shadow) on the `surface-container-low` page; menus and dialogs are surface containers at `shadow-elevated`. A figure inside a card (a median, a count) sits on a tonal `STAT_TILE`, not between hairline dividers; a card's title is `CARD_TITLE` with no rule beneath it. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
 - **Material 3 on `/merged`**: the Australia Merged deck predates the site-wide
   theme and still uses its `m3-*` names (colours, shape scale, the two easings).
   They are aliases of the same generated scheme in `tailwind.config.js`; new
   code uses the unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
   from the generic `MaterialShape`. A Material shape marks an *outcome* or a
   section; don't spend it as decoration on a card that isn't about one.
+- **Icons**: Material Symbols Rounded from `src/icons`, never Font Awesome.
 - **Python**: Type hints in function signatures. Docstrings for modules and functions. ProcessPoolExecutor for concurrent extraction in extract_mergers.py.
 - **ESLint**: Flat config (eslint.config.js). Unused vars ignore pattern `^[A-Z_]`.
 - **Accessibility**: WCAG 2.2 AA. Colour families in `tailwind.config.js` keep text on the `dark` shade (the `DEFAULT`s are fills and several fail as small text); badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.

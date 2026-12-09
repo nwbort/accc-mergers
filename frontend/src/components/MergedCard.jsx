@@ -415,8 +415,8 @@ function Rail({ rail }) {
               day > frame.filled
                 ? 'bg-[color-mix(in_srgb,currentColor_16%,transparent)]'
                 : day > rail.statutory
-                  ? 'bg-red-700'
-                  : 'bg-emerald-700'
+                  ? 'bg-refused'
+                  : 'bg-approved'
             }`}
           />
         ))}
@@ -480,8 +480,8 @@ const PILL =
 // in the deck.
 const ANSWER_FILLS = {
   default: {
-    pill: 'bg-emerald-700 text-white',
-    onPill: '!bg-white !text-emerald-700',
+    pill: 'bg-approved text-on-approved',
+    onPill: '!bg-white !text-approved',
     badge: '',
     bar: undefined,
   },
@@ -494,7 +494,7 @@ const ANSWER_FILLS = {
 };
 const TINTED_TONES = new Set(['cleared', 'refused', 'phase-2', 'appeal']);
 
-const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red-700' };
+const WRONG_FILL = { pill: 'bg-refused text-on-refused', onPill: '!bg-white !text-refused' };
 
 // Once answered, the list collapses to the reader's own pick: the faded
 // pills nobody can press again are noise, and on a phone they push the reveal

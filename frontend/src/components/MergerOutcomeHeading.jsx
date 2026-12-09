@@ -1,4 +1,4 @@
-import { FaBalanceScale, FaGavel } from 'react-icons/fa';
+import { BalanceIcon, GavelIcon } from '../icons';
 import { UNDER_JUDICIAL_REVIEW_LABEL } from '../constants/judicialReview';
 import { getOutcomeHeaderStyle } from '../constants/outcomeHeader';
 import { OUTCOME_ICONS } from '../constants/outcomeIcons';
@@ -79,7 +79,7 @@ function MergerOutcomeHeading({ merger }) {
               A shade larger than the outcome glyph beside it: the gavel sits on
               the diagonal with white space in its box, so at a matching w-3.5 it
               reads lighter than the tick or cross it is paired with. */}
-          <FaGavel className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <GavelIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
           <span>Under appeal</span>
         </span>
       )}
@@ -89,7 +89,7 @@ function MergerOutcomeHeading({ merger }) {
           review's own glyph (JudicialReviewBadge), sized to match the gavel. */}
       {merger.under_judicial_review && (
         <span className="inline-flex items-center gap-2">
-          <FaBalanceScale className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <BalanceIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
           <span>{UNDER_JUDICIAL_REVIEW_LABEL}</span>
         </span>
       )}

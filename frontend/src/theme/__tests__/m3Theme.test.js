@@ -79,3 +79,49 @@ describe('scheme contrast (WCAG 2.2 AA)', () => {
     }
   });
 });
+
+describe('custom colour contrast (WCAG 2.2 AA)', () => {
+  const c = theme.colors;
+  const mix = (hex, share) => {
+    // `hex` at `share` over white, as the cards' precomputed tints are mixed.
+    const channel = (i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * share + 255 * (1 - share));
+    return `#${[1, 3, 5].map((i) => channel(i).toString(16).padStart(2, '0')).join('')}`;
+  };
+  const hover = (fill, ink) => {
+    // M3's hover state layer: the ink at 8% over the fill.
+    const channel = (i) => Math.round(parseInt(ink.slice(i, i + 2), 16) * 0.08 + parseInt(fill.slice(i, i + 2), 16) * 0.92);
+    return `#${[1, 3, 5].map((i) => channel(i).toString(16).padStart(2, '0')).join('')}`;
+  };
+  const outcomes = ['approved', 'refused', 'ceased', 'suspended', 'referral'];
+  const categories = ['blue', 'sky', 'teal', 'emerald', 'amber', 'orange', 'rose', 'purple'];
+
+  it.each(outcomes)('%s: the on-colour and container ink clear 4.5:1, hovered or not', (name) => {
+    expect(contrast(c[`on-${name}`], c[name])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c[`on-${name}`], hover(c[name], c[`on-${name}`]))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c[`on-${name}-container`], c[`${name}-container`])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('the referral yellow carries its dark ink, hovered or not', () => {
+    const [fill, ink] = [c['referral-fixed-dim'], c['on-referral-fixed']];
+    expect(contrast(ink, fill)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink, hover(fill, ink))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(categories)('%s: the event tile ink clears 4.5:1 on its tile, on white and on the hover layer', (name) => {
+    const ink = c[`on-${name}-container`];
+    expect(contrast(ink, c[`${name}-container`])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink, hover('#ffffff', ink))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(['approved', 'refused', 'ceased', 'suspended'])(
+    "gray-600 meta text clears 4.5:1 on a %s list card's 18% tint",
+    (name) => {
+      expect(contrast(theme.gray[600], mix(c[name], 0.18))).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it('the error role clears 4.5:1 as text on white', () => {
+    expect(contrast(c.error, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+  });
+});

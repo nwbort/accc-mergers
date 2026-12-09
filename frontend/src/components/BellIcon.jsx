@@ -1,7 +1,7 @@
-import { FaBell, FaRegBell } from 'react-icons/fa';
+import { NotificationsFilledIcon, NotificationsIcon } from '../icons';
 
 function BellIcon({ filled = false, className = "w-4 h-4" }) {
-  const Icon = filled ? FaBell : FaRegBell;
+  const Icon = filled ? NotificationsFilledIcon : NotificationsIcon;
   return <Icon className={className} aria-hidden="true" />;
 }
 

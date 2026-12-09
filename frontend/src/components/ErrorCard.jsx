@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { FaExclamationCircle } from 'react-icons/fa';
+import { ErrorIcon } from '../icons';
 import { CARD } from '../utils/classNames';
 
 const PRIMARY_BUTTON =
@@ -50,7 +50,7 @@ function ActionButton({ action, className }) {
 function ErrorCard({
   title,
   message,
-  icon: Icon = FaExclamationCircle,
+  icon: Icon = ErrorIcon,
   backTo,
   backLabel,
   primaryAction,

@@ -39,7 +39,7 @@ export const BUTTON_TONAL = "press-morph inline-flex items-center justify-center
  * the link, so it lifts to level 2 on hover. gray-600 secondary text keeps
  * well over 4.5:1 on the tint. Full class strings so Tailwind keeps them.
  */
-export const CALLOUT_CARD = "flex items-center gap-4 rounded-2xl px-6 py-4 mb-6 bg-[#fef1cf]";  // #fbbf24 at 22% over white
+export const CALLOUT_CARD = "flex items-center gap-4 rounded-2xl px-6 py-4 mb-6 bg-[#fef0ce]";  // referral-fixed-dim #f9bd22 at 22% over white
 export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`;
 
 /**

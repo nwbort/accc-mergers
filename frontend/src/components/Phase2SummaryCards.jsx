@@ -1,4 +1,4 @@
-import { FaLayerGroup, FaHourglassHalf } from 'react-icons/fa6';
+import { HourglassIcon, StacksIcon } from '../icons';
 import StatCard from './StatCard';
 import { getOutcomeFill } from '../constants/cardStyles';
 import { summarisePhase2 } from '../utils/phase2Summary';
@@ -33,13 +33,13 @@ function Phase2SummaryCards({ current = [], completed = [] }) {
         <StatCard
           title="Referred to Phase 2"
           value={total}
-          icon={<FaLayerGroup />}
+          icon={<StacksIcon />}
           reserveTitleLines={false}
         />
         <StatCard
           title="Average time in Phase 2"
           value={averageDays === null ? 'N/A' : `${averageDays} days`}
-          icon={<FaHourglassHalf />}
+          icon={<HourglassIcon />}
           reserveTitleLines={false}
         />
       </div>
@@ -53,16 +53,18 @@ function Phase2SummaryCards({ current = [], completed = [] }) {
         ) : (
           <>
             {/* Decorative: every segment is spelled out in the list below, so
-                the bar would only repeat it to a screen reader. */}
-            <div
-              className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-gray-100"
-              aria-hidden="true"
-            >
+                the bar would only repeat it to a screen reader. A segmented
+                indicator, as M3 Expressive draws one: each outcome its own
+                rounded segment, a gap between them, so two neighbouring
+                colours never run together. Each segment grows by its count
+                from a zero basis, so the gaps come out of the whole rather
+                than throwing the shares off. */}
+            <div className="mt-3 flex h-2.5 w-full gap-1" aria-hidden="true">
               {outcomes.map((outcome) => (
                 <div
                   key={outcome.label}
-                  className={`h-full ${getOutcomeFill(outcome.label)}`}
-                  style={{ width: `${(outcome.count / completedCount) * 100}%` }}
+                  className={`h-full min-w-2.5 basis-0 rounded-full ${getOutcomeFill(outcome.label)}`}
+                  style={{ flexGrow: outcome.count }}
                 />
               ))}
             </div>

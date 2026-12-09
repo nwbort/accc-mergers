@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { Link } from 'react-router';
-import { FaXmark } from 'react-icons/fa6';
+import { CloseIcon } from '../icons';
 import { FEATURE_EVENTS, pingFeatureEvent } from '../utils/trackEvent';
 import MaterialShape from './MaterialShape';
 
@@ -54,7 +54,7 @@ function PromoCard({ to, href, icon: Icon, title, description, onDismiss }) {
         aria-label={`Dismiss: ${title}`}
         className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex items-center justify-center h-10 w-10 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
       >
-        <FaXmark className="h-3.5 w-3.5" aria-hidden="true" />
+        <CloseIcon className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
     </div>
   );

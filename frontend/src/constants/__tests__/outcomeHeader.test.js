@@ -6,6 +6,7 @@ import {
   getAppealFadeStyle,
   getOutcomeHeaderStyle,
 } from '../outcomeHeader';
+import m3 from '../../theme/m3-theme.json';
 
 // sRGB relative luminance, per WCAG 2.x.
 function luminance([r, g, b]) {
@@ -32,9 +33,10 @@ const fadingStyles = allStyles.filter((style) => style.onDark);
 describe('getAppealFadeStyle', () => {
   it('fades the outcome colour out to the appeal indigo, left to right', () => {
     const style = getAppealFadeStyle(getOutcomeHeaderStyle('Not approved'));
-    expect(style.backgroundColor).toBe('#b91c1c');
+    const refused = m3.colors.refused;
+    expect(style.backgroundColor).toBe(refused);
     expect(style.backgroundImage).toBe(
-      'linear-gradient(90deg, #b91c1c 0%, #b91c1c 35%, #4338ca 100%)'
+      `linear-gradient(90deg, ${refused} 0%, ${refused} 35%, #4338ca 100%)`
     );
   });
 

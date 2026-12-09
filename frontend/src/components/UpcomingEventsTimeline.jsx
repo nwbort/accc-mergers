@@ -1,10 +1,5 @@
 import { useMemo } from 'react';
-import {
-  FaRegComments,
-  FaGavel,
-  FaTriangleExclamation,
-  FaScaleBalanced,
-} from 'react-icons/fa6';
+import { BalanceIcon, ForumIcon, GavelIcon, WarningIcon } from '../icons';
 import {
   formatWeekday,
   formatDateRange,
@@ -35,45 +30,45 @@ const LATER_GROUP_COLLAPSE_THRESHOLD = 2;
 const EVENT_TYPES = {
   consultation_due: {
     label: 'Consultation',
-    Icon: FaRegComments,
+    Icon: ForumIcon,
     ...EVENT_ACCENTS.blue,
   },
   notice_of_competition_concerns: {
     label: 'Concerns notice',
-    Icon: FaTriangleExclamation,
+    Icon: WarningIcon,
     ...EVENT_ACCENTS.amber,
   },
   public_benefit_assessment: {
     label: 'Public benefit assessment',
-    Icon: FaScaleBalanced,
+    Icon: BalanceIcon,
     ...EVENT_ACCENTS.teal,
   },
   public_benefit_response_due: {
     label: 'Public benefit responses',
-    Icon: FaRegComments,
+    Icon: ForumIcon,
     ...EVENT_ACCENTS.teal,
   },
   determination_due: {
     label: 'Determination',
-    Icon: FaGavel,
+    Icon: GavelIcon,
     ...EVENT_ACCENTS.purple,
   },
   tribunal_hearing: {
     label: 'Tribunal hearing',
-    Icon: FaScaleBalanced,
+    Icon: BalanceIcon,
     ...EVENT_ACCENTS.rose,
   },
   // The other review of an ACCC decision, styled as its peer.
   federal_court_hearing: {
     label: 'Federal Court hearing',
-    Icon: FaScaleBalanced,
+    Icon: BalanceIcon,
     ...EVENT_ACCENTS.rose,
   },
 };
 
 const DEFAULT_EVENT_TYPE = {
   label: 'Event',
-  Icon: FaGavel,
+  Icon: GavelIcon,
   ...EVENT_ACCENTS.gray,
 };
 

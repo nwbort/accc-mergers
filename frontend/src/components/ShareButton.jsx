@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FaShareNodes, FaLink, FaCheck, FaLinkedin, FaBluesky, FaEnvelope } from 'react-icons/fa6';
+import { FaLinkedin, FaBluesky } from 'react-icons/fa6';
 import { HEADER_BUTTON_BASE, HEADER_BUTTON_VARIANTS } from '../constants/headerButton';
+import { CheckIcon, LinkIcon, MailIcon, ShareIcon } from '../icons';
 import { prefersNativeShare, shareTargets, shareUrl } from '../utils/share';
 
 const TARGET_ICONS = {
   linkedin: FaLinkedin,
   bluesky: FaBluesky,
-  email: FaEnvelope,
+  email: MailIcon,
 };
 
 const MENU_WIDTH = 256; // w-64
@@ -184,7 +185,7 @@ function ShareButton({ path, title, onDark = false, tone, label, className, copy
         aria-controls={open ? menuId : undefined}
         aria-label={accessibleName}
       >
-        <FaShareNodes className="w-3.5 h-3.5" aria-hidden="true" />
+        <ShareIcon className="w-3.5 h-3.5" aria-hidden="true" />
         {label || 'Share'}
       </button>
       {shown && createPortal(
@@ -199,8 +200,8 @@ function ShareButton({ path, title, onDark = false, tone, label, className, copy
         >
           <button type="button" onClick={copyLink} className={ITEM_CLASS}>
             {copied
-              ? <FaCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-              : <FaLink className="w-4 h-4 text-gray-500" aria-hidden="true" />}
+              ? <CheckIcon className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              : <LinkIcon className="w-4 h-4 text-gray-500" aria-hidden="true" />}
             {copied ? copyItem.done : copyItem.label}
           </button>
           <input

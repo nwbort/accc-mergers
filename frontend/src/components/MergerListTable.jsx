@@ -1,4 +1,4 @@
-import { FaArrowDown, FaStar } from 'react-icons/fa';
+import { ArrowDownwardIcon, StarIcon } from '../icons';
 import { Link, useNavigate } from 'react-router';
 import StatusBadge from './StatusBadge';
 import WaiverBadge from './WaiverBadge';
@@ -32,7 +32,7 @@ function SortableHeader({ field, label, sortField, sortDir, onSort, className = 
       >
         {label}
         {active && (
-          <FaArrowDown
+          <ArrowDownwardIcon
             className={`h-3 w-3 transition-transform ${sortDir === 'asc' ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
@@ -102,7 +102,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
                 <td className="px-4 py-3 sm:min-w-[14rem]">
                   <div className="flex items-start gap-1.5">
                     {tracked && (
-                      <FaStar className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" aria-label="Tracked" role="img" />
+                      <StarIcon className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" aria-label="Tracked" role="img" />
                     )}
                     <div className="min-w-0">
                       <Link to={path} className="font-medium text-gray-900 hover:text-primary transition-colors">

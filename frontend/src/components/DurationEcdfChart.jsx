@@ -109,14 +109,7 @@ function DurationEcdfChart({
     animation: false,
     interaction: { mode: 'ecdfStep', intersect: false },
     plugins: {
-      legend: {
-        position: 'bottom',
-        labels: {
-          usePointStyle: true,
-          padding: 16,
-          font: { size: 12, family: 'Inter, sans-serif' },
-        },
-      },
+      legend: { position: 'bottom' },
       tooltip: {
         callbacks: {
           label: (item) => {
@@ -134,11 +127,7 @@ function DurationEcdfChart({
         title: {
           display: true,
           text: calendarDays ? 'Calendar days' : 'Business days',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
-        grid: { color: 'rgba(0,0,0,0.04)' },
-        ticks: { font: { size: 11 } },
       },
       y: {
         min: 0,
@@ -146,11 +135,8 @@ function DurationEcdfChart({
         title: {
           display: true,
           text: seriesLabel,
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
-        grid: { color: 'rgba(0,0,0,0.04)' },
-        ticks: { font: { size: 11 }, callback: (value) => `${value}%` },
+        ticks: { callback: (value) => `${value}%` },
       },
     },
   };

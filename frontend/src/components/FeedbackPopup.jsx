@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { FaTimes } from 'react-icons/fa';
+import { CloseIcon } from '../icons';
 import { Link } from 'react-router';
 import { FEATURE_EVENTS, pingFeatureEvent } from '../utils/trackEvent';
 
@@ -54,7 +54,7 @@ function FeedbackPopup() {
           aria-label="Dismiss"
           className="inline-flex h-8 w-8 -mr-2 items-center justify-center rounded-full text-gray-600 hover:bg-gray-900/[0.08] transition-colors"
         >
-          <FaTimes className="h-4 w-4" aria-hidden="true" />
+          <CloseIcon className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 

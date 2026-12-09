@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
-import { FaChevronRight } from 'react-icons/fa';
+import { ChevronRightIcon } from '../icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorCard from '../components/ErrorCard';
 import IndustryMergerGroups from '../components/IndustryMergerGroups';
@@ -251,7 +251,7 @@ function IndustryDetail() {
                       <span className="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-lg text-xs font-semibold bg-primary/10 text-primary tabular-nums">
                         {child.merger_count ?? 0}
                       </span>
-                      <FaChevronRight className="w-3 h-3 text-gray-300 group-hover:text-primary transition-colors" aria-hidden="true" />
+                      <ChevronRightIcon className="w-3 h-3 text-gray-300 group-hover:text-primary transition-colors" aria-hidden="true" />
                     </span>
                   </Link>
                 </li>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { mergerPath } from '../utils/slug';
-import { MdChatBubble } from 'react-icons/md';
+import { ChatBubbleIcon } from '../icons';
 import ReactMarkdown from 'react-markdown';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
@@ -139,7 +139,7 @@ function CommentaryCard({ item }) {
           {item.comments.map((comment, commentIdx) => (
             <div key={commentIdx} className="p-4 sm:p-5">
               <div className="flex items-start gap-4">
-                <SectionIcon shape="cookie9" icon={MdChatBubble} tone="deep" />
+                <SectionIcon shape="cookie9" icon={ChatBubbleIcon} tone="deep" />
                 <div className="flex-1 min-w-0 pt-1">
                   {comment.commentary && (
                     <div className={PROSE_MARKDOWN} role="article" aria-label={`Commentary on ${item.merger_name}`}>

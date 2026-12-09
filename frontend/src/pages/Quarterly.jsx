@@ -115,10 +115,7 @@ function CardHeader({ id, title, subtitle, to }) {
 const LEGEND = {
   position: 'bottom',
   labels: {
-    usePointStyle: true,
     pointStyle: 'rectRounded',
-    padding: 16,
-    font: { size: 12, family: 'Inter, sans-serif' },
   },
 };
 
@@ -149,7 +146,6 @@ function VolumeChart({ quarters, selected }) {
       label: q.label,
       data: series.map((s) => s.key(q)),
       backgroundColor: colours[i],
-      borderRadius: 4,
       maxBarThickness: 40,
     })),
   };
@@ -161,8 +157,8 @@ function VolumeChart({ quarters, selected }) {
       legend: LEGEND,
     },
     scales: {
-      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
-      y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11 } } },
+      x: { grid: { display: false } },
+      y: { beginAtZero: true },
     },
   };
 
@@ -251,7 +247,7 @@ function days(value) {
  * stays centred in its half of a wide slot, opening a gap between the pair.
  */
 function ShareChart({ id, caption, buckets, current, previous, color, height = 'h-64', categoryPercentage = 0.8 }) {
-  const bar = { borderRadius: 4, barPercentage: 0.94, categoryPercentage };
+  const bar = { barPercentage: 0.94, categoryPercentage };
   const currentShares = bucketShares(current.buckets);
   const previousShares = previous ? bucketShares(previous.buckets) : null;
   const datasets = [];
@@ -280,13 +276,11 @@ function ShareChart({ id, caption, buckets, current, previous, color, height = '
     scales: {
       x: {
         grid: { display: false },
-        ticks: { font: { size: 11 } },
-        title: { display: true, text: 'Business days', font: { size: 12 }, color: '#6b7280' },
+        title: { display: true, text: 'Business days' },
       },
       y: {
         beginAtZero: true,
-        grid: { color: 'rgba(0,0,0,0.04)' },
-        ticks: { font: { size: 11 }, callback: (v) => `${v}%` },
+        ticks: { callback: (v) => `${v}%` },
       },
     },
   };

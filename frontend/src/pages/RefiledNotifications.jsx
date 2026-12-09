@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { FaArrowRightArrowLeft, FaHourglassHalf, FaCalendarDays, FaCircleCheck } from 'react-icons/fa6';
+import { CalendarMonthIcon, CheckCircleIcon, HourglassIcon, SwapHorizIcon } from '../icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import StatusBadge from '../components/StatusBadge';
@@ -338,19 +338,19 @@ function RefiledNotifications() {
             title="Waivers re-filed"
             value={totalPairs}
             subtitle="Waiver declined, then notified"
-            icon={<FaArrowRightArrowLeft />}
+            icon={<SwapHorizIcon />}
           />
           <StatCard
             title="Awaiting a determination"
             value={current.length}
             subtitle={`${completed.length} already determined`}
-            icon={<FaHourglassHalf />}
+            icon={<HourglassIcon />}
           />
           <StatCard
             title="Median time to re-file"
             value={medianDaysToRefile !== null ? `${medianDaysToRefile} days` : 'N/A'}
             subtitle="From decline to re-filing"
-            icon={<FaCalendarDays />}
+            icon={<CalendarMonthIcon />}
           />
           <StatCard
             title="Phase 1 clearance rate"
@@ -360,7 +360,7 @@ function RefiledNotifications() {
                 ? `${straightClearancePct}% filed as Phase 1 from the outset`
                 : undefined
             }
-            icon={<FaCircleCheck />}
+            icon={<CheckCircleIcon />}
           />
         </div>
 

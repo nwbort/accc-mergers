@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
-import { FaChevronRight } from 'react-icons/fa';
+import { ChevronRightIcon } from '../icons';
 
 /**
- * Breadcrumb trail with FaChevronRight separators. `items` is a flat list of
+ * Breadcrumb trail with ChevronRightIcon separators. `items` is a flat list of
  * `{ label, to }`; every item links to `to` except the last, which renders as
  * the current page (plain text, `aria-current="page"`).
  */
@@ -21,7 +21,7 @@ function Breadcrumb({ ariaLabel, items }) {
               aria-current={isCurrent ? 'page' : undefined}
             >
               {index > 0 && (
-                <FaChevronRight className="w-3 h-3 text-gray-300" aria-hidden="true" />
+                <ChevronRightIcon className="w-3 h-3 text-gray-300" aria-hidden="true" />
               )}
               {isCurrent ? (
                 <span className="font-medium text-gray-700">{item.label}</span>

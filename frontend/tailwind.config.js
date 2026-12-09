@@ -38,7 +38,9 @@ export default {
         // from the brand green (src/theme/m3.js, written to m3-theme.json by
         // `npm run theme`). Cards are `surface-container-lowest` (white) on a
         // `surface-container-low` page: M3 tells surfaces apart by tone, not
-        // by shadow.
+        // by shadow. Also the custom colours: each outcome's role set
+        // (`approved`, `approved-container`, …) and the event kinds'
+        // containers (`blue-container`, …), harmonised to the brand green.
         ...m3.colors,
         // /merged (the Australia Merged deck) was built before this theme
         // landed, on the same roles namespaced `m3-*`. Kept as an alias of the
@@ -77,8 +79,11 @@ export default {
           dark: '#C42A38',
           pale: '#FEE7E9',
         },
+        // The family and the outcome share a name, so the family's DEFAULT
+        // is the outcome's M3 colour role (src/theme/m3.js) and `bg-ceased`
+        // means the same thing wherever it is written.
         'ceased': {
-          DEFAULT: '#9333ea',
+          DEFAULT: m3.colors.ceased,
           light: '#c084fc',
           dark: '#7e22ce',
           pale: '#faf5ff',
