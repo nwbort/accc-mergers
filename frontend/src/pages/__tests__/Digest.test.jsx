@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
@@ -80,5 +80,22 @@ describe('Digest', () => {
     expect(await screen.findByText('Catch me up')).toBeInTheDocument();
     expect(screen.queryByText('To public benefit phase')).not.toBeInTheDocument();
     expect(document.getElementById('mergers-to-public-benefit')).toBeNull();
+  });
+
+  // A phone stacks each table into blocks (display: block), which can strip
+  // the table role in some browsers, so the roles are explicit; and its
+  // header row is only visually hidden, so the cells keep their column names.
+  it('keeps each section a table with named columns when a phone stacks it', async () => {
+    renderPage(digest({ deals_to_public_benefit: [TO_PUBLIC_BENEFIT] }));
+    await screen.findByText('To public benefit phase');
+    const section = document.getElementById('mergers-to-public-benefit');
+    const table = within(section).getByRole('table');
+    expect(table.className).toContain('max-sm:[&_thead]:sr-only');
+    expect(table.className).not.toContain('max-sm:[&_thead]:hidden');
+    expect(within(table).getAllByRole('columnheader').length).toBeGreaterThan(0);
+    for (const el of table.querySelectorAll('thead, tbody')) expect(el).toHaveAttribute('role', 'rowgroup');
+    for (const el of table.querySelectorAll('tr')) expect(el).toHaveAttribute('role', 'row');
+    for (const el of table.querySelectorAll('th')) expect(el).toHaveAttribute('role', 'columnheader');
+    for (const el of table.querySelectorAll('td')) expect(el).toHaveAttribute('role', 'cell');
   });
 });
