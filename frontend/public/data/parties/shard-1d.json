@@ -86,6 +86,48 @@
       },
       "waiver_duration": null
     },
+    "alliance-metal-management-pty-ltd": {
+      "id": "alliance-metal-management-pty-ltd",
+      "canonical_name": "Alliance Metal Management Pty Ltd",
+      "members": [
+        {
+          "name": "ALLIANCE METAL MANAGEMENT PTY LTD",
+          "identifier": "70 628 012 957",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-55052",
+            "merger_name": "FORGE Group - Alliance Metal Solutions",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "apollo-purchaser-inc": {
       "id": "apollo-purchaser-inc",
       "canonical_name": "Apollo Purchaser, Inc.",
@@ -510,6 +552,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "WA-55052",
+            "merger_name": "FORGE Group - Alliance Metal Solutions",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
+          {
             "merger_id": "WA-55043",
             "merger_name": "The Borg Group - Programmed Timber",
             "is_waiver": true,
@@ -525,18 +579,18 @@
         "target": [],
         "other": []
       },
-      "merger_count": 1,
+      "merger_count": 2,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 1,
+      "waiver_count": 2,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 27.0,
-        "median_days": 27,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
-        "completed_count": 1
+        "average_days": 24.5,
+        "median_days": 24.5,
+        "average_business_days": 17.5,
+        "median_business_days": 17.5,
+        "completed_count": 2
       }
     },
     "sunlover-heating-pty-ltd": {

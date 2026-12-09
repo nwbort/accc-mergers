@@ -1,6 +1,6 @@
 {
   "total_mergers": 357,
-  "total_waivers": 603,
+  "total_waivers": 604,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 575,
+    "Approved": 576,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.096185737976782,
-    "median_days": 21,
-    "average_business_days": 14.522388059701493,
-    "median_business_days": 15
+    "average_days": 21.0976821192053,
+    "median_days": 21.0,
+    "average_business_days": 14.524834437086092,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 268
+      "count": 269
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 69
+      "count": 70
     },
     {
       "name": "Software Publishing",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-55052",
+      "merger_name": "FORGE Group - Alliance Metal Solutions",
+      "determination": "Approved",
+      "determination_date": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T16:50:21+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-95051",
       "merger_name": "BGM Joint Venture \u2013 Mining sublease extension for Boddington Gold Mine, WA",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-07T12:00:00Z",
       "page_modified_datetime": "2026-12-07T16:34:56+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-45045",
-      "merger_name": "Schneider Electric \u2013 PTC Inc.",
-      "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T16:31:19+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
