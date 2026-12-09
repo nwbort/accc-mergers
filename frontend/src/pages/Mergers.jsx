@@ -37,9 +37,11 @@ const NO_MERGERS = [];
 // Whether this document has shown the list before — see restoredPosition.
 let listShownThisDocument = false;
 
-// A filled field in the search box's tone, 12px corners, that takes the
-// secondary container while set (as the switches beside it do when on).
-const SELECT_CLASSES = 'w-full h-12 px-4 rounded-lg text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors appearance-none';
+// A filled field in the search box's tone, that takes the secondary
+// container while set (as the switches beside it do when on). Its bottom edge
+// is the `outline` active indicator TEXT_FIELD carries, for the same reason:
+// the fill alone doesn't mark out the field at 3:1 (WCAG 1.4.11).
+const SELECT_CLASSES = 'w-full h-12 px-4 rounded-t-lg border-b border-outline text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors appearance-none';
 
 const withCount = (label, count) => `${label} (${count})`;
 

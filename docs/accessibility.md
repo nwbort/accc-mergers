@@ -47,6 +47,15 @@ holds its pairs to WCAG: each `on-*-container` text on its container and
 surface at 4.5:1, and `outline` (field borders) at 3:1 (1.4.11). A
 regenerated scheme that breaks one fails the suite.
 
+**Form fields.** Text inputs (`TEXT_FIELD` in `utils/classNames.js`) and the
+merger list's filter selects are M3 filled fields. Their tonal fill is about
+1.2:1 on a white card, too faint to find the field by, so each carries M3's
+active indicator: a bottom border in `outline`, which clears 3:1 against the
+fill, its hover and selected tones and the card. Don't drop the border to
+make a field "cleaner". The search bars are M3 search bars instead, pills
+without an indicator: the magnifier icon inside them (`gray-600`, well over
+3:1) is what marks them out.
+
 **Material shapes** (`components/MaterialShape.jsx`) are decoration:
 `aria-hidden`, never the only carrier of meaning. Where a shape stands for an
 outcome or digest section, the words sit beside it.

@@ -63,9 +63,15 @@ describe('scheme contrast (WCAG 2.2 AA)', () => {
     expect(contrast(c['on-surface-variant'], c[bg])).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each(surfaces)('a field outline clears 3:1 on %s (WCAG 1.4.11)', (bg) => {
-    expect(contrast(c.outline, c[bg])).toBeGreaterThanOrEqual(3);
-  });
+  // A filled field's active indicator (TEXT_FIELD, the merger list's filter
+  // selects) sits between the field's fill and the surface it is on, so it
+  // has to clear the fill's hover tone and a set filter's tone as well.
+  it.each([...surfaces, 'surface-container-highest', 'secondary-container'])(
+    'a field outline clears 3:1 on %s (WCAG 1.4.11)',
+    (bg) => {
+      expect(contrast(c.outline, c[bg])).toBeGreaterThanOrEqual(3);
+    },
+  );
 
   it('keeps gray-600 and darker as body text on the darkest container', () => {
     for (const step of [600, 700, 800, 900]) {
