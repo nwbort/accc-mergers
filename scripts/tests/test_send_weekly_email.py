@@ -176,13 +176,13 @@ class TestLedeToPublicBenefit:
 class TestDecisionRows:
     def test_a_conditional_clearance_is_chipped_in_the_html(self):
         digest = _digest(cleared=[_cleared('MN-1', 'One', has_conditions=True)])
-        assert 'WITH CONDITIONS' in swe.build_decisions(digest)
+        assert 'With conditions' in swe.build_decisions(digest)
 
     def test_an_unconditional_clearance_is_not(self):
         digest = _digest(cleared=[_cleared('MN-1', 'One')])
         html = swe.build_decisions(digest)
-        assert 'CLEARED' in html
-        assert 'WITH CONDITIONS' not in html
+        assert 'Cleared' in html
+        assert 'With conditions' not in html
 
 
 class TestDecisionOrder:
@@ -247,7 +247,7 @@ class TestDecisionOrder:
                        'concluded_date': '2026-03-05'},
         }]
         html = _text(swe.build_decisions(digest))
-        assert 'DECLINED' in html
+        assert 'Declined' in html
         assert 'ACCC decision affirmed' in html
 
 
@@ -477,7 +477,7 @@ class TestWholeCardLinks:
         sections = outlook.split('<!-- SECTIONS -->')[1].split('<!-- FOOTER -->')[0]
         unlinked = _text(re.sub(r'<a [^>]*>.*?</a>', '', sections, flags=re.DOTALL))
         # Section heads, group labels and column heads are all that is left.
-        for card_text in ('New Co', 'MN-2', 'Notified', 'Cleared Co', 'CLEARED',
+        for card_text in ('New Co', 'MN-2', 'Notified', 'Cleared Co', 'Cleared',
                           'Phase 1 &middot;', 'Pending Co', '1 Apr 2026'):
             assert card_text in _text(sections)
             assert card_text not in unlinked

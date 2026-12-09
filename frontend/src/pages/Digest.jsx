@@ -357,7 +357,7 @@ function DigestSignup() {
 
   if (status === 'success') {
     return (
-      <div className="mb-6 flex items-center gap-3 rounded-2xl bg-[color-mix(in_srgb,#aff0d5_50%,white)] px-5 py-4" role="status">
+      <div className="mb-6 flex items-center gap-3 rounded-2xl bg-primary-container/50 px-5 py-4" role="status">
         <svg className="h-5 w-5 shrink-0 text-primary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd" />
         </svg>

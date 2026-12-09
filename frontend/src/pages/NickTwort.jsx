@@ -222,7 +222,7 @@ export default function NickTwort() {
         </section>
 
         {/* About this site */}
-        <section className="bg-[color-mix(in_srgb,#aff0d5_50%,white)] rounded-2xl p-8">
+        <section className="bg-primary-container/50 rounded-2xl p-8">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">About this site</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
             Nick is the creator of <a href="https://mergers.fyi" className="text-primary font-medium underline underline-offset-2 decoration-primary/40 hover:decoration-primary">mergers.fyi</a>,
