@@ -59,8 +59,9 @@ def generate(mergers: list, commentary: dict) -> dict:
                     item["appeal"] = appeal
             if m.get('under_judicial_review'):
                 item["under_judicial_review"] = True
-            # Refiled from a declined waiver, as list.py reads it, for the
-            # card's Refiled flag.
+            # The earlier matter that was later re-filed as another (the
+            # source side of a pair), as list.py reads it, for the card's
+            # Refiled flag.
             if (m.get('related_merger') or {}).get('relationship') in FORWARD_REFILE_RELATIONSHIPS:
                 item["is_refiled"] = True
             items.append(item)

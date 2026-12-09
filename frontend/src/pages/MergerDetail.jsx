@@ -501,7 +501,7 @@ function MergerDetail() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={heroLinkClass}
-                aria-label={`View ${merger.merger_name} on ACCC website`}
+                aria-label={`ACCC register entry for ${merger.merger_name}`}
               >
                 ACCC register
                 <ExternalLinkIcon />
