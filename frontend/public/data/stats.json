@@ -1,14 +1,14 @@
 {
-  "total_mergers": 355,
-  "total_waivers": 596,
+  "total_mergers": 357,
+  "total_waivers": 600,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 311,
-    "Under assessment": 39,
+    "Assessment completed": 312,
+    "Under assessment": 40,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 303,
+    "Approved": 304,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -19,20 +19,20 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 568,
+    "Approved": 572,
     "Not approved": 28
   },
   "clearance_rate": {
-    "cleared": 309,
+    "cleared": 310,
     "not_cleared": 2,
-    "total": 311,
+    "total": 312,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.4874213836478,
-    "median_days": 26.0,
-    "average_business_days": 20.18553459119497,
-    "median_business_days": 18.0,
+    "average_days": 29.523510971786834,
+    "median_days": 26,
+    "average_business_days": 20.213166144200628,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
         "count": 65,
@@ -40,32 +40,32 @@
       },
       "day20": {
         "count": 229,
-        "percentage": 72.0
+        "percentage": 71.8
       },
       "day30": {
-        "count": 296,
+        "count": 297,
         "percentage": 93.1
       }
     }
   },
   "waiver_duration": {
-    "average_days": 21.052013422818792,
+    "average_days": 21.083333333333332,
     "median_days": 21.0,
-    "average_business_days": 14.486577181208053,
+    "average_business_days": 14.51,
     "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 262
+      "count": 265
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 121
+      "count": 124
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 96
+      "count": 98
     },
     {
       "name": "Non-Residential Property Operators",
@@ -92,11 +92,21 @@
       "count": 32
     },
     {
-      "name": "Accommodation",
+      "name": "Engineering Design and Engineering Consulting Services",
       "count": 32
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-90040",
+      "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T10:04:45+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-01138",
       "merger_name": "SG Fleet - FleetPartners",
@@ -104,6 +114,16 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-07T12:00:00Z",
       "page_modified_datetime": "2026-12-07T16:39:41+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-85072",
+      "merger_name": "Landmark Structures \u2013 CST Industries",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-05T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T12:19:44+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
@@ -128,22 +148,22 @@
       "is_refiled": false
     },
     {
+      "merger_id": "MN-60068",
+      "merger_name": "Eli Lilly and Company - Calytrix Bio, Inc.",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-02T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T13:55:12+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
       "merger_id": "MN-25063",
       "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
       "status": "Under assessment",
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-02T12:00:00Z",
       "page_modified_datetime": "2026-12-03T14:35:15+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-60068",
-      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-02T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T12:32:36+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
@@ -196,29 +216,64 @@
       "page_modified_datetime": "2026-12-01T16:32:35+11:00",
       "is_waiver": false,
       "is_refiled": false
-    },
-    {
-      "merger_id": "MN-90048",
-      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-27T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T14:26:24+11:00",
-      "is_waiver": false,
-      "is_refiled": true
-    },
-    {
-      "merger_id": "MN-75071",
-      "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-27T12:00:00Z",
-      "page_modified_datetime": "2026-11-30T12:47:08+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "WA-05069",
+      "merger_name": "Count \u2013 Apiary Financial",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T18:21:05+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-90046",
+      "merger_name": "Count - Skybridge Financial Group",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T18:19:29+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-05068",
+      "merger_name": "Redwood Services Group - Pinpoint Australia",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T17:14:54+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-10044",
+      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T17:01:57+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-55051",
+      "merger_name": "Redwood Services Group \u2013 Affinity MSP",
+      "determination": "Approved",
+      "determination_date": "2026-12-08T12:00:00Z",
+      "page_modified_datetime": "2026-12-08T16:57:25+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
     {
       "merger_id": "WA-70055",
       "merger_name": "Coles \u2013 expansion of supermarket located in Melbourne Central, Vic",
@@ -290,61 +345,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-03T12:00:00Z",
       "page_modified_datetime": "2026-12-03T18:12:17+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-25068",
-      "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
-      "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T18:00:56+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-60067",
-      "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
-      "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T17:58:53+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-55053",
-      "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
-      "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T17:25:50+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-25056",
-      "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
-      "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T16:18:52+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-05060",
-      "merger_name": "Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic",
-      "determination": "Approved",
-      "determination_date": "2026-12-02T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T17:31:55+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

@@ -1,6 +1,85 @@
 {
   "events": [
     {
+      "type": "questionnaire",
+      "title": "Phase 1 Consultation",
+      "date": "2026-12-09T12:00:00Z",
+      "merger_id": "MN-90040",
+      "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-90040/FPA Patent Attorneys - Allens' Patent Attorney Practice - third-party questionnaire_1.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-10044",
+      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-10044/OCTA - Woodside-EDL LNG JV - Phase 1 Determination.pdf"
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 Consultation",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-85072",
+      "merger_name": "Landmark Structures \u2013 CST Industries",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-85072/Landmark Structures - CST - third-party questionnaire_0.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "MN-90040",
+      "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "WA-05068",
+      "merger_name": "Redwood Services Group - Pinpoint Australia",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-05068/Redwood Services Group - Pinpoint Australia (WA-05068) - Notification waiver determination - 7 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "WA-05069",
+      "merger_name": "Count \u2013 Apiary Financial",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-05069/Count \u2013 Apiary Financial (WA-05069) - Notification waiver determination - 8 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "WA-55051",
+      "merger_name": "Redwood Services Group \u2013 Affinity MSP",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-55051/Redwood Services Group \u2013 Affinity MSP (WA-55051) - Notification waiver determination - 7 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-08T12:00:00Z",
+      "merger_id": "WA-90046",
+      "merger_name": "Count - Skybridge Financial Group",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-90046/Count - Skybridge Financial Group (WA-90046) - Notification waiver determination - 8 December 2026.pdf"
+    },
+    {
       "type": "notified",
       "title": "Merger notified to ACCC",
       "date": "2026-12-07T12:00:00Z",
@@ -58,6 +137,15 @@
       "stage": "Waiver application",
       "is_waiver": true,
       "url_gh": "/mergers/WA-70055/Coles - expansion of supermarket located in Melbourne Central, Vic (WA-70055) - Notification waiver determination - 6 December 2026.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-05T12:00:00Z",
+      "merger_id": "MN-85072",
+      "merger_name": "Landmark Structures \u2013 CST Industries",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
     },
     {
       "type": "phase_2_referral",
@@ -133,7 +221,7 @@
       "title": "Phase 1 consultation",
       "date": "2026-12-03T12:00:00Z",
       "merger_id": "MN-60068",
-      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+      "merger_name": "Eli Lilly and Company - Calytrix Bio, Inc.",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-60068/MN-60068 - Eli Lilly-Calytrix Bio - Questionnaire_0.pdf"
@@ -251,7 +339,7 @@
       "title": "Merger notified to ACCC",
       "date": "2026-12-02T12:00:00Z",
       "merger_id": "MN-60068",
-      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+      "merger_name": "Eli Lilly and Company - Calytrix Bio, Inc.",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false
     },
@@ -920,107 +1008,8 @@
       "stage": "Waiver application",
       "is_waiver": true,
       "url_gh": "/mergers/WA-75063/SLB (Schlumberger) - Kelvion (WA-75063) - Notification waiver determination - 25 November 2026.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "MN-60059",
-      "merger_name": "Merchant Wealth Partners - minority investment in Ironbark Financial Group",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-60059/Phase 1 determination Merchant Wealth Partners - minority investment in Ironbark Financial Group.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "MN-75068",
-      "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "MN-90044",
-      "merger_name": "Stellex and ONA \u2013 Score",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-90044/Stellex Ona Score - Phase 1 determination_0.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "WA-05063",
-      "merger_name": "Waterfront Logistics - Monson Logistics",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-05063/Waterfront Logistics - Monson Logistics (WA-05063) - Notification waiver determination - 24 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "WA-10054",
-      "merger_name": "Kiwa - CSA Group",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-10054/Kiwa - CSA Group (WA-10054) - Notification waiver determination - 24 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "WA-30045",
-      "merger_name": "Platinum Equity Group \u2013 Trime",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-30045/Platinum Equity Group - Trime (WA-30045) - Notification waiver determination - 24 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "WA-30046",
-      "merger_name": "OMERS \u2013 La Trobe Financial",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-30046/OMERS \u2013 La Trobe Financial (WA-30046) - Notification waiver determination - 24 November 2026_0.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "WA-35057",
-      "merger_name": "Apiam \u2013 South West Equine Veterinary Group",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-35057/Apiam - South West Equine Veterinary Group (WA-35057) - Notification waiver determination - 24 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "WA-55049",
-      "merger_name": "Woolworths - supermarket e-commerce hub in Muswellbrook, NSW",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-55049/Woolworths - supermarket e-commerce hub in Muswellbrook, NSW (WA-55049) - Notification waiver determination - 24 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-24T12:00:00Z",
-      "merger_id": "WA-75070",
-      "merger_name": "Lighthouse \u2013 Proven Air Conditioning",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-75070/Lighthouse \u2013 Proven Air Conditioning (WA-75070) - Notification waiver determination - 24 November 2026.pdf"
     }
   ],
-  "count": 104,
+  "count": 103,
   "days_back": 14
 }

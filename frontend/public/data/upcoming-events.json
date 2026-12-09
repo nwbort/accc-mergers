@@ -3,36 +3,6 @@
     {
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
-      "date": "2026-12-08T12:00:00Z",
-      "merger_id": "MN-05065",
-      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-11-30T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-12-08T12:00:00Z",
-      "merger_id": "MN-35056",
-      "merger_name": "Adbri - Karreman Quarries",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-12-01T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-12-08T12:00:00Z",
-      "merger_id": "MN-85073",
-      "merger_name": "Ampcontrol - POWINS",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-12-01T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
       "date": "2026-12-09T12:00:00Z",
       "merger_id": "MN-05066",
       "merger_name": "HIBV and F7 \u2013 Greenstone",
@@ -75,7 +45,7 @@
       "event_type_display": "Consultation responses due",
       "date": "2026-12-10T12:00:00Z",
       "merger_id": "MN-60068",
-      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+      "merger_name": "Eli Lilly and Company - Calytrix Bio, Inc.",
       "status": "Under assessment",
       "stage": "Phase 1 - initial assessment",
       "effective_notification_datetime": "2026-12-02T12:00:00Z"
@@ -101,14 +71,24 @@
       "effective_notification_datetime": "2026-12-07T12:00:00Z"
     },
     {
-      "type": "determination_due",
-      "event_type_display": "Determination due",
-      "date": "2026-12-16T12:00:00Z",
-      "merger_id": "MN-10044",
-      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-15T12:00:00Z",
+      "merger_id": "MN-85072",
+      "merger_name": "Landmark Structures \u2013 CST Industries",
       "status": "Under assessment",
       "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-10-28T12:00:00Z"
+      "effective_notification_datetime": "2026-12-05T12:00:00Z"
+    },
+    {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "MN-90040",
+      "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-08T12:00:00Z"
     },
     {
       "type": "determination_due",
@@ -455,7 +435,7 @@
       "event_type_display": "Determination due",
       "date": "2027-02-02T12:00:00Z",
       "merger_id": "MN-60068",
-      "merger_name": "Eli Lilly and Company / Calytrix Bio, Inc.",
+      "merger_name": "Eli Lilly and Company - Calytrix Bio, Inc.",
       "status": "Under assessment",
       "stage": "Phase 1 - initial assessment",
       "effective_notification_datetime": "2026-12-02T12:00:00Z"
@@ -483,6 +463,16 @@
     {
       "type": "determination_due",
       "event_type_display": "Determination due",
+      "date": "2027-02-04T12:00:00Z",
+      "merger_id": "MN-85072",
+      "merger_name": "Landmark Structures \u2013 CST Industries",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-05T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
       "date": "2027-02-05T12:00:00Z",
       "merger_id": "MN-01138",
       "merger_name": "SG Fleet - FleetPartners",
@@ -503,6 +493,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 50,
+  "count": 49,
   "days_ahead": 60
 }

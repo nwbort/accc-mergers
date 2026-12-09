@@ -1,0 +1,184 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/landmark-structures-%E2%80%93-cst-industries",
+  "merger_name": "Landmark Structures \u2013 CST Industries",
+  "status": "Under assessment",
+  "merger_id": "MN-85072",
+  "effective_notification_datetime": "2026-12-05T12:00:00Z",
+  "original_notification_datetime": "2026-12-05T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-04T12:00:00Z",
+  "consultation_response_due_date": "2026-12-15T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "Blue LM Acquisition LLC",
+      "identifier_type": null,
+      "identifier": "Delaware File Number: 10789400",
+      "party_page": {
+        "id": "blue-lm-acquisition-llc",
+        "name": "Blue LM Acquisition LLC"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Solace CST, LLC",
+      "identifier_type": null,
+      "identifier": "Delaware File Number: 6399952",
+      "party_page": {
+        "id": "solace-cst-llc",
+        "name": "Solace CST, LLC"
+      }
+    },
+    {
+      "name": "CST Industries, Inc.",
+      "identifier_type": null,
+      "identifier": "Delaware File Number: 6568601",
+      "party_page": {
+        "id": "cst-industries-inc",
+        "name": "CST Industries, Inc."
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Superior Intermediate LLC",
+      "identifier_type": null,
+      "identifier": "Delaware File Number: 5731048",
+      "party_page": {
+        "id": "superior-intermediate-llc",
+        "name": "Superior Intermediate LLC"
+      }
+    },
+    {
+      "name": "Icon Guarantor Corp.",
+      "identifier_type": null,
+      "identifier": "Delaware File Number: 6679219",
+      "party_page": {
+        "id": "icon-guarantor-corp",
+        "name": "Icon Guarantor Corp."
+      }
+    },
+    {
+      "name": "Cerberus Capital Management II, L.P.",
+      "identifier_type": null,
+      "identifier": "Delaware File Number:  3317107",
+      "party_page": {
+        "id": "cerberus-capital-management-ii-l-p",
+        "name": "Cerberus Capital Management II, L.P."
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "2231",
+      "name": "Boiler, Tank and Other Heavy Gauge Metal Container Manufacturing"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "6419",
+      "name": "Other Auxiliary Finance and Investment Services"
+    },
+    {
+      "code": "6923",
+      "name": "Engineering Design and Engineering Consulting Services"
+    }
+  ],
+  "merger_description": "Landmark Group (**Landmark**), through its group holding company Icon Guarantor Corp., proposes to acquire 100% of the shares in CST Industries, Inc. (**CST**) (the **Acquisition**).\n\nLandmark Group (operating under the name Landmark Structures) is a supplier of elevated potable water storage and cover solutions.\u00a0Landmark Group also provides ancillary services such as water storage design, engineering, construction, installation, maintenance, inspections, refurbishments and coatings. Landmark Group has no operations in Australia and focuses exclusively on the United States and Canada.\n\nCST is a global supplier of bulk storage solutions, including engineered metal process and storage tanks, storage silos, aluminum domes and cover solutions.\u00a0CST\u2019s storage solutions are used in a number of applications such as water, wastewater, agriculture, data centres, energy, mining, and industrial processing. CST\u2019s activities in Australia comprise sales, shipping, and installation supervision.",
+  "events": [
+    {
+      "date": "2026-12-08T12:00:00Z",
+      "title": "Phase 1 Consultation",
+      "display_title": "Phase 1 Consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Landmark%20Structures%20-%20CST%20-%20third-party%20questionnaire_0.docx",
+      "url_gh": "/mergers/MN-85072/Landmark Structures - CST - third-party questionnaire_0.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-05T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-80044",
+      "merger_name": "Crestlink \u2013 Aztec Resources",
+      "acquirers": [
+        "CRESTLINK KOOLAN PTY LTD"
+      ],
+      "targets": [
+        "AZTEC RESOURCES LIMITED"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-90043",
+      "merger_name": "Cerberus \u2013 Mechanical Engineering Business of Goodwin",
+      "acquirers": [
+        "DEEPWATER LORD ACQUISITIONCO LIMITED",
+        "Cerberus Capital Management, L.P."
+      ],
+      "targets": [
+        "Goodwin PLC",
+        "GOODWIN SUBMERSIBLE PUMPS AUSTRALIA PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-55046",
+      "merger_name": "USCO \u2013 ITM",
+      "acquirers": [
+        "USCO S.p.A."
+      ],
+      "targets": [
+        "Italtractor ITM S.p.A."
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      15,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 222,
+    "as_of": "2026-12-05",
+    "estimated_at": "2026-12-08",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 19,
+    "min_days": 4,
+    "max_days": 40,
+    "id_issued_estimated": "2026-11-16",
+    "id_issued_before": "2026-12-01",
+    "id_issued_after": "2026-10-26",
+    "min_days_witness": "MN-85073",
+    "max_days_witness": "WA-85067",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-11-16",
+    "confidence": "medium"
+  },
+  "og_card": "notified-to-the-accc.png"
+}
