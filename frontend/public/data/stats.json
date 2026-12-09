@@ -1,6 +1,6 @@
 {
   "total_mergers": 357,
-  "total_waivers": 602,
+  "total_waivers": 603,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 574,
+    "Approved": 575,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.093023255813954,
-    "median_days": 21.0,
-    "average_business_days": 14.518272425249169,
-    "median_business_days": 15.0
+    "average_days": 21.096185737976782,
+    "median_days": 21,
+    "average_business_days": 14.522388059701493,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 267
+      "count": 268
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-95051",
+      "merger_name": "BGM Joint Venture \u2013 Mining sublease extension for Boddington Gold Mine, WA",
+      "determination": "Approved",
+      "determination_date": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T16:47:12+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-60066",
       "merger_name": "KKR \u2013 further investment in CleanPeak",
       "determination": "Approved",
@@ -338,17 +349,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-75059",
-      "merger_name": "Macquarie Global Infrastructure Fund - SERV",
-      "determination": "Approved",
-      "determination_date": "2026-12-04T12:00:00Z",
-      "page_modified_datetime": "2026-12-04T11:40:42+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

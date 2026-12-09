@@ -3,9 +3,9 @@
     {
       "code": "6240",
       "name": "Financial Asset Investing",
-      "merger_count": 267,
+      "merger_count": 268,
       "notification_count": 68,
-      "waiver_count": 199
+      "waiver_count": 200
     },
     {
       "code": "6419",
@@ -323,6 +323,13 @@
       "waiver_count": 9
     },
     {
+      "code": "0804",
+      "name": "Gold Ore Mining",
+      "merger_count": 13,
+      "notification_count": 1,
+      "waiver_count": 12
+    },
+    {
       "code": "4610",
       "name": "Road Freight Transport",
       "merger_count": 12,
@@ -356,13 +363,6 @@
       "merger_count": 12,
       "notification_count": 2,
       "waiver_count": 10
-    },
-    {
-      "code": "0804",
-      "name": "Gold Ore Mining",
-      "merger_count": 12,
-      "notification_count": 1,
-      "waiver_count": 11
     },
     {
       "code": "6961",
@@ -505,6 +505,13 @@
       "waiver_count": 5
     },
     {
+      "code": "0803",
+      "name": "Copper Ore Mining",
+      "merger_count": 8,
+      "notification_count": 2,
+      "waiver_count": 6
+    },
+    {
       "code": "5299",
       "name": "Other Transport Support Services n.e.c.",
       "merger_count": 8,
@@ -559,13 +566,6 @@
       "merger_count": 8,
       "notification_count": 1,
       "waiver_count": 7
-    },
-    {
-      "code": "0803",
-      "name": "Copper Ore Mining",
-      "merger_count": 7,
-      "notification_count": 2,
-      "waiver_count": 5
     },
     {
       "code": "8512",
@@ -1366,6 +1366,20 @@
       "waiver_count": 2
     },
     {
+      "code": "0802",
+      "name": "Bauxite Mining",
+      "merger_count": 3,
+      "notification_count": 1,
+      "waiver_count": 2
+    },
+    {
+      "code": "2131",
+      "name": "Alumina Production",
+      "merger_count": 3,
+      "notification_count": 1,
+      "waiver_count": 2
+    },
+    {
       "code": "2132",
       "name": "Aluminium Smelting",
       "merger_count": 3,
@@ -1627,20 +1641,6 @@
     {
       "code": "0131",
       "name": "Grape Growing",
-      "merger_count": 2,
-      "notification_count": 1,
-      "waiver_count": 1
-    },
-    {
-      "code": "0802",
-      "name": "Bauxite Mining",
-      "merger_count": 2,
-      "notification_count": 1,
-      "waiver_count": 1
-    },
-    {
-      "code": "2131",
-      "name": "Alumina Production",
       "merger_count": 2,
       "notification_count": 1,
       "waiver_count": 1
@@ -2514,8 +2514,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 959,
+  "total_mergers": 960,
   "total_notifications": 357,
-  "total_waivers": 602,
+  "total_waivers": 603,
   "total_industries": 359
 }
