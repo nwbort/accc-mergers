@@ -45,15 +45,14 @@ function IndustryMergerGroups({ mergers, variant = 'full' }) {
             </div>
             <div className={compact ? `space-y-2 pl-3 border-l-2 ${style.line}` : 'grid gap-3 lg:grid-cols-2'}>
               {group.mergers.map((merger) => {
-                // The compact rows (an expanded industry on /industries): a
-                // solid outcome badge under the name, with a colour-matched
-                // rail down the left edge.
-                const railColor = getOutcomeRail({
-                  status: merger.status,
-                  determination: merger.determination,
-                });
-
                 if (compact) {
+                  // The compact rows (an expanded industry on /industries): a
+                  // solid outcome badge under the name, with a colour-matched
+                  // rail down the left edge.
+                  const railColor = getOutcomeRail({
+                    status: merger.status,
+                    determination: merger.determination,
+                  });
                   return (
                     <Link
                       key={merger.merger_id}

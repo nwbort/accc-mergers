@@ -3,7 +3,7 @@
  * button group: pills set side by side with a small gap, their inner corners
  * squared, and the selected one filled and morphing to a full pill.
  *
- * Analysis (business vs calendar days) and CurrentStatus (the rolling window)
+ * Statistics (business vs calendar days) and CurrentStatus (the rolling window)
  * each grew their own copy of this markup, and the two had already drifted on
  * labelling. Both now render this, so the control reads the same wherever it
  * appears.

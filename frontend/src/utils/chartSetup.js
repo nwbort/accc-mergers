@@ -5,7 +5,7 @@
  *     import '../utils/chartSetup';
  *
  * Chart.js registration is a global, cumulative singleton, but it used to be
- * declared per page — Analysis registered the scales and elements its charts
+ * declared per page — Statistics registered the scales and elements its charts
  * needed, Dashboard registered the arc element its doughnut needed. That works
  * only for as long as every chart lives on the page that registered for it, and
  * it fails in two ways once one doesn't:

@@ -221,9 +221,9 @@ function MergerNameCell({ merger, colorKey, mobileMeta }) {
       <div className="mt-0.5 flex flex-wrap gap-x-1.5 text-xs text-gray-500">
         <span className={mobileMeta ? "max-sm:after:ml-1.5 max-sm:after:content-['·']" : undefined}>{merger.merger_id}</span>
         {mobileMeta && (
-          <span className="max-sm:contents sm:hidden [&>*:not(:last-child)]:after:ml-1.5 [&>*:not(:last-child)]:after:content-['·']">
+          <div className="max-sm:contents sm:hidden [&>*:not(:last-child)]:after:ml-1.5 [&>*:not(:last-child)]:after:content-['·']">
             {mobileMeta}
-          </span>
+          </div>
         )}
       </div>
     </td>

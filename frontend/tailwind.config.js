@@ -1,7 +1,23 @@
 import { readFileSync } from 'node:fs';
+// The extension is needed: tailwindcss has no exports map, and Node's ESM
+// loader (which Tailwind tries before jiti) won't guess it.
+import defaultTheme from 'tailwindcss/defaultTheme.js';
+import { NAV_SCREENS } from './src/constants/navScreens.js';
 
 // Generated, never hand-edited: see src/theme/m3.js.
 const m3 = JSON.parse(readFileSync(new URL('./src/theme/m3-theme.json', import.meta.url), 'utf8'));
+
+// Tailwind's screens plus the navbar's two of its own (`nav-social:`,
+// `nav-full:`; see src/constants/navScreens.js), in width order. Not under
+// `extend`, which would append them after 2xl: min-width variants only
+// cascade correctly when the screens are sorted.
+const screens = Object.fromEntries(
+  Object.entries({
+    ...defaultTheme.screens,
+    'nav-social': NAV_SCREENS.social,
+    'nav-full': NAV_SCREENS.full,
+  }).sort(([, a], [, b]) => parseFloat(a) - parseFloat(b)),
+);
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -15,6 +31,7 @@ export default {
     "./prerender.js",
   ],
   theme: {
+    screens,
     extend: {
       colors: {
         // Material 3 colour roles, built by Google's material-color-utilities

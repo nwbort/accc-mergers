@@ -198,8 +198,12 @@ frontend/src/
 │                         #   two columns from lg: the story (callouts, commentary, the
 │                         #   description behind "Read more", the ACCC sections, the event
 │                         #   timeline) and the record (MergerComingUp, MergerAtAGlance,
-│                         #   parties, industries). On a phone the record's column is
-│                         #   `contents`, so its cards are ordered around the story. Similar
+│                         #   parties, industries). The record is two grid items, so the
+│                         #   source order is the reading order at every width, and is the
+│                         #   order a phone stacks it in: coming up and at a glance, the
+│                         #   story, then parties and industries (from lg the story spans
+│                         #   the record's two rows). No CSS `order`: it would part what a
+│                         #   keyboard or screen reader meets from what is shown. Similar
 │                         #   mergers close the page as list cards (SimilarMergerCards)
 │   ├── Industries.jsx    # /industries (not in the navbar; reachable from the command
 │                         #   palette and the `g i` shortcut)
@@ -355,7 +359,7 @@ frontend/src/
 │                         #   DurationEcdfChart.jsx; all follow the
 │                         #   canvas + sr-only data table pattern in docs/accessibility.md.
 │                         #   DurationEcdfChart draws one "share concluded by
-│                         #   day N" curve and is shared by Analysis (all-time,
+│                         #   day N" curve and is shared by Statistics (all-time,
 │                         #   with its business/calendar-day toggle) and
 │                         #   CurrentStatus (the selected 30/90-day window) —
 │                         #   one component is what keeps the two readings
@@ -365,7 +369,7 @@ frontend/src/
 │                         #   re-renders on the window toggle it doesn't depend
 │                         #   on, and its only prop is the generated monthly
 │                         #   block. It registers its own Chart.js scales rather
-│                         #   than relying on the host page (as Analysis and
+│                         #   than relying on the host page (as Statistics and
 │                         #   Dashboard do for theirs), so it renders on any page.
 │                         #   __tests__/ holds the vitest suites, incl. accessibility.test.jsx.
 ├── constants/            # Shared literal tables: navPages.js (single source of truth for
@@ -479,8 +483,12 @@ frontend/src/
 │                         #   in prerender.js instead. Also renderFooter (the real Footer, in every
 │                         #   prerendered page's chrome), renderNavbars (StaticNavbar.jsx: the
 │                         #   Navbar's markup from constants/navbar.js, one copy per highlighted
-│                         #   destination, its three layouts chosen by breakpoint, so the bar is
-│                         #   pixel-identical before and after mount — change the two together)
+│                         #   destination, its three layouts chosen by breakpoint. The live
+│                         #   Navbar takes its layout from the same widths
+│                         #   (constants/navScreens.js, which tailwind.config.js makes the
+│                         #   `nav-social`/`nav-full` screens), stepping down only if a layout
+│                         #   doesn't fit, so the bar is the same before and after mount —
+│                         #   change the two together)
 │                         #   and renderHome (components/DashboardTop from stats.json, the top of
 │                         #   the dashboard). The homepage can't be dist/index.html, which Pages also
 │                         #   serves for every URL without a file of its own, so prerender.js writes

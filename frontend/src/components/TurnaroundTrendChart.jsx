@@ -14,8 +14,8 @@ import { formatMedian } from '../utils/formatMedian';
  * still on the ACCC's books at each month end (right axis, shaded). Pairing
  * them is the point — it shows whether turnaround moves with the queue.
  *
- * Memoised because the Analysis page re-renders on toggles this chart doesn't
- * depend on (the window selector, the business/calendar-day switch). Its only
+ * Memoised because the page it sits on (/current-status) re-renders on a
+ * toggle this chart doesn't depend on (the window selector). Its only
  * prop is the generated `monthly` block, so a re-render would rebuild identical
  * datasets and force Chart.js through a full update for nothing.
  */

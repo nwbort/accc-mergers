@@ -693,7 +693,7 @@ ACCC website
                                      └─ React SPA reads /data/*.json at runtime
                                           ├─ useFetchData hook + in-memory cache
                                           ├─ TrackingContext for merger notifications
-                                          └─ Pages: Dashboard, Mergers, Industries, Analysis, etc.
+                                          └─ Pages: Dashboard, Mergers, Industries, Statistics, etc.
 ```
 
 ## Key Design Decisions Worth Knowing

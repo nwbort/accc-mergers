@@ -84,13 +84,15 @@ describe('renderStaticRoute', () => {
   });
 
   // The navbar as the real Navbar draws it, so nothing changes on mount:
-  // every link from lg up, the condensed layout at md, the bottom bar below,
-  // and the page highlighted only on its own copy.
+  // every link from nav-full up, the condensed layout from md, the bottom bar
+  // below (constants/navScreens.js), and the page highlighted only on its own
+  // copy.
   it('renders the navbar for every layout, highlighting only the current page', () => {
     const navbars = renderNavbars();
     const plain = navbars[''];
-    expect(plain).toContain('hidden lg:flex');
-    expect(plain).toContain('hidden md:flex lg:hidden');
+    expect(plain).toContain('hidden nav-full:flex');
+    expect(plain).toContain('hidden md:flex nav-full:hidden');
+    expect(plain).toContain('hidden nav-social:inline-flex md:hidden nav-full:inline-flex');
     expect(plain).toContain('aria-label="Mobile navigation"');
     expect(plain).toContain(`href="${NAVBAR_SOCIAL_PROFILE.href}"`);
     expect(plain).toContain('aria-label="Search"');
@@ -100,7 +102,7 @@ describe('renderStaticRoute', () => {
     // Dashboard: its pill in the full and condensed layouts, its bottom-bar slot.
     expect(navbars['/'].match(/aria-current="page"/g)).toHaveLength(3);
     expect(navbars['/'].match(/<a [^>]*aria-current="page"[^>]*>/)[0]).toContain('href="/"');
-    // Analysis has no bottom-bar slot: only its full-layout pill.
+    // Statistics has no bottom-bar slot: only its full-layout pill.
     expect(navbars['/stats'].match(/aria-current="page"/g)).toHaveLength(1);
   });
 

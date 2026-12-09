@@ -40,7 +40,7 @@ function mockAnalysis(payload) {
   });
 }
 
-function renderAnalysis() {
+function renderStatistics() {
   return render(
     <HelmetProvider>
       <MemoryRouter>
@@ -50,7 +50,7 @@ function renderAnalysis() {
   );
 }
 
-describe('Analysis phase 1 duration ECDF', () => {
+describe('Statistics phase 1 duration ECDF', () => {
   beforeEach(() => {
     dataCache.clear();
     vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -67,7 +67,7 @@ describe('Analysis phase 1 duration ECDF', () => {
       return Promise.reject(new Error(`Unexpected fetch: ${url}`));
     });
 
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText('Phase 1 duration: share of reviews concluded')).toBeInTheDocument();
@@ -103,7 +103,7 @@ describe('Analysis phase 1 duration ECDF', () => {
       return Promise.reject(new Error(`Unexpected fetch: ${url}`));
     });
 
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText('Monthly notification volume')).toBeInTheDocument();
@@ -113,7 +113,7 @@ describe('Analysis phase 1 duration ECDF', () => {
   });
 });
 
-describe('Analysis waiver duration ECDF', () => {
+describe('Statistics waiver duration ECDF', () => {
   beforeEach(() => {
     dataCache.clear();
     vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -139,7 +139,7 @@ describe('Analysis waiver duration ECDF', () => {
       return Promise.reject(new Error(`Unexpected fetch: ${url}`));
     });
 
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText('Waiver duration: share of applications concluded')).toBeInTheDocument();
@@ -159,7 +159,7 @@ describe('Analysis waiver duration ECDF', () => {
       return Promise.reject(new Error(`Unexpected fetch: ${url}`));
     });
 
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText('Monthly notification volume')).toBeInTheDocument();
@@ -169,7 +169,7 @@ describe('Analysis waiver duration ECDF', () => {
   });
 });
 
-describe('Analysis open caseload', () => {
+describe('Statistics open caseload', () => {
   const caseloadFixture = {
     ...analysisFixture,
     open_caseload: {
@@ -191,7 +191,7 @@ describe('Analysis open caseload', () => {
 
   it('shows the latest open caseload and its movement', async () => {
     mockAnalysis(caseloadFixture);
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText(/Open caseload . notifications/)).toBeInTheDocument();
@@ -218,7 +218,7 @@ describe('Analysis open caseload', () => {
         as_at: '2026-08-19',
       },
     });
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText(/Open caseload . notifications/)).toBeInTheDocument();
@@ -232,7 +232,7 @@ describe('Analysis open caseload', () => {
 
   it('falls back to the start of the series when less than six months exist', async () => {
     mockAnalysis(caseloadFixture);
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText(/Open caseload . notifications/)).toBeInTheDocument();
@@ -251,7 +251,7 @@ describe('Analysis open caseload', () => {
         waivers_pending_estimate: [0, 12, 40],
       },
     });
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'Open caseload' })).toBeInTheDocument();
@@ -283,7 +283,7 @@ describe('Analysis open caseload', () => {
   it('renders the rest of the page when the payload predates the caseload series', async () => {
     // A deployed analysis.json generated before open_caseload existed.
     mockAnalysis(analysisFixture);
-    renderAnalysis();
+    renderStatistics();
 
     await waitFor(() => {
       expect(screen.getByText('Monthly notification volume')).toBeInTheDocument();
@@ -293,7 +293,7 @@ describe('Analysis open caseload', () => {
   });
 });
 
-describe('Analysis monthly volume', () => {
+describe('Statistics monthly volume', () => {
   beforeEach(() => {
     dataCache.clear();
     vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -318,7 +318,7 @@ describe('Analysis monthly volume', () => {
         waivers_pending_estimate: [12, 25],
       },
     });
-    renderAnalysis();
+    renderStatistics();
 
     const table = await waitFor(volumeTable);
     expect(within(table).getByRole('columnheader', { name: 'Waivers under assessment (estimated)' })).toBeInTheDocument();
@@ -327,14 +327,14 @@ describe('Analysis monthly volume', () => {
 
   it('shows no estimate when the payload predates it', async () => {
     mockAnalysis(analysisFixture);
-    renderAnalysis();
+    renderStatistics();
 
     const table = await waitFor(volumeTable);
     expect(within(table).queryByRole('columnheader', { name: /under assessment/ })).not.toBeInTheDocument();
   });
 });
 
-describe('Analysis decision-maker chart', () => {
+describe('Statistics decision-maker chart', () => {
   beforeEach(() => {
     dataCache.clear();
     vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -358,7 +358,7 @@ describe('Analysis decision-maker chart', () => {
       ],
     };
     vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok(fixture)));
-    renderAnalysis();
+    renderStatistics();
     const notifications = (await screen.findByText(/Who decides mergers: determinations/)).closest('table');
     expect(within(notifications).getByText('Commissioner Williams')).toBeTruthy();
     expect(within(notifications).getByText('A division of the Commission (s19 direction)')).toBeTruthy();

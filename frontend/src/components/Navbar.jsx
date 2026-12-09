@@ -7,6 +7,7 @@ import NotificationPanel from './NotificationPanel';
 import BellIcon from './BellIcon';
 import { NAVBAR_SOCIAL_PROFILE } from '../constants/socialProfiles';
 import NavLabel from './NavLabel';
+import { NAV_SCREENS } from '../constants/navScreens';
 import {
   navLinks,
   mainNavLinks,
@@ -25,6 +26,14 @@ import {
 } from '../constants/navbar';
 
 const SCROLL_HIDE_THRESHOLD_PX = 50;
+
+// Whether the viewport is at least `width` wide, read as a `min-width` media
+// query reads it, so as the Tailwind screens the prerendered bar switches on.
+// Without matchMedia (jsdom) every width counts, leaving the choice to the
+// measurement.
+function atLeast(width) {
+  return typeof window.matchMedia !== 'function' || window.matchMedia(`(min-width: ${width})`).matches;
+}
 
 // One desktop nav link. Full mode renders the whole of navLinks with it and
 // condensed mode the first two, which is why it is a component rather than
@@ -56,7 +65,7 @@ function Navbar({ onOpenSearch }) {
   const [notificationPanelOpen, setNotificationPanelOpen] = useState(false);
   const [showShortcutHints, setShowShortcutHints] = useState(false);
   const [navMode, setNavMode] = useState('full'); // 'full' | 'condensed' | 'mobile' | 'tiny'
-  // Whether the hamburger layout has room for the social icon as well.
+  // Whether the phone layout shows the social icon as well.
   const [mobileSocialFits, setMobileSocialFits] = useState(true);
   const containerRef = useRef(null);
   const probeFullRef = useRef(null);
@@ -74,23 +83,35 @@ function Navbar({ onOpenSearch }) {
     const probeMobile = probeMobileRef.current;
     const probeMobileSocial = probeMobileSocialRef.current;
     if (!container || !probeFull || !probeCondensed || !probeMobile || !probeMobileSocial) return;
+    // The layout is the one the viewport's width asks for (constants/
+    // navScreens.js, the screens the prerendered bar switches on, so the bar
+    // doesn't change when React replaces it), stepped down while it doesn't
+    // fit: the probes measure each layout's row, which a larger default font
+    // size can push past what the width allows for.
     const check = () => {
       const available = container.clientWidth;
-      setMobileSocialFits(probeMobileSocial.offsetWidth <= available);
-      if (probeFull.offsetWidth <= available) {
-        setNavMode('full');
-      } else if (probeCondensed.offsetWidth <= available) {
-        setNavMode('condensed');
-      } else if (probeMobile.offsetWidth <= available) {
-        setNavMode('mobile');
-      } else {
-        setNavMode('tiny');
-      }
+      let mode = 'mobile';
+      if (atLeast(NAV_SCREENS.full)) mode = 'full';
+      else if (atLeast(NAV_SCREENS.condensed)) mode = 'condensed';
+      if (mode === 'full' && probeFull.offsetWidth > available) mode = 'condensed';
+      if (mode === 'condensed' && probeCondensed.offsetWidth > available) mode = 'mobile';
+      if (mode === 'mobile' && probeMobile.offsetWidth > available) mode = 'tiny';
+      setNavMode(mode);
+      setMobileSocialFits(atLeast(NAV_SCREENS.social) && probeMobileSocial.offsetWidth <= available);
     };
     check();
     const ro = new ResizeObserver(check);
     ro.observe(container);
-    return () => ro.disconnect();
+    // The probes widen when Inter replaces the fallback font, which doesn't
+    // resize the container, so measure again once it has.
+    let live = true;
+    document.fonts?.ready?.then(() => {
+      if (live) check();
+    });
+    return () => {
+      live = false;
+      ro.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -375,7 +396,7 @@ function Navbar({ onOpenSearch }) {
           {/* Right: social icon, search, bell. The social icon
               (constants/socialProfiles.js) is left out of the condensed
               layout, where the row is tightest, and out of the phone layout
-              when it doesn't fit. */}
+              on the narrowest phones (NAV_SCREENS.social). */}
           <div className="flex items-center gap-0.5 flex-shrink-0">
             {showSocial && (
               <a
@@ -486,15 +507,14 @@ function Navbar({ onOpenSearch }) {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
-              aria-label={mobileMenuOpen ? 'Close main menu' : 'Open main menu'}
               className={BOTTOM_ITEM}
             >
               <span className={bottomIndicatorClass(mobileMenuOpen || isBottomMoreActive)}>
                 <FaEllipsis className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
-              <span className={bottomLabelClass(mobileMenuOpen || isBottomMoreActive)} aria-hidden="true">
-                More
-              </span>
+              {/* Its name is the word on it, so a voice-control user can say
+                  what they see; aria-expanded says whether the sheet is open. */}
+              <span className={bottomLabelClass(mobileMenuOpen || isBottomMoreActive)}>More</span>
             </button>
           </li>
         </ul>

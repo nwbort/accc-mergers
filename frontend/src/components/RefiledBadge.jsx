@@ -5,8 +5,9 @@ const ARIA_LABEL = 'Subsequently refiled as a separate matter';
 
 // Flags a matter (waiver or notification) that was later re-filed as a
 // separate matter — e.g. a declined waiver re-notified, or a ceased
-// assessment re-filed under a new merger ID. Mirrors WaiverBadge/AppealBadge;
-// colour matches the amber "related merger" link on the detail page.
+// assessment re-filed under a new merger ID. Mirrors WaiverBadge/AppealBadge,
+// in cyan, a family no other badge wears: the waiver badge it so often sits
+// beside is amber, and the two must not read as one chip.
 //
 // `solid` matches StatusBadge's loud form for sitting directly beside a solid
 // StatusBadge — the merger list pairs them as "APPROVED · WAIVER · REFILED".
@@ -20,7 +21,7 @@ function RefiledBadge({ className = '', solid = false, glyph = false }) {
   if (glyph) {
     return (
       <span
-        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-amber-700 text-white border-amber-700 ${className}`}
+        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-cyan-700 text-white border-cyan-700 ${className}`}
         role="img"
         aria-label={ARIA_LABEL}
         title="Refiled"
@@ -34,8 +35,8 @@ function RefiledBadge({ className = '', solid = false, glyph = false }) {
     <span
       className={`inline-flex items-center border ${
         solid
-          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-amber-700 text-white border-amber-700`
-          : `${TINT_BADGE_SHAPE_CLASSES} bg-amber-100 text-amber-800 border-transparent`
+          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-cyan-700 text-white border-cyan-700`
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-cyan-100 text-cyan-800 border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}
