@@ -20,11 +20,11 @@ import { resolveStatusDisplay } from '../utils/statusDisplay';
 
 const EMERALD = {
   glyph: 'bg-emerald-700 text-white',
-  tint: 'bg-[color-mix(in_srgb,#047857_18%,white)]',
+  tint: 'bg-[#d2e7e1]',  // #047857 at 18% over white
 };
 const RED = {
   glyph: 'bg-red-700 text-white',
-  tint: 'bg-[color-mix(in_srgb,#b91c1c_18%,white)]',
+  tint: 'bg-[#f2d6d6]',  // #b91c1c at 18% over white
 };
 
 export const OUTCOME_CARD_STYLES = {
@@ -34,19 +34,19 @@ export const OUTCOME_CARD_STYLES = {
   [MERGER_STATUS.DECLINED]: RED,
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
     glyph: 'bg-amber-400 text-amber-950',
-    tint: 'bg-[color-mix(in_srgb,#fbbf24_35%,white)]',
+    tint: 'bg-[#fee9b2]',  // #fbbf24 at 35% over white
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
     glyph: 'bg-primary text-white',
-    tint: 'bg-[color-mix(in_srgb,#335145_18%,white)]',
+    tint: 'bg-[#dae0de]',  // #335145 at 18% over white
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
     glyph: 'bg-orange-700 text-white',
-    tint: 'bg-[color-mix(in_srgb,#c2410c_18%,white)]',
+    tint: 'bg-[#f4ddd3]',  // #c2410c at 18% over white
   },
   [MERGER_STATUS.ASSESSMENT_CEASED]: {
     glyph: 'bg-purple-700 text-white',
-    tint: 'bg-[color-mix(in_srgb,#7e22ce_18%,white)]',
+    tint: 'bg-[#e8d7f6]',  // #7e22ce at 18% over white
   },
 };
 

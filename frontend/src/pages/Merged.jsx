@@ -535,8 +535,8 @@ export default function Merged() {
               index === current
                 ? 'h-1.5 bg-m3-primary'
                 : index < current
-                  ? 'h-1 bg-[color-mix(in_srgb,#335145_55%,transparent)]'
-                  : 'h-1 bg-[color-mix(in_srgb,#2b3530_18%,transparent)]'
+                  ? 'h-1 bg-[#335145]/[0.55]'
+                  : 'h-1 bg-[#2b3530]/[0.18]'
             }`}
           />
         ))}
@@ -623,7 +623,7 @@ export default function Merged() {
           onClick={() => go(current - 1)}
           disabled={current === 0}
           aria-label="Previous card"
-          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
+          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[#2b3530]/[0.09] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
           <FaArrowUp aria-hidden="true" />
         </button>
@@ -643,7 +643,7 @@ export default function Merged() {
           onClick={() => go(current + 1)}
           disabled={current === cards.length - 1}
           aria-label="Next card"
-          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
+          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[#2b3530]/[0.09] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
           <FaArrowDown aria-hidden="true" />
         </button>

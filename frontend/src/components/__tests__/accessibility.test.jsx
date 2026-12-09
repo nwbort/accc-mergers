@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import AppealBadge from '../AppealBadge';
 import NewBadge from '../NewBadge';
 import RefiledBadge from '../RefiledBadge';
@@ -68,5 +69,67 @@ describe('accessibility invariants', () => {
       </MemoryRouter>
     );
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
+  });
+
+  describe('phone bottom bar "More" sheet', () => {
+    // No width query matches, so the navbar takes its phone layout.
+    beforeAll(() => {
+      vi.stubGlobal('matchMedia', (query) => ({
+        matches: false,
+        media: query,
+        addEventListener() {},
+        removeEventListener() {},
+      }));
+    });
+    afterAll(() => {
+      vi.unstubAllGlobals();
+    });
+
+    const renderPhoneNavbar = (path = '/') =>
+      render(
+        <MemoryRouter initialEntries={[path]}>
+          <TrackingProvider>
+            <Navbar onOpenSearch={() => {}} />
+          </TrackingProvider>
+          <a href="#after">After the navbar</a>
+        </MemoryRouter>
+      );
+
+    it('follows its More button in the reading order', async () => {
+      const user = userEvent.setup();
+      renderPhoneNavbar();
+      const more = screen.getByRole('button', { name: 'More' });
+      await user.click(more);
+      const sheet = document.getElementById('mobile-menu');
+      expect(sheet).not.toBeNull();
+      expect(more.compareDocumentPosition(sheet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      // Tab from the button lands on the sheet's first link.
+      await user.tab();
+      expect(sheet.contains(document.activeElement)).toBe(true);
+    });
+
+    it('closes when one of its links is pressed, even the current page', async () => {
+      const user = userEvent.setup();
+      renderPhoneNavbar('/stats');
+      const more = screen.getByRole('button', { name: 'More' });
+      await user.click(more);
+      const sheet = document.getElementById('mobile-menu');
+      const current = [...sheet.querySelectorAll('a')].find((a) => a.getAttribute('aria-current') === 'page');
+      expect(current).toBeDefined();
+      await user.click(current);
+      expect(document.getElementById('mobile-menu')).toBeNull();
+      expect(more).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('closes when focus tabs out of it', async () => {
+      const user = userEvent.setup();
+      renderPhoneNavbar();
+      await user.click(screen.getByRole('button', { name: 'More' }));
+      const links = document.getElementById('mobile-menu').querySelectorAll('a');
+      links[links.length - 1].focus();
+      await user.tab();
+      expect(document.activeElement).toHaveTextContent('After the navbar');
+      expect(document.getElementById('mobile-menu')).toBeNull();
+    });
   });
 });

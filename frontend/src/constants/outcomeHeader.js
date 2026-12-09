@@ -112,7 +112,7 @@ export const OUTCOME_HEADER_STYLES = {
   // statuses: the matter is still running and the header should say so in the
   // same voice.
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
-    bg: 'bg-[color-mix(in_srgb,#fbbf24_35%,white)]',
+    bg: 'bg-[#fee9b2]',  // #fbbf24 at 35% over white
     heading: 'text-amber-800',
     accent: '#b45309', // amber-700
     ...ON_LIGHT,
@@ -127,7 +127,7 @@ export const OUTCOME_HEADER_STYLES = {
     ...ON_LIGHT,
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
-    bg: 'bg-[color-mix(in_srgb,#c2410c_18%,white)]',
+    bg: 'bg-[#f4ddd3]',  // #c2410c at 18% over white
     heading: 'text-orange-800',
     accent: '#c2410c', // orange-700
     ...ON_LIGHT,
