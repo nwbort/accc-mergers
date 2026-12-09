@@ -29,9 +29,10 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
 
   // The one line under the name: id, the register's stage, when it was
   // filed, when it was (or is due to be) decided, and how far through its
-  // clock a live matter is.
+  // clock a live matter is. A waiver's stage is only ever "Waiver
+  // application", which the Waiver badge above already says.
   const meta = [<span key="id">{merger.merger_id}</span>];
-  if (merger.stage) meta.push(<span key="stage">{merger.stage}</span>);
+  if (merger.stage && !merger.is_waiver) meta.push(<span key="stage">{merger.stage}</span>);
   if (merger.materially_incomplete) {
     meta.push(<MateriallyIncompletePending key="pending" />);
   } else if (merger.effective_notification_datetime) {
