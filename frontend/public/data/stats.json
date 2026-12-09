@@ -1,6 +1,6 @@
 {
   "total_mergers": 357,
-  "total_waivers": 606,
+  "total_waivers": 607,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 578,
+    "Approved": 579,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.102310231023104,
-    "median_days": 21.0,
-    "average_business_days": 14.531353135313532,
-    "median_business_days": 15.0
+    "average_days": 21.102141680395388,
+    "median_days": 21,
+    "average_business_days": 14.532125205930807,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-85071",
+      "merger_name": "GMHBA \u2013 Reserve Bank Health Society",
+      "determination": "Approved",
+      "determination_date": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T16:59:44+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-15060",
       "merger_name": "Extra Space Asia \u2013 Wilson Storage business",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-08T12:00:00Z",
       "page_modified_datetime": "2026-12-08T16:57:25+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-70055",
-      "merger_name": "Coles \u2013 expansion of supermarket located in Melbourne Central, Vic",
-      "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T18:34:46+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
