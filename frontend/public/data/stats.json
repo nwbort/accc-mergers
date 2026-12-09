@@ -1,6 +1,6 @@
 {
   "total_mergers": 357,
-  "total_waivers": 601,
+  "total_waivers": 602,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 573,
+    "Approved": 574,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.08485856905158,
-    "median_days": 21,
-    "average_business_days": 14.512479201331114,
-    "median_business_days": 15
+    "average_days": 21.093023255813954,
+    "median_days": 21.0,
+    "average_business_days": 14.518272425249169,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 266
+      "count": 267
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-60066",
+      "merger_name": "KKR \u2013 further investment in CleanPeak",
+      "determination": "Approved",
+      "determination_date": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-09T16:44:49+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-10053",
       "merger_name": "EQT Fund Management \u2013 Kelso Pharma",
       "determination": "Approved",
@@ -339,16 +350,6 @@
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
       "has_conditions": false
-    },
-    {
-      "merger_id": "MN-55024",
-      "merger_name": "PSP Investments - AAA Egg Company",
-      "determination": "Referred to phase 2",
-      "determination_date": "2026-12-04T12:00:00Z",
-      "page_modified_datetime": "2026-12-04T09:21:08+11:00",
-      "determination_type": "phase_transition",
-      "is_waiver": false,
-      "stage": "Phase 2 - detailed assessment"
     }
   ]
 }

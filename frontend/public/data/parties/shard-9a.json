@@ -759,6 +759,11 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "THE TRUST COMPANY LIMITED atf the Phoenix Managed Investment Trust 3",
+          "identifier": "59 004 027 749",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "The Trust Company Limited atf ANZLAFF Sub 2",
           "identifier": "59 004 027 749",
           "identifier_type": "ABN"
@@ -768,6 +773,18 @@
         "acquirer": [],
         "target": [],
         "other": [
+          {
+            "merger_id": "WA-60066",
+            "merger_name": "KKR \u2013 further investment in CleanPeak",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-13T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
           {
             "merger_id": "MN-85053",
             "merger_name": "Funds managed by New Forests \u2013 Forestry plantations of AKD",
@@ -794,10 +811,10 @@
           }
         ]
       },
-      "merger_count": 2,
+      "merger_count": 3,
       "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 1,
+      "waiver_count": 2,
       "active_count": 0,
       "phase_duration": {
         "average_days": 29.0,
@@ -807,11 +824,11 @@
         "completed_count": 1
       },
       "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
+        "average_days": 23.0,
+        "median_days": 23.0,
+        "average_business_days": 16.0,
+        "median_business_days": 16.0,
+        "completed_count": 2
       }
     },
     "the-trustee-for-franck-page-3-trust": {

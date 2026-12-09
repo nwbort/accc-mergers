@@ -465,6 +465,11 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "THE TRUST COMPANY (AUSTRALIA) LIMITED - atf the Phoenix Managed Investment Trust 1 and 2",
+          "identifier": "21 000 000 993",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "The Trust Company (Australia) Limited (as trustee for Volt Managed Investment Trust 2)",
           "identifier": "21 000 000 993",
           "identifier_type": "ABN"
@@ -500,6 +505,18 @@
         ],
         "other": [
           {
+            "merger_id": "WA-60066",
+            "merger_name": "KKR \u2013 further investment in CleanPeak",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-13T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
+          {
             "merger_id": "MN-90007",
             "merger_name": "Volt Managed Investment Trusts \u2013 HMC Energy Transition Platform",
             "is_waiver": false,
@@ -513,10 +530,10 @@
           }
         ]
       },
-      "merger_count": 3,
+      "merger_count": 4,
       "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 2,
+      "waiver_count": 3,
       "active_count": 0,
       "phase_duration": {
         "average_days": 22.0,
@@ -526,11 +543,11 @@
         "completed_count": 1
       },
       "waiver_duration": {
-        "average_days": 18.0,
-        "median_days": 18.0,
-        "average_business_days": 12.0,
-        "median_business_days": 12.0,
-        "completed_count": 2
+        "average_days": 20.666666666666668,
+        "median_days": 26,
+        "average_business_days": 14.0,
+        "median_business_days": 16,
+        "completed_count": 3
       }
     },
     "the-trustee-for-strategic-accountants-and-business-advisors-unit-trust": {

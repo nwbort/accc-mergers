@@ -189,6 +189,11 @@
           "identifier_type": null
         },
         {
+          "name": "KKR & Co. Inc.",
+          "identifier": "SEC CIK  0001404912",
+          "identifier_type": null
+        },
+        {
           "name": "KKR Forge Aggregator L.P.",
           "identifier": "10628476  Delaware",
           "identifier_type": null
@@ -249,6 +254,18 @@
         "target": [],
         "other": [
           {
+            "merger_id": "WA-60066",
+            "merger_name": "KKR \u2013 further investment in CleanPeak",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-13T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
+          {
             "merger_id": "WA-30037",
             "merger_name": "KKR - Integer",
             "is_waiver": true,
@@ -298,18 +315,18 @@
           }
         ]
       },
-      "merger_count": 6,
+      "merger_count": 7,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 6,
+      "waiver_count": 7,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 23.833333333333332,
-        "median_days": 22.5,
-        "average_business_days": 16.166666666666668,
-        "median_business_days": 16.0,
-        "completed_count": 6
+        "average_days": 24.142857142857142,
+        "median_days": 25,
+        "average_business_days": 16.428571428571427,
+        "median_business_days": 18,
+        "completed_count": 7
       }
     },
     "majestic-acqco-llc": {
