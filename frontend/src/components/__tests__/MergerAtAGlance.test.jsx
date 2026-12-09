@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import MergerAtAGlance from '../MergerAtAGlance';
 import MergerComingUp from '../MergerComingUp';
@@ -75,5 +75,70 @@ describe('MergerComingUp', () => {
     const items = screen.getAllByRole('listitem');
     expect(items[0]).toHaveTextContent('Consultation responses due');
     expect(items[1]).toHaveTextContent('Determination due');
+  });
+
+  describe('a hearing over several days', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    // Fake the clock. 01:00Z is midday in Sydney (AEDT) on that day.
+    const at = (iso) => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(iso));
+    };
+    const hearing = (start, end) => ({
+      status: 'Assessment completed',
+      accc_determination: 'Not approved',
+      under_appeal: true,
+      appeal: { hearing_date: start, hearing_end_date: end, tribunal_number: 'ACT 1 of 2026' },
+    });
+
+    it('reads as under way on today\'s tile once it has begun, not as "Today" on its first day', () => {
+      at('2026-11-12T01:00:00Z');
+      render(<MergerComingUp merger={hearing('2026-11-10T12:00:00Z', '2026-11-14T12:00:00Z')} />);
+      const item = screen.getByRole('listitem');
+      expect(item).toHaveTextContent('Ongoing until 14 Nov');
+      expect(item).not.toHaveTextContent(/\bToday\b/);
+      // The tile is today's date; the start date is still said aloud.
+      expect(item).toHaveTextContent(/^12Nov/);
+      expect(item).toHaveTextContent('Began 10 November 2026');
+    });
+
+    it('says when it ends on its last day', () => {
+      at('2026-11-14T01:00:00Z');
+      render(<MergerComingUp merger={hearing('2026-11-10T12:00:00Z', '2026-11-14T12:00:00Z')} />);
+      expect(screen.getByRole('listitem')).toHaveTextContent('Ongoing, ends today');
+    });
+
+    it('gives its last day before it starts', () => {
+      at('2026-11-12T01:00:00Z');
+      render(<MergerComingUp merger={hearing('2026-11-17T12:00:00Z', '2026-11-19T12:00:00Z')} />);
+      const item = screen.getByRole('listitem');
+      expect(item).toHaveTextContent('In 5 days, until 19 Nov');
+      expect(item).toHaveTextContent(/^17Nov/);
+    });
+  });
+
+  it('lists two hearings on the same day as two rows', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const listing = { hearing: true, date: '2099-05-04T12:00:00Z' };
+    render(
+      <MergerComingUp
+        merger={{
+          status: 'Assessment completed',
+          accc_determination: 'Not approved',
+          under_judicial_review: true,
+          judicial_reviews: [
+            { case_number: 'NSD1/2099', status: 'Current', listings: [listing] },
+            { case_number: 'NSD2/2099', status: 'Current', listings: [listing] },
+          ],
+        }}
+      />,
+    );
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    // No duplicate-key warning from React.
+    expect(errors.mock.calls.flat().join(' ')).not.toMatch(/same key/);
+    errors.mockRestore();
   });
 });
