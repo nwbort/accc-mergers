@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { FaArrowDown, FaArrowLeft, FaArrowUp, FaRedo } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
+import { format } from 'date-fns';
+import { parseDateOnly } from '../utils/dates';
 import ConfettiBurst from '../components/ConfettiBurst';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -288,9 +290,13 @@ function NudgeArrow({ coarse }) {
   );
 }
 
-function StartHint({ coarse }) {
+function StartHint({ coarse, asAt }) {
+  // While the year is still running, say where the figures stop, so a reader
+  // in late December doesn't take a frozen deck for the whole year.
+  const dataTo = asAt ? format(parseDateOnly(asAt), 'd MMMM') : null;
   return (
     <p className="mt-7 inline-flex flex-col items-center gap-2 text-sm font-semibold text-m3-on-surface-variant">
+      {dataTo ? <span>Data to {dataTo}</span> : null}
       {coarse ? 'Swipe up to begin' : 'Scroll, or press the down arrow'}
       <NudgeArrow coarse={coarse} />
     </p>
@@ -587,7 +593,7 @@ export default function Merged() {
               card.kind === 'opening' ? (
                 // Only while they are still on it: once the deck has moved,
                 // the reader has worked out how it goes.
-                current === 0 ? <StartHint coarse={coarse} /> : null
+                current === 0 ? <StartHint coarse={coarse} asAt={data.complete ? null : data.as_at} /> : null
               ) : card.kind === 'closing' ? (
                 <button
                   type="button"
