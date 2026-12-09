@@ -42,7 +42,7 @@ function MergerComingUp({ merger }) {
                 aria-hidden="true"
               >
                 <span className="text-lg font-bold leading-none tabular-nums">{date.getDate()}</span>
-                <span className="mt-0.5 text-[11px] font-semibold uppercase leading-none tracking-wide">
+                <span className="mt-0.5 text-xs font-semibold leading-none">
                   {MONTH.format(date)}
                 </span>
               </span>

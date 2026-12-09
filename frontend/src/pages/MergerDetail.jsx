@@ -676,7 +676,7 @@ function MergerDetail() {
           // The site's own voice, so it takes the scheme's primary container
           // (as the app's commentary does), softened halfway to white so the
           // prose's gray-600 keeps its contrast.
-          <div className="bg-[color-mix(in_srgb,#aff0d5_50%,white)] rounded-2xl mb-6 overflow-hidden divide-y divide-primary/10">
+          <div className="bg-primary-container/50 rounded-2xl mb-6 overflow-hidden divide-y divide-primary/10">
             {[...merger.comments]
               .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
               .map((comment, commentIdx) => (

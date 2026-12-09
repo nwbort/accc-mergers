@@ -110,28 +110,30 @@ SEND_FROM = os.environ.get("SEND_FROM", "Australian Merger Tracker <digest@merge
 # understand 8-digit hex with alpha, rgba(), or CSS variables.
 COLORS = {
     "new_merger":       {"border": "#5B3758", "pale": "#F3EBF2", "dark": "#3D2539"},
-    "cleared":          {"border": "#10b981", "pale": "#D1FAE5", "dark": "#059669"},
+    "cleared":          {"border": "#10b981", "pale": "#D1FAE5", "dark": "#047857"},
     "phase_2_referral": {"border": "#d97706", "pale": "#fef3c7", "dark": "#b45309"},
-    "declined":         {"border": "#f49097", "pale": "#FEE7E9", "dark": "#E8636C"},
+    "declined":         {"border": "#f49097", "pale": "#FEE7E9", "dark": "#C42A38"},
     "ceased":           {"border": "#9333ea", "pale": "#faf5ff", "dark": "#7e22ce"},
     "tribunal_appeal":  {"border": "#2563eb", "pale": "#DBEAFE", "dark": "#1D4ED8"},
-    "phase_1":          {"border": "#B8935C", "pale": "#FCECC9", "dark": "#8A6B3E"},
+    "phase_1":          {"border": "#B8935C", "pale": "#FCECC9", "dark": "#6F562F"},
     "phase_2":          {"border": "#52489c", "pale": "#E8E5F3", "dark": "#3A3372"},
 }
 
-GREEN = "#335145"          # site primary
-GREEN_PALE = "#EAF1EC"     # banner background
-GREEN_ON_PALE = "#2C4A3E"  # banner text
-FOOTER_TEXT = "#CBDDD2"    # links on the green footer
-FOOTER_MUTED = "#A9C6B6"   # small print on the green footer
-WORDMARK_DOT = "#10b981"   # the accent "." in the mergers.fyi wordmark
-FOOTER_DOT = "#6EE7B7"     # the same dot, lightened to read on the green footer
-INK = "#111827"            # headings, matter names, figures
-BODY_TEXT = "#4B5563"
-MUTED = "#6B7280"
-LINE = "#E5E7EB"           # row dividers
-TILE_BG = "#F9FAFB"        # scoreboard tiles
-PAGE_BG = "#F3F4F1"
+# The rest are the site's Material 3 roles (frontend/src/theme/m3-theme.json):
+# the green-tinted neutrals rather than Tailwind's stock greys.
+GREEN = "#335145"          # primary
+GREEN_PALE = "#CEE9DB"     # banner background: secondary-container
+GREEN_ON_PALE = "#3F574D"  # banner text: on-secondary-container
+FOOTER_TEXT = "#CEE9DB"    # links on the green footer: secondary-container
+FOOTER_MUTED = "#CED3CF"   # small print on the green footer: gray-300 (5.8:1)
+WORDMARK_DOT = "#335145"   # the "." in the mergers.fyi wordmark: primary, no accent
+FOOTER_DOT = "#AFF0D5"     # the same dot on the green footer: primary-container
+INK = "#181D1A"            # headings, matter names, figures: gray-900
+BODY_TEXT = "#4C514E"      # gray-600
+MUTED = "#646966"          # gray-500
+LINE = "#E2EAE4"           # row dividers: surface-container-high
+TILE_BG = "#EFF5F0"        # scoreboard tiles: surface-container-low (STAT_TILE)
+PAGE_BG = "#EFF5F0"        # surface-container-low, the site's page
 DUE_SOON = "#92400E"       # text on the amber pill for imminent deadlines
 DUE_SOON_BG = "#FEF3C7"
 
@@ -536,6 +538,15 @@ def merger_name(merger: dict) -> str:
     return esc(merger.get("merger_name", merger["merger_id"]))
 
 
+def _sentence(label: str) -> str:
+    """A shouted label ("WITH CONDITIONS") in sentence case, as the site sets it.
+
+    Callers keep the upper-case keys (``chip_label`` is compared elsewhere);
+    only the rendered text changes.
+    """
+    return label[:1] + label[1:].lower() if label.isupper() else label
+
+
 def chip(label: str, pale: str, dark: str) -> str:
     """An inline label, for use mid-line after a matter name.
 
@@ -545,7 +556,7 @@ def chip(label: str, pale: str, dark: str) -> str:
     """
     return (
         f'<span style="background-color:{pale};color:{dark};font-size:10px;'
-        f'font-weight:700;letter-spacing:0.6px;">&nbsp;{label}&nbsp;</span>'
+        f'font-weight:700;">&nbsp;{_sentence(label)}&nbsp;</span>'
     )
 
 
@@ -557,8 +568,8 @@ def pill(label: str, pale: str, dark: str, size: int = 10, href: str | None = No
     """A padded label cell. A <td> is the only element Outlook pads."""
     return (
         f'<td bgcolor="{pale}" style="background-color:{pale};padding:3px 8px;'
-        f'font-size:{size}px;font-weight:700;letter-spacing:0.6px;color:{dark};'
-        f'white-space:nowrap;">{mso_text(href, label, dark)}</td>'
+        f'font-size:{size}px;font-weight:700;color:{dark};'
+        f'white-space:nowrap;">{mso_text(href, _sentence(label), dark)}</td>'
     )
 
 
@@ -717,8 +728,8 @@ def _tiles(cells: list[tuple]) -> str:
 
 def _eyebrow(text: str) -> str:
     return (
-        f'<div style="font-size:11px;font-weight:700;letter-spacing:1.4px;'
-        f'color:{MUTED};padding-bottom:8px;">{text.upper()}</div>'
+        f'<div style="font-size:12px;font-weight:700;'
+        f'color:{MUTED};padding-bottom:8px;">{text}</div>'
     )
 
 
@@ -1089,7 +1100,7 @@ def build_tribunal_appeals(mergers: list) -> str:
 def _phase_group_row(label: str, color: dict, count: int) -> str:
     return (
         f'<tr><td colspan="2" style="padding:18px 0 8px;"><table {TABLE}><tr>'
-        f'{pill(esc(label.upper()), color["pale"], color["dark"])}'
+        f'{pill(esc(label), color["pale"], color["dark"])}'
         f'<td style="padding-left:8px;font-size:12px;color:{MUTED};">{count}</td>'
         "</tr></table></td></tr>"
     )
@@ -1124,10 +1135,10 @@ def build_pipeline(digest: dict) -> str:
     if not total:
         rows += empty_section_row("No assessments are currently on foot.")
         return section_table(rows)
-    col_head = f"padding:14px 0 0;font-size:11px;font-weight:700;letter-spacing:1px;color:{MUTED};"
+    col_head = f"padding:14px 0 0;font-size:12px;font-weight:700;color:{MUTED};"
     rows += (
-        f'<tr><td style="{col_head}">MATTER</td>'
-        f'<td align="right" style="{col_head}">DECISION DUE</td></tr>'
+        f'<tr><td style="{col_head}">Matter</td>'
+        f'<td align="right" style="{col_head}">Decision due</td></tr>'
     )
     for label, phase_key, mergers in groups:
         rows += _phase_group_row(label, COLORS[phase_key], len(mergers))
