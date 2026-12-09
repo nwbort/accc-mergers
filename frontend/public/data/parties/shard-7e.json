@@ -267,6 +267,42 @@
       },
       "waiver_duration": null
     },
+    "fpa-patent-attorneys-pty-ltd": {
+      "id": "fpa-patent-attorneys-pty-ltd",
+      "canonical_name": "Fpa Patent Attorneys Pty Ltd",
+      "members": [
+        {
+          "name": "FPA PATENT ATTORNEYS PTY LTD",
+          "identifier": "35 613 950 342",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-90040",
+            "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-08T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "reliance-worldwide-corporation-limited": {
       "id": "reliance-worldwide-corporation-limited",
       "canonical_name": "Reliance Worldwide Corporation Limited",

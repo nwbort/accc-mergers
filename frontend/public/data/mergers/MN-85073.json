@@ -124,10 +124,10 @@
     "method_version": 2
   },
   "pre_notification": {
-    "estimated_days": 20,
+    "estimated_days": 15,
     "min_days": null,
     "max_days": 36,
-    "id_issued_estimated": "2026-11-11",
+    "id_issued_estimated": "2026-11-16",
     "id_issued_before": null,
     "id_issued_after": "2026-10-26",
     "min_days_witness": null,
@@ -137,7 +137,7 @@
   },
   "pre_notification_summary": {
     "kind": "after",
-    "start_date": "2026-11-11",
+    "start_date": "2026-11-16",
     "confidence": "low"
   },
   "og_card": "notified-to-the-accc.png"
