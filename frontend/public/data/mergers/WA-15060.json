@@ -88,8 +88,9 @@
       "identifier_type": "ABN",
       "identifier": "12 601 060 244",
       "party_page": {
-        "id": "wilson-storage-pty-ltd",
-        "name": "Wilson Storage Pty Ltd"
+        "id": "wilson-storage",
+        "name": "Wilson Storage",
+        "curated": true
       }
     },
     {
@@ -98,7 +99,8 @@
       "identifier": "",
       "party_page": {
         "id": "wilson-storage",
-        "name": "Wilson Storage"
+        "name": "Wilson Storage",
+        "curated": true
       }
     }
   ],
