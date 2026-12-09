@@ -126,7 +126,7 @@ function statGrid(pairs) {
   const cards = kept
     .map(
       ([label, value]) =>
-        `<div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-card">` +
+        `<div class="bg-white rounded-2xl p-5">` +
         `<p class="${SECTION_HEADING}">${escapeHtml(label)}</p>` +
         `<p class="text-2xl font-bold text-gray-900 mt-1.5 tracking-tight tabular-nums">${escapeHtml(value)}</p>` +
         `</div>`,
@@ -309,7 +309,7 @@ export function partyBody(party, meta) {
   const remaining = allMembers.length - MEMBERS_PREVIEW_COUNT;
   const relatedEntities =
     allMembers.length > 1
-      ? `<div class="mt-4 pt-4 border-t border-gray-100">` +
+      ? `<div class="mt-4">` +
         `<h2 class="${SECTION_HEADING} mb-2">Related parties</h2>` +
         list(memberRows) +
         (remaining > 0

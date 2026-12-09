@@ -4,7 +4,7 @@ import { FaCheckCircle } from 'react-icons/fa';
 import { FEEDBACK_ENDPOINT } from '../config';
 import SEO from '../components/SEO';
 import { useTurnstile } from '../hooks/useTurnstile';
-import { CARD } from '../utils/classNames';
+import { CARD, TEXT_FIELD } from '../utils/classNames';
 
 // Matches the textarea's maxLength — a ?message= link can seed the box, but
 // never with more than someone could have typed into it themselves.
@@ -100,7 +100,7 @@ export default function Feedback() {
                   rows={5}
                   maxLength={MAX_MESSAGE_LENGTH}
                   disabled={status === 'loading'}
-                  className="w-full rounded-lg border border-outline px-4 py-3 text-sm text-gray-900 placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-none disabled:opacity-50"
+                  className={`w-full resize-none ${TEXT_FIELD}`}
                 />
               </div>
               <div>
@@ -114,7 +114,7 @@ export default function Feedback() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   disabled={status === 'loading'}
-                  className="w-full rounded-lg border border-outline px-4 py-3 text-sm text-gray-900 placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
+                  className={`w-full ${TEXT_FIELD}`}
                 />
               </div>
               <div ref={turnstileRef} />

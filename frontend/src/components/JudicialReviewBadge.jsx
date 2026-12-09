@@ -1,5 +1,5 @@
 import { FaBalanceScale } from 'react-icons/fa';
-import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
+import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 import { UNDER_JUDICIAL_REVIEW_LABEL } from '../constants/judicialReview';
 
 const ARIA_LABEL = 'Under judicial review in the Federal Court';
@@ -31,7 +31,7 @@ function JudicialReviewBadge({ className = '', solid = false, glyph = false }) {
       className={`inline-flex items-center border ${
         solid
           ? `${SOLID_BADGE_SHAPE_CLASSES} bg-indigo-700 text-white border-indigo-700`
-          : 'px-2 py-1 rounded-md text-xs font-medium leading-none bg-indigo-50 text-indigo-700 border-indigo-200/60'
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-indigo-100 text-indigo-700 border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}

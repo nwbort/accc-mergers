@@ -1,5 +1,5 @@
 import { FaRedo } from 'react-icons/fa';
-import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
+import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Subsequently refiled as a separate matter';
 
@@ -35,7 +35,7 @@ function RefiledBadge({ className = '', solid = false, glyph = false }) {
       className={`inline-flex items-center border ${
         solid
           ? `${SOLID_BADGE_SHAPE_CLASSES} bg-amber-700 text-white border-amber-700`
-          : 'px-2 py-1 rounded-md text-xs font-medium leading-none bg-amber-50 text-amber-700 border-amber-200/60'
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-amber-100 text-amber-800 border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}

@@ -1,4 +1,4 @@
-import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
+import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Merger type: Waiver application';
 
@@ -34,7 +34,7 @@ function WaiverBadge({ className = '', solid = false, glyph = false }) {
       className={`inline-flex items-center border ${
         solid
           ? `${SOLID_BADGE_SHAPE_CLASSES} bg-waiver text-amber-950 border-waiver`
-          : 'px-2 py-1 rounded-md text-xs font-medium leading-none bg-waiver-pale text-waiver-dark border-waiver-light/60'
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-amber-100 text-amber-800 border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}

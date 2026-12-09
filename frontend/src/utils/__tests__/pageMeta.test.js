@@ -612,7 +612,7 @@ describe('prerendered bodies are styled', () => {
 
   it('carries the party summary paragraph before the related parties', () => {
     const meta = partyMeta(PARTY, 'coles');
-    expect(bodies.party).toContain(`<p class="${DETAIL_SUMMARY}">${meta.summary}</p><div class="mt-4 pt-4`);
+    expect(bodies.party).toContain(`<p class="${DETAIL_SUMMARY}">${meta.summary}</p><div class="mt-4">`);
   });
 
   it('links mergers by their canonical slugged path', () => {

@@ -23,6 +23,7 @@ import { CARD, SECTION_HEADING } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { DEFAULT_SORT, SORT_FIELDS, SORT_FIELDS_BY_VALUE, normaliseSort, splitSort, sortMergers } from '../utils/mergerSort';
 import { mergersListFetch } from '../utils/pageData';
+import SwitchTrack from '../components/SwitchTrack';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
@@ -88,18 +89,7 @@ function FilterSwitch({ heading, label, checked, onToggle }) {
             : 'bg-surface-container-high text-gray-700 hover:bg-surface-container-highest'
         }`}
       >
-        {/* M3's switch: the handle grows when on, and springs across. */}
-        <span
-          className={`order-2 relative inline-flex h-7 w-12 flex-shrink-0 items-center rounded-full border-2 transition-colors ${
-            checked ? 'bg-primary border-primary' : 'bg-surface-container-highest border-outline'
-          }`}
-        >
-          <span
-            className={`inline-block rounded-full transform transition-all duration-300 ease-spring ${
-              checked ? 'h-5 w-5 translate-x-[1.375rem] bg-white' : 'h-3.5 w-3.5 translate-x-1.5 bg-outline'
-            }`}
-          />
-        </span>
+        <SwitchTrack checked={checked} className="order-2" />
         <span className="font-medium">{label}</span>
       </button>
     </div>
@@ -567,7 +557,7 @@ function Mergers() {
               <label htmlFor="sort" className="text-sm text-gray-500 hidden sm:inline">Sort by</label>
               <select
                 id="sort"
-                className="min-w-0 truncate h-9 px-3 sm:px-4 bg-white border border-outline rounded-full text-sm text-gray-700 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all appearance-none cursor-pointer"
+                className="min-w-0 truncate h-9 px-4 bg-surface-container-high hover:bg-surface-container-highest rounded-full text-sm font-medium text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors appearance-none cursor-pointer"
                 value={sortField}
                 onChange={(e) => {
                   const field = e.target.value;

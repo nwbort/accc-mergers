@@ -49,3 +49,10 @@ export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow
  * padding.
  */
 export const STAT_TILE = "rounded-xl bg-surface-container-low";
+
+/**
+ * A text input or textarea: a filled field in the tone of the search box and
+ * the merger list's filters, 12px corners, no outline until focused. Bring
+ * your own width and any `resize-none`.
+ */
+export const TEXT_FIELD = "rounded-lg bg-surface-container-high px-4 py-3 text-sm text-gray-900 placeholder-gray-500 hover:bg-surface-container-highest focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors disabled:opacity-50";

@@ -9,6 +9,7 @@ import { useTracking } from '../context/TrackingContext';
 import { CARD } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { phase2Fetch } from '../utils/pageData';
+import SwitchTrack from '../components/SwitchTrack';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
@@ -45,22 +46,12 @@ function Phase2() {
             aria-checked={autoTrackPhase2}
             onClick={toggleAutoTrackPhase2}
             title="When on, every merger that proceeds to Phase 2 is added to your tracked mergers, so its milestones show up in your notifications."
-            className="flex items-center gap-2 flex-shrink-0"
+            className="flex items-center gap-3 flex-shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <span className="text-sm font-medium text-gray-600 whitespace-nowrap">
               Auto track
             </span>
-            <span
-              className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${
-                autoTrackPhase2 ? 'bg-primary' : 'bg-gray-300'
-              }`}
-            >
-              <span
-                className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transform transition-transform ${
-                  autoTrackPhase2 ? 'translate-x-4' : 'translate-x-0.5'
-                }`}
-              />
-            </span>
+            <SwitchTrack checked={autoTrackPhase2} />
           </button>
         </header>
 

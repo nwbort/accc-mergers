@@ -68,7 +68,7 @@ describe('StatusBadge', () => {
     const { container } = render(
       <StatusBadge status="Assessment completed" determination="Approved" />
     );
-    expect(container.querySelector('[role="img"]').className).toMatch(/bg-emerald-50/);
+    expect(container.querySelector('[role="img"]').className).toMatch(/bg-emerald-100/);
   });
 
   it('fills every outcome when asked for the solid form, clearances included', () => {
