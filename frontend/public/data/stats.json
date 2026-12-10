@@ -1,10 +1,10 @@
 {
-  "total_mergers": 357,
+  "total_mergers": 358,
   "total_waivers": 608,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
-    "Under assessment": 40,
+    "Under assessment": 41,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -57,11 +57,11 @@
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 269
+      "count": 270
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 124
+      "count": 125
     },
     {
       "name": "Computer System Design and Related Services",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-20055",
+      "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-09T12:00:00Z",
+      "page_modified_datetime": "2026-12-10T15:29:00+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-90040",
       "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-01T16:31:39+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-05065",
-      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T16:32:35+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

@@ -5,5 +5,11 @@
     "freeze_events": [
       "Remedy offer - Zoetis - Neogen Genomics Business - 2 November 2026"
     ]
+  },
+  "MN-75031": {
+    "_comment": "Event date(s) missing from ACCC page (Remedy offer - VetPartners \u2013 VetLove - 26 November 2026 (26 Nov 2026)); freezing these specific events to preserve the automatically set date(s) while other events still update from the page.",
+    "freeze_events": [
+      "Remedy offer - VetPartners \u2013 VetLove - 26 November 2026"
+    ]
   }
 }

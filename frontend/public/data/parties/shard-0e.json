@@ -44,6 +44,42 @@
         "completed_count": 1
       }
     },
+    "a-p-m-ller-holding-a-s-2": {
+      "id": "a-p-m-ller-holding-a-s-2",
+      "canonical_name": "A.P. M\u00f8ller Holding A/S",
+      "members": [
+        {
+          "name": "A.P. M\u00f8ller Holding A/S",
+          "identifier": "Danish CVR Number 25679288",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-20055",
+            "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-09T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "australia-midstream-investments-pte-ltd": {
       "id": "australia-midstream-investments-pte-ltd",
       "canonical_name": "Australia Midstream Investments Pte Ltd",

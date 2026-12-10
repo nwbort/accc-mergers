@@ -1,0 +1,174 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ap-m%C3%B8ller-capital-%E2%80%93-euroports",
+  "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
+  "status": "Under assessment",
+  "merger_id": "MN-20055",
+  "effective_notification_datetime": "2026-12-09T12:00:00Z",
+  "original_notification_datetime": "2026-12-09T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-09T12:00:00Z",
+  "consultation_response_due_date": "2026-12-17T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "APMC MA Holding II B.V.",
+      "identifier_type": null,
+      "identifier": "Dutch KVK Number 98106538",
+      "party_page": {
+        "id": "apmc-ma-holding-ii-b-v",
+        "name": "APMC MA Holding II B.V."
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Thaumas NV",
+      "identifier_type": null,
+      "identifier": "Belgian Enterprise Number  0715.994.117",
+      "party_page": {
+        "id": "thaumas-nv",
+        "name": "Thaumas NV"
+      }
+    },
+    {
+      "name": "Soci\u00e9t\u00e9 f\u00e9d\u00e9rale de participations et d'investissement SA",
+      "identifier_type": null,
+      "identifier": "Belgian Enterprise Number  0253.445.063",
+      "party_page": {
+        "id": "soci-t-f-d-rale-de-participations-et-d-investissement-sa",
+        "name": "Soci\u00e9t\u00e9 f\u00e9d\u00e9rale de participations et d'investissement SA"
+      }
+    },
+    {
+      "name": "Participatie Maatschappij Vlaanderen NV",
+      "identifier_type": null,
+      "identifier": "Belgian Enterprise Number  0455.777.660",
+      "party_page": {
+        "id": "participatie-maatschappij-vlaanderen-nv",
+        "name": "Participatie Maatschappij Vlaanderen NV"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "A.P. M\u00f8ller Holding A/S",
+      "identifier_type": null,
+      "identifier": "Danish CVR Number 25679288",
+      "party_page": {
+        "id": "a-p-m-ller-holding-a-s-2",
+        "name": "A.P. M\u00f8ller Holding A/S"
+      }
+    },
+    {
+      "name": "APMH Invest 50 K/S",
+      "identifier_type": null,
+      "identifier": "Danish CVR Number  43059742",
+      "party_page": {
+        "id": "apmh-invest-50-k-s",
+        "name": "APMH Invest 50 K/S"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "5212",
+      "name": "Port and Water Transport Terminal Operations"
+    },
+    {
+      "code": "5292",
+      "name": "Freight Forwarding Services"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "6419",
+      "name": "Other Auxiliary Finance and Investment Services"
+    }
+  ],
+  "merger_description": "APMC MA Holding II B.V. (**APMC Bidco**) proposes to acquire 53.4% of the share capital in Thaumas NV, the holding company for the Euroports Group (**Euroports**) (the **Acquisition**).\n\nAPMC MA Holding II B.V. is a subsidiary of a fund managed by A.P. M\u00f8ller Capital P/S (**APMC**), a Copenhagen headquartered global infrastructure investment fund manager. APMC is ultimately controlled by A.P. M\u00f8ller Holding A/S, which also controls A.P. M\u00f8ller-M\u00e6rsk A/S (**APMM**), a publicly listed transport and logistics company. Through its subsidiary Maersk A/S and its associated entities (**Maersk**), APMM provides container liner shipping and freight forwarding services in Australia.\n\nThe Euroports Group (**Euroports**) is a Belgium headquartered global port infrastructure, and freight forwarding services provider, with port operations across Europe and Asia. In Australia, Euroports provides freight forwarding services through its Manuport Logistics business and does not supply port infrastructure services.\n\nAPMC and Euroports (the **Parties**) both supply global freight forwarding services in Australia.",
+  "events": [
+    {
+      "date": "2026-12-09T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-20024",
+      "merger_name": "KK Group Invest - PowerCon",
+      "acquirers": [
+        "KK Group Invest A/S"
+      ],
+      "targets": [
+        "PowerCon Holding ApS"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-40059",
+      "merger_name": "PAI Partners \u2013 Elemis",
+      "acquirers": [
+        "Racing Bidco Inc.",
+        "PAI Partners S.\u00e0 r.l."
+      ],
+      "targets": [
+        "L\u2019Occitane International S.A.",
+        "Elemis USA, Inc."
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-85046",
+      "merger_name": "Morgan Stanley \u2013 Amber",
+      "acquirers": [
+        "1GT Europe (Lux) S.\u00e0 r.l."
+      ],
+      "targets": [
+        "Amber Energy Holdings Limited"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 18,
+    "range_business_days": [
+      16,
+      21
+    ],
+    "basis": "global",
+    "question_bucket": null,
+    "question_count": null,
+    "sample_size": 319,
+    "as_of": "2026-12-09",
+    "estimated_at": "2026-12-10",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 40,
+    "min_days": 37,
+    "max_days": 49,
+    "id_issued_estimated": "2026-10-30",
+    "id_issued_before": "2026-11-02",
+    "id_issued_after": "2026-10-21",
+    "min_days_witness": "WA-20056",
+    "max_days_witness": "WA-20054",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-10-30",
+    "confidence": "high"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

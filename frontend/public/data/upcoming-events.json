@@ -71,6 +71,16 @@
       "effective_notification_datetime": "2026-12-08T12:00:00Z"
     },
     {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "MN-20055",
+      "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-09T12:00:00Z"
+    },
+    {
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2026-12-18T12:00:00Z",
@@ -473,6 +483,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 47,
+  "count": 48,
   "days_ahead": 60
 }
