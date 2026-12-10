@@ -1,6 +1,6 @@
 {
   "total_mergers": 358,
-  "total_waivers": 610,
+  "total_waivers": 611,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -20,7 +20,7 @@
   },
   "by_waiver_determination": {
     "Approved": 582,
-    "Not approved": 28
+    "Not approved": 29
   },
   "clearance_rate": {
     "cleared": 310,
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.104918032786884,
-    "median_days": 21.0,
-    "average_business_days": 14.537704918032787,
-    "median_business_days": 15.0
+    "average_days": 21.121112929623568,
+    "median_days": 21,
+    "average_business_days": 14.551554828150573,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 71
+      "count": 72
     },
     {
       "name": "Software Publishing",
@@ -81,7 +81,7 @@
     },
     {
       "name": "Supermarket and Grocery Stores",
-      "count": 35
+      "count": 36
     },
     {
       "name": "Cafes and Restaurants",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-35058",
+      "merger_name": "Coles \u2013 supermarket site in Castlecrag, NSW",
+      "determination": "Not approved",
+      "determination_date": "2026-12-10T12:00:00Z",
+      "page_modified_datetime": "2026-12-10T18:38:37+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-65049",
       "merger_name": "CoStar Group - Vexcel Group",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-08T12:00:00Z",
       "page_modified_datetime": "2026-12-08T18:21:05+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-90046",
-      "merger_name": "Count - Skybridge Financial Group",
-      "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T18:19:29+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

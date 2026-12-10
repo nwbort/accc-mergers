@@ -24,9 +24,9 @@
     {
       "code": "6712",
       "name": "Non-Residential Property Operators",
-      "merger_count": 71,
+      "merger_count": 72,
       "notification_count": 25,
-      "waiver_count": 46
+      "waiver_count": 47
     },
     {
       "code": "5420",
@@ -45,9 +45,9 @@
     {
       "code": "4110",
       "name": "Supermarket and Grocery Stores",
-      "merger_count": 35,
+      "merger_count": 36,
       "notification_count": 14,
-      "waiver_count": 21
+      "waiver_count": 22
     },
     {
       "code": "4511",
@@ -155,6 +155,13 @@
       "waiver_count": 9
     },
     {
+      "code": "3211",
+      "name": "Land Development and Subdivision",
+      "merger_count": 19,
+      "notification_count": 5,
+      "waiver_count": 14
+    },
+    {
       "code": "3720",
       "name": "Pharmaceutical and Toiletry Goods Wholesaling",
       "merger_count": 19,
@@ -183,18 +190,25 @@
       "waiver_count": 14
     },
     {
-      "code": "3211",
-      "name": "Land Development and Subdivision",
-      "merger_count": 18,
-      "notification_count": 5,
-      "waiver_count": 13
-    },
-    {
       "code": "8531",
       "name": "Dental Services",
       "merger_count": 18,
       "notification_count": 3,
       "waiver_count": 15
+    },
+    {
+      "code": "4122",
+      "name": "Fruit and Vegetable Retailing",
+      "merger_count": 17,
+      "notification_count": 5,
+      "waiver_count": 12
+    },
+    {
+      "code": "4279",
+      "name": "Other Store-Based Retailing n.e.c.",
+      "merger_count": 17,
+      "notification_count": 7,
+      "waiver_count": 10
     },
     {
       "code": "3921",
@@ -218,25 +232,25 @@
       "waiver_count": 9
     },
     {
-      "code": "4122",
-      "name": "Fruit and Vegetable Retailing",
-      "merger_count": 16,
-      "notification_count": 5,
-      "waiver_count": 11
-    },
-    {
-      "code": "4279",
-      "name": "Other Store-Based Retailing n.e.c.",
-      "merger_count": 16,
-      "notification_count": 7,
-      "waiver_count": 9
-    },
-    {
       "code": "2419",
       "name": "Other Professional and Scientific Equipment Manufacturing",
       "merger_count": 16,
       "notification_count": 6,
       "waiver_count": 10
+    },
+    {
+      "code": "6720",
+      "name": "Real Estate Services",
+      "merger_count": 15,
+      "notification_count": 5,
+      "waiver_count": 10
+    },
+    {
+      "code": "6711",
+      "name": "Residential Property Operators",
+      "merger_count": 15,
+      "notification_count": 7,
+      "waiver_count": 8
     },
     {
       "code": "6420",
@@ -272,20 +286,6 @@
       "merger_count": 14,
       "notification_count": 6,
       "waiver_count": 8
-    },
-    {
-      "code": "6720",
-      "name": "Real Estate Services",
-      "merger_count": 14,
-      "notification_count": 5,
-      "waiver_count": 9
-    },
-    {
-      "code": "6711",
-      "name": "Residential Property Operators",
-      "merger_count": 14,
-      "notification_count": 7,
-      "waiver_count": 7
     },
     {
       "code": "6940",
@@ -2528,8 +2528,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 968,
+  "total_mergers": 969,
   "total_notifications": 358,
-  "total_waivers": 610,
+  "total_waivers": 611,
   "total_industries": 361
 }
