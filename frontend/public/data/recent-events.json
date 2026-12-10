@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "questionnaire",
+      "title": "Phase 1 Consultation",
+      "date": "2026-12-10T12:00:00Z",
+      "merger_id": "MN-20055",
+      "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-20055/A.P. M\u00f8ller Capital \u2013 Euroports - Questionnaire_1.pdf"
+    },
+    {
       "type": "notified",
       "title": "Merger notified to ACCC",
       "date": "2026-12-09T12:00:00Z",
@@ -1001,6 +1011,6 @@
       "url_gh": "/mergers/WA-95049/KfW \u2013 KNDS N.V. (WA-95049) - Notification waiver determination - 26 November 2026.pdf"
     }
   ],
-  "count": 102,
+  "count": 103,
   "days_back": 14
 }
