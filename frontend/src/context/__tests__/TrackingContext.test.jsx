@@ -616,6 +616,46 @@ describe('TrackingContext tribunal appeal document comments', () => {
   });
 });
 
+describe('TrackingContext re-dated re-uploads', () => {
+  // MN-75031: the ACCC re-uploaded the remedy offer and the pipeline re-dated
+  // its event from 30 to 26 November, recording the old date.
+  const remedy = (date, previous) => ({
+    date,
+    title: 'Remedy offer',
+    display_title: 'Remedy offer',
+    url: 'https://www.accc.gov.au/remedy_1.pdf',
+    ...(previous ? { previous_dates: previous } : {}),
+  });
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    vi.restoreAllMocks();
+  });
+
+  it('keeps an event seen under its old date seen', async () => {
+    localStorage.setItem('merger_tracker_tracked', JSON.stringify(['MN-1']));
+    localStorage.setItem(
+      'merger_tracker_seen_events',
+      JSON.stringify(['MN-1_2026-11-30T12:00:00Z_Remedy offer'])
+    );
+    mockFetchFromMergers({
+      'MN-1': {
+        merger_id: 'MN-1',
+        merger_name: 'Vets',
+        events: [remedy('2026-11-26T12:00:00Z', ['2026-11-30T12:00:00Z'])],
+      },
+    });
+    const { result } = renderHook(() => useTracking(), { wrapper });
+    await waitFor(() => expect(result.current.trackedEvents.length).toBe(1));
+    await waitFor(() => expect(result.current.unseenEvents.length).toBe(0));
+  });
+});
+
 describe('TrackingContext industry-follow usage ping', () => {
   beforeEach(() => {
     localStorage.clear();
