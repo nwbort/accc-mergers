@@ -678,6 +678,48 @@
       },
       "waiver_duration": null
     },
+    "quadrant-private-equity-2": {
+      "id": "quadrant-private-equity-2",
+      "canonical_name": "Quadrant Private Equity",
+      "members": [
+        {
+          "name": "Quadrant Private Equity",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-65048",
+            "merger_name": "Jaybro - Powerflo",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-10T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.0,
+        "median_days": 23,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
+    },
     "spiers-holdings-australia-pty-ltd": {
       "id": "spiers-holdings-australia-pty-ltd",
       "canonical_name": "Spiers Holdings Australia Pty Ltd",

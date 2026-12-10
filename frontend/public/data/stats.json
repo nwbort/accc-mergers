@@ -1,6 +1,6 @@
 {
   "total_mergers": 358,
-  "total_waivers": 608,
+  "total_waivers": 609,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 580,
+    "Approved": 581,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.098684210526315,
-    "median_days": 21.0,
-    "average_business_days": 14.529605263157896,
-    "median_business_days": 15.0
+    "average_days": 21.101806239737275,
+    "median_days": 21,
+    "average_business_days": 14.533661740558292,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 270
+      "count": 271
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-65048",
+      "merger_name": "Jaybro - Powerflo",
+      "determination": "Approved",
+      "determination_date": "2026-12-10T12:00:00Z",
+      "page_modified_datetime": "2026-12-10T16:33:37+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-65050",
       "merger_name": "Gemini Gregory Crinum \u2013 Gregory Crinum Mine, Lilyvale, QLD",
       "determination": "Approved",
@@ -338,17 +349,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-10044",
-      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
-      "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T17:01:57+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

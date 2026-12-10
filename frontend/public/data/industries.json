@@ -3,9 +3,9 @@
     {
       "code": "6240",
       "name": "Financial Asset Investing",
-      "merger_count": 270,
+      "merger_count": 271,
       "notification_count": 69,
-      "waiver_count": 201
+      "waiver_count": 202
     },
     {
       "code": "6419",
@@ -267,6 +267,13 @@
       "waiver_count": 11
     },
     {
+      "code": "2499",
+      "name": "Other Machinery and Equipment Manufacturing n.e.c.",
+      "merger_count": 14,
+      "notification_count": 6,
+      "waiver_count": 8
+    },
+    {
       "code": "6720",
       "name": "Real Estate Services",
       "merger_count": 14,
@@ -286,13 +293,6 @@
       "merger_count": 14,
       "notification_count": 9,
       "waiver_count": 5
-    },
-    {
-      "code": "2499",
-      "name": "Other Machinery and Equipment Manufacturing n.e.c.",
-      "merger_count": 13,
-      "notification_count": 6,
-      "waiver_count": 7
     },
     {
       "code": "6925",
@@ -344,6 +344,13 @@
       "waiver_count": 8
     },
     {
+      "code": "3339",
+      "name": "Other Hardware Goods Wholesaling",
+      "merger_count": 12,
+      "notification_count": 3,
+      "waiver_count": 9
+    },
+    {
       "code": "2469",
       "name": "Other Specialised Machinery and Equipment Manufacturing",
       "merger_count": 12,
@@ -386,11 +393,11 @@
       "waiver_count": 4
     },
     {
-      "code": "3339",
-      "name": "Other Hardware Goods Wholesaling",
+      "code": "4231",
+      "name": "Hardware and Building Supplies Retailing",
       "merger_count": 11,
-      "notification_count": 3,
-      "waiver_count": 8
+      "notification_count": 4,
+      "waiver_count": 7
     },
     {
       "code": "8539",
@@ -428,18 +435,18 @@
       "waiver_count": 5
     },
     {
-      "code": "4231",
-      "name": "Hardware and Building Supplies Retailing",
-      "merger_count": 10,
-      "notification_count": 4,
-      "waiver_count": 6
-    },
-    {
       "code": "3491",
       "name": "Professional and Scientific Goods Wholesaling",
       "merger_count": 10,
       "notification_count": 6,
       "waiver_count": 4
+    },
+    {
+      "code": "3499",
+      "name": "Other Machinery and Equipment Wholesaling n.e.c.",
+      "merger_count": 10,
+      "notification_count": 4,
+      "waiver_count": 6
     },
     {
       "code": "7220",
@@ -475,13 +482,6 @@
       "merger_count": 9,
       "notification_count": 1,
       "waiver_count": 8
-    },
-    {
-      "code": "3499",
-      "name": "Other Machinery and Equipment Wholesaling n.e.c.",
-      "merger_count": 9,
-      "notification_count": 4,
-      "waiver_count": 5
     },
     {
       "code": "3101",
@@ -757,6 +757,13 @@
       "waiver_count": 5
     },
     {
+      "code": "3419",
+      "name": "Other Specialised Industrial Machinery and Equipment Wholesaling",
+      "merger_count": 6,
+      "notification_count": 1,
+      "waiver_count": 5
+    },
+    {
       "code": "2620",
       "name": "Electricity Transmission",
       "merger_count": 5,
@@ -976,13 +983,6 @@
     {
       "code": "4512",
       "name": "Takeaway Food Services",
-      "merger_count": 5,
-      "notification_count": 1,
-      "waiver_count": 4
-    },
-    {
-      "code": "3419",
-      "name": "Other Specialised Industrial Machinery and Equipment Wholesaling",
       "merger_count": 5,
       "notification_count": 1,
       "waiver_count": 4
@@ -2528,8 +2528,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 966,
+  "total_mergers": 967,
   "total_notifications": 358,
-  "total_waivers": 608,
+  "total_waivers": 609,
   "total_industries": 361
 }
