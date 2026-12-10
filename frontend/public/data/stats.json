@@ -3,12 +3,12 @@
   "total_waivers": 612,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 313,
-    "Under assessment": 40,
+    "Assessment completed": 314,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 305,
+    "Approved": 306,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 30
   },
   "clearance_rate": {
-    "cleared": 311,
+    "cleared": 312,
     "not_cleared": 2,
-    "total": 313,
+    "total": 314,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.496875,
-    "median_days": 26.0,
-    "average_business_days": 20.196875,
-    "median_business_days": 18.0,
+    "average_days": 29.473520249221185,
+    "median_days": 26,
+    "average_business_days": 20.18380062305296,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
         "count": 66,
         "percentage": 20.6
       },
       "day20": {
-        "count": 230,
-        "percentage": 71.9
+        "count": 231,
+        "percentage": 72.0
       },
       "day30": {
-        "count": 298,
+        "count": 299,
         "percentage": 93.1
       }
     }
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-20048",
+      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
+      "determination": "Approved",
+      "determination_date": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-11T10:23:57+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-10042",
       "merger_name": "Endeavour Group \u2013 retail liquor site in Forster, NSW",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-09T12:00:00Z",
       "page_modified_datetime": "2026-12-09T16:47:12+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-60066",
-      "merger_name": "KKR \u2013 further investment in CleanPeak",
-      "determination": "Approved",
-      "determination_date": "2026-12-09T12:00:00Z",
-      "page_modified_datetime": "2026-12-09T16:44:49+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

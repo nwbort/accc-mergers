@@ -170,18 +170,6 @@
             "determination_date": null
           },
           {
-            "merger_id": "MN-20048",
-            "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-19T12:00:00Z",
-            "determination_date": null
-          },
-          {
             "merger_id": "MN-15054",
             "merger_name": "Endeavour Group \u2013 retail liquor store and adjacent property on Russell Island (QLD)",
             "is_waiver": false,
@@ -203,6 +191,18 @@
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-11T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-20048",
+            "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-11-19T12:00:00Z",
             "determination_date": "2026-12-11T12:00:00Z"
           },
           {
@@ -261,13 +261,13 @@
       "phase_1_count": 8,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 3,
+      "active_count": 2,
       "phase_duration": {
-        "average_days": 23.2,
-        "median_days": 22,
+        "average_days": 23.0,
+        "median_days": 22.0,
         "average_business_days": 16.0,
-        "median_business_days": 15,
-        "completed_count": 5
+        "median_business_days": 15.5,
+        "completed_count": 6
       },
       "waiver_duration": null
     },
