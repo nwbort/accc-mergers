@@ -15,12 +15,20 @@
           "name": "A.P. M\u00f8ller Holding A/S",
           "identifier": "Danish CVR Number 25679288",
           "identifier_type": null
+        },
+        {
+          "name": "APMC MA Holding II B.V.",
+          "identifier": "Dutch KVK Number 98106538",
+          "identifier_type": null
+        },
+        {
+          "name": "APMH Invest 50 K/S",
+          "identifier": "Danish CVR Number  43059742",
+          "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "MN-20055",
             "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
@@ -32,7 +40,10 @@
             "phase": "Phase 1",
             "notification_date": "2026-12-09T12:00:00Z",
             "determination_date": null
-          },
+          }
+        ],
+        "target": [],
+        "other": [
           {
             "merger_id": "WA-20024",
             "merger_name": "KK Group Invest - PowerCon",

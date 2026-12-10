@@ -2,48 +2,6 @@
   "shard": 252,
   "shard_count": 256,
   "parties": {
-    "costar-group-inc": {
-      "id": "costar-group-inc",
-      "canonical_name": "CoStar Group, Inc.",
-      "members": [
-        {
-          "name": "CoStar Group, Inc.",
-          "identifier": "Delaware file number 2854191",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-65049",
-            "merger_name": "CoStar Group - Vexcel Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-10T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
     "dwml-subsidiary-pty-limited-as-trustee-for-the-drep2-ldk-jv-trust": {
       "id": "dwml-subsidiary-pty-limited-as-trustee-for-the-drep2-ldk-jv-trust",
       "canonical_name": "DWML Subsidiary Pty Limited as trustee for the DREP2 LDK JV Trust",
@@ -81,48 +39,6 @@
       "waiver_duration": {
         "average_days": 22.0,
         "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
-    "janside-pty-limited": {
-      "id": "janside-pty-limited",
-      "canonical_name": "Janside Pty. Limited",
-      "members": [
-        {
-          "name": "JANSIDE PTY. LIMITED",
-          "identifier": "18 003 484 455",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-10051",
-            "merger_name": "Tony White Group - Stewart Automotive Group (Toyota, Lexus and Hyundai), Sydney NSW",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-06T12:00:00Z",
-            "determination_date": "2026-11-30T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
         "average_business_days": 16.0,
         "median_business_days": 16,
         "completed_count": 1

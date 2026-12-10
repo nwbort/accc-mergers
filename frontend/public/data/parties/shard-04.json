@@ -85,6 +85,11 @@
       "canonical_name": "Cerberus Capital Management LP",
       "members": [
         {
+          "name": "Cerberus Capital Management II, L.P.",
+          "identifier": "Delaware File Number:  3317107",
+          "identifier_type": null
+        },
+        {
           "name": "Cerberus Capital Management LP",
           "identifier": null,
           "identifier_type": null
@@ -118,6 +123,18 @@
         "target": [],
         "other": [
           {
+            "merger_id": "MN-85072",
+            "merger_name": "Landmark Structures \u2013 CST Industries",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-05T12:00:00Z",
+            "determination_date": null
+          },
+          {
             "merger_id": "WA-80044",
             "merger_name": "Crestlink \u2013 Aztec Resources",
             "is_waiver": true,
@@ -131,11 +148,11 @@
           }
         ]
       },
-      "merger_count": 2,
-      "phase_1_count": 0,
+      "merger_count": 3,
+      "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 2,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": null,
       "waiver_duration": {
         "average_days": 24.5,
@@ -143,48 +160,6 @@
         "average_business_days": 17.0,
         "median_business_days": 17.0,
         "completed_count": 2
-      }
-    },
-    "gather-brisbane-arena-pty-ltd": {
-      "id": "gather-brisbane-arena-pty-ltd",
-      "canonical_name": "Gather Brisbane (Arena) Pty Ltd",
-      "members": [
-        {
-          "name": "Gather Brisbane (Arena) Pty Ltd",
-          "identifier": "701 524 594",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-05059",
-            "merger_name": "Plenary \u2013 Ground lease for delivery of the Gabba entertainment and housing precinct project in Brisbane, QLD",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-16T12:00:00Z",
-            "determination_date": "2026-11-16T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 31.0,
-        "median_days": 31,
-        "average_business_days": 21.0,
-        "median_business_days": 21,
-        "completed_count": 1
       }
     },
     "genesis-capital": {

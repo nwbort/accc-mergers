@@ -128,6 +128,63 @@
         "completed_count": 1
       }
     },
+    "costar-group": {
+      "id": "costar-group",
+      "canonical_name": "CoStar Group",
+      "members": [
+        {
+          "name": "CoStar Group, Inc.",
+          "identifier": "Delaware file number 2854191",
+          "identifier_type": null
+        },
+        {
+          "name": "CoStar Realty Information, Inc.",
+          "identifier": "Delaware file number 2974810",
+          "identifier_type": null
+        },
+        {
+          "name": "Domain Holdings Australia Pty Ltd",
+          "identifier": "43 094 154 364",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Matterport, LLC",
+          "identifier": "75 910 944 862",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-65049",
+            "merger_name": "CoStar Group - Vexcel Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-10T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.0,
+        "median_days": 23,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
+    },
     "element-zero-pty-limited": {
       "id": "element-zero-pty-limited",
       "canonical_name": "Element Zero Pty Limited",
@@ -651,6 +708,26 @@
       "id": "wilson-storage",
       "canonical_name": "Wilson Storage",
       "members": [
+        {
+          "name": "262 Bay Road Pty Ltd",
+          "identifier": "145 000 282",
+          "identifier_type": "ACN"
+        },
+        {
+          "name": "68 Ricketts Road Pty Ltd",
+          "identifier": "141 205 343",
+          "identifier_type": "ACN"
+        },
+        {
+          "name": "Ligaya Pty Ltd",
+          "identifier": "006 488 535",
+          "identifier_type": "ACN"
+        },
+        {
+          "name": "Northgate Gem Pty Ltd",
+          "identifier": "050 194 584",
+          "identifier_type": "ACN"
+        },
         {
           "name": "WILSON STORAGE PTY LTD",
           "identifier": "12 601 060 244",

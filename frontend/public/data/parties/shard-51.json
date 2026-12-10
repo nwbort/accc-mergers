@@ -246,6 +246,11 @@
           "identifier_type": null
         },
         {
+          "name": "KED Icon Holdings, LLC",
+          "identifier": "SEC CIK  0002102300",
+          "identifier_type": null
+        },
+        {
           "name": "Koch Equity Development LLC",
           "identifier": "US Employer Identification Number: 371473024",
           "identifier_type": null
@@ -274,6 +279,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "WA-70054",
+            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-07T12:00:00Z"
+          },
+          {
             "merger_id": "MN-10039",
             "merger_name": "Koch \u2013 50% interest in certain assets of OCP Nutricrops",
             "is_waiver": false,
@@ -300,18 +317,6 @@
         ],
         "target": [],
         "other": [
-          {
-            "merger_id": "WA-70054",
-            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": "2026-12-07T12:00:00Z"
-          },
           {
             "merger_id": "MN-01061",
             "merger_name": "Molex \u2013 Smiths Interconnect",

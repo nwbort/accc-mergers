@@ -413,6 +413,11 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "SINGER BIDCO PTY LTD",
+          "identifier": "49 703 275 638",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "Seidler Equity Australia II LP",
           "identifier": "49 173 538 970",
           "identifier_type": "ABN"
@@ -421,10 +426,27 @@
           "name": "Seidler Equity Australia III, LP",
           "identifier": "77 469 278 013",
           "identifier_type": "ABN"
+        },
+        {
+          "name": "Seidler Equity Partners",
+          "identifier": null,
+          "identifier_type": null
         }
       ],
       "mergers": {
         "acquirer": [
+          {
+            "merger_id": "WA-20064",
+            "merger_name": "Seidler Equity \u2013 Sunlover",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-02T12:00:00Z"
+          },
           {
             "merger_id": "WA-10046",
             "merger_name": "Seidler Equity \u2013 Eco Outdoor",
@@ -440,18 +462,6 @@
         ],
         "target": [],
         "other": [
-          {
-            "merger_id": "WA-20064",
-            "merger_name": "Seidler Equity \u2013 Sunlover",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-16T12:00:00Z",
-            "determination_date": "2026-12-02T12:00:00Z"
-          },
           {
             "merger_id": "WA-40055",
             "merger_name": "Sheffield Group \u2013 Champion Fasteners",

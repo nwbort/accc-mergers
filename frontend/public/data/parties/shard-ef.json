@@ -2,6 +2,53 @@
   "shard": 239,
   "shard_count": 256,
   "parties": {
+    "alliance-metal-solutions": {
+      "id": "alliance-metal-solutions",
+      "canonical_name": "Alliance Metal Solutions",
+      "members": [
+        {
+          "name": "ALLIANCE METAL MANAGEMENT PTY LTD",
+          "identifier": "70 628 012 957",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Alliance Metal Solutions Pty Ltd",
+          "identifier": "67 125 601 005",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-55052",
+            "merger_name": "FORGE Group - Alliance Metal Solutions",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "camden-joinery-pty-ltd": {
       "id": "camden-joinery-pty-ltd",
       "canonical_name": "Camden Joinery Pty Ltd",
@@ -41,48 +88,6 @@
         "median_days": 23,
         "average_business_days": 17.0,
         "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
-    "getty-investments-l-l-c": {
-      "id": "getty-investments-l-l-c",
-      "canonical_name": "Getty Investments L.L.C.",
-      "members": [
-        {
-          "name": "Getty Investments L.L.C.",
-          "identifier": "SEC CIK  0001056213",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-70054",
-            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": "2026-12-07T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
         "completed_count": 1
       }
     },

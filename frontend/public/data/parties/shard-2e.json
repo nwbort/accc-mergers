@@ -217,48 +217,6 @@
         "completed_count": 1
       }
     },
-    "gem-industries-pty-ltd": {
-      "id": "gem-industries-pty-ltd",
-      "canonical_name": "Gem Industries Pty Ltd",
-      "members": [
-        {
-          "name": "GEM INDUSTRIES PTY LTD",
-          "identifier": "13 094 303 205",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-55052",
-            "merger_name": "FORGE Group - Alliance Metal Solutions",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-09T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "general-atlantic": {
       "id": "general-atlantic",
       "canonical_name": "General Atlantic",
@@ -580,48 +538,6 @@
         "average_business_days": 16.0,
         "median_business_days": 16.0,
         "completed_count": 2
-      }
-    },
-    "skybridge-management-pty-ltd": {
-      "id": "skybridge-management-pty-ltd",
-      "canonical_name": "Skybridge Management Pty Ltd",
-      "members": [
-        {
-          "name": "Skybridge Management Pty Ltd",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-90046",
-            "merger_name": "Count - Skybridge Financial Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-12T12:00:00Z",
-            "determination_date": "2026-12-08T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
-        "completed_count": 1
       }
     },
     "sun-hung-kai-co-ltd": {

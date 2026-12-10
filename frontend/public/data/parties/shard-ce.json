@@ -133,48 +133,6 @@
         "completed_count": 1
       }
     },
-    "bupa-hi-pty-ltd": {
-      "id": "bupa-hi-pty-ltd",
-      "canonical_name": "Bupa Hi Pty Ltd",
-      "members": [
-        {
-          "name": "BUPA HI PTY LTD",
-          "identifier": "81 000 057 590",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-20025",
-            "merger_name": "Bupa \u2013 Barings Australian Private Credit Fund",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-06-05T12:00:00Z",
-            "determination_date": "2026-06-29T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
-      }
-    },
     "east-gate-games-investment-company": {
       "id": "east-gate-games-investment-company",
       "canonical_name": "East Gate Games Investment Company",
@@ -256,6 +214,53 @@
         "median_days": 28,
         "average_business_days": 19.0,
         "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
+    "elemis": {
+      "id": "elemis",
+      "canonical_name": "Elemis",
+      "members": [
+        {
+          "name": "Elemis International (Holding) S.\u00e0 r.l.",
+          "identifier": "B313460",
+          "identifier_type": null
+        },
+        {
+          "name": "Elemis USA, Inc.",
+          "identifier": "Florida Document Number   P93000043307 FEI Number  260458329",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-40059",
+            "merger_name": "PAI Partners \u2013 Elemis",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-01T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
         "completed_count": 1
       }
     },

@@ -85,48 +85,6 @@
       "phase_duration": null,
       "waiver_duration": null
     },
-    "elemis-usa-inc": {
-      "id": "elemis-usa-inc",
-      "canonical_name": "Elemis USA, Inc.",
-      "members": [
-        {
-          "name": "Elemis USA, Inc.",
-          "identifier": "Florida Document Number   P93000043307 FEI Number  260458329",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-40059",
-            "merger_name": "PAI Partners \u2013 Elemis",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": "2026-12-01T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
-      }
-    },
     "intertek-group-plc": {
       "id": "intertek-group-plc",
       "canonical_name": "Intertek Group plc",
@@ -179,6 +137,11 @@
       "canonical_name": "KKR & Co. Inc.",
       "members": [
         {
+          "name": "Bastion Bidco Corporation",
+          "identifier": "10799601",
+          "identifier_type": null
+        },
+        {
           "name": "KKR & Co. Inc",
           "identifier": null,
           "identifier_type": null
@@ -222,10 +185,49 @@
           "name": "Krypton Holdco II Limited",
           "identifier": null,
           "identifier_type": null
+        },
+        {
+          "name": "Phoenix Managed Investment Trust 1",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Phoenix Managed Investment Trust 2",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Phoenix Managed Investment Trust 3",
+          "identifier": null,
+          "identifier_type": null
         }
       ],
       "mergers": {
         "acquirer": [
+          {
+            "merger_id": "WA-60066",
+            "merger_name": "KKR \u2013 further investment in CleanPeak",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-13T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-60067",
+            "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          },
           {
             "merger_id": "WA-90036",
             "merger_name": "KKR and ECP - DCC Energy",
@@ -253,18 +255,6 @@
         ],
         "target": [],
         "other": [
-          {
-            "merger_id": "WA-60066",
-            "merger_name": "KKR \u2013 further investment in CleanPeak",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-13T12:00:00Z",
-            "determination_date": "2026-12-09T12:00:00Z"
-          },
           {
             "merger_id": "WA-30037",
             "merger_name": "KKR - Integer",
@@ -315,18 +305,18 @@
           }
         ]
       },
-      "merger_count": 7,
+      "merger_count": 8,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 7,
+      "waiver_count": 8,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 24.142857142857142,
-        "median_days": 25,
-        "average_business_days": 16.428571428571427,
-        "median_business_days": 18,
-        "completed_count": 7
+        "average_days": 23.125,
+        "median_days": 22.5,
+        "average_business_days": 15.875,
+        "median_business_days": 16.0,
+        "completed_count": 8
       }
     },
     "majestic-acqco-llc": {

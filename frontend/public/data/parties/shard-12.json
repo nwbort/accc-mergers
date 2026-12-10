@@ -325,48 +325,6 @@
       },
       "waiver_duration": null
     },
-    "northgate-gem-pty-ltd": {
-      "id": "northgate-gem-pty-ltd",
-      "canonical_name": "Northgate Gem Pty Ltd",
-      "members": [
-        {
-          "name": "Northgate Gem Pty Ltd",
-          "identifier": "050 194 584",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-15060",
-            "merger_name": "Extra Space Asia \u2013 Wilson Storage business",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-09T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "nowcos-co-ltd": {
       "id": "nowcos-co-ltd",
       "canonical_name": "Nowcos Co., Ltd.",
@@ -486,48 +444,6 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": null
-    },
-    "smith-coffey-finance-solutions-pty-ltd": {
-      "id": "smith-coffey-finance-solutions-pty-ltd",
-      "canonical_name": "Smith Coffey Finance Solutions Pty Ltd",
-      "members": [
-        {
-          "name": "SMITH COFFEY FINANCE SOLUTIONS PTY LTD",
-          "identifier": "99 090 885 957",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-25068",
-            "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-03T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
-        "completed_count": 1
-      }
     },
     "stahl-europe-b-v": {
       "id": "stahl-europe-b-v",

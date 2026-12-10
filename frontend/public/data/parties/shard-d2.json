@@ -248,48 +248,6 @@
       },
       "waiver_duration": null
     },
-    "iep-technologies-changzhou-co-ltd-china": {
-      "id": "iep-technologies-changzhou-co-ltd-china",
-      "canonical_name": "IEP Technologies (Changzhou) Co., Ltd. (China)",
-      "members": [
-        {
-          "name": "IEP Technologies (Changzhou) Co., Ltd. (China)",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-60067",
-            "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-03T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
-        "completed_count": 1
-      }
-    },
     "ikea-pty-limited": {
       "id": "ikea-pty-limited",
       "canonical_name": "Ikea Pty Limited",
@@ -416,47 +374,51 @@
         "completed_count": 1
       }
     },
-    "oasis-trademarks-pty-ltd": {
-      "id": "oasis-trademarks-pty-ltd",
-      "canonical_name": "Oasis Trademarks Pty Ltd",
+    "sg-fleet": {
+      "id": "sg-fleet",
+      "canonical_name": "SG Fleet",
       "members": [
         {
-          "name": "Oasis Trademarks Pty Ltd",
-          "identifier": null,
-          "identifier_type": null
+          "name": "SG FLEET AUSTRALIA PTY LIMITED",
+          "identifier": "15 003 429 356",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SG FLEET MANAGEMENT PTY LIMITED",
+          "identifier": "50 108 174 296",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SG FLEET TOPCO LIMITED",
+          "identifier": "59 682 621 003",
+          "identifier_type": "ABN"
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [
+        "acquirer": [
           {
-            "merger_id": "WA-20064",
-            "merger_name": "Seidler Equity \u2013 Sunlover",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
+            "merger_id": "MN-01138",
+            "merger_name": "SG Fleet - FleetPartners",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
             "has_conditions": false,
             "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-16T12:00:00Z",
-            "determination_date": "2026-12-02T12:00:00Z"
+            "phase": "Phase 1",
+            "notification_date": "2026-12-07T12:00:00Z",
+            "determination_date": null
           }
         ],
+        "target": [],
         "other": []
       },
       "merger_count": 1,
-      "phase_1_count": 0,
+      "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
       "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
-        "completed_count": 1
-      }
+      "waiver_duration": null
     },
     "steamatic-restoration-and-recovery-pty-ltd": {
       "id": "steamatic-restoration-and-recovery-pty-ltd",

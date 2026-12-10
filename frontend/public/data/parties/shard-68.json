@@ -86,48 +86,6 @@
         "completed_count": 1
       }
     },
-    "hospitality-purveyors-inc-bahamas": {
-      "id": "hospitality-purveyors-inc-bahamas",
-      "canonical_name": "Hospitality Purveyors, Inc. (Bahamas)",
-      "members": [
-        {
-          "name": "Hospitality Purveyors, Inc. (Bahamas)",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-45037",
-            "merger_name": "Royal Caribbean Cruises \u2013 Sandals Resorts International",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-20T12:00:00Z",
-            "determination_date": "2026-11-12T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
     "john-van-eck": {
       "id": "john-van-eck",
       "canonical_name": "John Van Eck",
@@ -380,48 +338,6 @@
         "completed_count": 1
       }
     },
-    "stealth-group-holdings-ltd": {
-      "id": "stealth-group-holdings-ltd",
-      "canonical_name": "Stealth Group Holdings Ltd",
-      "members": [
-        {
-          "name": "STEALTH GROUP HOLDINGS LTD",
-          "identifier": "25 615 518 020",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-20062",
-            "merger_name": "Stealth Group Holdings - Pacific Optics",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-14T12:00:00Z",
-            "determination_date": "2026-12-03T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 19.0,
-        "median_days": 19,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
-      }
-    },
     "stone-homes-pty-ltd": {
       "id": "stone-homes-pty-ltd",
       "canonical_name": "Stone Homes Pty Ltd",
@@ -468,6 +384,11 @@
       "id": "superguardian-pty-ltd",
       "canonical_name": "SuperGuardian Pty Ltd",
       "members": [
+        {
+          "name": "SuperGuardian Administration Pty Ltd",
+          "identifier": "639 488 181",
+          "identifier_type": "ACN"
+        },
         {
           "name": "SuperGuardian Corporation",
           "identifier": "Identifying number: SEC Registration No. CS200800567), a company incorporated in the Philippines",

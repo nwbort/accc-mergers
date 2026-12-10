@@ -483,18 +483,21 @@
     },
     "royal-bank-of-canada": {
       "id": "royal-bank-of-canada",
-      "canonical_name": "Royal Bank Of Canada",
+      "canonical_name": "Royal Bank of Canada",
       "members": [
         {
           "name": "ROYAL BANK OF CANADA",
           "identifier": "86 076 940 880",
           "identifier_type": "ABN"
+        },
+        {
+          "name": "Royal Bank Holding, Inc.",
+          "identifier": "3195244",
+          "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "WA-75074",
             "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
@@ -507,7 +510,9 @@
             "notification_date": "2026-11-11T12:00:00Z",
             "determination_date": "2026-12-01T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,

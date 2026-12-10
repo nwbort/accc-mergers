@@ -318,6 +318,25 @@
       "count": 6
     },
     {
+      "acquirer_name": "Salesforce, Inc",
+      "canonical_id": "salesforce-inc",
+      "anzsic_code": "700",
+      "anzsic_name": "Computer System Design and Related Services",
+      "merger_ids": [
+        "MN-85007",
+        "MN-95025",
+        "MN-40031",
+        "MN-90047"
+      ],
+      "dates": [
+        "2026-02-19T12:00:00Z",
+        "2026-07-13T12:00:00Z",
+        "2026-07-28T12:00:00Z",
+        "2026-12-03T12:00:00Z"
+      ],
+      "count": 4
+    },
+    {
       "acquirer_name": "Calvary",
       "canonical_id": "calvary",
       "anzsic_code": "840",
@@ -505,23 +524,6 @@
         "2026-04-17T12:00:00Z",
         "2026-07-29T12:00:00Z",
         "2026-07-29T12:00:00Z"
-      ],
-      "count": 3
-    },
-    {
-      "acquirer_name": "Salesforce, Inc",
-      "canonical_id": "salesforce-inc",
-      "anzsic_code": "700",
-      "anzsic_name": "Computer System Design and Related Services",
-      "merger_ids": [
-        "MN-85007",
-        "MN-95025",
-        "MN-40031"
-      ],
-      "dates": [
-        "2026-02-19T12:00:00Z",
-        "2026-07-13T12:00:00Z",
-        "2026-07-28T12:00:00Z"
       ],
       "count": 3
     },

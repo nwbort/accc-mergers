@@ -202,7 +202,7 @@
     },
     "crossmuller-pty-limited": {
       "id": "crossmuller-pty-limited",
-      "canonical_name": "Crossmuller Pty. Limited",
+      "canonical_name": "Borg Group",
       "members": [
         {
           "name": "CROSSMULLER PTY. LIMITED",
@@ -210,8 +210,58 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "CUSTOM TRANSPORTABLE BUILDINGS PTY LIMITED",
+          "identifier": "44 071 892 334",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "DIRECT PALLETS PTY LTD",
+          "identifier": "14 639 634 629",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "FORGE GROUP SOLUTIONS PTY. LIMITED",
           "identifier": "98 088 327 093",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "GEM INDUSTRIES PTY LTD",
+          "identifier": "13 094 303 205",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "PORTA PRODUCTS PTY LIMITED",
+          "identifier": "31 003 246 357",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "RED DOT HOLDINGS PTY LIMITED",
+          "identifier": "66 123 584 618",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "REDIRECT HOLDINGS PTY LIMITED",
+          "identifier": "13 640 468 908",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SAPPHIRE ALUMINIUM PTY LTD",
+          "identifier": "84 123 804 571",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SPACE URBAN PTY LIMITED",
+          "identifier": "43 644 377 293",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "The Borg Group",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "WORKPLACE INDUSTRY TRAINING PTY LTD",
+          "identifier": "23 142 274 306",
           "identifier_type": "ABN"
         }
       ],
@@ -230,6 +280,30 @@
             "determination_date": "2026-12-09T12:00:00Z"
           },
           {
+            "merger_id": "WA-55043",
+            "merger_name": "The Borg Group - Programmed Timber",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-16T12:00:00Z",
+            "determination_date": "2026-11-12T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-20033",
+            "merger_name": "ReDirect Holdings - Echo Solve",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-31T12:00:00Z",
+            "determination_date": "2026-08-28T12:00:00Z"
+          },
+          {
             "merger_id": "WA-90004",
             "merger_name": "Crossmuller \u2013 GEM",
             "is_waiver": true,
@@ -245,18 +319,18 @@
         "target": [],
         "other": []
       },
-      "merger_count": 2,
+      "merger_count": 4,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 2,
+      "waiver_count": 4,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 19.5,
-        "median_days": 19.5,
-        "average_business_days": 14.5,
-        "median_business_days": 14.5,
-        "completed_count": 2
+        "average_days": 23.5,
+        "median_days": 24.5,
+        "average_business_days": 17.0,
+        "median_business_days": 17.5,
+        "completed_count": 4
       }
     },
     "derbysoft-hong-kong-limited": {
@@ -743,12 +817,15 @@
           "name": "TPG, Inc",
           "identifier": "US EIN  872063362",
           "identifier_type": null
+        },
+        {
+          "name": "The Rise Fund IV Acacia, LP",
+          "identifier": "Registration Number: 139253",
+          "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "MN-25063",
             "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
@@ -760,7 +837,10 @@
             "phase": "Phase 1",
             "notification_date": "2026-12-02T12:00:00Z",
             "determination_date": null
-          },
+          }
+        ],
+        "target": [],
+        "other": [
           {
             "merger_id": "MN-75058",
             "merger_name": "Kinetic - Tassielink",

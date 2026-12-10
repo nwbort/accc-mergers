@@ -2,48 +2,6 @@
   "shard": 53,
   "shard_count": 256,
   "parties": {
-    "68-ricketts-road-pty-ltd": {
-      "id": "68-ricketts-road-pty-ltd",
-      "canonical_name": "68 Ricketts Road Pty Ltd",
-      "members": [
-        {
-          "name": "68 Ricketts Road Pty Ltd",
-          "identifier": "141 205 343",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-15060",
-            "merger_name": "Extra Space Asia \u2013 Wilson Storage business",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-09T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "aj-vm-carter-super-pty-ltd-atf-aj-vm-carter-super-fund": {
       "id": "aj-vm-carter-super-pty-ltd-atf-aj-vm-carter-super-fund",
       "canonical_name": "AJ & VM Carter Super Pty Ltd ATF AJ & VM Carter Super Fund",

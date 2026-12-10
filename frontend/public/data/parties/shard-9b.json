@@ -311,6 +311,16 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "SOUTH32 ALUMINIUM (RAA) PTY LTD",
+          "identifier": "54 095 831 119",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SOUTH32 ALUMINIUM (WORSLEY) PTY LTD",
+          "identifier": "33 088 336 921",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "SOUTH32 AUSTRALIA INVESTMENT 3 PTY LTD",
           "identifier": "31 088 336 976",
           "identifier_type": "ABN"
@@ -321,14 +331,44 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "SOUTH32 WORSLEY ALUMINA PTY LTD",
+          "identifier": "58 008 905 155",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "South32 SA Holdings (Pty) Ltd",
           "identifier": "Registration number 1896/001358/07",
           "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
+        "acquirer": [
+          {
+            "merger_id": "WA-15059",
+            "merger_name": "Worsley Joint Venture \u2013 Mining sublease tenement renewal, WA",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          }
+        ],
         "target": [
+          {
+            "merger_id": "WA-95051",
+            "merger_name": "BGM Joint Venture \u2013 Mining sublease extension for Boddington Gold Mine, WA",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
           {
             "merger_id": "MN-25047",
             "merger_name": "Alcoa \u2013 South32 aluminium assets",
@@ -344,10 +384,10 @@
         ],
         "other": []
       },
-      "merger_count": 1,
+      "merger_count": 3,
       "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 0,
+      "waiver_count": 2,
       "active_count": 0,
       "phase_duration": {
         "average_days": 56.0,
@@ -356,7 +396,13 @@
         "median_business_days": 39,
         "completed_count": 1
       },
-      "waiver_duration": null
+      "waiver_duration": {
+        "average_days": 23.0,
+        "median_days": 23.0,
+        "average_business_days": 17.0,
+        "median_business_days": 17.0,
+        "completed_count": 2
+      }
     },
     "the-trustee-for-17-bw-road-unit-trust": {
       "id": "the-trustee-for-17-bw-road-unit-trust",
