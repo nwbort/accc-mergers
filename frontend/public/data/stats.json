@@ -1,6 +1,6 @@
 {
   "total_mergers": 358,
-  "total_waivers": 609,
+  "total_waivers": 610,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 312,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 581,
+    "Approved": 582,
     "Not approved": 28
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.101806239737275,
-    "median_days": 21,
-    "average_business_days": 14.533661740558292,
-    "median_business_days": 15
+    "average_days": 21.104918032786884,
+    "median_days": 21.0,
+    "average_business_days": 14.537704918032787,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -220,11 +220,22 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-65049",
+      "merger_name": "CoStar Group - Vexcel Group",
+      "determination": "Approved",
+      "determination_date": "2026-12-10T12:00:00Z",
+      "page_modified_datetime": "2026-12-10T16:38:43+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-65048",
       "merger_name": "Jaybro - Powerflo",
       "determination": "Approved",
       "determination_date": "2026-12-10T12:00:00Z",
-      "page_modified_datetime": "2026-12-10T16:33:37+11:00",
+      "page_modified_datetime": "2026-12-10T16:35:44+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-08T12:00:00Z",
       "page_modified_datetime": "2026-12-08T18:19:29+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-05068",
-      "merger_name": "Redwood Services Group - Pinpoint Australia",
-      "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T17:14:54+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

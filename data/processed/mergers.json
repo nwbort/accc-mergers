@@ -87623,7 +87623,7 @@
     "determination_publication_date": "2026-12-10T12:00:00Z",
     "accc_determination": "Approved",
     "accc_determination_raw": "ACCC determinationApproved",
-    "page_modified_datetime": "2026-12-10T16:33:37+11:00",
+    "page_modified_datetime": "2026-12-10T16:35:44+11:00",
     "acquirers": [
       {
         "name": "JAYBRO GROUP PTY LTD.",
@@ -87658,11 +87658,6 @@
         "name": "QPE No. 7A Pty Limited",
         "identifier_type": "ACN",
         "identifier": "643 261 545"
-      },
-      {
-        "name": "Quadrant Private Equity",
-        "identifier_type": null,
-        "identifier": ""
       }
     ],
     "anzsic_codes": [
@@ -87722,6 +87717,102 @@
           }
         ],
         "url_gh": "/mergers/WA-65048/Jaybro - Powerflo (WA-65048) - Notification waiver determination - 10 December 2026.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-11-17T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/costar-group-vexcel-group",
+    "merger_name": "CoStar Group - Vexcel Group",
+    "status": "Assessment completed",
+    "merger_id": "WA-65049",
+    "effective_notification_datetime": "2026-11-17T12:00:00Z",
+    "original_notification_datetime": "2026-11-17T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-10T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-10T16:38:43+11:00",
+    "acquirers": [
+      {
+        "name": "CoStar Realty Information, Inc.",
+        "identifier_type": null,
+        "identifier": "Delaware file number 2974810"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Vexcel Group, Inc.",
+        "identifier_type": null,
+        "identifier": "Delaware file number 7810208"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "CoStar Group, Inc.",
+        "identifier_type": null,
+        "identifier": "Delaware file number 2854191"
+      },
+      {
+        "name": "Matterport, LLC",
+        "identifier_type": "ABN",
+        "identifier": "75 910 944 862"
+      },
+      {
+        "name": "Domain Holdings Australia Pty Ltd",
+        "identifier_type": "ABN",
+        "identifier": "43 094 154 364"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "5700",
+        "name": "Internet Publishing and Broadcasting"
+      },
+      {
+        "code": "6922",
+        "name": "Surveying and Mapping Services"
+      }
+    ],
+    "merger_description": "CoStar Realty Information, Inc. (**CoStar Realty Information**), a subsidiary of CoStar Group, Inc. (together with its connected entities, **CoStar**), proposes to acquire all of the shares in Vexcel Group, Inc. (together with its subsidiaries, Vexcel) (the **Acquisition**).\n\nThe Acquisition will be implemented by way of a merger of Velocity Merger Sub, Inc., a newly formed subsidiary of CoStar Realty Information, with and into Vexcel, with Vexcel continuing as the surviving corporation and becoming a wholly owned subsidiary of CoStar Realty Information.\n\nCoStar provides online real estate marketplaces, information and analytics in property markets. In Australia, CoStar operates principally through:\n\n* Domain Holdings Australia Pty Limited and its subsidiaries, which is a digital property marketplace and data services provider operating online property listing platforms (including domain.com.au) and supplying property data and agent solutions.\n* Matterport LLC , a provider of virtual imaging solutions which allows customers to create \u2018digital twins\u2019 i.e., 3D virtual models of properties.\n\nVexcel is a privately owned aerial imaging and geospatial data company headquartered in Centennial, Colorado, United States. Vexcel offers a subscription-based aerial imagery archive (Vexcel Data Program or VDP), aerial camera and mapping systems, and professional survey mapping (the latter of which is primarily offered in the United States).",
+    "events": [
+      {
+        "date": "2026-12-10T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/CoStar%20Group%20-%20Vexcel%20Group%20%28WA-65049%29%20-%20Notification%20waiver%20determination%20-%2010%20December%202026.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Acquisition",
+            "details": "CoStar Realty Information, Inc, a subsidiary of CoStar Group, Inc.\n(together with its connected entities, CoStar) applied for a\nnotification waiver in respect of its proposed acquisition of 100% of\nthe shares in Vexcel Group, Inc. (Vexcel), as described in the\ntransaction documents provided as part of the application (the\nAcquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABV(1)(a) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition is not required to be\nnotified."
+          },
+          {
+            "item": "Date of determination",
+            "details": "10 December 2026"
+          },
+          {
+            "item": "Parties to the\nAcquisition",
+            "details": "The acquirer, CoStar, provides online real estate marketplaces,\ninformation and analytics in property markets. In Australia, CoStar\noperates principally through:\n\u2022 Domain Holdings Australia Pty Limited and its subsidiaries,\nwhich is a digital property marketplace and data services\nprovider operating online property listing platforms\n(including domain.com.au) and supplying property data and\nagent solutions, and\n\u2022 Matterport LLC, a provider of virtual imaging solutions which\nallows customers to create \u2018digital twins\u2019 i.e., 3D virtual\nmodels of properties.\nThe target, Vexcel, is a privately owned aerial imaging and geospatial\ndata company headquartered in Centennial, Colorado, United States.\nVexcel offers a subscription-based aerial imagery archive (Vexcel\nData Program or VDP), aerial camera and mapping systems, and\nprofessional survey mapping (the latter of which is primarily offered\nin the United States)."
+          },
+          {
+            "item": "Explanation for\ndetermination",
+            "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information provided in the application, the ACCC\nconsiders that the Acquisition is unlikely to give rise to any material\nlessening of competition given:\na. there is very small horizontal overlap between CoStar and\nVexcel in the supply of property imaging services in Australia\nb. there is a low risk of foreclosure or other concerning vertical\nor conglomerate effects resulting from exclusionary\nconduct, bundling or tying of products and services post-\nacquisition.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+          }
+        ],
+        "url_gh": "/mergers/WA-65049/CoStar Group - Vexcel Group (WA-65049) - Notification waiver determination - 10 December 2026.pdf",
         "status": "live",
         "is_determination_event": true,
         "phase": "Waiver"
