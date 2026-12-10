@@ -3,12 +3,12 @@
   "total_waivers": 612,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 312,
-    "Under assessment": 41,
+    "Assessment completed": 313,
+    "Under assessment": 40,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 304,
+    "Approved": 305,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 30
   },
   "clearance_rate": {
-    "cleared": 310,
+    "cleared": 311,
     "not_cleared": 2,
-    "total": 312,
+    "total": 313,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.523510971786834,
-    "median_days": 26,
-    "average_business_days": 20.213166144200628,
-    "median_business_days": 18,
+    "average_days": 29.496875,
+    "median_days": 26.0,
+    "average_business_days": 20.196875,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
-        "count": 65,
-        "percentage": 20.4
+        "count": 66,
+        "percentage": 20.6
       },
       "day20": {
-        "count": 229,
-        "percentage": 71.8
+        "count": 230,
+        "percentage": 71.9
       },
       "day30": {
-        "count": 297,
+        "count": 298,
         "percentage": 93.1
       }
     }
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-10042",
+      "merger_name": "Endeavour Group \u2013 retail liquor site in Forster, NSW",
+      "determination": "Approved",
+      "determination_date": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-11T10:16:28+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-30047",
       "merger_name": "Sullivan Nicolaides Pathology \u2013 leases and equipment at Mater hospitals in South Brisbane, Springfield and Redland, Qld",
       "determination": "Not approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-09T12:00:00Z",
       "page_modified_datetime": "2026-12-09T16:44:49+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-10053",
-      "merger_name": "EQT Fund Management \u2013 Kelso Pharma",
-      "determination": "Approved",
-      "determination_date": "2026-12-09T12:00:00Z",
-      "page_modified_datetime": "2026-12-09T16:42:59+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
