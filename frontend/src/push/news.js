@@ -55,7 +55,7 @@ export async function findNews(state, { fetch: get = fetchJson, now = new Date()
   const seen = new Set(state.seen || []);
   const skip = new Set([...seen, ...(state.known || []), ...(state.notified || [])]);
   const autoTrackLinks = new Set(state.autoTrackLinks || []);
-  const isOld = (event) => skip.has(getEventKey(event)) || getLegacyEventKeys(event).some((k) => seen.has(k));
+  const isOld = (event) => skip.has(getEventKey(event)) || getLegacyEventKeys(event).some((k) => skip.has(k));
 
   const news = [];
   const quiet = [];

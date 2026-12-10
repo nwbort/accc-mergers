@@ -43,6 +43,18 @@ describe('findNews', () => {
     }
   });
 
+  it('leaves out a re-uploaded document the pipeline re-dated, announced under its old date', async () => {
+    // MN-75031: the remedy offer moved from 30 to 26 November when re-uploaded.
+    const remedy = { date: '2026-11-30T12:00:00Z', title: 'Remedy offer' };
+    const before = merger([notified, remedy]);
+    const after = merger([notified, { ...remedy, date: '2026-11-26T12:00:00Z', previous_dates: [remedy.date] }]);
+    const fetch = files({ '/data/mergers/MN-01016.json': after });
+    for (const state of [{ seen: keysOf(before) }, { known: keysOf(before) }, { notified: keysOf(before) }]) {
+      const { news } = await findNews({ trackedMergerIds: ['MN-01016'], ...state }, { fetch, now });
+      expect(news).toEqual([]);
+    }
+  });
+
   it('takes in a newly followed merger quietly, as the panel marks its history seen', async () => {
     const m = merger([notified, determined]);
     const { news, quiet } = await findNews(
