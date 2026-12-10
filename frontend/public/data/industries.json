@@ -3,9 +3,9 @@
     {
       "code": "6240",
       "name": "Financial Asset Investing",
-      "merger_count": 271,
+      "merger_count": 272,
       "notification_count": 69,
-      "waiver_count": 202
+      "waiver_count": 203
     },
     {
       "code": "6419",
@@ -17,9 +17,9 @@
     {
       "code": "7000",
       "name": "Computer System Design and Related Services",
-      "merger_count": 98,
+      "merger_count": 99,
       "notification_count": 36,
-      "waiver_count": 62
+      "waiver_count": 63
     },
     {
       "code": "6712",
@@ -232,11 +232,25 @@
       "waiver_count": 9
     },
     {
+      "code": "8401",
+      "name": "Hospitals (Except Psychiatric Hospitals)",
+      "merger_count": 16,
+      "notification_count": 8,
+      "waiver_count": 8
+    },
+    {
       "code": "2419",
       "name": "Other Professional and Scientific Equipment Manufacturing",
       "merger_count": 16,
       "notification_count": 6,
       "waiver_count": 10
+    },
+    {
+      "code": "8511",
+      "name": "General Practice Medical Services",
+      "merger_count": 16,
+      "notification_count": 2,
+      "waiver_count": 14
     },
     {
       "code": "6720",
@@ -258,20 +272,6 @@
       "merger_count": 15,
       "notification_count": 6,
       "waiver_count": 9
-    },
-    {
-      "code": "8401",
-      "name": "Hospitals (Except Psychiatric Hospitals)",
-      "merger_count": 15,
-      "notification_count": 8,
-      "waiver_count": 7
-    },
-    {
-      "code": "8511",
-      "name": "General Practice Medical Services",
-      "merger_count": 15,
-      "notification_count": 2,
-      "waiver_count": 13
     },
     {
       "code": "2439",
@@ -701,6 +701,13 @@
       "waiver_count": 3
     },
     {
+      "code": "8520",
+      "name": "Pathology and Diagnostic Imaging Services",
+      "merger_count": 6,
+      "notification_count": 2,
+      "waiver_count": 4
+    },
+    {
       "code": "2394",
       "name": "Aircraft Manufacturing and Repair Services",
       "merger_count": 6,
@@ -883,13 +890,6 @@
       "waiver_count": 4
     },
     {
-      "code": "8520",
-      "name": "Pathology and Diagnostic Imaging Services",
-      "merger_count": 5,
-      "notification_count": 2,
-      "waiver_count": 3
-    },
-    {
       "code": "4810",
       "name": "Water Freight Transport",
       "merger_count": 5,
@@ -916,6 +916,13 @@
       "merger_count": 5,
       "notification_count": 5,
       "waiver_count": 0
+    },
+    {
+      "code": "8599",
+      "name": "Other Health Care Services n.e.c.",
+      "merger_count": 5,
+      "notification_count": 2,
+      "waiver_count": 3
     },
     {
       "code": "4252",
@@ -1112,13 +1119,6 @@
       "merger_count": 4,
       "notification_count": 1,
       "waiver_count": 3
-    },
-    {
-      "code": "8599",
-      "name": "Other Health Care Services n.e.c.",
-      "merger_count": 4,
-      "notification_count": 2,
-      "waiver_count": 2
     },
     {
       "code": "6639",
@@ -2528,8 +2528,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 969,
+  "total_mergers": 970,
   "total_notifications": 358,
-  "total_waivers": 611,
+  "total_waivers": 612,
   "total_industries": 361
 }
