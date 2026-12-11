@@ -11,6 +11,16 @@
       "url_gh": "/mergers/MN-10042/Endeavour - retail liquor site in Forster, NSW - Phase 1 Determination - 11 December 2026.pdf"
     },
     {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-11T12:00:00Z",
+      "merger_id": "MN-10055",
+      "merger_name": "Synergy Business Systems - BBF Industrial",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-10055/Synergy Business Systems - BBF Industrial - Questionnaire.pdf"
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-12-11T12:00:00Z",
@@ -19,6 +29,24 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-20048/Endeavour - retail liquor site in Darch, WA - Phase 1 Determination - 11 December 2026.pdf"
+    },
+    {
+      "type": "other",
+      "title": "Endeavour Group - retail liquor site in Darch, WA - Phase 1 Determination",
+      "date": "2026-12-11T12:00:00Z",
+      "merger_id": "MN-20048",
+      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-10T12:00:00Z",
+      "merger_id": "MN-10055",
+      "merger_name": "Synergy Business Systems - BBF Industrial",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
     },
     {
       "type": "questionnaire",
@@ -914,6 +942,6 @@
       "is_waiver": false
     }
   ],
-  "count": 93,
+  "count": 96,
   "days_back": 14
 }

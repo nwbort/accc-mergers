@@ -1,10 +1,10 @@
 {
-  "total_mergers": 358,
+  "total_mergers": 359,
   "total_waivers": 612,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 314,
-    "Under assessment": 39,
+    "Under assessment": 40,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -57,7 +57,7 @@
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 272
+      "count": 273
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-10055",
+      "merger_name": "Synergy Business Systems - BBF Industrial",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-10T12:00:00Z",
+      "page_modified_datetime": "2026-12-11T11:15:41+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-20055",
       "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
@@ -206,16 +216,6 @@
       "page_modified_datetime": "2026-12-01T18:23:58+11:00",
       "is_waiver": false,
       "is_refiled": false
-    },
-    {
-      "merger_id": "MN-35056",
-      "merger_name": "Adbri - Karreman Quarries",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T16:31:39+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
@@ -224,7 +224,7 @@
       "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
       "determination": "Approved",
       "determination_date": "2026-12-11T12:00:00Z",
-      "page_modified_datetime": "2026-12-11T10:23:57+11:00",
+      "page_modified_datetime": "2026-12-11T11:09:13+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",

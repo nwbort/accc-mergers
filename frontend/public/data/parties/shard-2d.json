@@ -302,13 +302,26 @@
           }
         ],
         "target": [],
-        "other": []
+        "other": [
+          {
+            "merger_id": "MN-10055",
+            "merger_name": "Synergy Business Systems - BBF Industrial",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-10T12:00:00Z",
+            "determination_date": null
+          }
+        ]
       },
-      "merger_count": 2,
-      "phase_1_count": 2,
+      "merger_count": 3,
+      "phase_1_count": 3,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": {
         "average_days": 26.0,
         "median_days": 26.0,

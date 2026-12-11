@@ -10467,6 +10467,72 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/synergy-business-systems-bbf-industrial",
+    "merger_name": "Synergy Business Systems - BBF Industrial",
+    "status": "Under assessment",
+    "merger_id": "MN-10055",
+    "effective_notification_datetime": "2026-12-10T12:00:00Z",
+    "original_notification_datetime": "2026-12-10T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-10T12:00:00Z",
+    "page_modified_datetime": "2026-12-11T11:15:41+11:00",
+    "consultation_response_due_date": "2026-12-18T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "SYNERGY BUSINESS SYSTEMS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "98 142 397 886"
+      }
+    ],
+    "targets": [
+      {
+        "name": "VAJUMI PTY LTD t/a BBF INDUSTRIAL",
+        "identifier_type": "ABN",
+        "identifier": "68 003 293 061"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "MML HOLDINGS LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "55 084 402 380"
+      },
+      {
+        "name": "MM FASTENERS PTY LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "96 657 573 236"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "3339",
+        "name": "Other Hardware Goods Wholesaling"
+      },
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      }
+    ],
+    "merger_description": "Synergy Business Systems Pty Ltd (**Synergy**) proposes to acquire the business assets and goodwill of Vajumi Pty Ltd trading as BBF Industrial (**BBF Industrial**).  \n\nSynergy is part of the MM Fasteners and Industrial Supplies (**MMFIS**) division of the Metal Manufactures group, which is wholly owned by MML Holdings Limited (**MML Holdings**) in Australia. MMFIS has a national footprint of 51 wholly owned trade outlets which distribute a range of fasteners, tools, industrial consumables, safety and personal protective equipment (PPE) and construction supplies to trade and industrial customers throughout Australia.  \n\nThese outlets are operated by local management under a number of trading names including Specfast, Rudd Industrial, Boss Industrial, Statewide Trade Supplies, Bendigo Bolts, The Bolt Barn, Top Notch Tools and others. Synergy also operates the Synergy Buying Group, which has independent industrial and construction product supplier members throughout Australia.  \n\nBBF Industrial is a family-owned Australian distributor of a range of industrial and construction products including fasteners, tools, industrial consumables, safety/PPE and construction supplies. BBF Industrial\u2019s operations are located in central west New South Wales, trading from stores in Dubbo, Orange and Bathurst, with a satellite depot at Narambla in Orange North, with on-the-road representatives, daily local delivery and Australia-wide shipping. BBF Industrial is also an existing member of the Synergy Buying Group.",
+    "events": [
+      {
+        "date": "2026-12-11T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Synergy%20Business%20Systems%20-%20BBF%20Industrial%20-%20Questionnaire.docx",
+        "url_gh": "/mergers/MN-10055/Synergy Business Systems - BBF Industrial - Questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-10T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/google-wiz",
     "merger_name": "Google - Wiz",
     "status": "Assessment completed",
@@ -14513,7 +14579,7 @@
     "determination_publication_date": "2026-12-11T12:00:00Z",
     "accc_determination": "Approved",
     "accc_determination_raw": "ACCC determinationApproved",
-    "page_modified_datetime": "2026-12-11T10:23:57+11:00",
+    "page_modified_datetime": "2026-12-11T11:09:13+11:00",
     "consultation_response_due_date": "2026-11-27T12:00:00Z",
     "acquirers": [
       {
@@ -14601,9 +14667,14 @@
           }
         ],
         "url_gh": "/mergers/MN-20048/Endeavour - retail liquor site in Darch, WA - Phase 1 Determination - 11 December 2026.pdf",
-        "status": "live",
+        "status": "removed",
         "is_determination_event": true,
         "phase": "Phase 1"
+      },
+      {
+        "date": "2026-12-11T12:00:00Z",
+        "title": "Endeavour Group - retail liquor site in Darch, WA - Phase 1 Determination",
+        "display_title": "Endeavour Group - retail liquor site in Darch, WA - Phase 1 Determination"
       }
     ],
     "is_waiver": false

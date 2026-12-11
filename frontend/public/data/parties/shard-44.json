@@ -259,6 +259,42 @@
         "completed_count": 1
       }
     },
+    "mm-fasteners-pty-limited": {
+      "id": "mm-fasteners-pty-limited",
+      "canonical_name": "Mm Fasteners Pty Limited",
+      "members": [
+        {
+          "name": "MM FASTENERS PTY LIMITED",
+          "identifier": "96 657 573 236",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-10055",
+            "merger_name": "Synergy Business Systems - BBF Industrial",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-10T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "mobile-test-n-cal-australia-pty-ltd": {
       "id": "mobile-test-n-cal-australia-pty-ltd",
       "canonical_name": "Mobile Test 'n' Cal Australia Pty Ltd",
