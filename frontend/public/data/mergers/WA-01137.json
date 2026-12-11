@@ -1,0 +1,133 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/advent-vermeg",
+  "merger_name": "Advent - Vermeg",
+  "status": "Assessment completed",
+  "merger_id": "WA-01137",
+  "effective_notification_datetime": "2026-11-17T12:00:00Z",
+  "original_notification_datetime": "2026-11-17T12:00:00Z",
+  "stage": "Waiver application",
+  "determination_publication_date": "2026-12-11T12:00:00Z",
+  "accc_determination": "Approved",
+  "acquirers": [
+    {
+      "name": "Vault Bidco B.V.",
+      "identifier_type": null,
+      "identifier": "Dutch KVK  42202569",
+      "party_page": {
+        "id": "vault-bidco-b-v",
+        "name": "Vault Bidco B.V."
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Vermeg Group B.V.",
+      "identifier_type": null,
+      "identifier": "Dutch KVK  24335069",
+      "party_page": {
+        "id": "vermeg-group-b-v",
+        "name": "Vermeg Group B.V."
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Advent International, L.P.",
+      "identifier_type": null,
+      "identifier": "",
+      "party_page": {
+        "id": "advent-international",
+        "name": "Advent International",
+        "curated": true
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "5420",
+      "name": "Software Publishing"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "6411",
+      "name": "Financial Asset Broking Services"
+    },
+    {
+      "code": "7000",
+      "name": "Computer System Design and Related Services"
+    }
+  ],
+  "merger_description": "The Acquisition involves funds managed and/or advised by Advent International, L.P. (**Advent**) and/or its affiliates acquiring sole control over Vermeg Group B.V. (together with its controlled subsidiaries, the **Vermeg Group**) through Vault Bidco B.V. (**Vault Bidco**). Vault Bidco is a special purpose vehicle established on behalf of private equity funds managed and/or advised by Advent and/or its affiliates.\u00a0  \n\n  \n\nUpon completion of the Acquisition, the Vermeg Group will be controlled by funds managed and/or advised by Advent and/or its affiliates.  \n\n  \n\nAdvent is a global private equity investment firm based in Boston, Massachusetts and registered as an investment adviser with the United States Securities and Exchange Commission. Advent focuses on the acquisition of equity stakes and the management of investment funds in various sectors, including healthcare, industrial, technology, retail, consumer and leisure, and business and financial services.\u00a0  \n\n  \n\nThe Vermeg Group is a financial technology group that provides software to banks, insurance companies and other financial institutions, to help these organisations manage complex processes, reduce manual work, improve efficiency and meet regulatory requirements. Vermeg Group operates in two main areas: insurance and capital markets.",
+  "events": [
+    {
+      "date": "2026-12-11T12:00:00Z",
+      "title": "Notification waiver determination published",
+      "display_title": "Waiver application determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Advent%20-%20Vermeg%20%28WA-01137%29%20-%20Notification%20waiver%20determination%20-%2011%20December%202026.pdf",
+      "determination_table_content": [
+        {
+          "item": "Explanation for\ndetermination",
+          "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information provided in the application, the ACCC\nconsiders that the Acquisition is unlikely to give rise to any material\nlessening of competition given there is no horizontal overlap or\nvertical relationship between Advent and Vermeg Group in Australia.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+        }
+      ],
+      "url_gh": "/mergers/WA-01137/Advent - Vermeg (WA-01137) - Notification waiver determination - 11 December 2026.pdf",
+      "is_determination_event": true,
+      "phase": "Waiver"
+    },
+    {
+      "date": "2026-11-17T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": true,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-30039",
+      "merger_name": "Advent \u2013 NZCR Group Holdings",
+      "acquirers": [
+        "Trident NZ BidCo Limited"
+      ],
+      "targets": [
+        "NZCR Group Holdings Limited",
+        "NZCR Nominee Limited"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-15003",
+      "merger_name": "Coforge - Encora",
+      "acquirers": [
+        "Coforge Limited",
+        "Encora Holdco Limited"
+      ],
+      "targets": [
+        "Encora US Holdco, Inc",
+        "Encora Holdings Limited"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-35037",
+      "merger_name": "CVC Capital Partners \u2013 IRCA Group",
+      "acquirers": [
+        "Ibert Investments S.\u00e0.r.l."
+      ],
+      "targets": [
+        "IRCA Group Luxembourg Midco 3 S.\u00e0.r.l.",
+        "IRCA Group Luxembourg Midco 4 S.\u00e0.r.l."
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "og_card": "notification-waiver-granted.png"
+}
