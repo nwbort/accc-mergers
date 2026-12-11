@@ -84,10 +84,13 @@ def banner_choice() -> str:
 # the dashboard gives Australia Merged; without it the card is one block.
 PROMO: dict | None = {
     "path": "/merged",
-    "eyebrow": "2026 year in review",
+    "eyebrow": "In case you missed it",
     "title": "Australia Merged",
-    "description": "Year one of mandatory review. How well do you know what happened?",
-    "cta": "Play the year in review",
+    "description": (
+        "Last week we launched our quiz on year one of mandatory review. "
+        "Haven't played yet? There's still time to see how well you know it."
+    ),
+    "cta": "Take the quiz",
     # Drawn by scripts/generate/merged_og.render_email_art (via og_cards).
     "art": {"path": "/email/australia-merged-promo.png", "width": 190, "height": 230},
 }
