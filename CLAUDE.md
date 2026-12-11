@@ -151,7 +151,7 @@ Top level:
 ├── LICENSE-DATA              # CC BY 4.0: this project's own data (generated + curated, and
 │                             #   the ATProto records). data/raw/ is third-party material
 │                             #   outside both licences — see data/raw/NOTICE.md
-├── docs/                     # Deployment, walkthrough, ADRs, accessibility, atproto, api
+├── docs/                     # Deployment, walkthrough, ADRs, accessibility, atproto, api, monthly-email
 └── fixtures/                 # Cross-language test fixtures
     ├── slug-cases.json       # Golden fixture pinning slugify() across all 3 impls
     ├── shard-cases.json      # Golden fixture pinning the party shard hash across both impls
@@ -463,6 +463,9 @@ scripts/                  # A Python package — entry points run as `python -m 
 │                         #   probe); used by detect_missing_questionnaires, report-only
 ├── check_phase2_notice_ocr_needed.py # CI helper: does a pending Phase 2 Notice need OCR?
 ├── send_weekly_email.py  # Send weekly digest email via Cloudflare Worker
+├── send_monthly_email.py # Draw (and send, as a Resend broadcast) one monthly email issue, reusing
+│                         #   the weekly's helpers. Production needs RESEND_MONTHLY_AUDIENCE_ID and
+│                         #   never falls back to the weekly's audience. See docs/monthly-email.md
 ├── fix_missing_notification_dates.py # Suggest freezing missing notification dates (review PR
 │                         #   from pipeline.yml; carries its earlier guess forward, see its docstring)
 ├── compress_pdfs.py      # Shrink oversized PDFs so Pages will serve them
@@ -542,6 +545,10 @@ scripts/                  # A Python package — entry points run as `python -m 
 │   ├── generate_static_data.py  # Generate all frontend JSON files
 │   ├── generate_similar_mergers.py # Suggest similar mergers by industry/party overlap
 │   ├── generate_weekly_digest.py  # Generate digest.json for weekly summary
+│   ├── generate_monthly_email.py  # Build one monthly email issue (data/monthly-email/, gitignored)
+│   │                     #   from the committed generated JSON plus the hand-written
+│   │                     #   data/processed/monthly_email.json (takeaways, story, chart) and
+│   │                     #   monthly_email_features.json (the "On the site" cards and their rotation)
 │   ├── generate_sitemap.py   # Generate sitemap.xml (runs in pipeline.yml beside the RSS feed)
 │   ├── sitemap_lastmod.py    # Pinned lastmods for hand-edited pages (commentary, author,
 │                         #   privacy, copyright) in sitemap_lastmod.json; bumped by the
@@ -693,6 +700,7 @@ data/
 │                         #   atproto_posts.json is the set of milestones already posted
 │                         #   to Bluesky. Both only exist once publishing is configured
 ├── digest-archive/       # Past weekly digest.json snapshots
+├── monthly-email/        # Built monthly email issues (gitignored; see docs/monthly-email.md)
 └── output/               # Not deployed. Full enriched mergers.json (offline analysis;
     │                     #   gitignored, written by every local generate_static_data run)
     └── cli/              # Bundled data files for accc-mergers-cli (only cli-manifest.json tracked)
@@ -967,6 +975,7 @@ exists rather than 404ing into the SPA's `index.html`.
 | `scrape-tribunal.yml` | Hourly at :23 from 8am-7pm Sydney time, weekdays only (`23 8-19 * * 1-5` with `timezone: Australia/Sydney`), manual | Scrape Australian Competition Tribunal matter pages into `tribunal_appeals.json`, then Federal Court files from the Commonwealth Courts Portal into `judicial_reviews.json`, and commit. Drives a real Chrome via nodriver (headful under Xvfb) to get past the tribunal site's Cloudflare challenge (and the Federal Court judgments site's), so it runs in CI; the portal itself is plain HTTP. Deps: `scripts/requirements-tribunal.txt` |
 | `weekly-digest.yml` | Weekly (Sunday, Sydney time), manual | Generate `digest.json` |
 | `send-weekly-email.yml` | Manual (schedule currently disabled) | Send the weekly digest email via the Cloudflare Worker, then, on a production send only, post it to LinkedIn through the Make.com webhook (`scripts/linkedin/digest.py`) |
+| `send-monthly-email.yml` | Manual only | Build a monthly email issue and preview or send it (`generate_monthly_email.py`, `send_monthly_email.py`). Defaults to a dry run to the test audience; uploads the issue and its HTML. See [`docs/monthly-email.md`](docs/monthly-email.md) |
 | `test.yml` | Pull requests touching `scripts/**`, `atproto/**` or `fixtures/*.json`, manual | Run the Python test suite |
 | `frontend-test.yml` | Pull requests touching `frontend/**`, `functions/**` or `fixtures/*.json`, manual | Run the frontend test suite |
 | `check-deploy-assets.yml` | Push touching `data/raw/matters/**`, `frontend/public/**` or the check itself, manual | Guards both Cloudflare Pages limits that fail silently: opens a tracking issue for any asset over the 25 MiB per-file limit, and for the deployment approaching the 20,000-**file** cap (reports at 80%, fails the run once over). See `scripts/check_deploy_assets.py` |

@@ -1,0 +1,76 @@
+name: Send Monthly Email
+
+# Manual only, and a dry run unless you untick it: the monthly email has no
+# schedule yet. See docs/monthly-email.md.
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Month the issue covers, YYYY-MM (blank: the last full month, Sydney time)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Dry run (build the HTML and upload it, send nothing)'
+        required: false
+        default: true
+        type: boolean
+      audience:
+        description: 'Resend audience to send to'
+        required: false
+        default: 'test'
+        type: choice
+        options:
+          - test
+          - production
+
+jobs:
+  send-email:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements.txt
+
+      # Built from the generated data on this checkout, so the figures are
+      # the ones the site is serving. The issue file is not committed back:
+      # the run's artifact is the record of what was built.
+      # The month goes through the environment, never into the script text.
+      - name: Build the issue
+        env:
+          MONTH: ${{ inputs.month }}
+        run: python -m scripts.generate.generate_monthly_email ${MONTH:+--month "$MONTH"}
+
+      - name: Send monthly email
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_MONTHLY_AUDIENCE_ID: ${{ secrets.RESEND_MONTHLY_AUDIENCE_ID }}
+          RESEND_TEST_AUDIENCE_ID: ${{ secrets.RESEND_TEST_AUDIENCE_ID }}
+          AUDIENCE: ${{ inputs.audience }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          OUTPUT: /tmp/monthly_email_preview.html
+          MONTH: ${{ inputs.month }}
+        run: python -m scripts.send_monthly_email ${MONTH:+--month "$MONTH"}
+
+      - name: Upload the issue and its HTML
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: monthly-email
+          path: |
+            data/monthly-email/issue-*.json
+            /tmp/monthly_email_preview.html
+          if-no-files-found: ignore
