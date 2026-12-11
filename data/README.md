@@ -126,6 +126,14 @@ tracked.
   `cli-dist` branch, built from the bundle during the pipeline run; nothing
   consumes these files from `main`.
 
+### `monthly-email/`
+
+Monthly email issues (`issue-YYYY-MM.json`), built by
+`scripts/generate/generate_monthly_email.py` and gitignored: each run rebuilds
+them from the generated data. The hand-written parts live in
+`processed/monthly_email.json` and `processed/monthly_email_features.json`.
+See [`docs/monthly-email.md`](../docs/monthly-email.md).
+
 ### `digest-archive/`
 
 Past weekly digests (`digest-YYYY-MM-DD.json`), retained so the next run

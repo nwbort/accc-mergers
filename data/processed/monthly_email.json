@@ -1,0 +1,32 @@
+{
+  "_README": "The hand-written parts of the monthly email, one entry per issue under `issues`, keyed by the month it covers (YYYY-MM). Every field is optional: an issue with no entry still builds, from the figures alone. `takeaways` is a list of short markdown points for 'The month in brief' (three or four is right; without any, the email uses generated findings instead). `story` is {title, body: [markdown paragraphs], author?} for 'In focus'. `feature` picks the 'On the site' card by its id in monthly_email_features.json (leave it out for that month's rotation). `chart` is one of turnaround, waiver_turnaround or filings (default turnaround). `subject`, `preheader` and `did_you_know` (one markdown line for the footer) override their defaults. Markdown here supports **bold**, *italic* and [links](/mergers/MN-01016); a link starting with / goes to mergers.fyi. Edit, then run `python -m scripts.generate.generate_monthly_email --month YYYY-MM` and `DRY_RUN=true python -m scripts.send_monthly_email --month YYYY-MM` to see it. Anything starting with an underscore is ignored.",
+  "issues": {
+    "_example": {
+      "subject": "Australian mergers in March 2027: the quarter closes",
+      "takeaways": ["A point a partner should take away, with its number."],
+      "story": {"title": "A headline", "body": ["A paragraph.", "Another."], "author": "Nick Twort"},
+      "feature": "current-status",
+      "chart": "filings",
+      "did_you_know": "One figure worth repeating at lunch."
+    },
+    "2026-11": {
+      "_note": "Draft written for review: rewrite or replace any of it.",
+      "takeaways": [
+        "**Filings eased.** 32 notifications were filed in November, down from 43 in October.",
+        "**Decisions held steady.** Phase 1 reviews decided in November took a median 19 business days, one more than the all-time median of 18.",
+        "**Extensions came before referrals again.** Both matters referred to Phase 2 in the first week of December, [Tabcorp – BetMakers](/mergers/MN-20040) and [PSP Investments – AAA Egg Company](/mergers/MN-55024), had their timelines extended in November. 10 of the 11 matters to reach Phase 2 so far had an extension first.",
+        "**Three waivers were declined**, and one was back as a notification within 17 days."
+      ],
+      "story": {
+        "title": "A declined waiver is a detour, not a dead end",
+        "body": [
+          "The ACCC declined three waiver applications in November, among them Australian Venue Co's bid for [The Carson in Melbourne](/mergers/MN-90048). Seventeen days later the same deal was back as a formal notification.",
+          "That is the usual path. Of the 30 waivers declined so far, 20 have come back as notifications, typically about six weeks after the refusal. Of the 18 refiled matters the ACCC has decided, it cleared 17 and stopped assessing the other.",
+          "For a client, a declined waiver mostly costs time: a full Phase 1 review, with a public consultation, on top of the weeks already spent. It is rarely the end of the deal."
+        ]
+      },
+      "feature": "australia-merged",
+      "chart": "turnaround"
+    }
+  }
+}

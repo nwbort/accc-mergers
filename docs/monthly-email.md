@@ -1,0 +1,75 @@
+# The monthly email
+
+A monthly stock take of Australian merger review, written for the reader who
+doesn't want the deal list: partners and general counsel more than the
+associates who already use the site day to day. The weekly digest stays what
+it is, what happened this week, fresh and tight. The monthly says what the
+month added up to.
+
+Nothing sends it on a schedule. The workflow is manual and a dry run unless
+you say otherwise.
+
+## What's in an issue
+
+In order, top to bottom:
+
+1. **The month in brief.** Three or four points a partner can take away. Hand
+   written (`takeaways`); without them, the generator's own findings stand in,
+   so an issue nobody wrote anything for still says something.
+2. **At a glance.** Four figures for the month, each with its change on the
+   month before: notifications filed, the Phase 1 median, waivers decided and
+   declined, and referrals to Phase 2. Under them, the calendar year so far.
+3. **In focus.** One story, hand written. Optional.
+4. **One chart.** Twelve months of bars, the month itself in green, with a
+   reference figure. Drawn as table cells, so it shows in Outlook and needs no
+   image hosting.
+5. **Coming up.** Phase 2 milestones, notices of competition concerns,
+   public benefit dates and Tribunal and Federal Court hearings from the day
+   the issue is built, and a count of Phase 1 decisions due in the next month.
+6. **On the site.** One feature of the site, on the weekly's promo card.
+7. **Did you know?** One line. Optional.
+
+## Where the pieces live
+
+| File | What it holds |
+|------|---------------|
+| `data/processed/monthly_email.json` | The hand-written parts, one entry per issue keyed by the month it covers (`2026-11`): `takeaways`, `story`, `feature`, `chart`, `subject`, `preheader`, `did_you_know`. Every field is optional. Its `_README` key documents each one |
+| `data/processed/monthly_email_features.json` | Every "On the site" card the email can show, by id, and a `rotation` naming the default card for each calendar month. An issue's own `feature` overrides the rotation; an unknown id fails the build |
+| `scripts/generate/generate_monthly_email.py` | Builds an issue from the committed generated data (`mergers/list.json`, `analysis.json`, `phase2.json`, `upcoming-events.json`) and the two files above, into `data/monthly-email/issue-YYYY-MM.json` (gitignored) |
+| `scripts/send_monthly_email.py` | Draws the issue as HTML and text, in the weekly's style and with its helpers, and sends it as a Resend broadcast, or writes a preview |
+| `.github/workflows/send-monthly-email.yml` | Builds and sends (or previews) from GitHub. Manual only |
+
+Months are Sydney months, and every figure is one the site is already
+serving: the issue reads the generated files, not the raw register.
+
+## Writing an issue
+
+1. Add an entry for the month to `data/processed/monthly_email.json`. Start
+   from the generated findings: build the issue once with no entry and read
+   its `findings` for the figures. Markdown supports `**bold**`, `*italic*`
+   and `[links](/mergers/MN-01016)`; a link that starts with `/` goes to
+   mergers.fyi.
+2. Pick the feature (or leave it to the rotation) and the chart:
+   `turnaround` (Phase 1 medians), `waiver_turnaround` or `filings`.
+3. Preview it:
+
+   ```bash
+   python -m scripts.generate.generate_monthly_email --month 2026-11
+   DRY_RUN=true python -m scripts.send_monthly_email --month 2026-11
+   # HTML in /tmp/monthly_email_preview.html, text version on stdout
+   ```
+
+4. Push, then run **Send Monthly Email** from Actions: a dry run first (its
+   artifact holds the issue and the HTML), then a test send, then production.
+
+## Sending
+
+`AUDIENCE=test` sends to `RESEND_TEST_AUDIENCE_ID`; production sends to
+`RESEND_MONTHLY_AUDIENCE_ID`, the monthly's own audience. Neither falls back
+to the other, and production does not borrow the weekly's
+`RESEND_AUDIENCE_ID`: who receives the monthly is decided once, by setting
+that secret, not by a missing variable. Neither secret exists yet.
+
+A test send's subject starts `[TEST]`. The workflow's defaults are a dry run
+to the test audience, so a run started without changing anything sends
+nothing.
