@@ -357,6 +357,48 @@
       },
       "waiver_duration": null
     },
+    "pep-investor-administration-secure-assets-ii-c-pty-ltd": {
+      "id": "pep-investor-administration-secure-assets-ii-c-pty-ltd",
+      "canonical_name": "Pep Investor Administration Secure Assets Ii C Pty Ltd",
+      "members": [
+        {
+          "name": "PEP INVESTOR ADMINISTRATION SECURE ASSETS II C PTY LTD",
+          "identifier": "50 656 710 315",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-05062",
+            "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-11T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
     "riverside-uk-holdco-limited": {
       "id": "riverside-uk-holdco-limited",
       "canonical_name": "Riverside UK Holdco Limited",

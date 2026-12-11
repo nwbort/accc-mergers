@@ -40,6 +40,16 @@
       "is_waiver": false
     },
     {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-11T12:00:00Z",
+      "merger_id": "WA-05062",
+      "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-05062/Pacific Equity Partners \u2013 Energy Bay (WA-05062) - Notification waiver determination - 11 December 2026.pdf"
+    },
+    {
       "type": "notified",
       "title": "Merger notified to ACCC",
       "date": "2026-12-10T12:00:00Z",
@@ -942,6 +952,6 @@
       "is_waiver": false
     }
   ],
-  "count": 96,
+  "count": 97,
   "days_back": 14
 }

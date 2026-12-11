@@ -1,6 +1,6 @@
 {
   "total_mergers": 359,
-  "total_waivers": 612,
+  "total_waivers": 613,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 314,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 582,
+    "Approved": 583,
     "Not approved": 30
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.13235294117647,
-    "median_days": 21.0,
-    "average_business_days": 14.56045751633987,
-    "median_business_days": 15.0
+    "average_days": 21.137030995106034,
+    "median_days": 21,
+    "average_business_days": 14.566068515497554,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 273
+      "count": 274
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 125
+      "count": 126
     },
     {
       "name": "Computer System Design and Related Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-05062",
+      "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
+      "determination": "Approved",
+      "determination_date": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-11T21:36:08+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-20048",
       "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-09T12:00:00Z",
       "page_modified_datetime": "2026-12-09T16:50:21+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-95051",
-      "merger_name": "BGM Joint Venture \u2013 Mining sublease extension for Boddington Gold Mine, WA",
-      "determination": "Approved",
-      "determination_date": "2026-12-09T12:00:00Z",
-      "page_modified_datetime": "2026-12-09T16:47:12+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
