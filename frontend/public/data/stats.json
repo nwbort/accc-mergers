@@ -3,12 +3,12 @@
   "total_waivers": 615,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 314,
-    "Under assessment": 40,
+    "Assessment completed": 315,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 306,
+    "Approved": 307,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,28 +23,28 @@
     "Not approved": 30
   },
   "clearance_rate": {
-    "cleared": 312,
+    "cleared": 313,
     "not_cleared": 2,
-    "total": 314,
+    "total": 315,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.473520249221185,
-    "median_days": 26,
-    "average_business_days": 20.18380062305296,
-    "median_business_days": 18,
+    "average_days": 29.453416149068325,
+    "median_days": 26.0,
+    "average_business_days": 20.17391304347826,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 66,
-        "percentage": 20.6
+        "percentage": 20.5
       },
       "day20": {
-        "count": 231,
+        "count": 232,
         "percentage": 72.0
       },
       "day30": {
-        "count": 299,
-        "percentage": 93.1
+        "count": 300,
+        "percentage": 93.2
       }
     }
   },
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-15054",
+      "merger_name": "Endeavour Group \u2013 retail liquor store and adjacent property on Russell Island (QLD)",
+      "determination": "Approved",
+      "determination_date": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T10:41:08+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-01137",
       "merger_name": "Advent - Vermeg",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-09T12:00:00Z",
       "page_modified_datetime": "2026-12-09T16:59:44+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-15060",
-      "merger_name": "Extra Space Asia \u2013 Wilson Storage business",
-      "determination": "Approved",
-      "determination_date": "2026-12-09T12:00:00Z",
-      "page_modified_datetime": "2026-12-09T16:58:25+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
