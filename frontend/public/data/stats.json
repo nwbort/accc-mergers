@@ -3,12 +3,12 @@
   "total_waivers": 616,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 317,
-    "Under assessment": 38,
+    "Assessment completed": 318,
+    "Under assessment": 37,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 309,
+    "Approved": 310,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 30
   },
   "clearance_rate": {
-    "cleared": 315,
+    "cleared": 316,
     "not_cleared": 2,
-    "total": 317,
+    "total": 318,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.44753086419753,
-    "median_days": 26.0,
-    "average_business_days": 20.169753086419753,
-    "median_business_days": 18.0,
+    "average_days": 29.455384615384617,
+    "median_days": 26,
+    "average_business_days": 20.175384615384615,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
         "count": 66,
-        "percentage": 20.4
+        "percentage": 20.3
       },
       "day20": {
         "count": 233,
-        "percentage": 71.9
+        "percentage": 71.7
       },
       "day30": {
-        "count": 302,
+        "count": 303,
         "percentage": 93.2
       }
     }
@@ -242,6 +242,17 @@
       "has_conditions": false
     },
     {
+      "merger_id": "MN-25024",
+      "merger_name": "Steadfast - Axiom Insurance Brokers",
+      "determination": "Approved",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T16:51:23+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-65044",
       "merger_name": "TDR Capital - OCU Group",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Not approved",
       "determination_date": "2026-12-10T12:00:00Z",
       "page_modified_datetime": "2026-12-10T18:38:37+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-65049",
-      "merger_name": "CoStar Group - Vexcel Group",
-      "determination": "Approved",
-      "determination_date": "2026-12-10T12:00:00Z",
-      "page_modified_datetime": "2026-12-10T16:38:43+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

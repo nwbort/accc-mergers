@@ -15747,13 +15747,16 @@
   {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/steadfast-axiom-insurance-brokers",
     "merger_name": "Steadfast - Axiom Insurance Brokers",
-    "status": "Under assessment",
+    "status": "Assessment completed",
     "merger_id": "MN-25024",
     "effective_notification_datetime": "2026-11-12T12:00:00Z",
     "original_notification_datetime": "2026-11-12T12:00:00Z",
     "stage": "Phase 1 - initial assessment",
     "end_of_determination_period": "2027-01-12T12:00:00Z",
-    "page_modified_datetime": "2026-11-13T08:53:52+11:00",
+    "determination_publication_date": "2026-12-14T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-14T16:51:23+11:00",
     "consultation_response_due_date": "2026-11-20T12:00:00Z",
     "acquirers": [
       {
@@ -15797,6 +15800,43 @@
         "url": "https://www.accc.gov.au/system/files/moderated_files/Steadfast%20-%20Axiom%20Insurance%20Brokers%20-%20questionnaire.docx",
         "url_gh": "/mergers/MN-25024/Steadfast - Axiom Insurance Brokers - questionnaire.pdf",
         "status": "removed"
+      },
+      {
+        "date": "2026-12-14T12:00:00Z",
+        "title": "Steadfast - Axiom Insurance Brokers - Phase 1 Determination",
+        "display_title": "Phase 1 - initial assessment determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Steadfast%20-%20Axiom%20Insurance%20Brokers%20-%20Phase%201%20Determination.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Notified acquisition",
+            "details": "Steadfast Group Limited (Steadfast), via subsidiary QIB Group\nHoldings Pty Ltd (QIB Group), proposes to acquire 100% of the\nissued share capital of Axiom Insurance Brokers Pty Ltd (Axiom)\n(the Acquisition)."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABZE(1) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition may be put into effect."
+          },
+          {
+            "item": "Parties to the Acquisition",
+            "details": "The acquirer, Steadfast, is an ASX-listed company which owns\ninterests in insurance brokers, insurance premium funders, life\ninsurance brokers, insurance agencies and other risk services.\nSteadfast\u2019s general insurance brokers operate across Australia and\nacross industries with the brokerages operating through offices,\nauthorised representatives, referrers and digital channels.\nQIB Group is a Queensland-based insurance brokerage with core\noperations in general insurance broking. In addition to its core\noperations, the Group holds equity interests in a network of\ninsurance broking businesses (QIB Subsidiaries) across more than\n25 offices spanning Queensland, Victoria, New South Wales,\nTasmania and the Northern Territory. QIB Subsidiaries operate under\na range of trading names. In general insurance broking these brands\ninclude Austcover, Regional Insurance Brokers and Steadfast\nTaswide. In specialty general insurance broking these brands\ninclude T&G Insurance Brokers and Oceanic Marine Risks.\nThe target, Axiom, is a Queensland-based insurance brokerage\nfocusing on commercial, agricultural and domestic general\ninsurance products. Axiom operates through regional offices located\nin Chinchilla, Toowoomba, Bell and Goondiwindi."
+          },
+          {
+            "item": "Relevant areas of\ncompetition",
+            "details": "Steadfast and Axiom (together, the Parties) horizontally overlap in\nthe supply of insurance broking services in Queensland."
+          },
+          {
+            "item": "Reasons for determination",
+            "details": "When making a determination in Phase 1, the Australian Competition\nand Consumer Commission (ACCC) undertakes a competition\nassessment and considers whether it is appropriate for an\nacquisition to be approved or subject to further assessment in\nPhase 2 in accordance with section 51ABZJ of the Competition and\nConsumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have\nregard to the object of the Act and all relevant matters, including the\ninterests of consumers.\nFor more information about the ACCC\u2019s approach to considering\nnotified acquisitions, see the ACCC\u2019s merger assessment guidelines\nand interim merger process guidelines.\nIn conducting its competition assessment, the ACCC has considered\nthe information and documents that were submitted with the\nnotification form and publicly available information.\nThe ACCC has determined that the Acquisition may be put into\neffect as it considers that the Acquisition would be unlikely to have\nthe effect of substantially lessening competition in any market. In\nreaching its decision, and based on the material before it, the ACCC\nmakes the following findings.\n\u2022 The increase in market share resulting from the Acquisition is\nestimated to be low.\n\u2022 Steadfast is likely to continue to face competition from multiple\nalternative suppliers of insurance broking services in\nQueensland."
+          },
+          {
+            "item": "Applications for review",
+            "details": "A notifying party, or other person who has been allowed to do so by\nthe Australian Competition Tribunal, may apply for review if they are\ndissatisfied with the determination. Pursuant to section 100C of the\nAct, applications for review of the determination are to be made to\nthe Australian Competition Tribunal before the end of 14 calendar\ndays after this statement of reasons was included on the ACCC\u2019s\nAcquisitions Register. To confirm whether there has been any\napplication for review, please contact the Australian Competition\nTribunal."
+          }
+        ],
+        "url_gh": "/mergers/MN-25024/Steadfast - Axiom Insurance Brokers - Phase 1 Determination.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Phase 1"
       }
     ],
     "is_waiver": false
