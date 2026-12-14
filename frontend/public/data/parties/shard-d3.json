@@ -637,6 +637,11 @@
       "canonical_name": "Persol Holdings Co., Ltd",
       "members": [
         {
+          "name": "PERSOL AUSTRALIA HOLDINGS PTY LTD",
+          "identifier": "58 620 794 130",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "PERSOL HOLDINGS CO., LTD",
           "identifier": null,
           "identifier_type": null
@@ -644,8 +649,7 @@
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
             "merger_id": "MN-25066",
             "merger_name": "Service Stream - Programmed",
@@ -658,7 +662,8 @@
             "notification_date": "2026-12-11T12:00:00Z",
             "determination_date": null
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 1,
