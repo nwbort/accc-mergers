@@ -343,13 +343,13 @@
             "merger_id": "MN-85069",
             "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
             "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
+            "status": "Under assessment",
+            "determination": null,
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": "2026-12-14T12:00:00Z"
+            "determination_date": null
           }
         ],
         "other": []
@@ -358,14 +358,8 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      },
+      "active_count": 1,
+      "phase_duration": null,
       "waiver_duration": null
     },
     "kentik-technologies-inc": {

@@ -11,7 +11,7 @@
       "16": {
         "22": 27,
         "23": 8,
-        "24": 8,
+        "24": 7,
         "25": 3,
         "26": 3,
         "43": 1
@@ -60,7 +60,7 @@
       "23": {
         "31": 2,
         "32": 1,
-        "33": 3,
+        "33": 4,
         "34": 1
       },
       "24": {
@@ -145,7 +145,7 @@
       }
     },
     "stats": {
-      "average": 20.1,
+      "average": 20.2,
       "median": 18.0,
       "min": 15,
       "max": 60,
@@ -490,19 +490,19 @@
         "notifications_filed": 30,
         "notifications": {
           "median": 18,
-          "average": 21.1,
+          "average": 21.3,
           "p90": 34,
           "min": 15,
           "max": 60,
           "count": 35,
           "duration_histogram": {
             "15": 6,
-            "16": 7,
+            "16": 6,
             "17": 4,
             "18": 3,
             "19": 5,
             "21": 3,
-            "23": 1,
+            "23": 2,
             "25": 1,
             "29": 1,
             "34": 1,
@@ -545,8 +545,8 @@
             "percentage": 17.1
           },
           "day20": {
-            "count": 25,
-            "percentage": 71.4
+            "count": 24,
+            "percentage": 68.6
           },
           "day30": {
             "count": 31,
@@ -572,21 +572,21 @@
         "notifications_filed": 101,
         "notifications": {
           "median": 18,
-          "average": 19.9,
+          "average": 20.0,
           "p90": 25,
           "min": 15,
           "max": 60,
           "count": 91,
           "duration_histogram": {
             "15": 18,
-            "16": 11,
+            "16": 10,
             "17": 12,
             "18": 8,
             "19": 11,
             "20": 3,
             "21": 10,
             "22": 1,
-            "23": 3,
+            "23": 4,
             "24": 2,
             "25": 5,
             "26": 1,
@@ -638,8 +638,8 @@
             "percentage": 19.8
           },
           "day20": {
-            "count": 63,
-            "percentage": 69.2
+            "count": 62,
+            "percentage": 68.1
           },
           "day30": {
             "count": 86,
@@ -665,7 +665,7 @@
     "all_time": {
       "notifications": {
         "median": 18.0,
-        "average": 20.1,
+        "average": 20.2,
         "p90": 27,
         "min": 15,
         "max": 60,
@@ -814,8 +814,8 @@
           "count": 36
         },
         {
-          "median": 16.5,
-          "average": 25.1,
+          "median": 17.5,
+          "average": 25.6,
           "count": 14
         }
       ],
@@ -985,20 +985,20 @@
     {
       "code": "F",
       "name": "Wholesale Trade",
-      "average_business_days": 21.4,
-      "median_business_days": 18.0,
-      "average_calendar_days": 31.8,
-      "median_calendar_days": 27.0,
-      "count": 60
+      "average_business_days": 21.5,
+      "median_business_days": 18,
+      "average_calendar_days": 31.9,
+      "median_calendar_days": 27,
+      "count": 59
     },
     {
       "code": "G",
       "name": "Retail Trade",
-      "average_business_days": 21.3,
-      "median_business_days": 18.0,
-      "average_calendar_days": 31.6,
-      "median_calendar_days": 26.0,
-      "count": 46
+      "average_business_days": 21.5,
+      "median_business_days": 18,
+      "average_calendar_days": 31.8,
+      "median_calendar_days": 26,
+      "count": 45
     },
     {
       "code": "D",
@@ -1010,31 +1010,31 @@
       "count": 11
     },
     {
-      "code": "M",
-      "name": "Professional, Scientific and Technical Services",
-      "average_business_days": 20.9,
-      "median_business_days": 18,
-      "average_calendar_days": 30.7,
-      "median_calendar_days": 26,
-      "count": 85
+      "code": "H",
+      "name": "Accommodation and Food Services",
+      "average_business_days": 21.1,
+      "median_business_days": 17,
+      "average_calendar_days": 29.9,
+      "median_calendar_days": 24,
+      "count": 19
     },
     {
       "code": "L",
       "name": "Rental, Hiring and Real Estate Services",
-      "average_business_days": 20.8,
-      "median_business_days": 19,
-      "average_calendar_days": 30.4,
-      "median_calendar_days": 27,
-      "count": 33
+      "average_business_days": 20.9,
+      "median_business_days": 19.0,
+      "average_calendar_days": 30.6,
+      "median_calendar_days": 28.0,
+      "count": 32
     },
     {
-      "code": "H",
-      "name": "Accommodation and Food Services",
-      "average_business_days": 20.8,
-      "median_business_days": 17.0,
-      "average_calendar_days": 29.6,
-      "median_calendar_days": 24.0,
-      "count": 20
+      "code": "M",
+      "name": "Professional, Scientific and Technical Services",
+      "average_business_days": 20.9,
+      "median_business_days": 18.0,
+      "average_calendar_days": 30.7,
+      "median_calendar_days": 26.0,
+      "count": 86
     },
     {
       "code": "N",
@@ -1057,11 +1057,11 @@
     {
       "code": "C",
       "name": "Manufacturing",
-      "average_business_days": 20.1,
-      "median_business_days": 18.0,
-      "average_calendar_days": 29.3,
-      "median_calendar_days": 26.5,
-      "count": 100
+      "average_business_days": 20.2,
+      "median_business_days": 18,
+      "average_calendar_days": 29.4,
+      "median_calendar_days": 27,
+      "count": 99
     },
     {
       "code": "K",
@@ -1075,11 +1075,11 @@
     {
       "code": "E",
       "name": "Construction",
-      "average_business_days": 19.1,
-      "median_business_days": 18,
-      "average_calendar_days": 27.3,
-      "median_calendar_days": 26,
-      "count": 33
+      "average_business_days": 19.2,
+      "median_business_days": 18.0,
+      "average_calendar_days": 27.4,
+      "median_calendar_days": 26.0,
+      "count": 32
     },
     {
       "code": "P",
@@ -1103,26 +1103,27 @@
   "by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 209,
+      "count": 210,
       "outcome_mix": {
-        "Approved": 209
+        "Approved": 210
       },
-      "median_business_days": 17
+      "median_business_days": 17.0
     },
     {
       "division": "A division of the Commission (s19 direction)",
       "count": 93,
       "outcome_mix": {
         "Referred to phase 2": 11,
-        "Approved": 82
+        "Approved": 81,
+        "Unknown": 1
       },
-      "median_business_days": 20
+      "median_business_days": 20.0
     },
     {
       "division": "Not yet determined",
-      "count": 34,
+      "count": 33,
       "outcome_mix": {
-        "Unknown": 34
+        "Unknown": 33
       },
       "median_business_days": null
     },
@@ -1191,14 +1192,14 @@
   "deadline_utilisation": {
     "histogram": {
       "15": 66,
-      "16": 50,
+      "16": 49,
       "17": 37,
       "18": 35,
       "19": 32,
       "20": 14,
       "21": 20,
       "22": 7,
-      "23": 7,
+      "23": 8,
       "24": 7,
       "25": 11,
       "26": 2,
@@ -1289,38 +1290,38 @@
     {
       "code": "G",
       "name": "Retail Trade",
-      "approved": 43,
+      "approved": 42,
       "not_approved": 0,
       "referred": 3,
-      "in_progress": 10,
-      "phase2_referral_rate": 0.065
+      "in_progress": 11,
+      "phase2_referral_rate": 0.067
     },
     {
       "code": "L",
       "name": "Rental, Hiring and Real Estate Services",
-      "approved": 31,
+      "approved": 30,
       "not_approved": 0,
       "referred": 2,
-      "in_progress": 8,
-      "phase2_referral_rate": 0.061
+      "in_progress": 9,
+      "phase2_referral_rate": 0.062
     },
     {
       "code": "M",
       "name": "Professional, Scientific and Technical Services",
-      "approved": 80,
+      "approved": 81,
       "not_approved": 0,
       "referred": 5,
-      "in_progress": 7,
-      "phase2_referral_rate": 0.059
+      "in_progress": 6,
+      "phase2_referral_rate": 0.058
     },
     {
       "code": "F",
       "name": "Wholesale Trade",
-      "approved": 57,
+      "approved": 56,
       "not_approved": 0,
       "referred": 3,
-      "in_progress": 4,
-      "phase2_referral_rate": 0.05
+      "in_progress": 5,
+      "phase2_referral_rate": 0.051
     },
     {
       "code": "K",
@@ -1332,21 +1333,21 @@
       "phase2_referral_rate": 0.036
     },
     {
-      "code": "C",
-      "name": "Manufacturing",
-      "approved": 97,
-      "not_approved": 0,
-      "referred": 3,
-      "in_progress": 8,
-      "phase2_referral_rate": 0.03
-    },
-    {
       "code": "E",
       "name": "Construction",
-      "approved": 32,
+      "approved": 31,
       "not_approved": 0,
       "referred": 1,
-      "in_progress": 3,
+      "in_progress": 4,
+      "phase2_referral_rate": 0.031
+    },
+    {
+      "code": "C",
+      "name": "Manufacturing",
+      "approved": 96,
+      "not_approved": 0,
+      "referred": 3,
+      "in_progress": 9,
       "phase2_referral_rate": 0.03
     },
     {
@@ -1379,10 +1380,10 @@
     {
       "code": "H",
       "name": "Accommodation and Food Services",
-      "approved": 20,
+      "approved": 19,
       "not_approved": 0,
       "referred": 0,
-      "in_progress": 2,
+      "in_progress": 3,
       "phase2_referral_rate": 0.0
     },
     {
