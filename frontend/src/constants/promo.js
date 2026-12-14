@@ -45,11 +45,9 @@ export const AUSTRALIA_MERGED_PROMO = {
   cta: 'Play the year in review',
 };
 
-// What the Android tester banner writes into the feedback form for the reader
-// to finish. Google Play adds testers by the Google account they use there, so
-// the message ends asking for it, with the caret left after it (Feedback.jsx).
+// What the Android tester banner writes into the feedback form.
 export const ANDROID_TESTER_MESSAGE =
-  "I'd like to test the mergers.fyi Android app. The Google account I use on Google Play is: ";
+  "I'd like to test the mergers.fyi Android app. Let me know how I can sign up!";
 
 // A call for testers of the Android app. Shown to everyone, not sniffed from
 // the user agent: the homepage is prerendered, and the pitch already says who
@@ -58,7 +56,7 @@ export const ANDROID_TESTERS_PROMO = {
   campaign: 'android-testers',
   to: `/feedback?message=${encodeURIComponent(ANDROID_TESTER_MESSAGE)}`,
   icon: FaAndroid,
-  title: 'On Android? Help test our new app',
+  title: 'Android user? Help test our new app',
   description: 'Follow mergers and get notified on your phone. Tell us you\'re keen and we\'ll add you to the test',
 };
 
