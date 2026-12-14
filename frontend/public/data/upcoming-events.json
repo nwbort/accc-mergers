@@ -44,6 +44,16 @@
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
       "date": "2026-12-18T12:00:00Z",
+      "merger_id": "MN-05067",
+      "merger_name": "Coles - supermarket site in Whitby, WA",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-14T12:00:00Z"
+    },
+    {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2026-12-18T12:00:00Z",
       "merger_id": "MN-10055",
       "merger_name": "Synergy Business Systems - BBF Industrial",
       "status": "Under assessment",
@@ -443,6 +453,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 44,
+  "count": 45,
   "days_ahead": 60
 }

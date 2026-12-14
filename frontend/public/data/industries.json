@@ -45,8 +45,8 @@
     {
       "code": "4110",
       "name": "Supermarket and Grocery Stores",
-      "merger_count": 36,
-      "notification_count": 14,
+      "merger_count": 37,
+      "notification_count": 15,
       "waiver_count": 22
     },
     {
@@ -141,6 +141,13 @@
       "waiver_count": 19
     },
     {
+      "code": "3211",
+      "name": "Land Development and Subdivision",
+      "merger_count": 20,
+      "notification_count": 6,
+      "waiver_count": 14
+    },
+    {
       "code": "5921",
       "name": "Data Processing and Web Hosting Services",
       "merger_count": 20,
@@ -153,13 +160,6 @@
       "merger_count": 20,
       "notification_count": 11,
       "waiver_count": 9
-    },
-    {
-      "code": "3211",
-      "name": "Land Development and Subdivision",
-      "merger_count": 19,
-      "notification_count": 5,
-      "waiver_count": 14
     },
     {
       "code": "3720",
@@ -197,6 +197,20 @@
       "waiver_count": 15
     },
     {
+      "code": "4122",
+      "name": "Fruit and Vegetable Retailing",
+      "merger_count": 18,
+      "notification_count": 6,
+      "waiver_count": 12
+    },
+    {
+      "code": "4279",
+      "name": "Other Store-Based Retailing n.e.c.",
+      "merger_count": 18,
+      "notification_count": 8,
+      "waiver_count": 10
+    },
+    {
       "code": "3232",
       "name": "Electrical Services",
       "merger_count": 17,
@@ -204,18 +218,18 @@
       "waiver_count": 12
     },
     {
-      "code": "4122",
-      "name": "Fruit and Vegetable Retailing",
-      "merger_count": 17,
-      "notification_count": 5,
-      "waiver_count": 12
+      "code": "6720",
+      "name": "Real Estate Services",
+      "merger_count": 16,
+      "notification_count": 6,
+      "waiver_count": 10
     },
     {
-      "code": "4279",
-      "name": "Other Store-Based Retailing n.e.c.",
-      "merger_count": 17,
-      "notification_count": 7,
-      "waiver_count": 10
+      "code": "6711",
+      "name": "Residential Property Operators",
+      "merger_count": 16,
+      "notification_count": 8,
+      "waiver_count": 8
     },
     {
       "code": "3921",
@@ -251,20 +265,6 @@
       "merger_count": 16,
       "notification_count": 2,
       "waiver_count": 14
-    },
-    {
-      "code": "6720",
-      "name": "Real Estate Services",
-      "merger_count": 15,
-      "notification_count": 5,
-      "waiver_count": 10
-    },
-    {
-      "code": "6711",
-      "name": "Residential Property Operators",
-      "merger_count": 15,
-      "notification_count": 7,
-      "waiver_count": 8
     },
     {
       "code": "6420",
@@ -2528,8 +2528,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 974,
-  "total_notifications": 359,
+  "total_mergers": 975,
+  "total_notifications": 360,
   "total_waivers": 615,
   "total_industries": 361
 }

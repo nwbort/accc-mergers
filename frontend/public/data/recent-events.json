@@ -1,6 +1,15 @@
 {
   "events": [
     {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-05067",
+      "merger_name": "Coles - supermarket site in Whitby, WA",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-12-14T12:00:00Z",
@@ -9,6 +18,16 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-85069/Endeavour - retail liquor site in Cowes, Vic - Phase 1 Determination - 11 December 2026_1.pdf"
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-11T12:00:00Z",
+      "merger_id": "MN-05067",
+      "merger_name": "Coles - supermarket site in Whitby, WA",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-05067/Coles - supermarket site in Whitby WA - third party questionnaire_0.pdf"
     },
     {
       "type": "phase_1_determination",
@@ -956,6 +975,6 @@
       "url_gh": "/mergers/WA-75077/Bank Australia - Police and Nurses Bank (WA-75077) - Notification waiver determination - 27 November 2026_0.pdf"
     }
   ],
-  "count": 97,
+  "count": 99,
   "days_back": 14
 }

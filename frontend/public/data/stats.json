@@ -1,10 +1,10 @@
 {
-  "total_mergers": 359,
+  "total_mergers": 360,
   "total_waivers": 615,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 316,
-    "Under assessment": 38,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -81,7 +81,7 @@
     },
     {
       "name": "Supermarket and Grocery Stores",
-      "count": 36
+      "count": 37
     },
     {
       "name": "Cafes and Restaurants",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-05067",
+      "merger_name": "Coles - supermarket site in Whitby, WA",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T13:09:48+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-10055",
       "merger_name": "Synergy Business Systems - BBF Industrial",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-02T10:42:29+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-85073",
-      "merger_name": "Ampcontrol - POWINS",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T18:23:58+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
