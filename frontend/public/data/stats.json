@@ -1,10 +1,10 @@
 {
-  "total_mergers": 361,
+  "total_mergers": 362,
   "total_waivers": 617,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 319,
-    "Under assessment": 37,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -81,22 +81,32 @@
     },
     {
       "name": "Supermarket and Grocery Stores",
-      "count": 37
+      "count": 38
     },
     {
       "name": "Cafes and Restaurants",
       "count": 34
     },
     {
-      "name": "Engineering Design and Engineering Consulting Services",
+      "name": "Liquor Retailing",
       "count": 33
     },
     {
-      "name": "Liquor Retailing",
-      "count": 32
+      "name": "Engineering Design and Engineering Consulting Services",
+      "count": 33
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-65046",
+      "merger_name": "Metcash \u2013 15 Peries IGA Stores and Independent Produce Professionals",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:44:26+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-05067",
       "merger_name": "Coles - supermarket site in Whitby, WA",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-02T12:00:00Z",
       "page_modified_datetime": "2026-12-03T14:35:15+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-05066",
-      "merger_name": "HIBV and F7 \u2013 Greenstone",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T16:40:38+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

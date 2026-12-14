@@ -45,8 +45,8 @@
     {
       "code": "4110",
       "name": "Supermarket and Grocery Stores",
-      "merger_count": 37,
-      "notification_count": 15,
+      "merger_count": 38,
+      "notification_count": 16,
       "waiver_count": 22
     },
     {
@@ -57,18 +57,18 @@
       "waiver_count": 26
     },
     {
+      "code": "4123",
+      "name": "Liquor Retailing",
+      "merger_count": 33,
+      "notification_count": 15,
+      "waiver_count": 18
+    },
+    {
       "code": "6923",
       "name": "Engineering Design and Engineering Consulting Services",
       "merger_count": 33,
       "notification_count": 12,
       "waiver_count": 21
-    },
-    {
-      "code": "4123",
-      "name": "Liquor Retailing",
-      "merger_count": 32,
-      "notification_count": 14,
-      "waiver_count": 18
     },
     {
       "code": "4400",
@@ -421,6 +421,13 @@
       "waiver_count": 8
     },
     {
+      "code": "3609",
+      "name": "Other Grocery Wholesaling",
+      "merger_count": 10,
+      "notification_count": 5,
+      "waiver_count": 5
+    },
+    {
       "code": "5809",
       "name": "Other Telecommunications Services",
       "merger_count": 10,
@@ -475,13 +482,6 @@
       "merger_count": 10,
       "notification_count": 4,
       "waiver_count": 6
-    },
-    {
-      "code": "3609",
-      "name": "Other Grocery Wholesaling",
-      "merger_count": 9,
-      "notification_count": 4,
-      "waiver_count": 5
     },
     {
       "code": "9412",
@@ -554,6 +554,13 @@
       "waiver_count": 2
     },
     {
+      "code": "3606",
+      "name": "Liquor and Tobacco Product Wholesaling",
+      "merger_count": 8,
+      "notification_count": 7,
+      "waiver_count": 1
+    },
+    {
       "code": "6221",
       "name": "Banking",
       "merger_count": 8,
@@ -617,13 +624,6 @@
       "waiver_count": 6
     },
     {
-      "code": "3606",
-      "name": "Liquor and Tobacco Product Wholesaling",
-      "merger_count": 7,
-      "notification_count": 6,
-      "waiver_count": 1
-    },
-    {
       "code": "4251",
       "name": "Clothing Retailing",
       "merger_count": 7,
@@ -682,6 +682,13 @@
     {
       "code": "1133",
       "name": "Cheese and Other Dairy Product Manufacturing",
+      "merger_count": 6,
+      "notification_count": 5,
+      "waiver_count": 1
+    },
+    {
+      "code": "3603",
+      "name": "Dairy Produce Wholesaling",
       "merger_count": 6,
       "notification_count": 5,
       "waiver_count": 1
@@ -806,13 +813,6 @@
       "waiver_count": 3
     },
     {
-      "code": "3603",
-      "name": "Dairy Produce Wholesaling",
-      "merger_count": 5,
-      "notification_count": 4,
-      "waiver_count": 1
-    },
-    {
       "code": "3493",
       "name": "Telecommunication Goods Wholesaling",
       "merger_count": 5,
@@ -916,6 +916,13 @@
       "merger_count": 5,
       "notification_count": 2,
       "waiver_count": 3
+    },
+    {
+      "code": "3605",
+      "name": "Fruit and Vegetable Wholesaling",
+      "merger_count": 5,
+      "notification_count": 3,
+      "waiver_count": 2
     },
     {
       "code": "5521",
@@ -1091,13 +1098,6 @@
       "merger_count": 4,
       "notification_count": 4,
       "waiver_count": 0
-    },
-    {
-      "code": "3605",
-      "name": "Fruit and Vegetable Wholesaling",
-      "merger_count": 4,
-      "notification_count": 2,
-      "waiver_count": 2
     },
     {
       "code": "0143",
@@ -1653,6 +1653,13 @@
       "waiver_count": 0
     },
     {
+      "code": "3602",
+      "name": "Meat, Poultry and Smallgoods Wholesaling",
+      "merger_count": 2,
+      "notification_count": 2,
+      "waiver_count": 0
+    },
+    {
       "code": "5910",
       "name": "Internet Service Providers and Web Search Portals",
       "merger_count": 2,
@@ -2087,13 +2094,6 @@
       "waiver_count": 0
     },
     {
-      "code": "3602",
-      "name": "Meat, Poultry and Smallgoods Wholesaling",
-      "merger_count": 1,
-      "notification_count": 1,
-      "waiver_count": 0
-    },
-    {
       "code": "3912",
       "name": "Motorcycle Retailing",
       "merger_count": 1,
@@ -2180,6 +2180,20 @@
     {
       "code": "2422",
       "name": "Communication Equipment Manufacturing",
+      "merger_count": 1,
+      "notification_count": 1,
+      "waiver_count": 0
+    },
+    {
+      "code": "3601",
+      "name": "General Line Grocery Wholesaling",
+      "merger_count": 1,
+      "notification_count": 1,
+      "waiver_count": 0
+    },
+    {
+      "code": "3604",
+      "name": "Fish and Seafood Wholesaling",
       "merger_count": 1,
       "notification_count": 1,
       "waiver_count": 0
@@ -2542,8 +2556,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 978,
-  "total_notifications": 361,
+  "total_mergers": 979,
+  "total_notifications": 362,
   "total_waivers": 617,
-  "total_industries": 363
+  "total_industries": 365
 }

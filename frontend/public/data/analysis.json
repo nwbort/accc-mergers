@@ -364,7 +364,7 @@
       31,
       43,
       32,
-      15
+      16
     ],
     "waivers": [
       0,
@@ -440,7 +440,7 @@
       32,
       41,
       37,
-      37
+      38
     ],
     "waivers": [
       0,
@@ -487,7 +487,7 @@
     "windows": [
       {
         "days": 30,
-        "notifications_filed": 31,
+        "notifications_filed": 32,
         "notifications": {
           "median": 18,
           "average": 21.2,
@@ -570,7 +570,7 @@
       },
       {
         "days": 90,
-        "notifications_filed": 102,
+        "notifications_filed": 103,
         "notifications": {
           "median": 18,
           "average": 20.0,
@@ -684,33 +684,33 @@
     "pre_notification": {
       "windows": [
         {
-          "median": 21,
-          "average": 21.7,
+          "median": 21.0,
+          "average": 22.0,
           "p90": 35,
           "min": 5,
           "max": 57,
-          "count": 31,
+          "count": 32,
           "days": 30,
           "median_delta": 6.0
         },
         {
-          "median": 19.0,
-          "average": 22.2,
+          "median": 19,
+          "average": 22.3,
           "p90": 39,
           "min": 0,
           "max": 128,
-          "count": 102,
+          "count": 103,
           "days": 90,
-          "median_delta": 4.0
+          "median_delta": 4
         }
       ],
       "all_time": {
-        "median": 15.0,
+        "median": 15,
         "average": 18.4,
         "p90": 35,
         "min": 0,
         "max": 128,
-        "count": 348
+        "count": 349
       }
     },
     "monthly": {
@@ -924,7 +924,7 @@
         32,
         41,
         37,
-        37
+        38
       ]
     }
   },
@@ -1121,9 +1121,9 @@
     },
     {
       "division": "Not yet determined",
-      "count": 33,
+      "count": 34,
       "outcome_mix": {
-        "Unknown": 33
+        "Unknown": 34
       },
       "median_business_days": null
     },
@@ -1258,7 +1258,7 @@
       "delta_calendar_days": 2
     }
   ],
-  "restart_rate": 0.0139,
+  "restart_rate": 0.0138,
   "outcomes_by_division": [
     {
       "code": "R",
@@ -1293,7 +1293,7 @@
       "approved": 43,
       "not_approved": 0,
       "referred": 3,
-      "in_progress": 10,
+      "in_progress": 11,
       "phase2_referral_rate": 0.065
     },
     {
@@ -1320,7 +1320,7 @@
       "approved": 57,
       "not_approved": 0,
       "referred": 3,
-      "in_progress": 4,
+      "in_progress": 5,
       "phase2_referral_rate": 0.05
     },
     {
@@ -1460,7 +1460,7 @@
     },
     {
       "quarter": "2026-Q4",
-      "notifications": 90,
+      "notifications": 91,
       "referred": 1
     }
   ]
