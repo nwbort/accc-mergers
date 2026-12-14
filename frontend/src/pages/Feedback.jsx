@@ -16,6 +16,9 @@ export default function Feedback() {
   // matter so the reply arrives attached to something.
   const [searchParams] = useSearchParams();
   const prefill = (searchParams.get('message') || '').slice(0, MAX_MESSAGE_LENGTH);
+  // A link that needs a way back to the sender (the Android tester banner)
+  // asks for the email with ?email=required. Anywhere else it stays optional.
+  const emailRequired = searchParams.get('email') === 'required';
   const [message, setMessage] = useState(prefill);
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
@@ -35,7 +38,7 @@ export default function Feedback() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!message.trim() || !turnstileToken) return;
+    if (!message.trim() || !turnstileToken || (emailRequired && !email.trim())) return;
     setStatus('loading');
     setErrorMsg('');
     try {
@@ -105,11 +108,20 @@ export default function Feedback() {
               </div>
               <div>
                 <label htmlFor="feedback-email" className="block text-sm font-medium text-gray-700 mb-1">
-                  Email <span className="text-gray-500 font-normal">(optional, if you'd like a reply)</span>
+                  Email{' '}
+                  {emailRequired ? (
+                    <>
+                      <span className="text-red-600" aria-hidden="true">*</span>
+                      <span className="sr-only">(required)</span>
+                    </>
+                  ) : (
+                    <span className="text-gray-500 font-normal">(optional, if you'd like a reply)</span>
+                  )}
                 </label>
                 <input
                   id="feedback-email"
                   type="email"
+                  required={emailRequired}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
@@ -123,7 +135,7 @@ export default function Feedback() {
               )}
               <button
                 type="submit"
-                disabled={status === 'loading' || !message.trim() || !turnstileToken}
+                disabled={status === 'loading' || !message.trim() || (emailRequired && !email.trim()) || !turnstileToken}
                 className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark disabled:opacity-50"
               >
                 {status === 'loading' ? 'Sending…' : 'Send feedback'}

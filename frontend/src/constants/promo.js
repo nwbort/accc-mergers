@@ -45,7 +45,8 @@ export const AUSTRALIA_MERGED_PROMO = {
   cta: 'Play the year in review',
 };
 
-// What the Android tester banner writes into the feedback form.
+// What the Android tester banner writes into the feedback form, which it opens
+// with the email required: a sign-up is no use without a way to reply.
 export const ANDROID_TESTER_MESSAGE =
   "I'd like to test the mergers.fyi Android app. Let me know how I can sign up!";
 
@@ -54,7 +55,7 @@ export const ANDROID_TESTER_MESSAGE =
 // it is for.
 export const ANDROID_TESTERS_PROMO = {
   campaign: 'android-testers',
-  to: `/feedback?message=${encodeURIComponent(ANDROID_TESTER_MESSAGE)}`,
+  to: `/feedback?message=${encodeURIComponent(ANDROID_TESTER_MESSAGE)}&email=required`,
   icon: FaAndroid,
   title: 'Android user? Help test our new app',
   description: 'Follow mergers and get notified on your phone. Tell us you\'re keen and we\'ll add you to the test',

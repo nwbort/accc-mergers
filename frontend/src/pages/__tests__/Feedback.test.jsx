@@ -40,4 +40,18 @@ describe('Feedback', () => {
 
     expect(screen.getByLabelText(/Message/)).toHaveValue('x'.repeat(5000));
   });
+
+  it('leaves the email optional by default', () => {
+    renderAt('/feedback');
+
+    expect(screen.getByLabelText(/Email/)).not.toBeRequired();
+    expect(screen.getByText(/optional, if you'd like a reply/)).toBeInTheDocument();
+  });
+
+  it('requires the email when the link asks for it', () => {
+    renderAt('/feedback?email=required');
+
+    expect(screen.getByLabelText(/Email/)).toBeRequired();
+    expect(screen.queryByText(/optional, if you'd like a reply/)).not.toBeInTheDocument();
+  });
 });

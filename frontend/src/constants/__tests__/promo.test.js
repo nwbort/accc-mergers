@@ -32,9 +32,10 @@ describe("the dashboard's Android tester banner", () => {
       .toBe(DASHBOARD_PROMOS.indexOf(AUSTRALIA_MERGED_PROMO) + 1);
   });
 
-  it('opens the feedback form with the request already written', () => {
+  it('opens the feedback form with the request written and the email required', () => {
     const url = new URL(ANDROID_TESTERS_PROMO.to, 'https://mergers.fyi');
     expect(url.pathname).toBe('/feedback');
     expect(url.searchParams.get('message')).toBe(ANDROID_TESTER_MESSAGE);
+    expect(url.searchParams.get('email')).toBe('required');
   });
 });
