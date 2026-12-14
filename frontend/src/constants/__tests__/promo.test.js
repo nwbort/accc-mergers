@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ANDROID_TESTERS_PROMO,
+  ANDROID_TESTER_MESSAGE,
   AUSTRALIA_MERGED_PROMO,
   DASHBOARD_PROMOS,
   DIGEST_PROMOS,
@@ -21,5 +23,18 @@ describe('the digest page\'s Australia Merged banner', () => {
     expect(promo.resolve(new Date('2026-12-07T09:00:00+11:00'))).not.toBeNull();
     expect(promo.resolve(new Date('2027-01-08T23:59:00+11:00'))).not.toBeNull();
     expect(promo.resolve(new Date('2027-01-09T00:00:00+11:00'))).toBeNull();
+  });
+});
+
+describe("the dashboard's Android tester banner", () => {
+  it('runs under the Australia Merged banner', () => {
+    expect(DASHBOARD_PROMOS.indexOf(ANDROID_TESTERS_PROMO))
+      .toBe(DASHBOARD_PROMOS.indexOf(AUSTRALIA_MERGED_PROMO) + 1);
+  });
+
+  it('opens the feedback form with the request already written', () => {
+    const url = new URL(ANDROID_TESTERS_PROMO.to, 'https://mergers.fyi');
+    expect(url.pathname).toBe('/feedback');
+    expect(url.searchParams.get('message')).toBe(ANDROID_TESTER_MESSAGE);
   });
 });
