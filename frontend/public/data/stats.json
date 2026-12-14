@@ -1,6 +1,6 @@
 {
   "total_mergers": 362,
-  "total_waivers": 618,
+  "total_waivers": 619,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 319,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 588,
+    "Approved": 589,
     "Not approved": 30
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.168284789644012,
-    "median_days": 22.0,
-    "average_business_days": 14.592233009708737,
-    "median_business_days": 15.0
+    "average_days": 21.17285945072698,
+    "median_days": 22,
+    "average_business_days": 14.594507269789984,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 277
+      "count": 278
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 128
+      "count": 129
     },
     {
       "name": "Computer System Design and Related Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-55050",
+      "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
+      "determination": "Approved",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T18:30:38+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-25067",
       "merger_name": "Irth Solutions \u2013 Mipela GeoSolutions",
       "determination": "Approved",
@@ -338,17 +349,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-20048",
-      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
-      "determination": "Approved",
-      "determination_date": "2026-12-11T12:00:00Z",
-      "page_modified_datetime": "2026-12-11T11:09:13+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]
