@@ -19,7 +19,7 @@
  * as a PromoCard.
  */
 
-import { FaArrowRightArrowLeft } from 'react-icons/fa6';
+import { FaAndroid, FaArrowRightArrowLeft } from 'react-icons/fa6';
 import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 
 // Waivers the ACCC declined that came back as formal notifications. Links to
@@ -45,9 +45,26 @@ export const AUSTRALIA_MERGED_PROMO = {
   cta: 'Play the year in review',
 };
 
+// What the Android tester banner writes into the feedback form, which it opens
+// with the email required: a sign-up is no use without a way to reply.
+export const ANDROID_TESTER_MESSAGE =
+  "I'd like to test the mergers.fyi Android app. Let me know how I can sign up!";
+
+// A call for testers of the Android app. Shown to everyone, not sniffed from
+// the user agent: the homepage is prerendered, and the pitch already says who
+// it is for.
+export const ANDROID_TESTERS_PROMO = {
+  campaign: 'android-testers',
+  to: `/feedback?message=${encodeURIComponent(ANDROID_TESTER_MESSAGE)}&email=required`,
+  icon: FaAndroid,
+  title: 'Android user? Help test our new app',
+  description: 'Follow mergers and get notified on your phone. Tell us you\'re keen and we\'ll add you to the test',
+};
+
 // REFILED_WAIVERS_PROMO is kept for reuse but not currently run.
 export const DASHBOARD_PROMOS = [
   AUSTRALIA_MERGED_PROMO,
+  ANDROID_TESTERS_PROMO,
 ];
 
 // When the digest page stops carrying the Australia Merged banner: once Friday
