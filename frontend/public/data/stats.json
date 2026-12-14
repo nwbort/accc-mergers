@@ -1,6 +1,6 @@
 {
   "total_mergers": 362,
-  "total_waivers": 617,
+  "total_waivers": 618,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 319,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 587,
+    "Approved": 588,
     "Not approved": 30
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.157212317666126,
-    "median_days": 22,
-    "average_business_days": 14.583468395461912,
-    "median_business_days": 15
+    "average_days": 21.168284789644012,
+    "median_days": 22.0,
+    "average_business_days": 14.592233009708737,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 276
+      "count": 277
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -65,7 +65,7 @@
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 100
+      "count": 101
     },
     {
       "name": "Non-Residential Property Operators",
@@ -84,15 +84,15 @@
       "count": 38
     },
     {
+      "name": "Engineering Design and Engineering Consulting Services",
+      "count": 34
+    },
+    {
       "name": "Cafes and Restaurants",
       "count": 34
     },
     {
       "name": "Liquor Retailing",
-      "count": 33
-    },
-    {
-      "name": "Engineering Design and Engineering Consulting Services",
       "count": 33
     }
   ],
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-25067",
+      "merger_name": "Irth Solutions \u2013 Mipela GeoSolutions",
+      "determination": "Approved",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T18:14:52+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-55054",
       "merger_name": "Associated Planners Financial Services - Blueprint Planning",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-11T12:00:00Z",
       "page_modified_datetime": "2026-12-11T11:09:13+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-10042",
-      "merger_name": "Endeavour Group \u2013 retail liquor site in Forster, NSW",
-      "determination": "Approved",
-      "determination_date": "2026-12-11T12:00:00Z",
-      "page_modified_datetime": "2026-12-11T10:16:28+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
