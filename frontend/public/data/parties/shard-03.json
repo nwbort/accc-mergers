@@ -130,6 +130,11 @@
         },
         {
           "name": "EQT Fund Management S.\u00e0 r.l.",
+          "identifier": "Luxembourg Company Registration Number B167972",
+          "identifier_type": null
+        },
+        {
+          "name": "EQT Fund Management S.\u00e0 r.l.",
           "identifier": "Luxembourg company number B167.972",
           "identifier_type": null
         },
@@ -274,6 +279,18 @@
         "target": [],
         "other": [
           {
+            "merger_id": "WA-30049",
+            "merger_name": "EQT Fund Management - QIAGEN",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-14T12:00:00Z"
+          },
+          {
             "merger_id": "MN-01122",
             "merger_name": "Flick \u2013 GC Pest Control",
             "is_waiver": false,
@@ -347,10 +364,10 @@
           }
         ]
       },
-      "merger_count": 13,
+      "merger_count": 14,
       "phase_1_count": 4,
       "phase_2_count": 1,
-      "waiver_count": 8,
+      "waiver_count": 9,
       "active_count": 1,
       "phase_duration": {
         "average_days": 41.5,
@@ -360,11 +377,11 @@
         "completed_count": 4
       },
       "waiver_duration": {
-        "average_days": 20.5,
-        "median_days": 21.0,
-        "average_business_days": 14.125,
-        "median_business_days": 15.0,
-        "completed_count": 8
+        "average_days": 20.88888888888889,
+        "median_days": 22,
+        "average_business_days": 14.333333333333334,
+        "median_business_days": 16,
+        "completed_count": 9
       }
     },
     "etc-group": {
