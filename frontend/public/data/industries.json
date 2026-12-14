@@ -57,18 +57,18 @@
       "waiver_count": 26
     },
     {
+      "code": "6923",
+      "name": "Engineering Design and Engineering Consulting Services",
+      "merger_count": 33,
+      "notification_count": 12,
+      "waiver_count": 21
+    },
+    {
       "code": "4123",
       "name": "Liquor Retailing",
       "merger_count": 32,
       "notification_count": 14,
       "waiver_count": 18
-    },
-    {
-      "code": "6923",
-      "name": "Engineering Design and Engineering Consulting Services",
-      "merger_count": 32,
-      "notification_count": 11,
-      "waiver_count": 21
     },
     {
       "code": "4400",
@@ -87,8 +87,8 @@
     {
       "code": "3109",
       "name": "Other Heavy and Civil Engineering Construction",
-      "merger_count": 27,
-      "notification_count": 13,
+      "merger_count": 28,
+      "notification_count": 14,
       "waiver_count": 14
     },
     {
@@ -101,8 +101,8 @@
     {
       "code": "3020",
       "name": "Non-Residential Building Construction",
-      "merger_count": 25,
-      "notification_count": 9,
+      "merger_count": 26,
+      "notification_count": 10,
       "waiver_count": 16
     },
     {
@@ -197,6 +197,13 @@
       "waiver_count": 15
     },
     {
+      "code": "3232",
+      "name": "Electrical Services",
+      "merger_count": 18,
+      "notification_count": 6,
+      "waiver_count": 12
+    },
+    {
       "code": "4122",
       "name": "Fruit and Vegetable Retailing",
       "merger_count": 18,
@@ -209,13 +216,6 @@
       "merger_count": 18,
       "notification_count": 8,
       "waiver_count": 10
-    },
-    {
-      "code": "3232",
-      "name": "Electrical Services",
-      "merger_count": 17,
-      "notification_count": 5,
-      "waiver_count": 12
     },
     {
       "code": "2419",
@@ -421,6 +421,13 @@
       "waiver_count": 8
     },
     {
+      "code": "5809",
+      "name": "Other Telecommunications Services",
+      "merger_count": 10,
+      "notification_count": 2,
+      "waiver_count": 8
+    },
+    {
       "code": "3233",
       "name": "Air Conditioning and Heating Services",
       "merger_count": 10,
@@ -456,6 +463,13 @@
       "waiver_count": 6
     },
     {
+      "code": "3101",
+      "name": "Road and Bridge Construction",
+      "merger_count": 10,
+      "notification_count": 4,
+      "waiver_count": 6
+    },
+    {
       "code": "7220",
       "name": "Travel Agency and Tour Arrangement Services",
       "merger_count": 10,
@@ -470,13 +484,6 @@
       "waiver_count": 5
     },
     {
-      "code": "5809",
-      "name": "Other Telecommunications Services",
-      "merger_count": 9,
-      "notification_count": 1,
-      "waiver_count": 8
-    },
-    {
       "code": "9412",
       "name": "Automotive Body, Paint and Interior Repair",
       "merger_count": 9,
@@ -484,11 +491,25 @@
       "waiver_count": 3
     },
     {
-      "code": "3101",
-      "name": "Road and Bridge Construction",
+      "code": "7212",
+      "name": "Labour Supply Services",
       "merger_count": 9,
       "notification_count": 3,
       "waiver_count": 6
+    },
+    {
+      "code": "7211",
+      "name": "Employment Placement and Recruitment Services",
+      "merger_count": 9,
+      "notification_count": 2,
+      "waiver_count": 7
+    },
+    {
+      "code": "9429",
+      "name": "Other Machinery and Equipment Repair and Maintenance",
+      "merger_count": 9,
+      "notification_count": 5,
+      "waiver_count": 4
     },
     {
       "code": "2640",
@@ -526,13 +547,6 @@
       "waiver_count": 6
     },
     {
-      "code": "7212",
-      "name": "Labour Supply Services",
-      "merger_count": 8,
-      "notification_count": 2,
-      "waiver_count": 6
-    },
-    {
       "code": "1214",
       "name": "Wine and Other Alcoholic Beverage Manufacturing",
       "merger_count": 8,
@@ -554,18 +568,11 @@
       "waiver_count": 6
     },
     {
-      "code": "9429",
-      "name": "Other Machinery and Equipment Repair and Maintenance",
+      "code": "2630",
+      "name": "Electricity Distribution",
       "merger_count": 8,
-      "notification_count": 4,
-      "waiver_count": 4
-    },
-    {
-      "code": "7211",
-      "name": "Employment Placement and Recruitment Services",
-      "merger_count": 8,
-      "notification_count": 1,
-      "waiver_count": 7
+      "notification_count": 3,
+      "waiver_count": 5
     },
     {
       "code": "8512",
@@ -645,13 +652,6 @@
       "waiver_count": 6
     },
     {
-      "code": "2630",
-      "name": "Electricity Distribution",
-      "merger_count": 7,
-      "notification_count": 2,
-      "waiver_count": 5
-    },
-    {
       "code": "1852",
       "name": "Cosmetic and Toiletry Preparation Manufacturing",
       "merger_count": 7,
@@ -717,6 +717,27 @@
     {
       "code": "2394",
       "name": "Aircraft Manufacturing and Repair Services",
+      "merger_count": 6,
+      "notification_count": 2,
+      "waiver_count": 4
+    },
+    {
+      "code": "3299",
+      "name": "Other Construction Services n.e.c.",
+      "merger_count": 6,
+      "notification_count": 3,
+      "waiver_count": 3
+    },
+    {
+      "code": "7291",
+      "name": "Office Administrative Services",
+      "merger_count": 6,
+      "notification_count": 1,
+      "waiver_count": 5
+    },
+    {
+      "code": "8101",
+      "name": "Technical and Vocational Education and Training",
       "merger_count": 6,
       "notification_count": 2,
       "waiver_count": 4
@@ -967,20 +988,6 @@
       "waiver_count": 4
     },
     {
-      "code": "8101",
-      "name": "Technical and Vocational Education and Training",
-      "merger_count": 5,
-      "notification_count": 1,
-      "waiver_count": 4
-    },
-    {
-      "code": "3299",
-      "name": "Other Construction Services n.e.c.",
-      "merger_count": 5,
-      "notification_count": 2,
-      "waiver_count": 3
-    },
-    {
       "code": "6631",
       "name": "Heavy Machinery and Scaffolding Rental and Hiring",
       "merger_count": 5,
@@ -1011,13 +1018,6 @@
     {
       "code": "5801",
       "name": "Wired Telecommunications Network Operation",
-      "merger_count": 5,
-      "notification_count": 0,
-      "waiver_count": 5
-    },
-    {
-      "code": "7291",
-      "name": "Office Administrative Services",
       "merger_count": 5,
       "notification_count": 0,
       "waiver_count": 5
@@ -1310,6 +1310,13 @@
       "waiver_count": 0
     },
     {
+      "code": "7311",
+      "name": "Building and Other Industrial Cleaning Services",
+      "merger_count": 3,
+      "notification_count": 2,
+      "waiver_count": 1
+    },
+    {
       "code": "2110",
       "name": "Iron Smelting and Steel Manufacturing",
       "merger_count": 3,
@@ -1385,6 +1392,27 @@
       "merger_count": 3,
       "notification_count": 1,
       "waiver_count": 2
+    },
+    {
+      "code": "2811",
+      "name": "Water Supply",
+      "merger_count": 3,
+      "notification_count": 2,
+      "waiver_count": 1
+    },
+    {
+      "code": "3291",
+      "name": "Landscape Construction Services",
+      "merger_count": 3,
+      "notification_count": 1,
+      "waiver_count": 2
+    },
+    {
+      "code": "6921",
+      "name": "Architectural Services",
+      "merger_count": 3,
+      "notification_count": 2,
+      "waiver_count": 1
     },
     {
       "code": "1192",
@@ -1597,13 +1625,6 @@
       "waiver_count": 0
     },
     {
-      "code": "7311",
-      "name": "Building and Other Industrial Cleaning Services",
-      "merger_count": 2,
-      "notification_count": 1,
-      "waiver_count": 1
-    },
-    {
       "code": "3711",
       "name": "Textile Product Wholesaling",
       "merger_count": 2,
@@ -1641,6 +1662,13 @@
     {
       "code": "0131",
       "name": "Grape Growing",
+      "merger_count": 2,
+      "notification_count": 1,
+      "waiver_count": 1
+    },
+    {
+      "code": "4513",
+      "name": "Catering Services",
       "merger_count": 2,
       "notification_count": 1,
       "waiver_count": 1
@@ -1702,22 +1730,8 @@
       "waiver_count": 1
     },
     {
-      "code": "6921",
-      "name": "Architectural Services",
-      "merger_count": 2,
-      "notification_count": 1,
-      "waiver_count": 1
-    },
-    {
       "code": "1499",
       "name": "Other Wood Product Manufacturing n.e.c.",
-      "merger_count": 2,
-      "notification_count": 1,
-      "waiver_count": 1
-    },
-    {
-      "code": "2811",
-      "name": "Water Supply",
       "merger_count": 2,
       "notification_count": 1,
       "waiver_count": 1
@@ -1830,13 +1844,6 @@
     {
       "code": "4259",
       "name": "Other Personal Accessory Retailing",
-      "merger_count": 2,
-      "notification_count": 0,
-      "waiver_count": 2
-    },
-    {
-      "code": "3291",
-      "name": "Landscape Construction Services",
       "merger_count": 2,
       "notification_count": 0,
       "waiver_count": 2
@@ -2115,6 +2122,20 @@
       "waiver_count": 0
     },
     {
+      "code": "3244",
+      "name": "Painting and Decorating Services",
+      "merger_count": 1,
+      "notification_count": 1,
+      "waiver_count": 0
+    },
+    {
+      "code": "7313",
+      "name": "Gardening Services",
+      "merger_count": 1,
+      "notification_count": 1,
+      "waiver_count": 0
+    },
+    {
       "code": "2312",
       "name": "Motor Vehicle Body and Trailer Manufacturing",
       "merger_count": 1,
@@ -2292,13 +2313,6 @@
     {
       "code": "3224",
       "name": "Structural Steel Erection Services",
-      "merger_count": 1,
-      "notification_count": 0,
-      "waiver_count": 1
-    },
-    {
-      "code": "4513",
-      "name": "Catering Services",
       "merger_count": 1,
       "notification_count": 0,
       "waiver_count": 1
@@ -2528,8 +2542,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 977,
-  "total_notifications": 360,
+  "total_mergers": 978,
+  "total_notifications": 361,
   "total_waivers": 617,
-  "total_industries": 361
+  "total_industries": 363
 }

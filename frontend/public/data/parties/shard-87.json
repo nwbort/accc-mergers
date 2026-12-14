@@ -211,6 +211,42 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "persol-australia-holdings-pty-ltd": {
+      "id": "persol-australia-holdings-pty-ltd",
+      "canonical_name": "Persol Australia Holdings Pty Ltd",
+      "members": [
+        {
+          "name": "PERSOL AUSTRALIA HOLDINGS PTY LTD",
+          "identifier": "58 620 794 130",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-25066",
+            "merger_name": "Service Stream - Programmed",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-11T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
     }
   }
 }

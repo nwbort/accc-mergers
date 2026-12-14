@@ -1,10 +1,10 @@
 {
-  "total_mergers": 360,
+  "total_mergers": 361,
   "total_waivers": 617,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 319,
-    "Under assessment": 36,
+    "Under assessment": 37,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -88,11 +88,11 @@
       "count": 34
     },
     {
-      "name": "Liquor Retailing",
-      "count": 32
+      "name": "Engineering Design and Engineering Consulting Services",
+      "count": 33
     },
     {
-      "name": "Engineering Design and Engineering Consulting Services",
+      "name": "Liquor Retailing",
       "count": 32
     }
   ],
@@ -104,6 +104,16 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-14T12:00:00Z",
       "page_modified_datetime": "2026-12-14T13:15:47+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-25066",
+      "merger_name": "Service Stream - Programmed",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:26:45+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-01T12:00:00Z",
       "page_modified_datetime": "2026-12-02T16:40:38+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-15062",
-      "merger_name": "ARA Group \u2013 Optic Security Group",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T10:42:29+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
