@@ -3,12 +3,12 @@
   "total_waivers": 615,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 316,
-    "Under assessment": 39,
+    "Assessment completed": 317,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 308,
+    "Approved": 309,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 30
   },
   "clearance_rate": {
-    "cleared": 314,
+    "cleared": 315,
     "not_cleared": 2,
-    "total": 316,
+    "total": 317,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.436532507739937,
-    "median_days": 26,
-    "average_business_days": 20.1609907120743,
-    "median_business_days": 18,
+    "average_days": 29.419753086419753,
+    "median_days": 26.0,
+    "average_business_days": 20.14814814814815,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 66,
         "percentage": 20.4
       },
       "day20": {
-        "count": 233,
-        "percentage": 72.1
+        "count": 234,
+        "percentage": 72.2
       },
       "day30": {
-        "count": 301,
+        "count": 302,
         "percentage": 93.2
       }
     }
@@ -103,7 +103,7 @@
       "status": "Under assessment",
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-14T12:00:00Z",
-      "page_modified_datetime": "2026-12-14T13:09:48+11:00",
+      "page_modified_datetime": "2026-12-14T13:15:47+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-65044",
+      "merger_name": "TDR Capital - OCU Group",
+      "determination": "Approved",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T11:15:55+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-85069",
       "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-10T12:00:00Z",
       "page_modified_datetime": "2026-12-10T16:35:44+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-65050",
-      "merger_name": "Gemini Gregory Crinum \u2013 Gregory Crinum Mine, Lilyvale, QLD",
-      "determination": "Approved",
-      "determination_date": "2026-12-09T12:00:00Z",
-      "page_modified_datetime": "2026-12-09T17:00:47+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
