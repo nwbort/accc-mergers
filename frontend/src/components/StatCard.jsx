@@ -18,14 +18,11 @@ function StatCard({ title, value, subtitle, icon, href, reserveTitleLines = true
       <div className="p-6">
         <div className="flex items-start gap-4">
           {icon && (
-            // The icon sits in one of the app's Material shapes, which morphs
-            // into a four-leaf clover, turns and grows on hover. (A turn alone
-            // barely reads: 40° is one of cookie9's lobes, so it lands on the
-            // shape it started from.)
+            // The icon sits in one of the app's Material shapes, which turns
+            // on hover.
             <div className="relative flex-shrink-0 w-12 h-12 flex items-center justify-center text-xl text-on-primary-container">
               <MaterialShape
                 shape="cookie9"
-                hoverShape={href ? 'clover4' : undefined}
                 className={`absolute inset-0 w-12 h-12 text-primary-container${
                   href ? ' transition-transform duration-500 ease-spring group-hover:rotate-[40deg] group-hover:scale-110' : ''
                 }`}

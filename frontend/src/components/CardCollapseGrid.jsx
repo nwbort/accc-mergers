@@ -36,9 +36,12 @@ function CardCollapseGrid({
         {items.map((item, index) => {
           const style = getStyle(item);
           return (
+            // On hover the corners spring from 24px out to 48px: a change
+            // you see at a glance on a card this size, where one step up the
+            // scale (32px) barely registered. Pressing still squares it off.
             <li
               key={getKey(item, index)}
-              className={`relative ${visibilityClass(index)} min-h-[7.5rem] flex-col justify-between rounded-2xl p-5 press-morph hover:rounded-3xl ${style.bg} ${style.text} ${style.border || ''}`}
+              className={`relative ${visibilityClass(index)} min-h-[7.5rem] flex-col justify-between rounded-2xl p-5 press-morph hover:rounded-[3rem] ${style.bg} ${style.text} ${style.border || ''}`}
             >
               {renderBody(item, style)}
             </li>
