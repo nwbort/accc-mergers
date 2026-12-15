@@ -11,6 +11,8 @@ import re
 import sys
 import unittest.mock
 
+import pytest
+
 # Mock heavy transitive imports before importing modules that need them
 sys.modules.setdefault('pdfplumber', unittest.mock.MagicMock())
 sys.modules.setdefault('markdownify', unittest.mock.MagicMock())
@@ -506,3 +508,41 @@ class TestMastheadAndFooter:
     def test_footer_signoff_wears_the_wordmark_dot(self):
         html = swe.build_html_email(_digest())
         assert f'mergers<span style="color:{swe.FOOTER_DOT};">.</span>fyi</a>.' in html
+
+
+# ---------------------------------------------------------------------------
+# Cutting the snippet at the "(the Acquisition)" defined term
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("raw, expected", [
+    ("Acme proposes to acquire Target Pty Ltd (the **Acquisition**).",
+     "Acme proposes to acquire Target Pty Ltd."),
+    ("Acme acquires Target (**the Acquisition**).", "Acme acquires Target."),
+    ("Acme acquires Target (the\xa0**Proposed Acquisition**).", "Acme acquires Target."),
+    ("Acme acquires Target and Other (together, the Acquisition).",
+     "Acme acquires Target and Other."),
+    ("Acme acquires Target (Acquisition)", "Acme acquires Target."),
+    # Whatever follows the defining sentence is detail.
+    ("Acme acquires Target (the Acquisition). The Acquisition comprises a mill.",
+     "Acme acquires Target."),
+    ("Acme acquires Target (Target), (the Acquisition) by way of merger.",
+     "Acme acquires Target (Target)."),
+])
+def test_truncate_cuts_at_acquisition_term(raw, expected):
+    assert swe.truncate(raw) == expected
+
+
+@pytest.mark.parametrize("raw", [
+    # A party's short name still carries information.
+    "Acme acquires Target Holdings (KKR).",
+    # "acquisition" inside a substantive bracket is not the defined term.
+    "Acme acquires Target (other than vehicles set up for the proposed acquisition).",
+])
+def test_truncate_keeps_other_parentheticals(raw):
+    assert swe.truncate(raw) == raw
+
+
+def test_truncate_still_caps_a_long_defining_sentence():
+    raw = "Acme acquires " + "word " * 60 + "(the Acquisition). More."
+    out = swe.truncate(raw)
+    assert out.endswith("…") and len(out) <= 201
