@@ -77,7 +77,10 @@ def classify(event: dict) -> str:
         return 'notification_completed'
     if 'extended by' in title or 'extend the phase' in title:
         return 'timeline_extension'
-    if 'remedy' in title and 'questionnaire' in title:
+    # A consultation on a remedy offer (MN-15046's "Phase 1 consultation -
+    # Acquisition and Remedy Offer") is the consultation, not the offer.
+    if 'remedy' in title and (event.get('is_questionnaire_event')
+                              or 'questionnaire' in title or 'consultation' in title):
         return 'remedy_questionnaire'
     if 'remedy offer' in title or ('undertaking' in title and 'draft' in title):
         return 'remedy_offer'
