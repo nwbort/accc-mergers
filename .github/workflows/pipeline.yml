@@ -545,6 +545,19 @@ jobs:
           state=data/processed/atproto_records.json
           if [ -f "$state" ]; then git add "$state"; fi
 
+      # The iOS app's AltStore source, from that repo's GitHub releases (see
+      # scripts/generate/altstore_source.py). Not behind the enrich gate: a
+      # release lands whatever the scrape found. Deterministic, so a run with
+      # no new release stages nothing; continue-on-error, so GitHub being
+      # unreachable leaves the published source as it was.
+      - name: Refresh the AltStore source
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -m scripts.generate.altstore_source
+          if [ -f frontend/public/altstore.json ]; then git add frontend/public/altstore.json; fi
+
       # --- Single commit ---
 
       - name: Commit all changes
