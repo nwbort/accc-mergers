@@ -22,6 +22,15 @@
       "versions": [
         {
           "version": "0.1.0",
+          "buildVersion": "4",
+          "date": "2026-12-15T21:49:48Z",
+          "localizedDescription": "Strip associated domains from the ad hoc signature (#3)",
+          "minOSVersion": "18.0",
+          "downloadURL": "https://github.com/nwbort/accc-mergers-app-ios/releases/download/v0.1.0-build.4/mergers-fyi.ipa",
+          "size": 2256406
+        },
+        {
+          "version": "0.1.0",
           "buildVersion": "3",
           "date": "2026-12-15T12:19:53Z",
           "localizedDescription": "Release the sideloadable IPA for AltStore (#2)",
@@ -32,7 +41,6 @@
       ],
       "appPermissions": {
         "entitlements": [
-          "com.apple.developer.associated-domains",
           "com.apple.security.application-groups"
         ],
         "privacy": {}
