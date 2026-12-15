@@ -29,6 +29,9 @@ function matches(query) {
 
 // Animate `el`'s height from `from` to `to` px, clipping the cards while it
 // moves, then hand the height back to the layout. Returns a cancel function.
+// `el` is the wrapper around the grid, never the grid itself: a grid given a
+// height stretches or squeezes its rows to fill it, so the cards would shrink
+// mid-animation and snap back at the end.
 function animateHeight(el, from, to, ms, done) {
   el.style.height = `${from}px`;
   el.style.overflow = 'hidden';
@@ -80,6 +83,7 @@ function CardCollapseGrid({
   const [collapsing, setCollapsing] = useState(false);
   // The first index the last expand revealed, so only those cards rise in.
   const [revealFrom, setRevealFrom] = useState(null);
+  const clipRef = useRef(null);
   const listRef = useRef(null);
   const pendingExpand = useRef(null);
   const cancelAnimation = useRef(null);
@@ -97,11 +101,12 @@ function CardCollapseGrid({
   // The expand's second half: the grid has re-rendered with every card shown,
   // so its natural height is the target.
   useLayoutEffect(() => {
-    const el = listRef.current;
+    const clip = clipRef.current;
+    const list = listRef.current;
     const from = pendingExpand.current;
-    if (!expanded || from === null || !el) return;
+    if (!expanded || from === null || !clip || !list) return;
     pendingExpand.current = null;
-    cancelAnimation.current = animateHeight(el, from, heightThrough(el, el.children.length), EXPAND_MS);
+    cancelAnimation.current = animateHeight(clip, from, heightThrough(list, list.children.length), EXPAND_MS);
   }, [expanded]);
 
   useLayoutEffect(() => () => cancelAnimation.current?.(), []);
@@ -109,14 +114,16 @@ function CardCollapseGrid({
   const toggle = () => {
     // Ignore a click while a collapse is closing: it settles in a moment.
     if (collapsing) return;
-    const el = listRef.current;
+    const clip = clipRef.current;
+    const list = listRef.current;
+    const el = clip && list;
     // A click mid-expand turns it around from wherever the height has got to.
     cancelAnimation.current?.();
     const reduced = matches('(prefers-reduced-motion: reduce)');
     const kept = matches(SM_QUERY) ? visibleDesktop : visibleMobile;
 
     if (!expanded) {
-      if (el && !reduced) pendingExpand.current = el.getBoundingClientRect().height;
+      if (el && !reduced) pendingExpand.current = clip.getBoundingClientRect().height;
       setRevealFrom(reduced ? null : kept);
       setExpanded(true);
       return;
@@ -128,13 +135,13 @@ function CardCollapseGrid({
       return;
     }
     // Collapse to the bottom of the last card that stays.
-    const to = heightThrough(el, kept);
+    const to = heightThrough(list, kept);
     setCollapsing(true);
     setRevealFrom(null);
-    const from = el.getBoundingClientRect().height;
+    const from = clip.getBoundingClientRect().height;
     // Let the hidden cards start fading, then close the grid over them.
     const delay = setTimeout(() => {
-      cancelAnimation.current = animateHeight(el, from, to, COLLAPSE_MS, () => {
+      cancelAnimation.current = animateHeight(clip, from, to, COLLAPSE_MS, () => {
         setCollapsing(false);
         setExpanded(false);
       });
@@ -146,6 +153,7 @@ function CardCollapseGrid({
 
   return (
     <>
+      <div ref={clipRef}>
       <ul ref={listRef} className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
           const style = getStyle(item);
@@ -173,6 +181,7 @@ function CardCollapseGrid({
           );
         })}
       </ul>
+      </div>
       {moreOnMobile && (
         <ShowMoreDivider
           expanded={expanded && !collapsing}
