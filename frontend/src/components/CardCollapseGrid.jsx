@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import ShowMoreDivider from './ShowMoreDivider';
 
 // Shared responsive card grid with a collapse/expand control. Fewer cards show
@@ -41,10 +42,13 @@ function animateHeight(el, from, to, ms, done) {
   const finish = () => {
     clearTimeout(timer);
     el.removeEventListener('transitionend', onEnd);
+    // `done` first: a collapse hides its cards there, and the height can
+    // only be let go once they are gone, or the grid shows at its open
+    // height for a frame before React catches up.
+    done?.();
     el.style.height = '';
     el.style.overflow = '';
     el.style.transition = '';
-    done?.();
   };
   const onEnd = (event) => {
     if (event.target === el && event.propertyName === 'height') finish();
@@ -142,8 +146,11 @@ function CardCollapseGrid({
     // Let the hidden cards start fading, then close the grid over them.
     const delay = setTimeout(() => {
       cancelAnimation.current = animateHeight(clip, from, to, COLLAPSE_MS, () => {
-        setCollapsing(false);
-        setExpanded(false);
+        // Synchronously, so the cards are hidden before the height is freed.
+        flushSync(() => {
+          setCollapsing(false);
+          setExpanded(false);
+        });
       });
     }, FADE_OUT_MS / 2);
     cancelAnimation.current = () => clearTimeout(delay);
