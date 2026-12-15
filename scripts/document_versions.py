@@ -202,6 +202,20 @@ def retired_url_gh(event: dict) -> list[str]:
             if v.get('retired') and v.get('url_gh')]
 
 
+def previous_dates(event: dict) -> list[str]:
+    """Dates an event carried before a re-upload re-dated it, oldest first.
+
+    Every previous version counts, retired or not: a re-bind means the same
+    document. Published so the site and the app can still recognise the event
+    as one a follower was already told about, since their key for it includes
+    the date (MN-75031's remedy offer moved from 30 to 26 November when the
+    ACCC re-uploaded it, and announced itself again).
+    """
+    current = event.get('date')
+    return sorted({v['date'] for v in event.get(FIELD) or []
+                   if v.get('date') and v['date'] != current})
+
+
 def tribunal_referenced_files(path: Path = TRIBUNAL_APPEALS_JSON) -> dict[str, set[str]]:
     """Local filenames mirrored for each merger's tribunal documents.
 

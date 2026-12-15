@@ -49,11 +49,20 @@ export const getEventKey = (event) => {
   return titleKey(event, title);
 };
 
-// Keys an appeal document may already have been marked seen under, from
-// before appeal documents were keyed by link: its title with the comment (seen
-// after the comment was added) and without it (seen before).
+// Keys an event may already have been marked seen under.
+//
+// An appeal document, from before appeal documents were keyed by link: its
+// title with the comment (seen after the comment was added) and without it
+// (seen before).
+//
+// Any other event, under the dates it carried before the ACCC re-uploaded its
+// document and the pipeline re-dated it (`previous_dates`): the same document,
+// so not news (MN-75031's remedy offer moved from 30 to 26 November).
 export const getLegacyEventKeys = (event) => {
-  if (!event.is_appeal) return [];
+  if (!event.is_appeal) {
+    const title = event.display_title || event.title || event.event_type_display || event.type || '';
+    return (event.previous_dates || []).map((date) => titleKey({ ...event, date }, title));
+  }
   return [event.display_title, event.appeal_base_title]
     .filter(Boolean)
     .map((title) => titleKey(event, title));
@@ -86,6 +95,7 @@ export function timelineEventsFromMerger(merger) {
     is_waiver: merger.is_waiver,
     is_appeal: event.is_appeal,
     appeal_base_title: event.appeal_base_title,
+    previous_dates: event.previous_dates,
   }));
 }
 

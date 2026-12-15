@@ -67,6 +67,17 @@ the panel work exactly as they always have.
   show a generic "updated in the background". Messages are per file, so this
   is mostly a deploy that rewrites every file, which sends `all`.
 
+## iPhone and iPad
+
+The iOS app (`nwbort/accc-mergers-app-ios`) subscribes to the same topics
+through Firebase's iOS SDK and gets the same message, delivered by APNs as a
+silent background push (the message's `apns` block: `apns-push-type:
+background`, priority 5, which APNs requires for one with no alert). It wakes
+the app to run its own copy of the follow check, as on Android. iOS rations
+background pushes, so the app keeps a background refresh as its fallback.
+Nothing reaches an iPhone until the Firebase project has an APNs key and the
+iOS app registered, which needs the paid Apple Developer Program.
+
 ## Setup
 
 Once, in the [Firebase console](https://console.firebase.google.com/) (the free

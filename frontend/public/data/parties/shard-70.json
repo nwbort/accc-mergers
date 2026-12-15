@@ -189,6 +189,48 @@
         "completed_count": 1
       }
     },
+    "kelso-group-limited": {
+      "id": "kelso-group-limited",
+      "canonical_name": "Kelso Group Limited",
+      "members": [
+        {
+          "name": "Kelso Group Limited",
+          "identifier": "13736069 (Companies House, England and Wales)",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-10053",
+            "merger_name": "EQT Fund Management \u2013 Kelso Pharma",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "lrqa-group-limited": {
       "id": "lrqa-group-limited",
       "canonical_name": "LRQA Group Limited",
@@ -315,6 +357,48 @@
       },
       "waiver_duration": null
     },
+    "pep-investor-administration-secure-assets-ii-c-pty-ltd": {
+      "id": "pep-investor-administration-secure-assets-ii-c-pty-ltd",
+      "canonical_name": "Pep Investor Administration Secure Assets Ii C Pty Ltd",
+      "members": [
+        {
+          "name": "PEP INVESTOR ADMINISTRATION SECURE ASSETS II C PTY LTD",
+          "identifier": "50 656 710 315",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-05062",
+            "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-11T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
     "riverside-uk-holdco-limited": {
       "id": "riverside-uk-holdco-limited",
       "canonical_name": "Riverside UK Holdco Limited",
@@ -398,48 +482,6 @@
         "completed_count": 1
       },
       "waiver_duration": null
-    },
-    "smith-coffey-pty-ltd": {
-      "id": "smith-coffey-pty-ltd",
-      "canonical_name": "Smith Coffey Pty Ltd",
-      "members": [
-        {
-          "name": "Smith Coffey Pty Ltd",
-          "identifier": "008 819 458",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-25068",
-            "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-03T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
-        "completed_count": 1
-      }
     },
     "southside-agencies-lismore-pty-ltd": {
       "id": "southside-agencies-lismore-pty-ltd",
@@ -564,48 +606,6 @@
         "median_days": 25,
         "average_business_days": 16.0,
         "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
-    "triton-bidco-limited": {
-      "id": "triton-bidco-limited",
-      "canonical_name": "Triton Bidco Limited",
-      "members": [
-        {
-          "name": "Triton Bidco Limited",
-          "identifier": "UK CRN  17533327",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-20054",
-            "merger_name": "Exponent Group \u2013 Crane Building Services and Utilities",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-28T12:00:00Z",
-            "determination_date": "2026-11-20T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 23.0,
-        "median_days": 23,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
         "completed_count": 1
       }
     }

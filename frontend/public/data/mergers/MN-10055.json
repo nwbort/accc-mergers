@@ -1,0 +1,158 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/synergy-business-systems-bbf-industrial",
+  "merger_name": "Synergy Business Systems - BBF Industrial",
+  "status": "Under assessment",
+  "merger_id": "MN-10055",
+  "effective_notification_datetime": "2026-12-10T12:00:00Z",
+  "original_notification_datetime": "2026-12-10T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-10T12:00:00Z",
+  "consultation_response_due_date": "2026-12-18T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "SYNERGY BUSINESS SYSTEMS PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "98 142 397 886",
+      "party_page": {
+        "id": "synergy-business-systems-pty-ltd",
+        "name": "Synergy Business Systems Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "VAJUMI PTY LTD t/a BBF INDUSTRIAL",
+      "identifier_type": "ABN",
+      "identifier": "68 003 293 061",
+      "party_page": {
+        "id": "vajumi-pty-ltd-t-a-bbf-industrial",
+        "name": "VAJUMI PTY LTD t/a BBF INDUSTRIAL"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "MML HOLDINGS LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "55 084 402 380",
+      "party_page": {
+        "id": "metal-manufactures",
+        "name": "Metal Manufactures",
+        "curated": true
+      }
+    },
+    {
+      "name": "MM FASTENERS PTY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "96 657 573 236",
+      "party_page": {
+        "id": "mm-fasteners-pty-limited",
+        "name": "Mm Fasteners Pty Limited"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "3339",
+      "name": "Other Hardware Goods Wholesaling"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    }
+  ],
+  "merger_description": "Synergy Business Systems Pty Ltd (**Synergy**) proposes to acquire the business assets and goodwill of Vajumi Pty Ltd trading as BBF Industrial (**BBF Industrial**).  \n\nSynergy is part of the MM Fasteners and Industrial Supplies (**MMFIS**) division of the Metal Manufactures group, which is wholly owned by MML Holdings Limited (**MML Holdings**) in Australia. MMFIS has a national footprint of 51 wholly owned trade outlets which distribute a range of fasteners, tools, industrial consumables, safety and personal protective equipment (PPE) and construction supplies to trade and industrial customers throughout Australia.  \n\nThese outlets are operated by local management under a number of trading names including Specfast, Rudd Industrial, Boss Industrial, Statewide Trade Supplies, Bendigo Bolts, The Bolt Barn, Top Notch Tools and others. Synergy also operates the Synergy Buying Group, which has independent industrial and construction product supplier members throughout Australia.  \n\nBBF Industrial is a family-owned Australian distributor of a range of industrial and construction products including fasteners, tools, industrial consumables, safety/PPE and construction supplies. BBF Industrial\u2019s operations are located in central west New South Wales, trading from stores in Dubbo, Orange and Bathurst, with a satellite depot at Narambla in Orange North, with on-the-road representatives, daily local delivery and Australia-wide shipping. BBF Industrial is also an existing member of the Synergy Buying Group.",
+  "events": [
+    {
+      "date": "2026-12-11T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Synergy%20Business%20Systems%20-%20BBF%20Industrial%20-%20Questionnaire.docx",
+      "url_gh": "/mergers/MN-10055/Synergy Business Systems - BBF Industrial - Questionnaire.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-10T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-01115",
+      "merger_name": "MM Security \u2013 Micron Security Products",
+      "acquirers": [
+        "MM SECURITY SUPPLIES PTY LIMITED"
+      ],
+      "targets": [
+        "MICRON ALARM SUPPLIES PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-65031",
+      "merger_name": "Metal Manufactures - BayWa Solar Systems",
+      "acquirers": [
+        "METAL MANUFACTURES PTY LIMITED"
+      ],
+      "targets": [
+        "BAYWA R.E. SOLAR SYSTEMS PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-40055",
+      "merger_name": "Sheffield Group \u2013 Champion Fasteners",
+      "acquirers": [
+        "SHEFFIELD TOPCO PTY LTD"
+      ],
+      "targets": [
+        "Champion Fasteners Pty Ltd",
+        "CHAMPION PARTS PROPRIETARY LIMITED"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      15,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 222,
+    "as_of": "2026-12-10",
+    "estimated_at": "2026-12-11",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 17,
+    "min_days": null,
+    "max_days": 24,
+    "id_issued_estimated": "2026-11-23",
+    "id_issued_before": null,
+    "id_issued_after": "2026-11-16",
+    "min_days_witness": null,
+    "max_days_witness": "WA-10054",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-23",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

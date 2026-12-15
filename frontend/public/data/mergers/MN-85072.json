@@ -14,8 +14,9 @@
       "identifier_type": null,
       "identifier": "Delaware File Number: 10789400",
       "party_page": {
-        "id": "blue-lm-acquisition-llc",
-        "name": "Blue LM Acquisition LLC"
+        "id": "landmark-structures",
+        "name": "Landmark Structures",
+        "curated": true
       }
     }
   ],
@@ -25,8 +26,9 @@
       "identifier_type": null,
       "identifier": "Delaware File Number: 6399952",
       "party_page": {
-        "id": "solace-cst-llc",
-        "name": "Solace CST, LLC"
+        "id": "cst-industries",
+        "name": "CST Industries",
+        "curated": true
       }
     },
     {
@@ -34,8 +36,9 @@
       "identifier_type": null,
       "identifier": "Delaware File Number: 6568601",
       "party_page": {
-        "id": "cst-industries-inc",
-        "name": "CST Industries, Inc."
+        "id": "cst-industries",
+        "name": "CST Industries",
+        "curated": true
       }
     }
   ],
@@ -54,8 +57,9 @@
       "identifier_type": null,
       "identifier": "Delaware File Number: 6679219",
       "party_page": {
-        "id": "icon-guarantor-corp",
-        "name": "Icon Guarantor Corp."
+        "id": "landmark-structures",
+        "name": "Landmark Structures",
+        "curated": true
       }
     },
     {
@@ -63,8 +67,9 @@
       "identifier_type": null,
       "identifier": "Delaware File Number:  3317107",
       "party_page": {
-        "id": "cerberus-capital-management-ii-l-p",
-        "name": "Cerberus Capital Management II, L.P."
+        "id": "cerberus-capital-management-lp",
+        "name": "Cerberus Capital Management LP",
+        "curated": true
       }
     }
   ],
@@ -164,20 +169,20 @@
     "method_version": 2
   },
   "pre_notification": {
-    "estimated_days": 19,
+    "estimated_days": 11,
     "min_days": 4,
-    "max_days": 40,
-    "id_issued_estimated": "2026-11-16",
+    "max_days": 24,
+    "id_issued_estimated": "2026-11-24",
     "id_issued_before": "2026-12-01",
-    "id_issued_after": "2026-10-26",
+    "id_issued_after": "2026-11-11",
     "min_days_witness": "MN-85073",
-    "max_days_witness": "WA-85067",
+    "max_days_witness": "WA-85071",
     "basis": "bracketed",
     "method_version": 1
   },
   "pre_notification_summary": {
     "kind": "around",
-    "start_date": "2026-11-16",
+    "start_date": "2026-11-24",
     "confidence": "medium"
   },
   "og_card": "notified-to-the-accc.png"

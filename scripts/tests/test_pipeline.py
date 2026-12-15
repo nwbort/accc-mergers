@@ -4368,3 +4368,38 @@ class TestFetchAttachmentRetries:
         assert len(calls) == attempts
         assert not path.exists()
         assert not (tmp_path / 'x.pdf.part').exists()
+
+
+class TestExtractQuickCode:
+    """The "QC 123456" block every ACCC page carries below the article."""
+
+    BLOCK = (
+        '<div id="block-acccgov-theme-acccquickcodeblock" class="block block-accc-quick-code">'
+        '<div class="accc-quick-code">'
+        '<span tabindex="0" data-toggle="tooltip" title="Quick Code – The unique identifier for this page.">'
+        '\n    QC 181771 <svg class="fa-question-circle-regular" aria-hidden="true"></svg>\n'
+        '</span></div></div>'
+    )
+
+    def _soup(self, body):
+        return BeautifulSoup(
+            '<html><body><h1 class="page-title">X</h1>'
+            '<div class="field--name-dynamic-token-fieldnode-acccgov-merger-id">'
+            f'<div class="field__item">WA-70056</div></div>{body}</body></html>',
+            'lxml',
+        )
+
+    def test_reads_the_digits(self):
+        assert extract_mergers._extract_quick_code(self._soup(self.BLOCK)) == '181771'
+
+    def test_stored_after_merger_id(self):
+        info = extract_mergers._extract_basic_info(self._soup(self.BLOCK))
+        assert info['quick_code'] == '181771'
+        keys = list(info)
+        assert keys.index('quick_code') == keys.index('merger_id') + 1
+
+    def test_ignores_a_qc_in_the_body_text(self):
+        soup = self._soup('<p>See QC 999999 for more.</p>')
+        assert extract_mergers._extract_quick_code(soup) is None
+        assert 'quick_code' not in extract_mergers._extract_basic_info(soup)
+

@@ -170,48 +170,6 @@
       },
       "waiver_duration": null
     },
-    "jandrive-pty-ltd": {
-      "id": "jandrive-pty-ltd",
-      "canonical_name": "Jandrive Pty Ltd",
-      "members": [
-        {
-          "name": "JANDRIVE PTY LTD",
-          "identifier": "73 685 876 617",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-10051",
-            "merger_name": "Tony White Group - Stewart Automotive Group (Toyota, Lexus and Hyundai), Sydney NSW",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-06T12:00:00Z",
-            "determination_date": "2026-11-30T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "keyton": {
       "id": "keyton",
       "canonical_name": "Keyton",
@@ -298,6 +256,58 @@
         "median_days": 12,
         "average_business_days": 7.0,
         "median_business_days": 7,
+        "completed_count": 1
+      }
+    },
+    "powerflo": {
+      "id": "powerflo",
+      "canonical_name": "Powerflo",
+      "members": [
+        {
+          "name": "PARAMOUNT CONTROLS PTY. LTD.",
+          "identifier": "73 123 017 121",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "POWERFLO SOLUTIONS PTY LTD",
+          "identifier": "71 000 004 884",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "YUILLS AUSTRALIA PTY. LIMITED.",
+          "identifier": "27 008 582 652",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-65048",
+            "merger_name": "Jaybro - Powerflo",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-10T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.0,
+        "median_days": 23,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
         "completed_count": 1
       }
     },
@@ -465,6 +475,11 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "THE TRUST COMPANY (AUSTRALIA) LIMITED - atf the Phoenix Managed Investment Trust 1 and 2",
+          "identifier": "21 000 000 993",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "The Trust Company (Australia) Limited (as trustee for Volt Managed Investment Trust 2)",
           "identifier": "21 000 000 993",
           "identifier_type": "ABN"
@@ -500,6 +515,18 @@
         ],
         "other": [
           {
+            "merger_id": "WA-60066",
+            "merger_name": "KKR \u2013 further investment in CleanPeak",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-13T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
+          {
             "merger_id": "MN-90007",
             "merger_name": "Volt Managed Investment Trusts \u2013 HMC Energy Transition Platform",
             "is_waiver": false,
@@ -513,10 +540,10 @@
           }
         ]
       },
-      "merger_count": 3,
+      "merger_count": 4,
       "phase_1_count": 1,
       "phase_2_count": 0,
-      "waiver_count": 2,
+      "waiver_count": 3,
       "active_count": 0,
       "phase_duration": {
         "average_days": 22.0,
@@ -526,11 +553,11 @@
         "completed_count": 1
       },
       "waiver_duration": {
-        "average_days": 18.0,
-        "median_days": 18.0,
-        "average_business_days": 12.0,
-        "median_business_days": 12.0,
-        "completed_count": 2
+        "average_days": 20.666666666666668,
+        "median_days": 26,
+        "average_business_days": 14.0,
+        "median_business_days": 16,
+        "completed_count": 3
       }
     },
     "the-trustee-for-strategic-accountants-and-business-advisors-unit-trust": {

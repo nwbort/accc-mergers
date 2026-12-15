@@ -1,6 +1,7 @@
 // The Firebase Cloud Messaging topics a browser subscribes to for what it
-// follows. The same names as the Android app's notify/Push.kt and the site's
-// scripts/push/fcm.py, which sends to them: change all three or none.
+// follows. The same names as the Android app's notify/Push.kt, the iOS app's
+// Services.swift and the site's scripts/push/fcm.py, which sends to them:
+// change all four or none.
 //
 // A topic is per *file*: a merger's detail file, or an industry division file
 // (every followed code under one division shares it). `list` covers new

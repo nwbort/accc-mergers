@@ -37,8 +37,9 @@ BASE = _manifest({"MN-1": "a", "MN-2": "b"}, {"G": "g", "_orphans": "o"}, ["MN-2
 
 
 def test_topic_names_match_the_app():
-    # Push.Topics in nwbort/accc-mergers-app's notify/Push.kt, whose
-    # LogicTest pins the same names: change both or neither.
+    # Push.Topics in nwbort/accc-mergers-app's notify/Push.kt and PushTopics in
+    # nwbort/accc-mergers-app-ios's Services.swift, whose tests pin the same
+    # names: change all or none.
     assert fcm.merger_topic("MN-01016") == "merger-MN-01016"
     assert fcm.industry_topic("_orphans") == "industry-_orphans"
     assert (fcm.ALL, fcm.LIST) == ("all", "list")
@@ -188,6 +189,14 @@ def test_messages_reach_browsers_too():
     headers = fcm.message("merger-MN-1")["message"]["webpush"]["headers"]
     assert headers == {"Urgency": "high", "TTL": "86400", "Topic": "check"}
     assert fcm.message("list")["message"]["webpush"]["headers"]["Urgency"] == "normal"
+
+
+def test_messages_wake_the_ios_app_silently():
+    """A background push: APNs refuses one at priority 10, and an alert would show."""
+    apns = fcm.message("merger-MN-1")["message"]["apns"]
+    assert apns["headers"] == {"apns-push-type": "background", "apns-priority": "5", "apns-collapse-id": "check"}
+    assert apns["payload"] == {"aps": {"content-available": 1}}
+    assert fcm.message("industry-G")["message"]["apns"] == apns
 
 
 def _data_dir(tmp_path, manifest):

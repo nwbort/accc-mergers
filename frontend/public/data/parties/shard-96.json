@@ -86,6 +86,47 @@
         "completed_count": 1
       }
     },
+    "cst-industries": {
+      "id": "cst-industries",
+      "canonical_name": "CST Industries",
+      "members": [
+        {
+          "name": "CST Industries, Inc.",
+          "identifier": "Delaware File Number: 6568601",
+          "identifier_type": null
+        },
+        {
+          "name": "Solace CST, LLC",
+          "identifier": "Delaware File Number: 6399952",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-85072",
+            "merger_name": "Landmark Structures \u2013 CST Industries",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-05T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "jungheinrich-australia-pty-ltd-as-trustee-for-the-jungheinrich-australia-trust-a": {
       "id": "jungheinrich-australia-pty-ltd-as-trustee-for-the-jungheinrich-australia-trust-a",
       "canonical_name": "JUNGHEINRICH AUSTRALIA PTY LTD as trustee for The Jungheinrich Australia Trust (ABN 29 117 832 739)",
@@ -125,48 +166,6 @@
         "median_days": 25,
         "average_business_days": 17.0,
         "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
-    "medenvision-international-bv": {
-      "id": "medenvision-international-bv",
-      "canonical_name": "MedEnvision International BV",
-      "members": [
-        {
-          "name": "MedEnvision International BV",
-          "identifier": "0744.697.011",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-10048",
-            "merger_name": "TA Associates \u2013 MedEnvision",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-20T12:00:00Z",
-            "determination_date": "2026-11-04T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 15.0,
-        "median_days": 15,
-        "average_business_days": 11.0,
-        "median_business_days": 11,
         "completed_count": 1
       }
     },

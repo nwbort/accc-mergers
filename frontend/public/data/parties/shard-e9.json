@@ -264,33 +264,33 @@
       },
       "waiver_duration": null
     },
-    "georgiou-group-pty-ltd": {
-      "id": "georgiou-group-pty-ltd",
-      "canonical_name": "Georgiou Group Pty Ltd",
+    "energy-bay-group-pty-ltd": {
+      "id": "energy-bay-group-pty-ltd",
+      "canonical_name": "Energy Bay Group Pty Ltd",
       "members": [
         {
-          "name": "GEORGIOU GROUP PTY LTD",
-          "identifier": "82 073 851 948",
+          "name": "ENERGY BAY GROUP PTY LTD",
+          "identifier": "17 674 256 467",
           "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
-            "merger_id": "WA-70043",
-            "merger_name": "STRABAG \u2013 KEE Surfacing",
+            "merger_id": "WA-05062",
+            "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-10-19T12:00:00Z",
-            "determination_date": "2026-11-10T12:00:00Z"
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-11T12:00:00Z"
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,
@@ -299,10 +299,52 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
+    "gmhba-limited": {
+      "id": "gmhba-limited",
+      "canonical_name": "Gmhba Limited",
+      "members": [
+        {
+          "name": "GMHBA LIMITED",
+          "identifier": "98 004 417 092",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-85071",
+            "merger_name": "GMHBA \u2013 Reserve Bank Health Society",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-18T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
         "completed_count": 1
       }
     },

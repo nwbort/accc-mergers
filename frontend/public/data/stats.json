@@ -1,14 +1,14 @@
 {
-  "total_mergers": 357,
-  "total_waivers": 600,
+  "total_mergers": 362,
+  "total_waivers": 620,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 312,
-    "Under assessment": 40,
+    "Assessment completed": 319,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 304,
+    "Approved": 311,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -19,61 +19,61 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 572,
-    "Not approved": 28
+    "Approved": 590,
+    "Not approved": 30
   },
   "clearance_rate": {
-    "cleared": 310,
+    "cleared": 317,
     "not_cleared": 2,
-    "total": 312,
+    "total": 319,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.523510971786834,
-    "median_days": 26,
-    "average_business_days": 20.213166144200628,
-    "median_business_days": 18,
+    "average_days": 29.447852760736197,
+    "median_days": 26.0,
+    "average_business_days": 20.165644171779142,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
-        "count": 65,
-        "percentage": 20.4
+        "count": 66,
+        "percentage": 20.2
       },
       "day20": {
-        "count": 229,
+        "count": 234,
         "percentage": 71.8
       },
       "day30": {
-        "count": 297,
-        "percentage": 93.1
+        "count": 304,
+        "percentage": 93.3
       }
     }
   },
   "waiver_duration": {
-    "average_days": 21.083333333333332,
-    "median_days": 21.0,
-    "average_business_days": 14.51,
+    "average_days": 21.15806451612903,
+    "median_days": 22.0,
+    "average_business_days": 14.583870967741936,
     "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 265
+      "count": 278
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 124
+      "count": 129
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 98
+      "count": 101
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 69
+      "count": 72
     },
     {
       "name": "Software Publishing",
-      "count": 54
+      "count": 55
     },
     {
       "name": "Pubs, Taverns and Bars",
@@ -81,7 +81,11 @@
     },
     {
       "name": "Supermarket and Grocery Stores",
-      "count": 35
+      "count": 38
+    },
+    {
+      "name": "Engineering Design and Engineering Consulting Services",
+      "count": 34
     },
     {
       "name": "Cafes and Restaurants",
@@ -89,14 +93,60 @@
     },
     {
       "name": "Liquor Retailing",
-      "count": 32
-    },
-    {
-      "name": "Engineering Design and Engineering Consulting Services",
-      "count": 32
+      "count": 33
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-20055",
+      "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-15T17:17:25+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-65046",
+      "merger_name": "Metcash \u2013 15 Peries IGA Stores and Independent Produce Professionals",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:44:26+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-05067",
+      "merger_name": "Coles - supermarket site in Whitby, WA",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T13:15:47+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-25066",
+      "merger_name": "Service Stream - Programmed",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:26:45+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-10055",
+      "merger_name": "Synergy Business Systems - BBF Industrial",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-10T12:00:00Z",
+      "page_modified_datetime": "2026-12-11T11:15:41+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-90040",
       "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
@@ -128,6 +178,16 @@
       "is_refiled": false
     },
     {
+      "merger_id": "WA-70056",
+      "merger_name": "Scan Global Logistics - LDI Logistics",
+      "status": "Assessment completed",
+      "accc_determination": "Approved",
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-15T16:59:21+11:00",
+      "is_waiver": true,
+      "is_refiled": false
+    },
+    {
       "merger_id": "MN-15046",
       "merger_name": "Boston Scientific Corporation - Penumbra",
       "status": "Under assessment",
@@ -156,195 +216,136 @@
       "page_modified_datetime": "2026-12-08T13:55:12+11:00",
       "is_waiver": false,
       "is_refiled": false
-    },
-    {
-      "merger_id": "MN-25063",
-      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-02T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T14:35:15+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-05066",
-      "merger_name": "HIBV and F7 \u2013 Greenstone",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T16:40:38+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-15062",
-      "merger_name": "ARA Group \u2013 Optic Security Group",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-02T10:42:29+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-85073",
-      "merger_name": "Ampcontrol - POWINS",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T18:23:58+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-35056",
-      "merger_name": "Adbri - Karreman Quarries",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-01T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T16:31:39+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-05065",
-      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-11-30T12:00:00Z",
-      "page_modified_datetime": "2026-12-01T16:32:35+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
     {
-      "merger_id": "WA-05069",
-      "merger_name": "Count \u2013 Apiary Financial",
+      "merger_id": "WA-70056",
+      "merger_name": "Scan Global Logistics - LDI Logistics",
       "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T18:21:05+11:00",
+      "determination_date": "2026-12-15T12:00:00Z",
+      "page_modified_datetime": "2026-12-15T16:59:21+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-90046",
-      "merger_name": "Count - Skybridge Financial Group",
+      "merger_id": "WA-55050",
+      "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
       "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T18:19:29+11:00",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T18:30:38+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-05068",
-      "merger_name": "Redwood Services Group - Pinpoint Australia",
+      "merger_id": "WA-25067",
+      "merger_name": "Irth Solutions \u2013 Mipela GeoSolutions",
       "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T17:14:54+11:00",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T18:14:52+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "MN-10044",
-      "merger_name": "OCTA \u2013 Woodside-EDL LNG JV",
+      "merger_id": "WA-55054",
+      "merger_name": "Associated Planners Financial Services - Blueprint Planning",
       "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T17:01:57+11:00",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:19:32+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-15054",
+      "merger_name": "Endeavour Group \u2013 retail liquor store and adjacent property on Russell Island (QLD)",
+      "determination": "Approved",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:15:29+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-55051",
-      "merger_name": "Redwood Services Group \u2013 Affinity MSP",
+      "merger_id": "WA-30049",
+      "merger_name": "EQT Fund Management - QIAGEN",
       "determination": "Approved",
-      "determination_date": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T16:57:25+11:00",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:08:28+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
       "has_conditions": false
     },
     {
-      "merger_id": "WA-70055",
-      "merger_name": "Coles \u2013 expansion of supermarket located in Melbourne Central, Vic",
+      "merger_id": "MN-60027",
+      "merger_name": "Amadeus - Idemia Public Security",
       "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T18:34:46+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-01136",
-      "merger_name": "Mercuria Dry Bulk \u2013 Assets of Argo Bowen",
-      "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T16:38:01+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-70054",
-      "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
-      "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T16:34:56+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-45045",
-      "merger_name": "Schneider Electric \u2013 PTC Inc.",
-      "determination": "Approved",
-      "determination_date": "2026-12-07T12:00:00Z",
-      "page_modified_datetime": "2026-12-07T16:31:19+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-75059",
-      "merger_name": "Macquarie Global Infrastructure Fund - SERV",
-      "determination": "Approved",
-      "determination_date": "2026-12-04T12:00:00Z",
-      "page_modified_datetime": "2026-12-04T11:40:42+11:00",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T17:06:40+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     },
     {
-      "merger_id": "MN-55024",
-      "merger_name": "PSP Investments - AAA Egg Company",
-      "determination": "Referred to phase 2",
-      "determination_date": "2026-12-04T12:00:00Z",
-      "page_modified_datetime": "2026-12-04T09:21:08+11:00",
-      "determination_type": "phase_transition",
+      "merger_id": "MN-25024",
+      "merger_name": "Steadfast - Axiom Insurance Brokers",
+      "determination": "Approved",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T16:51:23+11:00",
+      "determination_type": "final",
       "is_waiver": false,
-      "stage": "Phase 2 - detailed assessment"
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
     },
     {
-      "merger_id": "WA-20062",
-      "merger_name": "Stealth Group Holdings - Pacific Optics",
+      "merger_id": "MN-65044",
+      "merger_name": "TDR Capital - OCU Group",
       "determination": "Approved",
-      "determination_date": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T18:12:17+11:00",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T11:15:55+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-85069",
+      "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
+      "determination": "Approved",
+      "determination_date": "2026-12-14T12:00:00Z",
+      "page_modified_datetime": "2026-12-14T09:58:34+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-01137",
+      "merger_name": "Advent - Vermeg",
+      "determination": "Approved",
+      "determination_date": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-11T21:38:27+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-70057",
+      "merger_name": "American Industrial Partners \u2013 Innovative Chemical Products Group",
+      "determination": "Approved",
+      "determination_date": "2026-12-11T12:00:00Z",
+      "page_modified_datetime": "2026-12-11T21:37:17+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

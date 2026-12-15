@@ -84,10 +84,13 @@ def banner_choice() -> str:
 # the dashboard gives Australia Merged; without it the card is one block.
 PROMO: dict | None = {
     "path": "/merged",
-    "eyebrow": "2026 year in review",
+    "eyebrow": "In case you missed it",
     "title": "Australia Merged",
-    "description": "Year one of mandatory review. How well do you know what happened?",
-    "cta": "Play the year in review",
+    "description": (
+        "Last week we launched our quiz on year one of mandatory review. "
+        "Haven't played yet? There's still time to see how well you know it."
+    ),
+    "cta": "Take the quiz",
     # Drawn by scripts/generate/merged_og.render_email_art (via og_cards).
     "art": {"path": "/email/australia-merged-promo.png", "width": 190, "height": 230},
 }
@@ -261,12 +264,33 @@ def strip_markdown(text: str) -> str:
     return text.strip()
 
 
+# The ACCC's descriptions open by defining the deal as a term for the rest of
+# the notice: "Acme proposes to acquire Target Pty Ltd (the Acquisition). The
+# Acquisition comprises ..." The sentence that defines it is the deal itself,
+# so the snippet ends there: the term is dropped and whatever follows it is
+# detail. Only the acquisition's own term ("(together, the Acquisition)"
+# included); a party's short name ("(KKR)") is left alone.
+ACQUISITION_TERM = re.compile(
+    r"\s*\((?:[^()]*?,\s*)?(?:the\s+)?(?:proposed\s+)?acquisition\)",
+    re.IGNORECASE,
+)
+
+
+def cut_at_acquisition_term(text: str) -> str:
+    """End the text where it defines "(the Acquisition)", with a full stop."""
+    match = ACQUISITION_TERM.search(text)
+    if not match:
+        return text
+    head = text[:match.start()].rstrip(" ,;:")
+    return head if head.endswith((".", "!", "?")) else head + "."
+
+
 WORD_BREAK_THRESHOLD = 0.7  # Only break at word boundary if at least 70% through max_chars
 
 
 def truncate(text: str, max_chars: int = 200) -> str:
     """Strip markdown then truncate to max_chars, breaking on a word boundary."""
-    text = strip_markdown(text)
+    text = cut_at_acquisition_term(strip_markdown(text))
     if len(text) <= max_chars:
         return text
     cut = text[:max_chars]

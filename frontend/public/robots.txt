@@ -1,6 +1,8 @@
 # robots.txt for mergers.fyi
 User-agent: *
 Allow: /
-Disallow: /api/
+# The key-gated data API (/data/api/v1/mergers): not pages, and a crawler
+# without a key only collects 401s
+Disallow: /data/api/
 
 Sitemap: https://mergers.fyi/sitemap.xml

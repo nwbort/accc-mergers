@@ -130,12 +130,17 @@
     },
     "hudson-institute-of-medical-research": {
       "id": "hudson-institute-of-medical-research",
-      "canonical_name": "Hudson Institute Of Medical Research",
+      "canonical_name": "Hudson Institute of Medical Research",
       "members": [
         {
           "name": "HUDSON INSTITUTE OF MEDICAL RESEARCH",
           "identifier": "48 132 025 024",
           "identifier_type": "ABN"
+        },
+        {
+          "name": "Hudson Institute Investment Holdings Pty Ltd",
+          "identifier": "641 773 159",
+          "identifier_type": "ACN"
         }
       ],
       "mergers": {
@@ -462,6 +467,42 @@
         "median_business_days": 19,
         "completed_count": 1
       },
+      "waiver_duration": null
+    },
+    "sedayu-whitby-commercial-pty-ltd": {
+      "id": "sedayu-whitby-commercial-pty-ltd",
+      "canonical_name": "Sedayu Whitby Commercial Pty Ltd",
+      "members": [
+        {
+          "name": "SEDAYU WHITBY COMMERCIAL PTY LTD",
+          "identifier": "68 680 549 133",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-05067",
+            "merger_name": "Coles - supermarket site in Whitby, WA",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-14T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
       "waiver_duration": null
     }
   }

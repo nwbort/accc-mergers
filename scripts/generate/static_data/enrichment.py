@@ -173,6 +173,7 @@ def strip_event_status(merger: dict) -> dict:
 SITE_UNUSED_MERGER_FIELDS = frozenset({
     'accc_determination_raw',        # normalised into accc_determination
     'page_modified_datetime',        # register bookkeeping
+    'quick_code',                    # the ACCC page's "QC 123456" search code
     stage_determinations.FIELD,      # read into the phase_*_determination fields
 })
 
@@ -233,7 +234,9 @@ def slim_for_site(merger: dict) -> dict:
     determination-table rows the page never renders, and from each party its
     ``canonical`` link (duplicated by ``party_page``). Each event's internal
     ``previous_versions`` history is reduced to ``retired_url_gh``, the
-    served paths of its deleted duplicate copies, for the PDF redirect. The
+    served paths of its deleted duplicate copies, for the PDF redirect, and
+    ``previous_dates``, the dates it carried before a re-upload re-dated it,
+    so a follower isn't told about it twice. The
     input merger is left unmutated because the same object feeds other
     outputs.
     """
@@ -264,6 +267,11 @@ def slim_for_site(merger: dict) -> dict:
         retired = document_versions.retired_url_gh(event)
         if retired:
             slim_event['retired_url_gh'] = retired
+        # Follow keys include the date, so a re-dated re-upload needs its old
+        # dates to stay recognised as seen (trackedEvents.js, the app).
+        earlier = document_versions.previous_dates(event)
+        if earlier:
+            slim_event['previous_dates'] = earlier
         rows = slim_event.get('determination_table_content')
         if isinstance(rows, list):
             kept = [row for row in rows if _is_rendered_determination_row(row)]

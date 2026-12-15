@@ -14,8 +14,9 @@
       "identifier_type": "ACN",
       "identifier": "099 844 818",
       "party_page": {
-        "id": "monash-investment-holdings-pty-ltd",
-        "name": "Monash Investment Holdings Pty Ltd"
+        "id": "monash-university",
+        "name": "Monash University",
+        "curated": true
       }
     },
     {
@@ -24,7 +25,8 @@
       "identifier": "12 377 614 012",
       "party_page": {
         "id": "monash-university",
-        "name": "Monash University"
+        "name": "Monash University",
+        "curated": true
       }
     }
   ],
@@ -35,7 +37,8 @@
       "identifier": "48 132 025 024",
       "party_page": {
         "id": "hudson-institute-of-medical-research",
-        "name": "Hudson Institute Of Medical Research"
+        "name": "Hudson Institute of Medical Research",
+        "curated": true
       }
     }
   ],
@@ -45,8 +48,9 @@
       "identifier_type": "ACN",
       "identifier": "641 773 159",
       "party_page": {
-        "id": "hudson-institute-investment-holdings-pty-ltd",
-        "name": "Hudson Institute Investment Holdings Pty Ltd"
+        "id": "hudson-institute-of-medical-research",
+        "name": "Hudson Institute of Medical Research",
+        "curated": true
       }
     },
     {

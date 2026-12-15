@@ -476,30 +476,30 @@
         "completed_count": 1
       }
     },
-    "sunlover-holdings-pty-ltd": {
-      "id": "sunlover-holdings-pty-ltd",
-      "canonical_name": "Sunlover Holdings Pty Ltd",
+    "vexcel-group-inc": {
+      "id": "vexcel-group-inc",
+      "canonical_name": "Vexcel Group, Inc.",
       "members": [
         {
-          "name": "SUNLOVER HOLDINGS PTY LTD",
-          "identifier": "38 613 363 974",
-          "identifier_type": "ABN"
+          "name": "Vexcel Group, Inc.",
+          "identifier": "Delaware file number 7810208",
+          "identifier_type": null
         }
       ],
       "mergers": {
         "acquirer": [],
         "target": [
           {
-            "merger_id": "WA-20064",
-            "merger_name": "Seidler Equity \u2013 Sunlover",
+            "merger_id": "WA-65049",
+            "merger_name": "CoStar Group - Vexcel Group",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-11-16T12:00:00Z",
-            "determination_date": "2026-12-02T12:00:00Z"
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-10T12:00:00Z"
           }
         ],
         "other": []
@@ -511,10 +511,10 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
+        "average_days": 23.0,
+        "median_days": 23,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
         "completed_count": 1
       }
     }

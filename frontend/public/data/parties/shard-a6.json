@@ -212,29 +212,29 @@
       },
       "waiver_duration": null
     },
-    "ked-icon-holdings-llc": {
-      "id": "ked-icon-holdings-llc",
-      "canonical_name": "KED Icon Holdings, LLC",
+    "hide-desert-acquico-ltd": {
+      "id": "hide-desert-acquico-ltd",
+      "canonical_name": "Hide Desert AcquiCo Ltd.",
       "members": [
         {
-          "name": "KED Icon Holdings, LLC",
-          "identifier": "SEC CIK  0002102300",
+          "name": "Hide Desert AcquiCo Ltd.",
+          "identifier": null,
           "identifier_type": null
         }
       ],
       "mergers": {
         "acquirer": [
           {
-            "merger_id": "WA-70054",
-            "merger_name": "Koch and Cheyne Walk Trust \u2013 financing restructuring of Getty Images",
+            "merger_id": "WA-55050",
+            "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
             "is_waiver": true,
             "status": "Assessment completed",
             "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Waiver",
-            "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": "2026-12-07T12:00:00Z"
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-14T12:00:00Z"
           }
         ],
         "target": [],
@@ -247,10 +247,10 @@
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 26.0,
-        "median_days": 26,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
         "completed_count": 1
       }
     },

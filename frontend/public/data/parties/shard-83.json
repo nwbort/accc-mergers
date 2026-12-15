@@ -490,6 +490,88 @@
         "completed_count": 2
       }
     },
+    "hoerbiger-safety-iep-technologies": {
+      "id": "hoerbiger-safety-iep-technologies",
+      "canonical_name": "HOERBIGER Safety (IEP Technologies)",
+      "members": [
+        {
+          "name": "Atexon Oy (Finland)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "IEP Technologies (Changzhou) Co., Ltd. (China)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "IEP Technologies Austria GmbH (Austria)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "IEP Technologies GmbH (Germany)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "IEP Technologies GmbH (Switzerland)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "IEP Technologies Ltd. (United Kingdom)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "IEP Technologies M\u00fchendislik Dan\u0131\u015fmanl\u0131k ve Ticaret A.\u015e. (T\u00fcrkiye)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "IEP Technologies, LLC (United States)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Newson Gale Ltd. (United Kingdom)",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-60067",
+            "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-03T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 16.0,
+        "median_days": 16,
+        "average_business_days": 12.0,
+        "median_business_days": 12,
+        "completed_count": 1
+      }
+    },
     "holcim-australia-pty-ltd": {
       "id": "holcim-australia-pty-ltd",
       "canonical_name": "Holcim (Australia) Pty Ltd",

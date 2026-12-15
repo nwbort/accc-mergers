@@ -130,6 +130,16 @@
         },
         {
           "name": "EQT Fund Management S.\u00e0 r.l.",
+          "identifier": "Luxembourg Company Registration Number B167972",
+          "identifier_type": null
+        },
+        {
+          "name": "EQT Fund Management S.\u00e0 r.l.",
+          "identifier": "Luxembourg company number B167.972",
+          "identifier_type": null
+        },
+        {
+          "name": "EQT Fund Management S.\u00e0 r.l.",
           "identifier": "Registration number  B167972",
           "identifier_type": null
         },
@@ -146,6 +156,11 @@
         {
           "name": "Isotope Bidco Limited",
           "identifier": "17264475",
+          "identifier_type": null
+        },
+        {
+          "name": "Kure Bidco Limited",
+          "identifier": "17559705 (Companies House, England and Wales)",
           "identifier_type": null
         },
         {
@@ -187,6 +202,18 @@
             "phase": "Phase 1",
             "notification_date": "2026-10-09T12:00:00Z",
             "determination_date": null
+          },
+          {
+            "merger_id": "WA-10053",
+            "merger_name": "EQT Fund Management \u2013 Kelso Pharma",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-17T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
           },
           {
             "merger_id": "WA-20059",
@@ -251,6 +278,18 @@
         ],
         "target": [],
         "other": [
+          {
+            "merger_id": "WA-30049",
+            "merger_name": "EQT Fund Management - QIAGEN",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-14T12:00:00Z"
+          },
           {
             "merger_id": "MN-01122",
             "merger_name": "Flick \u2013 GC Pest Control",
@@ -325,10 +364,10 @@
           }
         ]
       },
-      "merger_count": 12,
+      "merger_count": 14,
       "phase_1_count": 4,
       "phase_2_count": 1,
-      "waiver_count": 7,
+      "waiver_count": 9,
       "active_count": 1,
       "phase_duration": {
         "average_days": 41.5,
@@ -338,11 +377,11 @@
         "completed_count": 4
       },
       "waiver_duration": {
-        "average_days": 20.285714285714285,
-        "median_days": 20,
-        "average_business_days": 13.857142857142858,
-        "median_business_days": 14,
-        "completed_count": 7
+        "average_days": 20.88888888888889,
+        "median_days": 22,
+        "average_business_days": 14.333333333333334,
+        "median_business_days": 16,
+        "completed_count": 9
       }
     },
     "etc-group": {
@@ -456,48 +495,6 @@
         "median_business_days": 14.5,
         "completed_count": 2
       }
-    },
-    "ocp-nutricrops-s-a": {
-      "id": "ocp-nutricrops-s-a",
-      "canonical_name": "OCP Nutricrops S.A.",
-      "members": [
-        {
-          "name": "OCP Nutricrops S.A.",
-          "identifier": "Moroccan Company Registration Number: 19941",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "MN-10039",
-            "merger_name": "Koch \u2013 50% interest in certain assets of OCP Nutricrops",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-10-16T12:00:00Z",
-            "determination_date": "2026-11-16T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 31.0,
-        "median_days": 31,
-        "average_business_days": 21.0,
-        "median_business_days": 21,
-        "completed_count": 1
-      },
-      "waiver_duration": null
     },
     "project-evergreen-buyer-inc": {
       "id": "project-evergreen-buyer-inc",

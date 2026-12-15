@@ -7,6 +7,11 @@
       "canonical_name": "Aware Super Pty Limited",
       "members": [
         {
+          "name": "AS Infrastructure Investments UK Ltd",
+          "identifier": "UK Registered Number 16514621",
+          "identifier_type": null
+        },
+        {
           "name": "AWARE SUPER PTY LIMITED",
           "identifier": "11 118 202 672",
           "identifier_type": "ABN"
@@ -52,6 +57,18 @@
             "determination_date": "2026-11-30T12:00:00Z"
           },
           {
+            "merger_id": "WA-20050",
+            "merger_name": "Aware Super \u2013 Interest in Foresight Kinetic CV",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-22T12:00:00Z",
+            "determination_date": "2026-11-18T12:00:00Z"
+          },
+          {
             "merger_id": "MN-70030",
             "merger_name": "Aware Super \u2013 Increased interest in Keyton",
             "is_waiver": false,
@@ -79,18 +96,6 @@
           }
         ],
         "other": [
-          {
-            "merger_id": "WA-20050",
-            "merger_name": "Aware Super \u2013 Interest in Foresight Kinetic CV",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-22T12:00:00Z",
-            "determination_date": "2026-11-18T12:00:00Z"
-          },
           {
             "merger_id": "WA-60037",
             "merger_name": "Aware Real Estate \u2013 100 Market Street",
@@ -349,7 +354,7 @@
     },
     "itr": {
       "id": "itr",
-      "canonical_name": "ITR",
+      "canonical_name": "USCO Group",
       "members": [
         {
           "name": "ITR Industries Ltd",
@@ -360,12 +365,20 @@
           "name": "ITR Pacific Pty. Ltd.",
           "identifier": "75 122 293 065",
           "identifier_type": "ABN"
+        },
+        {
+          "name": "TILLY'S CRAWLER PARTS PTY LTD",
+          "identifier": "36 673 487 431",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "USCO S.p.A.",
+          "identifier": "Italian Company Register (Modena) \u2013 01893120368",
+          "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "MN-55046",
             "merger_name": "USCO \u2013 ITM",
@@ -378,7 +391,9 @@
             "notification_date": "2026-11-05T12:00:00Z",
             "determination_date": "2026-12-01T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 1,
@@ -477,6 +492,53 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "ptc": {
+      "id": "ptc",
+      "canonical_name": "PTC",
+      "members": [
+        {
+          "name": "PARAMETRIC TECHNOLOGY AUSTRALIA PTY LIMITED",
+          "identifier": "29 071 284 761",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "PTC Inc.",
+          "identifier": "042866152",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-45045",
+            "merger_name": "Schneider Electric \u2013 PTC Inc.",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-12T12:00:00Z",
+            "determination_date": "2026-12-07T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
     },
     "total-ventilation-hygiene-pty-ltd": {
       "id": "total-ventilation-hygiene-pty-ltd",

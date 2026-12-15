@@ -209,3 +209,19 @@ class TestBackfill:
         assert version["retired"] is True and version["identical"] is True
         # Then prune leaves the backfilled record alone.
         assert prune_superseded(MID, mergers[0]["events"], tmp_path) == []
+
+    def test_earlier_dates_are_published_so_follows_still_recognise_the_event(self):
+        # MN-75031: the re-uploaded remedy offer moved from 30 to 26 November,
+        # and a follow key includes the date.
+        event = _event("Remedy_1.pdf", date="2026-11-26T12:00:00Z")
+        event["previous_versions"] = [
+            {"url_gh": f"/mergers/{MID}/Remedy.pdf", "date": "2026-11-30T12:00:00Z", "retired": True},
+            {"url_gh": f"/mergers/{MID}/Remedy_0.pdf", "date": "2026-11-26T12:00:00Z"},
+        ]
+        slim = slim_for_site({"merger_id": MID, "events": [event]})
+        assert slim["events"][0]["previous_dates"] == ["2026-11-30T12:00:00Z"]
+
+    def test_an_undated_or_same_dated_history_adds_no_dates(self):
+        event = _event("Q_4.pdf")
+        event["previous_versions"] = [{"url_gh": f"/mergers/{MID}/Q_3.pdf", "date": DATE}, {"url_gh": "x"}]
+        assert "previous_dates" not in slim_for_site({"merger_id": MID, "events": [event]})["events"][0]

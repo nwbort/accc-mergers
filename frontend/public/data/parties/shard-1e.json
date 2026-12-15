@@ -2,42 +2,6 @@
   "shard": 30,
   "shard_count": 256,
   "parties": {
-    "a-c-n-166-119-133-pty-ltd": {
-      "id": "a-c-n-166-119-133-pty-ltd",
-      "canonical_name": "A.C.N. 166 119 133 Pty Ltd",
-      "members": [
-        {
-          "name": "A.C.N. 166 119 133 PTY LTD",
-          "identifier": "31 166 119 133",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-75071",
-            "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-11-27T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
-    },
     "carrick-capital-partners-ii-l-p": {
       "id": "carrick-capital-partners-ii-l-p",
       "canonical_name": "Carrick Capital Partners II, L.P.",

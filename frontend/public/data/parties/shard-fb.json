@@ -2,48 +2,6 @@
   "shard": 251,
   "shard_count": 256,
   "parties": {
-    "argo-natural-resources-pty-ltd": {
-      "id": "argo-natural-resources-pty-ltd",
-      "canonical_name": "Argo Natural Resources Pty Ltd",
-      "members": [
-        {
-          "name": "Argo Natural Resources Pty Ltd",
-          "identifier": "61 103 902 389",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-01136",
-            "merger_name": "Mercuria Dry Bulk \u2013 Assets of Argo Bowen",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-07T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
-        "completed_count": 1
-      }
-    },
     "armitage-associates-services-pty-ltd": {
       "id": "armitage-associates-services-pty-ltd",
       "canonical_name": "Armitage Associates Services Pty Ltd",
@@ -351,48 +309,6 @@
         "completed_count": 1
       }
     },
-    "sunlover-enterprises-pty-ltd": {
-      "id": "sunlover-enterprises-pty-ltd",
-      "canonical_name": "Sunlover Enterprises Pty Ltd",
-      "members": [
-        {
-          "name": "Sunlover Enterprises Pty Ltd",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-20064",
-            "merger_name": "Seidler Equity \u2013 Sunlover",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-16T12:00:00Z",
-            "determination_date": "2026-12-02T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 16.0,
-        "median_days": 16,
-        "average_business_days": 12.0,
-        "median_business_days": 12,
-        "completed_count": 1
-      }
-    },
     "the-crown-in-right-of-tasmania-acting-through-the-department-of-health": {
       "id": "the-crown-in-right-of-tasmania-acting-through-the-department-of-health",
       "canonical_name": "The Crown in Right of Tasmania (acting through the Department of Health)",
@@ -546,6 +462,47 @@
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-10-09T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
+    "washington-h-soul-pattinson": {
+      "id": "washington-h-soul-pattinson",
+      "canonical_name": "Washington H. Soul Pattinson",
+      "members": [
+        {
+          "name": "AMPCONTROL LIMITED",
+          "identifier": "28 000 915 542",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "WASHINGTON H. SOUL PATTINSON AND COMPANY LIMITED",
+          "identifier": "38 687 534 023",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-85073",
+            "merger_name": "Ampcontrol - POWINS",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-01T12:00:00Z",
             "determination_date": null
           }
         ],

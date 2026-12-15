@@ -291,8 +291,9 @@ export function TrackingProvider({ children }) {
 
         setTimelineEvents(timelineEventsFromMergers);
 
-        // Carry "seen" over to the link-based key for appeal documents already
-        // seen under a title-based one, so the change of key doesn't re-announce them.
+        // Carry "seen" over to an event's current key from one it was seen under
+        // before: an appeal document's title-based key, or a re-dated re-upload's
+        // old date (getLegacyEventKeys), so the change of key doesn't re-announce it.
         setSeenEventKeys((prev) => {
           const migrated = timelineEventsFromMergers
             .filter((e) => !prev.has(getEventKey(e)))

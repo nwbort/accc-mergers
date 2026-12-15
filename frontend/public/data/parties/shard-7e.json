@@ -267,41 +267,52 @@
       },
       "waiver_duration": null
     },
-    "fpa-patent-attorneys-pty-ltd": {
-      "id": "fpa-patent-attorneys-pty-ltd",
-      "canonical_name": "Fpa Patent Attorneys Pty Ltd",
+    "l-occitane": {
+      "id": "l-occitane",
+      "canonical_name": "L'Occitane",
       "members": [
         {
-          "name": "FPA PATENT ATTORNEYS PTY LTD",
-          "identifier": "35 613 950 342",
-          "identifier_type": "ABN"
+          "name": "LOI Elemis S.\u00e0 r.l.",
+          "identifier": "B232462",
+          "identifier_type": null
+        },
+        {
+          "name": "L\u2019Occitane International S.A.",
+          "identifier": "B80359",
+          "identifier_type": null
         }
       ],
       "mergers": {
-        "acquirer": [
+        "acquirer": [],
+        "target": [
           {
-            "merger_id": "MN-90040",
-            "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "merger_id": "WA-40059",
+            "merger_name": "PAI Partners \u2013 Elemis",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-12-08T12:00:00Z",
-            "determination_date": null
+            "phase": "Waiver",
+            "notification_date": "2026-11-11T12:00:00Z",
+            "determination_date": "2026-12-01T12:00:00Z"
           }
         ],
-        "target": [],
         "other": []
       },
       "merger_count": 1,
-      "phase_1_count": 1,
+      "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
+      "waiver_count": 1,
+      "active_count": 0,
       "phase_duration": null,
-      "waiver_duration": null
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
     },
     "reliance-worldwide-corporation-limited": {
       "id": "reliance-worldwide-corporation-limited",

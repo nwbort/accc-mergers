@@ -20,6 +20,7 @@ import { createSymbol } from './createSymbol';
 import accountBalanceFillSvg from '@material-symbols/svg-400/rounded/account_balance-fill.svg?raw';
 import addSvg from '@material-symbols/svg-400/rounded/add.svg?raw';
 import addCircleFillSvg from '@material-symbols/svg-400/rounded/add_circle-fill.svg?raw';
+import androidSvg from '@material-symbols/svg-400/rounded/android.svg?raw';
 import approvalFillSvg from '@material-symbols/svg-400/rounded/approval-fill.svg?raw';
 import arrowBackSvg from '@material-symbols/svg-400/rounded/arrow_back.svg?raw';
 import arrowDownwardSvg from '@material-symbols/svg-400/rounded/arrow_downward.svg?raw';
@@ -82,6 +83,7 @@ import warningFillSvg from '@material-symbols/svg-400/rounded/warning-fill.svg?r
 export const AccountBalanceIcon = createSymbol(accountBalanceFillSvg, 'AccountBalanceIcon');
 export const AddIcon = createSymbol(addSvg, 'AddIcon');
 export const AddCircleIcon = createSymbol(addCircleFillSvg, 'AddCircleIcon');
+export const AndroidIcon = createSymbol(androidSvg, 'AndroidIcon');
 export const ApprovalIcon = createSymbol(approvalFillSvg, 'ApprovalIcon');
 export const ArrowBackIcon = createSymbol(arrowBackSvg, 'ArrowBackIcon');
 export const ArrowDownwardIcon = createSymbol(arrowDownwardSvg, 'ArrowDownwardIcon');

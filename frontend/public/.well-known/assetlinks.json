@@ -5,7 +5,17 @@
       "namespace": "android_app",
       "package_name": "fyi.mergers.app",
       "sha256_cert_fingerprints": [
-        "C2:B7:7A:94:83:8E:1B:3D:EE:F9:77:74:38:8B:C7:ED:27:73:8B:61:A6:7A:10:4E:3F:A6:0D:4C:24:8B:AC:28"
+        "AB:0D:A1:F0:BF:E7:5B:B6:F7:5D:97:EE:CA:DA:17:32:31:E8:55:EA:EC:8A:09:9E:B4:1E:D9:63:04:9F:CC:DB"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fyi.mergers.app.dev",
+      "sha256_cert_fingerprints": [
+        "C1:3D:78:3A:1D:89:7E:10:A1:42:70:A9:D2:11:CC:4B:F9:2C:BA:AA:C7:B5:C2:9F:AB:20:83:7C:C3:C7:89:5D"
       ]
     }
   },
@@ -15,7 +25,7 @@
       "namespace": "android_app",
       "package_name": "fyi.mergers.app.debug",
       "sha256_cert_fingerprints": [
-        "C2:B7:7A:94:83:8E:1B:3D:EE:F9:77:74:38:8B:C7:ED:27:73:8B:61:A6:7A:10:4E:3F:A6:0D:4C:24:8B:AC:28"
+        "C1:3D:78:3A:1D:89:7E:10:A1:42:70:A9:D2:11:CC:4B:F9:2C:BA:AA:C7:B5:C2:9F:AB:20:83:7C:C3:C7:89:5D"
       ]
     }
   }
