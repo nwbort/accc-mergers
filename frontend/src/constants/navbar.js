@@ -7,9 +7,19 @@
 import { BalanceIcon, HomeFilledIcon, HomeIcon, ListIcon, NewspaperFilledIcon, NewspaperIcon } from '../icons';
 import { NAV_PAGES } from './navPages';
 
-export const navLinks = NAV_PAGES.filter((p) => p.inNavbar)
+// Every link the full (widest) layout shows, in order.
+export const fullNavLinks = NAV_PAGES.filter((p) => p.inNavbar)
   .sort((a, b) => a.navOrder - b.navOrder)
-  .map(({ path, label, navbarLabel, shortcut }) => ({ path, label: navbarLabel || label, shortcut }));
+  .map(({ path, label, navbarLabel, shortcut, fullNavbarOnly }) => ({
+    path,
+    label: navbarLabel || label,
+    shortcut,
+    fullNavbarOnly: Boolean(fullNavbarOnly),
+  }));
+
+// The links every layout shows: the condensed layout's pills and More menu
+// and the phone's bottom bar and its More sheet are cut from these.
+export const navLinks = fullNavLinks.filter((l) => !l.fullNavbarOnly);
 
 export const mainNavLinks = navLinks.slice(0, 2);
 export const moreNavLinks = navLinks.slice(2);

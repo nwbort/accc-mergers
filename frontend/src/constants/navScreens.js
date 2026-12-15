@@ -14,7 +14,7 @@
  *
  * Each sits a margin above the width its layout needs with Inter (the probes
  * in Navbar.jsx: about 340px of row for the phone layout with the social icon,
- * 615px condensed, 992px full, plus the page gutter), so the layout the width
+ * 615px condensed, 1069px full, plus the page gutter), so the layout the width
  * asks for always fits. The Navbar still measures, and steps down a layout
  * when one doesn't fit anyway (a larger default font size, say): that is the
  * only case where the static and live bars differ.
@@ -25,5 +25,5 @@ export const NAV_SCREENS = {
   social: '390px',
   // Tailwind's own `md`, which StaticNavbar and prerender.js write as `md:`.
   condensed: '768px',
-  full: '1120px',
+  full: '1200px',
 };

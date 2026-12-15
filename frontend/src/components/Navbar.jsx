@@ -8,7 +8,7 @@ import { NAVBAR_SOCIAL_PROFILE } from '../constants/socialProfiles';
 import NavLabel from './NavLabel';
 import { NAV_SCREENS } from '../constants/navScreens';
 import {
-  navLinks,
+  fullNavLinks,
   mainNavLinks,
   moreNavLinks,
   BOTTOM_BAR_ICONS,
@@ -34,7 +34,7 @@ function atLeast(width) {
   return typeof window.matchMedia !== 'function' || window.matchMedia(`(min-width: ${width})`).matches;
 }
 
-// One desktop nav link. Full mode renders the whole of navLinks with it and
+// One desktop nav link. Full mode renders the whole of fullNavLinks with it and
 // condensed mode the first two, which is why it is a component rather than
 // the same markup typed out under each branch.
 function DesktopNavLink({ path, label, shortcut, active, showShortcutHint }) {
@@ -260,7 +260,7 @@ function Navbar({ onOpenSearch }) {
           >
             <span className="text-lg font-bold tracking-tight">australian merger tracker</span>
             <div className="ml-8 flex gap-1">
-              {navLinks.map(({ label }) => (
+              {fullNavLinks.map(({ label }) => (
                 <span key={label} className="px-4 text-sm font-semibold">{label}</span>
               ))}
             </div>
@@ -328,7 +328,7 @@ function Navbar({ onOpenSearch }) {
             {/* Full mode: all links */}
             {navMode === 'full' && (
               <div className="ml-8 flex gap-1">
-                {navLinks.map(({ path, label, shortcut }) => (
+                {fullNavLinks.map(({ path, label, shortcut }) => (
                   <DesktopNavLink
                     key={path}
                     path={path}

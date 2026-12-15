@@ -3,7 +3,7 @@ import BellIcon from '../components/BellIcon';
 import NavLabel from '../components/NavLabel';
 import { NAVBAR_SOCIAL_PROFILE } from '../constants/socialProfiles';
 import {
-  navLinks,
+  fullNavLinks,
   mainNavLinks,
   moreNavLinks,
   BOTTOM_BAR_ICONS,
@@ -60,7 +60,7 @@ export default function StaticNavbar({ path = '' }) {
                 </span>
               </a>
               <div className="ml-8 hidden nav-full:flex gap-1">
-                {navLinks.map((l) => (
+                {fullNavLinks.map((l) => (
                   <Pill key={l.path} {...l} active={isActive(l.path)} />
                 ))}
               </div>
