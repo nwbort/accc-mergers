@@ -32,6 +32,11 @@ from scripts.generate.static_data.outputs.recent_events import TYPES, classify, 
              "phase": "Waiver", "is_determination_event": True},
             "waiver_determination",
         ),
+        # Unflagged determination rows beside the flagged one.
+        ({"title": "Notification waiver determination published", "phase": "Waiver"},
+         "waiver_determination"),
+        ({"title": "Endeavour Group - retail liquor site in Darch, WA - Phase 1 Determination",
+          "phase": "Phase 1"}, "phase_1_determination"),
         (
             {"title": "Consideration of Notification ceased – Phase 2 fee not paid by due date",
              "phase": "Phase 2", "is_determination_event": True},

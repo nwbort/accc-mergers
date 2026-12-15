@@ -93,7 +93,14 @@ def classify(event: dict) -> str:
         return 'phase_2_referral'
     if 'public benefit' in title or phase == 'Public benefit':
         return 'public_benefit'
-    if event.get('is_determination_event'):
+    # The flag marks only one determination row per phase, so a second row —
+    # a "determination published" line beside the flagged one (WA-70056), a
+    # second determination PDF (MN-20048) — is caught by its title. Reasons,
+    # public benefit and extension titles that mention determinations are
+    # already caught above.
+    if event.get('is_determination_event') or 'determination' in title:
+        if phase == 'Waiver':
+            return 'waiver_determination'
         return 'phase_2_determination' if phase == 'Phase 2' else 'phase_1_determination'
     # 'quesionnaire': the ACCC's own typo, on MN-60025.
     if (event.get('is_questionnaire_event') or 'questionnaire' in title
