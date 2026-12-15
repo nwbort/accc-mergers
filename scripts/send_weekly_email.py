@@ -262,12 +262,28 @@ def strip_markdown(text: str) -> str:
     return text.strip()
 
 
+# The ACCC's descriptions usually close by defining the deal as a term for the
+# rest of the notice: "... of Target Pty Ltd (the Acquisition)." The term is
+# never used in a snippet, so drop it, keeping the full stop. Only at the very
+# end, and only for the acquisition itself: a party's defined short name
+# ("(KKR)") still says something.
+TRAILING_ACQUISITION_TERM = re.compile(
+    r"\s*\((?:together,\s+|collectively,\s+)?(?:the\s+)?(?:proposed\s+)?acquisition\)(?=\W*$)",
+    re.IGNORECASE,
+)
+
+
+def strip_acquisition_term(text: str) -> str:
+    """Drop a trailing "(the Acquisition)" defined-term parenthetical."""
+    return TRAILING_ACQUISITION_TERM.sub("", text)
+
+
 WORD_BREAK_THRESHOLD = 0.7  # Only break at word boundary if at least 70% through max_chars
 
 
 def truncate(text: str, max_chars: int = 200) -> str:
     """Strip markdown then truncate to max_chars, breaking on a word boundary."""
-    text = strip_markdown(text)
+    text = strip_acquisition_term(strip_markdown(text))
     if len(text) <= max_chars:
         return text
     cut = text[:max_chars]

@@ -11,6 +11,8 @@ import re
 import sys
 import unittest.mock
 
+import pytest
+
 # Mock heavy transitive imports before importing modules that need them
 sys.modules.setdefault('pdfplumber', unittest.mock.MagicMock())
 sys.modules.setdefault('markdownify', unittest.mock.MagicMock())
@@ -506,3 +508,30 @@ class TestMastheadAndFooter:
     def test_footer_signoff_wears_the_wordmark_dot(self):
         html = swe.build_html_email(_digest())
         assert f'mergers<span style="color:{swe.FOOTER_DOT};">.</span>fyi</a>.' in html
+
+
+# ---------------------------------------------------------------------------
+# Trailing "(the Acquisition)" defined term
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("raw, expected", [
+    ("Acme proposes to acquire Target Pty Ltd (the **Acquisition**).",
+     "Acme proposes to acquire Target Pty Ltd."),
+    ("Acme acquires Target (**the Acquisition**).", "Acme acquires Target."),
+    ("Acme acquires Target (the\xa0**Proposed Acquisition**).", "Acme acquires Target."),
+    ("Acme acquires Target and Other (together, the Acquisition).",
+     "Acme acquires Target and Other."),
+    ("Acme acquires Target (Acquisition)", "Acme acquires Target"),
+])
+def test_truncate_drops_trailing_acquisition_term(raw, expected):
+    assert swe.truncate(raw) == expected
+
+
+@pytest.mark.parametrize("raw", [
+    # Mid-sentence: the term is followed by more description.
+    "Acme acquires Target (the Acquisition) from its founders.",
+    # A party's short name still carries information.
+    "Acme acquires Target Holdings (KKR).",
+])
+def test_truncate_keeps_other_parentheticals(raw):
+    assert swe.truncate(raw) == raw
