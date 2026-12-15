@@ -29,8 +29,9 @@ def _data_dir(tmp_path, files, phase2_current=(), industries=None):
 
 
 def test_file_hash_is_pinned():
-    # The Android app recomputes this from its cached copy (data/Manifest.kt in
-    # nwbort/accc-mergers-app, which pins the same value): change both or neither.
+    # The apps recompute this from their cached copy (data/Manifest.kt in
+    # nwbort/accc-mergers-app, Manifest.swift in nwbort/accc-mergers-app-ios,
+    # which pin the same value): change all or none.
     body = '{"merger_id":"MN-01016","merger_name":"Asahi – Warehouse"}'.encode()
     assert file_hash(body) == "5161c4b975b1"
     assert file_hash(body) == hashlib.sha256(body).hexdigest()[:12]

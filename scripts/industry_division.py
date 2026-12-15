@@ -26,7 +26,8 @@ module load-bearing in the same way ``slug.py`` and ``shard.py`` are: it MUST
 stay in sync with ``frontend/src/utils/industryDivision.js``. If the two
 diverge the SPA fetches the wrong division file and every industry page 404s.
 ``fixtures/industry-division-cases.json`` pins the pair together; both test
-suites read it.
+suites read it, and the Android and iOS apps, which pick the file too, test
+against copies of it.
 
 Each division covers a contiguous, non-overlapping run of subdivisions, so a
 19-row range table is exact rather than an approximation of a lookup — and

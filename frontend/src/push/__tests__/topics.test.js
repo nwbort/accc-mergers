@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { industryTopic, mergerTopic, pushTopics } from '../topics';
 
-// The names are shared with scripts/push/fcm.py (tests/test_push_fcm.py) and
-// the Android app's notify/Push.kt, which pin the same values.
+// The names are shared with scripts/push/fcm.py (tests/test_push_fcm.py), the
+// Android app's notify/Push.kt and the iOS app's Services.swift, which pin the
+// same values.
 describe('push topics', () => {
   it('names a merger and an industry division file', () => {
     expect(mergerTopic('MN-01016')).toBe('merger-MN-01016');
