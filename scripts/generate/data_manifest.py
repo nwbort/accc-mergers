@@ -23,8 +23,9 @@ would change on every pipeline run for no reader of the repo. It costs one
 file of the Pages deployment's 20,000.
 
 The hash is the first ``HASH_LENGTH`` hex digits of the SHA-256 of the file's
-bytes. The app recomputes it from its cached copy (``data/Manifest.kt`` in
-nwbort/accc-mergers-app), so the two must agree: change both or neither.
+bytes. The apps recompute it from their cached copy (``data/Manifest.kt`` in
+nwbort/accc-mergers-app, ``Manifest.swift`` in nwbort/accc-mergers-app-ios), so
+all three must agree: change all or none.
 
     python -m scripts.generate.data_manifest frontend/dist/data
 """

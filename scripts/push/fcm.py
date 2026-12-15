@@ -1,6 +1,6 @@
-"""Tell the Android app and browsers what changed in a deploy, over Firebase Cloud Messaging.
+"""Tell the apps and browsers what changed in a deploy, over Firebase Cloud Messaging.
 
-The app (nwbort/accc-mergers-app) used to learn about changes to what it
+The Android app (nwbort/accc-mergers-app) used to learn about changes to what it
 follows only by checking every couple of hours. Now each phone subscribes to
 one FCM *topic* per thing it follows, and this script, run after each deploy,
 sends a message to the topic of every file that changed. The follow list stays
@@ -16,8 +16,9 @@ Browsers that turned on the site's notifications subscribe to the same
 topics (``frontend/src/push/topics.js``) and get the same message, which wakes
 the site's service worker (``frontend/src/push/sw.js``) to run the follow check.
 
-Topics (``Push.Topics`` in the app's ``notify/Push.kt`` and the site's
-``frontend/src/push/topics.js``: change all three or none):
+Topics (``Push.Topics`` in the Android app's ``notify/Push.kt``,
+``PushTopics`` in the iOS app's ``Services.swift`` and the site's
+``frontend/src/push/topics.js``: change all four or none):
 
 * ``merger-{id}``: that merger's detail file changed, or first appeared (the
   app lets someone follow an id before it reaches the register: a waiver

@@ -3,7 +3,7 @@
  *
  * Routes:
  *   POST /          — digest email signup (adds contact to Resend audience)
- *   POST /app-signup — digest signup from the Android app: no Turnstile, so
+ *   POST /app-signup — digest signup from the Android and iOS apps: no Turnstile, so
  *                      it emails a link to confirm instead (double opt-in)
  *   GET  /confirm   — the emailed link: a page with a button to confirm
  *   POST /confirm   — that button: adds the contact to the Resend audience
@@ -335,7 +335,7 @@ async function addContact(email, env) {
 
 
 // ---------------------------------------------------------------------------
-// The Android app's signup: double opt-in instead of Turnstile
+// The apps' signup (Android and iOS): double opt-in instead of Turnstile
 //
 // The app can't show Turnstile (it isn't a browser), so this route takes an
 // email with no CAPTCHA and, rather than adding it, sends it a link to

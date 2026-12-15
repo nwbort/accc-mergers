@@ -37,8 +37,9 @@ BASE = _manifest({"MN-1": "a", "MN-2": "b"}, {"G": "g", "_orphans": "o"}, ["MN-2
 
 
 def test_topic_names_match_the_app():
-    # Push.Topics in nwbort/accc-mergers-app's notify/Push.kt, whose
-    # LogicTest pins the same names: change both or neither.
+    # Push.Topics in nwbort/accc-mergers-app's notify/Push.kt and PushTopics in
+    # nwbort/accc-mergers-app-ios's Services.swift, whose tests pin the same
+    # names: change all or none.
     assert fcm.merger_topic("MN-01016") == "merger-MN-01016"
     assert fcm.industry_topic("_orphans") == "industry-_orphans"
     assert (fcm.ALL, fcm.LIST) == ("all", "list")

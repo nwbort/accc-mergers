@@ -40,6 +40,10 @@
 #   and checks the app's signing key against it. It must be served as JSON,
 #   with no redirect; Pages would infer the type, but this makes it explicit.
 
+# - /.well-known/apple-app-site-association is its iOS twin, for the iOS app
+#   (nwbort/accc-mergers-app-ios): Apple's CDN fetches it at install and the
+#   app opens the pages it lists. It has no extension, and Apple needs JSON.
+
 # - /assets/* is Vite's build output only (nothing in public/ lands there), and
 #   every filename carries a content hash, so a changed file is a new URL and
 #   the old one can be cached for good. /fonts/ is deliberately not included:
@@ -59,6 +63,10 @@
   Access-Control-Allow-Origin: *
 
 /.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
+/.well-known/apple-app-site-association
   Content-Type: application/json
   Cache-Control: public, max-age=3600
 
