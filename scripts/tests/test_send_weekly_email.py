@@ -511,7 +511,7 @@ class TestMastheadAndFooter:
 
 
 # ---------------------------------------------------------------------------
-# Trailing "(the Acquisition)" defined term
+# Cutting the snippet at the "(the Acquisition)" defined term
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("raw, expected", [
@@ -521,17 +521,28 @@ class TestMastheadAndFooter:
     ("Acme acquires Target (the\xa0**Proposed Acquisition**).", "Acme acquires Target."),
     ("Acme acquires Target and Other (together, the Acquisition).",
      "Acme acquires Target and Other."),
-    ("Acme acquires Target (Acquisition)", "Acme acquires Target"),
+    ("Acme acquires Target (Acquisition)", "Acme acquires Target."),
+    # Whatever follows the defining sentence is detail.
+    ("Acme acquires Target (the Acquisition). The Acquisition comprises a mill.",
+     "Acme acquires Target."),
+    ("Acme acquires Target (Target), (the Acquisition) by way of merger.",
+     "Acme acquires Target (Target)."),
 ])
-def test_truncate_drops_trailing_acquisition_term(raw, expected):
+def test_truncate_cuts_at_acquisition_term(raw, expected):
     assert swe.truncate(raw) == expected
 
 
 @pytest.mark.parametrize("raw", [
-    # Mid-sentence: the term is followed by more description.
-    "Acme acquires Target (the Acquisition) from its founders.",
     # A party's short name still carries information.
     "Acme acquires Target Holdings (KKR).",
+    # "acquisition" inside a substantive bracket is not the defined term.
+    "Acme acquires Target (other than vehicles set up for the proposed acquisition).",
 ])
 def test_truncate_keeps_other_parentheticals(raw):
     assert swe.truncate(raw) == raw
+
+
+def test_truncate_still_caps_a_long_defining_sentence():
+    raw = "Acme acquires " + "word " * 60 + "(the Acquisition). More."
+    out = swe.truncate(raw)
+    assert out.endswith("…") and len(out) <= 201

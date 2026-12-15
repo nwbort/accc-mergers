@@ -262,20 +262,25 @@ def strip_markdown(text: str) -> str:
     return text.strip()
 
 
-# The ACCC's descriptions usually close by defining the deal as a term for the
-# rest of the notice: "... of Target Pty Ltd (the Acquisition)." The term is
-# never used in a snippet, so drop it, keeping the full stop. Only at the very
-# end, and only for the acquisition itself: a party's defined short name
-# ("(KKR)") still says something.
-TRAILING_ACQUISITION_TERM = re.compile(
-    r"\s*\((?:together,\s+|collectively,\s+)?(?:the\s+)?(?:proposed\s+)?acquisition\)(?=\W*$)",
+# The ACCC's descriptions open by defining the deal as a term for the rest of
+# the notice: "Acme proposes to acquire Target Pty Ltd (the Acquisition). The
+# Acquisition comprises ..." The sentence that defines it is the deal itself,
+# so the snippet ends there: the term is dropped and whatever follows it is
+# detail. Only the acquisition's own term ("(together, the Acquisition)"
+# included); a party's short name ("(KKR)") is left alone.
+ACQUISITION_TERM = re.compile(
+    r"\s*\((?:[^()]*?,\s*)?(?:the\s+)?(?:proposed\s+)?acquisition\)",
     re.IGNORECASE,
 )
 
 
-def strip_acquisition_term(text: str) -> str:
-    """Drop a trailing "(the Acquisition)" defined-term parenthetical."""
-    return TRAILING_ACQUISITION_TERM.sub("", text)
+def cut_at_acquisition_term(text: str) -> str:
+    """End the text where it defines "(the Acquisition)", with a full stop."""
+    match = ACQUISITION_TERM.search(text)
+    if not match:
+        return text
+    head = text[:match.start()].rstrip(" ,;:")
+    return head if head.endswith((".", "!", "?")) else head + "."
 
 
 WORD_BREAK_THRESHOLD = 0.7  # Only break at word boundary if at least 70% through max_chars
@@ -283,7 +288,7 @@ WORD_BREAK_THRESHOLD = 0.7  # Only break at word boundary if at least 70% throug
 
 def truncate(text: str, max_chars: int = 200) -> str:
     """Strip markdown then truncate to max_chars, breaking on a word boundary."""
-    text = strip_acquisition_term(strip_markdown(text))
+    text = cut_at_acquisition_term(strip_markdown(text))
     if len(text) <= max_chars:
         return text
     cut = text[:max_chars]
