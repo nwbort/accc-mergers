@@ -247,12 +247,16 @@
           "name": "OIA GLOBAL (AUSTRALIA) PTY LTD",
           "identifier": "82 681 383 997",
           "identifier_type": "ABN"
+        },
+        {
+          "name": "OIA GLOBAL HOLDINGS (AUSTRALIA) PTY LTD",
+          "identifier": "62 681 308 001",
+          "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
             "merger_id": "WA-70056",
             "merger_name": "Scan Global Logistics - LDI Logistics",
@@ -265,7 +269,8 @@
             "notification_date": "2026-12-03T12:00:00Z",
             "determination_date": "2026-12-15T12:00:00Z"
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,
