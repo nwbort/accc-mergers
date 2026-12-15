@@ -36,7 +36,7 @@ function MatterBar({ matter }) {
   };
 
   return (
-    <li className="group relative -mx-3 rounded-xl px-3 py-4 transition-colors hover:bg-gray-900/[0.04] first:pt-0 last:pb-0">
+    <li className="group relative -mx-3 rounded-xl px-3 py-4 transition-colors hover:bg-gray-900/[0.04]">
       <Link
         to={mergerPath(merger_id, merger_name)}
         className="block text-sm font-semibold text-gray-900 transition-colors truncate mb-3 group-hover:text-primary after:absolute after:inset-0"
@@ -120,7 +120,11 @@ function Phase2Timeline({ matters }) {
   }
 
   return (
-    <div className={`${CARD} p-5 sm:p-6`}>
+    // Each row carries its own py-4, so the hover wash has the same room above
+    // and below every matter, the first and last included. The card's
+    // vertical padding is trimmed by those 16px to keep the content where a
+    // p-5 sm:p-6 card would put it.
+    <div className={`${CARD} px-5 py-1 sm:px-6 sm:py-2`}>
       <ul className="divide-y divide-surface-container-high">
         {matters.map((matter) => (
           <MatterBar key={matter.merger_id} matter={matter} />

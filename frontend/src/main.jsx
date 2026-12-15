@@ -4,6 +4,11 @@ import './index.css'
 import App from './App.jsx'
 import { preloadRoute } from './routes'
 import { isAppKey } from './utils/appKeys'
+import { installStaleDeployReload } from './utils/staleDeploy'
+
+// A tab left open across a deploy asks for chunks that no longer exist:
+// reload it onto the current build (utils/staleDeploy.js).
+installStaleDeployReload()
 
 // How long a prerendered page may wait for its own page before mounting
 // anyway. The static HTML is readable meanwhile, but nothing on it is

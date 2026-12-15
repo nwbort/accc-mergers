@@ -40,7 +40,11 @@ function PromoCard({ to, href, icon: Icon, title, description, onDismiss }) {
       />
       <LinkTag {...linkProps} onClick={clickThrough} className="relative flex items-center gap-4 p-6 pr-12 rounded-3xl">
         {Icon && (
-          <div className="flex-shrink-0 w-12 h-12 rounded-full bg-white/15 flex items-center justify-center text-xl text-white transition-all duration-300 ease-spring group-hover:rounded-xl">
+          // The radius starts at exactly half the tile (24px), not
+          // rounded-full: a 9999px radius tweens through thousands of pixels
+          // that all still draw a circle, then snaps to a square and springs
+          // back, where 24px -> 14px is one circle-to-squircle motion.
+          <div className="flex-shrink-0 w-12 h-12 rounded-[1.5rem] bg-white/15 flex items-center justify-center text-xl text-white transition-[border-radius] duration-500 ease-spring group-hover:rounded-[0.875rem] motion-reduce:transition-none">
             <Icon />
           </div>
         )}
