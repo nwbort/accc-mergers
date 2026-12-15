@@ -399,8 +399,8 @@
       0,
       0,
       0,
-      27,
-      42
+      22,
+      43
     ]
   },
   "open_caseload": {
@@ -477,13 +477,13 @@
       0,
       0,
       0,
-      27,
-      69
+      22,
+      65
     ],
-    "as_at": "2026-12-14"
+    "as_at": "2026-12-15"
   },
   "current_status": {
-    "as_at": "2026-12-14",
+    "as_at": "2026-12-15",
     "windows": [
       {
         "days": 30,
@@ -572,14 +572,14 @@
         "days": 90,
         "notifications_filed": 103,
         "notifications": {
-          "median": 18,
+          "median": 18.0,
           "average": 20.0,
           "p90": 25,
           "min": 15,
           "max": 60,
-          "count": 93,
+          "count": 92,
           "duration_histogram": {
-            "15": 18,
+            "15": 17,
             "16": 11,
             "17": 11,
             "18": 9,
@@ -606,7 +606,7 @@
           "p90": 21,
           "min": 1,
           "max": 24,
-          "count": 215,
+          "count": 213,
           "duration_histogram": {
             "1": 1,
             "3": 1,
@@ -623,8 +623,8 @@
             "15": 15,
             "16": 26,
             "17": 29,
-            "18": 28,
-            "19": 26,
+            "18": 27,
+            "19": 25,
             "20": 15,
             "21": 6,
             "22": 8,
@@ -635,21 +635,21 @@
         },
         "phase_1_speed": {
           "day15": {
-            "count": 18,
-            "percentage": 19.4
+            "count": 17,
+            "percentage": 18.5
           },
           "day20": {
-            "count": 63,
-            "percentage": 67.7
+            "count": 62,
+            "percentage": 67.4
           },
           "day30": {
-            "count": 88,
+            "count": 87,
             "percentage": 94.6
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 91,
+            "Approved": 90,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -657,8 +657,8 @@
             "Not approved": 1
           },
           "waivers": {
-            "Approved": 203,
-            "Not approved": 12
+            "Approved": 202,
+            "Not approved": 11
           }
         }
       }
