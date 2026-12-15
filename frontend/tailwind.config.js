@@ -171,6 +171,9 @@ export default {
         'fade-in': 'fadeIn 0.3s cubic-bezier(0.2, 0, 0, 1)',
         'slide-up': 'slideUp 0.35s cubic-bezier(0.34, 1.45, 0.64, 1)',
         'pop-in': 'popIn 0.4s cubic-bezier(0.34, 1.45, 0.64, 1)',
+        // A card revealed by "Show more" (CardCollapseGrid), rising and
+        // springing into place. `both` so a staggered card waits unseen.
+        'card-in': 'cardIn 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) both',
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
         // /merged: a card's contents springing in as it lands.
         'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',
@@ -245,6 +248,10 @@ export default {
         pulseSoft: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.5' },
+        },
+        cardIn: {
+          '0%': { opacity: '0', transform: 'translateY(16px) scale(0.96)' },
+          '100%': { opacity: '1', transform: 'none' },
         },
         m3Rise: {
           '0%': { opacity: '0', transform: 'translateY(10px)' },
