@@ -106,18 +106,18 @@
       "waiver_count": 16
     },
     {
+      "code": "1841",
+      "name": "Human Pharmaceutical and Medicinal Product Manufacturing",
+      "merger_count": 25,
+      "notification_count": 15,
+      "waiver_count": 10
+    },
+    {
       "code": "2619",
       "name": "Other Electricity Generation",
       "merger_count": 24,
       "notification_count": 7,
       "waiver_count": 17
-    },
-    {
-      "code": "1841",
-      "name": "Human Pharmaceutical and Medicinal Product Manufacturing",
-      "merger_count": 24,
-      "notification_count": 15,
-      "waiver_count": 9
     },
     {
       "code": "6970",
@@ -337,6 +337,13 @@
       "waiver_count": 9
     },
     {
+      "code": "4271",
+      "name": "Pharmaceutical, Cosmetic and Toiletry Goods Retailing",
+      "merger_count": 13,
+      "notification_count": 4,
+      "waiver_count": 9
+    },
+    {
       "code": "0804",
       "name": "Gold Ore Mining",
       "merger_count": 13,
@@ -356,13 +363,6 @@
       "merger_count": 12,
       "notification_count": 6,
       "waiver_count": 6
-    },
-    {
-      "code": "4271",
-      "name": "Pharmaceutical, Cosmetic and Toiletry Goods Retailing",
-      "merger_count": 12,
-      "notification_count": 4,
-      "waiver_count": 8
     },
     {
       "code": "9539",
@@ -540,11 +540,25 @@
       "waiver_count": 6
     },
     {
+      "code": "5292",
+      "name": "Freight Forwarding Services",
+      "merger_count": 8,
+      "notification_count": 3,
+      "waiver_count": 5
+    },
+    {
       "code": "5299",
       "name": "Other Transport Support Services n.e.c.",
       "merger_count": 8,
       "notification_count": 2,
       "waiver_count": 6
+    },
+    {
+      "code": "5309",
+      "name": "Other Warehousing and Storage Services",
+      "merger_count": 8,
+      "notification_count": 1,
+      "waiver_count": 7
     },
     {
       "code": "1214",
@@ -589,13 +603,6 @@
       "waiver_count": 4
     },
     {
-      "code": "5292",
-      "name": "Freight Forwarding Services",
-      "merger_count": 7,
-      "notification_count": 3,
-      "waiver_count": 4
-    },
-    {
       "code": "2921",
       "name": "Waste Treatment and Disposal Services",
       "merger_count": 7,
@@ -615,13 +622,6 @@
       "merger_count": 7,
       "notification_count": 5,
       "waiver_count": 2
-    },
-    {
-      "code": "5309",
-      "name": "Other Warehousing and Storage Services",
-      "merger_count": 7,
-      "notification_count": 1,
-      "waiver_count": 6
     },
     {
       "code": "4251",
@@ -2570,8 +2570,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 981,
+  "total_mergers": 982,
   "total_notifications": 362,
-  "total_waivers": 619,
+  "total_waivers": 620,
   "total_industries": 367
 }

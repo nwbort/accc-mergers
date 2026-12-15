@@ -393,6 +393,48 @@
         "completed_count": 1
       }
     },
+    "scan-global-logistics-pty-ltd": {
+      "id": "scan-global-logistics-pty-ltd",
+      "canonical_name": "Scan Global Logistics Pty Ltd",
+      "members": [
+        {
+          "name": "SCAN GLOBAL LOGISTICS PTY LTD",
+          "identifier": "92 089 605 694",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-70056",
+            "merger_name": "Scan Global Logistics - LDI Logistics",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-12-03T12:00:00Z",
+            "determination_date": "2026-12-15T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 12.0,
+        "median_days": 12,
+        "average_business_days": 8.0,
+        "median_business_days": 8,
+        "completed_count": 1
+      }
+    },
     "seidler-equity": {
       "id": "seidler-equity",
       "canonical_name": "Seidler Equity",

@@ -1,6 +1,6 @@
 {
   "total_mergers": 362,
-  "total_waivers": 619,
+  "total_waivers": 620,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 319,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 589,
+    "Approved": 590,
     "Not approved": 30
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.17285945072698,
-    "median_days": 22,
-    "average_business_days": 14.594507269789984,
-    "median_business_days": 15
+    "average_days": 21.15806451612903,
+    "median_days": 22.0,
+    "average_business_days": 14.583870967741936,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -178,6 +178,16 @@
       "is_refiled": false
     },
     {
+      "merger_id": "WA-70056",
+      "merger_name": "Scan Global Logistics - LDI Logistics",
+      "status": "Assessment completed",
+      "accc_determination": "Approved",
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-15T16:59:21+11:00",
+      "is_waiver": true,
+      "is_refiled": false
+    },
+    {
       "merger_id": "MN-15046",
       "merger_name": "Boston Scientific Corporation - Penumbra",
       "status": "Under assessment",
@@ -206,19 +216,20 @@
       "page_modified_datetime": "2026-12-08T13:55:12+11:00",
       "is_waiver": false,
       "is_refiled": false
-    },
-    {
-      "merger_id": "MN-25063",
-      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-02T12:00:00Z",
-      "page_modified_datetime": "2026-12-03T14:35:15+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "WA-70056",
+      "merger_name": "Scan Global Logistics - LDI Logistics",
+      "determination": "Approved",
+      "determination_date": "2026-12-15T12:00:00Z",
+      "page_modified_datetime": "2026-12-15T16:59:21+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
     {
       "merger_id": "WA-55050",
       "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-11T12:00:00Z",
       "page_modified_datetime": "2026-12-11T21:37:17+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-05062",
-      "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
-      "determination": "Approved",
-      "determination_date": "2026-12-11T12:00:00Z",
-      "page_modified_datetime": "2026-12-11T21:36:08+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
