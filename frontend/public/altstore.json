@@ -1,0 +1,43 @@
+{
+  "name": "mergers.fyi",
+  "identifier": "fyi.mergers.source",
+  "sourceURL": "https://mergers.fyi/altstore.json",
+  "subtitle": "The mergers.fyi app for iPhone and iPad.",
+  "description": "The iOS app for mergers.fyi, the tracker for the ACCC's merger register.",
+  "iconURL": "https://mergers.fyi/maskable-512x512.png",
+  "website": "https://mergers.fyi",
+  "tintColor": "#335145",
+  "featuredApps": [
+    "fyi.mergers.app"
+  ],
+  "apps": [
+    {
+      "name": "mergers.fyi",
+      "bundleIdentifier": "fyi.mergers.app",
+      "developerName": "Nick Twort",
+      "subtitle": "Track the ACCC's merger register.",
+      "localizedDescription": "Track the Australian Competition and Consumer Commission's merger register: every matter under assessment, its timeline and documents, decision times, the weekly digest, and the mergers, industries and parties you follow, with a background check that tells you what's new.",
+      "iconURL": "https://mergers.fyi/maskable-512x512.png",
+      "tintColor": "#335145",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "buildVersion": "3",
+          "date": "2026-12-15T12:19:53Z",
+          "localizedDescription": "Release the sideloadable IPA for AltStore (#2)",
+          "minOSVersion": "18.0",
+          "downloadURL": "https://github.com/nwbort/accc-mergers-app-ios/releases/download/v0.1.0-build.3/mergers-fyi.ipa",
+          "size": 2256514
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
