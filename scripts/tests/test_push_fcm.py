@@ -190,6 +190,14 @@ def test_messages_reach_browsers_too():
     assert fcm.message("list")["message"]["webpush"]["headers"]["Urgency"] == "normal"
 
 
+def test_messages_wake_the_ios_app_silently():
+    """A background push: APNs refuses one at priority 10, and an alert would show."""
+    apns = fcm.message("merger-MN-1")["message"]["apns"]
+    assert apns["headers"] == {"apns-push-type": "background", "apns-priority": "5", "apns-collapse-id": "check"}
+    assert apns["payload"] == {"aps": {"content-available": 1}}
+    assert fcm.message("industry-G")["message"]["apns"] == apns
+
+
 def _data_dir(tmp_path, manifest):
     """A data directory whose build_manifest() gives *manifest*'s merger ids (hashes differ)."""
     (tmp_path / "data" / "mergers").mkdir(parents=True)

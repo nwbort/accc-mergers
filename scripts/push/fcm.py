@@ -231,6 +231,18 @@ def message(topic: str) -> dict:
                     "Topic": "check",
                 },
             },
+            # And for the iOS app (nwbort/accc-mergers-app-ios): a silent
+            # background push, which APNs only accepts at priority 5. It
+            # wakes the app to run the same check; apns-collapse-id folds
+            # undelivered ones into one, as collapse_key does on Android.
+            "apns": {
+                "headers": {
+                    "apns-push-type": "background",
+                    "apns-priority": "5",
+                    "apns-collapse-id": "check",
+                },
+                "payload": {"aps": {"content-available": 1}},
+            },
         }
     }
 
