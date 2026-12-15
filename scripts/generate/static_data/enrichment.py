@@ -173,6 +173,7 @@ def strip_event_status(merger: dict) -> dict:
 SITE_UNUSED_MERGER_FIELDS = frozenset({
     'accc_determination_raw',        # normalised into accc_determination
     'page_modified_datetime',        # register bookkeeping
+    'quick_code',                    # the ACCC page's "QC 123456" search code
     stage_determinations.FIELD,      # read into the phase_*_determination fields
 })
 

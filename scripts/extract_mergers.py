@@ -450,7 +450,29 @@ def _extract_basic_info(soup):
     id_tag = soup.select_one('.field--name-dynamic-token-fieldnode-acccgov-merger-id .field__item')
     data['merger_id'] = id_tag.get_text(strip=True) if id_tag else None
 
+    quick_code = _extract_quick_code(soup)
+    if quick_code:
+        data['quick_code'] = quick_code
+
     return data
+
+
+_QUICK_CODE_PATTERN = re.compile(r'\bQC\s*(\d+)\b')
+
+
+def _extract_quick_code(soup):
+    """The ACCC's "Quick Code" for the page, e.g. ``'181771'`` for "QC 181771".
+
+    Every accc.gov.au page carries one in a block below the article; searching
+    the ACCC site for it goes straight to the page. Returned as the digits
+    only (a string, since it is an identifier, not a quantity), or None when
+    the block is missing.
+    """
+    block = soup.select_one('.accc-quick-code')
+    if not block:
+        return None
+    match = _QUICK_CODE_PATTERN.search(block.get_text(' ', strip=True))
+    return match.group(1) if match else None
 
 
 def _extract_dates_and_status(soup, merger_id, existing_merger_data):
