@@ -7,7 +7,7 @@ import { FEATURE_EVENTS, pingFeatureEvent } from '../utils/trackEvent';
 const ENABLED = true;
 
 // Set to false to suppress the popup on mobile screens (< 768px).
-const SHOW_ON_MOBILE = false;
+const SHOW_ON_MOBILE = true;
 
 // Bump this string to resurface the popup for everyone who dismissed a previous campaign.
 const CAMPAIGN = 'v5-redesign';
