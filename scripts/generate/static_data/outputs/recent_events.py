@@ -77,7 +77,10 @@ def classify(event: dict) -> str:
         return 'notification_completed'
     if 'extended by' in title or 'extend the phase' in title:
         return 'timeline_extension'
-    if 'remedy' in title and 'questionnaire' in title:
+    # A consultation on a remedy offer (MN-15046's "Phase 1 consultation -
+    # Acquisition and Remedy Offer") is the consultation, not the offer.
+    if 'remedy' in title and (event.get('is_questionnaire_event')
+                              or 'questionnaire' in title or 'consultation' in title):
         return 'remedy_questionnaire'
     if 'remedy offer' in title or ('undertaking' in title and 'draft' in title):
         return 'remedy_offer'
@@ -93,7 +96,14 @@ def classify(event: dict) -> str:
         return 'phase_2_referral'
     if 'public benefit' in title or phase == 'Public benefit':
         return 'public_benefit'
-    if event.get('is_determination_event'):
+    # The flag marks only one determination row per phase, so a second row —
+    # a "determination published" line beside the flagged one (WA-70056), a
+    # second determination PDF (MN-20048) — is caught by its title. Reasons,
+    # public benefit and extension titles that mention determinations are
+    # already caught above.
+    if event.get('is_determination_event') or 'determination' in title:
+        if phase == 'Waiver':
+            return 'waiver_determination'
         return 'phase_2_determination' if phase == 'Phase 2' else 'phase_1_determination'
     # 'quesionnaire': the ACCC's own typo, on MN-60025.
     if (event.get('is_questionnaire_event') or 'questionnaire' in title

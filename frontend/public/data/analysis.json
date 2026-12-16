@@ -1154,12 +1154,12 @@
   "waiver_by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 475,
+      "count": 476,
       "outcome_mix": {
-        "Approved": 474,
+        "Approved": 475,
         "Not approved": 1
       },
-      "median_business_days": 15
+      "median_business_days": 15.0
     },
     {
       "division": "Commissioner Woodward",
@@ -1186,14 +1186,6 @@
         "Approved": 2
       },
       "median_business_days": 2.0
-    },
-    {
-      "division": "Unknown",
-      "count": 1,
-      "outcome_mix": {
-        "Approved": 1
-      },
-      "median_business_days": 8
     }
   ],
   "deadline_utilisation": {

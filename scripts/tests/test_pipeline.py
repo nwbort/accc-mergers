@@ -717,6 +717,32 @@ class TestAddSyntheticEventsDeterminationTarget:
         assert by_title["Phase 2 determination"]["is_determination_event"] is True
         assert by_title["Phase 2 determination"]["display_title"] == self.DET_TITLE
 
+    def test_a_plain_determination_row_is_flagged_rather_than_twinned(self):
+        # WA-70056: "Notification waiver determination published" listed
+        # before its PDF was up. That row is the determination; the synthetic
+        # event earlier runs added beside it goes.
+        waiver_title = "Waiver application determination: Approved"
+        merger = {
+            "merger_id": "WA-70056",
+            "stage": "Waiver application",
+            "accc_determination": "Approved",
+            "determination_publication_date": "2026-12-15T12:00:00Z",
+            "events": [
+                {"date": "2026-12-15T12:00:00Z",
+                 "title": "Notification waiver determination published",
+                 "display_title": "Notification waiver determination published"},
+                {"date": "2026-12-15T12:00:00Z", "title": waiver_title,
+                 "display_title": waiver_title, "is_determination_event": True},
+            ],
+        }
+        _add_synthetic_events(merger)
+        assert len(merger["events"]) == 1
+        event = merger["events"][0]
+        assert event["title"] == "Notification waiver determination published"
+        assert event["display_title"] == waiver_title
+        assert event["is_determination_event"] is True
+        assert event["phase"] == "Waiver"
+
     def test_reasons_doc_used_when_it_is_the_only_candidate(self):
         merger = self._merger([
             self._doc("Phase 2 determination - Summary of reasons", "https://accc.gov.au/summary.pdf"),
@@ -4304,6 +4330,29 @@ class TestMergeEventsRelocatedDocument:
         assert len(merged) == 1
         assert merged[0]['url'] == self.RELOCATED_URL
         assert merged[0]['status'] == 'live'
+
+    # MN-20048's determination: a corrected PDF under the same name with a
+    # fresh suffix, in the same directory and on the same date, in a row whose
+    # parties' name changed ("Endeavour - ..." -> "Endeavour Group - ...").
+    def test_rebinds_a_reupload_whose_party_name_changed(self):
+        existing = self._existing()
+        existing['events'][0]['is_determination_event'] = True
+        merged = _merge_events(
+            self._scraped(date='2026-07-28T12:00:00Z',
+                          title='AbbVie Inc - Apogee - Questionnaire'),
+            existing, 'MN-90027', set(),
+        )
+        assert len(merged) == 1
+        assert merged[0]['url'] == self.NEW_URL
+        assert merged[0]['is_determination_event'] is True
+
+    def test_a_party_rename_must_keep_the_rest_of_the_title(self):
+        merged = _merge_events(
+            self._scraped(date='2026-07-28T12:00:00Z',
+                          title='AbbVie Inc - Apogee - Remedy offer'),
+            self._existing(), 'MN-90027', set(),
+        )
+        assert len(merged) == 2
 
     def test_a_different_undated_document_is_not_rebound(self):
         merged = _merge_events(
