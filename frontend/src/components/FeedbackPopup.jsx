@@ -14,7 +14,7 @@ const CAMPAIGN = 'v5-redesign';
 const STORAGE_KEY = `feedback_dismissed_${CAMPAIGN}`;
 // How long the site must have been open before the popup appears. App mounts
 // once per page load, so this counts time on the site, not on one page.
-const SHOW_DELAY_MS = 30_000;
+const SHOW_DELAY_MS = 3 * 60_000;
 
 // Where "Something else" lands: the feedback form, its message already begun,
 // so the note arrives labelled as being about the redesign.
