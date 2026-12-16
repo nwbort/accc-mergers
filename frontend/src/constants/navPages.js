@@ -7,6 +7,9 @@
 // deliberate option, not an oversight. The fields:
 //
 //   inNavbar / navOrder      — shown in the navbar, in navOrder order
+//   fullNavbarOnly           — with inNavbar: shown only in the full (widest)
+//                              navbar, never in the condensed layout's More
+//                              menu or the phone's menu
 //   inPalette / paletteOrder — listed in the command palette, in paletteOrder
 //   shortcut                 — the key that follows `g` to reach the page. Also
 //                              what the navbar draws as a hint badge while `g`
@@ -41,6 +44,9 @@ export const NAV_PAGES = [
     inPalette: true,
     paletteOrder: 8,
   },
+  // Who runs the site. A link in the widest navbar only: the condensed and
+  // phone layouts have no room to spare, and the footer reaches it there.
+  { label: 'About', path: '/nick-twort', inNavbar: true, fullNavbarOnly: true, navOrder: 7, inPalette: false },
   { label: 'Refiled waivers', path: '/refiled-notifications', inNavbar: false, inPalette: true, paletteOrder: 10 },
   { label: 'Quarterly report', path: '/quarterly', shortcut: 'q', inNavbar: false, inPalette: true, paletteOrder: 11 },
   // Australia Merged, the year in review. Seasonal, so it stays off the

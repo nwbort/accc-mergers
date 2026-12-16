@@ -223,8 +223,11 @@ const STATIC_NAV =
   NAV_PAGES.filter((p) => p.inNavbar)
     .sort((a, b) => a.navOrder - b.navOrder)
     .map(
-      ({ path, label, navbarLabel }) =>
-        `<a href="${escapeHtml(path)}" class="relative inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium text-gray-500">${escapeHtml(navbarLabel || label)}</a>`,
+      // A fullNavbarOnly link (About) needs more room than `lg` gives the
+      // Navbar, which drops it first (below about 1064px wide, measured), so the
+      // static bar shows it only from a little past that.
+      ({ path, label, navbarLabel, fullNavbarOnly }) =>
+        `<a href="${escapeHtml(path)}" class="relative ${fullNavbarOnly ? 'hidden min-[1088px]:inline-flex' : 'inline-flex'} items-center px-3 py-2 rounded-lg text-sm font-medium text-gray-500">${escapeHtml(navbarLabel || label)}</a>`,
     )
     .join('') +
   `</nav>`;
