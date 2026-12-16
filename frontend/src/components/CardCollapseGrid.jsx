@@ -80,6 +80,10 @@ function CardCollapseGrid({
   renderBody,
   visibleMobile = DEFAULT_VISIBLE_MOBILE,
   visibleDesktop = DEFAULT_VISIBLE_DESKTOP,
+  // The card's own chrome on each <li>, coloured by getStyle. A caller whose
+  // renderBody draws the whole card itself (the dashboard's merger-list cards)
+  // passes `chrome={false}` and gets a bare grid cell.
+  chrome = true,
 }) {
   const [expanded, setExpanded] = useState(false);
   // While collapsing, the cards about to hide stay in the grid, fading, until
@@ -163,7 +167,7 @@ function CardCollapseGrid({
       <div ref={clipRef}>
       <ul ref={listRef} className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
-          const style = getStyle(item);
+          const style = getStyle ? getStyle(item) : {};
           const revealing = expanded && !collapsing && revealFrom !== null && index >= revealFrom;
           const fading = collapsing && index >= keptWhileCollapsing;
           return (
@@ -172,9 +176,11 @@ function CardCollapseGrid({
             // scale (32px) barely registered. Pressing still squares it off.
             <li
               key={getKey(item, index)}
-              className={`relative ${visibilityClass(index)} min-h-[7.5rem] flex-col justify-between rounded-2xl p-5 press-morph hover:rounded-[3rem] ${
-                revealing ? 'animate-card-in' : ''
-              } ${fading ? 'opacity-0 !transition-opacity' : ''} ${style.bg} ${style.text} ${style.border || ''}`}
+              className={`relative ${visibilityClass(index)} flex-col ${
+                chrome
+                  ? `min-h-[7.5rem] justify-between rounded-2xl p-5 press-morph hover:rounded-[3rem] ${style.bg} ${style.text} ${style.border || ''}`
+                  : ''
+              } ${revealing ? 'animate-card-in' : ''} ${fading ? 'opacity-0 !transition-opacity' : ''}`}
               style={
                 revealing
                   ? { animationDelay: `${Math.min((index - revealFrom) * STAGGER_MS, MAX_STAGGER_MS)}ms` }

@@ -71,7 +71,7 @@ describe('renderStaticRoute', () => {
     // as a fresh notification carrying the ACCC's decision.
     expect(html).toMatch(/aria-label="Merger type: Waiver application"/);
     expect(html).toContain('Under appeal');
-    expect(html).toContain('Notified 01/06/2026');
+    expect(html).toContain('Notified 01 Jun 2026');
     // A build has no visitor, so nothing on it is "new".
     expect(html).not.toContain('New item since last visit');
   });

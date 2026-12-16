@@ -8,7 +8,7 @@ import NewBadge from './NewBadge';
 // instead, so they look the same here as everywhere else.
 export const CHIP_BASE_CLASS = 'inline-flex items-center rounded-full px-2.5 py-1 leading-none';
 
-// Common body for the dashboard/Phase 2 card grids: a label row
+// Common body for the Phase 2 card grids: a label row
 // (with an optional top-right chip), a title link using the stretched-link
 // trick so the whole card is clickable, and a meta row of caller-supplied
 // children. `isNew` puts a NewBadge top right.
