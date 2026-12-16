@@ -1,6 +1,26 @@
 {
   "events": [
     {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "MN-80056",
+      "merger_name": "Cognizant \u2013 DyFlex",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-80056/Cognizant - DyFlex - Phase 1 determination.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "WA-65051",
+      "merger_name": "MBB Group - The Commercial Advisory Partnership",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-65051/MBB Group - The Commercial Advisory Partnership (WA-65051) - Notification waiver determination - 16 December 2026.pdf"
+    },
+    {
       "type": "waiver_determination",
       "title": "Waiver application determination: Approved",
       "date": "2026-12-15T12:00:00Z",
@@ -758,6 +778,6 @@
       "url_gh": "/mergers/WA-70052/Herron Todd White - APV Valuers and Asset Management (WA-70052) - Notification waiver determination - 2 December 2026.pdf"
     }
   ],
-  "count": 77,
+  "count": 79,
   "days_back": 14
 }

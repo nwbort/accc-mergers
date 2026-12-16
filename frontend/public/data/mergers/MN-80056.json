@@ -1,12 +1,14 @@
 {
   "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/cognizant-%E2%80%93-dyflex",
   "merger_name": "Cognizant \u2013 DyFlex",
-  "status": "Under assessment",
+  "status": "Assessment completed",
   "merger_id": "MN-80056",
   "effective_notification_datetime": "2026-11-20T12:00:00Z",
   "original_notification_datetime": "2026-11-20T12:00:00Z",
   "stage": "Phase 1 - initial assessment",
   "end_of_determination_period": "2027-01-20T12:00:00Z",
+  "determination_publication_date": "2026-12-16T12:00:00Z",
+  "accc_determination": "Approved",
   "consultation_response_due_date": "2026-11-27T12:00:00Z",
   "acquirers": [
     {
@@ -49,7 +51,7 @@
       "name": "Computer System Design and Related Services"
     }
   ],
-  "merger_description": "Cognizant Technology Solutions Australia Pty Ltd (**Cognizant**) proposes to acquire 100% of the issued share capital in Evolve Holdco Pty Ltd, the indirect holding company of DyFlex Pty Ltd (**DyFlex**) (the **Acquisition**).\n\nCognizant is an indirect subsidiary of Cognizant Technology Solutions Corporation, a global professional services company. Cognizant\u2019s services include consulting, application development, systems integration, quality engineering and assurance, engineering research and development, application maintenance, infrastructure and security as well as business process services and automation. As part of providing these services, Cognizant has a small presence in Australia in respect of the supply of SAP-related services.\n\nDyFlex is an Australian-founded IT services provider, specialising in the implementation and support of SAP solutions across Australia and New Zealand.\n\nSAP is best known for its enterprise resource planning (ERP) software which helps businesses to manage and integrate core business processes. SAP licences the ability to sell, build on, implement and manage its software to third parties.",
+  "merger_description": "Cognizant Technology Solutions Australia Pty Ltd (**Cognizant**) proposes to acquire 100% of the issued share capital in Evolve Holdco Pty Ltd, the indirect holding company of DyFlex Pty Ltd (**DyFlex**) (the **Acquisition**).\n\nCognizant is an indirect subsidiary of Cognizant Technology Solutions Corporation, a global professional services company. Cognizant\u2019s services include consulting, application development, systems integration, quality engineering and assurance, engineering research and development, application maintenance, infrastructure and security as well as business process services and automation. As part of providing these services, Cognizant has a small presence in Australia in respect of the supply of SAP-related services.\n\nDyFlex is an Australian-founded IT services provider, specialising in the implementation and support of SAP solutions across Australia and New Zealand.\n\nSAP enterprise resource planning (ERP) software assists businesses to manage and integrate core business processes. SAP licences the ability to sell, build on, implement and manage its software to third parties.",
   "events": [
     {
       "date": "2026-11-20T12:00:00Z",
@@ -65,13 +67,27 @@
       "url": "https://www.accc.gov.au/system/files/moderated_files/Cognizant%20%E2%80%93%20DyFlex%20-%20Questionnaire.docx",
       "url_gh": "/mergers/MN-80056/Cognizant \u2013 DyFlex - Questionnaire.pdf",
       "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-16T12:00:00Z",
+      "title": "Cognizant - DyFlex - Phase 1 determination",
+      "display_title": "Phase 1 - initial assessment determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Cognizant%20-%20DyFlex%20-%20Phase%201%20determination.pdf",
+      "determination_table_content": [
+        {
+          "item": "Reasons for determination",
+          "details": "When making a determination in Phase 1, the Australian Competition\nand Consumer Commission (ACCC) undertakes a competition\nassessment and considers whether it is appropriate for an\nacquisition to be approved or subject to further assessment in\nPhase 2 in accordance with section 51ABZJ of the Competition and\nConsumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have\nregard to the object of the Act and all relevant matters, including the\ninterests of consumers.\nFor more information about the ACCC\u2019s approach to considering\nnotified acquisitions, see the ACCC\u2019s merger assessment guidelines\nand interim merger process guidelines.\nIn conducting its competition assessment, the ACCC has considered\nthe information and documents that were submitted with the\nnotification form, information from third partes and publicly available\ninformation.\nThe ACCC has determined that the Acquisition may be put into\neffect as it considers that the Acquisition would be unlikely to have\nthe effect of substantially lessening competition in any market. In\nreaching its decision, and based on the material before it, the ACCC\nmakes the following findings.\n\u2022 The aggregation in the supply of services resulting from the\nAcquisition is estimated to be low.\n\u2022 Post Acquisition, the merged entity would continue to face\ncompetition from multiple alternative suppliers of SAP-related\nservices in Australia."
+        }
+      ],
+      "url_gh": "/mergers/MN-80056/Cognizant - DyFlex - Phase 1 determination.pdf",
+      "is_determination_event": true,
+      "phase": "Phase 1"
     }
   ],
   "is_waiver": false,
-  "accc_determination": null,
   "has_conditions": false,
-  "phase_1_determination": null,
-  "phase_1_determination_date": null,
+  "phase_1_determination": "Approved",
+  "phase_1_determination_date": "2026-12-16T12:00:00Z",
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "has_questionnaire": true,
@@ -145,5 +161,5 @@
     "start_date": "2026-10-22",
     "confidence": "low"
   },
-  "og_card": "notified-to-the-accc.png"
+  "og_card": "cleared-by-the-accc.png"
 }

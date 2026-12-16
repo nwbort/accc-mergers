@@ -1,14 +1,14 @@
 {
   "total_mergers": 362,
-  "total_waivers": 620,
+  "total_waivers": 621,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 319,
-    "Under assessment": 38,
+    "Assessment completed": 320,
+    "Under assessment": 37,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 311,
+    "Approved": 312,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -19,45 +19,45 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 590,
+    "Approved": 591,
     "Not approved": 30
   },
   "clearance_rate": {
-    "cleared": 317,
+    "cleared": 318,
     "not_cleared": 2,
-    "total": 319,
+    "total": 320,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.447852760736197,
-    "median_days": 26.0,
-    "average_business_days": 20.165644171779142,
-    "median_business_days": 18.0,
+    "average_days": 29.43730886850153,
+    "median_days": 26,
+    "average_business_days": 20.159021406727827,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
         "count": 66,
         "percentage": 20.2
       },
       "day20": {
-        "count": 234,
-        "percentage": 71.8
+        "count": 235,
+        "percentage": 71.9
       },
       "day30": {
-        "count": 304,
+        "count": 305,
         "percentage": 93.3
       }
     }
   },
   "waiver_duration": {
-    "average_days": 21.15806451612903,
-    "median_days": 22.0,
-    "average_business_days": 14.583870967741936,
-    "median_business_days": 15.0
+    "average_days": 21.165861513687602,
+    "median_days": 22,
+    "average_business_days": 14.58937198067633,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 278
+      "count": 279
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,28 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-65051",
+      "merger_name": "MBB Group - The Commercial Advisory Partnership",
+      "determination": "Approved",
+      "determination_date": "2026-12-16T12:00:00Z",
+      "page_modified_datetime": "2026-12-16T16:49:49+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-80056",
+      "merger_name": "Cognizant \u2013 DyFlex",
+      "determination": "Approved",
+      "determination_date": "2026-12-16T12:00:00Z",
+      "page_modified_datetime": "2026-12-16T11:12:30+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-70056",
       "merger_name": "Scan Global Logistics - LDI Logistics",
       "determination": "Approved",
@@ -327,28 +349,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-01137",
-      "merger_name": "Advent - Vermeg",
-      "determination": "Approved",
-      "determination_date": "2026-12-11T12:00:00Z",
-      "page_modified_datetime": "2026-12-11T21:38:27+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-70057",
-      "merger_name": "American Industrial Partners \u2013 Innovative Chemical Products Group",
-      "determination": "Approved",
-      "determination_date": "2026-12-11T12:00:00Z",
-      "page_modified_datetime": "2026-12-11T21:37:17+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]
