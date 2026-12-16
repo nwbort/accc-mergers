@@ -276,7 +276,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     still = wait(matters, due_ids, window=args.window)
     if still:
-        print(f"Held for a later run: {', '.join(sorted(still))}")
+        print(
+            f"Held for a later run: {', '.join(sorted(still))}. Recorded as a refile "
+            "but not yet regenerated; the pipeline run that regenerates it starts "
+            "this workflow again, which posts it as a refile."
+        )
     return 0
 
 

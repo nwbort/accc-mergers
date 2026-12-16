@@ -1162,6 +1162,30 @@ jobs:
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
           ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}
 
+      # --- Hand off to the workflows that follow this one ---
+      # post-milestones.yml and android-push.yml start on workflow_run when
+      # this workflow completes, but GitHub creates no workflow_run event for
+      # a run that GITHUB_TOKEN started: the dispatch after an auto-merge (the
+      # run that regenerates a refile held by refile_hold.py, so without this
+      # its arrival waits for the next scheduled run), the rebase-conflict
+      # retry, revert-auto-merge.yml and scrape-tribunal.yml. Those runs
+      # dispatch the two themselves. A run a person or the schedule started
+      # gets its workflow_run as usual, so it doesn't dispatch too. Like
+      # workflow_run (bar a cancelled run), whatever this run's conclusion:
+      # both compare against the live site rather than trust how this ended.
+      - name: Start the posting and push workflows
+        if: >-
+          !cancelled()
+          && github.ref == 'refs/heads/main'
+          && github.triggering_actor == 'github-actions[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in post-milestones.yml android-push.yml; do
+            gh workflow run "$workflow" --ref main \
+              || echo "::warning::Could not dispatch ${workflow}; it will catch up on the next run that starts it"
+          done
+
       # --- Deferred failures ---
       # Re-raised here so they turn the run red without having stopped the
       # commit above. See the Compress oversized PDFs step.

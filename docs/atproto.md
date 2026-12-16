@@ -373,7 +373,9 @@ into a stranger's repo — is not one worth discovering afterwards.
 The matters run in `pipeline.yml`, right after the static data is generated
 and before the commit, so their state file lands in the same commit as the
 data it describes. The posts run afterwards, in `post-milestones.yml` (on
-`workflow_run` when the pipeline completes, beside LinkedIn), because a new
+`workflow_run` when the pipeline completes, beside LinkedIn; a pipeline run
+that `GITHUB_TOKEN` started, such as the one after an auto-merge, gets no
+`workflow_run`, so it dispatches the workflow itself), because a new
 matter's arrival has to wait for the related-mergers review the pipeline opens
 after its commit (see *Refiles* above); that workflow commits
 `atproto_posts.json` with `[skip ci]`. Both skip in a fork or a PR run, where no
