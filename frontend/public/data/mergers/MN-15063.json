@@ -108,19 +108,12 @@
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "has_questionnaire": true,
+  "related_merger": {
+    "merger_id": "WA-90039",
+    "relationship": "refiled_from",
+    "merger_name": "Uber \u2013 Delivery Hero"
+  },
   "similar_mergers": [
-    {
-      "merger_id": "WA-90039",
-      "merger_name": "Uber \u2013 Delivery Hero",
-      "acquirers": [
-        "Uber International Technologies II Corporation"
-      ],
-      "targets": [
-        "TABSQUARE PTY LTD",
-        "Delivery Hero SE"
-      ],
-      "accc_determination": "Not approved"
-    },
     {
       "merger_id": "MN-20018",
       "merger_name": "Uber - Blacklane",
@@ -175,5 +168,5 @@
     "start_date": "2026-11-24",
     "confidence": "low"
   },
-  "og_card": "notified-to-the-accc.png"
+  "og_card": "refiled-with-the-accc.png"
 }

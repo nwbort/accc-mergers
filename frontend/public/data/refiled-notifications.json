@@ -1,6 +1,21 @@
 {
   "current": [
     {
+      "waiver_id": "WA-90039",
+      "waiver_name": "Uber \u2013 Delivery Hero",
+      "waiver_filed_date": "2026-09-24T12:00:00Z",
+      "waiver_declined_date": "2026-10-22T12:00:00Z",
+      "notification_id": "MN-15063",
+      "notification_name": "Uber \u2013 Delivery Hero",
+      "notification_filed_date": "2026-12-16T12:00:00Z",
+      "notification_status": "Under assessment",
+      "notification_determination": null,
+      "notification_determination_date": null,
+      "notification_phase_1_determination": null,
+      "notification_phase_1_end_date": null,
+      "notification_end_of_determination_period": "2027-02-16T12:00:00Z"
+    },
+    {
       "waiver_id": "WA-70044",
       "waiver_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, Melbourne (also known as The Carson)",
       "waiver_filed_date": "2026-10-09T12:00:00Z",
@@ -329,12 +344,6 @@
       "waiver_declined_date": "2026-11-12T12:00:00Z"
     },
     {
-      "waiver_id": "WA-90039",
-      "waiver_name": "Uber \u2013 Delivery Hero",
-      "waiver_filed_date": "2026-09-24T12:00:00Z",
-      "waiver_declined_date": "2026-10-22T12:00:00Z"
-    },
-    {
       "waiver_id": "WA-85051",
       "waiver_name": "MedHealth \u2013 Integrity Medico-Legal",
       "waiver_filed_date": "2026-09-03T12:00:00Z",
@@ -366,9 +375,9 @@
     }
   ],
   "count": {
-    "current": 2,
+    "current": 3,
     "completed": 18,
-    "not_refiled": 10
+    "not_refiled": 9
   },
   "phase_1_clearance_rate": {
     "cleared": 17,
