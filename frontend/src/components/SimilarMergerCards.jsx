@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import MergerCardFace from './MergerCardFace';
 import { getOutcomeCardTint } from '../constants/outcomeCard';
 import { mergerPath } from '../utils/slug';
+import { MERGER_CARD_MOTION } from '../utils/classNames';
 
 /**
  * Mergers like this one, as the merger list draws them (MergerCardFace on the
@@ -22,7 +23,7 @@ function SimilarMergerCards({ mergers }) {
           <li key={similar.merger_id}>
             <Link
               to={mergerPath(similar.merger_id, similar.merger_name)}
-              className={`group block h-full rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput)} transition-[transform,box-shadow] duration-300 ease-spring hover:shadow-card-hover active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+              className={`group block h-full rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput)} ${MERGER_CARD_MOTION} focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
             >
               <MergerCardFace
                 {...statusInput}

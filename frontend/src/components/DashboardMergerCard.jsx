@@ -4,6 +4,7 @@ import NewBadge from './NewBadge';
 import { getOutcomeCardTint } from '../constants/outcomeCard';
 import { NEW_ITEM_BORDER } from '../constants/cardStyles';
 import { mergerPath } from '../utils/slug';
+import { MERGER_CARD_MOTION } from '../utils/classNames';
 
 /**
  * A merger on the dashboard's recent determinations and recently notified
@@ -20,7 +21,7 @@ function DashboardMergerCard({ mergerId, mergerName, statusInput, flags, meta, i
       aria-label={`View merger details for ${mergerName}`}
       className={`group block h-full w-full rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput)} ${
         isNew ? NEW_ITEM_BORDER : ''
-      } transition-[transform,box-shadow] duration-300 ease-spring hover:shadow-card-hover active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+      } ${MERGER_CARD_MOTION} focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
     >
       <MergerCardFace
         {...statusInput}
