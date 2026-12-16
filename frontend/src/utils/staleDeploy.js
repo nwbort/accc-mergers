@@ -13,14 +13,18 @@
 // Reloading fetches the current HTML, which names the current chunks.
 //
 // The same error also turns up just *after* a deploy, with the new HTML in
-// hand: for a minute or so an edge can serve the new deployment's HTML before
-// its chunks, answering those with index.html too (seen on the redesign
-// deploy of 16 Dec 2026, when every chunk was renamed). A single immediate
-// reload lands in the same window, so reloads back off (RELOAD_DELAYS_MS),
+// hand: briefly, an edge can serve the new deployment's HTML before its
+// chunks, answering those with index.html too. A single immediate reload
+// lands in the same window, so reloads back off (RELOAD_DELAYS_MS),
 // and stop after the last one: a deploy genuinely missing a file, or the
 // network down, then reaches the error boundary rather than reloading
 // forever. A streak older than STREAK_RESET_MS is forgotten, so a tab that
 // outlives the next deploy gets its own retries.
+//
+// No reload can get past that fallback once it is *cached* under the chunk's
+// URL, which a long Cache-Control on the build directory does — the redesign
+// deploy of 16 Dec 2026 failed that way twice. public/_headers explains, and
+// __tests__/headers.test.js keeps that header off.
 
 const KEY = 'stale-deploy-reloads';
 export const RELOAD_DELAYS_MS = [0, 3_000, 10_000];

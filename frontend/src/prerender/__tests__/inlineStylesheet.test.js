@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { inlineStylesheet } from '../../../prerender.js';
 
 // Only the prerendered homepage carries its stylesheet inline (issue #1172);
-// every other page links the immutable /assets copy.
+// every other page links the /static copy.
 const template = [
   '<head>',
   '<link rel="preload" as="font" href="/fonts/inter-latin.woff2" crossorigin />',
-  '<link rel="stylesheet" crossorigin href="/assets/index-abc123.css">',
+  '<link rel="stylesheet" crossorigin href="/static/index-abc123.css">',
   '</head>',
 ].join('\n');
 
@@ -17,7 +17,7 @@ describe('inlineStylesheet', () => {
       asked.push(file);
       return 'body{margin:0}';
     });
-    expect(asked).toEqual(['assets/index-abc123.css']);
+    expect(asked).toEqual(['static/index-abc123.css']);
     expect(html).toContain('<style>body{margin:0}</style>');
     expect(html).not.toContain('rel="stylesheet"');
     expect(html).toContain('rel="preload"');

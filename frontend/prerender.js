@@ -616,9 +616,9 @@ export function renderPage(template, meta, body) {
 
 // Swap the template's stylesheet <link> for the stylesheet itself, inline.
 //
-// Only the homepage gets this. Every other page links /assets/index-*.css,
-// which _headers serves immutable, so one download covers a whole visit and
-// every later landing; inlined, the ~66 kB stylesheet was 78% of a typical
+// Only the homepage gets this. Every other page links /static/index-*.css,
+// so one download covers a whole visit and every later landing costs only a
+// 304; inlined, the ~66 kB stylesheet was 78% of a typical
 // party page and was re-sent on every one of ~4,900 pages (issue #1172). The
 // homepage is where first paint matters most and where most visits start, so
 // it keeps the saved round-trip. `readAsset` takes the href's path (no leading
