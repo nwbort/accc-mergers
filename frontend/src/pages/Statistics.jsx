@@ -20,7 +20,7 @@ import { analysisFetch } from '../utils/pageData';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
-const PAGE_META = STATIC_PAGE_META['/analysis'];
+const PAGE_META = STATIC_PAGE_META['/stats'];
 
 const PENDING_WAIVERS_LABEL = 'Waivers under assessment (estimated)';
 // The caseload chart's estimate, named to match its counted "Open waivers".
@@ -92,7 +92,7 @@ function CaseloadStatGroup({ title, swatch, className = '', children }) {
   );
 }
 
-function Analysis() {
+function Statistics() {
   const [analysisKey, analysisUrl] = analysisFetch();
   const { data, loading, error } = useFetchData(analysisUrl, { cacheKey: analysisKey });
   const navigate = useNavigate();
@@ -509,7 +509,7 @@ function Analysis() {
       <SEO
         title={PAGE_META.title}
         description={PAGE_META.description}
-        url="/analysis"
+        url="/stats"
         image={PAGE_META.image}
         imageAlt={PAGE_META.imageAlt}
       />
@@ -517,7 +517,7 @@ function Analysis() {
         {/* The page leads straight into content, so the document's h1 is
             visually hidden rather than dropped: it names the page for screen
             readers and keeps the heading outline starting at level 1. */}
-        <h1 className="sr-only">Analysis</h1>
+        <h1 className="sr-only">Statistics</h1>
 
         {/* Summary Stat Cards */}
         <div className="mb-8">
@@ -853,4 +853,4 @@ function Analysis() {
   );
 }
 
-export default Analysis;
+export default Statistics;

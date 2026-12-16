@@ -30,7 +30,7 @@ Interaction.modes.ecdfStep = (chart, e) => {
 /**
  * "Share of matters concluded by day N" — one empirical CDF curve.
  *
- * Shared by /analysis, which draws it over every matter ever decided, and
+ * Shared by /stats, which draws it over every matter ever decided, and
  * /current-status, which draws the same curve over just the last 30 or 90
  * days of decisions. Keeping one component is what makes those two readings
  * comparable: a reader flicking between the pages is looking at the same
@@ -45,7 +45,7 @@ Interaction.modes.ecdfStep = (chart, e) => {
  * screen reader (docs/accessibility.md).
  *
  * `deadline` draws the statutory clock as a dashed vertical. Pass null where
- * it doesn't apply — on /analysis's calendar-day view the business-day
+ * it doesn't apply — on /stats's calendar-day view the business-day
  * deadline would land in the wrong place on the axis.
  */
 function DurationEcdfChart({

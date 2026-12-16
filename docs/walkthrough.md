@@ -442,7 +442,7 @@ sed -n '56,80p' frontend/src/App.jsx
             <Route path="/parties/:id/:slug" element={<PartyDetail />} />
             <Route path="/commentary" element={<Commentary />} />
             <Route path="/digest" element={<Digest />} />
-            <Route path="/analysis" element={<Analysis />} />
+            <Route path="/stats" element={<Statistics />} />
             <Route path="/phase-2" element={<Phase2 />} />
             <Route path="/refiled-notifications" element={<RefiledNotifications />} />
             <Route path="/current-status" element={<CurrentStatus />} />
@@ -693,7 +693,7 @@ ACCC website
                                      └─ React SPA reads /data/*.json at runtime
                                           ├─ useFetchData hook + in-memory cache
                                           ├─ TrackingContext for merger notifications
-                                          └─ Pages: Dashboard, Mergers, Industries, Analysis, etc.
+                                          └─ Pages: Dashboard, Mergers, Industries, Statistics, etc.
 ```
 
 ## Key Design Decisions Worth Knowing

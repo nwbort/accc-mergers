@@ -65,10 +65,12 @@ export function FaqList({ items = [] }) {
             </a>
           </h2>
           <div className="space-y-4 text-gray-700 leading-relaxed">
+            {/* ReactMarkdown writes each paragraph's own <p>. Wrapped in
+                another <p>, the nesting is invalid HTML: the browser splits it
+                into empty paragraphs when it parses the prerendered page, and
+                the page jumped when the app replaced it. */}
             {answer.map((paragraph) => (
-              <p key={paragraph}>
-                <ReactMarkdown components={ANSWER}>{paragraph}</ReactMarkdown>
-              </p>
+              <ReactMarkdown key={paragraph} components={ANSWER}>{paragraph}</ReactMarkdown>
             ))}
           </div>
         </section>

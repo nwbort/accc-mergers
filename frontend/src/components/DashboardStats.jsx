@@ -32,7 +32,7 @@ export default function DashboardStats({ stats }) {
             : null
         }
         icon={<FaStopwatch />}
-        href="/analysis"
+        href="/stats"
       />
       <StatCard
         title="Median phase 1 duration"
@@ -47,7 +47,7 @@ export default function DashboardStats({ stats }) {
             : null
         }
         icon={<FaChartLine />}
-        href="/analysis"
+        href="/stats"
       />
     </div>
   );

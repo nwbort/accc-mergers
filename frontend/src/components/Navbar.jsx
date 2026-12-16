@@ -9,12 +9,20 @@ import { NAV_PAGES } from '../constants/navPages';
 
 const SCROLL_HIDE_THRESHOLD_PX = 50;
 
+// Every navbar link, for the full layout. The condensed layout's More menu and
+// the phone menu leave out the ones marked fullNavbarOnly (constants/navPages.js).
 const navLinks = NAV_PAGES.filter((p) => p.inNavbar)
   .sort((a, b) => a.navOrder - b.navOrder)
-  .map(({ path, label, navbarLabel, shortcut }) => ({ path, label: navbarLabel || label, shortcut }));
+  .map(({ path, label, navbarLabel, shortcut, fullNavbarOnly }) => ({
+    path,
+    label: navbarLabel || label,
+    shortcut,
+    fullNavbarOnly: Boolean(fullNavbarOnly),
+  }));
+const compactNavLinks = navLinks.filter((link) => !link.fullNavbarOnly);
 
-const mainNavLinks = navLinks.slice(0, 2);
-const moreNavLinks = navLinks.slice(2);
+const mainNavLinks = compactNavLinks.slice(0, 2);
+const moreNavLinks = compactNavLinks.slice(2);
 
 // One desktop nav link. Full mode renders the whole of navLinks with it and
 // condensed mode the first two, which is why it is a component rather than
@@ -50,10 +58,14 @@ function Navbar({ onOpenSearch }) {
   const [notificationPanelOpen, setNotificationPanelOpen] = useState(false);
   const [showShortcutHints, setShowShortcutHints] = useState(false);
   const [navMode, setNavMode] = useState('full'); // 'full' | 'condensed' | 'mobile' | 'tiny'
+  // In full mode, whether the fullNavbarOnly links fit too. They are the
+  // first thing to go as the bar narrows, before the rest fold into More.
+  const [fullShowsAll, setFullShowsAll] = useState(true);
   // Whether the hamburger layout has room for the social icon as well.
   const [mobileSocialFits, setMobileSocialFits] = useState(true);
   const containerRef = useRef(null);
   const probeFullRef = useRef(null);
+  const probeFullCompactRef = useRef(null);
   const probeCondensedRef = useRef(null);
   const probeMobileRef = useRef(null);
   const probeMobileSocialRef = useRef(null);
@@ -64,14 +76,16 @@ function Navbar({ onOpenSearch }) {
   useLayoutEffect(() => {
     const container = containerRef.current;
     const probeFull = probeFullRef.current;
+    const probeFullCompact = probeFullCompactRef.current;
     const probeCondensed = probeCondensedRef.current;
     const probeMobile = probeMobileRef.current;
     const probeMobileSocial = probeMobileSocialRef.current;
-    if (!container || !probeFull || !probeCondensed || !probeMobile || !probeMobileSocial) return;
+    if (!container || !probeFull || !probeFullCompact || !probeCondensed || !probeMobile || !probeMobileSocial) return;
     const check = () => {
       const available = container.clientWidth;
       setMobileSocialFits(probeMobileSocial.offsetWidth <= available);
-      if (probeFull.offsetWidth <= available) {
+      setFullShowsAll(probeFull.offsetWidth <= available);
+      if (probeFullCompact.offsetWidth <= available) {
         setNavMode('full');
       } else if (probeCondensed.offsetWidth <= available) {
         setNavMode('condensed');
@@ -188,24 +202,31 @@ function Navbar({ onOpenSearch }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={containerRef} className="flex justify-between h-16 relative">
 
-          {/* Full probe: all links + social icon + search + bell */}
-          <div
-            ref={probeFullRef}
-            aria-hidden="true"
-            className="absolute top-0 left-0 invisible pointer-events-none flex items-center h-16 whitespace-nowrap"
-          >
-            <span className="text-lg font-bold tracking-tight">australian merger tracker</span>
-            <div className="ml-10 flex space-x-1">
-              {navLinks.map(({ label }) => (
-                <span key={label} className="px-3 py-2 text-sm font-medium">{label}</span>
-              ))}
+          {/* Full probes: all links, then all but the fullNavbarOnly ones,
+              each with the social icon + search + bell */}
+          {[
+            [probeFullRef, navLinks],
+            [probeFullCompactRef, compactNavLinks],
+          ].map(([ref, links], i) => (
+            <div
+              key={i}
+              ref={ref}
+              aria-hidden="true"
+              className="absolute top-0 left-0 invisible pointer-events-none flex items-center h-16 whitespace-nowrap"
+            >
+              <span className="text-lg font-bold tracking-tight">australian merger tracker</span>
+              <div className="ml-10 flex space-x-1">
+                {links.map(({ label }) => (
+                  <span key={label} className="px-3 py-2 text-sm font-medium">{label}</span>
+                ))}
+              </div>
+              <div className="ml-1 flex items-center gap-1">
+                <div className="w-9 h-9" />
+                <div className="w-9 h-9" />
+                <div className="w-9 h-9" />
+              </div>
             </div>
-            <div className="ml-1 flex items-center gap-1">
-              <div className="w-9 h-9" />
-              <div className="w-9 h-9" />
-              <div className="w-9 h-9" />
-            </div>
-          </div>
+          ))}
 
           {/* Condensed probe: Dashboard + Mergers + More + search + bell */}
           <div
@@ -263,10 +284,10 @@ function Navbar({ onOpenSearch }) {
               </span>
             </Link>
 
-            {/* Full mode: all links */}
+            {/* Full mode: all links (the fullNavbarOnly ones only if they fit) */}
             {navMode === 'full' && (
               <div className="ml-10 flex space-x-1">
-                {navLinks.map(({ path, label, shortcut }) => (
+                {(fullShowsAll ? navLinks : compactNavLinks).map(({ path, label, shortcut }) => (
                   <DesktopNavLink
                     key={path}
                     path={path}
@@ -404,7 +425,7 @@ function Navbar({ onOpenSearch }) {
       {(navMode === 'mobile' || navMode === 'tiny') && mobileMenuOpen && (
         <div id="mobile-menu" className="border-t border-gray-100 bg-white/95 backdrop-blur-lg">
           <nav aria-label="Mobile navigation" className="px-3 py-3 space-y-1">
-            {navLinks.map(({ path, label }) => (
+            {compactNavLinks.map(({ path, label }) => (
               <Link
                 key={path}
                 to={path}

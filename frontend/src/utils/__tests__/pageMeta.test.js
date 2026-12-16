@@ -354,7 +354,7 @@ describe('STATIC_PAGE_META', () => {
   it('points every page card at a committed file under public/og/', () => {
     // Drawn by scripts/generate/og_cards.py (PAGE_CARDS); a renamed or
     // undrawn card would unfurl as a broken image.
-    for (const path of ['/digest', '/current-status', '/phase-2', '/analysis', '/nick-twort']) {
+    for (const path of ['/digest', '/current-status', '/phase-2', '/stats', '/nick-twort']) {
       expect(STATIC_PAGE_META[path].image, `${path} image`).toBeTruthy();
       expect(STATIC_PAGE_META[path].imageAlt, `${path} imageAlt`).toBeTruthy();
     }
@@ -393,7 +393,7 @@ describe('STATIC_PAGE_META', () => {
       '/mergers': 'Mergers.jsx',
       '/industries': 'Industries.jsx',
       '/parties': 'Parties.jsx',
-      '/analysis': 'Analysis.jsx',
+      '/stats': 'Statistics.jsx',
       '/phase-2': 'Phase2.jsx',
       '/refiled-notifications': 'RefiledNotifications.jsx',
       '/current-status': 'CurrentStatus.jsx',
@@ -780,7 +780,7 @@ describe('hub page bodies', () => {
     expect(pageHeading(author)).toBe('Nick Twort – Competition Economist, Sydney');
     // The plain body the author page falls back to if its component render fails.
     expect(staticBody(author)).toContain('>Nick Twort – Competition Economist, Sydney</h1>');
-    expect(pageHeading({ title: 'Analysis' })).toBe('Analysis');
+    expect(pageHeading({ title: 'Statistics' })).toBe('Statistics');
   });
 
   // A body that is the page itself is held on screen until the app can
