@@ -303,7 +303,12 @@ frontend/src/
 │                         #     every outcome, worn by the merger list
 │                         #   - Card scaffolding reused across pages: CollapsibleCard,
 │                         #     CardCollapseGrid, ShowMoreDivider, EmptyStateCard,
-│                         #     StatCard, DetailStatGrid, MergerCardBody
+│                         #     StatCard, DetailStatGrid, MergerGridCard (a merger in a
+│                         #     CardCollapseGrid — the dashboard's recent cards and the
+│                         #     Phase 2 completed matters — as MergerCardFace on its
+│                         #     tint, with a shorter meta line than the list's). Every
+│                         #     clickable merger card moves with MERGER_CARD_MOTION
+│                         #     (utils/classNames.js): corners spring to 40px on hover
 │                         #   - Timelines: MergerTimeline, Phase2Timeline,
 │                         #     UpcomingEventsTimeline, RecentEventsTimeline,
 │                         #     BusinessDayProgress. The dashboard's upcoming and

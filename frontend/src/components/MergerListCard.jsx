@@ -7,12 +7,13 @@ import { getBusinessDayProgress } from '../utils/businessDayProgress';
 import { getOutcomeCardTint } from '../constants/outcomeCard';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 import { mergerPath } from '../utils/slug';
+import { MERGER_CARD_MOTION } from '../utils/classNames';
 
 /**
  * One merger in the /mergers card view, after the Android app's MergerCard:
  * the card tinted with its outcome's colour around MergerCardFace, with the
- * Track button on its status line. It squishes a little when pressed, as the
- * app's does.
+ * Track button on its status line. Its corners spring out on hover and it
+ * squares off and squishes when pressed (MERGER_CARD_MOTION).
  */
 function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) {
   const navigate = useNavigate();
@@ -80,7 +81,7 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
           navigate(path);
         }
       }}
-      className={`group relative h-full rounded-2xl px-4 py-3.5 cursor-pointer ${tint} transition-[transform,box-shadow] duration-300 ease-spring hover:shadow-card-hover active:scale-[0.97] ${
+      className={`group relative h-full rounded-2xl px-4 py-3.5 cursor-pointer ${tint} ${MERGER_CARD_MOTION} ${
         selected ? 'ring-2 ring-primary ring-offset-2 ring-offset-surface-container-low' : ''
       }`}
     >

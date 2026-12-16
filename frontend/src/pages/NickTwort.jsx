@@ -1,6 +1,6 @@
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import SEO from '../components/SEO';
-import { CARD } from '../utils/classNames';
+import { CARD, STAT_TILE } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { MailIcon } from '../icons';
 import { useFadeIn } from '../hooks/useFadeIn';
@@ -159,7 +159,7 @@ export default function NickTwort() {
                 body: "Economic submissions and analysis for ACCC market studies and public inquiries, including digital platforms, retail fuel, and grocery sector inquiries."
               },
             ].map(({ heading, body }) => (
-              <div key={heading} className="bg-surface-container-low rounded-xl p-5">
+              <div key={heading} className={`${STAT_TILE} p-5`}>
                 <h3 className="font-semibold text-gray-800 mb-2">{heading}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">{body}</p>
               </div>

@@ -9,9 +9,12 @@ import { CARD } from '../utils/classNames';
 // outcome. Everything is derived from phase2.json (see utils/phase2Summary.js)
 // so the cards can never drift from the matters listed underneath them.
 //
-// The two figure cards carry a number and nothing else — the lists below are
-// where a reader goes for the detail — so they drop StatCard's two-line label
-// reserve, which would otherwise leave a gap under a one-line title.
+// The two figure cards carry a number and nothing else, so they drop
+// StatCard's two-line label reserve, which would otherwise leave a gap under
+// a one-line title. Each goes where its figure is spelled out, as the
+// dashboard's stat cards do, which is also what gives them StatCard's hover
+// motion: the count to every matter that reached Phase 2 on the merger list,
+// the average to the completed matters (with their durations) below.
 //
 // The split's segments and legend dots are filled from the same table as the
 // determination-coloured cards further down the page, so an outcome is the
@@ -34,12 +37,14 @@ function Phase2SummaryCards({ current = [], completed = [] }) {
           title="Referred to Phase 2"
           value={total}
           icon={<StacksIcon />}
+          href="/mergers?phase=phase2"
           reserveTitleLines={false}
         />
         <StatCard
           title="Average time in Phase 2"
           value={averageDays === null ? 'N/A' : `${averageDays} days`}
           icon={<HourglassIcon />}
+          href="#phase2-completed-heading"
           reserveTitleLines={false}
         />
       </div>

@@ -41,33 +41,34 @@ function deltaSentence(delta) {
  * One headline duration, coloured by how it sits against the all-time median.
  *
  * Slower than usual is the adverse direction for a reader planning a deal, so
- * it takes the site's declined red and faster takes the cleared green — both
- * the `dark` shade, the one that clears 4.5:1 as text (see docs/accessibility).
+ * it takes the refused red and faster takes the approved green: the outcome
+ * roles, which clear 4.5:1 as text on the tinted STAT_TILE, where the
+ * declined/cleared `dark` shades don't (see docs/accessibility).
  */
 function Headline({ label, value, delta, footnote }) {
   const sentence = deltaSentence(delta);
-  const tone = !delta ? 'text-gray-900' : delta > 0 ? 'text-declined-dark' : 'text-cleared-dark';
+  const tone = !delta ? 'text-gray-900' : delta > 0 ? 'text-refused' : 'text-approved';
 
   return (
     <div className={`${STAT_TILE} p-5`}>
       <p className={SECTION_HEADING}>{label}</p>
       {value === null ? (
-        <p className="text-sm text-gray-500 mt-3">Nothing decided in this window.</p>
+        <p className="text-sm text-gray-600 mt-3">Nothing decided in this window.</p>
       ) : (
         <>
           <div className="flex items-baseline gap-2 mt-2 flex-wrap">
             <p className={`text-5xl font-bold tracking-tight leading-none ${tone}`}>
               {formatMedian(value)}
             </p>
-            <p className="text-sm text-gray-500">business days</p>
+            <p className="text-sm text-gray-600">business days</p>
           </div>
           {sentence && (
             <p className="mt-3 text-sm">
               <span className={`font-medium ${tone}`}>{sentence.lead}</span>
-              {sentence.tail && <span className="text-gray-500"> {sentence.tail}</span>}
+              {sentence.tail && <span className="text-gray-600"> {sentence.tail}</span>}
             </p>
           )}
-          {footnote && <p className="mt-2 text-sm text-gray-500">{footnote}</p>}
+          {footnote && <p className="mt-2 text-sm text-gray-600">{footnote}</p>}
         </>
       )}
     </div>

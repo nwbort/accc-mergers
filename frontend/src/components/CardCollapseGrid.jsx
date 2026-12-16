@@ -76,7 +76,6 @@ function heightThrough(el, count) {
 function CardCollapseGrid({
   items,
   getKey,
-  getStyle,
   renderBody,
   visibleMobile = DEFAULT_VISIBLE_MOBILE,
   visibleDesktop = DEFAULT_VISIBLE_DESKTOP,
@@ -163,18 +162,16 @@ function CardCollapseGrid({
       <div ref={clipRef}>
       <ul ref={listRef} className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
-          const style = getStyle(item);
           const revealing = expanded && !collapsing && revealFrom !== null && index >= revealFrom;
           const fading = collapsing && index >= keptWhileCollapsing;
           return (
-            // On hover the corners spring from 24px out to 48px: a change
-            // you see at a glance on a card this size, where one step up the
-            // scale (32px) barely registered. Pressing still squares it off.
+            // A bare cell: renderBody draws the whole card (MergerGridCard),
+            // hover and press motion included.
             <li
               key={getKey(item, index)}
-              className={`relative ${visibilityClass(index)} min-h-[7.5rem] flex-col justify-between rounded-2xl p-5 press-morph hover:rounded-[3rem] ${
-                revealing ? 'animate-card-in' : ''
-              } ${fading ? 'opacity-0 !transition-opacity' : ''} ${style.bg} ${style.text} ${style.border || ''}`}
+              className={`relative ${visibilityClass(index)} flex-col ${revealing ? 'animate-card-in' : ''} ${
+                fading ? 'opacity-0 !transition-opacity' : ''
+              }`}
               style={
                 revealing
                   ? { animationDelay: `${Math.min((index - revealFrom) * STAGGER_MS, MAX_STAGGER_MS)}ms` }
@@ -183,7 +180,7 @@ function CardCollapseGrid({
                     : undefined
               }
             >
-              {renderBody(item, style)}
+              {renderBody(item)}
             </li>
           );
         })}

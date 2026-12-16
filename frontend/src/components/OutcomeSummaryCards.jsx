@@ -142,7 +142,7 @@ function OutcomeSummaryCards({
                   <span className="text-sm text-gray-600">{label}</span>
                   <span className="text-sm font-semibold text-gray-900 tabular-nums whitespace-nowrap">
                     {data.percentage}%
-                    <span className="text-gray-500 font-normal ml-1">({data.count})</span>
+                    <span className="text-gray-600 font-normal ml-1">({data.count})</span>
                   </span>
                 </div>
                 <div className="mt-2 bg-white rounded-full h-1.5 overflow-hidden">

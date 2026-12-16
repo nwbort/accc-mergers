@@ -26,27 +26,33 @@ describe('Phase2CompletedCards', () => {
   it('flags a conditional approval', () => {
     renderCards([{ ...matter, has_conditions: true }]);
     expect(screen.getByText('Approved')).toBeInTheDocument();
-    expect(screen.getByText('With conditions')).toBeInTheDocument();
+    expect(screen.getByText(/with conditions/)).toBeInTheDocument();
   });
 
   it('leaves an unconditional approval unflagged', () => {
     renderCards([matter]);
     expect(screen.getByText('Approved')).toBeInTheDocument();
-    expect(screen.queryByText('With conditions')).not.toBeInTheDocument();
+    expect(screen.queryByText(/with conditions/)).not.toBeInTheDocument();
   });
 
   it('does not flag conditions on a determination that is not an approval', () => {
     // has_conditions is only meaningful alongside "Approved"; a stale flag on
     // any other outcome must not surface.
     renderCards([{ ...matter, determination: 'Not approved', has_conditions: true }]);
-    expect(screen.queryByText('With conditions')).not.toBeInTheDocument();
+    expect(screen.queryByText(/with conditions/)).not.toBeInTheDocument();
   });
 
-  it('shows the conditions chip alongside the other card chips', () => {
+  it('shows the conditions alongside the card\'s badges', () => {
     renderCards([{ ...matter, has_conditions: true, is_refiled: true, under_appeal: true }]);
-    expect(screen.getByText('With conditions')).toBeInTheDocument();
+    expect(screen.getByText(/with conditions/)).toBeInTheDocument();
     expect(screen.getByText('Refiled')).toBeInTheDocument();
     expect(screen.getByText('Under appeal')).toBeInTheDocument();
+  });
+
+  it('gives how long the review took and any public benefit application', () => {
+    renderCards([{ ...matter, public_benefit_in_progress: true }]);
+    expect(screen.getByText('144 days in Phase 2')).toBeInTheDocument();
+    expect(screen.getByText('Public benefit phase')).toBeInTheDocument();
   });
 });
 

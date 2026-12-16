@@ -9,6 +9,7 @@ import { getOutcomeRail } from '../constants/outcomeRail';
 import { formatDateMedium } from '../utils/dates';
 import MergerCardFace from './MergerCardFace';
 import { getOutcomeCardTint } from '../constants/outcomeCard';
+import { MERGER_CARD_MOTION } from '../utils/classNames';
 
 // Per-phase accent styling. Literal class strings so Tailwind picks them up.
 const GROUP_STYLES = {
@@ -95,7 +96,7 @@ function IndustryMergerGroups({ mergers, variant = 'full' }) {
                   <Link
                     key={merger.merger_id}
                     to={mergerPath(merger.merger_id, merger.merger_name)}
-                    className={`group block rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput)} transition-[transform,box-shadow] duration-300 ease-spring hover:shadow-card-hover active:scale-[0.97]`}
+                    className={`group block rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput)} ${MERGER_CARD_MOTION}`}
                     aria-label={`View merger details for ${merger.merger_name}`}
                   >
                     <MergerCardFace
