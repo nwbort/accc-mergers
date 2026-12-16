@@ -10,42 +10,67 @@
 // whose static HTML already shows every card and "Show more" button.
 //
 // Vite announces each failed dynamic import as a `vite:preloadError` event.
-// Reloading fetches the current HTML, which names the current chunks. Once
-// only: if the reload fails the same way within RETRY_WINDOW_MS (a deploy
-// genuinely missing a file, or the network down), the error is let through
-// to the error boundary instead of reloading forever.
+// Reloading fetches the current HTML, which names the current chunks.
+//
+// The same error also turns up just *after* a deploy, with the new HTML in
+// hand: for a minute or so an edge can serve the new deployment's HTML before
+// its chunks, answering those with index.html too (seen on the redesign
+// deploy of 16 Dec 2026, when every chunk was renamed). A single immediate
+// reload lands in the same window, so reloads back off (RELOAD_DELAYS_MS),
+// and stop after the last one: a deploy genuinely missing a file, or the
+// network down, then reaches the error boundary rather than reloading
+// forever. A streak older than STREAK_RESET_MS is forgotten, so a tab that
+// outlives the next deploy gets its own retries.
 
-const KEY = 'stale-deploy-reload-at';
-export const RETRY_WINDOW_MS = 10_000;
+const KEY = 'stale-deploy-reloads';
+export const RELOAD_DELAYS_MS = [0, 3_000, 10_000];
+export const STREAK_RESET_MS = 60_000;
 
-export function shouldReload(now, lastReloadAt) {
-  return !(lastReloadAt && now - lastReloadAt < RETRY_WINDOW_MS);
+// What to do about a failed chunk now, given the reloads already tried:
+// the delay before reloading and the streak to remember, or null to give up.
+export function nextReload(now, streak) {
+  const current = streak && now - streak.startedAt < STREAK_RESET_MS
+    ? streak
+    : { startedAt: now, count: 0 };
+  if (current.count >= RELOAD_DELAYS_MS.length) return null;
+  return {
+    delay: RELOAD_DELAYS_MS[current.count],
+    streak: { startedAt: current.startedAt, count: current.count + 1 },
+  };
 }
 
-function readLast() {
+function readStreak() {
   try {
-    return Number(sessionStorage.getItem(KEY)) || 0;
+    const streak = JSON.parse(sessionStorage.getItem(KEY));
+    return Number.isFinite(streak?.startedAt) && Number.isFinite(streak?.count) ? streak : null;
   } catch {
-    return 0;
+    return null;
   }
 }
 
-function writeLast(now) {
+function writeStreak(streak) {
   try {
-    sessionStorage.setItem(KEY, String(now));
+    sessionStorage.setItem(KEY, JSON.stringify(streak));
   } catch {
-    // No storage (a locked-down browser): still reload. Without the guard a
-    // genuinely missing chunk could loop, but such a browser can't keep the
-    // timestamp across the reload anyway.
+    // No storage (a locked-down browser): still reload. Without the count a
+    // genuinely missing chunk could loop, but such a browser can't keep it
+    // across the reload anyway.
   }
 }
 
 export function installStaleDeployReload(win = window) {
+  // One page load can fail several chunks; only the first schedules a reload.
+  let scheduled = false;
   win.addEventListener('vite:preloadError', (event) => {
-    const now = Date.now();
-    if (!shouldReload(now, readLast())) return;
-    writeLast(now);
+    if (scheduled) {
+      event.preventDefault();
+      return;
+    }
+    const next = nextReload(Date.now(), readStreak());
+    if (!next) return;
+    scheduled = true;
+    writeStreak(next.streak);
     event.preventDefault();
-    win.location.reload();
+    win.setTimeout(() => win.location.reload(), next.delay);
   });
 }
