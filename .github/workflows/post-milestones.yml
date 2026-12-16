@@ -33,8 +33,12 @@ name: Post milestones
 # behind a wait for Cloudflare.
 #
 # workflow_run fires even though the pipeline pushes with GITHUB_TOKEN, which
-# a push trigger would not. It runs whatever the pipeline's conclusion: the
-# comparison against the live site is what decides, not how the run ended.
+# a push trigger would not. It does not fire for a pipeline run that
+# GITHUB_TOKEN itself started (the run after an auto-merge, which is the one
+# that posts an auto-merged refile, and the other bot dispatches), so those
+# runs dispatch this workflow at their end instead (pipeline.yml's "Start the
+# posting and push workflows"). It runs whatever the pipeline's conclusion:
+# the comparison against the live site is what decides, not how the run ended.
 
 on:
   workflow_run:
