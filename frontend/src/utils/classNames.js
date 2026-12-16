@@ -15,13 +15,13 @@ export const CARD = "bg-white rounded-2xl";
 /**
  * How a merger card (MergerCardFace on its outcome's tint: /mergers, the
  * dashboard, industry and party pages, similar mergers) answers the pointer.
- * On hover its 24px corners spring out to 48px, a change you see at a glance
+ * On hover its 24px corners spring out to 40px, a change you see at a glance
  * on a card this size, and it lifts; pressed, it squares off (press-morph) and
  * squishes a little, as the Android app's card does. press-morph carries the
  * transition, so the card must not set its own transition-property.
  */
 export const MERGER_CARD_MOTION =
-  "press-morph hover:rounded-[3rem] hover:shadow-card-hover active:scale-[0.97]";
+  "press-morph hover:rounded-[2.5rem] hover:shadow-card-hover active:scale-[0.97]";
 
 /**
  * Title of a content card on a detail page ("Acquirers", "Phase 1 duration",
