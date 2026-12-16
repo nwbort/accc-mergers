@@ -61,24 +61,25 @@ export const ANDROID_TESTERS_PROMO = {
   description: 'Follow mergers and get notified on your phone. Tell us you\'re keen and we\'ll add you to the test',
 };
 
-// REFILED_WAIVERS_PROMO is kept for reuse but not currently run.
-export const DASHBOARD_PROMOS = [
-  AUSTRALIA_MERGED_PROMO,
-  ANDROID_TESTERS_PROMO,
-];
+// None currently run. REFILED_WAIVERS_PROMO, AUSTRALIA_MERGED_PROMO and
+// ANDROID_TESTERS_PROMO are kept for reuse (Australia Merged above the Android
+// testers, when both run).
+export const DASHBOARD_PROMOS = [];
 
 // When the digest page stops carrying the Australia Merged banner: once Friday
 // 8 January is over, Sydney time, so it sees out the holidays. The dashboard
 // keeps it for as long as it stays in DASHBOARD_PROMOS.
 export const MERGED_DIGEST_PROMO_UNTIL = new Date('2027-01-09T00:00:00+11:00');
 
-// The promo banners /digest runs, in priority order, as DASHBOARD_PROMOS. The
-// dashboard's banner under a campaign id of its own, so each page is
-// dismissed on its own: closing it on the dashboard leaves it on /digest.
-export const DIGEST_PROMOS = [
-  {
-    ...AUSTRALIA_MERGED_PROMO,
-    campaign: 'australia-merged-2026-digest',
-    resolve: (now) => (now < MERGED_DIGEST_PROMO_UNTIL ? {} : null),
-  },
-];
+// The digest page's Australia Merged banner: the dashboard's under a campaign
+// id of its own, so each page is dismissed on its own (closing it on the
+// dashboard leaves it on /digest). Kept for reuse but not currently run.
+export const MERGED_DIGEST_PROMO = {
+  ...AUSTRALIA_MERGED_PROMO,
+  campaign: 'australia-merged-2026-digest',
+  resolve: (now) => (now < MERGED_DIGEST_PROMO_UNTIL ? {} : null),
+};
+
+// The promo banners /digest runs, in priority order, as DASHBOARD_PROMOS.
+// None currently run.
+export const DIGEST_PROMOS = [];

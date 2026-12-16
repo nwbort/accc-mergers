@@ -3,19 +3,17 @@ import {
   ANDROID_TESTERS_PROMO,
   ANDROID_TESTER_MESSAGE,
   AUSTRALIA_MERGED_PROMO,
-  DASHBOARD_PROMOS,
-  DIGEST_PROMOS,
+  MERGED_DIGEST_PROMO,
   MERGED_DIGEST_PROMO_UNTIL,
 } from '../promo';
 
 describe('the digest page\'s Australia Merged banner', () => {
-  const [promo] = DIGEST_PROMOS;
+  const promo = MERGED_DIGEST_PROMO;
 
   it("is the dashboard's banner, dismissed separately from the dashboard's", () => {
     expect(promo.to).toBe(AUSTRALIA_MERGED_PROMO.to);
     expect(promo.component).toBe(AUSTRALIA_MERGED_PROMO.component);
     expect(promo.campaign).not.toBe(AUSTRALIA_MERGED_PROMO.campaign);
-    expect(DASHBOARD_PROMOS).toContain(AUSTRALIA_MERGED_PROMO);
   });
 
   it('runs to the end of Friday 8 January, Sydney time, and not a moment after', () => {
@@ -27,11 +25,6 @@ describe('the digest page\'s Australia Merged banner', () => {
 });
 
 describe("the dashboard's Android tester banner", () => {
-  it('runs under the Australia Merged banner', () => {
-    expect(DASHBOARD_PROMOS.indexOf(ANDROID_TESTERS_PROMO))
-      .toBe(DASHBOARD_PROMOS.indexOf(AUSTRALIA_MERGED_PROMO) + 1);
-  });
-
   it('opens the feedback form with the request written and the email required', () => {
     const url = new URL(ANDROID_TESTERS_PROMO.to, 'https://mergers.fyi');
     expect(url.pathname).toBe('/feedback');
