@@ -46,7 +46,23 @@
  *
  * Yellow is the one colour tone 40 can't carry: there it is brown. The
  * referral's solid form is M3's fixed-dim tone (80) with the on-fixed ink
- * (10) instead, the same yellow it always was.
+ * (10) instead, the same yellow it always was. The waiver badge is the same
+ * yellow (issue #668) under a name of its own, and gets the same pair.
+ *
+ * The flags a matter can carry beside its outcome get the four roles too:
+ * `appeal` (a Tribunal appeal or a Federal Court judicial review, the indigo
+ * the detail header washes to) and `refiled` (a waiver declined and re-filed
+ * as a notification).
+ *
+ * The colour families (`phase-1`, `phase-2`, `tribunal-appeal`, …: a
+ * DEFAULT, `light`, `dark` and `pale` each) predate the scheme and are used
+ * all over the digest, the quarterly report and the timelines. Each is now one
+ * of these tonal palettes, read at the scheme's tones: DEFAULT the colour (40),
+ * `dark` its container ink (30), so text stays on `dark` as it always has,
+ * `light` the fixed-dim tone (80) and `pale` the container (90). A yellow
+ * family's DEFAULT is its fixed-dim tone, as the referral's is. Where a family
+ * means an outcome (`cleared`, `declined`, `ceased`) it is that outcome's
+ * palette, so the two can't drift.
  *
  * Tailwind's own hue scales are left as they are: rebuilt as single tonal
  * palettes, amber goes peach at the light end, and harmonised step by step,
@@ -108,13 +124,44 @@ const OUTCOMES = {
   suspended: tailwindColors.orange[700],
   referral: tailwindColors.amber[400],
 };
+// Flags a matter carries beside its outcome: the four roles, as an outcome.
+const FLAGS = {
+  appeal: tailwindColors.indigo[700],
+  refiled: tailwindColors.cyan[700],
+};
+// The waiver badge's yellow: the referral's source, under its own name.
+const WAIVER = tailwindColors.amber[400];
 const CATEGORIES = ['blue', 'sky', 'teal', 'emerald', 'amber', 'orange', 'rose', 'purple'];
+
+// The pre-scheme colour families, each as one palette: an outcome's own, or
+// the DEFAULT it was drawn in before. `yellow` marks a family whose DEFAULT
+// is a light fill carrying dark text, read at the fixed-dim tone (and its
+// `light` a step darker, at 70, so a border still shows against it).
+const FAMILIES = {
+  'new-merger': { source: '#5B3758' },
+  cleared: { outcome: 'approved' },
+  declined: { outcome: 'refused' },
+  ceased: { outcome: 'ceased' },
+  'tribunal-appeal': { source: '#2563eb' },
+  'phase-1': { source: '#B8935C' },
+  'phase-2': { source: '#52489c' },
+  'phase-2-referral': { source: '#d97706' },
+  waiver: { source: WAIVER, yellow: true },
+};
+const FAMILY_TONES = { DEFAULT: 40, light: 80, dark: 30, pale: 90 };
 
 // Left unharmonised, as M3 leaves its error colour, wherever the turn toward
 // the seed would carry a colour toward a neighbour it is told apart from:
 // red toward orange, the referral's yellow toward lime, the suspension's
-// orange toward that yellow, the cessation's purple toward the appeal indigo.
-const UNHARMONISED = new Set(['refused', 'referral', 'suspended', 'ceased', 'rose', 'amber', 'orange', 'purple']);
+// orange toward that yellow, the cessation's purple toward the appeal indigo,
+// the appeal's indigo toward the Tribunal blue, the refile's cyan toward the
+// teal event tile; and the families in those same hues (the new merger's
+// plum, the phase tan, the Phase 2 violet, the referral orange, the waiver
+// yellow). The Tribunal blue is harmonised, as the event blue is.
+const UNHARMONISED = new Set([
+  'refused', 'referral', 'suspended', 'ceased', 'rose', 'amber', 'orange', 'purple',
+  'appeal', 'refiled', 'waiver', 'new-merger', 'phase-1', 'phase-2', 'phase-2-referral',
+]);
 
 // A role is a fixed tone, as in the scheme. `fixed-dim` and its ink are the
 // one pair outside the usual four, for the referral's yellow: see the top.
@@ -154,11 +201,30 @@ export function buildTheme() {
     addRoles(colors, name, customPalette(name, hex, seed, cap), ROLE_TONES);
   }
   addRoles(colors, 'referral', customPalette('referral', OUTCOMES.referral, seed, cap), FIXED_TONES);
+  for (const [name, hex] of Object.entries(FLAGS)) {
+    addRoles(colors, name, customPalette(name, hex, seed, cap), ROLE_TONES);
+  }
+  const waiver = customPalette('waiver', WAIVER, seed, cap);
+  addRoles(colors, 'waiver', waiver, [...CONTAINER_TONES, ...FIXED_TONES]);
   for (const hue of CATEGORIES) {
     // Amber is the referral's yellow, which the 700 step has already left.
     const source = hue === 'amber' ? OUTCOMES.referral : tailwindColors[hue][700];
-    addRoles(colors, hue, customPalette(hue, source, seed, cap), CONTAINER_TONES);
+    const palette = customPalette(hue, source, seed, cap);
+    addRoles(colors, hue, palette, CONTAINER_TONES);
+    // Amber also gets the fixed-dim tone, the bright amber a marker needs (the
+    // upcoming-events timeline's "in the next few days" dot): its ink is
+    // brown at marker size.
+    if (hue === 'amber') addRoles(colors, hue, palette, [FIXED_TONES[0]]);
   }
 
-  return { seed: SEED, variant: 'tonalSpot', spec: '2025', colors, gray };
+  const families = {};
+  for (const [name, { source, outcome, yellow }] of Object.entries(FAMILIES)) {
+    const palette = customPalette(outcome ?? name, source ?? OUTCOMES[outcome], seed, cap);
+    const tones = yellow ? { ...FAMILY_TONES, DEFAULT: 80, light: 70 } : FAMILY_TONES;
+    families[name] = Object.fromEntries(
+      Object.entries(tones).map(([shade, t]) => [shade, hexFromArgb(palette.tone(t))]),
+    );
+  }
+
+  return { seed: SEED, variant: 'tonalSpot', spec: '2025', colors, gray, families };
 }

@@ -18,9 +18,9 @@ export const OUTCOME_DOT_COLORS = {
   [MERGER_STATUS.APPROVED]: { dot: 'bg-approved', ring: 'bg-approved/10' },
   // A display-only label (the register publishes a conditional clearance as a
   // plain "Approved"), so it never reaches the timeline views — the Phase 2
-  // outcome split is what asks for it, and it takes a lighter shade of the
-  // approval green so the two read as one family.
-  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: { dot: 'bg-emerald-300', ring: 'bg-emerald-300/10' },
+  // outcome split is what asks for it, and it takes the approval palette's
+  // light tone (constants/cardStyles.js) so the two read as one family.
+  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: { dot: 'bg-cleared-light', ring: 'bg-cleared-light/10' },
   [MERGER_STATUS.NOT_OPPOSED]: { dot: 'bg-approved', ring: 'bg-approved/10' },
   [MERGER_STATUS.DECLINED]: { dot: 'bg-refused', ring: 'bg-refused/10' },
   [MERGER_STATUS.NOT_APPROVED]: { dot: 'bg-refused', ring: 'bg-refused/10' },
@@ -33,9 +33,10 @@ export const OUTCOME_DOT_COLORS = {
 
 export const DEFAULT_OUTCOME_DOT = { dot: 'bg-primary', ring: 'bg-primary/10' };
 
-// Marker for tribunal appeal events in the Timeline & Events list — indigo, to
-// match the "Under appeal" badge (components/AppealBadge.jsx).
-export const APPEAL_DOT = { dot: 'bg-indigo-500', ring: 'bg-indigo-500/10' };
+// Marker for tribunal appeal events in the Timeline & Events list — the
+// scheme's `appeal` indigo, as the "Under appeal" badge wears it
+// (components/AppealBadge.jsx).
+export const APPEAL_DOT = { dot: 'bg-appeal', ring: 'bg-appeal/10' };
 
 // Determination takes precedence over status, mirroring StatusBadge.
 export function getOutcomeDot({ determination, status } = {}) {

@@ -61,7 +61,7 @@ function JudicialReviewCard({ review }) {
           included, is the link's name, with where it goes appended. */}
       {body}
       <span className="sr-only">(Commonwealth Courts Portal, opens in new tab)</span>
-      <ExternalLinkIcon className="h-3.5 w-3.5 text-amber-900 flex-shrink-0" />
+      <ExternalLinkIcon className="h-3.5 w-3.5 text-on-referral-container flex-shrink-0" />
     </a>
   );
 }

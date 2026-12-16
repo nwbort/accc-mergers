@@ -36,7 +36,7 @@ describe('getAppealFadeStyle', () => {
     const refused = m3.colors.refused;
     expect(style.backgroundColor).toBe(refused);
     expect(style.backgroundImage).toBe(
-      `linear-gradient(90deg, ${refused} 0%, ${refused} 35%, #4338ca 100%)`
+      `linear-gradient(90deg, ${refused} 0%, ${refused} 35%, #544ec2 100%)`
     );
   });
 

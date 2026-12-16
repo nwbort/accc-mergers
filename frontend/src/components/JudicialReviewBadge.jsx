@@ -16,7 +16,7 @@ function JudicialReviewBadge({ className = '', solid = false, glyph = false }) {
   if (glyph) {
     return (
       <span
-        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-indigo-700 text-white border-indigo-700 ${className}`}
+        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-appeal text-on-appeal border-appeal ${className}`}
         role="img"
         aria-label={ARIA_LABEL}
         title={UNDER_JUDICIAL_REVIEW_LABEL}
@@ -30,8 +30,8 @@ function JudicialReviewBadge({ className = '', solid = false, glyph = false }) {
     <span
       className={`inline-flex items-center border ${
         solid
-          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-indigo-700 text-white border-indigo-700`
-          : `${TINT_BADGE_SHAPE_CLASSES} bg-indigo-100 text-indigo-700 border-transparent`
+          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-appeal text-on-appeal border-appeal`
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-appeal-container text-on-appeal-container border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}

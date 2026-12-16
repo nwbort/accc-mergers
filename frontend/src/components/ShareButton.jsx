@@ -200,7 +200,7 @@ function ShareButton({ path, title, onDark = false, tone, label, className, copy
         >
           <button type="button" onClick={copyLink} className={ITEM_CLASS}>
             {copied
-              ? <CheckIcon className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              ? <CheckIcon className="w-4 h-4 text-primary" aria-hidden="true" />
               : <LinkIcon className="w-4 h-4 text-gray-500" aria-hidden="true" />}
             {copied ? copyItem.done : copyItem.label}
           </button>

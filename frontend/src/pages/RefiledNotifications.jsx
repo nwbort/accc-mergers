@@ -169,7 +169,7 @@ function RefiledCard({ pair, showOutcome }) {
             )}
             {filedPercent !== null && (
               <div
-                className={`absolute inset-y-0 rounded-full ${showOutcome ? 'bg-accent/60' : 'bg-accent/30'}`}
+                className={`absolute inset-y-0 rounded-full ${showOutcome ? 'bg-refiled/60' : 'bg-refiled/30'}`}
                 // Stops at the referral when there is one, so the notification's
                 // Phase 1 and its Phase 2 read as separate legs.
                 style={{ left: `${filedPercent}%`, right: `${100 - (referralPercent ?? 100)}%` }}
@@ -198,7 +198,7 @@ function RefiledCard({ pair, showOutcome }) {
             )}
             {filedPercent !== null && (
               <div
-                className="absolute top-1/2 h-3 w-3 rounded-full ring-2 ring-white bg-accent-dark"
+                className="absolute top-1/2 h-3 w-3 rounded-full ring-2 ring-white bg-on-refiled-container"
                 style={{ left: `${filedPercent}%`, transform: 'translate(-50%, -50%)' }}
                 title={`Re-filed as notification: ${formatDateMedium(pair.notification_filed_date)}`}
               />

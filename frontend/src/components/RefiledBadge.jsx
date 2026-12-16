@@ -21,7 +21,7 @@ function RefiledBadge({ className = '', solid = false, glyph = false }) {
   if (glyph) {
     return (
       <span
-        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-cyan-700 text-white border-cyan-700 ${className}`}
+        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-refiled text-on-refiled border-refiled ${className}`}
         role="img"
         aria-label={ARIA_LABEL}
         title="Refiled"
@@ -35,8 +35,8 @@ function RefiledBadge({ className = '', solid = false, glyph = false }) {
     <span
       className={`inline-flex items-center border ${
         solid
-          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-cyan-700 text-white border-cyan-700`
-          : `${TINT_BADGE_SHAPE_CLASSES} bg-cyan-100 text-cyan-800 border-transparent`
+          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-refiled text-on-refiled border-refiled`
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-refiled-container text-on-refiled-container border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}

@@ -571,7 +571,7 @@ function Digest() {
               mergers={newMergers}
               columns={['Merger', { label: 'Notification date', thClassName: 'hidden sm:table-cell' }, 'Summary']}
               renderRow={(merger) => (
-                <tr role="row" key={merger.merger_id} className="relative hover:bg-new-merger-pale/40 transition-colors">
+                <tr role="row" key={merger.merger_id} className="relative hover:bg-new-merger-dark/[0.08] transition-colors">
                   <MergerNameCell
                     merger={merger}
                     colorKey={DIGEST_COLOR_KEYS.NEW_MERGER}
@@ -609,7 +609,7 @@ function Digest() {
               matchValues={[MERGER_STATUS.APPROVED]}
               defaultDetermination={MERGER_STATUS.APPROVED}
               getDeterminationPdf={getDeterminationPdf}
-              rowHoverClass="hover:bg-cleared-pale/40"
+              rowHoverClass="hover:bg-cleared-dark/[0.08]"
               groupHeaderBgClass="bg-cleared-pale/20"
             />
           )}
@@ -622,7 +622,7 @@ function Digest() {
               mergers={ceasedMergers}
               columns={['Merger', { label: 'Date ceased', thClassName: 'hidden sm:table-cell' }, 'Stage']}
               renderRow={(merger) => (
-                <tr role="row" key={merger.merger_id} className="relative hover:bg-ceased-pale/40 transition-colors">
+                <tr role="row" key={merger.merger_id} className="relative hover:bg-ceased-dark/[0.08] transition-colors">
                   <MergerNameCell
                     merger={merger}
                     colorKey={DIGEST_COLOR_KEYS.CEASED}
@@ -647,7 +647,7 @@ function Digest() {
               mergers={referredMergers}
               columns={['Merger', { label: 'Referral date', thClassName: 'hidden sm:table-cell' }, 'Determination']}
               renderRow={(merger) => (
-                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-2-referral-pale/40 transition-colors">
+                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-2-referral-dark/[0.08] transition-colors">
                   <MergerNameCell
                     merger={merger}
                     colorKey={DIGEST_COLOR_KEYS.PHASE_2_REFERRAL}
@@ -676,7 +676,7 @@ function Digest() {
               mergers={toPublicBenefitMergers}
               columns={['Merger', { label: 'Application date', thClassName: 'hidden sm:table-cell' }, 'Determination']}
               renderRow={(merger) => (
-                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-2-pale/40 transition-colors">
+                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-2-dark/[0.08] transition-colors">
                   <MergerNameCell
                     merger={merger}
                     colorKey={DIGEST_COLOR_KEYS.PHASE_2}
@@ -710,7 +710,7 @@ function Digest() {
               matchValues={[MERGER_STATUS.NOT_APPROVED, MERGER_STATUS.DECLINED]}
               defaultDetermination={MERGER_STATUS.NOT_APPROVED}
               getDeterminationPdf={getDeterminationPdf}
-              rowHoverClass="hover:bg-declined-pale/40"
+              rowHoverClass="hover:bg-declined-dark/[0.08]"
               groupHeaderBgClass="bg-declined-pale/20"
             />
           )}
@@ -725,7 +725,7 @@ function Digest() {
               renderRow={(merger) => {
                 const appeal = merger.appeal || {};
                 return (
-                  <tr role="row" key={merger.merger_id} className="relative hover:bg-tribunal-appeal-pale/40 transition-colors">
+                  <tr role="row" key={merger.merger_id} className="relative hover:bg-tribunal-appeal-dark/[0.08] transition-colors">
                     <MergerNameCell
                       merger={merger}
                       colorKey={DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL}
@@ -759,7 +759,7 @@ function Digest() {
               mergers={ongoingPhase1}
               columns={['Merger', { label: 'Notification date', thClassName: 'hidden sm:table-cell' }, { label: 'Determination due date', thClassName: 'hidden sm:table-cell' }, 'Summary']}
               renderRow={(merger) => (
-                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-1-pale/40 transition-colors">
+                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-1-dark/[0.08] transition-colors">
                   <MergerNameCell
                     merger={merger}
                     colorKey={DIGEST_COLOR_KEYS.PHASE_1}
@@ -814,7 +814,7 @@ function Digest() {
               mergers={mergers}
               columns={['Merger', { label: 'Notification date', thClassName: 'hidden sm:table-cell' }, { label: 'Determination due date', thClassName: 'hidden sm:table-cell' }, 'Summary']}
               renderRow={(merger) => (
-                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-2-pale/40 transition-colors">
+                <tr role="row" key={merger.merger_id} className="relative hover:bg-phase-2-dark/[0.08] transition-colors">
                   <MergerNameCell
                     merger={merger}
                     colorKey={DIGEST_COLOR_KEYS.PHASE_2}
@@ -865,7 +865,7 @@ function Digest() {
               renderRow={(merger) => {
                 const appeal = merger.appeal || {};
                 return (
-                  <tr role="row" key={merger.merger_id} className="relative hover:bg-tribunal-appeal-pale/40 transition-colors">
+                  <tr role="row" key={merger.merger_id} className="relative hover:bg-tribunal-appeal-dark/[0.08] transition-colors">
                     <MergerNameCell
                       merger={merger}
                       colorKey={DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL}

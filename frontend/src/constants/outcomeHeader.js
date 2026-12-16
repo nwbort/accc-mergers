@@ -167,9 +167,10 @@ export function getOutcomeHeaderStyle(outcomeOrStatus) {
  * just as well appeal a clearance, and both are the same fact about the
  * matter: the result on the banner is not settled. So the outcome keeps the
  * block — red stays red, emerald stays emerald — and the appeal washes in from
- * the right, in the indigo AppealBadge already wears.
+ * the right, in the indigo AppealBadge already wears (the scheme's `appeal`
+ * role, src/theme/m3.js).
  *
- * Deep fills only. The wash runs to indigo-700, which a pale fill's dark text
+ * Deep fills only. The wash runs to that deep indigo, which a pale fill's dark text
  * could not survive, and washing a pale fill to a pale indigo instead would be
  * a change you have to be told about to see. A live matter under appeal says so
  * in the chip on its status line, which is the part that carries the meaning
@@ -195,7 +196,7 @@ export function getOutcomeHeaderStyle(outcomeOrStatus) {
  * The fade is never the only signal that a matter is under appeal: the status
  * line in the same block says it in words (WCAG 1.4.1).
  */
-export const APPEAL_FADE_COLOR = '#4338ca'; // indigo-700
+export const APPEAL_FADE_COLOR = m3.colors.appeal;
 const APPEAL_FADE_START = 35; // % of the width the outcome colour holds flat
 
 const appealFadeImage = (style) =>

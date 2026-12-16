@@ -33,10 +33,11 @@ const PAGE_META = STATIC_PAGE_META['/quarterly'];
 const SELECTOR_QUARTERS = 4;
 
 // Milestones that mark a matter going against the parties, coloured as the
-// rest of the site colours a refusal; everything else stays neutral.
+// rest of the site colours a refusal (and a referral its yellow, as the
+// outcome dots do); everything else stays neutral.
 const MILESTONE_DOTS = {
-  referred: 'bg-phase-2-referral',
-  phase_1_refused: 'bg-declined-dark',
+  referred: 'bg-referral-fixed-dim',
+  phase_1_refused: 'bg-refused',
   phase_2_outcome: 'bg-phase-2',
   ceased: 'bg-ceased',
   public_benefit_application: 'bg-phase-2-light',

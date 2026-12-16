@@ -646,10 +646,10 @@ function MergerTimeline({ merger }) {
     endNote = durationStr;
   } else if (overdue) {
     endNote = 'Overdue';
-    endNoteClass = 'font-medium text-amber-700';
+    endNoteClass = 'font-medium text-on-amber-container';
   } else if (dueToday) {
     endNote = 'Due today';
-    endNoteClass = 'font-medium text-amber-700';
+    endNoteClass = 'font-medium text-on-amber-container';
   }
 
   // No nowrap on labels so multi-word endpoint labels wrap within the fixed
@@ -764,7 +764,7 @@ function MergerTimeline({ merger }) {
                 hintId="phase-1"
                 openHintId={openHintId}
                 onToggle={toggleHint}
-                className="absolute top-1/2 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white cursor-help"
+                className="absolute top-1/2 h-2.5 w-2.5 rounded-full bg-referral-fixed-dim ring-2 ring-white cursor-help"
                 style={{ left: `${phase1Pct}%`, transform: 'translate(-50%, -50%)' }}
                 title={`Referred to Phase 2 · ${formatDateMedium(merger.phase_1_determination_date)}`}
                 label={`Referred to Phase 2 on ${formatDateMedium(merger.phase_1_determination_date)}`}

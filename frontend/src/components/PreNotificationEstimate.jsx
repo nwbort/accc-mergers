@@ -25,11 +25,11 @@ const CORRECTION_PROMPT = 'Not quite right? Let us know what it should be';
  * sentence says the same thing however well evidenced it is.
  */
 const CONFIDENCE_UNDERLINES = {
-  // Deep shades, not the 500s: the rule is the only thing carrying the rating
-  // on screen, so it has to clear 3:1 against the card the way any meaningful
-  // non-text mark does (WCAG 1.4.11).
-  [PRE_NOTIFICATION_CONFIDENCE.HIGH]: 'decoration-emerald-700',
-  [PRE_NOTIFICATION_CONFIDENCE.MEDIUM]: 'decoration-amber-700',
+  // The event colours' inks (tone 30), not their containers: the rule is the
+  // only thing carrying the rating on screen, so it has to clear 3:1 against
+  // the card the way any meaningful non-text mark does (WCAG 1.4.11).
+  [PRE_NOTIFICATION_CONFIDENCE.HIGH]: 'decoration-on-emerald-container',
+  [PRE_NOTIFICATION_CONFIDENCE.MEDIUM]: 'decoration-on-amber-container',
   [PRE_NOTIFICATION_CONFIDENCE.LOW]: 'decoration-gray-500',
 };
 

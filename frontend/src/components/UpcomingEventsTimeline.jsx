@@ -107,16 +107,18 @@ function compareWithinDay(a, b) {
   return a.merger_name.localeCompare(b.merger_name);
 }
 
-// Urgency drives the day marker: due today reads red, the next few days amber,
+// Urgency drives the day marker: due today reads in the scheme's error red,
+// the next few days in amber (the bright fixed-dim tone for the dot, the
+// amber event colour's ink for the label, which has to read as text),
 // anything further out sits in the calm primary green.
 function getUrgency(daysRemaining) {
   if (daysRemaining === null || daysRemaining <= 0) {
-    return { dot: 'bg-red-500', ring: 'ring-red-100', text: 'text-red-600' };
+    return { dot: 'bg-error', text: 'text-error' };
   }
   if (daysRemaining <= 3) {
-    return { dot: 'bg-amber-500', ring: 'ring-amber-100', text: 'text-amber-700' };
+    return { dot: 'bg-amber-fixed-dim', text: 'text-on-amber-container' };
   }
-  return { dot: 'bg-primary', ring: 'ring-primary/10', text: 'text-gray-900' };
+  return { dot: 'bg-primary', text: 'text-gray-900' };
 }
 
 function relativeLabel(daysRemaining) {
