@@ -4,15 +4,17 @@ import { Link } from 'react-router';
 import { FEATURE_EVENTS, pingFeatureEvent } from '../utils/trackEvent';
 
 // Set to false to hide the popup entirely (e.g. between feedback campaigns).
-const ENABLED = false;
+const ENABLED = true;
 
 // Set to false to suppress the popup on mobile screens (< 768px).
 const SHOW_ON_MOBILE = false;
 
 // Bump this string to resurface the popup for everyone who dismissed a previous campaign.
-const CAMPAIGN = 'v4';
+const CAMPAIGN = 'v5-redesign';
 const STORAGE_KEY = `feedback_dismissed_${CAMPAIGN}`;
-const SHOW_DELAY_MS = 10_000;
+// How long the site must have been open before the popup appears. App mounts
+// once per page load, so this counts time on the site, not on one page.
+const SHOW_DELAY_MS = 30_000;
 
 function FeedbackPopup() {
   const [isVisible, setIsVisible] = useState(false);
@@ -44,11 +46,11 @@ function FeedbackPopup() {
   return (
     <div
       role="dialog"
-      aria-label="Share feedback"
+      aria-label="Feedback on the new design"
       className="fixed bottom-[calc(var(--bottom-bar,0px)+1rem)] right-4 z-50 w-72 rounded-3xl bg-surface-container-low shadow-elevated overflow-hidden animate-slide-up"
     >
       <div className="flex items-center justify-between px-5 pt-4 pb-1">
-        <h3 className="text-sm font-semibold text-gray-800">Got feedback?</h3>
+        <h3 className="text-sm font-semibold text-gray-800">What do you think of the new look?</h3>
         <button
           onClick={dismiss}
           aria-label="Dismiss"
@@ -60,7 +62,7 @@ function FeedbackPopup() {
 
       <div className="p-4 flex flex-col gap-3">
         <p className="text-sm text-gray-600">
-          Got a suggestion or spotted an issue? I'd love to hear it.
+          The site has a new design. Love it, hate it, or spotted something broken? I'd love to hear it.
         </p>
         <Link
           to="/feedback"
