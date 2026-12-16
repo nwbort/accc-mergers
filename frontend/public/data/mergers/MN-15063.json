@@ -1,0 +1,179 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/uber-%E2%80%93-delivery-hero-0",
+  "merger_name": "Uber \u2013 Delivery Hero",
+  "status": "Under assessment",
+  "merger_id": "MN-15063",
+  "effective_notification_datetime": "2026-12-16T12:00:00Z",
+  "original_notification_datetime": "2026-12-16T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-16T12:00:00Z",
+  "consultation_response_due_date": "2026-12-23T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "Uber International Technologies II Corporation",
+      "identifier_type": null,
+      "identifier": "Delaware Division of Corporations No. 10696555",
+      "party_page": {
+        "id": "uber",
+        "name": "Uber",
+        "curated": true
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Delivery Hero SE",
+      "identifier_type": null,
+      "identifier": "HRB 198015 B",
+      "party_page": {
+        "id": "delivery-hero",
+        "name": "Delivery Hero",
+        "curated": true
+      }
+    },
+    {
+      "name": "TABSQUARE PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "54 625 052 271",
+      "party_page": {
+        "id": "delivery-hero",
+        "name": "Delivery Hero",
+        "curated": true
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Uber Technologies, Inc.",
+      "identifier_type": null,
+      "identifier": "Delaware Division of Corporations No. 4849283",
+      "party_page": {
+        "id": "uber",
+        "name": "Uber",
+        "curated": true
+      }
+    },
+    {
+      "name": "Uber International Technologies Corporation",
+      "identifier_type": null,
+      "identifier": "Delaware Division of Corporations No. 10026898",
+      "party_page": {
+        "id": "uber",
+        "name": "Uber",
+        "curated": true
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "4310",
+      "name": "Non-Store Retailing"
+    },
+    {
+      "code": "4511",
+      "name": "Cafes and Restaurants"
+    },
+    {
+      "code": "5102",
+      "name": "Courier Pick-up and Delivery Services"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    }
+  ],
+  "merger_description": "Uber Technologies, Inc., via its indirect wholly-owned subsidiary, Uber International Technologies II (together, **Uber**), proposes to acquire a majority of, and up to 100% of, the share capital of Delivery Hero SE (**Delivery Hero**). The proposed acquisition will take place by way of a voluntary public takeover offer for the acquisition of all shares not directly held by Uber in cash with a minimum acceptance threshold of 50% plus one share. Uber currently owns between 20- 25% of the share capital in Delivery Hero.  \n\n  \n\nUber operates a technology platform for ride-hailing, food and other consumer goods delivery, and freight logistics services, operating in over 70 countries including Australia. Uber\u2019s consumer-facing brands and services include Uber Eats (ordering and delivery of food and other consumer goods), as well as Uber (ride-hailing), and Uber Freight (logistics) (mainly in the US).  \n\n  \n\nUber also offers merchants various digital tools for online food and other consumer goods ordering and delivery services in Australia as features of its Uber Eats app. These tools include Uber Eats Manager, Uber Eats Orders, Uber Marketing Manager, Webshop and Dine Out.  \n\n  \n\nDelivery Hero mainly operates an online delivery and ordering platform for food and other consumer goods across Europe, the Middle East, Africa, Asia, and the Americas under various brand names.  \n\n  \n\nDelivery Hero does not currently operate an Australian delivery and ordering platform or provide any delivery or ordering services in Australia. After having originally entered the Australian market in 2011, Delivery Hero consolidated its local operations under its subsidiary brand Foodora in 2016 and exited the Australian market in August 2018. Currently, Delivery Hero provides digital restaurant management services in Australia via its wholly owned subsidiary, Tabsquare, comprising digital ordering via QR codes and kiosks, point of sale integration, and analytics and reporting services.",
+  "events": [
+    {
+      "date": "2026-12-16T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Uber%20-%20Delivery%20Hero%20-%20Phase%201%20questionnaire.docx",
+      "url_gh": "/mergers/MN-15063/Uber - Delivery Hero - Phase 1 questionnaire.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-16T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-90039",
+      "merger_name": "Uber \u2013 Delivery Hero",
+      "acquirers": [
+        "Uber International Technologies II Corporation"
+      ],
+      "targets": [
+        "TABSQUARE PTY LTD",
+        "Delivery Hero SE"
+      ],
+      "accc_determination": "Not approved"
+    },
+    {
+      "merger_id": "MN-20018",
+      "merger_name": "Uber - Blacklane",
+      "acquirers": [
+        "Uber Technologies, Inc"
+      ],
+      "targets": [
+        "Blacklane GmbH"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-01129",
+      "merger_name": "Accel-KKR - Eleco",
+      "acquirers": [
+        "Avocet Bidco Limited"
+      ],
+      "targets": [
+        "Eleco PLC"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      15,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 228,
+    "as_of": "2026-12-16",
+    "estimated_at": "2026-12-16",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 22,
+    "min_days": null,
+    "max_days": 36,
+    "id_issued_estimated": "2026-11-24",
+    "id_issued_before": null,
+    "id_issued_after": "2026-11-10",
+    "min_days_witness": null,
+    "max_days_witness": "WA-15060",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-24",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

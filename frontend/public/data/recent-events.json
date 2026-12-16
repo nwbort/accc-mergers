@@ -1,6 +1,25 @@
 {
   "events": [
     {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "MN-15063",
+      "merger_name": "Uber \u2013 Delivery Hero",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "MN-15063",
+      "merger_name": "Uber \u2013 Delivery Hero",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-15063/Uber - Delivery Hero - Phase 1 questionnaire.pdf"
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-12-16T12:00:00Z",
@@ -778,6 +797,6 @@
       "url_gh": "/mergers/WA-70052/Herron Todd White - APV Valuers and Asset Management (WA-70052) - Notification waiver determination - 2 December 2026.pdf"
     }
   ],
-  "count": 79,
+  "count": 81,
   "days_back": 14
 }
