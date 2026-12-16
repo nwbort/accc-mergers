@@ -47,7 +47,7 @@ export const industriesListFetch = fixed('industries-list', API_ENDPOINTS.indust
 export const partiesListFetch = fixed('parties-list', API_ENDPOINTS.parties);
 export const commentaryFetch = fixed('commentary-items', API_ENDPOINTS.commentary);
 export const faqFetch = fixed('faq-items', API_ENDPOINTS.faq);
-/** analysis.json, read by both /analysis and /current-status under one key. */
+/** analysis.json, read by both /stats and /current-status under one key. */
 export const analysisFetch = fixed('analysis-data', API_ENDPOINTS.analysis);
 export const phase2Fetch = fixed('phase2', API_ENDPOINTS.phase2);
 export const quarterlyFetch = fixed('quarterly-data', API_ENDPOINTS.quarterly);

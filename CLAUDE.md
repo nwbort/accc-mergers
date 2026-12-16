@@ -96,7 +96,7 @@ Phase 2 variants of the two clearance cards, `PHASE_2_CARDS`),
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
 `og_card` for the Pages Function, prerenderer and SPA to read. The same module
 draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,
-/analysis, and /nick-twort with its portrait from
+/stats, and /nick-twort with its portrait from
 `scripts/generate/og_assets/`, named in `STATIC_PAGE_META`). /merged is the
 one page card that is not a status card: it is a look rather than a page, so
 `scripts/generate/merged_og.py` draws it in the deck's own Material shapes —
@@ -202,7 +202,7 @@ frontend/src/
 │   ├── PartyDetail.jsx   # /parties/:id and /parties/:id/:slug
 │   ├── Commentary.jsx    # /commentary
 │   ├── Digest.jsx        # /digest
-│   ├── Analysis.jsx      # /analysis
+│   ├── Statistics.jsx    # /stats ("Stats" in the navbar; /analysis 301s here)
 │   ├── CurrentStatus.jsx # /current-status (recent decision times vs the all-time
 │                         #   baseline). Deliberately bare: the two medians, each
 │                         #   coloured by whether it is running slower or faster than
@@ -325,7 +325,7 @@ frontend/src/
 │                         #   DurationEcdfChart.jsx; all follow the
 │                         #   canvas + sr-only data table pattern in docs/accessibility.md.
 │                         #   DurationEcdfChart draws one "share concluded by
-│                         #   day N" curve and is shared by Analysis (all-time,
+│                         #   day N" curve and is shared by Statistics (all-time,
 │                         #   with its business/calendar-day toggle) and
 │                         #   CurrentStatus (the selected 30/90-day window) —
 │                         #   one component is what keeps the two readings
@@ -335,7 +335,7 @@ frontend/src/
 │                         #   re-renders on the window toggle it doesn't depend
 │                         #   on, and its only prop is the generated monthly
 │                         #   block. It registers its own Chart.js scales rather
-│                         #   than relying on the host page (as Analysis and
+│                         #   than relying on the host page (as Statistics and
 │                         #   Dashboard do for theirs), so it renders on any page.
 │                         #   __tests__/ holds the vitest suites, incl. accessibility.test.jsx.
 ├── constants/            # Shared literal tables: navPages.js (single source of truth for

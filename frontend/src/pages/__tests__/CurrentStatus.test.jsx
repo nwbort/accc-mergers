@@ -318,7 +318,7 @@ describe('Current status', () => {
     expect(within(headline('Waiver')).getByText('17')).toBeInTheDocument();
   });
 
-  it('curves the window\'s own decisions, mirroring the all-time chart on /analysis', async () => {
+  it('curves the window\'s own decisions, mirroring the all-time chart on /stats', async () => {
     await renderPage();
 
     const table = screen.getByRole('table', {

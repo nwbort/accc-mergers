@@ -231,7 +231,7 @@ describe('Quarterly report', () => {
     renderPage();
     await ready();
     const href = (name) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(href('Volume by quarter')).toBe('/analysis');
+    expect(href('Volume by quarter')).toBe('/stats');
     expect(href('Pre-notification')).toBe('/current-status');
     expect(href('Where the deals were')).toBe('/industries');
     expect(href('Beyond phase 1')).toBe('/phase-2');

@@ -462,7 +462,7 @@ def _timing(payload: dict, q: dict, prev: dict | None) -> list:
         before = {"label": prev["label"], "timing": prev[key]["timing"]} if prev else None
         t = q[key]["timing"]
         cells.append([
-            _h2(title, "/analysis"),
+            _h2(title, "/stats"),
             _p(f"Share of decisions by business days taken – median {_days(t['median'])}, "
                f"90% within {_days(t['p90'])}", "caption"),
             Spacer(1, 4),
@@ -723,7 +723,7 @@ def build_pdf(payload: dict, quarter_key: str, path: Path) -> None:
         _section(_tiles(q, prev), Spacer(1, 8), _brief(q)),
         Spacer(1, 14),
         _section(
-            _h2("Volume by quarter", "/analysis"),
+            _h2("Volume by quarter", "/stats"),
             _p("Waivers reach the ACCC's register only once decided, so they are counted when decided", "caption"),
             Spacer(1, 6),
             _volume_chart(quarters, q),

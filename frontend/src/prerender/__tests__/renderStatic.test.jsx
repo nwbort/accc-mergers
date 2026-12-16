@@ -132,6 +132,6 @@ describe('renderStaticRoute', () => {
   });
 
   it('returns null for a route it does not render', () => {
-    expect(renderStaticRoute('/analysis')).toBeNull();
+    expect(renderStaticRoute('/stats')).toBeNull();
   });
 });
