@@ -108,14 +108,15 @@ function compareWithinDay(a, b) {
 }
 
 // Urgency drives the day marker: due today reads in the scheme's error red,
-// the next few days in the amber event colour's ink, anything further out sits
-// in the calm primary green.
+// the next few days in amber (the bright fixed-dim tone for the dot, the
+// amber event colour's ink for the label, which has to read as text),
+// anything further out sits in the calm primary green.
 function getUrgency(daysRemaining) {
   if (daysRemaining === null || daysRemaining <= 0) {
     return { dot: 'bg-error', text: 'text-error' };
   }
   if (daysRemaining <= 3) {
-    return { dot: 'bg-on-amber-container', text: 'text-on-amber-container' };
+    return { dot: 'bg-amber-fixed-dim', text: 'text-on-amber-container' };
   }
   return { dot: 'bg-primary', text: 'text-gray-900' };
 }

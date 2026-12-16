@@ -209,7 +209,12 @@ export function buildTheme() {
   for (const hue of CATEGORIES) {
     // Amber is the referral's yellow, which the 700 step has already left.
     const source = hue === 'amber' ? OUTCOMES.referral : tailwindColors[hue][700];
-    addRoles(colors, hue, customPalette(hue, source, seed, cap), CONTAINER_TONES);
+    const palette = customPalette(hue, source, seed, cap);
+    addRoles(colors, hue, palette, CONTAINER_TONES);
+    // Amber also gets the fixed-dim tone, the bright amber a marker needs (the
+    // upcoming-events timeline's "in the next few days" dot): its ink is
+    // brown at marker size.
+    if (hue === 'amber') addRoles(colors, hue, palette, [FIXED_TONES[0]]);
   }
 
   const families = {};

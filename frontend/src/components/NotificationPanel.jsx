@@ -21,7 +21,7 @@ const UPCOMING_EVENT_TYPES = new Set([
 ]);
 
 // Each event row is a link to its place on the merger's page. A new row keeps
-// its emerald box (the emerald event colour's container, half-tinted, with
+// its emerald box (a faint tint of the emerald event colour's container, with
 // M3's state layer on hover); every row gets a subtle outline on hover so it reads as
 // clickable. The plain row's negative margins cancel its padding, so the
 // hover box grows around the text without shifting it.
@@ -29,8 +29,8 @@ function eventRowClass(isNew) {
   return `flex items-start gap-2 group/event rounded-lg transition-colors ${
     isNew
       ? [
-        'bg-[#cbfae7]', // emerald-container #96f5ce at 50% over white
-        'hover:bg-[#bbecd9]', // on-emerald-container #00513b at 8% over #cbfae7
+        'bg-[#eafdf5]', // emerald-container #96f5ce at 20% over white
+        'hover:bg-[#d7efe6]', // on-emerald-container #00513b at 8% over #eafdf5
         'px-2 py-1.5 -mx-1',
       ].join(' ')
       : 'px-2 py-1 -mx-2 -my-1 hover:bg-gray-900/[0.04]'
