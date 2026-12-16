@@ -92,7 +92,7 @@ describe('custom colour contrast (WCAG 2.2 AA)', () => {
     const channel = (i) => Math.round(parseInt(ink.slice(i, i + 2), 16) * 0.08 + parseInt(fill.slice(i, i + 2), 16) * 0.92);
     return `#${[1, 3, 5].map((i) => channel(i).toString(16).padStart(2, '0')).join('')}`;
   };
-  const outcomes = ['approved', 'refused', 'ceased', 'suspended', 'referral'];
+  const outcomes = ['approved', 'refused', 'ceased', 'suspended', 'referral', 'appeal', 'refiled'];
   const categories = ['blue', 'sky', 'teal', 'emerald', 'amber', 'orange', 'rose', 'purple'];
 
   it.each(outcomes)('%s: the on-colour and container ink clear 4.5:1, hovered or not', (name) => {
@@ -101,10 +101,14 @@ describe('custom colour contrast (WCAG 2.2 AA)', () => {
     expect(contrast(c[`on-${name}-container`], c[`${name}-container`])).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('the referral yellow carries its dark ink, hovered or not', () => {
-    const [fill, ink] = [c['referral-fixed-dim'], c['on-referral-fixed']];
+  it.each(['referral', 'waiver'])('the %s yellow carries its dark ink, hovered or not', (name) => {
+    const [fill, ink] = [c[`${name}-fixed-dim`], c[`on-${name}-fixed`]];
     expect(contrast(ink, fill)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(ink, hover(fill, ink))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('the waiver container carries its ink', () => {
+    expect(contrast(c['on-waiver-container'], c['waiver-container'])).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each(categories)('%s: the event tile ink clears 4.5:1 on its tile, on white and on the hover layer', (name) => {
@@ -123,5 +127,21 @@ describe('custom colour contrast (WCAG 2.2 AA)', () => {
 
   it('the error role clears 4.5:1 as text on white', () => {
     expect(contrast(c.error, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('colour families (WCAG 2.2 AA)', () => {
+  const f = theme.families;
+
+  it.each(Object.keys(f))('%s: text on `dark` clears 4.5:1 on white and on `pale`', (name) => {
+    expect(contrast(f[name].dark, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(f[name].dark, f[name].pale)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(['cleared', 'declined', 'ceased'])('%s is its outcome palette', (name) => {
+    const outcome = { cleared: 'approved', declined: 'refused', ceased: 'ceased' }[name];
+    expect(f[name].DEFAULT).toBe(theme.colors[outcome]);
+    expect(f[name].pale).toBe(theme.colors[`${outcome}-container`]);
+    expect(f[name].dark).toBe(theme.colors[`on-${outcome}-container`]);
   });
 });

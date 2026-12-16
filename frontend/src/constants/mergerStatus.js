@@ -174,9 +174,9 @@ export const EMPHATIC_OUTCOMES = [
   MERGER_STATUS.ASSESSMENT_CEASED,
 ];
 
-// Digest.jsx color keys — correspond to the Tailwind color names declared in
-// tailwind.config.js (see the `new-merger`, `cleared`, `declined`, `phase-1`,
-// `phase-2` extensions under theme.extend.colors).
+// Digest.jsx color keys — the colour families of the M3 scheme
+// (src/theme/m3.js, `families` in m3-theme.json), which tailwind.config.js
+// spreads into theme.extend.colors.
 export const DIGEST_COLOR_KEYS = {
   NEW_MERGER: 'new-merger',
   CLEARED: 'cleared',
@@ -195,9 +195,8 @@ export const DIGEST_COLOR_KEYS = {
 // scanner can detect them at build time (dynamic interpolation gets purged).
 //
 // `text` is the link colour inside the tables, so it uses each family's `dark`
-// shade — the DEFAULT fills are chosen to work as bars and dots and several of
-// them (cleared, phase-1, declined, phase-2-referral) sit under 4.5:1 as small
-// text on white. `hoverText` adds an underline rather than another colour step:
+// shade (tone 30, its container ink), which clears 4.5:1 on white and on the
+// section's tint. `hoverText` adds an underline rather than another colour step:
 // it keeps a hover cue now that resting and hover share a shade, and means the
 // links aren't distinguished from the surrounding cell text by colour alone
 // (WCAG 1.4.1).
@@ -205,7 +204,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.NEW_MERGER]: {
     borderLeft: 'border-l-new-merger',
     borderLight: 'border-new-merger-light/20',
-    tint: 'bg-[#e5dfe4]',  // #5B3758 at 16% over white
+    tint: 'bg-[#e9e3e9]',  // new-merger #785274 at 16% over white
     text: 'text-new-merger-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-new-merger-light/30',
@@ -215,7 +214,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CLEARED]: {
     borderLeft: 'border-l-cleared',
     borderLight: 'border-cleared-light/20',
-    tint: 'bg-[#d9f4eb]',  // #10b981 at 16% over white
+    tint: 'bg-[#d6e7e3]',  // cleared #006c50 at 16% over white
     text: 'text-cleared-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-cleared-light/30',
@@ -225,7 +224,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.DECLINED]: {
     borderLeft: 'border-l-declined',
     borderLight: 'border-declined-light/20',
-    tint: 'bg-[#fdedee]',  // #f49097 at 16% over white
+    tint: 'bg-[#f1dfde]',  // declined #a73830 at 16% over white
     text: 'text-declined-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-declined-light/30',
@@ -235,7 +234,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CEASED]: {
     borderLeft: 'border-l-ceased',
     borderLight: 'border-ceased-light/20',
-    tint: 'bg-[#eedefc]',  // #9333ea at 16% over white
+    tint: 'bg-[#eae1f3]',  // ceased #7a42b2 at 16% over white
     text: 'text-ceased-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-ceased-light/30',
@@ -245,7 +244,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL]: {
     borderLeft: 'border-l-tribunal-appeal',
     borderLight: 'border-tribunal-appeal-light/20',
-    tint: 'bg-[#dce6fc]',  // #2563eb at 16% over white
+    tint: 'bg-[#d6e6f1]',  // tribunal-appeal #0060aa at 16% over white
     text: 'text-tribunal-appeal-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-tribunal-appeal-light/30',
@@ -255,19 +254,17 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2_REFERRAL]: {
     borderLeft: 'border-l-phase-2-referral',
     borderLight: 'border-phase-2-referral-light/20',
-    tint: 'bg-[#f9e9d7]',  // #d97706 at 16% over white
+    tint: 'bg-[#ede3d6]',  // phase-2-referral #904d00 at 16% over white
     text: 'text-phase-2-referral-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-phase-2-referral-light/30',
     groupHoverText: 'group-hover:text-phase-2-referral-dark',
-    // A step darker than the family's own dark: that clears 4.5:1 on white
-    // but only 4.2:1 on the section's amber tint, where this label sits.
-    labelText: 'text-amber-800',
+    labelText: 'text-phase-2-referral-dark',
   },
   [DIGEST_COLOR_KEYS.PHASE_1]: {
     borderLeft: 'border-l-phase-1',
     borderLight: 'border-phase-1-light/20',
-    tint: 'bg-[#f4eee5]',  // #B8935C at 16% over white
+    tint: 'bg-[#e9e4dd]',  // phase-1 #785928 at 16% over white
     text: 'text-phase-1-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-phase-1-light/30',
@@ -277,7 +274,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2]: {
     borderLeft: 'border-l-phase-2',
     borderLight: 'border-phase-2-light/20',
-    tint: 'bg-[#e3e2ef]',  // #52489c at 16% over white
+    tint: 'bg-[#e5e3f1]',  // phase-2 #5d53a7 at 16% over white
     text: 'text-phase-2-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-phase-2-light/30',

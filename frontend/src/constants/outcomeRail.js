@@ -11,9 +11,10 @@
  *
  * Every card still states its outcome in words in the badge alongside, so the
  * rail is decoration and never the only carrier of the result (WCAG 1.4.1).
- * That is also why these are the mid shades rather than the deep ones
- * outcomeHeader.js needs: nothing sits on top of a rail, so it only has to be
- * told apart from its neighbours and from the white card.
+ * They are the outcomes' M3 colour roles (src/theme/m3.js), the same fills the
+ * outcome dots and the Phase 2 split use, and the referral's fixed-dim
+ * yellow: nothing sits on top of a rail, so it only has to be told apart from
+ * its neighbours and from the white card.
  *
  * Live matters get a rail too. If only decided ones did, its mere presence
  * would become the signal and the colour would stop being the thing you read.
@@ -27,16 +28,16 @@ import { resolveEffectiveDetermination } from './appeal';
 
 export const OUTCOME_RAIL_COLORS = {
   // Determinations
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-500',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-500',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-600',
-  [MERGER_STATUS.DECLINED]: 'bg-red-600',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-500',
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-500',
+  [MERGER_STATUS.APPROVED]: 'bg-approved',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused',
+  [MERGER_STATUS.DECLINED]: 'bg-refused',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-fixed-dim',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased',
 
   // Statuses, for a matter with no determination yet
   [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-500',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-suspended',
 };
 
 // A completed assessment whose determination is missing, and anything else the

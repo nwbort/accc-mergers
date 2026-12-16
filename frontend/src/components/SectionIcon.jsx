@@ -1,14 +1,14 @@
 import MaterialShape from './MaterialShape';
 
 // Container colour for the shape and the ink of the glyph on it, from the M3
-// scheme (or, for the amber callouts, the waiver/referral amber they sit on).
+// scheme (or, for the amber callouts, the referral yellow they are tinted from).
 // Every pair keeps the glyph over 3:1 (WCAG 1.4.11).
 const TONES = {
   primary: { shape: 'text-primary-container', icon: 'text-on-primary-container' },
   secondary: { shape: 'text-secondary-container', icon: 'text-on-secondary-container' },
   tertiary: { shape: 'text-tertiary-container', icon: 'text-on-tertiary-container' },
   deep: { shape: 'text-primary', icon: 'text-white' },
-  amber: { shape: 'text-amber-400', icon: 'text-amber-950' },
+  amber: { shape: 'text-referral-fixed-dim', icon: 'text-on-referral-fixed' },
 };
 
 /**

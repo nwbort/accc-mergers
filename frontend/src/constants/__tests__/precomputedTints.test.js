@@ -15,8 +15,10 @@ import m3 from '../../theme/m3-theme.json';
 //
 // A recipe may name the M3 role each colour came from ("approved #006c50 at
 // 18% over white"; a hover state layer is "on-approved #ffffff at 8% over
-// approved #006c50"), and a named role is held to the generated scheme, so
-// regenerating the theme can't leave a tint mixed from the old colour.
+// approved #006c50"), or a colour family or one of its shades ("phase-2
+// #5d53a7", "phase-2-pale #e4dfff"), and a named role is held to the generated
+// scheme, so regenerating the theme can't leave a tint mixed from the old
+// colour.
 
 const SRC = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -81,9 +83,17 @@ describe('precomputed tints', () => {
     expect(written).toBe(mix(base, percent, over));
   });
 
+  // A scheme role, or a family (its DEFAULT) or one of a family's shades.
+  const themeColour = (role) => {
+    if (m3.colors[role]) return m3.colors[role];
+    if (m3.families[role]) return m3.families[role].DEFAULT;
+    const shade = /^(.+)-(light|dark|pale)$/.exec(role);
+    return shade ? m3.families[shade[1]]?.[shade[2]] : undefined;
+  };
+
   it.each(tints.filter((t) => t.roles.length))('$at mixes the roles it names as the theme has them', ({ roles }) => {
     for (const [role, hex] of roles) {
-      expect(m3.colors[role], role).toBe(hex.toLowerCase());
+      expect(themeColour(role), role).toBe(hex.toLowerCase());
     }
   });
 });

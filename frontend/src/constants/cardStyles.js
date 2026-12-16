@@ -26,13 +26,13 @@ export const NEW_ITEM_BORDER = 'ring-2 ring-tertiary-container';
 // plain "Approved" and the cards spell the difference out in words. The
 // split gives it its own segment (at Phase 2 that distinction is the point),
 // so it needs a green that is unmistakably not the outright-approval green
-// beside it while still reading as a clearance: the accent green the site
-// already marks approvals with elsewhere, two steps lighter than the card
-// fill. A neighbouring shade (emerald-600) is not a distinction anyone reads,
-// and a pale tint reads as a colour of its own rather than as a green.
+// beside it while still reading as a clearance: the approval palette's own
+// light tone (`cleared-light`, tone 80, where the approval fill is tone 40).
+// A neighbouring tone is not a distinction anyone reads, and the pale
+// container reads as a colour of its own rather than as a green.
 export const OUTCOME_FILLS = {
   [MERGER_STATUS.APPROVED]: 'bg-approved',
-  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-emerald-500',
+  [MERGER_STATUS.APPROVED_WITH_CONDITIONS]: 'bg-cleared-light',
   [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved',
   [MERGER_STATUS.NOT_APPROVED]: 'bg-refused',
   [MERGER_STATUS.DECLINED]: 'bg-refused',

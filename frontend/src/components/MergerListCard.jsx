@@ -53,7 +53,7 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
   if (progress) {
     meta.push(
       progress.overdue ? (
-        <span key="day" className="font-semibold text-amber-800">Overdue</span>
+        <span key="day" className="font-semibold text-on-amber-container">Overdue</span>
       ) : (
         <span key="day">Business day {progress.elapsed} of {progress.total}</span>
       ),

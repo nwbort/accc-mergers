@@ -534,7 +534,7 @@ function MergerDetail() {
           <div
             id={ASSESSMENT_TIMELINE_ANCHOR}
             className={`scroll-mt-24 rounded-lg transition-shadow duration-500 ${
-              highlightedAnchor === ASSESSMENT_TIMELINE_ANCHOR ? 'ring-2 ring-accent ring-offset-4' : ''
+              highlightedAnchor === ASSESSMENT_TIMELINE_ANCHOR ? 'ring-2 ring-primary ring-offset-4' : ''
             }`}
           >
             <MergerTimeline merger={merger} />
@@ -585,7 +585,7 @@ function MergerDetail() {
                 {[merger.related_merger.merger_name, merger.related_merger.merger_id].filter(Boolean).join(' · ')}
               </p>
             </div>
-            <ChevronRightIcon className="h-3.5 w-3.5 text-amber-900 flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            <ChevronRightIcon className="h-3.5 w-3.5 text-on-referral-container flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         )}
 
@@ -626,7 +626,7 @@ function MergerDetail() {
                     : ''}
                 </p>
               </div>
-              <ExternalLinkIcon className="h-3.5 w-3.5 text-amber-900 flex-shrink-0" />
+              <ExternalLinkIcon className="h-3.5 w-3.5 text-on-referral-container flex-shrink-0" />
             </a>
           );
         })}
@@ -779,7 +779,7 @@ function MergerDetail() {
                           <span className={`h-2.5 w-2.5 rounded-full ${dot.dot}`} />
                         </span>
                         <div className={`min-w-0 flex-1 rounded-lg transition-colors duration-500 ${
-                          anchor && highlightedAnchor === anchor ? 'bg-accent/10 ring-2 ring-accent/40 ring-offset-2' : ''
+                          anchor && highlightedAnchor === anchor ? 'bg-primary/[0.08] ring-2 ring-primary/40 ring-offset-2' : ''
                         }`}>
                           <p className="sm:hidden text-xs font-medium text-gray-600 tabular-nums leading-6">
                             {formatDateMedium(event.date)}

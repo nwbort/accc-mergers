@@ -42,87 +42,23 @@ export default {
         // (`approved`, `approved-container`, …) and the event kinds'
         // containers (`blue-container`, …), harmonised to the brand green.
         ...m3.colors,
+        // The colour families older code reads as DEFAULT/light/dark/pale
+        // (`phase-2-dark`, `tribunal-appeal-pale`, …), each now one tonal
+        // palette of the scheme read at fixed tones: see src/theme/m3.js.
+        // `ceased` replaces the role of the same name with an object whose
+        // DEFAULT is that role.
+        ...m3.families,
         // /merged (the Australia Merged deck) was built before this theme
         // landed, on the same roles namespaced `m3-*`. Kept as an alias of the
         // generated scheme so the deck needs no rewrite; new code uses the
         // unprefixed roles.
         m3: m3.colors,
-        'primary-light': '#4a6d5e',
         'primary-dark': '#223a30',
-        accent: '#10b981',
-        'accent-light': '#34d399',
-        'accent-dark': '#059669',
         // Tailwind's grey, replaced by tones of the scheme's neutral palette
         // so every `text-gray-*` and `bg-gray-*` in the codebase sits in the
         // same tonal family as the surfaces. Contrast pinned by
         // src/theme/__tests__/m3Theme.test.js.
         gray: m3.gray,
-        // Custom theme colors for digest sections
-        'new-merger': {
-          DEFAULT: '#5B3758',
-          light: '#8B6787',
-          dark: '#3D2539',
-          pale: '#F3EBF2',
-        },
-        // `dark` is the shade used for text on white/pale surfaces, so it
-        // has to clear 4.5:1 there (WCAG 1.4.3) — the DEFAULT green is a fill
-        // colour and only reaches 2.5:1 as small text.
-        'cleared': {
-          DEFAULT: '#10b981',
-          light: '#34d399',
-          dark: '#047857',
-          pale: '#D1FAE5',
-        },
-        'declined': {
-          DEFAULT: '#f49097',
-          light: '#F9B5BA',
-          dark: '#C42A38',
-          pale: '#FEE7E9',
-        },
-        // The family and the outcome share a name, so the family's DEFAULT
-        // is the outcome's M3 colour role (src/theme/m3.js) and `bg-ceased`
-        // means the same thing wherever it is written.
-        'ceased': {
-          DEFAULT: m3.colors.ceased,
-          light: '#c084fc',
-          dark: '#7e22ce',
-          pale: '#faf5ff',
-        },
-        'tribunal-appeal': {
-          DEFAULT: '#2563eb',
-          light: '#60a5fa',
-          dark: '#1d4ed8',
-          pale: '#DBEAFE',
-        },
-        'phase-1': {
-          DEFAULT: '#B8935C',
-          light: '#D4B384',
-          // Deep enough to clear 4.5:1 as small text on both white and the
-          // pale fill it's paired with in the phase pills.
-          dark: '#6F562F',
-          pale: '#FCECC9',
-        },
-        'phase-2': {
-          DEFAULT: '#52489c',
-          light: '#7B72B8',
-          dark: '#3A3372',
-          pale: '#E8E5F3',
-        },
-        'phase-2-referral': {
-          DEFAULT: '#d97706',
-          light: '#f59e0b',
-          dark: '#b45309',
-          pale: '#fef3c7',
-        },
-        // Waiver merger type. Currently the same amber family as
-        // phase-2-referral (see issue #668) — kept as a distinct token so the
-        // two unrelated concepts can diverge without a find-and-replace.
-        'waiver': {
-          DEFAULT: '#fbbf24',
-          light: '#fcd34d',
-          dark: '#b45309',
-          pale: '#fffbeb',
-        },
       },
       // M3 elevation levels, tinted toward the neutral palette. Cards rest at
       // level 0 (tone does the work) and rise to level 2 on hover; menus and

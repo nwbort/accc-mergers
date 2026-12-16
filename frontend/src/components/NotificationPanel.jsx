@@ -21,13 +21,18 @@ const UPCOMING_EVENT_TYPES = new Set([
 ]);
 
 // Each event row is a link to its place on the merger's page. A new row keeps
-// its emerald box; every row gets a subtle outline on hover so it reads as
+// its emerald box (the emerald event colour's container, half-tinted, with
+// M3's state layer on hover); every row gets a subtle outline on hover so it reads as
 // clickable. The plain row's negative margins cancel its padding, so the
 // hover box grows around the text without shifting it.
 function eventRowClass(isNew) {
   return `flex items-start gap-2 group/event rounded-lg transition-colors ${
     isNew
-      ? 'bg-emerald-50 px-2 py-1.5 -mx-1 hover:bg-emerald-100'
+      ? [
+        'bg-[#cbfae7]', // emerald-container #96f5ce at 50% over white
+        'hover:bg-[#bbecd9]', // on-emerald-container #00513b at 8% over #cbfae7
+        'px-2 py-1.5 -mx-1',
+      ].join(' ')
       : 'px-2 py-1 -mx-2 -my-1 hover:bg-gray-900/[0.04]'
   }`;
 }
@@ -114,13 +119,13 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
                 className={eventRowClass(isNew)}
               >
                 <span className={`mt-0.5 flex-shrink-0 w-2 h-2 rounded-full ${
-                  isNew ? 'bg-emerald-500' : isUpcoming ? 'bg-amber-400' : 'bg-gray-300'
+                  isNew ? 'bg-on-emerald-container' : isUpcoming ? 'bg-on-amber-container' : 'bg-gray-300'
                 }`} />
                 <div className="flex-1 min-w-0">
                   <p className={`truncate group-hover/event:text-primary transition-colors ${isNew ? 'text-gray-900 font-medium' : 'text-gray-700'}`}>
                     {event.display_title || event.event_type_display || event.title}
                     {isNew && (
-                      <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-emerald-700">
+                      <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-on-emerald-container">
                         New
                       </span>
                     )}
@@ -128,10 +133,10 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
                   <p className="text-gray-500">
                     {eventDateLabel(event)}
                     {isOngoing && (
-                      <span className="ml-1 text-amber-700 font-medium">(ongoing)</span>
+                      <span className="ml-1 text-on-amber-container font-medium">(ongoing)</span>
                     )}
                     {isUpcoming && !isOngoing && daysRemaining > 0 && (
-                      <span className="ml-1 text-amber-700 font-medium">
+                      <span className="ml-1 text-on-amber-container font-medium">
                         ({daysRemaining} day{daysRemaining !== 1 ? 's' : ''})
                       </span>
                     )}
@@ -153,11 +158,11 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
               onClick={onClose}
               className={eventRowClass(true)}
             >
-              <span className="mt-0.5 flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="mt-0.5 flex-shrink-0 w-2 h-2 rounded-full bg-on-emerald-container" />
               <div className="flex-1 min-w-0">
                 <p className="text-gray-900 font-medium truncate group-hover/event:text-primary transition-colors">
                   {event.display_title || event.event_type_display || event.title}
-                  <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-emerald-700">
+                  <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-on-emerald-container">
                     New
                   </span>
                 </p>
@@ -232,7 +237,7 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
       >
         <span className={`mt-0.5 flex-shrink-0 w-2 h-2 rounded-full ${
           isNew
-            ? 'bg-emerald-500'
+            ? 'bg-on-emerald-container'
             : event.type === 'industry_new_merger' ? 'bg-primary/40' : 'bg-gray-300'
         }`} />
         <div className="flex-1 min-w-0">
@@ -242,7 +247,7 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
           <p className="text-gray-500">
             {event.display_title} · {formatDate(event.date)}
             {isNew && (
-              <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-emerald-700">
+              <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-on-emerald-container">
                 New
               </span>
             )}
@@ -488,8 +493,8 @@ function NotificationPanel({ isOpen, onClose }) {
           </div>
         ) : noRecentActivity ? (
           <PanelEmptyState
-            iconBg="bg-emerald-50"
-            iconColor="text-emerald-400"
+            iconBg="bg-emerald-container"
+            iconColor="text-on-emerald-container"
             Icon={CheckCircleIcon}
             title="No recent events"
             subtitle="Events for your tracked mergers and industries will appear here"

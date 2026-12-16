@@ -50,6 +50,18 @@
     "on-referral-container": "#5c4300",
     "referral-fixed-dim": "#f9bd22",
     "on-referral-fixed": "#261a00",
+    "appeal": "#544ec2",
+    "on-appeal": "#ffffff",
+    "appeal-container": "#e3dfff",
+    "on-appeal-container": "#3b34a9",
+    "refiled": "#006781",
+    "on-refiled": "#ffffff",
+    "refiled-container": "#b9eaff",
+    "on-refiled-container": "#004d62",
+    "waiver-container": "#ffdf9f",
+    "on-waiver-container": "#5c4300",
+    "waiver-fixed-dim": "#f9bd22",
+    "on-waiver-fixed": "#261a00",
     "blue-container": "#d5e3ff",
     "on-blue-container": "#004787",
     "sky-container": "#c1e8ff",
@@ -79,5 +91,61 @@
     "800": "#262b28",
     "900": "#181d1a",
     "950": "#0d1210"
+  },
+  "families": {
+    "new-merger": {
+      "DEFAULT": "#785274",
+      "light": "#e8b8e0",
+      "dark": "#5f3a5c",
+      "pale": "#ffd6f7"
+    },
+    "cleared": {
+      "DEFAULT": "#006c50",
+      "light": "#7ad8b3",
+      "dark": "#00513b",
+      "pale": "#96f5ce"
+    },
+    "declined": {
+      "DEFAULT": "#a73830",
+      "light": "#ffb4ab",
+      "dark": "#87201b",
+      "pale": "#ffdad6"
+    },
+    "ceased": {
+      "DEFAULT": "#7a42b2",
+      "light": "#ddb8ff",
+      "dark": "#612798",
+      "pale": "#f0dbff"
+    },
+    "tribunal-appeal": {
+      "DEFAULT": "#0060aa",
+      "light": "#a3c9ff",
+      "dark": "#004882",
+      "pale": "#d3e3ff"
+    },
+    "phase-1": {
+      "DEFAULT": "#785928",
+      "light": "#e9c085",
+      "dark": "#5d4212",
+      "pale": "#ffddb0"
+    },
+    "phase-2": {
+      "DEFAULT": "#5d53a7",
+      "light": "#c7bfff",
+      "dark": "#453a8e",
+      "pale": "#e4dfff"
+    },
+    "phase-2-referral": {
+      "DEFAULT": "#904d00",
+      "light": "#ffb77d",
+      "dark": "#6e3900",
+      "pale": "#ffdcc3"
+    },
+    "waiver": {
+      "DEFAULT": "#f9bd22",
+      "light": "#d9a200",
+      "dark": "#5c4300",
+      "pale": "#ffdf9f"
+    }
   }
 }

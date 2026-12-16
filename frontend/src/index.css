@@ -227,8 +227,7 @@ code {
   }
 
   /* Ensure text is black for readability */
-  .text-primary,
-  .text-accent {
+  .text-primary {
     color: #000 !important;
   }
 
