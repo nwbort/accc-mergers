@@ -7,14 +7,16 @@ import { mergerPath } from '../utils/slug';
 import { MERGER_CARD_MOTION } from '../utils/classNames';
 
 /**
- * A merger on the dashboard's recent determinations and recently notified
- * grids, drawn as the merger list draws it (MergerCardFace on the outcome's
- * tint) so a matter looks the same here as on /mergers. It carries less: the
- * id and one date, no stage and no business-day count. A matter the visitor
- * hasn't seen since their last visit wears the New badge on its status line
- * and the tertiary ring around the card.
+ * A merger in one of the CardCollapseGrid grids (the dashboard's recent
+ * determinations and recently notified, the Phase 2 tracker's completed
+ * matters), drawn as the merger list draws it (MergerCardFace on the
+ * outcome's tint) so a matter looks the same here as on /mergers. The caller
+ * picks the meta line, which carries less than the list's: the id and one
+ * date or duration, no stage and no business-day count. A matter the visitor
+ * hasn't seen since their last visit (`isNew`) wears the New badge on its
+ * status line and the tertiary ring around the card.
  */
-function DashboardMergerCard({ mergerId, mergerName, statusInput, flags, meta, isNew = false }) {
+function MergerGridCard({ mergerId, mergerName, statusInput, flags, meta, isNew = false }) {
   return (
     <Link
       to={mergerPath(mergerId, mergerName)}
@@ -35,4 +37,4 @@ function DashboardMergerCard({ mergerId, mergerName, statusInput, flags, meta, i
   );
 }
 
-export default DashboardMergerCard;
+export default MergerGridCard;

@@ -32,7 +32,7 @@ export const MERGER_CARD_MOTION =
 export const CARD_TITLE = "text-base font-semibold text-gray-900 tracking-tight";
 
 /** Muted label heading: M3's label-medium. */
-export const SECTION_HEADING = "text-xs font-semibold text-gray-500 tracking-wide";
+export const SECTION_HEADING = "text-xs font-semibold text-gray-600 tracking-wide";
 
 /**
  * Buttons, as M3 Expressive's common buttons: full pills that square off a
@@ -56,10 +56,14 @@ export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow
 /**
  * A figure inside a card (a median, a count): a tonal tile on the white card,
  * told apart from its neighbours by tone and a gap rather than by the hairline
- * dividers the pages used before the Material 3 redesign. Bring your own
- * padding.
+ * dividers the pages used before the Material 3 redesign. The tone is the
+ * under-assessment card's tint, not surface-container-low: that is the page
+ * behind the card, so a tile in it read as a hole cut through the card. On it
+ * secondary text is gray-600 (gray-500 falls to 4.2:1), and a better/worse
+ * figure takes the approved/refused roles, not the cleared/declined `dark`
+ * shades, which fall short of 4.5:1 here. Bring your own padding.
  */
-export const STAT_TILE = "rounded-xl bg-surface-container-low";
+export const STAT_TILE = "rounded-xl bg-[#dae0de]";  // primary #335145 at 18% over white
 
 /**
  * A text input or textarea: M3's filled field, in the tone of the merger

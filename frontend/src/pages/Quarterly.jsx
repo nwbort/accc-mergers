@@ -49,12 +49,13 @@ const MILESTONE_DOTS = {
 
 /**
  * Change against the previous quarter, coloured only where a direction is
- * plainly better or worse for a deal: slower is the declined red, faster the
- * cleared green. Volume moves are neither, so they stay grey.
+ * plainly better or worse for a deal: slower is the refused red, faster the
+ * approved green (the outcome roles, which hold 4.5:1 on the tinted
+ * STAT_TILE). Volume moves are neither, so they stay grey.
  */
 function Delta({ children, tone = 'neutral' }) {
   const colour =
-    tone === 'worse' ? 'text-declined-dark' : tone === 'better' ? 'text-cleared-dark' : 'text-gray-600';
+    tone === 'worse' ? 'text-refused' : tone === 'better' ? 'text-approved' : 'text-gray-600';
   return <p className={`mt-1 text-sm font-medium ${colour}`}>{children}</p>;
 }
 
@@ -80,7 +81,7 @@ function TimingTile({ label, value, previous, previousLabel }) {
       <p className={SECTION_HEADING}>{label}</p>
       <p className="mt-1.5 text-3xl font-bold tracking-tight text-gray-900">
         {value == null ? '–' : formatMedian(value)}
-        {value != null && <span className="ml-1.5 text-sm font-normal text-gray-500">business days</span>}
+        {value != null && <span className="ml-1.5 text-sm font-normal text-gray-600">business days</span>}
       </p>
       {delta !== null && (
         <Delta tone={delta > 0 ? 'worse' : delta < 0 ? 'better' : 'neutral'}>
@@ -370,7 +371,7 @@ function PreNotificationCard({ quarter, previous, buckets }) {
               <p className={SECTION_HEADING}>{label}</p>
               <p className="mt-1.5 text-2xl font-bold tracking-tight text-gray-900">
                 {value == null ? '\u2013' : formatMedian(value)}
-                {value != null && <span className="ml-1 text-sm font-normal text-gray-500">BD</span>}
+                {value != null && <span className="ml-1 text-sm font-normal text-gray-600">BD</span>}
               </p>
               {label === 'Median' && delta !== null && (
                 <Delta tone={delta > 0 ? 'worse' : delta < 0 ? 'better' : 'neutral'}>

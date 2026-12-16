@@ -1,7 +1,7 @@
 import { formatDateMedium } from '../utils/dates';
 import { isNewItem } from '../utils/lastVisit';
 import CardCollapseGrid from './CardCollapseGrid';
-import DashboardMergerCard from './DashboardMergerCard';
+import MergerGridCard from './MergerGridCard';
 import EmptyStateCard from './EmptyStateCard';
 
 function RecentDeterminationsCards({ determinations }) {
@@ -21,12 +21,11 @@ function RecentDeterminationsCards({ determinations }) {
       </h2>
       <CardCollapseGrid
         items={determinations}
-        chrome={false}
         getKey={(item) =>
           `${item.merger_id}-${item.determination_date}-${item.determination_type}`
         }
         renderBody={(item) => (
-          <DashboardMergerCard
+          <MergerGridCard
             mergerId={item.merger_id}
             mergerName={item.merger_name}
             statusInput={{ determination: item.determination, hasConditions: item.has_conditions }}

@@ -10,7 +10,7 @@ import { useFetchData } from '../hooks/useFetchData';
 import { formatDateMedium, formatMonthLabel, trailingMonths } from '../utils/dates';
 import { industryPath } from '../utils/slug';
 import { CHART_PALETTE as COLORS } from '../constants/chartColors';
-import { CARD, CARD_TITLE, SECTION_HEADING } from '../utils/classNames';
+import { CARD, CARD_TITLE, SECTION_HEADING, STAT_TILE } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { computeEcdf } from '../utils/durationEcdf';
 import DurationEcdfChart from '../components/DurationEcdfChart';
@@ -114,7 +114,7 @@ function DurationSummaryCard({ title, stats }) {
       <h2 className={CARD_TITLE}>{title}</h2>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {tiles.map(({ label, value, note }) => (
-          <div key={label} className="rounded-xl bg-surface-container-low px-4 py-3.5">
+          <div key={label} className={`${STAT_TILE} px-4 py-3.5`}>
             <p className={SECTION_HEADING}>{label}</p>
             <p className="text-2xl font-bold text-gray-900 mt-1.5 tracking-tight">
               {value ? `${value} days` : 'N/A'}

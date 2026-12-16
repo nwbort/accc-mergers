@@ -3,8 +3,11 @@ import { CARD } from '../utils/classNames';
 import MaterialShape from './MaterialShape';
 
 function StatCard({ title, value, subtitle, icon, href, reserveTitleLines = true }) {
-  const Wrapper = href ? Link : 'div';
-  const wrapperProps = href ? { to: href } : {};
+  // An in-page anchor ("#section") is a plain link, so the browser scrolls to
+  // it; a router Link would only rewrite the URL.
+  const inPage = href?.startsWith('#');
+  const Wrapper = !href ? 'div' : inPage ? 'a' : Link;
+  const wrapperProps = !href ? {} : inPage ? { href } : { to: href };
   // Only a card that goes somewhere lifts on hover: on a plain one the lift
   // promises a click that does nothing.
 

@@ -1,7 +1,7 @@
 import { formatDateMedium } from '../utils/dates';
 import { isNewItem } from '../utils/lastVisit';
 import CardCollapseGrid from './CardCollapseGrid';
-import DashboardMergerCard from './DashboardMergerCard';
+import MergerGridCard from './MergerGridCard';
 import EmptyStateCard from './EmptyStateCard';
 
 // A merger and its appeal can both land in the list; the appeal card gets a
@@ -39,11 +39,10 @@ function RecentMergersCards({ mergers }) {
       </h2>
       <CardCollapseGrid
         items={mergers}
-        chrome={false}
         getKey={cardKey}
         renderBody={(merger) =>
           merger.is_appeal ? (
-            <DashboardMergerCard
+            <MergerGridCard
               mergerId={merger.merger_id}
               mergerName={merger.merger_name}
               statusInput={appealStatusInput(merger)}
@@ -56,7 +55,7 @@ function RecentMergersCards({ mergers }) {
               ]}
             />
           ) : (
-            <DashboardMergerCard
+            <MergerGridCard
               mergerId={merger.merger_id}
               mergerName={merger.merger_name}
               statusInput={{ status: merger.status, determination: merger.accc_determination }}
