@@ -47,7 +47,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // at the point of use; no schema change or new endpoint is needed.
 const ALLOWED_EVENT_TYPES = new Set([
   "feedback_popup_dismissed", // the feedback popup's close button was clicked
-  "feedback_popup_clicked", // the feedback popup's "Share feedback" link was clicked
+  "feedback_popup_clicked", // the feedback popup's "Something else" link was clicked
+  "design_love", // the feedback popup's "Love it" button: a vote on the redesign
+  "design_hate", // the feedback popup's "Hate it" button: a vote on the redesign
   "promo_card_dismissed", // the dashboard promo card's close button was clicked
   "promo_card_clicked", // the dashboard promo card was clicked through
 ]);

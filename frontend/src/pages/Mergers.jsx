@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from 'react';
-import { FaSearch, FaTimes, FaSlidersH, FaArrowDown, FaList, FaTable } from 'react-icons/fa';
+import { ArrowDownwardIcon, CloseIcon, SearchIcon, TableIcon, TuneIcon, ViewAgendaIcon } from '../icons';
 import { useSearchParams, useNavigate, useLocation, useNavigationType } from 'react-router';
 import { mergerPath } from '../utils/slug';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -23,6 +23,7 @@ import { CARD, SECTION_HEADING } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { DEFAULT_SORT, SORT_FIELDS, SORT_FIELDS_BY_VALUE, normaliseSort, splitSort, sortMergers } from '../utils/mergerSort';
 import { mergersListFetch } from '../utils/pageData';
+import SwitchTrack from '../components/SwitchTrack';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
@@ -36,7 +37,11 @@ const NO_MERGERS = [];
 // Whether this document has shown the list before — see restoredPosition.
 let listShownThisDocument = false;
 
-const SELECT_CLASSES = 'w-full px-3 py-2.5 bg-gray-50 border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all appearance-none';
+// A filled field in the search box's tone, that takes the secondary
+// container while set (as the switches beside it do when on). Its bottom edge
+// is the `outline` active indicator TEXT_FIELD carries, for the same reason:
+// the fill alone doesn't mark out the field at 3:1 (WCAG 1.4.11).
+const SELECT_CLASSES = 'w-full h-12 px-4 rounded-t-lg border-b border-outline text-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors appearance-none';
 
 const withCount = (label, count) => `${label} (${count})`;
 
@@ -49,7 +54,7 @@ function FilterSelect({ id, label, value, allLabel, options, onChange }) {
       </label>
       <select
         id={id}
-        className={`${SELECT_CLASSES} ${value ? 'border-primary border-2' : 'border-gray-200'}`}
+        className={`${SELECT_CLASSES} ${value ? 'bg-secondary-container text-on-secondary-container font-semibold' : 'bg-surface-container-high text-gray-700 hover:bg-surface-container-highest'}`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -80,23 +85,13 @@ function FilterSwitch({ heading, label, checked, onToggle }) {
         role="switch"
         aria-checked={checked}
         onClick={onToggle}
-        className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm transition-all ${
+        className={`group flex items-center justify-between gap-3 w-full h-12 px-4 rounded-lg text-sm transition-all ${
           checked
-            ? 'bg-primary/5 border-2 border-primary text-primary'
-            : 'bg-gray-50 border border-gray-200 text-gray-500 hover:bg-gray-100'
+            ? 'bg-secondary-container text-on-secondary-container'
+            : 'bg-surface-container-high text-gray-700 hover:bg-surface-container-highest'
         }`}
       >
-        <span
-          className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${
-            checked ? 'bg-primary' : 'bg-gray-300'
-          }`}
-        >
-          <span
-            className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transform transition-transform ${
-              checked ? 'translate-x-4' : 'translate-x-0.5'
-            }`}
-          />
-        </span>
+        <SwitchTrack checked={checked} className="order-2" />
         <span className="font-medium">{label}</span>
       </button>
     </div>
@@ -393,11 +388,11 @@ function Mergers() {
           {/* Search row with filter toggle */}
           <div className="flex gap-3">
             <div className="flex-1 relative">
-              <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" aria-hidden="true" />
+              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600" aria-hidden="true" />
               <input
                 type="text"
                 id="search"
-                className={`w-full pl-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all ${
+                className={`w-full h-12 pl-11 bg-surface-container-high border border-transparent rounded-full text-sm placeholder:text-gray-500 hover:bg-surface-container-highest focus:ring-2 focus:ring-primary focus:bg-white transition-all ${
                   searchTerm ? 'pr-10' : 'pr-3'
                 }`}
                 placeholder="Search mergers, companies, or industries..."
@@ -416,26 +411,26 @@ function Mergers() {
                   }}
                   // right-2 + p-1 pads the 16px glyph out to a 24px hit area
                   // (WCAG 2.5.8) while leaving it where it was.
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-gray-500 hover:text-gray-700 transition-colors"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-gray-900/[0.08] transition-colors"
                   aria-label="Clear search"
                   type="button"
                 >
-                  <FaTimes className="h-4 w-4" aria-hidden="true" />
+                  <CloseIcon className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
             <button
               onClick={() => setFiltersOpen(!filtersOpen)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-all ${
+              className={`press-morph flex items-center gap-2 h-12 px-5 rounded-full text-sm font-semibold ${
                 filtersOpen || activeFilterCount > 0
-                  ? 'bg-primary text-white border-primary shadow-sm'
-                  : 'bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100'
+                  ? 'bg-primary text-white'
+                  : 'bg-secondary-container text-on-secondary-container hover:shadow-card-hover'
               }`}
               aria-label="Toggle filters"
               aria-expanded={filtersOpen}
             >
               <span className="relative">
-                <FaSlidersH className="h-4 w-4" aria-hidden="true" />
+                <TuneIcon className="h-4 w-4" aria-hidden="true" />
                 {activeFilterCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 text-[10px] font-bold text-white leading-none">
                     {activeFilterCount}
@@ -449,7 +444,7 @@ function Mergers() {
           {/* Collapsible filter panel. Each count is what picking that option
               would leave, given the search and the other filters. */}
           {filtersOpen && options && (
-            <div className="mt-4 pt-4 border-t border-gray-100 animate-fade-in">
+            <div className="mt-5 animate-fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <FilterSelect
                   id="phase"
@@ -489,7 +484,7 @@ function Mergers() {
                 />
               </div>
               {dateAxis && (
-                <div className="mt-4 pt-4 border-t border-gray-100">
+                <div className="mt-5">
                   <DateRangeFilter
                     range={dateRange}
                     timeline={dateAxis.timeline}
@@ -500,14 +495,14 @@ function Mergers() {
                 </div>
               )}
               {activeFilterCount > 0 && (
-                <div className="mt-3 pt-3 border-t border-gray-100 flex justify-end">
+                <div className="mt-4 flex justify-end">
                   <button
                     onClick={() => {
                       const params = new URLSearchParams(searchParams);
                       FILTER_PARAMS.forEach((k) => params.delete(k));
                       setSearchParams(params, { replace: true });
                     }}
-                    className="text-xs text-gray-500 hover:text-gray-700 transition-colors"
+                    className="press-morph h-9 px-4 rounded-full text-sm font-semibold text-primary hover:bg-primary/[0.08] transition-colors"
                   >
                     Clear all filters
                   </button>
@@ -529,10 +524,10 @@ function Mergers() {
             <span className="sr-only sm:not-sr-only"> mergers</span>
           </p>
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <div role="group" aria-label="View" className="flex flex-shrink-0 rounded-lg border border-gray-200 bg-white p-0.5">
+            <div role="group" aria-label="View" className="flex flex-shrink-0 gap-0.5">
               {[
-                { value: 'cards', label: 'Cards', Icon: FaList },
-                { value: 'table', label: 'Table', Icon: FaTable },
+                { value: 'cards', label: 'Cards', Icon: ViewAgendaIcon },
+                { value: 'table', label: 'Table', Icon: TableIcon },
               ].map(({ value, label, Icon }) => {
                 const active = value === listView;
                 return (
@@ -546,8 +541,12 @@ function Mergers() {
                       setListView(value);
                       saveListView(value);
                     }}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-sm transition-colors ${
-                      active ? 'bg-primary text-white' : 'text-gray-500 hover:text-gray-700'
+                    // A connected button group: the outer ends round, the
+                    // selected button a full pill.
+                    className={`press-morph flex items-center gap-1.5 h-9 px-3 text-sm font-semibold ${
+                      active
+                        ? 'rounded-full bg-primary text-white'
+                        : `${value === 'cards' ? 'rounded-l-full rounded-r-md' : 'rounded-r-full rounded-l-md'} bg-surface-container-high text-gray-700 hover:bg-surface-container-highest`
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -560,7 +559,7 @@ function Mergers() {
               <label htmlFor="sort" className="text-sm text-gray-500 hidden sm:inline">Sort by</label>
               <select
                 id="sort"
-                className="min-w-0 truncate px-2 sm:px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all appearance-none cursor-pointer"
+                className="min-w-0 truncate h-9 px-4 bg-surface-container-high hover:bg-surface-container-highest rounded-full text-sm font-medium text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors appearance-none cursor-pointer"
                 value={sortField}
                 onChange={(e) => {
                   const field = e.target.value;
@@ -576,11 +575,11 @@ function Mergers() {
               </select>
               <button
                 onClick={() => setSort(sortField, sortDir === 'asc' ? 'desc' : 'asc')}
-                className="flex-shrink-0 p-1 text-gray-500 hover:text-gray-700 transition-all"
+                className="flex-shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-600 hover:bg-gray-900/[0.08] transition-all"
                 aria-label={`Change sort order to ${sortDir === 'asc' ? directionLabels.desc : directionLabels.asc}`}
                 title={`${sortDir === 'asc' ? directionLabels.asc : directionLabels.desc} — click for ${sortDir === 'asc' ? directionLabels.desc : directionLabels.asc}`}
               >
-                <FaArrowDown className={`h-4 w-4 transition-transform ${sortDir === 'asc' ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <ArrowDownwardIcon className={`h-4 w-4 transition-transform ${sortDir === 'asc' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -600,7 +599,9 @@ function Mergers() {
               />
             )
           ) : (
-            <div className="space-y-3">
+            // Two to a row once there's room, as the app lays out its
+            // cards on a wide window.
+            <div className="grid gap-3 lg:grid-cols-2">
               {visibleMergers.map((merger, idx) => (
                 <MergerListCard
                   key={merger.merger_id}
@@ -619,8 +620,8 @@ function Mergers() {
 
         {sortedMergers.length === 0 && (
           <div className="text-center py-16">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gray-100 flex items-center justify-center">
-              <FaSearch className="w-8 h-8 text-gray-500" aria-hidden="true" />
+            <div className="w-16 h-16 mx-auto mb-4 rounded-3xl bg-primary-container flex items-center justify-center">
+              <SearchIcon className="w-8 h-8 text-gray-500" aria-hidden="true" />
             </div>
             <p className="text-gray-500 font-medium">
               {trackedOnly ? 'No tracked mergers yet' : 'No mergers found'}

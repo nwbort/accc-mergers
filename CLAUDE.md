@@ -194,7 +194,19 @@ frontend/src/
 │                         #   choice is a per-reader localStorage preference
 │                         #   (utils/mergerListView.js), not a URL param. Infinite scroll,
 │                         #   50 at a time
-│   ├── MergerDetail.jsx  # /mergers/:id and /mergers/:id/:slug
+│   ├── MergerDetail.jsx  # /mergers/:id and /mergers/:id/:slug. A hero in the matter's
+│                         #   colour with every action a pill (Track, Share, ACCC register,
+│                         #   determination), the assessment clock joined beneath it, then
+│                         #   two columns from lg: the story (callouts, commentary, the
+│                         #   description behind "Read more", the ACCC sections, the event
+│                         #   timeline) and the record (MergerComingUp, MergerAtAGlance,
+│                         #   parties, industries). The record is two grid items, so the
+│                         #   source order is the reading order at every width, and is the
+│                         #   order a phone stacks it in: coming up and at a glance, the
+│                         #   story, then parties and industries (from lg the story spans
+│                         #   the record's two rows). No CSS `order`: it would part what a
+│                         #   keyboard or screen reader meets from what is shown. Similar
+│                         #   mergers close the page as list cards (SimilarMergerCards)
 │   ├── Industries.jsx    # /industries (not in the navbar; reachable from the command
 │                         #   palette and the `g i` shortcut)
 │   ├── IndustryDetail.jsx # /industries/:code and /industries/:code/:slug
@@ -260,8 +272,24 @@ frontend/src/
 │                         #   Deliberately not enumerated here — `ls` is accurate and
 │                         #   this list was not. The ones worth knowing before you
 │                         #   add another:
-│                         #   - Layout/chrome: Navbar, Footer, Breadcrumb, SEO,
-│                         #     ScrollToTop, ErrorBoundary, ErrorCard, ErrorMessage
+│                         #   - Layout/chrome: Navbar (M3 top app bar; at phone
+│                         #     widths its links move to a bottom navigation bar,
+│                         #     as the Android app's tabs, with the rest under a
+│                         #     "More" sheet, and it publishes --bottom-bar so
+│                         #     App.jsx and FeedbackPopup leave room), Footer,
+│                         #     Breadcrumb, SEO, ScrollToTop, ErrorBoundary,
+│                         #     ErrorCard, ErrorMessage
+│                         #   - Material shapes: MaterialShape draws one of
+│                         #     utils/materialShapes.js's M3 Expressive shapes
+│                         #     (decorative, aria-hidden). Each outcome has the
+│                         #     app's shape (outcomeShape: approved sunny,
+│                         #     refused cookie4, live cookie12, ceased gem), worn
+│                         #     by StatusGlyph at the head of each merger card; event
+│                         #     tiles are the cookie6 (shapeClipPath); the digest
+│                         #     gives each section the app's shape; LoadingSpinner
+│                         #     morphs through LOADING_SEQUENCE like the app's
+│                         #     LoadingIndicator. Keep the mappings in step with
+│                         #     the app's outcomeShape / DigestSection.shape()
 │                         #   - Badges (all role="img", never role="status"):
 │                         #     StatusBadge, WaiverBadge, NewBadge, AppealBadge,
 │                         #     JudicialReviewBadge (its Federal Court twin, same
@@ -275,13 +303,22 @@ frontend/src/
 │                         #     every outcome, worn by the merger list
 │                         #   - Card scaffolding reused across pages: CollapsibleCard,
 │                         #     CardCollapseGrid, ShowMoreDivider, EmptyStateCard,
-│                         #     StatCard, DetailStatGrid, MergerCardBody
+│                         #     StatCard, DetailStatGrid, MergerGridCard (a merger in a
+│                         #     CardCollapseGrid — the dashboard's recent cards and the
+│                         #     Phase 2 completed matters — as MergerCardFace on its
+│                         #     tint, with a shorter meta line than the list's). Every
+│                         #     clickable merger card moves with MERGER_CARD_MOTION
+│                         #     (utils/classNames.js): corners spring to 40px on hover
 │                         #   - Timelines: MergerTimeline, Phase2Timeline,
 │                         #     UpcomingEventsTimeline, RecentEventsTimeline,
 │                         #     BusinessDayProgress. The dashboard's upcoming and
 │                         #     recent timelines both draw through EventDayTimeline
 │                         #     (day rail, rows, same-type collapsing), so a change
-│                         #     to either's look goes there
+│                         #     to either's look goes there. MergerTimeline is
+│                         #     drawn as M3 Expressive's progress indicator: the
+│                         #     active indicator, a gap, the secondary-container
+│                         #     track with its stop dot, and today as the slider's
+│                         #     handle. Flat, not the wavy variant
 │                         #   - Outcome: MergerOutcomeHeading — the status line
 │                         #     above every merger's title, stating the outcome
 │                         #     once decided and the live status until then
@@ -310,10 +347,18 @@ frontend/src/
 │                         #     matter is under appeal. The merger list cannot
 │                         #     borrow that fill — nine in ten matters are
 │                         #     "Approved", so it would colour the whole page.
-│                         #     It leads each card with a solid StatusBadge
-│                         #     above the title instead, in the outcome's
-│                         #     reading position rather than the far corner,
-│                         #     over a left-edge rail in the same outcome colour
+│                         #     Its cards follow the Android app's MergerCard
+│                         #     instead (MergerCardFace, shared with the industry
+│                         #     and party pages): tinted 10% with the outcome's
+│                         #     colour (constants/outcomeCard.js), led by the
+│                         #     outcome's shape and glyph (StatusGlyph) and its
+│                         #     words with the flag badges on the same line, then
+│                         #     the name and one meta line (id, dates, business
+│                         #     day). Two to a row from `lg`. StatusBadge and
+│                         #     StatusGlyph resolve the outcome through the same
+│                         #     utils/statusDisplay.js. /commentary wears the
+│                         #     same card, with its notes on a white panel inside.
+│                         #     The compact industry rows keep the edge rail
 │                         #     (constants/outcomeRail.js).
 │                         #   - Tracking/notifications: TrackButton, NotificationPanel,
 │                         #     BellIcon
@@ -358,7 +403,9 @@ frontend/src/
 │                         #   promo.js (the dashboard's promo banners, in priority order),
 │                         #   recentEventTypes.js (label/icon/colour per recent-events.json
 │                         #   type, and whether the dashboard's Recent events timeline shows it;
-│                         #   key order is significance within a day)
+│                         #   key order is significance within a day),
+│                         #   eventAccents.js (each colour family's tile, label and hover on
+│                         #   both dashboard timelines: a row lights up in its event's colour)
 ├── context/              # TrackingContext.jsx — global merger + industry follow state via localStorage
 │                         #   (industry follows flag only new filings/determinations). What a follow
 │                         #   surfaces and each event's key are utils/trackedEvents.js, shared with
@@ -376,6 +423,13 @@ frontend/src/
 │                         #   service worker, built to /sw.js by vite.config.js: no fetch handler,
 │                         #   no caching). Inert until FIREBASE_WEB_CONFIG and FIREBASE_VAPID_KEY in
 │                         #   config.js are filled in
+├── icons/                # Every non-brand icon: Material Symbols Rounded (weight 400) from the
+│                         #   @material-symbols/svg-400 devDependency, inlined at build time by
+│                         #   Vite's `?raw` import (index.js names each one; createSymbol.jsx
+│                         #   gives it react-icons' props and crops the viewBox to the 800-unit
+│                         #   live area). Filled on a tonal tile or shape and for a selected
+│                         #   state, outlined in buttons and menus. Brand marks (LinkedIn,
+│                         #   Bluesky, GitHub) are the only react-icons left
 ├── hooks/                # useDebounce.js, useFetchData.js, useKeyboardShortcuts.js,
 │                         #   useDecodedParam.js, useTurnstile.js (the Cloudflare
 │                         #   Turnstile widget lifecycle — script injection, explicit
@@ -392,11 +446,22 @@ frontend/src/
 │                         #   default: reduced motion, no IntersectionObserver, the
 │                         #   prerender and jsdom all render the real figure and never a
 │                         #   zero, and the ramp plays once per value)
+├── theme/                # m3.js builds the Material 3 colour scheme from the brand green
+│                         #   with Google's material-color-utilities (TonalSpot, 2025 spec;
+│                         #   primary pinned to the brand) and the neutral-palette greys;
+│                         #   `npm run theme` writes m3-theme.json, which tailwind.config.js
+│                         #   reads. __tests__/m3Theme.test.js fails if the JSON drifts and
+│                         #   holds the scheme's text/outline pairs to WCAG. The library is a
+│                         #   devDependency only, never in the bundle
 ├── utils/                # chartSetup.js (the single Chart.js registration point — import it
 │                         #   from any module that draws a chart; registering per page instead
 │                         #   silently breaks a chart reused on a page that registered less,
 │                         #   and jsdom cannot catch it, so utils/__tests__/chartSetup.test.js
-│                         #   guards both halves), dates.js, dataCache.js, lastVisit.js,
+│                         #   guards both halves. It also sets every chart's M3 look — Inter,
+│                         #   on-surface-variant text, surface-container grid, M3's plain
+│                         #   tooltip, rounded bars, gapped doughnut segments — so a chart's
+│                         #   own options carry only what is particular to it),
+│                         #   dates.js, dataCache.js, lastVisit.js,
 │                         #   classNames.js, searchIndex.js,
 │                         #   businessDayProgress.js, formatMedian.js, phase2Summary.js,
 │                         #   industryGroups.js, slug.js, shard.js, preNotification.js, pageMeta.js,
@@ -438,7 +503,14 @@ frontend/src/
 │                         #   /copyright, and /commentary from commentary.json. The hub pages
 │                         #   (/mergers, /industries, /parties) get link-list bodies from their JSON
 │                         #   in prerender.js instead. Also renderFooter (the real Footer, in every
-│                         #   prerendered page's chrome, beside the navbar's links from NAV_PAGES)
+│                         #   prerendered page's chrome), renderNavbars (StaticNavbar.jsx: the
+│                         #   Navbar's markup from constants/navbar.js, one copy per highlighted
+│                         #   destination, its three layouts chosen by breakpoint. The live
+│                         #   Navbar takes its layout from the same widths
+│                         #   (constants/navScreens.js, which tailwind.config.js makes the
+│                         #   `nav-social`/`nav-full` screens), stepping down only if a layout
+│                         #   doesn't fit, so the bar is the same before and after mount —
+│                         #   change the two together)
 │                         #   and renderHome (components/DashboardTop from stats.json, the top of
 │                         #   the dashboard). The homepage can't be dist/index.html, which Pages also
 │                         #   serves for every URL without a file of its own, so prerender.js writes
@@ -714,7 +786,8 @@ npm run dev       # Vite dev server at localhost:5173
 npm run build     # Production build to dist/
 npm run lint      # ESLint
 npm run preview   # Preview production build
-npm test          # Vitest suite (~870 tests); npm run test:watch to iterate
+npm test          # Vitest suite (~1030 tests); npm run test:watch to iterate
+npm run theme     # Regenerate src/theme/m3-theme.json (the M3 colour scheme)
 
 # Data pipeline (from repo root)
 pip install -r scripts/requirements.txt
@@ -747,20 +820,17 @@ npm run tail         # stream live logs
 
 - **React**: Function components with hooks. PascalCase for components, camelCase for functions/utilities.
 - **State**: React Context (TrackingContext) for global tracking. localStorage for persistence. URL search params for filter state. Module-level in-memory cache (dataCache.js) to prevent refetch flicker.
-- **Styling**: Utility-first Tailwind. Custom colors: primary `#335145`, accent `#10b981`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
-- **Material 3, on `/merged` only**: that page wears the Android app's Material
-  3 Expressive language, so `tailwind.config.js` carries an `m3-*` colour
-  group, an `m3-*` shape scale and the two M3 easings, and
-  `utils/materialShapes.js` draws the Expressive shape set (an outcome's own
-  outline, as the app's `StatusGlyph`). All of it is **namespaced on purpose**:
-  the full redesign (PR #1138) replaces the site's colours, greys and radii
-  with these roles unprefixed, and landing that here would restyle every page.
-  `materialShapes.js` is a verbatim copy from that branch — reconcile the two
-  when it merges rather than keeping two copies. A Material shape marks an
-  *outcome*; don't spend it as decoration on a card that isn't about one.
+- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. An outcome is an M3 custom colour with its own roles (`approved`, `refused`, `ceased`, `suspended`, and the flags `appeal` and `refiled`: the colour with `on-*` ink, and `*-container` with `on-*-container`; the referral's yellow is `referral-fixed-dim` with `on-referral-fixed`), and each dashboard event kind a container pair named after its hue (`blue-container`, `on-blue-container`, …), all built in `src/theme/m3.js` from the colours the app uses — harmonised toward the brand green except where that would move a colour toward the neighbour it is told apart from. Badges, card fills, the detail header and event tiles use these, not Tailwind's hue scales; hover on a filled surface is M3's state layer (the ink at 8%), and error text is `text-error`. A mix of fixed colours (a tint over white, a state layer) is written out as its hex with the recipe, naming the role, in a comment beside it, never as `color-mix()`, which older browsers drop with the whole background; `constants/__tests__/precomputedTints.test.js` checks each against its recipe and the theme. Elevation is tonal: cards are white (`CARD` in `utils/classNames.js`, 24px corners, no border or shadow) on the `surface-container-low` page; menus and dialogs are surface containers at `shadow-elevated`. A figure inside a card (a median, a count) sits on a tonal `STAT_TILE`, not between hairline dividers; a card's title is `CARD_TITLE` with no rule beneath it. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
+- **Material 3 on `/merged`**: the Australia Merged deck predates the site-wide
+  theme and still uses its `m3-*` names (colours, shape scale, the two easings).
+  They are aliases of the same generated scheme in `tailwind.config.js`; new
+  code uses the unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
+  from the generic `MaterialShape`. A Material shape marks an *outcome* or a
+  section; don't spend it as decoration on a card that isn't about one.
+- **Icons**: Material Symbols Rounded from `src/icons`, never Font Awesome.
 - **Python**: Type hints in function signatures. Docstrings for modules and functions. ProcessPoolExecutor for concurrent extraction in extract_mergers.py.
 - **ESLint**: Flat config (eslint.config.js). Unused vars ignore pattern `^[A-Z_]`.
-- **Accessibility**: WCAG 2.2 AA. Colour families in `tailwind.config.js` keep text on the `dark` shade (the `DEFAULT`s are fills and several fail as small text); badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.
+- **Accessibility**: WCAG 2.2 AA. The colour families (`phase-1`, `phase-2`, `tribunal-appeal`, `waiver`, `cleared`, …; `families` in `src/theme/m3-theme.json`, built by `src/theme/m3.js` as one tonal palette each: DEFAULT tone 40, `dark` 30, `light` 80, `pale` 90) keep text on the `dark` shade, which `m3Theme.test.js` holds to 4.5:1 on white and on `pale`; badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.
 - **Node version**: 26.13.0 (pinned in both `frontend/.nvmrc` and the root `.node-version`; must be a version Cloudflare Pages' node-build already has a definition for, which lags nodejs.org by a few days)
 - **Commit messages**: describe the change only — no Claude/AI attribution. `.claude/settings.json` turns the default trailers off (`attribution.commit`/`pr` empty, `sessionUrl` false) and a `PreToolUse` hook (`.claude/hooks/check_commit_message.py`) denies any `git commit` whose message carries a `Co-Authored-By: Claude` trailer, a "Generated with Claude Code" line, or a claude.ai session link. Mentioning Claude Code in a message is fine; claiming it as the author is not.
 

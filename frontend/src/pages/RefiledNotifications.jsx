@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { FaArrowRightArrowLeft, FaHourglassHalf, FaCalendarDays, FaCircleCheck } from 'react-icons/fa6';
+import { CalendarMonthIcon, CheckCircleIcon, HourglassIcon, SwapHorizIcon } from '../icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import StatusBadge from '../components/StatusBadge';
@@ -51,7 +51,7 @@ function CollapsibleListCard({ items, renderItem, limit }) {
   return (
     <>
       <div className={`${CARD} p-5 sm:p-6`}>
-        <ul className="divide-y divide-gray-100">{shown.map(renderItem)}</ul>
+        <ul className="divide-y divide-surface-container-high">{shown.map(renderItem)}</ul>
       </div>
       {collapsible && (
         <ShowMoreDivider expanded={expanded} onToggle={() => setExpanded((prev) => !prev)} />
@@ -169,7 +169,7 @@ function RefiledCard({ pair, showOutcome }) {
             )}
             {filedPercent !== null && (
               <div
-                className={`absolute inset-y-0 rounded-full ${showOutcome ? 'bg-accent/60' : 'bg-accent/30'}`}
+                className={`absolute inset-y-0 rounded-full ${showOutcome ? 'bg-refiled/60' : 'bg-refiled/30'}`}
                 // Stops at the referral when there is one, so the notification's
                 // Phase 1 and its Phase 2 read as separate legs.
                 style={{ left: `${filedPercent}%`, right: `${100 - (referralPercent ?? 100)}%` }}
@@ -198,7 +198,7 @@ function RefiledCard({ pair, showOutcome }) {
             )}
             {filedPercent !== null && (
               <div
-                className="absolute top-1/2 h-3 w-3 rounded-full ring-2 ring-white bg-accent-dark"
+                className="absolute top-1/2 h-3 w-3 rounded-full ring-2 ring-white bg-on-refiled-container"
                 style={{ left: `${filedPercent}%`, transform: 'translate(-50%, -50%)' }}
                 title={`Re-filed as notification: ${formatDateMedium(pair.notification_filed_date)}`}
               />
@@ -328,7 +328,7 @@ function RefiledNotifications() {
       />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         <header className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+          <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
             Waivers re-filed as notifications
           </h1>
         </header>
@@ -338,19 +338,19 @@ function RefiledNotifications() {
             title="Waivers re-filed"
             value={totalPairs}
             subtitle="Waiver declined, then notified"
-            icon={<FaArrowRightArrowLeft />}
+            icon={<SwapHorizIcon />}
           />
           <StatCard
             title="Awaiting a determination"
             value={current.length}
             subtitle={`${completed.length} already determined`}
-            icon={<FaHourglassHalf />}
+            icon={<HourglassIcon />}
           />
           <StatCard
             title="Median time to re-file"
             value={medianDaysToRefile !== null ? `${medianDaysToRefile} days` : 'N/A'}
             subtitle="From decline to re-filing"
-            icon={<FaCalendarDays />}
+            icon={<CalendarMonthIcon />}
           />
           <StatCard
             title="Phase 1 clearance rate"
@@ -360,7 +360,7 @@ function RefiledNotifications() {
                 ? `${straightClearancePct}% filed as Phase 1 from the outset`
                 : undefined
             }
-            icon={<FaCircleCheck />}
+            icon={<CheckCircleIcon />}
           />
         </div>
 
@@ -377,7 +377,7 @@ function RefiledNotifications() {
         )}
 
         <section aria-labelledby="refiled-current-heading" className="mb-8">
-          <h2 id="refiled-current-heading" className="text-lg font-semibold text-gray-900 mb-4">
+          <h2 id="refiled-current-heading" className="text-xl font-bold tracking-tight text-gray-900 mb-4">
             Awaiting a determination
           </h2>
           <RefiledList
@@ -388,7 +388,7 @@ function RefiledNotifications() {
         </section>
 
         <section aria-labelledby="refiled-completed-heading" className="mb-8">
-          <h2 id="refiled-completed-heading" className="text-lg font-semibold text-gray-900 mb-4">
+          <h2 id="refiled-completed-heading" className="text-xl font-bold tracking-tight text-gray-900 mb-4">
             Completed
           </h2>
           <RefiledList
@@ -400,7 +400,7 @@ function RefiledNotifications() {
         </section>
 
         <section aria-labelledby="not-refiled-heading">
-          <h2 id="not-refiled-heading" className="text-lg font-semibold text-gray-900 mb-4">
+          <h2 id="not-refiled-heading" className="text-xl font-bold tracking-tight text-gray-900 mb-4">
             Declined waivers not re-filed
           </h2>
           {notRefiled.length === 0 ? (

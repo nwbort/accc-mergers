@@ -19,7 +19,7 @@
  * as a PromoCard.
  */
 
-import { FaAndroid, FaArrowRightArrowLeft } from 'react-icons/fa6';
+import { AndroidIcon, SwapHorizIcon } from '../icons';
 import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 
 // Waivers the ACCC declined that came back as formal notifications. Links to
@@ -27,7 +27,7 @@ import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 export const REFILED_WAIVERS_PROMO = {
   campaign: 'refiled-waivers',
   to: '/refiled-notifications',
-  icon: FaArrowRightArrowLeft,
+  icon: SwapHorizIcon,
   title: 'Declined waiver? Often not the end of the road',
   description: 'See which waivers were re-filed as notifications, and how they fared',
 };
@@ -56,7 +56,7 @@ export const ANDROID_TESTER_MESSAGE =
 export const ANDROID_TESTERS_PROMO = {
   campaign: 'android-testers',
   to: `/feedback?message=${encodeURIComponent(ANDROID_TESTER_MESSAGE)}&email=required`,
-  icon: FaAndroid,
+  icon: AndroidIcon,
   title: 'Android user? Help test our new app',
   description: 'Follow mergers and get notified on your phone. Tell us you\'re keen and we\'ll add you to the test',
 };

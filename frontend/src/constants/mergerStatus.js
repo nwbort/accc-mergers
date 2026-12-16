@@ -96,20 +96,24 @@ export const PHASE_2_OUTCOME_ORDER = [
 ];
 
 // Fallback Tailwind classes for StatusBadge when no specific status matches.
-export const DEFAULT_STATUS_STYLE = 'bg-gray-50 text-gray-600 border-gray-200/60';
+export const DEFAULT_STATUS_STYLE = 'bg-gray-100 text-gray-700 border-transparent';
 
-// StatusBadge: status/determination → Tailwind classes.
+// StatusBadge: status/determination → Tailwind classes. Tonal chips, as
+// M3's: each outcome's container role with its on-container ink (src/theme/
+// m3.js), with no outline (the border is transparent so a badge keeps its
+// footprint beside a solid one). Container and ink are tones 90 and 30 of one
+// palette, so every pair clears 4.5:1.
 // Determinations take precedence over statuses in StatusBadge (see component).
 export const STATUS_COLORS = {
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-50 text-emerald-700 border-emerald-200/60',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-50 text-emerald-700 border-emerald-200/60',
-  [MERGER_STATUS.DECLINED]: 'bg-red-50 text-red-700 border-red-200/60',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-50 text-red-700 border-red-200/60',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-50 text-amber-700 border-amber-200/60',
-  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary/5 text-primary border-primary/20',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-50 text-orange-700 border-orange-200/60',
+  [MERGER_STATUS.APPROVED]: 'bg-approved-container text-on-approved-container border-transparent',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved-container text-on-approved-container border-transparent',
+  [MERGER_STATUS.DECLINED]: 'bg-refused-container text-on-refused-container border-transparent',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused-container text-on-refused-container border-transparent',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-container text-on-referral-container border-transparent',
+  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary-container text-on-primary-container border-transparent',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-suspended-container text-on-suspended-container border-transparent',
   [MERGER_STATUS.ASSESSMENT_COMPLETED]: DEFAULT_STATUS_STYLE,
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-50 text-purple-700 border-purple-200/60',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased-container text-on-ceased-container border-transparent',
 };
 
 // StatusBadge: status/determination → the solid treatment.
@@ -123,19 +127,21 @@ export const STATUS_COLORS = {
 // These are the same fills the detail page paints its header with
 // (constants/outcomeHeader.js) and the dashboard uses for its card grids
 // (constants/cardStyles.js), so a result reads as the same colour everywhere.
-// White text clears 4.5:1 on all of them (WCAG 1.4.3) except amber, which
-// takes dark text for the same reason cardStyles gives it dark text. The
-// border is set to the fill so a badge keeps its footprint in either form.
+// Each is an outcome's colour role with its on-colour ink (tone 40 and white),
+// which clears 4.5:1 (WCAG 1.4.3), except the referral's yellow, which wears
+// M3's fixed-dim tone with its dark ink for the same reason cardStyles gives
+// it dark text. The border is set to the fill so a badge keeps its footprint
+// in either form.
 export const SOLID_STATUS_COLORS = {
-  [MERGER_STATUS.APPROVED]: 'bg-emerald-700 text-white border-emerald-700',
-  [MERGER_STATUS.NOT_OPPOSED]: 'bg-emerald-700 text-white border-emerald-700',
-  [MERGER_STATUS.NOT_APPROVED]: 'bg-red-700 text-white border-red-700',
-  [MERGER_STATUS.DECLINED]: 'bg-red-700 text-white border-red-700',
-  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-amber-400 text-amber-950 border-amber-400',
-  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary text-white border-primary',
-  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-orange-700 text-white border-orange-700',
+  [MERGER_STATUS.APPROVED]: 'bg-approved text-on-approved border-approved',
+  [MERGER_STATUS.NOT_OPPOSED]: 'bg-approved text-on-approved border-approved',
+  [MERGER_STATUS.NOT_APPROVED]: 'bg-refused text-on-refused border-refused',
+  [MERGER_STATUS.DECLINED]: 'bg-refused text-on-refused border-refused',
+  [MERGER_STATUS.REFERRED_TO_PHASE_2]: 'bg-referral-fixed-dim text-on-referral-fixed border-referral-fixed-dim',
+  [MERGER_STATUS.UNDER_ASSESSMENT]: 'bg-primary text-on-primary border-primary',
+  [MERGER_STATUS.ASSESSMENT_SUSPENDED]: 'bg-suspended text-on-suspended border-suspended',
   [MERGER_STATUS.ASSESSMENT_COMPLETED]: 'bg-gray-600 text-white border-gray-600',
-  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-purple-700 text-white border-purple-700',
+  [MERGER_STATUS.ASSESSMENT_CEASED]: 'bg-ceased text-on-ceased border-ceased',
 };
 
 export const DEFAULT_SOLID_STATUS_STYLE = 'bg-gray-600 text-white border-gray-600';
@@ -145,13 +151,18 @@ export const DEFAULT_SOLID_STATUS_STYLE = 'bg-gray-600 text-white border-gray-60
 // the merger list, e.g. "NOT APPROVED · UNDER APPEAL") so a solid badge
 // can't drift into a different size or weight in just one of them. Colour is
 // each badge's own concern and stays out of this constant.
-export const SOLID_BADGE_SHAPE_CLASSES = 'px-2 py-1 rounded-md text-[11px] font-bold uppercase tracking-widest';
+export const SOLID_BADGE_SHAPE_CLASSES = 'px-2.5 py-1 rounded-full text-xs font-semibold leading-none';
 
 // Shape of every badge's `glyph` form: the solid colours squeezed into a
 // symbol-only square, for the merger table at phone width where the worded
 // chips don't fit. 24px, so it also clears WCAG 2.5.8's target size should a
 // glyph ever become interactive. Shared for the same reason as the shape above.
-export const GLYPH_BADGE_SHAPE_CLASSES = 'w-6 h-6 rounded-md justify-center text-xs font-bold leading-none';
+export const GLYPH_BADGE_SHAPE_CLASSES = 'w-6 h-6 rounded-full justify-center text-xs font-bold leading-none';
+
+// Shape/typography of the flag badges' tinted form (Waiver, Refiled, Under
+// appeal, judicial review, materially incomplete): the same 8px-cornered
+// tonal chip StatusBadge's tint uses.
+export const TINT_BADGE_SHAPE_CLASSES = 'px-2.5 py-1 rounded-lg text-xs font-medium leading-none';
 
 // The outcomes that take the solid treatment even on the tinted badge. A
 // refused or ceased matter is the one a reader is scanning a mixed list for,
@@ -163,9 +174,9 @@ export const EMPHATIC_OUTCOMES = [
   MERGER_STATUS.ASSESSMENT_CEASED,
 ];
 
-// Digest.jsx color keys — correspond to the Tailwind color names declared in
-// tailwind.config.js (see the `new-merger`, `cleared`, `declined`, `phase-1`,
-// `phase-2` extensions under theme.extend.colors).
+// Digest.jsx color keys — the colour families of the M3 scheme
+// (src/theme/m3.js, `families` in m3-theme.json), which tailwind.config.js
+// spreads into theme.extend.colors.
 export const DIGEST_COLOR_KEYS = {
   NEW_MERGER: 'new-merger',
   CLEARED: 'cleared',
@@ -178,13 +189,14 @@ export const DIGEST_COLOR_KEYS = {
 };
 
 // Digest.jsx: color key → grouped Tailwind classes used across section headers,
-// summary cards, and table rows. Full class names are required so Tailwind's
+// summary cards, and table rows. `tint` is the section's flat tone (its fill at
+// 16% over white, as the merger cards tint theirs at 18%), worn by its heading
+// band and its summary card. Full class names are required so Tailwind's
 // scanner can detect them at build time (dynamic interpolation gets purged).
 //
 // `text` is the link colour inside the tables, so it uses each family's `dark`
-// shade — the DEFAULT fills are chosen to work as bars and dots and several of
-// them (cleared, phase-1, declined, phase-2-referral) sit under 4.5:1 as small
-// text on white. `hoverText` adds an underline rather than another colour step:
+// shade (tone 30, its container ink), which clears 4.5:1 on white and on the
+// section's tint. `hoverText` adds an underline rather than another colour step:
 // it keeps a hover cue now that resting and hover share a shade, and means the
 // links aren't distinguished from the surrounding cell text by colour alone
 // (WCAG 1.4.1).
@@ -192,11 +204,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.NEW_MERGER]: {
     borderLeft: 'border-l-new-merger',
     borderLight: 'border-new-merger-light/20',
-    headerBg: 'from-new-merger-pale/50',
+    tint: 'bg-[#e9e3e9]',  // new-merger #785274 at 16% over white
     text: 'text-new-merger-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-new-merger-pale',
-    cardTo: 'to-new-merger-pale/50',
     cardBorder: 'border-new-merger-light/30',
     groupHoverText: 'group-hover:text-new-merger-dark',
     labelText: 'text-new-merger-dark',
@@ -204,11 +214,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CLEARED]: {
     borderLeft: 'border-l-cleared',
     borderLight: 'border-cleared-light/20',
-    headerBg: 'from-cleared-pale/50',
+    tint: 'bg-[#d6e7e3]',  // cleared #006c50 at 16% over white
     text: 'text-cleared-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-cleared-pale',
-    cardTo: 'to-cleared-pale/50',
     cardBorder: 'border-cleared-light/30',
     groupHoverText: 'group-hover:text-cleared-dark',
     labelText: 'text-cleared-dark',
@@ -216,11 +224,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.DECLINED]: {
     borderLeft: 'border-l-declined',
     borderLight: 'border-declined-light/20',
-    headerBg: 'from-declined-pale/50',
+    tint: 'bg-[#f1dfde]',  // declined #a73830 at 16% over white
     text: 'text-declined-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-declined-pale',
-    cardTo: 'to-declined-pale/50',
     cardBorder: 'border-declined-light/30',
     groupHoverText: 'group-hover:text-declined-dark',
     labelText: 'text-declined-dark',
@@ -228,11 +234,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CEASED]: {
     borderLeft: 'border-l-ceased',
     borderLight: 'border-ceased-light/20',
-    headerBg: 'from-ceased-pale/50',
+    tint: 'bg-[#eae1f3]',  // ceased #7a42b2 at 16% over white
     text: 'text-ceased-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-ceased-pale',
-    cardTo: 'to-ceased-pale/50',
     cardBorder: 'border-ceased-light/30',
     groupHoverText: 'group-hover:text-ceased-dark',
     labelText: 'text-ceased-dark',
@@ -240,11 +244,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL]: {
     borderLeft: 'border-l-tribunal-appeal',
     borderLight: 'border-tribunal-appeal-light/20',
-    headerBg: 'from-tribunal-appeal-pale/50',
+    tint: 'bg-[#d6e6f1]',  // tribunal-appeal #0060aa at 16% over white
     text: 'text-tribunal-appeal-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-tribunal-appeal-pale',
-    cardTo: 'to-tribunal-appeal-pale/50',
     cardBorder: 'border-tribunal-appeal-light/30',
     groupHoverText: 'group-hover:text-tribunal-appeal-dark',
     labelText: 'text-tribunal-appeal-dark',
@@ -252,11 +254,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2_REFERRAL]: {
     borderLeft: 'border-l-phase-2-referral',
     borderLight: 'border-phase-2-referral-light/20',
-    headerBg: 'from-phase-2-referral-pale/50',
+    tint: 'bg-[#ede3d6]',  // phase-2-referral #904d00 at 16% over white
     text: 'text-phase-2-referral-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-phase-2-referral-pale',
-    cardTo: 'to-phase-2-referral-pale/50',
     cardBorder: 'border-phase-2-referral-light/30',
     groupHoverText: 'group-hover:text-phase-2-referral-dark',
     labelText: 'text-phase-2-referral-dark',
@@ -264,11 +264,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_1]: {
     borderLeft: 'border-l-phase-1',
     borderLight: 'border-phase-1-light/20',
-    headerBg: 'from-phase-1-pale/50',
+    tint: 'bg-[#e9e4dd]',  // phase-1 #785928 at 16% over white
     text: 'text-phase-1-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-phase-1-pale',
-    cardTo: 'to-phase-1-pale/50',
     cardBorder: 'border-phase-1-light/30',
     groupHoverText: 'group-hover:text-phase-1-dark',
     labelText: 'text-phase-1-dark',
@@ -276,11 +274,9 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.PHASE_2]: {
     borderLeft: 'border-l-phase-2',
     borderLight: 'border-phase-2-light/20',
-    headerBg: 'from-phase-2-pale/50',
+    tint: 'bg-[#e5e3f1]',  // phase-2 #5d53a7 at 16% over white
     text: 'text-phase-2-dark',
     hoverText: 'hover:underline',
-    cardFrom: 'from-phase-2-pale',
-    cardTo: 'to-phase-2-pale/50',
     cardBorder: 'border-phase-2-light/30',
     groupHoverText: 'group-hover:text-phase-2-dark',
     labelText: 'text-phase-2-dark',

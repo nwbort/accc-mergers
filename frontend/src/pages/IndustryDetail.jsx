@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
-import { FaChevronRight } from 'react-icons/fa';
+import { ChevronRightIcon } from '../icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorCard from '../components/ErrorCard';
 import IndustryMergerGroups from '../components/IndustryMergerGroups';
@@ -182,7 +182,7 @@ function IndustryDetail() {
         <div className={`${CARD} p-6 mb-6 card-accent`}>
           <div className="pt-1 flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl type-emphasized text-gray-900">
                 {industryName}
               </h1>
               <p className="text-sm text-gray-500 mt-1">
@@ -236,7 +236,7 @@ function IndustryDetail() {
             <h2 className={`${CARD_TITLE} mb-3`}>
               Sub-industries
             </h2>
-            <ul className="divide-y divide-gray-50">
+            <ul className="divide-y divide-surface-container-high">
               {children.map((child) => (
                 <li key={child.code}>
                   <Link
@@ -251,7 +251,7 @@ function IndustryDetail() {
                       <span className="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-lg text-xs font-semibold bg-primary/10 text-primary tabular-nums">
                         {child.merger_count ?? 0}
                       </span>
-                      <FaChevronRight className="w-3 h-3 text-gray-300 group-hover:text-primary transition-colors" aria-hidden="true" />
+                      <ChevronRightIcon className="w-3 h-3 text-gray-300 group-hover:text-primary transition-colors" aria-hidden="true" />
                     </span>
                   </Link>
                 </li>

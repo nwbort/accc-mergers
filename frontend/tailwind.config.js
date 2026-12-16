@@ -1,3 +1,24 @@
+import { readFileSync } from 'node:fs';
+// The extension is needed: tailwindcss has no exports map, and Node's ESM
+// loader (which Tailwind tries before jiti) won't guess it.
+import defaultTheme from 'tailwindcss/defaultTheme.js';
+import { NAV_SCREENS } from './src/constants/navScreens.js';
+
+// Generated, never hand-edited: see src/theme/m3.js.
+const m3 = JSON.parse(readFileSync(new URL('./src/theme/m3-theme.json', import.meta.url), 'utf8'));
+
+// Tailwind's screens plus the navbar's two of its own (`nav-social:`,
+// `nav-full:`; see src/constants/navScreens.js), in width order. Not under
+// `extend`, which would append them after 2xl: min-width variants only
+// cascade correctly when the screens are sorted.
+const screens = Object.fromEntries(
+  Object.entries({
+    ...defaultTheme.screens,
+    'nav-social': NAV_SCREENS.social,
+    'nav-full': NAV_SCREENS.full,
+  }).sort(([, a], [, b]) => parseFloat(a) - parseFloat(b)),
+);
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -10,156 +31,85 @@ export default {
     "./prerender.js",
   ],
   theme: {
+    screens,
     extend: {
       colors: {
-        // Material 3 colour roles, for /merged (the Australia Merged deck) and
-        // nothing else yet. The deck wears the Android app's Material 3
-        // Expressive language, which needs the tonal surface ladder and the
-        // container roles that the site's own palette doesn't have.
-        //
-        // Namespaced `m3-*` on purpose: the full redesign (PR #1138) replaces
-        // the site's colours, greys and shape scale with these roles
-        // unprefixed, and would restyle every page. Until that lands these sit
-        // beside the existing tokens and change nothing. When it does, these
-        // entries fold into it and `m3-` drops off.
-        //
-        // Values are that branch's generated scheme (src/theme/m3-theme.json:
-        // material-color-utilities, TonalSpot, 2025 spec, seeded on the brand
-        // green), with `primary` kept as the brand green itself, as the app's
-        // own scheme does (ui/theme/Theme.kt).
-        m3: {
-          'primary': '#335145',
-          'on-primary': '#ffffff',
-          'primary-container': '#aff0d5',
-          'on-primary-container': '#195c47',
-          'secondary': '#4d645a',
-          'secondary-container': '#cee9db',
-          'on-secondary-container': '#3f574d',
-          'tertiary': '#2e6770',
-          'tertiary-container': '#b9f2fd',
-          'on-tertiary-container': '#225d66',
-          'on-surface': '#2b3530',
-          'on-surface-variant': '#57615c',
-          'outline': '#737d77',
-          'outline-variant': '#aab4ae',
-          'surface': '#f6faf6',
-          'surface-dim': '#d2ddd6',
-          'surface-container-lowest': '#ffffff',
-          'surface-container-low': '#eff5f0',
-          'surface-container': '#e8f0ea',
-          'surface-container-high': '#e2eae4',
-          'surface-container-highest': '#dae5de',
-        },
-        primary: '#335145',
-        'primary-light': '#4a6d5e',
+        // Material 3 colour roles, built by Google's material-color-utilities
+        // from the brand green (src/theme/m3.js, written to m3-theme.json by
+        // `npm run theme`). Cards are `surface-container-lowest` (white) on a
+        // `surface-container-low` page: M3 tells surfaces apart by tone, not
+        // by shadow. Also the custom colours: each outcome's role set
+        // (`approved`, `approved-container`, …) and the event kinds'
+        // containers (`blue-container`, …), harmonised to the brand green.
+        ...m3.colors,
+        // The colour families older code reads as DEFAULT/light/dark/pale
+        // (`phase-2-dark`, `tribunal-appeal-pale`, …), each now one tonal
+        // palette of the scheme read at fixed tones: see src/theme/m3.js.
+        // `ceased` replaces the role of the same name with an object whose
+        // DEFAULT is that role.
+        ...m3.families,
+        // /merged (the Australia Merged deck) was built before this theme
+        // landed, on the same roles namespaced `m3-*`. Kept as an alias of the
+        // generated scheme so the deck needs no rewrite; new code uses the
+        // unprefixed roles.
+        m3: m3.colors,
         'primary-dark': '#223a30',
-        accent: '#10b981',
-        'accent-light': '#34d399',
-        'accent-dark': '#059669',
-        surface: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-        },
-        // Custom theme colors for digest sections
-        'new-merger': {
-          DEFAULT: '#5B3758',
-          light: '#8B6787',
-          dark: '#3D2539',
-          pale: '#F3EBF2',
-        },
-        // `dark` is the shade used for text on white/pale surfaces, so it
-        // has to clear 4.5:1 there (WCAG 1.4.3) — the DEFAULT green is a fill
-        // colour and only reaches 2.5:1 as small text.
-        'cleared': {
-          DEFAULT: '#10b981',
-          light: '#34d399',
-          dark: '#047857',
-          pale: '#D1FAE5',
-        },
-        'declined': {
-          DEFAULT: '#f49097',
-          light: '#F9B5BA',
-          dark: '#C42A38',
-          pale: '#FEE7E9',
-        },
-        'ceased': {
-          DEFAULT: '#9333ea',
-          light: '#c084fc',
-          dark: '#7e22ce',
-          pale: '#faf5ff',
-        },
-        'tribunal-appeal': {
-          DEFAULT: '#2563eb',
-          light: '#60a5fa',
-          dark: '#1d4ed8',
-          pale: '#DBEAFE',
-        },
-        'phase-1': {
-          DEFAULT: '#B8935C',
-          light: '#D4B384',
-          // Deep enough to clear 4.5:1 as small text on both white and the
-          // pale fill it's paired with in the phase pills.
-          dark: '#6F562F',
-          pale: '#FCECC9',
-        },
-        'phase-2': {
-          DEFAULT: '#52489c',
-          light: '#7B72B8',
-          dark: '#3A3372',
-          pale: '#E8E5F3',
-        },
-        'phase-2-referral': {
-          DEFAULT: '#d97706',
-          light: '#f59e0b',
-          dark: '#b45309',
-          pale: '#fef3c7',
-        },
-        // Waiver merger type. Currently the same amber family as
-        // phase-2-referral (see issue #668) — kept as a distinct token so the
-        // two unrelated concepts can diverge without a find-and-replace.
-        'waiver': {
-          DEFAULT: '#fbbf24',
-          light: '#fcd34d',
-          dark: '#b45309',
-          pale: '#fffbeb',
-        },
+        // Tailwind's grey, replaced by tones of the scheme's neutral palette
+        // so every `text-gray-*` and `bg-gray-*` in the codebase sits in the
+        // same tonal family as the surfaces. Contrast pinned by
+        // src/theme/__tests__/m3Theme.test.js.
+        gray: m3.gray,
       },
+      // M3 elevation levels, tinted toward the neutral palette. Cards rest at
+      // level 0 (tone does the work) and rise to level 2 on hover; menus and
+      // dialogs sit at level 3.
       boxShadow: {
-        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
-        'card': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04)',
-        'card-hover': '0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04)',
-        'elevated': '0 20px 40px -12px rgba(0, 0, 0, 0.1)',
+        'glass': '0 1px 3px 1px rgba(20, 27, 24, 0.08), 0 1px 2px rgba(20, 27, 24, 0.12)',
+        'card': '0 0 0 0 rgba(0, 0, 0, 0)',
+        'card-hover': '0 2px 6px 2px rgba(20, 27, 24, 0.08), 0 1px 2px rgba(20, 27, 24, 0.12)',
+        'elevated': '0 4px 8px 3px rgba(20, 27, 24, 0.1), 0 1px 3px rgba(20, 27, 24, 0.14)',
       },
+      // Material 3 Expressive's rounder shape scale (the app's AppShapes):
+      // chips and badges 8, fields 12, small cards 16, cards 24, hero blocks
+      // and dialogs 32.
       borderRadius: {
-        'xl': '0.75rem',
-        '2xl': '1rem',
-        '3xl': '1.5rem',
-        // Material 3 Expressive's shape scale (the Android app's AppShapes),
-        // for /merged. Namespaced for the same reason as the m3 colours: the
-        // redesign rounds the site's own scale and this must not do that yet.
+        'md': '0.5rem',
+        'lg': '0.75rem',
+        'xl': '1rem',
+        '2xl': '1.5rem',
+        '3xl': '2rem',
+        '4xl': '2.5rem',
+        // /merged's namespaced copy of the app's AppShapes, from before the
+        // site's own scale was rounded. Kept so the deck needs no rewrite.
         'm3-xs': '0.5rem',
         'm3-sm': '0.75rem',
         'm3-md': '1.25rem',
         'm3-lg': '1.5rem',
         'm3-xl': '2rem',
       },
-      backdropBlur: {
-        'xs': '2px',
-      },
-      // M3 motion: the emphasized curve for things that move or fade, and the
+      // M3 motion: the emphasized curve for things that move or fade, and an
       // expressive spring (a little overshoot) for things that grow, press or
-      // change shape. Added, not defaulted — the site's existing transitions
-      // keep whatever easing they already have.
+      // change shape. The default curve is the emphasized one, so every
+      // `transition-*` utility moves the M3 way.
       transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.2, 0, 0, 1)',
+        'emphasized': 'cubic-bezier(0.2, 0, 0, 1)',
+        'spring': 'cubic-bezier(0.34, 1.45, 0.64, 1)',
+        // /merged's names for the same two curves.
         'm3-emphasized': 'cubic-bezier(0.2, 0, 0, 1)',
         'm3-spring': 'cubic-bezier(0.34, 1.45, 0.64, 1)',
       },
+      backdropBlur: {
+        'xs': '2px',
+      },
       animation: {
         'gradient': 'gradient 8s ease infinite',
-        'fade-in': 'fadeIn 0.15s ease-out',
-        'slide-up': 'slideUp 0.15s ease-out',
+        'fade-in': 'fadeIn 0.3s cubic-bezier(0.2, 0, 0, 1)',
+        'slide-up': 'slideUp 0.35s cubic-bezier(0.34, 1.45, 0.64, 1)',
+        'pop-in': 'popIn 0.4s cubic-bezier(0.34, 1.45, 0.64, 1)',
+        // A card revealed by "Show more" (CardCollapseGrid), rising and
+        // springing into place. `both` so a staggered card waits unseen.
+        'card-in': 'cardIn 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) both',
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
         // /merged: a card's contents springing in as it lands.
         'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',
@@ -227,9 +177,17 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        popIn: {
+          '0%': { opacity: '0', transform: 'scale(0.92)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
         pulseSoft: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.5' },
+        },
+        cardIn: {
+          '0%': { opacity: '0', transform: 'translateY(16px) scale(0.96)' },
+          '100%': { opacity: '1', transform: 'none' },
         },
         m3Rise: {
           '0%': { opacity: '0', transform: 'translateY(10px)' },

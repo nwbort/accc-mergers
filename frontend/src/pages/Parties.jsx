@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
-import { FaArrowRightLong } from 'react-icons/fa6';
+import { ArrowRightAltIcon } from '../icons';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import Treemap from '../components/Treemap';
@@ -66,7 +66,7 @@ function Parties() {
         {/* Header: title + compact summary stat */}
         <header className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+            <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
               Merger parties
             </h1>
             <p className="mt-1 text-sm text-gray-500 max-w-xl">
@@ -123,12 +123,12 @@ function Parties() {
                   No parties match &ldquo;{debouncedSearch.trim()}&rdquo;
                 </p>
               ) : (
-                <ul className="divide-y divide-gray-50">
+                <ul className="divide-y divide-surface-container-high">
                   {results.map((party) => (
                     <li key={party.id}>
                       <Link
                         to={partyPath(party.id, party.name)}
-                        className="group flex items-center justify-between gap-3 py-3 px-2 -mx-2 rounded-lg hover:bg-gray-50/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="group flex items-center justify-between gap-3 py-3 px-2 -mx-2 rounded-lg hover:bg-gray-900/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <span className="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors truncate">
                           {party.name}
@@ -137,7 +137,7 @@ function Parties() {
                           <span className="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-lg text-xs font-semibold bg-primary/10 text-primary tabular-nums">
                             {party.merger_count}
                           </span>
-                          <FaArrowRightLong className="h-3 w-3 text-gray-300 group-hover:text-primary transition-colors" />
+                          <ArrowRightAltIcon className="h-3 w-3 text-gray-300 group-hover:text-primary transition-colors" />
                         </span>
                       </Link>
                     </li>

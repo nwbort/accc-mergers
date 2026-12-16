@@ -22,50 +22,40 @@ const approval = {
 };
 
 describe('RecentDeterminationsCards', () => {
-  it('flags a conditional approval', () => {
+  it('folds conditions into the outcome line', () => {
     renderCards([{ ...approval, has_conditions: true }]);
     expect(screen.getByText('Approved')).toBeInTheDocument();
-    expect(screen.getByText('With conditions')).toBeInTheDocument();
+    expect(screen.getByText(/with conditions/)).toBeInTheDocument();
   });
 
   it('leaves an unconditional approval unflagged', () => {
     renderCards([approval]);
     expect(screen.getByText('Approved')).toBeInTheDocument();
-    expect(screen.queryByText('With conditions')).not.toBeInTheDocument();
+    expect(screen.queryByText(/with conditions/)).not.toBeInTheDocument();
   });
 
   it('does not flag conditions on a determination that is not an approval', () => {
     // has_conditions is only meaningful alongside "Approved"; a stale flag on
     // any other outcome must not surface.
     renderCards([{ ...approval, determination: 'Not approved', has_conditions: true }]);
-    expect(screen.queryByText('With conditions')).not.toBeInTheDocument();
+    expect(screen.queryByText(/with conditions/)).not.toBeInTheDocument();
   });
 
-  it('still shows the waiver chip alongside the conditions chip', () => {
+  it('shows the waiver badge alongside the conditions', () => {
     renderCards([{ ...approval, is_waiver: true, has_conditions: true }]);
     expect(screen.getByText('Waiver')).toBeInTheDocument();
-    expect(screen.getByText('With conditions')).toBeInTheDocument();
+    expect(screen.getByText(/with conditions/)).toBeInTheDocument();
   });
 
-  it('flags a determination decided in Phase 2', () => {
+  it('shows one date, in the merger list format, and no stage', () => {
     renderCards([{ ...approval, determination: 'Not approved', stage: 'Phase 2 - detailed assessment' }]);
-    expect(screen.getByText('Phase 2')).toBeInTheDocument();
+    expect(screen.getByText('Determined 11 Aug 2026')).toBeInTheDocument();
+    expect(screen.queryByText(/Phase 2/)).not.toBeInTheDocument();
   });
 
-  it('leaves a Phase 1 determination unflagged', () => {
-    renderCards([{ ...approval, stage: 'Phase 1 - initial assessment' }]);
-    expect(screen.queryByText('Phase 2')).not.toBeInTheDocument();
-  });
-
-  it('does not duplicate the Phase 2 chip on the referral event itself', () => {
-    renderCards([
-      {
-        ...approval,
-        determination: 'Referred to phase 2',
-        determination_type: 'phase_transition',
-        stage: 'Phase 2 - detailed assessment',
-      },
-    ]);
-    expect(screen.queryByText('Phase 2')).not.toBeInTheDocument();
+  it('links the whole card to the matter', () => {
+    renderCards([approval]);
+    expect(screen.getByRole('link', { name: 'View merger details for Alpha acquires Beta' }))
+      .toHaveAttribute('href', expect.stringContaining('/mergers/MN-0001'));
   });
 });

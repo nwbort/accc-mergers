@@ -186,15 +186,15 @@ describe('Current status', () => {
 
     // Waivers are running slower than usual, notifications faster — the two
     // directions have to reach for different ends of the outcome palette.
-    expect(within(headline('Waiver')).getByText('17')).toHaveClass('text-declined-dark');
+    expect(within(headline('Waiver')).getByText('17')).toHaveClass('text-refused');
     expect(
       within(headline('Notification – phase 1')).getByText('18.5')
-    ).toHaveClass('text-cleared-dark');
+    ).toHaveClass('text-approved');
 
     // Only the direction is tinted — "than usual" is grammar, not a finding.
     const waiver = headline('Waiver');
-    expect(within(waiver).getByText('4 business days slower')).toHaveClass('text-declined-dark');
-    expect(within(waiver).getByText('than usual')).toHaveClass('text-gray-500');
+    expect(within(waiver).getByText('4 business days slower')).toHaveClass('text-refused');
+    expect(within(waiver).getByText('than usual')).toHaveClass('text-gray-600');
   });
 
   it('gives the 90th percentile under each headline', async () => {

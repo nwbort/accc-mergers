@@ -1,6 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import ConfettiBurst from './ConfettiBurst';
-import MaterialShape from './MaterialShape';
+import MergedGlyph from './MergedGlyph';
 import ShapeConfetti from './ShapeConfetti';
 import { outcomeShape, shapeClipPath } from '../utils/materialShapes';
 import { sheetTone } from '../constants/mergedTones';
@@ -66,7 +66,7 @@ function Eyebrow({ card }) {
   if (!card.eyebrow && !card.glyph) return null;
   return (
     <p className="mb-4 flex items-center gap-3 text-sm font-semibold opacity-80">
-      {card.glyph && <MaterialShape status={card.glyph} size={36} decorative />}
+      {card.glyph && <MergedGlyph status={card.glyph} size={36} decorative />}
       <span>{card.eyebrow}</span>
     </p>
   );
@@ -164,7 +164,7 @@ function Rows({ rows }) {
     <ul className="my-3 flex list-none flex-col gap-2.5 p-0">
       {rows.map((row) => (
         <li key={row.text} className="flex min-w-0 items-center gap-3">
-          <MaterialShape status={row.glyph} size={28} decorative />
+          <MergedGlyph status={row.glyph} size={28} decorative />
           <span className="min-w-0">
             <ReactMarkdown components={INLINE}>{row.text}</ReactMarkdown>
           </span>
@@ -273,8 +273,9 @@ function Bars({ bars, caption, unit, height = 'h-44' }) {
   );
 }
 
+// Stripes of #335145, solid and at 35%.
 const PARTIAL_FILL =
-  'bg-[repeating-linear-gradient(135deg,#335145_0_5px,color-mix(in_srgb,#335145_35%,transparent)_5px_10px)]';
+  'bg-[repeating-linear-gradient(135deg,#335145_0_5px,rgb(51_81_69/0.35)_5px_10px)]';
 
 /** The year's inflow, month by month. */
 function Months({ months, year }) {
@@ -414,8 +415,8 @@ function Rail({ rail }) {
               day > frame.filled
                 ? 'bg-[color-mix(in_srgb,currentColor_16%,transparent)]'
                 : day > rail.statutory
-                  ? 'bg-red-700'
-                  : 'bg-emerald-700'
+                  ? 'bg-refused'
+                  : 'bg-approved'
             }`}
           />
         ))}
@@ -479,8 +480,8 @@ const PILL =
 // in the deck.
 const ANSWER_FILLS = {
   default: {
-    pill: 'bg-emerald-700 text-white',
-    onPill: '!bg-white !text-emerald-700',
+    pill: 'bg-approved text-on-approved',
+    onPill: '!bg-white !text-approved',
     badge: '',
     bar: undefined,
   },
@@ -493,7 +494,7 @@ const ANSWER_FILLS = {
 };
 const TINTED_TONES = new Set(['cleared', 'refused', 'phase-2', 'appeal']);
 
-const WRONG_FILL = { pill: 'bg-red-700 text-white', onPill: '!bg-white !text-red-700' };
+const WRONG_FILL = { pill: 'bg-refused text-on-refused', onPill: '!bg-white !text-refused' };
 
 // Once answered, the list collapses to the reader's own pick: the faded
 // pills nobody can press again are noise, and on a phone they push the reveal
@@ -549,7 +550,7 @@ function Quiz({ card, year, answered, onAnswer, fresh }) {
                 // own colour as the glyph, so it reads against the fill
                 // instead of disappearing into it.
                 <span className="animate-m3-pop motion-reduce:animate-none">
-                  <MaterialShape
+                  <MergedGlyph
                     status={isAnswer ? 'Approved' : 'Not approved'}
                     size={26}
                     decorative
@@ -576,7 +577,7 @@ function Quiz({ card, year, answered, onAnswer, fresh }) {
                 fresh && !correct ? 'animate-m3-wobble motion-reduce:animate-none' : ''
               }`}
             >
-              <MaterialShape
+              <MergedGlyph
                 status={correct ? 'Approved' : 'Not approved'}
                 size={32}
                 decorative
@@ -651,7 +652,12 @@ export default function MergedCard({ card, year, answer, onAnswer, fresh, slot, 
       // No scroll-mt here: `.merged-snap` sets scroll-padding-top on the
       // document (index.css), and a margin as well would land every card a
       // second navbar's height down the page.
-      className="flex min-h-[calc(100svh-4rem)] snap-start flex-col items-center justify-center px-4 pb-24 pt-14 sm:px-6"
+      //
+      // The height is what lies between the top navbar and the phone bottom
+      // navigation bar (--bottom-bar, unset from md), so a card that fits is
+      // centred in what the reader can see, and pb-24 still clears the
+      // floating toolbar, which sits just above that bar.
+      className="flex min-h-[calc(100svh-4rem-var(--bottom-bar,0px))] snap-start flex-col items-center justify-center px-4 pb-24 pt-14 sm:px-6"
     >
       <article
         className={`group relative mx-auto w-full min-w-0 max-w-2xl overflow-hidden rounded-m3-xl p-6 sm:p-10 ${sheetTone(card.tone)}`}

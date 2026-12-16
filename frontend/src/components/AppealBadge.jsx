@@ -1,5 +1,5 @@
-import { FaGavel } from 'react-icons/fa';
-import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
+import { GavelIcon } from '../icons';
+import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Under appeal at the Australian Competition Tribunal';
 
@@ -20,12 +20,12 @@ function AppealBadge({ className = '', solid = false, glyph = false }) {
   if (glyph) {
     return (
       <span
-        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-indigo-700 text-white border-indigo-700 ${className}`}
+        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-appeal text-on-appeal border-appeal ${className}`}
         role="img"
         aria-label={ARIA_LABEL}
         title="Under appeal"
       >
-        <FaGavel className="w-3 h-3" aria-hidden="true" />
+        <GavelIcon className="w-3 h-3" aria-hidden="true" />
       </span>
     );
   }
@@ -34,8 +34,8 @@ function AppealBadge({ className = '', solid = false, glyph = false }) {
     <span
       className={`inline-flex items-center border ${
         solid
-          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-indigo-700 text-white border-indigo-700`
-          : 'px-2 py-1 rounded-md text-xs font-medium leading-none bg-indigo-50 text-indigo-700 border-indigo-200/60'
+          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-appeal text-on-appeal border-appeal`
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-appeal-container text-on-appeal-container border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}
@@ -43,7 +43,7 @@ function AppealBadge({ className = '', solid = false, glyph = false }) {
       {/* The same glyph, and the same treatment of it, StatusBadge gives a
           determination — so an appeal standing next to an outcome reads as its
           peer rather than as an afterthought pinned beside it. */}
-      <FaGavel className="w-3 h-3 mr-1.5 flex-shrink-0" aria-hidden="true" />
+      <GavelIcon className="w-3 h-3 mr-1.5 flex-shrink-0" aria-hidden="true" />
       Under appeal
     </span>
   );

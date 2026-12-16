@@ -420,7 +420,7 @@ describe('Australia Merged', () => {
     // A day of the week has no cleared/refused reading, so it does not wear
     // the green that means "cleared" everywhere else in the deck.
     expect(screen.getByRole('button', { name: 'Friday' }).className).toContain('bg-blue-900');
-    expect(screen.getByRole('button', { name: 'Ampol' }).className).toContain('bg-emerald-700');
+    expect(screen.getByRole('button', { name: 'Ampol' }).className).toContain('bg-approved');
   });
 
   it('scores any of several right answers on a dead heat', async () => {
@@ -445,7 +445,7 @@ describe('Australia Merged', () => {
     expect(screen.getByText('Correct')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Score: 1 of 3' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Australian Venue Co' }).className)
-      .toContain('bg-emerald-700');
+      .toContain('bg-approved');
   });
 
   // --- anonymous usage counts -------------------------------------------

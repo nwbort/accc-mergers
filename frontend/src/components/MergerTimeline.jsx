@@ -62,14 +62,24 @@ const MIN_BAND_PX = 4;
 const SOON_PIP_PX = 24;
 const SOON_PIP_GAP_PX = 10;
 
-// Extensions are hatched rather than filled: they're time added to the clock,
-// not an event, so they read apart from both the dots and the solid forecast
-// band. Translucent, so the progress fill still shows through where it has
-// run into an extended stretch.
-const EXTENSION_HATCH = {
-  backgroundImage:
-    'repeating-linear-gradient(-45deg, rgba(71, 85, 105, 0.6) 0 2px, rgba(71, 85, 105, 0.15) 2px 5px)',
-};
+// The line is M3 Expressive's linear progress indicator: an active indicator
+// in primary up to where the matter has got, a gap, then the rest of the track
+// in secondary-container, ending on a stop indicator. Flat throughout, not the
+// wavy variant.
+const TRACK_PX = 8;
+// Clear space between the active indicator, the marker at its end and the
+// track that resumes after it.
+const TRACK_GAP_PX = 4;
+// The "today" handle is M3's slider handle: a narrow upright pill.
+const HANDLE_HALF_PX = 2;
+// The determination dot (h-4 w-4).
+const DOT_HALF_PX = 8;
+
+// Extensions are a band laid behind the line rather than a mark on it: time
+// added to the clock, not an event, so they read apart from both the dots and
+// the forecast pill. A tonal tertiary pill, outlined so it still clears 3:1
+// against the card (WCAG 1.4.11), with the line running through it.
+const EXTENSION_BAND_PX = TRACK_PX + 8;
 
 // Centre of a fixed-width label box, in px along the track, clamped to keep the
 // box inside the track exactly as the CSS clamp() on midStyle does.
@@ -120,10 +130,10 @@ function HintPanel({ hint, onClose }) {
   return (
     <div
       id={HINT_PANEL_ID}
-      className="mt-3 w-full sm:max-w-sm rounded-xl border border-gray-200 bg-gray-50/80 p-3"
+      className="mt-3 w-full sm:max-w-sm rounded-xl bg-surface-container-low px-4 py-3"
     >
       <div className="flex items-start gap-2">
-        <p className="flex-1 text-xs font-semibold uppercase tracking-wider text-phase-1-dark">
+        <p className="flex-1 text-sm font-semibold text-phase-1-dark">
           {hint.title}
         </p>
         <button
@@ -555,6 +565,13 @@ function MergerTimeline({ merger }) {
   else if (isComplete || overdue) fillPct = 100;
   else fillPct = todayPct ?? 0;
 
+  // How far either side of the fill's end the line stands clear: the marker
+  // sitting there (the today handle, or a determination dot) and a gap. An
+  // overdue matter's fill simply runs into the deadline.
+  let cutPx = 0;
+  if (todayPct !== null) cutPx = HANDLE_HALF_PX + TRACK_GAP_PX;
+  else if (decisionPct !== null || endIsOutcome) cutPx = DOT_HALF_PX + TRACK_GAP_PX;
+
   // A single mid-axis marker: the determination (decided) or "today" (running).
   // These are mutually exclusive.
   const midPct = decisionPct !== null ? decisionPct : todayPct;
@@ -629,10 +646,10 @@ function MergerTimeline({ merger }) {
     endNote = durationStr;
   } else if (overdue) {
     endNote = 'Overdue';
-    endNoteClass = 'font-medium text-amber-700';
+    endNoteClass = 'font-medium text-on-amber-container';
   } else if (dueToday) {
     endNote = 'Due today';
-    endNoteClass = 'font-medium text-amber-700';
+    endNoteClass = 'font-medium text-on-amber-container';
   }
 
   // No nowrap on labels so multi-word endpoint labels wrap within the fixed
@@ -670,7 +687,7 @@ function MergerTimeline({ merger }) {
           {midPct !== null && (
             <span
               className={`${aboveLine} ${
-                midIsDetermination ? labelClass : 'text-xs font-semibold text-primary uppercase tracking-wider'
+                midIsDetermination ? labelClass : 'text-xs font-semibold text-primary tracking-wide'
               }`}
               style={midStyle}
             >
@@ -682,7 +699,7 @@ function MergerTimeline({ merger }) {
               the "Today" label above. */}
           {showExpectedLabel && (
             <span
-              className={`${aboveLine} text-[10px] font-semibold text-phase-1-dark uppercase tracking-wider leading-tight`}
+              className={`${aboveLine} text-[11px] font-semibold text-phase-1-dark tracking-wide leading-tight`}
               style={expectedStyle}
             >
               Expected determination
@@ -693,7 +710,7 @@ function MergerTimeline({ merger }) {
               "Today" label. */}
           {showSoonLabel && (
             <span
-              className={`${aboveLine} text-[10px] font-semibold text-phase-1-dark uppercase tracking-wider leading-tight`}
+              className={`${aboveLine} text-[11px] font-semibold text-phase-1-dark tracking-wide leading-tight`}
               style={soonLabelStyle}
             >
               Expected determination soon
@@ -701,31 +718,45 @@ function MergerTimeline({ merger }) {
           )}
 
           {/* The line */}
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-3.5">
-            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-gray-100" />
-            <div
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-primary transition-[width] duration-500"
-              style={{ width: `${fillPct}%` }}
-            />
-            {/* Timeline extensions, drawn under every marker so the dots stay on
-                top where one falls inside an extended stretch. */}
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2" style={{ height: `${EXTENSION_BAND_PX}px` }}>
+            {/* Timeline extensions, behind the line so it runs through them. */}
             {extensions.map((ext) => (
               <HintMarker
                 key={ext.id}
                 hintId={ext.id}
                 openHintId={openHintId}
                 onToggle={toggleHint}
-                className="absolute top-1/2 -translate-y-1/2 h-3 rounded-sm ring-1 ring-white cursor-help"
+                className="absolute top-1/2 -translate-y-1/2 rounded-full bg-tertiary-container ring-1 ring-inset ring-tertiary/70 cursor-help"
                 style={{
-                  ...EXTENSION_HATCH,
                   left: `${ext.fromPct}%`,
                   width: `${ext.widthPct}%`,
                   minWidth: `${MIN_BAND_PX}px`,
+                  height: `${EXTENSION_BAND_PX}px`,
                 }}
                 title={ext.title}
                 label={ext.label}
               />
             ))}
+            {/* The rest of the track, after the gap beyond the marker. */}
+            {fillPct < 100 && (
+              <div
+                className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-secondary-container"
+                style={{ left: `calc(${fillPct}% + ${cutPx}px)`, height: `${TRACK_PX}px` }}
+              >
+                {/* M3's stop indicator: where the track, and the clock, end. */}
+                {!endIsOutcome && (
+                  <span
+                    className="absolute top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-primary"
+                    style={{ right: `${(TRACK_PX - 4) / 2}px` }}
+                  />
+                )}
+              </div>
+            )}
+            {/* The active indicator, up to the gap before the marker. */}
+            <div
+              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary"
+              style={{ width: `max(0px, calc(${fillPct}% - ${cutPx}px))`, height: `${TRACK_PX}px` }}
+            />
             {/* Phase 1 determination marker (referred to Phase 2). Smaller and
                 unlabelled — details shown on hover via the title tooltip. */}
             {phase1Pct !== null && (
@@ -733,7 +764,7 @@ function MergerTimeline({ merger }) {
                 hintId="phase-1"
                 openHintId={openHintId}
                 onToggle={toggleHint}
-                className="absolute top-1/2 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white cursor-help"
+                className="absolute top-1/2 h-2.5 w-2.5 rounded-full bg-referral-fixed-dim ring-2 ring-white cursor-help"
                 style={{ left: `${phase1Pct}%`, transform: 'translate(-50%, -50%)' }}
                 title={`Referred to Phase 2 · ${formatDateMedium(merger.phase_1_determination_date)}`}
                 label={`Referred to Phase 2 on ${formatDateMedium(merger.phase_1_determination_date)}`}
@@ -769,8 +800,8 @@ function MergerTimeline({ merger }) {
               />
             ))}
 
-            {/* Expected-determination band — a forecast, so it's shaded rather
-                than marked with a dot, keeping actual events (which are dots)
+            {/* Expected-determination band — a forecast, so it's a pill on the
+                track rather than a dot, keeping actual events (which are dots)
                 visually distinct from a prediction. Carries the phase 1 colour
                 the rest of the site uses for that stage. */}
             {expectedLeftPct !== null && (
@@ -778,11 +809,17 @@ function MergerTimeline({ merger }) {
                 hintId="expected"
                 openHintId={openHintId}
                 onToggle={toggleHint}
-                className="absolute top-1/2 -translate-y-1/2 h-3 rounded-full bg-phase-1/50 cursor-help"
+                className="absolute top-1/2 -translate-y-1/2 rounded-full bg-phase-1/60 cursor-help"
                 style={{
                   left: `${expectedLeftPct}%`,
                   width: `${expectedWidthPct}%`,
+                  // Held at today, it is cut back to start after the gap beyond
+                  // the handle, rounded where it now begins.
+                  clipPath: expectedLeftPct === todayPct
+                    ? `inset(0 0 0 ${cutPx}px round ${TRACK_PX / 2}px)`
+                    : undefined,
                   minWidth: `${MIN_BAND_PX}px`,
+                  height: `${TRACK_PX}px`,
                 }}
                 title={expectedTitle}
                 label={expectedTitle}
@@ -799,38 +836,36 @@ function MergerTimeline({ merger }) {
                 hintId="expected"
                 openHintId={openHintId}
                 onToggle={toggleHint}
-                className="absolute top-1/2 -translate-y-1/2 h-3 rounded-full bg-phase-1/50 cursor-help"
+                className="absolute top-1/2 -translate-y-1/2 rounded-full bg-phase-1/60 cursor-help"
                 style={{
                   left: `min(calc(${midPct}% + ${SOON_PIP_GAP_PX}px), calc(100% - ${SOON_PIP_PX}px))`,
                   width: `${SOON_PIP_PX}px`,
+                  height: `${TRACK_PX}px`,
                 }}
                 title="Determination expected soon"
                 label="Determination expected soon"
               />
             )}
 
-            {/* Start node */}
-            <span className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-primary ring-2 ring-white" />
-            {/* End node */}
-            <span
-              className={`absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full ring-2 ring-white ${
-                endIsOutcome ? outcomeDot : 'bg-white border-2 border-gray-300'
-              }`}
-            />
-            {/* Determination marker — rendered after the end node so it stays
-                visible if the determination landed on or past the deadline */}
+            {/* End node: the outcome, when the axis ends on the determination. */}
+            {endIsOutcome && (
+              <span
+                className={`absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
+              />
+            )}
+            {/* Determination marker, at the end of the active indicator. */}
             {decisionPct !== null && (
               <span
-                className={`absolute top-1/2 h-3.5 w-3.5 rounded-full ring-2 ring-white shadow-sm ${outcomeDot}`}
+                className={`absolute top-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
                 style={{ left: `${decisionPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Determination"
               />
             )}
-            {/* Today marker */}
+            {/* Today marker: M3's slider handle, between the gaps. */}
             {todayPct !== null && (
               <span
-                className="absolute top-1/2 h-3.5 w-3.5 rounded-full bg-white ring-2 ring-primary shadow-sm"
+                className="absolute top-1/2 h-6 w-1 rounded-full bg-primary"
                 style={{ left: `${todayPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Today"

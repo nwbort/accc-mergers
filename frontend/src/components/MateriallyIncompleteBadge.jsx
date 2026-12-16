@@ -1,5 +1,5 @@
-import { FaHourglassHalf } from 'react-icons/fa';
-import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
+import { HourglassIcon } from '../icons';
+import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Notification materially incomplete: no effective notification date yet';
 
@@ -23,7 +23,7 @@ function MateriallyIncompleteBadge({ className = '', solid = false, glyph = fals
         aria-label={ARIA_LABEL}
         title="Materially incomplete"
       >
-        <FaHourglassHalf className="w-3 h-3" aria-hidden="true" />
+        <HourglassIcon className="w-3 h-3" aria-hidden="true" />
       </span>
     );
   }
@@ -33,7 +33,7 @@ function MateriallyIncompleteBadge({ className = '', solid = false, glyph = fals
       className={`inline-flex items-center border ${
         solid
           ? `${SOLID_BADGE_SHAPE_CLASSES} bg-gray-600 text-white border-gray-600`
-          : 'px-2 py-1 rounded-md text-xs font-medium leading-none bg-gray-100 text-gray-700 border-gray-300/60'
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-gray-100 text-gray-700 border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}

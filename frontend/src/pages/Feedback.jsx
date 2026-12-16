@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { FaCheckCircle } from 'react-icons/fa';
+import { CheckCircleIcon } from '../icons';
 import { FEEDBACK_ENDPOINT } from '../config';
 import SEO from '../components/SEO';
 import { useTurnstile } from '../hooks/useTurnstile';
-import { CARD } from '../utils/classNames';
+import { CARD, TEXT_FIELD } from '../utils/classNames';
 
 // Matches the textarea's maxLength — a ?message= link can seed the box, but
 // never with more than someone could have typed into it themselves.
@@ -76,21 +76,21 @@ export default function Feedback() {
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         <header className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">Share feedback</h1>
+          <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">Share feedback</h1>
           <p className="mt-1 text-sm text-gray-500">Got a suggestion or spotted an issue? Let me know.</p>
         </header>
 
         <div className={`${CARD} p-8`}>
           {status === 'success' ? (
             <div className="flex items-center gap-3 py-2" role="status">
-              <FaCheckCircle className="h-6 w-6 text-primary shrink-0" aria-hidden="true" />
+              <CheckCircleIcon className="h-6 w-6 text-primary shrink-0" aria-hidden="true" />
               <p className="text-gray-700">Thanks for your feedback!</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <div>
                 <label htmlFor="feedback-message" className="block text-sm font-medium text-gray-700 mb-1">
-                  Message <span className="text-red-600" aria-hidden="true">*</span>
+                  Message <span className="text-error" aria-hidden="true">*</span>
                   <span className="sr-only">(required)</span>
                 </label>
                 <textarea
@@ -103,7 +103,7 @@ export default function Feedback() {
                   rows={5}
                   maxLength={MAX_MESSAGE_LENGTH}
                   disabled={status === 'loading'}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-none disabled:opacity-50"
+                  className={`w-full resize-none ${TEXT_FIELD}`}
                 />
               </div>
               <div>
@@ -111,7 +111,7 @@ export default function Feedback() {
                   Email{' '}
                   {emailRequired ? (
                     <>
-                      <span className="text-red-600" aria-hidden="true">*</span>
+                      <span className="text-error" aria-hidden="true">*</span>
                       <span className="sr-only">(required)</span>
                     </>
                   ) : (
@@ -126,17 +126,17 @@ export default function Feedback() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   disabled={status === 'loading'}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
+                  className={`w-full ${TEXT_FIELD}`}
                 />
               </div>
               <div ref={turnstileRef} />
               {status === 'error' && (
-                <p className="text-sm text-red-600" role="alert">{errorMsg}</p>
+                <p className="text-sm text-error" role="alert">{errorMsg}</p>
               )}
               <button
                 type="submit"
                 disabled={status === 'loading' || !message.trim() || (emailRequired && !email.trim()) || !turnstileToken}
-                className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark disabled:opacity-50"
+                className="press-morph w-full rounded-full bg-primary px-4 h-12 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-50"
               >
                 {status === 'loading' ? 'Sending…' : 'Send feedback'}
               </button>

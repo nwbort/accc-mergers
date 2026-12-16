@@ -1,8 +1,8 @@
 /**
- * Chart colour palette shared by Analysis and Dashboard.
+ * Chart colour palette shared by Statistics and Dashboard.
  *
  * CHART_PALETTE holds the named brand colours (plus rgba "Light" variants)
- * used to build chart.js datasets on Analysis/Dashboard.
+ * used to build chart.js datasets on Statistics/Dashboard.
  */
 import { MERGER_STATUS } from './mergerStatus';
 

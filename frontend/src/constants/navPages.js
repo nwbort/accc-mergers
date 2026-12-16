@@ -9,7 +9,7 @@
 //   inNavbar / navOrder      — shown in the navbar, in navOrder order
 //   fullNavbarOnly           — with inNavbar: shown only in the full (widest)
 //                              navbar, never in the condensed layout's More
-//                              menu or the phone's menu
+//                              menu or the phone's bottom bar
 //   inPalette / paletteOrder — listed in the command palette, in paletteOrder
 //   shortcut                 — the key that follows `g` to reach the page. Also
 //                              what the navbar draws as a hint badge while `g`
