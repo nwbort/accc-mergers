@@ -11,6 +11,8 @@ import re
 import sys
 import unittest.mock
 
+import pytest
+
 # Mock heavy transitive imports before importing modules that need them
 sys.modules.setdefault('pdfplumber', unittest.mock.MagicMock())
 sys.modules.setdefault('markdownify', unittest.mock.MagicMock())
@@ -506,3 +508,51 @@ class TestMastheadAndFooter:
     def test_footer_signoff_wears_the_wordmark_dot(self):
         html = swe.build_html_email(_digest())
         assert f'mergers<span style="color:{swe.FOOTER_DOT};">.</span>fyi</a>.' in html
+
+
+# ---------------------------------------------------------------------------
+# Sending: scoped to the Weekly digest topic
+# ---------------------------------------------------------------------------
+
+def _run_main(monkeypatch, env):
+    for var in ("DRY_RUN", "AUDIENCE", "RESEND_API_KEY", "RESEND_AUDIENCE_ID",
+                "RESEND_TEST_AUDIENCE_ID", "RESEND_WEEKLY_TOPIC_ID", "BANNER"):
+        monkeypatch.delenv(var, raising=False)
+    for k, v in env.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(swe, 'load_digest', lambda: _digest())
+    created = unittest.mock.MagicMock(return_value='b_1')
+    sent = unittest.mock.MagicMock()
+    monkeypatch.setattr(swe, 'create_broadcast', created)
+    monkeypatch.setattr(swe, 'send_broadcast', sent)
+    swe.main()
+    return created, sent
+
+
+@pytest.mark.parametrize('env, segment', [
+    ({'RESEND_API_KEY': 'k', 'RESEND_AUDIENCE_ID': 'weekly', 'RESEND_WEEKLY_TOPIC_ID': 'topic'}, 'weekly'),
+    ({'AUDIENCE': 'test', 'RESEND_API_KEY': 'k', 'RESEND_TEST_AUDIENCE_ID': 't',
+      'RESEND_WEEKLY_TOPIC_ID': 'topic'}, 't'),
+])
+def test_every_send_is_scoped_to_the_weekly_topic(monkeypatch, env, segment):
+    created, sent = _run_main(monkeypatch, env)
+    assert created.call_args.args[1] == segment
+    assert created.call_args.kwargs['topic_id'] == 'topic'
+    sent.assert_called_once_with('k', 'b_1')
+
+
+def test_send_never_goes_out_without_the_topic(monkeypatch):
+    with pytest.raises(SystemExit):
+        _run_main(monkeypatch, {'RESEND_API_KEY': 'k', 'RESEND_AUDIENCE_ID': 'weekly'})
+    swe.create_broadcast.assert_not_called()
+
+
+def test_create_broadcast_sends_the_topic(monkeypatch):
+    post = unittest.mock.MagicMock()
+    post.return_value.ok = True
+    post.return_value.json.return_value = {'id': 'b_1'}
+    monkeypatch.setattr(swe.requests, 'post', post)
+    swe.create_broadcast('k', 'seg', 'S', '<p>', 'n', 't', topic_id='topic')
+    assert post.call_args.kwargs['json']['topic_id'] == 'topic'
+    swe.create_broadcast('k', 'seg', 'S', '<p>', 'n', 't')
+    assert 'topic_id' not in post.call_args.kwargs['json']

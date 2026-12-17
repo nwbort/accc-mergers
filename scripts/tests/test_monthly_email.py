@@ -199,7 +199,7 @@ def test_email_renders_without_any_hand_written_parts(issue):
 
 def _run_main(monkeypatch, env, issue):
     for var in ("DRY_RUN", "AUDIENCE", "RESEND_API_KEY", "RESEND_MONTHLY_AUDIENCE_ID",
-                "RESEND_TEST_AUDIENCE_ID", "RESEND_AUDIENCE_ID", "OUTPUT"):
+                "RESEND_TEST_AUDIENCE_ID", "RESEND_AUDIENCE_ID", "RESEND_MONTHLY_TOPIC_ID", "OUTPUT"):
         monkeypatch.delenv(var, raising=False)
     for k, v in env.items():
         monkeypatch.setenv(k, v)
@@ -221,26 +221,46 @@ def test_dry_run_sends_nothing(monkeypatch, tmp_path, issue):
 
 def test_test_send_never_falls_back_to_production(monkeypatch, issue):
     created, sent = _run_main(monkeypatch, {
-        "AUDIENCE": "test", "RESEND_API_KEY": "k", "RESEND_MONTHLY_AUDIENCE_ID": "prod",
+        "AUDIENCE": "test", "RESEND_API_KEY": "k", "RESEND_AUDIENCE_ID": "prod",
     }, issue)
     with pytest.raises(SystemExit):
         sme.main(["--month", "2026-11"])
     created.assert_not_called()
 
 
-def test_production_send_needs_its_own_audience(monkeypatch, issue):
-    # The weekly's audience is not enough: who gets the monthly is decided on purpose.
+def test_production_send_needs_the_weekly_segment(monkeypatch, issue):
+    created, sent = _run_main(monkeypatch, {"RESEND_API_KEY": "k"}, issue)
+    with pytest.raises(SystemExit):
+        sme.main(["--month", "2026-11"])
+    created.assert_not_called()
+
+
+def test_send_never_goes_out_without_the_topic(monkeypatch, issue):
     created, sent = _run_main(monkeypatch, {"RESEND_API_KEY": "k", "RESEND_AUDIENCE_ID": "weekly"}, issue)
     with pytest.raises(SystemExit):
         sme.main(["--month", "2026-11"])
     created.assert_not_called()
 
 
+def test_production_send_is_scoped_to_the_monthly_topic(monkeypatch, issue):
+    # The weekly's segment, but only its readers subscribed to "Monthly insights".
+    created, sent = _run_main(monkeypatch, {
+        "RESEND_API_KEY": "k", "RESEND_AUDIENCE_ID": "weekly", "RESEND_MONTHLY_TOPIC_ID": "topic",
+    }, issue)
+    sme.main(["--month", "2026-11"])
+    assert created.call_args.args[1] == "weekly"
+    assert created.call_args.kwargs["topic_id"] == "topic"
+    assert not created.call_args.args[2].startswith("[TEST]")
+    sent.assert_called_once_with("k", "b_1")
+
+
 def test_test_send_is_marked(monkeypatch, issue):
     created, sent = _run_main(monkeypatch, {
         "AUDIENCE": "test", "RESEND_API_KEY": "k", "RESEND_TEST_AUDIENCE_ID": "t",
+        "RESEND_MONTHLY_TOPIC_ID": "topic",
     }, issue)
     sme.main(["--month", "2026-11"])
     assert created.call_args.args[1] == "t"
     assert created.call_args.args[2].startswith("[TEST] ")
+    assert created.call_args.kwargs["topic_id"] == "topic"
     sent.assert_called_once_with("k", "b_1")

@@ -7,6 +7,8 @@ and sends it to the configured audience.
 Required environment variables:
     RESEND_API_KEY           — Resend API key
     RESEND_AUDIENCE_ID       — Resend audience ID for the production send
+    RESEND_WEEKLY_TOPIC_ID   — The "Weekly digest" Resend Topic every send is
+                               scoped to
 
 Optional environment variables:
     AUDIENCE                 — 'production' (default) or 'test'. When 'test',
@@ -27,6 +29,13 @@ Optional environment variables:
 
 The promo card above that strip is not an env var: it is whatever PROMO says,
 edited in this file like the dashboard's constants/promo.js.
+
+Every send, test or production, is scoped to the "Weekly digest" Resend Topic
+(RESEND_WEEKLY_TOPIC_ID), so a reader who leaves that topic on Resend's unsubscribe
+page stops getting the weekly and keeps whatever else they follow (the monthly
+is the "Monthly insights" topic on the same segment). The topic's default is
+opt-in: every contact in the segment receives it until they leave it. A send
+without the topic fails rather than go out unscoped.
 """
 
 import json
@@ -1508,8 +1517,21 @@ def build_subject(digest: dict) -> str:
 # Resend API calls
 # ---------------------------------------------------------------------------
 
-def create_broadcast(api_key: str, audience_id: str, subject: str, html: str, name: str, text: str = "") -> str:
-    """Create a Resend broadcast draft and return its ID."""
+def create_broadcast(
+    api_key: str,
+    audience_id: str,
+    subject: str,
+    html: str,
+    name: str,
+    text: str = "",
+    topic_id: str | None = None,
+) -> str:
+    """Create a Resend broadcast draft and return its ID.
+
+    With ``topic_id`` the broadcast is scoped to that Resend Topic: it reaches
+    only the contacts in the audience who are subscribed to the topic, and
+    Resend's unsubscribe page lists the topic, so a reader can leave it alone.
+    """
     payload: dict = {
         "audience_id": audience_id,
         "from": SEND_FROM,
@@ -1519,6 +1541,8 @@ def create_broadcast(api_key: str, audience_id: str, subject: str, html: str, na
     }
     if text:
         payload["text"] = text
+    if topic_id:
+        payload["topic_id"] = topic_id
     resp = requests.post(
         f"{RESEND_API_BASE}/broadcasts",
         headers={
@@ -1590,6 +1614,7 @@ def main() -> None:
         audience_id = os.environ.get("RESEND_AUDIENCE_ID", "").strip()
         audience_var = "RESEND_AUDIENCE_ID"
 
+    topic_id = os.environ.get("RESEND_WEEKLY_TOPIC_ID", "").strip()
     if not dry_run:
         if not api_key:
             print("ERROR: RESEND_API_KEY environment variable is not set.", file=sys.stderr)
@@ -1597,6 +1622,9 @@ def main() -> None:
         if not audience_id:
             print(f"ERROR: {audience_var} environment variable is not set "
                   f"(required for AUDIENCE={audience_mode}).", file=sys.stderr)
+            sys.exit(1)
+        if not topic_id:
+            print("ERROR: RESEND_WEEKLY_TOPIC_ID environment variable is not set.", file=sys.stderr)
             sys.exit(1)
 
     print("Loading digest.json…")
@@ -1637,7 +1665,9 @@ def main() -> None:
         return
 
     print(f"\nCreating Resend broadcast '{broadcast_name}'…")
-    broadcast_id = create_broadcast(api_key, audience_id, subject, html, broadcast_name, text)
+    broadcast_id = create_broadcast(
+        api_key, audience_id, subject, html, broadcast_name, text, topic_id=topic_id,
+    )
     print(f"Broadcast created: {broadcast_id}")
 
     print("Sending broadcast…")
