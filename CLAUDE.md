@@ -341,8 +341,9 @@ frontend/src/
 │                         #     registers: a decided matter takes a deep fill
 │                         #     with white text and flips the links and
 │                         #     TrackButton inside it to their on-dark treatment
-│                         #     (`onDark: true`), a live one takes a pale tint of
-│                         #     its status colour and keeps the light treatment.
+│                         #     (`onDark: true`), a live one is white (pale
+│                         #     tint of its status colour when suspended or
+│                         #     referred) and keeps the light treatment.
 │                         #     Only the deep fills wash out to indigo when a
 │                         #     matter is under appeal. The merger list cannot
 │                         #     borrow that fill — nine in ten matters are
