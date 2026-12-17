@@ -524,7 +524,7 @@ function MergerDetail() {
         </header>
 
         <section
-          className="bg-white rounded-t-md rounded-b-3xl px-6 pt-5 pb-6 sm:px-10 mt-1 mb-8"
+          className="bg-white shadow-card rounded-t-md rounded-b-3xl px-6 pt-5 pb-6 sm:px-10 mt-1 mb-8"
           aria-labelledby="assessment-timeline-heading"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1">

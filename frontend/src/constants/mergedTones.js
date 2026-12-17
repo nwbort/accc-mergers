@@ -25,7 +25,7 @@ export const SHEET_TONES = {
   'secondary-container': 'bg-m3-secondary-container text-m3-on-secondary-container',
   'tertiary-container': 'bg-m3-tertiary-container text-m3-on-tertiary-container',
   surface: 'bg-m3-surface-container-high text-m3-on-surface',
-  cleared: 'bg-[#e6f0ee] text-m3-on-surface',  // approved #006c50 at 10% over white
+  cleared: 'bg-[#e6f2ee] text-m3-on-surface',  // approved #047857 at 10% over white
   refused: 'bg-[#f6ebea] text-m3-on-surface',  // refused #a73830 at 10% over white
   'phase-2': 'bg-[#fef4dc] text-m3-on-surface',  // referral-fixed-dim #f9bd22 at 16% over white
   appeal: 'bg-[#ecebfa] text-m3-on-surface',  // #4338ca at 10% over white

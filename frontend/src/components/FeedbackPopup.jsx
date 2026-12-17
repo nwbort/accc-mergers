@@ -24,7 +24,7 @@ const OTHER_LINK = `/feedback?message=${encodeURIComponent('About the new design
 const THANKS_MS = 4_000;
 
 const CHOICE = 'press-morph rounded-full px-3 h-10 text-sm font-semibold';
-const TONAL = 'bg-secondary-container text-on-secondary-container hover:bg-[#c3ddd0]'; // on-secondary-container #3f574d at 8% over secondary-container #cee9db
+const TONAL = 'bg-secondary-container text-on-secondary-container hover:bg-[#d3d7db]'; // on-secondary-container #4d5256 at 8% over secondary-container #dfe3e7
 
 function FeedbackPopup() {
   const [isVisible, setIsVisible] = useState(false);

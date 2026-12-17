@@ -101,7 +101,7 @@ function formatDate(value) {
 // does nothing.
 // ---------------------------------------------------------------------------
 
-const CARD = 'bg-white rounded-2xl';
+const CARD = 'bg-white rounded-2xl shadow-card';
 const SECTION_HEADING = 'text-xs font-semibold text-gray-500 tracking-wide';
 const PAGE_WRAP = 'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8';
 const LINK = 'text-gray-900 hover:text-primary transition-colors';

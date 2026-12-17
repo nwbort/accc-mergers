@@ -169,7 +169,7 @@ function PreNotificationEstimate({ merger }) {
   };
 
   return (
-    <div className="flex items-center gap-4 bg-white rounded-2xl px-6 py-4 mb-6">
+    <div className="flex items-center gap-4 bg-white rounded-2xl shadow-card px-6 py-4 mb-6">
       <SectionIcon shape="softBurst" icon={StarShineIcon} tone="tertiary" />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900">

@@ -5,10 +5,12 @@ import JudicialReviewBadge from './JudicialReviewBadge';
 import RefiledBadge from './RefiledBadge';
 import MateriallyIncompleteBadge from './MateriallyIncompleteBadge';
 import { resolveStatusDisplay } from '../utils/statusDisplay';
+import { getOutcomeCardWord } from '../constants/outcomeCard';
 
 /**
  * What a merger card shows, after the Android app's MergerCard (ui/Common.kt):
- * the outcome leading as its Material shape (StatusGlyph) and in words, the
+ * the outcome leading as its Material shape (StatusGlyph) and in words (in
+ * its colour, so the status reads without the shape), the
  * flags a matter carries riding on the same line so a flagged card is no
  * taller, then the name, then one line of identifiers and dates (`meta`, a
  * list of nodes joined with middots).
@@ -27,7 +29,7 @@ function MergerCardFace({ status, determination, hasConditions, appeal, flags = 
       <div className="flex items-center gap-2.5">
         <StatusGlyph {...statusInput} decorative />
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
-          <span className="text-sm font-bold text-gray-900">
+          <span className={`text-sm font-bold ${getOutcomeCardWord(statusInput)}`}>
             {displayText}
             {showConditions && <span className="font-medium"> · with conditions</span>}
             {appealSuffix && <span className="font-medium"> · {appealSuffix}</span>}

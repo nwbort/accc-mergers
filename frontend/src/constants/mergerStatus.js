@@ -214,7 +214,7 @@ export const DIGEST_COLOR_CLASSES = {
   [DIGEST_COLOR_KEYS.CLEARED]: {
     borderLeft: 'border-l-cleared',
     borderLight: 'border-cleared-light/20',
-    tint: 'bg-[#d6e7e3]',  // cleared #006c50 at 16% over white
+    tint: 'bg-[#d7e9e4]',  // cleared #047857 at 16% over white
     text: 'text-cleared-dark',
     hoverText: 'hover:underline',
     cardBorder: 'border-cleared-light/30',

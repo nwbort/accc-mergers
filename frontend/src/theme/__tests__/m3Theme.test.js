@@ -118,10 +118,20 @@ describe('custom colour contrast (WCAG 2.2 AA)', () => {
     expect(contrast(ink, hover('#ffffff', ink))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each(['approved', 'refused', 'ceased', 'suspended'])(
-    "gray-600 meta text clears 4.5:1 on a %s list card's 18% tint",
+  // The list cards' tints (constants/outcomeCard.js): an approval at 10%, the
+  // rare outcomes at 18%, a suspension on its container.
+  const cardTints = {
+    approved: () => mix(c.approved, 0.1),
+    refused: () => mix(c.refused, 0.18),
+    ceased: () => mix(c.ceased, 0.18),
+    suspended: () => c['suspended-container'],
+  };
+  it.each(Object.keys(cardTints))(
+    "gray-600 meta text and the outcome's word clear 4.5:1 on a %s list card",
     (name) => {
-      expect(contrast(theme.gray[600], mix(c[name], 0.18))).toBeGreaterThanOrEqual(4.5);
+      const tint = cardTints[name]();
+      expect(contrast(theme.gray[600], tint)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c[`on-${name}-container`], tint)).toBeGreaterThanOrEqual(4.5);
     },
   );
 

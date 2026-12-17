@@ -114,7 +114,7 @@ function CommentaryCard({ item }) {
   ];
 
   return (
-    <article className={`rounded-2xl p-4 sm:p-5 ${getOutcomeCardTint(statusInput)}`}>
+    <article className={`rounded-2xl p-4 sm:p-5 shadow-card ${getOutcomeCardTint(statusInput)}`}>
       <MergerCardFace
         {...statusInput}
         flags={{

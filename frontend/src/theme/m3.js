@@ -73,13 +73,32 @@ import {
   Hct,
   argbFromHex,
   hexFromArgb,
+  DynamicScheme,
   SchemeTonalSpot,
   TonalPalette,
+  Variant,
   MaterialDynamicColors,
 } from '@material/material-color-utilities';
 import tailwindColors from 'tailwindcss/colors';
 
 export const SEED = '#335145';
+
+// The page behind everything, pinned to the colour it was before the redesign
+// (Tailwind's slate-50), as `primary` is pinned to the brand. Readers missed
+// it: on the scheme's own surface-container-low, a pale green, the brand
+// colour ran from the page through every control, and green could no longer
+// say "approved".
+export const PAGE = '#f8fafc';
+
+// The neutrals, in place of TonalSpot's, which carry the seed's green into
+// every surface, outline and grey. A cool grey near slate-50's own hue, at
+// little more chroma than slate-50 has, so the greys read as the Tailwind
+// greys the site used to have. Secondary takes the neutral-variant palette
+// too: its container is the fill of every tonal control (the search field's
+// neighbours, filter and sort, the selected nav item), and in the seed's hue
+// those were mint. Colour on the page is then left to mean something.
+const NEUTRAL = { hue: 230, chroma: 4 };
+const NEUTRAL_VARIANT = { hue: 230, chroma: 6 };
 
 const ROLES = {
   'primary-container': 'primaryContainer',
@@ -121,8 +140,18 @@ const OUTCOMES = {
   approved: tailwindColors.emerald[700],
   refused: tailwindColors.red[700],
   ceased: tailwindColors.purple[700],
-  suspended: tailwindColors.orange[700],
+  // amber-600, not the orange-700 it was: at the roles' tone 40, orange-700
+  // lands 12° from the refusal's red and its tint was the refusal's own pink.
+  suspended: tailwindColors.amber[600],
   referral: tailwindColors.amber[400],
+};
+// Outcome colours pinned to their source, as `primary` is to the brand. At
+// tone 40 the approval's emerald goes dark enough to read as the brand green
+// beside it, which is what made a cleared matter and a live one (the brand's
+// colour) hard to tell apart; emerald-700 itself still carries white text at
+// 5.5:1. Its container roles stay the palette's.
+const PINNED = {
+  approved: tailwindColors.emerald[700],
 };
 // Flags a matter carries beside its outcome: the four roles, as an outcome.
 const FLAGS = {
@@ -185,10 +214,34 @@ function addRoles(colors, name, palette, tones) {
 }
 
 export function buildTheme() {
-  const scheme = new SchemeTonalSpot(Hct.fromInt(argbFromHex(SEED)), false, 0, '2025', 'phone');
+  const source = Hct.fromInt(argbFromHex(SEED));
+  const tonalSpot = new SchemeTonalSpot(source, false, 0, '2025', 'phone');
+  const neutralVariant = TonalPalette.fromHueAndChroma(NEUTRAL_VARIANT.hue, NEUTRAL_VARIANT.chroma);
+  const scheme = new DynamicScheme({
+    sourceColorHct: source,
+    variant: Variant.TONAL_SPOT,
+    contrastLevel: 0,
+    isDark: false,
+    specVersion: '2025',
+    platform: 'phone',
+    primaryPalette: tonalSpot.primaryPalette,
+    secondaryPalette: neutralVariant,
+    tertiaryPalette: tonalSpot.tertiaryPalette,
+    neutralPalette: TonalPalette.fromHueAndChroma(NEUTRAL.hue, NEUTRAL.chroma),
+    neutralVariantPalette: neutralVariant,
+    errorPalette: tonalSpot.errorPalette,
+  });
   const colors = { primary: SEED, 'on-primary': '#ffffff' };
   for (const [name, role] of Object.entries(ROLES)) {
     colors[name] = hexFromArgb(MaterialDynamicColors[role].getArgb(scheme));
+  }
+  colors['surface-container-low'] = PAGE;
+  // The Australia Merged deck (/merged, the `m3-*` aliases) keeps TonalSpot's
+  // own roles, its green surfaces and secondary included: the deck is drawn
+  // in the Android app's language and was never part of the site's chrome.
+  const deck = { primary: SEED, 'on-primary': '#ffffff' };
+  for (const [name, role] of Object.entries(ROLES)) {
+    deck[name] = hexFromArgb(MaterialDynamicColors[role].getArgb(tonalSpot));
   }
   const gray = {};
   for (const [step, t] of Object.entries(GRAY_TONES)) {
@@ -199,6 +252,7 @@ export function buildTheme() {
   const cap = chromaCap(scheme);
   for (const [name, hex] of Object.entries(OUTCOMES)) {
     addRoles(colors, name, customPalette(name, hex, seed, cap), ROLE_TONES);
+    if (PINNED[name]) colors[name] = PINNED[name];
   }
   addRoles(colors, 'referral', customPalette('referral', OUTCOMES.referral, seed, cap), FIXED_TONES);
   for (const [name, hex] of Object.entries(FLAGS)) {
@@ -224,7 +278,8 @@ export function buildTheme() {
     families[name] = Object.fromEntries(
       Object.entries(tones).map(([shade, t]) => [shade, hexFromArgb(palette.tone(t))]),
     );
+    if (PINNED[outcome]) families[name].DEFAULT = PINNED[outcome];
   }
 
-  return { seed: SEED, variant: 'tonalSpot', spec: '2025', colors, gray, families };
+  return { seed: SEED, variant: 'tonalSpot', spec: '2025', colors, gray, families, deck };
 }

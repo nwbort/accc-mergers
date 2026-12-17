@@ -50,9 +50,10 @@ export default {
         ...m3.families,
         // /merged (the Australia Merged deck) was built before this theme
         // landed, on the same roles namespaced `m3-*`. Kept as an alias of the
-        // generated scheme so the deck needs no rewrite; new code uses the
-        // unprefixed roles.
-        m3: m3.colors,
+        // generated scheme so the deck needs no rewrite, except that its
+        // surfaces and containers are TonalSpot's own green ones (`deck`),
+        // where the site's are neutral; new code uses the unprefixed roles.
+        m3: { ...m3.colors, ...m3.deck },
         'primary-dark': '#223a30',
         // Tailwind's grey, replaced by tones of the scheme's neutral palette
         // so every `text-gray-*` and `bg-gray-*` in the codebase sits in the
@@ -60,12 +61,15 @@ export default {
         // src/theme/__tests__/m3Theme.test.js.
         gray: m3.gray,
       },
-      // M3 elevation levels, tinted toward the neutral palette. Cards rest at
-      // level 0 (tone does the work) and rise to level 2 on hover; menus and
-      // dialogs sit at level 3.
+      // M3 elevation levels, tinted toward the neutral palette. Cards rest on
+      // `card` (a hairline and a soft shadow) and rise to level 2 on hover;
+      // menus and dialogs sit at level 3.
       boxShadow: {
         'glass': '0 1px 3px 1px rgba(20, 27, 24, 0.08), 0 1px 2px rgba(20, 27, 24, 0.12)',
-        'card': '0 0 0 0 rgba(0, 0, 0, 0)',
+        // A resting card on the slate page: a hairline and the soft shadow the
+        // site had before the redesign. By tone alone a white card is 1.04:1
+        // on it, which is no edge at all.
+        'card': '0 0 0 1px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.05)',
         'card-hover': '0 2px 6px 2px rgba(20, 27, 24, 0.08), 0 1px 2px rgba(20, 27, 24, 0.12)',
         'elevated': '0 4px 8px 3px rgba(20, 27, 24, 0.1), 0 1px 3px rgba(20, 27, 24, 0.14)',
       },

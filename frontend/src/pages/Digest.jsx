@@ -164,7 +164,7 @@ const STACK_ON_PHONE = [
 function DigestSectionCard({ id, title, colorKey, columns, children }) {
   const c = COLOR_CLASSES[colorKey];
   return (
-    <div id={id} className="bg-white rounded-2xl overflow-hidden scroll-mt-20">
+    <div id={id} className="bg-white rounded-2xl shadow-card overflow-hidden scroll-mt-20">
       <div className={`px-5 sm:px-6 py-4 ${c.tint}`}>
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-3 text-lg font-semibold tracking-tight text-gray-900">
