@@ -170,6 +170,48 @@
         "completed_count": 1
       }
     },
+    "frank-pepper-pty-ltd-as-trustee-for-the-nmh-north-west-building-trust": {
+      "id": "frank-pepper-pty-ltd-as-trustee-for-the-nmh-north-west-building-trust",
+      "canonical_name": "Frank Pepper Pty Ltd as trustee for the NMH North West Building Trust",
+      "members": [
+        {
+          "name": "Frank Pepper Pty Ltd as trustee for the NMH North West Building Trust",
+          "identifier": "96 491 808 507",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-35060",
+            "merger_name": "Viburnum \u2013 Rangecon",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-19T12:00:00Z",
+            "determination_date": "2026-12-17T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 20,
+        "completed_count": 1
+      }
+    },
     "healthspan-topco-llc-trading-as-thorne": {
       "id": "healthspan-topco-llc-trading-as-thorne",
       "canonical_name": "Healthspan Topco, LLC (trading as Thorne)",
