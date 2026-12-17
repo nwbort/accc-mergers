@@ -575,6 +575,11 @@
       "canonical_name": "Rangecon Pty Ltd",
       "members": [
         {
+          "name": "Rangecon Holdings Pty Ltd",
+          "identifier": "20 631 196 864",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "Rangecon Pty Ltd",
           "identifier": "36 169 718 450",
           "identifier_type": "ABN"
@@ -582,8 +587,7 @@
       ],
       "mergers": {
         "acquirer": [],
-        "target": [],
-        "other": [
+        "target": [
           {
             "merger_id": "WA-35060",
             "merger_name": "Viburnum \u2013 Rangecon",
@@ -596,7 +600,8 @@
             "notification_date": "2026-11-19T12:00:00Z",
             "determination_date": "2026-12-17T12:00:00Z"
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 1,
       "phase_1_count": 0,
