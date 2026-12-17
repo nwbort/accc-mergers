@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "WA-95053",
+      "merger_name": "Banpu Energy \u2013 Riverina Battery Energy Storage System",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-95053/Banpu Energy \u2013 Riverina Battery Energy Storage System (WA-95053) - Notification waiver determination - 17 December 2026.pdf"
+    },
+    {
       "type": "notified",
       "title": "Merger notified to ACCC",
       "date": "2026-12-16T12:00:00Z",
@@ -699,6 +709,6 @@
       "is_waiver": true
     }
   ],
-  "count": 71,
+  "count": 72,
   "days_back": 14
 }
