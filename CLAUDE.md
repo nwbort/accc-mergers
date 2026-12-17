@@ -268,7 +268,7 @@ frontend/src/
 │   ├── Copyright.jsx     # /copyright
 │   ├── Feedback.jsx      # /feedback
 │   └── NotFound.jsx      # * (404)
-├── components/           # ~57 reusable components, flat (no subdirectories).
+├── components/           # Reusable components, flat (no subdirectories but __tests__/).
 │                         #   Deliberately not enumerated here — `ls` is accurate and
 │                         #   this list was not. The ones worth knowing before you
 │                         #   add another:
