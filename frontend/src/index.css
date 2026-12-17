@@ -54,13 +54,26 @@ code {
   background: theme('colors.primary');
 }
 
-/* The page behind everything: surface-container-low, which the scheme pins to
-   the slate-50 the site had before the redesign (src/theme/m3.js), under the
-   same faint washes of the brand greens. White cards are told apart from it
-   by a hairline and a soft shadow (CARD in utils/classNames.js), since by tone
-   alone they all but vanish into it. */
-.gradient-mesh {
-  background-color: theme('colors.surface-container-low');
+/* The page behind everything: surface-container-low (body's own background,
+   which the scheme pins to the slate-50 the site had before the redesign; see
+   src/theme/m3.js), under the same faint washes of the brand greens. White
+   cards are told apart from it by a hairline and a soft shadow (CARD in
+   utils/classNames.js), since by tone alone they all but vanish into it.
+
+   The washes sit on a fixed, viewport-sized layer behind the page rather than
+   on this element. A radial gradient is laid out against its box, so on the
+   page-tall element every height change (a card grid opening, say) moved
+   every pixel of it and repainted the whole page each frame, which halved the
+   frame rate of the dashboard's show more/less animation. Fixed to the
+   viewport, it never changes size and scrolling doesn't repaint it either.
+   z-index -1 puts it under the page's content and over body's background,
+   which is why the colour is body's rather than this element's. */
+.gradient-mesh::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(at 40% 20%, rgba(51, 81, 69, 0.04) 0px, transparent 50%),
     radial-gradient(at 80% 0%, rgba(16, 185, 129, 0.03) 0px, transparent 50%),
@@ -208,6 +221,10 @@ code {
   .gradient-mesh {
     background: white !important;
     background-image: none !important;
+  }
+
+  .gradient-mesh::before {
+    display: none;
   }
 
   main {
