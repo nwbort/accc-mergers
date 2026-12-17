@@ -9,12 +9,11 @@ import { MERGER_STATUS } from './mergerStatus';
 
 // Ring applied to cards for items the visitor hasn't seen yet (those that
 // also show a "New" badge), so recent arrivals stand out from the grid. The
-// scheme's tertiary container, M3's colour for an accent that sets something
-// apart. A ring (rather than a border) avoids shifting the card's layout. No
+// `new-item` blue, the NewBadge's own fill, so the two read as one signal. A ring (rather than a border) avoids shifting the card's layout. No
 // ring offset: the
 // grid's gap is 8px, so an offset ring (2px + 2px gap) on two neighbouring new
 // cards met its neighbour's and read as one doubled line between them.
-export const NEW_ITEM_BORDER = 'ring-2 ring-tertiary-container';
+export const NEW_ITEM_BORDER = 'ring-2 ring-new-item';
 
 // The outcomes' solid fills, for surfaces that colour something smaller than
 // a card by outcome: the Phase 2 tracker's outcome split bar and its legend

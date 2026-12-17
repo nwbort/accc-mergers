@@ -52,7 +52,10 @@
  * The flags a matter can carry beside its outcome get the four roles too:
  * `appeal` (a Tribunal appeal or a Federal Court judicial review, the indigo
  * the detail header washes to) and `refiled` (a waiver declined and re-filed
- * as a notification).
+ * as a notification). `new-item` is a flag of the reader's rather than the
+ * matter's: the dashboard's "New" badge and ring, for a card the visitor
+ * hasn't seen. Pinned to blue-700, a true blue, so it is told apart from the
+ * refile's cyan and the appeal's indigo, both of which share its row.
  *
  * The colour families (`phase-1`, `phase-2`, `tribunal-appeal`, …: a
  * DEFAULT, `light`, `dark` and `pale` each) predate the scheme and are used
@@ -152,11 +155,14 @@ const OUTCOMES = {
 // 5.5:1. Its container roles stay the palette's.
 const PINNED = {
   approved: tailwindColors.emerald[700],
+  // At tone 40 the blue goes slate; blue-700 carries white at 6.7:1.
+  'new-item': tailwindColors.blue[700],
 };
 // Flags a matter carries beside its outcome: the four roles, as an outcome.
 const FLAGS = {
   appeal: tailwindColors.indigo[700],
   refiled: tailwindColors.cyan[700],
+  'new-item': tailwindColors.blue[700],
 };
 // The waiver badge's yellow: the referral's source, under its own name.
 const WAIVER = tailwindColors.amber[400];
@@ -189,7 +195,7 @@ const FAMILY_TONES = { DEFAULT: 40, light: 80, dark: 30, pale: 90 };
 // yellow). The Tribunal blue is harmonised, as the event blue is.
 const UNHARMONISED = new Set([
   'refused', 'referral', 'suspended', 'ceased', 'rose', 'amber', 'orange', 'purple',
-  'appeal', 'refiled', 'waiver', 'new-merger', 'phase-1', 'phase-2', 'phase-2-referral',
+  'appeal', 'refiled', 'new-item', 'waiver', 'new-merger', 'phase-1', 'phase-2', 'phase-2-referral',
 ]);
 
 // A role is a fixed tone, as in the scheme. `fixed-dim` and its ink are the
@@ -257,6 +263,7 @@ export function buildTheme() {
   addRoles(colors, 'referral', customPalette('referral', OUTCOMES.referral, seed, cap), FIXED_TONES);
   for (const [name, hex] of Object.entries(FLAGS)) {
     addRoles(colors, name, customPalette(name, hex, seed, cap), ROLE_TONES);
+    if (PINNED[name]) colors[name] = PINNED[name];
   }
   const waiver = customPalette('waiver', WAIVER, seed, cap);
   addRoles(colors, 'waiver', waiver, [...CONTAINER_TONES, ...FIXED_TONES]);
