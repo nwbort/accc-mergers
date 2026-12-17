@@ -110,9 +110,9 @@ PAGE_CARDS: dict[str, dict[str, str | Path]] = {
         "headline": "Every ACCC Phase 2 merger review",
         "detail": "Referrals, competition concerns and deadlines",
     },
-    "analysis.png": {
+    "statistics.png": {
         "kind": "notified",
-        "kicker": "Analysis",
+        "kicker": "Statistics",
         "headline": "How the ACCC reviews mergers, in numbers",
         "detail": "Decision times, clearance rates and trends",
     },

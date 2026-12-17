@@ -1,4 +1,4 @@
-import { FaBalanceScale, FaGavel } from 'react-icons/fa';
+import { BalanceIcon, GavelIcon } from '../icons';
 import { UNDER_JUDICIAL_REVIEW_LABEL } from '../constants/judicialReview';
 import { getOutcomeHeaderStyle } from '../constants/outcomeHeader';
 import { OUTCOME_ICONS } from '../constants/outcomeIcons';
@@ -43,8 +43,10 @@ function MergerOutcomeHeading({ merger }) {
   const stage = getStageLabel(merger);
 
   return (
-    <p className={`flex items-center gap-x-4 gap-y-2 flex-wrap mb-2 text-sm font-bold uppercase tracking-widest ${style.heading}`}>
-      <span className="inline-flex items-center gap-2">
+    <p className={`flex items-center gap-x-4 gap-y-2 flex-wrap mb-2 text-xs sm:text-sm font-bold uppercase tracking-wider sm:tracking-widest ${style.heading}`}>
+      {/* Wraps as a line of text would, so a long status and stage on a
+          phone break between words rather than into two columns. */}
+      <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
         {Icon && <Icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />}
         {/* Without this the line reads as a bare adjective ahead of the merger's
             name. A determination and a live status are different claims, so they
@@ -77,7 +79,7 @@ function MergerOutcomeHeading({ merger }) {
               A shade larger than the outcome glyph beside it: the gavel sits on
               the diagonal with white space in its box, so at a matching w-3.5 it
               reads lighter than the tick or cross it is paired with. */}
-          <FaGavel className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <GavelIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
           <span>Under appeal</span>
         </span>
       )}
@@ -87,7 +89,7 @@ function MergerOutcomeHeading({ merger }) {
           review's own glyph (JudicialReviewBadge), sized to match the gavel. */}
       {merger.under_judicial_review && (
         <span className="inline-flex items-center gap-2">
-          <FaBalanceScale className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+          <BalanceIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
           <span>{UNDER_JUDICIAL_REVIEW_LABEL}</span>
         </span>
       )}

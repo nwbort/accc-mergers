@@ -15,6 +15,13 @@ const NOCC_BOX = '9.5rem';
 const NOCC_HALF = '4.75rem';
 const NOCC_EDGE_ALIGN = 10; // within this % of an end, align text to that end
 
+// The bar is M3 Expressive's linear progress indicator, as on the detail
+// page's assessment timeline: the elapsed stretch is the active indicator, a
+// gap, then the remaining track ending in its stop indicator, with today as
+// the slider's handle in the gap. Half the handle's width plus the gap either
+// side of it:
+const TODAY_CUT_PX = 2 + 4;
+
 function MatterBar({ matter }) {
   const { merger_id, merger_name, referral_date, nocc_date, nocc_issued, end_of_determination_period } = matter;
 
@@ -29,7 +36,7 @@ function MatterBar({ matter }) {
   };
 
   return (
-    <li className="group relative -mx-3 rounded-xl px-3 py-4 transition-colors hover:bg-gray-50/70 first:pt-0 last:pb-0">
+    <li className="group relative -mx-3 rounded-xl px-3 py-4 transition-colors hover:bg-gray-900/[0.04]">
       <Link
         to={mergerPath(merger_id, merger_name)}
         className="block text-sm font-semibold text-gray-900 transition-colors truncate mb-3 group-hover:text-primary after:absolute after:inset-0"
@@ -56,18 +63,31 @@ function MatterBar({ matter }) {
           )}
 
           <div
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-3 rounded-full bg-phase-2-pale"
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2"
             role="img"
             aria-label={`Phase 2 timeline for ${merger_name}, from referral ${formatDateMedium(referral_date)} to determination ${formatDateMedium(end_of_determination_period)}`}
           >
-            <div className="absolute inset-0 rounded-full bg-phase-2/25" />
+            {/* Remaining track, with the stop indicator at the determination
+                date. */}
+            <div
+              className="absolute inset-y-0 right-0 rounded-full bg-phase-2/25"
+              style={{ left: todayPercent === null ? 0 : `calc(${todayPercent}% + ${TODAY_CUT_PX}px)` }}
+            >
+              <span className="absolute right-0.5 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-phase-2" />
+            </div>
 
             {todayPercent !== null && (
-              <div
-                className="absolute top-1/2 -translate-y-1/2 h-5 w-0.5 bg-gray-900"
-                style={{ left: `${todayPercent}%` }}
-                title="Today"
-              />
+              <>
+                <div
+                  className="absolute inset-y-0 left-0 rounded-full bg-phase-2"
+                  style={{ width: `max(0px, calc(${todayPercent}% - ${TODAY_CUT_PX}px))` }}
+                />
+                <div
+                  className="absolute top-1/2 h-5 w-1 rounded-full bg-phase-2"
+                  style={{ left: `${todayPercent}%`, transform: 'translate(-50%, -50%)' }}
+                  title="Today"
+                />
+              </>
             )}
 
             {noccPercent !== null && (
@@ -100,8 +120,12 @@ function Phase2Timeline({ matters }) {
   }
 
   return (
-    <div className={`${CARD} p-5 sm:p-6`}>
-      <ul className="divide-y divide-gray-100">
+    // Each row carries its own py-4, so the hover wash has the same room above
+    // and below every matter, the first and last included. The card's
+    // vertical padding is trimmed by those 16px to keep the content where a
+    // p-5 sm:p-6 card would put it.
+    <div className={`${CARD} px-5 py-1 sm:px-6 sm:py-2`}>
+      <ul className="divide-y divide-surface-container-high">
         {matters.map((matter) => (
           <MatterBar key={matter.merger_id} matter={matter} />
         ))}

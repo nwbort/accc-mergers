@@ -11,8 +11,10 @@
  *   - **Decided** matters take a deep fill with white text (ON_DARK). The
  *     result is what the reader came for, and the colour is the page's loudest
  *     statement.
- *   - **Live** matters take a pale tint of their status colour with dark text
- *     (ON_LIGHT), close to the white the header used to be. A matter that has
+ *   - **Live** matters take a light block with dark text (ON_LIGHT): white
+ *     while under assessment, its status line in the brand green, and a pale
+ *     container of its status colour for the rarer live states (suspended,
+ *     referred to phase 2), as the list cards are tinted. A matter that has
  *     not finished has nothing to announce yet; shouting a provisional status
  *     in the same voice as a determination would tell the reader the wrong
  *     thing, and nine pages in ten are live.
@@ -24,12 +26,12 @@
  * its own somewhere else on the page.
  *
  * The deep fills are the ones the dashboard card grids use for the same
- * outcomes (constants/cardStyles.js) and the pale ones are StatusBadge's tints
- * (constants/mergerStatus.js), so a result reads as the same colour everywhere
- * on the site. They are kept separate from both because those tables serve
- * smaller surfaces, and because the header needs three things they don't: an
- * accent colour for the card's top rule, a link treatment, and a focus-ring
- * treatment for the controls that sit on the fill.
+ * outcomes (constants/cardStyles.js) and the pale ones mostly the merger list
+ * cards' tints (constants/outcomeCard.js), so a matter reads as the same colour
+ * on its card and on its page. They are kept separate from both because the
+ * header needs things they don't: a link treatment, a focus-ring treatment
+ * and a `tone` for the Track and Share pills that sit on the fill
+ * (constants/headerButton.js).
  *
  * The contrast rules from cardStyles carry over — every layer has to clear
  * 4.5:1 against the block it sits on (WCAG 1.4.3). On the deep fills that means
@@ -39,16 +41,22 @@
  * rather than the site-wide primary green, which would sit under the 3:1 a
  * focus indicator needs (WCAG 1.4.11). On the pale fills the binding constraint
  * is the other way up: `sub` is gray-600, not the gray-500 it would be on
- * white, which lands at 4.47:1 on the under-assessment tint.
+ * white, which stays over 5.9:1 on the deepest tint (see outcomeCard.js) and
+ * 6.2:1 on the primary container.
  *
- * `accent` is a plain hex because it is fed to the `--card-accent` custom
- * property that repaints `.card-accent`'s top rule (see index.css); the values
- * are the Tailwind shades named alongside them. A pale fill keeps the saturated
- * shade here, so the card is still marked with its status colour in a form you
- * can actually see at 3px.
+ * Every colour is an M3 role from src/theme/m3.js: a decided matter's deep
+ * fill is its outcome's colour role, a live one's pale fill that colour's
+ * container, its heading the container's ink.
+ *
+ * `accent` is the status colour as a plain hex, read from the generated theme:
+ * the deep fill's own colour, which the appeal fade below starts from, since a
+ * gradient can't be built from a class.
  */
 
 import { MERGER_STATUS } from './mergerStatus';
+import m3 from '../theme/m3-theme.json';
+
+const ROLE = m3.colors;
 
 // `heading` is the status line's own colour. It is empty on a deep fill, where
 // the line inherits the block's white; on a pale one it carries the status
@@ -57,6 +65,7 @@ import { MERGER_STATUS } from './mergerStatus';
 // on the fill and the appeal fade below both need to know.
 const ON_DARK = {
   text: 'text-white',
+  tone: 'dark',
   heading: '',
   link: 'text-white underline decoration-white/60 underline-offset-2 hover:decoration-white',
   focus: 'focus-visible:ring-white focus-visible:ring-offset-0',
@@ -65,6 +74,7 @@ const ON_DARK = {
 
 const ON_LIGHT = {
   text: 'text-gray-900',
+  tone: 'tint',
   sub: 'text-gray-600',
   link: 'text-primary hover:text-primary-dark',
   // The site-wide focus ring is already right on a pale fill.
@@ -75,33 +85,33 @@ const ON_LIGHT = {
 export const OUTCOME_HEADER_STYLES = {
   // Determinations
   [MERGER_STATUS.APPROVED]: {
-    bg: 'bg-emerald-700',
-    sub: 'text-emerald-50',
-    accent: '#047857', // emerald-700
+    bg: 'bg-approved',
+    sub: 'text-on-approved',
+    accent: ROLE.approved,
     ...ON_DARK,
   },
   [MERGER_STATUS.NOT_OPPOSED]: {
-    bg: 'bg-emerald-700',
-    sub: 'text-emerald-50',
-    accent: '#047857', // emerald-700
+    bg: 'bg-approved',
+    sub: 'text-on-approved',
+    accent: ROLE.approved,
     ...ON_DARK,
   },
   [MERGER_STATUS.NOT_APPROVED]: {
-    bg: 'bg-red-700',
-    sub: 'text-red-100',
-    accent: '#b91c1c', // red-700
+    bg: 'bg-refused',
+    sub: 'text-on-refused',
+    accent: ROLE.refused,
     ...ON_DARK,
   },
   [MERGER_STATUS.DECLINED]: {
-    bg: 'bg-red-700',
-    sub: 'text-red-100',
-    accent: '#b91c1c', // red-700
+    bg: 'bg-refused',
+    sub: 'text-on-refused',
+    accent: ROLE.refused,
     ...ON_DARK,
   },
   [MERGER_STATUS.ASSESSMENT_CEASED]: {
-    bg: 'bg-purple-700',
-    sub: 'text-purple-100',
-    accent: '#7e22ce', // purple-700
+    bg: 'bg-ceased',
+    sub: 'text-on-ceased',
+    accent: ROLE.ceased,
     ...ON_DARK,
   },
 
@@ -110,21 +120,27 @@ export const OUTCOME_HEADER_STYLES = {
   // statuses: the matter is still running and the header should say so in the
   // same voice.
   [MERGER_STATUS.REFERRED_TO_PHASE_2]: {
-    bg: 'bg-amber-50',
-    heading: 'text-amber-800',
-    accent: '#b45309', // amber-700
+    bg: 'bg-referral-container',
+    heading: 'text-on-referral-container',
+    accent: ROLE.referral,
     ...ON_LIGHT,
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
-    bg: 'bg-primary/5',
+    // White, as the matter's list card is: nothing is decided yet, and nine
+    // pages in ten are this one. The brand's mint here was the loudest green
+    // on the site. The status line keeps the brand green (8.7:1), and the
+    // pills on it take the neutral `light` variant, since a white pill would
+    // vanish into the block.
+    bg: 'bg-white shadow-card',
     heading: 'text-primary',
-    accent: '#335145', // primary
+    accent: ROLE.primary,
     ...ON_LIGHT,
+    tone: 'light',
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
-    bg: 'bg-orange-50',
-    heading: 'text-orange-800',
-    accent: '#c2410c', // orange-700
+    bg: 'bg-suspended-container',
+    heading: 'text-on-suspended-container',
+    accent: ROLE.suspended,
     ...ON_LIGHT,
   },
 };
@@ -155,9 +171,10 @@ export function getOutcomeHeaderStyle(outcomeOrStatus) {
  * just as well appeal a clearance, and both are the same fact about the
  * matter: the result on the banner is not settled. So the outcome keeps the
  * block — red stays red, emerald stays emerald — and the appeal washes in from
- * the right, in the indigo AppealBadge already wears.
+ * the right, in the indigo AppealBadge already wears (the scheme's `appeal`
+ * role, src/theme/m3.js).
  *
- * Deep fills only. The wash runs to indigo-700, which a pale fill's dark text
+ * Deep fills only. The wash runs to that deep indigo, which a pale fill's dark text
  * could not survive, and washing a pale fill to a pale indigo instead would be
  * a change you have to be told about to see. A live matter under appeal says so
  * in the chip on its status line, which is the part that carries the meaning
@@ -183,7 +200,7 @@ export function getOutcomeHeaderStyle(outcomeOrStatus) {
  * The fade is never the only signal that a matter is under appeal: the status
  * line in the same block says it in words (WCAG 1.4.1).
  */
-export const APPEAL_FADE_COLOR = '#4338ca'; // indigo-700
+export const APPEAL_FADE_COLOR = m3.colors.appeal;
 const APPEAL_FADE_START = 35; // % of the width the outcome colour holds flat
 
 const appealFadeImage = (style) =>
@@ -202,13 +219,4 @@ export function getAppealFadeStyle(style) {
     backgroundColor: style.accent,
     backgroundImage: appealFadeImage(style),
   };
-}
-
-/**
- * The matching value for `--card-accent`, so the card's 3px top rule runs the
- * same fade instead of sitting as a solid bar above a graded block.
- */
-export function getAppealFadeAccent(style) {
-  if (!style?.onDark) return null;
-  return appealFadeImage(style);
 }

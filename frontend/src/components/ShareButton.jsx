@@ -1,19 +1,20 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FaShareNodes, FaLink, FaCheck, FaLinkedin, FaBluesky, FaEnvelope } from 'react-icons/fa6';
+import { FaLinkedin, FaBluesky } from 'react-icons/fa6';
 import { HEADER_BUTTON_BASE, HEADER_BUTTON_VARIANTS } from '../constants/headerButton';
+import { CheckIcon, LinkIcon, MailIcon, ShareIcon } from '../icons';
 import { prefersNativeShare, shareTargets, shareUrl } from '../utils/share';
 
 const TARGET_ICONS = {
   linkedin: FaLinkedin,
   bluesky: FaBluesky,
-  email: FaEnvelope,
+  email: MailIcon,
 };
 
 const MENU_WIDTH = 256; // w-64
 
 const ITEM_CLASS =
-  'flex w-full items-center gap-2.5 px-3 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 focus:outline-none focus-visible:bg-gray-100 focus-visible:ring-2 focus-visible:ring-primary';
+  'flex w-full items-center gap-2.5 px-3 py-2.5 text-sm font-medium text-gray-700 rounded-xl hover:bg-gray-900/[0.08] hover:text-gray-900 focus:outline-none focus-visible:bg-gray-900/[0.08] focus-visible:ring-2 focus-visible:ring-primary';
 
 /**
  * "Share" pill that sits beside TrackButton in a page header.
@@ -22,13 +23,15 @@ const ITEM_CLASS =
  * small menu: copy the link, or share it to LinkedIn, Bluesky or email.
  *
  * The menu is portalled to <body> because the headers it sits in clip their
- * overflow (the merger detail card's `.card-accent` does), which would cut a
+ * overflow (the detail pages' `.card-accent` cards do), which would cut a
  * dropdown off at the card's edge. Focus moves into the menu when it opens and
  * back to the button when it closes, so the portal doesn't strand keyboard
  * users at the end of the document.
  *
  * @param {string} path  Site path to share; made absolute against SITE_URL.
  * @param {string} title What the link is — the post text / email subject.
+ * @param {'light'|'dark'|'tint'} [tone] Which header surface the pill sits on
+ *   (constants/headerButton.js). Overrides `onDark`.
  * @param {string} [label] The button's own text and accessible name.
  *   Defaults to "Share", named "Share this page" for a screen reader.
  * @param {string} [className] Replaces the header-pill classes outright, for
@@ -51,14 +54,14 @@ const ITEM_CLASS =
  *   or a menu target's id ('linkedin', 'bluesky', 'email'). For a page that
  *   counts its shares; the button behaves the same without it.
  */
-function ShareButton({ path, title, onDark = false, label, className, copy, copyOnOpen = false, onShare }) {
+function ShareButton({ path, title, onDark = false, tone, label, className, copy, copyOnOpen = false, onShare }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [position, setPosition] = useState(null);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
   const menuId = useId();
-  const variant = onDark ? HEADER_BUTTON_VARIANTS.dark : HEADER_BUTTON_VARIANTS.light;
+  const variant = HEADER_BUTTON_VARIANTS[tone ?? (onDark ? 'dark' : 'light')];
   const url = shareUrl(path);
   const copyItem = copy || { text: url, label: 'Copy link', done: 'Link copied' };
   // The visible text has to appear in the accessible name (WCAG 2.5.3), so a
@@ -182,7 +185,7 @@ function ShareButton({ path, title, onDark = false, label, className, copy, copy
         aria-controls={open ? menuId : undefined}
         aria-label={accessibleName}
       >
-        <FaShareNodes className="w-3.5 h-3.5" aria-hidden="true" />
+        <ShareIcon className="w-3.5 h-3.5" aria-hidden="true" />
         {label || 'Share'}
       </button>
       {shown && createPortal(
@@ -192,13 +195,13 @@ function ShareButton({ path, title, onDark = false, label, className, copy, copy
           role="dialog"
           aria-label="Share this page"
           onBlur={handleBlur}
-          className="absolute z-50 w-64 p-2 bg-white rounded-xl border border-gray-200 shadow-lg animate-fade-in"
+          className="absolute z-50 w-64 p-2 bg-surface-container rounded-2xl shadow-elevated animate-pop-in origin-top"
           style={{ top: position.top, left: position.left }}
         >
           <button type="button" onClick={copyLink} className={ITEM_CLASS}>
             {copied
-              ? <FaCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-              : <FaLink className="w-4 h-4 text-gray-500" aria-hidden="true" />}
+              ? <CheckIcon className="w-4 h-4 text-primary" aria-hidden="true" />
+              : <LinkIcon className="w-4 h-4 text-gray-500" aria-hidden="true" />}
             {copied ? copyItem.done : copyItem.label}
           </button>
           <input
@@ -207,9 +210,9 @@ function ShareButton({ path, title, onDark = false, label, className, copy, copy
             value={url}
             aria-label="Link to this page"
             onFocus={(e) => e.target.select()}
-            className="mt-1 mb-2 w-full px-2 py-1 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="mt-1 mb-2 w-full h-8 px-3 text-xs text-gray-600 bg-surface-container-highest rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           />
-          <div className="border-t border-gray-100 pt-1">
+          <div>
             {shareTargets({ url, title }).map(({ id, label, href }) => {
               const Icon = TARGET_ICONS[id];
               const external = !href.startsWith('mailto:');

@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [],
+        "components": [
+          { "/": "*.pdf", "exclude": true, "caseSensitive": false, "comment": "Documents stay in the browser" },
+          { "/": "/" },
+          { "/": "/mergers" },
+          { "/": "/mergers/*" },
+          { "/": "/industries" },
+          { "/": "/industries/*" },
+          { "/": "/parties/*" },
+          { "/": "/digest" }
+        ]
+      }
+    ]
+  }
+}

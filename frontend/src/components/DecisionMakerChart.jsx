@@ -2,7 +2,7 @@ import { Bar } from 'react-chartjs-2';
 import '../utils/chartSetup';
 import { CHART_PALETTE as COLORS, DETERMINATION_COLORS } from '../constants/chartColors';
 import { MERGER_STATUS } from '../constants/mergerStatus';
-import { CARD } from '../utils/classNames';
+import { CARD, CARD_TITLE } from '../utils/classNames';
 
 const SERIES = [
   { key: 'approved', label: 'Approved', color: DETERMINATION_COLORS[MERGER_STATUS.APPROVED] },
@@ -64,10 +64,7 @@ function DecisionMakerChart({ id, title, rows: sourceRows, medianLabel }) {
       legend: {
         position: 'bottom',
         labels: {
-          usePointStyle: true,
           pointStyle: 'rectRounded',
-          padding: 16,
-          font: { size: 12, family: 'Inter, sans-serif' },
         },
       },
       tooltip: {
@@ -90,16 +87,11 @@ function DecisionMakerChart({ id, title, rows: sourceRows, medianLabel }) {
         title: {
           display: true,
           text: 'Matters decided',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
-        grid: { color: 'rgba(0,0,0,0.04)' },
-        ticks: { font: { size: 11 } },
       },
       y: {
         stacked: true,
         grid: { display: false },
-        ticks: { font: { size: 11 } },
       },
     },
   };
@@ -107,10 +99,10 @@ function DecisionMakerChart({ id, title, rows: sourceRows, medianLabel }) {
   return (
     <section className="mb-8">
       <div className={`${CARD} overflow-hidden`}>
-        <div className="px-6 py-5 border-b border-gray-100">
-          <h2 id={`${id}-title`} className="text-base font-semibold text-gray-900">{title}</h2>
+        <div className="px-6 pt-6">
+          <h2 id={`${id}-title`} className={CARD_TITLE}>{title}</h2>
         </div>
-        <div className="p-6">
+        <div className="px-6 pb-6 pt-4">
           <div
             style={{ height: `${Math.max(240, rows.length * 48 + 90)}px` }}
             role="img"

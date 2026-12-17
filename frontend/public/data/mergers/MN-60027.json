@@ -1,12 +1,14 @@
 {
   "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/amadeus-idemia-public-security",
   "merger_name": "Amadeus - Idemia Public Security",
-  "status": "Under assessment",
+  "status": "Assessment completed",
   "merger_id": "MN-60027",
   "effective_notification_datetime": "2026-11-11T12:00:00Z",
   "original_notification_datetime": "2026-11-11T12:00:00Z",
   "stage": "Phase 1 - initial assessment",
   "end_of_determination_period": "2027-01-11T12:00:00Z",
+  "determination_publication_date": "2026-12-14T12:00:00Z",
+  "accc_determination": "Approved",
   "consultation_response_due_date": "2026-11-19T12:00:00Z",
   "acquirers": [
     {
@@ -105,13 +107,341 @@
       "url": "https://www.accc.gov.au/system/files/moderated_files/Amadeus%20-%20Idemia%20Public%20Security%20-%20Third-party%20questionnaire%20-%20Phase%201%20consultation%20-%2012%20November%202026.docx",
       "url_gh": "/mergers/MN-60027/Amadeus - Idemia Public Security - Third-party questionnaire - Phase 1 consultation - 12 November 2026.pdf",
       "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-14T12:00:00Z",
+      "title": "Amadeus - Idemia Public Security - Phase 1 determination",
+      "display_title": "Phase 1 - initial assessment determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Amadeus%20-%20Idemia%20Public%20Security%20-%20Phase%201%20determination%20-%2014%20December%202026.pdf",
+      "determination_table_content": [
+        {
+          "item": "Reasons for determination",
+          "details": "The reasons for the ACCC\u2019s determination are set out in section 2."
+        }
+      ],
+      "determination_statement_of_reasons": [
+        {
+          "type": "paragraph",
+          "number": "2.1",
+          "text": "When making a determination in Phase 1, the Australian Competition and Consumer Commission (ACCC) undertakes a competition assessment and considers whether it is appropriate for an acquisition to be approved or subject to further assessment in Phase 2 in accordance with section 51ABZJ of the Competition and Consumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have regard to the object of the Act and all relevant matters, including the interests of consumers."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.2",
+          "text": "For more information about the ACCC\u2019s approach to considering notified acquisitions, see the ACCC\u2019s merger assessment guidelines and interim merger process guidelines."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.3",
+          "text": "In conducting its competition assessment, the ACCC has considered the information and documents that were submitted with the notification form, additional information provided by the parties to the Acquisition, market feedback and publicly available information."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.4",
+          "text": "For the reasons given below, the ACCC has determined that the Acquisition may be put into effect."
+        },
+        {
+          "type": "heading",
+          "text": "Industry background"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.1",
+          "text": "The Acquisition concerns the provision of security and identity solutions for the border and travel sector. In particular, the supply of biometric border control systems and biometric passenger facilitation solutions are relevant to the activities of both Amadeus and IPS (together, the Parties) in Australia."
+        },
+        {
+          "type": "heading",
+          "text": "Biometric border control systems"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.2",
+          "text": "Biometric border control systems are systems used to verify traveller identities at border checkpoints, such as in airports, and to determine their eligibility to cross the border. Biometric border control systems are generally classified as either \u201cfront-end\u201d or \u201cback-end\u201d systems. Front-end and back-end systems are complementary, rather than substitutable."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.3",
+          "text": "Customers for both front- and back-end biometric border control systems are typically government border authorities. In Australia, the Department of Home Affairs (DHA) is the only customer for these systems. Contracts for biometric border control systems are typically long-term (often lasting for 10 years or longer) and awarded through a tender process."
+        },
+        {
+          "type": "heading",
+          "text": "Front-end biometric border control systems"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.4",
+          "text": "Front-end biometric border control systems are traveller-facing hardware (such as cameras or passport readers) and software (such as biometric platforms and algorithms) deployed at the border to capture and verify traveller biometric data, including at automated border gates (\u201ce-gates\u201d), kiosks or manual border booths. A system typically captures a traveller\u2019s biometric data (e.g., face, iris or fingerprint), reads their travel document and performs basic liveness and image quality checks. It then converts the captured biometric data into a biometric template and compares and verifies the template against the travel document data. This is known as 1:1 matching."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.5",
+          "text": "Some front-end biometric border control solutions may also involve the use of manual touchpoints, such as a camera and travel document reader deployed at a border booth manned by a border official. Other solutions may operate entirely automatically, such as a camera and travel document reader deployed at an e-gate."
+        },
+        {
+          "type": "heading",
+          "text": "Back-end biometric border control systems"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.6",
+          "text": "Back-end biometric border control systems are governmental infrastructure or systems that support identity verification and decision-making on travellers\u2019 eligibility to cross the border. The systems compare a traveller\u2019s biometric template (including biometrics captured by the front-end border control systems) with databases and watchlists to help determine border crossing eligibility (e.g. considering security or visa-overstay issues) (i.e., \u201c1:N matching\u201d)."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.7",
+          "text": "Back-end biometric border control systems can use various biometric modalities to perform these comparisons. Examples of different platforms that can be used are Automated Fingerprint Identification Systems (also known as AFIS) which use fingerprints as the primary biometric template and Automated Biometric Identification Systems (also known as ABIS) which use multimodal biometrics covering face, iris and fingerprints to create a biometric template."
+        },
+        {
+          "type": "heading",
+          "text": "Passenger facilitation solutions"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.8",
+          "text": "Passenger facilitation solutions (PFS) are hardware and software products supporting automated solutions to manage passenger flows for commercial travel operators (such as airports or airlines), used at different stages of the passenger journey, including check-in, bag-drop, security, lounge access, boarding and luggage retrieval, among others. Specific hardware products include self-service automated bag drops, self-service check-in kiosks, agent-assisted desks, automated boarding gates, modular biometric pods, and on-the-move, multi-passenger (\u201ccorridor\u201d) solutions. Software solutions include various platforms to process and manage passengers, lounge access, luggage, etc., as well as biometric platforms and algorithms."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.9",
+          "text": "PFS may be biometric or non-biometric in nature. Biometric PFS are solutions that process and verify traveller biometric data and function in a similar way to front-end biometric border control solutions. Existing solutions in Australia are generally non- biometric. However, the demand for and adoption of biometric PFS is growing in Australia and internationally. In particular, airports with substantial international patronage are increasingly requesting tenders for biometric or biometric-compatible PFS."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.10",
+          "text": "PFS may operate entirely automatically, such as an electronic boarding gate, or may involve a manual touchpoint, such as a boarding pass reader at an agent-assisted kiosk."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.11",
+          "text": "While there is some overlap between the hardware and software used in front-end biometric border control systems and biometric PFS, the customers for PFS are commercial entities (typically airports and airlines), not governments."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.12",
+          "text": "Like front-end biometric border control contracts, PFS contracts are also typically long-term and awarded through a tender process."
+        },
+        {
+          "type": "heading",
+          "text": "Relevant areas of competition"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.13",
+          "text": "The Parties overlap in the supply of front-end biometric border control systems in Australia."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Amadeus (through its acquisition of the company Vision-Box) supplies eGates and kiosks for departures at 10 international airports in Australia under a long- term contract (for the period 1 July 2018 to 30 June 2029, with two one-year extensions, through to 30 June 2031).1",
+            "IPS supplies smart gates and kiosks for arrivals at 8 international airports in Australia. In 2024 it secured an extension of that agreement until 30 June 2034, under which it will upgrade the smart gates and kiosks.2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "number": "2.14",
+          "text": "The Parties also compete globally in the supply of biometric PFS."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Amadeus supplies both biometric and non-biometric PFS in Australia to Melbourne Airport, Sydney Airport, Brisbane Airport, Perth Airport, Adelaide Airport and Western Sydney International Airport. Amadeus also supplies both biometric and non-biometric PFS overseas. 1 See: https://www.tenders.gov.au/Cn/Show/a774a10b-02f4-f8e5-8571-dca849a35bdc 2 See: https://www.tenders.gov.au/Cn/Show/32e1c6eb-6f84-46d4-8894-7870de36cff5",
+            "IPS supplies biometric PFS globally but does not currently supply any customers in Australia."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "number": "2.15",
+          "text": "The ACCC does not consider it necessary to form a concluded view on the product market, including whether there may be separate markets for the supply of biometric and non-biometric PFS, as it does not materially alter the ACCC\u2019s competition assessment. In relation to PFS, the ACCC has focused its competition assessment on biometric PFS, given this is the focus of IPS\u2019 activities in PFS. The ACCC considers the geographic scope is likely to be national."
+        },
+        {
+          "type": "heading",
+          "text": "Competition assessment"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.5",
+          "text": "The ACCC has considered the effects of the Acquisition by comparing the likely future state of competition if the Acquisition proceeds against the continuation of the current state of competition (being the likely future state of competition if the Acquisition does not proceed)."
+        },
+        {
+          "type": "heading",
+          "text": "Competitive effects of the Acquisition in the supply of front-end biometric border control systems"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.6",
+          "text": "The ACCC considers that the Acquisition would be unlikely to have the effect of substantially lessening competition in relation to the supply of front-end biometric border control systems in Australia."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.7",
+          "text": "Based on the materials before it, the ACCC makes the following findings:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "The Parties are currently both providers of front-end border control systems in Australia, and appear to be close competitors.",
+            "There are alternative providers operating globally that are likely to engage in future tenders in Australia.",
+            "The DHA, being the only customer for front-end border control systems in Australia, is likely to have the ability to sponsor new entry."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "number": "2.8",
+          "text": "The basis for these findings is set out below."
+        },
+        {
+          "type": "heading",
+          "text": "Closeness of competition"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.9",
+          "text": "Amadeus and IPS are the two incumbent providers of front-end biometric border control systems to DHA in Australia. As a result, post-Acquisition, the Parties will have a high combined market share in the supply of front-end biometric border control systems in Australia."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.10",
+          "text": "However, the ACCC notes that the last competitive tender in Australia was run by DHA in 2014 \u2013 2015. Post-Acquisition market share should be considered in the context of the upcoming expiry of the DHA contracts (2031 and 2034) and the likelihood that the competitive dynamics in the market have shifted since the tender was last held."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.11",
+          "text": "Information provided by customers and competitors indicates that Amadeus and IPS are close competitors in the supply of front-end border control systems globally and are likely to compete closely for Australian customers. The ACCC\u2019s analysis of tender data also indicates that the Parties frequently compete for the same tender opportunities globally, including in Australia."
+        },
+        {
+          "type": "heading",
+          "text": "Effectiveness of global competitors"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.12",
+          "text": "Border control systems in Australia are generally procured through tender processes run by the DHA where a range of providers, including those that are not current suppliers of front-end border control services in Australia, are able to compete."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.13",
+          "text": "Providers with a meaningful presence in biometric border control systems globally include:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Thales, a large global provider, which provides solutions across both front-end and back-end border control systems. Thales does not currently provide front- end border control systems in Australia, but is listed as a panel provider to the DHA in relation to Border Protection Technologies.3",
+            "SITA, a large international provider of biometric border control systems.",
+            "NEC, which is a strong provider of biometric algorithms, a key component of biometric border control systems."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "number": "2.14",
+          "text": "The ACCC understands that the DHA ran a tender process for biometric cameras that concluded in February 2025, with Cognitec being awarded the tender.4 Cognitec is a company which is active in face capture and face recognition technology in airports. In October 2025, Cognitec announced that it was collaborating with the DHA for the supply of cameras for facial image capture, image quality verification, and traveller identity confirmation at major international airports in Australia.5"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.15",
+          "text": "Based on information provided by the Parties, customers and competitors, and the ACCC\u2019s analysis of tender data, the ACCC considers that it is likely that the merged entity would face a meaningful degree of competition from alternative providers that could also deliver integrated solutions. This includes alternative competitors that currently compete with the Parties globally and have participated in and won tender opportunities contested by the Parties outside Australia."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.16",
+          "text": "Based on the information available, the ACCC understands that requests for tenders often attract multiple bidders, and considers that alternative providers are likely to continue to engage in future tenders in Australia."
+        },
+        {
+          "type": "heading",
+          "text": "DHA\u2019s ability to sponsor entry"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.17",
+          "text": "The DHA is the only customer for front-end border control systems in Australia, and will generally engage in tender processes for suppliers to supply border control systems, in line with Commonwealth procurement rules. The ACCC considers that there are incumbency advantages in the market, primarily from switching costs and operational and relationship advantages, but that these do not appear to substantially impede the competitive process."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.18",
+          "text": "Based on the information available, the ACCC considers that the DHA has sufficient countervailing power to constrain the merged entity. At the conclusion of its current contracts with the Parties, the DHA has the ability to run a competitive tender process, and, as part of that process, provide rival bidders with information that 3 See: https://www.tenders.gov.au/Son/Show/661713b1-1905-4805-a3e3-531ef2661ae5 4 See: https://www.tenders.gov.au/Cn/Show/6dc57aae-78cd-49fc-b525-9c6469024294 5 See: https://www.cognitec.com/company/news-release/cognitec-supplies-biometric-camera-devices-and-related- services-to-home-affairs-in-australia would assist them to offset incumbency advantages. This information includes access to technical documentation and test environments that allows rival suppliers to better understand technical requirements and calibrate their tender offer, thereby enabling them to compete more effectively with incumbent suppliers."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.19",
+          "text": "The DHA would also be likely to be able to bypass the Parties by selecting an alternative provider in a tender process, including a new entrant to the Australian market. The ACCC considers that the DHA has the ability to run a proof of concept or trial which would both lower the DHA\u2019s switching costs and facilitate the provision of services by a rival supplier."
+        },
+        {
+          "type": "heading",
+          "text": "Competitive effects in the supply of biometric passenger facilitation solutions in Australia"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.20",
+          "text": "The ACCC considers that the Acquisition would be unlikely to have the effect of substantially lessening competition in relation to the supply of biometric PFS in Australia. In reaching this decision, the ACCC makes the following findings:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "the Parties do not currently overlap in the supply of biometric PFS in Australia",
+            "there are alternative providers operating globally that are likely to engage in future tenders in Australia."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "number": "2.21",
+          "text": "The basis for these findings is set out below."
+        },
+        {
+          "type": "heading",
+          "text": "Closeness of competition"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.22",
+          "text": "Information provided by the Parties and customers suggests that Amadeus is a significant provider of PFS in Australia and the only current provider of biometric PFS in Australia. While IPS does not currently provide any PFS solutions in Australia, the ACCC has information that suggests it is interested in biometric PFS opportunities in Australia in the future."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.23",
+          "text": "Based on market feedback, information provided by the Parties and the ACCC\u2019s analysis of tender data, the ACCC considers that Amadeus and IPS are competitors in the provision of biometric PFS globally. However, as IPS does not currently supply biometric PFS services in Australia, the Parties do not appear to be close competitors in Australia currently."
+        },
+        {
+          "type": "heading",
+          "text": "Effectiveness of alternative providers"
+        },
+        {
+          "type": "paragraph",
+          "number": "2.24",
+          "text": "Biometric PFS are generally procured through tender processes, where a range of providers, including those that do not currently supply biometric PFS in Australia, are able to compete."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.25",
+          "text": "Providers with a presence in biometric PFS systems globally include:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Thales, which is a global supplier of biometric PFS.",
+            "SITA, which offers biometric PFS globally, and is a current supplier of non- biometric PFS in Australia.",
+            "NEC, which is a strong provider of biometric algorithms and global provider of biometric PFS.",
+            "Cognitec, which is a biometric solution provider that can offer biometric PFS in partnership with hardware partners."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "number": "2.26",
+          "text": "The ACCC considers that it is likely that the merged entity would face a meaningful degree of competition from alternative suppliers that compete with the Parties globally in tenders for the supply of biometric PFS."
+        },
+        {
+          "type": "paragraph",
+          "number": "2.27",
+          "text": "Based on the ACCC\u2019s analysis of tender data, the ACCC understands that requests for tender for biometric PFS, both in Australia and globally, often attract multiple bidders. This information indicates that alternative competitors both participate in and win tender opportunities that are contested by the Parties globally. The ACCC considers that sufficient alternative providers are likely to continue to engage in future tenders in Australia."
+        }
+      ],
+      "url_gh": "/mergers/MN-60027/Amadeus - Idemia Public Security - Phase 1 determination - 14 December 2026.pdf",
+      "is_determination_event": true,
+      "phase": "Phase 1"
     }
   ],
   "is_waiver": false,
-  "accc_determination": null,
   "has_conditions": false,
-  "phase_1_determination": null,
-  "phase_1_determination_date": null,
+  "phase_1_determination": "Approved",
+  "phase_1_determination_date": "2026-12-14T12:00:00Z",
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "has_questionnaire": true,
@@ -186,5 +516,5 @@
     "start_date": "2026-07-02",
     "confidence": "medium"
   },
-  "og_card": "notified-to-the-accc.png"
+  "og_card": "cleared-by-the-accc.png"
 }

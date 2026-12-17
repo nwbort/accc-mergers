@@ -3,10 +3,10 @@ import {
   APPEAL_FADE_COLOR,
   DEFAULT_OUTCOME_HEADER_STYLE,
   OUTCOME_HEADER_STYLES,
-  getAppealFadeAccent,
   getAppealFadeStyle,
   getOutcomeHeaderStyle,
 } from '../outcomeHeader';
+import m3 from '../../theme/m3-theme.json';
 
 // sRGB relative luminance, per WCAG 2.x.
 function luminance([r, g, b]) {
@@ -33,21 +33,15 @@ const fadingStyles = allStyles.filter((style) => style.onDark);
 describe('getAppealFadeStyle', () => {
   it('fades the outcome colour out to the appeal indigo, left to right', () => {
     const style = getAppealFadeStyle(getOutcomeHeaderStyle('Not approved'));
-    expect(style.backgroundColor).toBe('#b91c1c');
+    const refused = m3.colors.refused;
+    expect(style.backgroundColor).toBe(refused);
     expect(style.backgroundImage).toBe(
-      'linear-gradient(90deg, #b91c1c 0%, #b91c1c 35%, #4338ca 100%)'
+      `linear-gradient(90deg, ${refused} 0%, ${refused} 35%, #544ec2 100%)`
     );
   });
 
   it('leaves a settled matter alone, so the fade only ever means "under appeal"', () => {
     expect(getAppealFadeStyle(null)).toBeNull();
-    expect(getAppealFadeAccent(null)).toBeNull();
-  });
-
-  it('runs the same fade along the card top rule', () => {
-    expect(getAppealFadeAccent(getOutcomeHeaderStyle('Approved'))).toBe(
-      'linear-gradient(90deg, #047857 0%, #047857 35%, #4338ca 100%)'
-    );
   });
 
   it('keeps white text legible at every point of every ramp (WCAG 1.4.3)', () => {
@@ -69,7 +63,6 @@ describe('getAppealFadeStyle', () => {
     const live = getOutcomeHeaderStyle('Under assessment');
     expect(live.onDark).toBe(false);
     expect(getAppealFadeStyle(live)).toBeNull();
-    expect(getAppealFadeAccent(live)).toBeNull();
   });
 });
 
@@ -92,6 +85,7 @@ describe('the two registers', () => {
       }
       expect(style.focus).toBeDefined();
       expect(style.heading).toBeDefined();
+      expect(['dark', 'tint', 'light']).toContain(style.tone);
     }
   });
 });

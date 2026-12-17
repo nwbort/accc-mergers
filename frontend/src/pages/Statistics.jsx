@@ -10,7 +10,7 @@ import { useFetchData } from '../hooks/useFetchData';
 import { formatDateMedium, formatMonthLabel, trailingMonths } from '../utils/dates';
 import { industryPath } from '../utils/slug';
 import { CHART_PALETTE as COLORS } from '../constants/chartColors';
-import { CARD, SECTION_HEADING } from '../utils/classNames';
+import { CARD, CARD_TITLE, SECTION_HEADING, STAT_TILE } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { computeEcdf } from '../utils/durationEcdf';
 import DurationEcdfChart from '../components/DurationEcdfChart';
@@ -20,7 +20,7 @@ import { analysisFetch } from '../utils/pageData';
 
 // Title and description live in the shared table so this page and the
 // build-time prerenderer emit the same <head>.
-const PAGE_META = STATIC_PAGE_META['/analysis'];
+const PAGE_META = STATIC_PAGE_META['/stats'];
 
 const PENDING_WAIVERS_LABEL = 'Waivers under assessment (estimated)';
 // The caseload chart's estimate, named to match its counted "Open waivers".
@@ -92,7 +92,42 @@ function CaseloadStatGroup({ title, swatch, className = '', children }) {
   );
 }
 
-function Analysis() {
+/**
+ * One review type's headline durations: a titled card holding two tonal
+ * tiles, average and median, in place of the solid band it used to wear.
+ */
+function DurationSummaryCard({ title, stats }) {
+  const tiles = [
+    {
+      label: 'Avg duration',
+      value: stats.average,
+      note: stats.count ? `${stats.count} completed` : null,
+    },
+    {
+      label: 'Median duration',
+      value: stats.median,
+      note: stats.min && stats.max ? `Range ${stats.min}–${stats.max} days` : null,
+    },
+  ];
+  return (
+    <div className={`${CARD} p-6`}>
+      <h2 className={CARD_TITLE}>{title}</h2>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {tiles.map(({ label, value, note }) => (
+          <div key={label} className={`${STAT_TILE} px-4 py-3.5`}>
+            <p className={SECTION_HEADING}>{label}</p>
+            <p className="text-2xl font-bold text-gray-900 mt-1.5 tracking-tight">
+              {value ? `${value} days` : 'N/A'}
+            </p>
+            {note && <p className="text-sm text-gray-600 mt-0.5">{note}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Statistics() {
   const [analysisKey, analysisUrl] = analysisFetch();
   const { data, loading, error } = useFetchData(analysisUrl, { cacheKey: analysisKey });
   const navigate = useNavigate();
@@ -134,14 +169,12 @@ function Analysis() {
         label: 'Notifications',
         data: monthly_volume.notifications,
         backgroundColor: COLORS.primary,
-        borderRadius: 4,
         maxBarThickness: 40,
       },
       {
         label: 'Waivers',
         data: monthly_volume.waivers,
         backgroundColor: COLORS.teal,
-        borderRadius: 4,
         maxBarThickness: 40,
       },
       // Waivers only reach the register once decided, so the recent months
@@ -153,7 +186,6 @@ function Analysis() {
         backgroundColor: pendingWaiversFill(),
         borderColor: COLORS.teal,
         borderWidth: 1.5,
-        borderRadius: 4,
         maxBarThickness: 40,
       }] : []),
     ],
@@ -167,10 +199,7 @@ function Analysis() {
       legend: {
         position: 'bottom',
         labels: {
-          usePointStyle: true,
           pointStyle: 'rectRounded',
-          padding: 16,
-          font: { size: 12, family: 'Inter, sans-serif' },
         },
       },
       tooltip: {
@@ -185,18 +214,14 @@ function Analysis() {
       x: {
         stacked: true,
         grid: { display: false },
-        ticks: { font: { size: 11 } },
       },
       y: {
         stacked: true,
         beginAtZero: true,
-        ticks: { stepSize: 5, font: { size: 11 } },
-        grid: { color: 'rgba(0,0,0,0.04)' },
+        ticks: { stepSize: 5 },
         title: {
           display: true,
           text: 'Count',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
       },
     },
@@ -352,10 +377,9 @@ function Analysis() {
           // fill and the estimate's stripes show in the key.
           labels: {
             filter: (item) => item.text !== CASELOAD_WAIVER_OUTLINE,
+            usePointStyle: false,
             boxWidth: 14,
             boxHeight: 14,
-            padding: 16,
-            font: { size: 12, family: 'Inter, sans-serif' },
           },
         },
         tooltip: {
@@ -397,18 +421,14 @@ function Analysis() {
       scales: {
         x: {
           grid: { display: false },
-          ticks: { font: { size: 11 } },
         },
         y: {
           stacked: true,
           beginAtZero: true,
-          ticks: { precision: 0, font: { size: 11 } },
-          grid: { color: 'rgba(0,0,0,0.04)' },
+          ticks: { precision: 0 },
           title: {
             display: true,
             text: hasCaseloadWaivers ? 'Open matters' : 'Open notifications',
-            font: { size: 12, family: 'Inter, sans-serif' },
-            color: '#6b7280',
           },
         },
       },
@@ -445,7 +465,6 @@ function Analysis() {
         label: `Avg phase 1 duration (${dayLabel})`,
         data: industryChartRows.map(d => d[industryDurationField]),
         backgroundColor: industryChartRows.map(d => d.code === null ? COLORS.accent : COLORS.primary),
-        borderRadius: 4,
         maxBarThickness: 22,
       },
     ],
@@ -491,15 +510,10 @@ function Analysis() {
         title: {
           display: true,
           text: calendarDays ? 'Average calendar days' : 'Average business days',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
-        grid: { color: 'rgba(0,0,0,0.04)' },
-        ticks: { font: { size: 11 } },
       },
       y: {
         grid: { display: false },
-        ticks: { font: { size: 11 } },
       },
     },
   };
@@ -509,91 +523,37 @@ function Analysis() {
       <SEO
         title={PAGE_META.title}
         description={PAGE_META.description}
-        url="/analysis"
+        url="/stats"
         image={PAGE_META.image}
         imageAlt={PAGE_META.imageAlt}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
-        {/* The page leads straight into content, so the document's h1 is
-            visually hidden rather than dropped: it names the page for screen
-            readers and keeps the heading outline starting at level 1. */}
-        <h1 className="sr-only">Analysis</h1>
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl sm:text-4xl type-emphasized text-gray-900">
+            Statistics
+          </h1>
+          <SegmentedToggle
+            ariaLabel="Day count"
+            options={[
+              { value: false, label: 'Business days' },
+              { value: true, label: 'Calendar days' },
+            ]}
+            value={calendarDays}
+            onChange={setCalendarDays}
+          />
+        </header>
 
         {/* Summary Stat Cards */}
-        <div className="mb-8">
-          <div className="flex justify-end mb-3">
-            <SegmentedToggle
-              ariaLabel="Day count"
-              options={[
-                { value: false, label: 'Business days' },
-                { value: true, label: 'Calendar days' },
-              ]}
-              value={calendarDays}
-              onChange={setCalendarDays}
-            />
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {/* Notifications phase 1 */}
-            <div className={`${CARD} overflow-hidden`}>
-              <div className="px-5 py-3 bg-primary">
-                <p className="text-sm font-semibold text-white">Notifications phase 1</p>
-              </div>
-              <div className="grid grid-cols-2 divide-x divide-gray-100">
-                <div className="p-5">
-                  <p className={SECTION_HEADING}>Avg duration</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-1.5 tracking-tight">
-                    {phase1Stats.average ? `${phase1Stats.average} days` : 'N/A'}
-                  </p>
-                  {phase1Stats.count && (
-                    <p className="text-sm text-gray-500 mt-0.5">{phase1Stats.count} completed</p>
-                  )}
-                </div>
-                <div className="p-5">
-                  <p className={SECTION_HEADING}>Median duration</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-1.5 tracking-tight">
-                    {phase1Stats.median ? `${phase1Stats.median} days` : 'N/A'}
-                  </p>
-                  {phase1Stats.min && phase1Stats.max && (
-                    <p className="text-sm text-gray-500 mt-0.5">Range {phase1Stats.min}–{phase1Stats.max} days</p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Waivers */}
-            <div className={`${CARD} overflow-hidden`}>
-              <div className="px-5 py-3 bg-primary">
-                <p className="text-sm font-semibold text-white">Waivers</p>
-              </div>
-              <div className="grid grid-cols-2 divide-x divide-gray-100">
-                <div className="p-5">
-                  <p className={SECTION_HEADING}>Avg duration</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-1.5 tracking-tight">
-                    {waiverStats.average ? `${waiverStats.average} days` : 'N/A'}
-                  </p>
-                  {waiverStats.count && (
-                    <p className="text-sm text-gray-500 mt-0.5">{waiverStats.count} completed</p>
-                  )}
-                </div>
-                <div className="p-5">
-                  <p className={SECTION_HEADING}>Median duration</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-1.5 tracking-tight">
-                    {waiverStats.median ? `${waiverStats.median} days` : 'N/A'}
-                  </p>
-                  {waiverStats.min && waiverStats.max && (
-                    <p className="text-sm text-gray-500 mt-0.5">Range {waiverStats.min}–{waiverStats.max} days</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <DurationSummaryCard title="Notifications – phase 1" stats={phase1Stats} />
+          <DurationSummaryCard title="Waivers" stats={waiverStats} />
         </div>
 
         {/* Monthly Volume */}
         <div className="grid grid-cols-1 gap-6 mb-8">
           <div className={`${CARD} overflow-hidden`}>
-            <div className="px-6 py-5 border-b border-gray-100">
-              <h2 id="chart-monthly-volume-title" className="text-base font-semibold text-gray-900">Monthly notification volume</h2>
+            <div className="px-6 pt-6">
+              <h2 id="chart-monthly-volume-title" className={CARD_TITLE}>Monthly notification volume</h2>
               <p className="text-sm text-gray-500 mt-0.5">
                 Number of merger notifications and waiver applications per month
               </p>
@@ -639,8 +599,8 @@ function Analysis() {
         {hasCaseload && (
           <section className="mb-8">
             <div className={`${CARD} overflow-hidden`}>
-              <div className="px-6 py-5 border-b border-gray-100">
-                <h2 id="chart-caseload-title" className="text-base font-semibold text-gray-900">
+              <div className="px-6 pt-6">
+                <h2 id="chart-caseload-title" className={CARD_TITLE}>
                   {hasCaseloadWaivers ? 'Open caseload' : <>Open caseload &ndash; notifications</>}
                 </h2>
                 <p className="text-sm text-gray-500 mt-0.5">
@@ -667,7 +627,7 @@ function Analysis() {
                     <CaseloadStatGroup
                       title="Waivers"
                       swatch={COLORS.teal}
-                      className="sm:pl-10 sm:border-l sm:border-gray-200"
+                      className="sm:pl-10"
                     >
                       <CaseloadStat
                         label="Open now"
@@ -737,8 +697,8 @@ function Analysis() {
         {industryDurations.length > 0 && (
           <section className="mb-8">
             <div className={`${CARD} overflow-hidden`}>
-              <div className="px-6 py-5 border-b border-gray-100">
-                <h2 id="chart-industry-duration-title" className="text-base font-semibold text-gray-900">Phase 1 duration by industry</h2>
+              <div className="px-6 pt-6">
+                <h2 id="chart-industry-duration-title" className={CARD_TITLE}>Phase 1 duration by industry</h2>
                 <p className="text-sm text-gray-500 mt-0.5">
                   Average phase 1 duration for completed reviews, by top-level industry. Click a bar to view that industry.
                 </p>
@@ -790,8 +750,8 @@ function Analysis() {
         {ecdfPoints.length > 0 && (
           <section className="mb-8">
             <div className={`${CARD} overflow-hidden`}>
-              <div className="px-6 py-5 border-b border-gray-100">
-                <h2 id="chart-phase1-ecdf-title" className="text-base font-semibold text-gray-900">
+              <div className="px-6 pt-6">
+                <h2 id="chart-phase1-ecdf-title" className={CARD_TITLE}>
                   Phase 1 duration: share of reviews concluded
                 </h2>
                 <p className="text-sm text-gray-500 mt-0.5">
@@ -821,8 +781,8 @@ function Analysis() {
         {waiverEcdfPoints.length > 0 && (
           <section className="mb-8">
             <div className={`${CARD} overflow-hidden`}>
-              <div className="px-6 py-5 border-b border-gray-100">
-                <h2 id="chart-waiver-ecdf-title" className="text-base font-semibold text-gray-900">
+              <div className="px-6 pt-6">
+                <h2 id="chart-waiver-ecdf-title" className={CARD_TITLE}>
                   Waiver duration: share of applications concluded
                 </h2>
                 <p className="text-sm text-gray-500 mt-0.5">
@@ -853,4 +813,4 @@ function Analysis() {
   );
 }
 
-export default Analysis;
+export default Statistics;

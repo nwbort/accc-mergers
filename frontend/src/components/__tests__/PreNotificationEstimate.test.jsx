@@ -152,15 +152,15 @@ describe('PreNotificationEstimate', () => {
     renderCallout(merger());
     const mark = screen.getByRole('button', { name: /7 May 2026/ });
 
-    expect(mark).toHaveClass('decoration-amber-700', 'decoration-dotted');
+    expect(mark).toHaveClass('decoration-on-amber-container', 'decoration-dotted');
     // The wording and the colour of the text itself stay put whatever the
     // rating is — only the rule under it moves.
     expect(mark.className).not.toMatch(/text-/);
   });
 
   it.each([
-    ['high', 'decoration-emerald-700'],
-    ['medium', 'decoration-amber-700'],
+    ['high', 'decoration-on-emerald-container'],
+    ['medium', 'decoration-on-amber-container'],
     ['low', 'decoration-gray-500'],
   ])('rules a %s-confidence date in its colour', (confidence, colour) => {
     renderCallout(merger(summary('around', '2026-05-11', confidence)));

@@ -7,7 +7,10 @@ name: Android push
 # After every run that can change the data (the pipeline, and the tribunal and
 # Federal Court scrape, which commits without running the pipeline), plus a
 # three-hourly catch-all for a deploy those miss. workflow_run fires even
-# though those workflows push with GITHUB_TOKEN, which a push trigger would not.
+# though those workflows push with GITHUB_TOKEN, which a push trigger would not,
+# but not for a pipeline run GITHUB_TOKEN started (after an auto-merge, a
+# conflict retry, a /revert or the tribunal scrape): those dispatch this
+# workflow at their end instead.
 #
 # It compares the live data/manifest.json with the one it last saw, kept in the
 # Actions cache rather than committed: it changes on every data commit and no

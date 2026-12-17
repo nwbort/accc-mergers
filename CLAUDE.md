@@ -30,7 +30,7 @@ Fully static — no backend server. Cloudflare Pages serves the React SPA plus g
 
 One directory per Worker, each named after the Worker it deploys (the directory name matches `name` in its `wrangler.toml`). All are deployed separately via wrangler; `accc-register-watcher` and `mergers-digest-signup` also deploy from GitHub (`deploy-workers.yml`) — see [`workers/README.md`](workers/README.md).
 
-- `workers/mergers-digest-signup/` — public HTTP API: digest email signup (validates Cloudflare Turnstile tokens, adds to a Resend audience; the Android app's `POST /app-signup` instead emails a signed link to confirm, double opt-in, since the app can't show Turnstile) and `POST /feedback` writes to the `mergers-feedback` D1 database; `POST /event` bumps an aggregate, per-day feature-usage counter in the same database (`utils/trackEvent.js`); `POST /push/topics` subscribes a browser's FCM token to the topics for what it follows, for browser notifications, keeping nothing (`src/push.js`)
+- `workers/mergers-digest-signup/` — public HTTP API: digest email signup (validates Cloudflare Turnstile tokens, adds to a Resend audience; the Android and iOS apps' `POST /app-signup` instead emails a signed link to confirm, double opt-in, since an app can't show Turnstile) and `POST /feedback` writes to the `mergers-feedback` D1 database; `POST /event` bumps an aggregate, per-day feature-usage counter in the same database (`utils/trackEvent.js`); `POST /push/topics` subscribes a browser's FCM token to the topics for what it follows, for browser notifications, keeping nothing (`src/push.js`)
 - `workers/accc-register-watcher/` — Email Worker bound to a mailbox subscribed to the ACCC's register update mailing list; fires a `repository_dispatch` (`new_merger_detected`) to trigger `pipeline.yml` immediately on each email. See its README for the Cloudflare Email Routing setup
 - `workers/feedback-admin/` — private read-only viewer over the same feedback D1 database, gated behind an `x-secret` header; also shows the API's usage and holds its key-admin script (`scripts/api-keys.mjs`, `npm run api-key:create`)
 
@@ -96,7 +96,7 @@ Phase 2 variants of the two clearance cards, `PHASE_2_CARDS`),
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's
 `og_card` for the Pages Function, prerenderer and SPA to read. The same module
 draws whole-page cards (`PAGE_CARDS`: /digest, /current-status, /phase-2,
-/analysis, and /nick-twort with its portrait from
+/stats, and /nick-twort with its portrait from
 `scripts/generate/og_assets/`, named in `STATIC_PAGE_META`). /merged is the
 one page card that is not a status card: it is a look rather than a page, so
 `scripts/generate/merged_og.py` draws it in the deck's own Material shapes —
@@ -155,8 +155,10 @@ Top level:
 └── fixtures/                 # Cross-language test fixtures
     ├── slug-cases.json       # Golden fixture pinning slugify() across all 3 impls
     ├── shard-cases.json      # Golden fixture pinning the party shard hash across both impls
+    │                         #   (the Android and iOS apps test against copies: change those too)
     ├── industry-division-cases.json  # Golden fixture pinning which industries/ file
     │                         #   an ANZSIC code is packed into, across both impls
+    │                         #   (the Android and iOS apps test against copies: change those too)
     └── extension-title-cases.json  # Golden fixture pinning how an event title reads as a
                               #   timeline extension (days, reason), across both impls
 ```
@@ -192,7 +194,19 @@ frontend/src/
 │                         #   choice is a per-reader localStorage preference
 │                         #   (utils/mergerListView.js), not a URL param. Infinite scroll,
 │                         #   50 at a time
-│   ├── MergerDetail.jsx  # /mergers/:id and /mergers/:id/:slug
+│   ├── MergerDetail.jsx  # /mergers/:id and /mergers/:id/:slug. A hero in the matter's
+│                         #   colour with every action a pill (Track, Share, ACCC register,
+│                         #   determination), the assessment clock joined beneath it, then
+│                         #   two columns from lg: the story (callouts, commentary, the
+│                         #   description behind "Read more", the ACCC sections, the event
+│                         #   timeline) and the record (MergerComingUp, MergerAtAGlance,
+│                         #   parties, industries). The record is two grid items, so the
+│                         #   source order is the reading order at every width, and is the
+│                         #   order a phone stacks it in: coming up and at a glance, the
+│                         #   story, then parties and industries (from lg the story spans
+│                         #   the record's two rows). No CSS `order`: it would part what a
+│                         #   keyboard or screen reader meets from what is shown. Similar
+│                         #   mergers close the page as list cards (SimilarMergerCards)
 │   ├── Industries.jsx    # /industries (not in the navbar; reachable from the command
 │                         #   palette and the `g i` shortcut)
 │   ├── IndustryDetail.jsx # /industries/:code and /industries/:code/:slug
@@ -200,7 +214,7 @@ frontend/src/
 │   ├── PartyDetail.jsx   # /parties/:id and /parties/:id/:slug
 │   ├── Commentary.jsx    # /commentary
 │   ├── Digest.jsx        # /digest
-│   ├── Analysis.jsx      # /analysis
+│   ├── Statistics.jsx    # /stats ("Stats" in the navbar; /analysis 301s here)
 │   ├── CurrentStatus.jsx # /current-status (recent decision times vs the all-time
 │                         #   baseline). Deliberately bare: the two medians, each
 │                         #   coloured by whether it is running slower or faster than
@@ -258,8 +272,24 @@ frontend/src/
 │                         #   Deliberately not enumerated here — `ls` is accurate and
 │                         #   this list was not. The ones worth knowing before you
 │                         #   add another:
-│                         #   - Layout/chrome: Navbar, Footer, Breadcrumb, SEO,
-│                         #     ScrollToTop, ErrorBoundary, ErrorCard, ErrorMessage
+│                         #   - Layout/chrome: Navbar (M3 top app bar; at phone
+│                         #     widths its links move to a bottom navigation bar,
+│                         #     as the Android app's tabs, with the rest under a
+│                         #     "More" sheet, and it publishes --bottom-bar so
+│                         #     App.jsx and FeedbackPopup leave room), Footer,
+│                         #     Breadcrumb, SEO, ScrollToTop, ErrorBoundary,
+│                         #     ErrorCard, ErrorMessage
+│                         #   - Material shapes: MaterialShape draws one of
+│                         #     utils/materialShapes.js's M3 Expressive shapes
+│                         #     (decorative, aria-hidden). Each outcome has the
+│                         #     app's shape (outcomeShape: approved sunny,
+│                         #     refused cookie4, live cookie12, ceased gem), worn
+│                         #     by StatusGlyph at the head of each merger card; event
+│                         #     tiles are the cookie6 (shapeClipPath); the digest
+│                         #     gives each section the app's shape; LoadingSpinner
+│                         #     morphs through LOADING_SEQUENCE like the app's
+│                         #     LoadingIndicator. Keep the mappings in step with
+│                         #     the app's outcomeShape / DigestSection.shape()
 │                         #   - Badges (all role="img", never role="status"):
 │                         #     StatusBadge, WaiverBadge, NewBadge, AppealBadge,
 │                         #     JudicialReviewBadge (its Federal Court twin, same
@@ -273,13 +303,22 @@ frontend/src/
 │                         #     every outcome, worn by the merger list
 │                         #   - Card scaffolding reused across pages: CollapsibleCard,
 │                         #     CardCollapseGrid, ShowMoreDivider, EmptyStateCard,
-│                         #     StatCard, DetailStatGrid, MergerCardBody
+│                         #     StatCard, DetailStatGrid, MergerGridCard (a merger in a
+│                         #     CardCollapseGrid — the dashboard's recent cards and the
+│                         #     Phase 2 completed matters — as MergerCardFace on its
+│                         #     tint, with a shorter meta line than the list's). Every
+│                         #     clickable merger card moves with MERGER_CARD_MOTION
+│                         #     (utils/classNames.js): corners spring to 40px on hover
 │                         #   - Timelines: MergerTimeline, Phase2Timeline,
 │                         #     UpcomingEventsTimeline, RecentEventsTimeline,
 │                         #     BusinessDayProgress. The dashboard's upcoming and
 │                         #     recent timelines both draw through EventDayTimeline
 │                         #     (day rail, rows, same-type collapsing), so a change
-│                         #     to either's look goes there
+│                         #     to either's look goes there. MergerTimeline is
+│                         #     drawn as M3 Expressive's progress indicator: the
+│                         #     active indicator, a gap, the secondary-container
+│                         #     track with its stop dot, and today as the slider's
+│                         #     handle. Flat, not the wavy variant
 │                         #   - Outcome: MergerOutcomeHeading — the status line
 │                         #     above every merger's title, stating the outcome
 │                         #     once decided and the live status until then
@@ -302,16 +341,28 @@ frontend/src/
 │                         #     registers: a decided matter takes a deep fill
 │                         #     with white text and flips the links and
 │                         #     TrackButton inside it to their on-dark treatment
-│                         #     (`onDark: true`), a live one takes a pale tint of
-│                         #     its status colour and keeps the light treatment.
+│                         #     (`onDark: true`), a live one is white (pale
+│                         #     tint of its status colour when suspended or
+│                         #     referred) and keeps the light treatment.
 │                         #     Only the deep fills wash out to indigo when a
 │                         #     matter is under appeal. The merger list cannot
 │                         #     borrow that fill — nine in ten matters are
 │                         #     "Approved", so it would colour the whole page.
-│                         #     It leads each card with a solid StatusBadge
-│                         #     above the title instead, in the outcome's
-│                         #     reading position rather than the far corner,
-│                         #     over a left-edge rail in the same outcome colour
+│                         #     Its cards follow the Android app's MergerCard
+│                         #     instead (MergerCardFace, shared with the industry
+│                         #     and party pages): tinted by outcome
+│                         #     (constants/outcomeCard.js) in three steps —
+│                         #     white while live, a light 10% green once
+│                         #     approved, 18% for the rare outcomes — led by the
+│                         #     outcome's shape and glyph (StatusGlyph) and its
+│                         #     words in its colour, with the flag badges on the
+│                         #     same line, then
+│                         #     the name and one meta line (id, dates, business
+│                         #     day). Two to a row from `lg`. StatusBadge and
+│                         #     StatusGlyph resolve the outcome through the same
+│                         #     utils/statusDisplay.js. /commentary wears the
+│                         #     same card, with its notes on a white panel inside.
+│                         #     The compact industry rows keep the edge rail
 │                         #     (constants/outcomeRail.js).
 │                         #   - Tracking/notifications: TrackButton, NotificationPanel,
 │                         #     BellIcon
@@ -323,7 +374,7 @@ frontend/src/
 │                         #   DurationEcdfChart.jsx; all follow the
 │                         #   canvas + sr-only data table pattern in docs/accessibility.md.
 │                         #   DurationEcdfChart draws one "share concluded by
-│                         #   day N" curve and is shared by Analysis (all-time,
+│                         #   day N" curve and is shared by Statistics (all-time,
 │                         #   with its business/calendar-day toggle) and
 │                         #   CurrentStatus (the selected 30/90-day window) —
 │                         #   one component is what keeps the two readings
@@ -333,7 +384,7 @@ frontend/src/
 │                         #   re-renders on the window toggle it doesn't depend
 │                         #   on, and its only prop is the generated monthly
 │                         #   block. It registers its own Chart.js scales rather
-│                         #   than relying on the host page (as Analysis and
+│                         #   than relying on the host page (as Statistics and
 │                         #   Dashboard do for theirs), so it renders on any page.
 │                         #   __tests__/ holds the vitest suites, incl. accessibility.test.jsx.
 ├── constants/            # Shared literal tables: navPages.js (single source of truth for
@@ -356,7 +407,9 @@ frontend/src/
 │                         #   promo.js (the dashboard's promo banners, in priority order),
 │                         #   recentEventTypes.js (label/icon/colour per recent-events.json
 │                         #   type, and whether the dashboard's Recent events timeline shows it;
-│                         #   key order is significance within a day)
+│                         #   key order is significance within a day),
+│                         #   eventAccents.js (each colour family's tile, label and hover on
+│                         #   both dashboard timelines: a row lights up in its event's colour)
 ├── context/              # TrackingContext.jsx — global merger + industry follow state via localStorage
 │                         #   (industry follows flag only new filings/determinations). What a follow
 │                         #   surfaces and each event's key are utils/trackedEvents.js, shared with
@@ -374,6 +427,13 @@ frontend/src/
 │                         #   service worker, built to /sw.js by vite.config.js: no fetch handler,
 │                         #   no caching). Inert until FIREBASE_WEB_CONFIG and FIREBASE_VAPID_KEY in
 │                         #   config.js are filled in
+├── icons/                # Every non-brand icon: Material Symbols Rounded (weight 400) from the
+│                         #   @material-symbols/svg-400 devDependency, inlined at build time by
+│                         #   Vite's `?raw` import (index.js names each one; createSymbol.jsx
+│                         #   gives it react-icons' props and crops the viewBox to the 800-unit
+│                         #   live area). Filled on a tonal tile or shape and for a selected
+│                         #   state, outlined in buttons and menus. Brand marks (LinkedIn,
+│                         #   Bluesky, GitHub) are the only react-icons left
 ├── hooks/                # useDebounce.js, useFetchData.js, useKeyboardShortcuts.js,
 │                         #   useDecodedParam.js, useTurnstile.js (the Cloudflare
 │                         #   Turnstile widget lifecycle — script injection, explicit
@@ -390,11 +450,22 @@ frontend/src/
 │                         #   default: reduced motion, no IntersectionObserver, the
 │                         #   prerender and jsdom all render the real figure and never a
 │                         #   zero, and the ramp plays once per value)
+├── theme/                # m3.js builds the Material 3 colour scheme from the brand green
+│                         #   with Google's material-color-utilities (TonalSpot, 2025 spec;
+│                         #   primary pinned to the brand) and the neutral-palette greys;
+│                         #   `npm run theme` writes m3-theme.json, which tailwind.config.js
+│                         #   reads. __tests__/m3Theme.test.js fails if the JSON drifts and
+│                         #   holds the scheme's text/outline pairs to WCAG. The library is a
+│                         #   devDependency only, never in the bundle
 ├── utils/                # chartSetup.js (the single Chart.js registration point — import it
 │                         #   from any module that draws a chart; registering per page instead
 │                         #   silently breaks a chart reused on a page that registered less,
 │                         #   and jsdom cannot catch it, so utils/__tests__/chartSetup.test.js
-│                         #   guards both halves), dates.js, dataCache.js, lastVisit.js,
+│                         #   guards both halves. It also sets every chart's M3 look — Inter,
+│                         #   on-surface-variant text, surface-container grid, M3's plain
+│                         #   tooltip, rounded bars, gapped doughnut segments — so a chart's
+│                         #   own options carry only what is particular to it),
+│                         #   dates.js, dataCache.js, lastVisit.js,
 │                         #   classNames.js, searchIndex.js,
 │                         #   businessDayProgress.js, formatMedian.js, phase2Summary.js,
 │                         #   industryGroups.js, slug.js, shard.js, preNotification.js, pageMeta.js,
@@ -436,7 +507,14 @@ frontend/src/
 │                         #   /copyright, and /commentary from commentary.json. The hub pages
 │                         #   (/mergers, /industries, /parties) get link-list bodies from their JSON
 │                         #   in prerender.js instead. Also renderFooter (the real Footer, in every
-│                         #   prerendered page's chrome, beside the navbar's links from NAV_PAGES)
+│                         #   prerendered page's chrome), renderNavbars (StaticNavbar.jsx: the
+│                         #   Navbar's markup from constants/navbar.js, one copy per highlighted
+│                         #   destination, its three layouts chosen by breakpoint. The live
+│                         #   Navbar takes its layout from the same widths
+│                         #   (constants/navScreens.js, which tailwind.config.js makes the
+│                         #   `nav-social`/`nav-full` screens), stepping down only if a layout
+│                         #   doesn't fit, so the bar is the same before and after mount —
+│                         #   change the two together)
 │                         #   and renderHome (components/DashboardTop from stats.json, the top of
 │                         #   the dashboard). The homepage can't be dist/index.html, which Pages also
 │                         #   serves for every URL without a file of its own, so prerender.js writes
@@ -561,7 +639,11 @@ scripts/                  # A Python package — entry points run as `python -m 
 │                         #   committed quarterly.json by quarterly-report.yml — not
 │                         #   by the pipeline, which dispatches it when that changes. Deterministic, so an unchanged
 │                         #   quarter is not a diff
-│   ├── data_manifest.py  # dist/data/manifest.json for the Android app (run by build.sh, not committed)
+│   ├── data_manifest.py  # dist/data/manifest.json for the Android and iOS apps (run by build.sh, not committed)
+│   ├── altstore_source.py # frontend/public/altstore.json, the AltStore Classic source for the iOS
+│                         #   app, from nwbort/accc-mergers-app-ios's GitHub releases (each carries
+│                         #   mergers-fyi.ipa and altstore-version.json, made by that repo's
+│                         #   release.yml). Run by pipeline.yml every run; the IPAs stay on GitHub
 │   ├── og_cards.py       # The generic link-preview cards (frontend/public/og/) and which one
 │                         #   each merger page shows (detail files' og_card). Run by hand
 │                         #   to redraw; a test fails if a card is missing
@@ -580,7 +662,7 @@ scripts/                  # A Python package — entry points run as `python -m 
 │                         #   publish_lexicons.py / publish_matters.py / post_bluesky.py are
 │                         #   the entry points, each a no-op without ATPROTO_APP_PASSWORD.
 │                         #   State lives in data/processed/atproto_{records,posts}.json
-├── push/                 # fcm.py: Android and browser push over Firebase Cloud Messaging topics, from
+├── push/                 # fcm.py: Android, iOS and browser push over Firebase Cloud Messaging topics, from
 │                         #   the live manifest.json's changes (see docs/android-push.md).
 │                         #   Topic names shared with the app's notify/Push.kt and frontend/src/push/topics.js
 ├── linkedin/             # LinkedIn posting (see docs/linkedin.md), reusing
@@ -717,7 +799,8 @@ npm run dev       # Vite dev server at localhost:5173
 npm run build     # Production build to dist/
 npm run lint      # ESLint
 npm run preview   # Preview production build
-npm test          # Vitest suite (~870 tests); npm run test:watch to iterate
+npm test          # Vitest suite (~1030 tests); npm run test:watch to iterate
+npm run theme     # Regenerate src/theme/m3-theme.json (the M3 colour scheme)
 
 # Data pipeline (from repo root)
 pip install -r scripts/requirements.txt
@@ -750,20 +833,19 @@ npm run tail         # stream live logs
 
 - **React**: Function components with hooks. PascalCase for components, camelCase for functions/utilities.
 - **State**: React Context (TrackingContext) for global tracking. localStorage for persistence. URL search params for filter state. Module-level in-memory cache (dataCache.js) to prevent refetch flicker.
-- **Styling**: Utility-first Tailwind. Custom colors: primary `#335145`, accent `#10b981`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
-- **Material 3, on `/merged` only**: that page wears the Android app's Material
-  3 Expressive language, so `tailwind.config.js` carries an `m3-*` colour
-  group, an `m3-*` shape scale and the two M3 easings, and
-  `utils/materialShapes.js` draws the Expressive shape set (an outcome's own
-  outline, as the app's `StatusGlyph`). All of it is **namespaced on purpose**:
-  the full redesign (PR #1138) replaces the site's colours, greys and radii
-  with these roles unprefixed, and landing that here would restyle every page.
-  `materialShapes.js` is a verbatim copy from that branch — reconcile the two
-  when it merges rather than keeping two copies. A Material shape marks an
-  *outcome*; don't spend it as decoration on a card that isn't about one.
+- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. The neutrals (surfaces, greys, outlines, and `secondary`, the fill of every tonal control) are a cool grey of `m3.js`'s own, not TonalSpot's green ones: green is kept for the brand and for approvals, so it still means something. An outcome is an M3 custom colour with its own roles (`approved`, `refused`, `ceased`, `suspended`, and the flags `appeal` and `refiled`: the colour with `on-*` ink, and `*-container` with `on-*-container`; the referral's yellow is `referral-fixed-dim` with `on-referral-fixed`), and each dashboard event kind a container pair named after its hue (`blue-container`, `on-blue-container`, …), all built in `src/theme/m3.js` from the colours the app uses — harmonised toward the brand green except where that would move a colour toward the neighbour it is told apart from. `approved` is pinned to emerald-700 (`PINNED`), as `primary` is to the brand, since at tone 40 it reads as the brand green. Badges, card fills, the detail header and event tiles use these, not Tailwind's hue scales; hover on a filled surface is M3's state layer (the ink at 8%), and error text is `text-error`. A mix of fixed colours (a tint over white, a state layer) is written out as its hex with the recipe, naming the role, in a comment beside it, never as `color-mix()`, which older browsers drop with the whole background; `constants/__tests__/precomputedTints.test.js` checks each against its recipe and the theme. Cards are white (`CARD` in `utils/classNames.js`, 24px corners, `shadow-card`: a hairline and a soft shadow) on the `surface-container-low` page, which `m3.js` pins to the pre-redesign slate-50 (`PAGE`), under the old faint green washes (`.gradient-mesh`); white on it is too close in tone to stand apart unaided. The navbar is white on a hairline at rest; menus and dialogs are surface containers at `shadow-elevated`. A figure inside a card (a median, a count) sits on a tonal `STAT_TILE`, not between hairline dividers; a card's title is `CARD_TITLE` with no rule beneath it. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
+- **Material 3 on `/merged`**: the Australia Merged deck predates the site-wide
+  theme and still uses its `m3-*` names (colours, shape scale, the two easings).
+  They are aliases of the same generated scheme in `tailwind.config.js`,
+  except that its surfaces and containers are TonalSpot's own green ones (the
+  theme's `deck` block), where the site's are neutral; new code uses the
+  unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
+  from the generic `MaterialShape`. A Material shape marks an *outcome* or a
+  section; don't spend it as decoration on a card that isn't about one.
+- **Icons**: Material Symbols Rounded from `src/icons`, never Font Awesome.
 - **Python**: Type hints in function signatures. Docstrings for modules and functions. ProcessPoolExecutor for concurrent extraction in extract_mergers.py.
 - **ESLint**: Flat config (eslint.config.js). Unused vars ignore pattern `^[A-Z_]`.
-- **Accessibility**: WCAG 2.2 AA. Colour families in `tailwind.config.js` keep text on the `dark` shade (the `DEFAULT`s are fills and several fail as small text); badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.
+- **Accessibility**: WCAG 2.2 AA. The colour families (`phase-1`, `phase-2`, `tribunal-appeal`, `waiver`, `cleared`, …; `families` in `src/theme/m3-theme.json`, built by `src/theme/m3.js` as one tonal palette each: DEFAULT tone 40, `dark` 30, `light` 80, `pale` 90) keep text on the `dark` shade, which `m3Theme.test.js` holds to 4.5:1 on white and on `pale`; badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.
 - **Node version**: 26.13.0 (pinned in both `frontend/.nvmrc` and the root `.node-version`; must be a version Cloudflare Pages' node-build already has a definition for, which lags nodejs.org by a few days)
 - **Commit messages**: describe the change only — no Claude/AI attribution. `.claude/settings.json` turns the default trailers off (`attribution.commit`/`pr` empty, `sessionUrl` false) and a `PreToolUse` hook (`.claude/hooks/check_commit_message.py`) denies any `git commit` whose message carries a `Co-Authored-By: Claude` trailer, a "Generated with Claude Code" line, or a claude.ai session link. Mentioning Claude Code in a message is fine; claiming it as the author is not.
 
@@ -939,8 +1021,10 @@ exists rather than 404ing into the SPA's `index.html`.
 | `mergers/{id}.json` | Individual merger detail files. A notification with a pre-notification estimate carries both the raw `pre_notification` block and `pre_notification_summary` (`{kind, start_date, confidence}`, the reading the detail page shows and the API publishes; see `static_data/prenotification.py`) |
 | `api/v1/mergers.json` | The API, served as `/data/api/v1/mergers` (`outputs/api.py`, served by `functions/data/api/[[path]].js`, key-gated when `API_REQUIRE_KEY` says so): `list.json`'s entries plus `pre_notification: {kind, start_date, confidence}` (or `null`), under a `{version, updated_at, licence, attribution}` header. Most recently updated first (the site's "Last updated" order: `latest_event_date`, then `page_modified_datetime` within a day — `api.recency_key`), one merger per line. `updated_at` is when the content last changed, not when the generator ran: a content hash and its first-seen time are kept in `data/processed/api_updated.json` (committed by the pipeline), so an unchanged run is still a byte-identical file. See [`docs/api.md`](docs/api.md) |
 | `mergers/list.json` | Lightweight list of every merger, one per line so a pipeline commit diffs per matter. One file, not pages: the /mergers page searches, filters and sorts the whole list in the browser, and it is ~110 KB gzipped. Shared with the command palette under one `dataCache` key (`utils/mergerList.js`) |
-| `manifest.json` | Written by `scripts/build.sh` at deploy time (`scripts/generate/data_manifest.py`), never committed: a 12-hex-digit SHA-256 of each `mergers/{id}.json` and `industries/{division}.json`, plus the current Phase 2 ids. The Android app's background check reads this one file (a 304 when nothing changed) instead of every followed merger, followed industry's file and `list.json`, and recomputes the hash from its cached copy, so the hash rule is shared with that repo. `android-push.yml` diffs it between deploys to push to the app. One file of the 20,000 |
-| `/.well-known/assetlinks.json` | Not data: committed in `frontend/public/.well-known/`. Digital Asset Links for the Android app (`fyi.mergers.app`), naming its release signing key's SHA-256, so mergers.fyi links open in the app without asking. A new signing key needs adding here before the APK it signs ships; `scripts/tests/test_assetlinks.py` pins it |
+| `manifest.json` | Written by `scripts/build.sh` at deploy time (`scripts/generate/data_manifest.py`), never committed: a 12-hex-digit SHA-256 of each `mergers/{id}.json` and `industries/{division}.json`, plus the current Phase 2 ids. The Android and iOS apps' background check reads this one file (a 304 when nothing changed) instead of every followed merger, followed industry's file and `list.json`, and recomputes the hash from its cached copy, so the hash rule is shared with both repos (`nwbort/accc-mergers-app`, `nwbort/accc-mergers-app-ios`). `android-push.yml` diffs it between deploys to push to the apps. One file of the 20,000 |
+| `/altstore.json` | Not data: the iOS app's AltStore Classic source, committed in `frontend/public/` by `pipeline.yml` (`scripts/generate/altstore_source.py`) from the iOS repo's releases, newest build first. `downloadURL` points at each release's IPA on GitHub. Each entry and the app's `appPermissions` come from the release's own `altstore-version.json`, read off the built app, since AltStore refuses an install whose entitlements differ from the source's. Not written until a release exists |
+| `/.well-known/assetlinks.json` | Not data: committed in `frontend/public/.well-known/`. Digital Asset Links for the Android app, so mergers.fyi links open in it without asking: the Google Play copy (`fyi.mergers.app`) under Play's app signing key's SHA-256, and the sideloaded dev copy (`fyi.mergers.app.dev`) and debug builds under the app's own (upload) key. A new signing key needs adding here before the APK it signs ships; `scripts/tests/test_assetlinks.py` pins it |
+| `/.well-known/apple-app-site-association` | Not data: committed in `frontend/public/.well-known/`, its iOS twin. Lets the iOS app (`nwbort/accc-mergers-app-ios`) open the same pages the Android app claims (`/`, `/mergers`, `/mergers/…`, `/industries…`, `/parties/…`, `/digest`; PDFs excluded), served as JSON by `_headers`. Its `appIDs` stays empty until the app has an Apple team (`{team id}.fyi.mergers.app`), the paid Apple Developer Program; until then it matches no app. `scripts/tests/test_app_site_association.py` pins which paths open in the app |
 | `stats.json` | Aggregated statistics (counts, averages, medians) |
 | `industries.json` | ANZSIC codes (as tagged on mergers) with merger counts |
 | `industries/{division}.json` | One file per ANZSIC division, holding every node in its subtree (division/subdivision/group/class) — see *Industry nodes are packed by ANZSIC division* above. Each node carries hierarchy metadata (name, level, parent, children), stat counts, durations and an ordered list of merger ids; the summaries sit once per file in a `mergers` map (each carries `notification_date`/`determination_date` to drive industry-follow notifications). Generated for the full ANZSIC tree from `scripts/generate/static_data/anzsic_codes.json`. Codes outside that tree are filed by the same rule, falling to `_orphans.json` only when no division can be derived |
@@ -968,9 +1052,9 @@ exists rather than 404ing into the SPA's `index.html`.
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `pipeline.yml` | Push to `main`, weekdays 4×/day + Sunday once (Sydney time), `repository_dispatch` (email-triggered), manual | End-to-end scrape → extract → convert DOCX → enrich → generate static files (incl. `feed.xml` and `sitemap.xml`) → publish to the ATmosphere → commit; publishes `cli.sqlite`, opens tracking issues when needed (including one per notification with no questionnaire document, `missing-questionnaire`, with an ntfy push; a closed issue is never reopened, which is how a confidential matter is marked as expected; likewise one per decided waiver with no determination document, or whose linked determination failed to download, `missing-waiver-determination`, and its notification twin `missing-determination`), then runs all four detectors. The ATmosphere steps are `continue-on-error` and skip without their credentials — an unreachable PDS must not cost the run its scrape |
-| `post-milestones.yml` | `workflow_run` after `pipeline.yml` completes on `main`, manual | Hold the arrival of any new matter suggested as a refile (`refile_hold.py`, up to `REFILE_HOLD_SECONDS`, watching `main` for the review PR's merge), post new milestones to Bluesky (`post_bluesky.py`), then hand each new milestone to the Make.com webhook (`webhook.py`, `LINKEDIN_WEBHOOK_URL`), or failing that send its LinkedIn share link over ntfy, once Cloudflare Pages serves the matter's data as pushed (`share_links.py --wait-for-deploy`; LinkedIn caches the first scrape for a week), then commit `linkedin_posts.json`, `atproto_posts.json` and `refile_holds.json` with `[skip ci]`. A workflow of its own so the waits don't hold the pipeline's concurrency group. Inert without `LINKEDIN_WEBHOOK_URL`, or `LINKEDIN_SHARE_LINKS` and `NTFY_TOPIC` |
+| `post-milestones.yml` | `workflow_run` after `pipeline.yml` completes on `main`, or dispatched by a pipeline run `GITHUB_TOKEN` started (which gets no `workflow_run`: the run after an auto-merge, a conflict retry, `/revert`, the tribunal scrape), manual | Hold the arrival of any new matter suggested as a refile (`refile_hold.py`, up to `REFILE_HOLD_SECONDS`, watching `main` for the review PR's merge), post new milestones to Bluesky (`post_bluesky.py`), then hand each new milestone to the Make.com webhook (`webhook.py`, `LINKEDIN_WEBHOOK_URL`), or failing that send its LinkedIn share link over ntfy, once Cloudflare Pages serves the matter's data as pushed (`share_links.py --wait-for-deploy`; LinkedIn caches the first scrape for a week), then commit `linkedin_posts.json`, `atproto_posts.json` and `refile_holds.json` with `[skip ci]`. A workflow of its own so the waits don't hold the pipeline's concurrency group. Inert without `LINKEDIN_WEBHOOK_URL`, or `LINKEDIN_SHARE_LINKS` and `NTFY_TOPIC` |
 | `quarterly-report.yml` | Dispatched by `pipeline.yml` when its commit changes `quarterly.json`, push to `main` touching `quarterly.json`, `quarterly_pdf.py`, `og_cards.py`, `card_image.py`, `scripts/requirements.txt` or the workflow, manual | Draw the quarterly report PDFs, and each quarter's link card (`frontend/public/og/quarterly/`), from the committed `quarterly.json` (`python -m scripts.generate.quarterly_pdf`) and commit them if they changed. Its own workflow so typesetting stays out of the pipeline's run and concurrency group. Commits *without* `[skip ci]`, since the PDFs are deployed; the `GITHUB_TOKEN` push doesn't retrigger the pipeline |
-| `android-push.yml` | `workflow_run` after `pipeline.yml` or `scrape-tribunal.yml` completes on `main`, every 3 hours, manual | Push to the Android app, and to browsers that switched notifications on, over Firebase Cloud Messaging topics (`scripts/push/fcm.py`): once Pages serves the checkout's data, compare the live `manifest.json` with the one last seen (kept in the Actions cache, never committed) and message `merger-{id}` / `industry-{stem}` / `list` for each change, or one `all` message past 100. A message only says "check now"; the app's own check decides what's news. Inert without `FCM_SERVICE_ACCOUNT`. See [`docs/android-push.md`](docs/android-push.md) |
+| `android-push.yml` | `workflow_run` after `pipeline.yml` or `scrape-tribunal.yml` completes on `main` (dispatched instead by a pipeline run `GITHUB_TOKEN` started, as for `post-milestones.yml`), every 3 hours, manual | Push to the Android app, the iOS app (a silent APNs push, the message's `apns` block) and browsers that switched notifications on, over Firebase Cloud Messaging topics (`scripts/push/fcm.py`): once Pages serves the checkout's data, compare the live `manifest.json` with the one last seen (kept in the Actions cache, never committed) and message `merger-{id}` / `industry-{stem}` / `list` for each change, or one `all` message past 100. A message only says "check now"; the app's own check decides what's news. Inert without `FCM_SERVICE_ACCOUNT`. See [`docs/android-push.md`](docs/android-push.md) |
 | `publish-cli-sqlite.yml` | Manual | Republish `cli.sqlite` + manifest to the orphan `cli-dist` branch. Regenerates from a fresh checkout (`generate_static_data --cli-bundle republish`), since nothing the bundle is built from is committed as such; publishes at the version main records and warns, rather than fails, if a later-day regeneration differs |
 | `publish-lexicons.yml` | Push to `main` touching `atproto/lexicons/**` or the workflow itself, manual (with a `dry_run` input) | Publish the `fyi.mergers.*` schemas as `com.atproto.lexicon.schema` records. Its own workflow rather than a pipeline step: a lexicon changes only when a person edits one, so a path-filtered push fires exactly then, where `pipeline.yml` would re-read both records several times a day to learn nothing moved. A missing `ATPROTO_APP_PASSWORD` skips a push run and fails a manual one |
 | `scrape-tribunal.yml` | Hourly at :23 from 8am-7pm Sydney time, weekdays only (`23 8-19 * * 1-5` with `timezone: Australia/Sydney`), manual | Scrape Australian Competition Tribunal matter pages into `tribunal_appeals.json`, then Federal Court files from the Commonwealth Courts Portal into `judicial_reviews.json`, and commit. Drives a real Chrome via nodriver (headful under Xvfb) to get past the tribunal site's Cloudflare challenge (and the Federal Court judgments site's), so it runs in CI; the portal itself is plain HTTP. Deps: `scripts/requirements-tribunal.txt` |

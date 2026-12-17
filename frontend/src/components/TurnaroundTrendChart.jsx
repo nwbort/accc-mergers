@@ -14,8 +14,8 @@ import { formatMedian } from '../utils/formatMedian';
  * still on the ACCC's books at each month end (right axis, shaded). Pairing
  * them is the point — it shows whether turnaround moves with the queue.
  *
- * Memoised because the Analysis page re-renders on toggles this chart doesn't
- * depend on (the window selector, the business/calendar-day switch). Its only
+ * Memoised because the page it sits on (/current-status) re-renders on a
+ * toggle this chart doesn't depend on (the window selector). Its only
  * prop is the generated `monthly` block, so a re-render would rebuild identical
  * datasets and force Chart.js through a full update for nothing.
  */
@@ -97,7 +97,7 @@ function TurnaroundTrendChart({ monthly: fullSeries }) {
     plugins: {
       legend: {
         position: 'bottom',
-        labels: { usePointStyle: true, pointStyle: 'line', boxWidth: 24, font: { size: 11 } },
+        labels: { pointStyle: 'line', boxWidth: 24, font: { size: 11 } },
       },
       tooltip: {
         callbacks: {
@@ -113,29 +113,24 @@ function TurnaroundTrendChart({ monthly: fullSeries }) {
       },
     },
     scales: {
-      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      x: { grid: { display: false } },
       yDays: {
         position: 'left',
         beginAtZero: true,
-        ticks: { precision: 0, font: { size: 11 } },
-        grid: { color: 'rgba(0,0,0,0.04)' },
+        ticks: { precision: 0 },
         title: {
           display: true,
           text: 'Median business days to decide',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
       },
       yCaseload: {
         position: 'right',
         beginAtZero: true,
-        ticks: { precision: 0, font: { size: 11 } },
+        ticks: { precision: 0 },
         grid: { display: false },
         title: {
           display: true,
           text: 'Open notifications',
-          font: { size: 12, family: 'Inter, sans-serif' },
-          color: '#6b7280',
         },
       },
     },

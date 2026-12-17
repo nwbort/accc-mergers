@@ -14,7 +14,8 @@ in sync with the JavaScript implementation in ``frontend/src/utils/shard.js``
 (used by the SPA to pick the bucket to fetch, and by ``frontend/prerender.js``
 to walk them at build time). If the two diverge the SPA fetches the wrong
 bucket and every party page 404s. ``fixtures/shard-cases.json`` pins the pair
-together; both test suites read it.
+together; both test suites read it, and the Android and iOS apps, which compute
+the bucket too, test against copies of it.
 
 FNV-1a is used rather than a language built-in because Python's ``hash()`` is
 salted per process and JavaScript has none — the mapping has to be identical

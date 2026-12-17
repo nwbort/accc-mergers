@@ -178,13 +178,13 @@ class TestLedeToPublicBenefit:
 class TestDecisionRows:
     def test_a_conditional_clearance_is_chipped_in_the_html(self):
         digest = _digest(cleared=[_cleared('MN-1', 'One', has_conditions=True)])
-        assert 'WITH CONDITIONS' in swe.build_decisions(digest)
+        assert 'With conditions' in swe.build_decisions(digest)
 
     def test_an_unconditional_clearance_is_not(self):
         digest = _digest(cleared=[_cleared('MN-1', 'One')])
         html = swe.build_decisions(digest)
-        assert 'CLEARED' in html
-        assert 'WITH CONDITIONS' not in html
+        assert 'Cleared' in html
+        assert 'With conditions' not in html
 
 
 class TestDecisionOrder:
@@ -249,7 +249,7 @@ class TestDecisionOrder:
                        'concluded_date': '2026-03-05'},
         }]
         html = _text(swe.build_decisions(digest))
-        assert 'DECLINED' in html
+        assert 'Declined' in html
         assert 'ACCC decision affirmed' in html
 
 
@@ -479,7 +479,7 @@ class TestWholeCardLinks:
         sections = outlook.split('<!-- SECTIONS -->')[1].split('<!-- FOOTER -->')[0]
         unlinked = _text(re.sub(r'<a [^>]*>.*?</a>', '', sections, flags=re.DOTALL))
         # Section heads, group labels and column heads are all that is left.
-        for card_text in ('New Co', 'MN-2', 'Notified', 'Cleared Co', 'CLEARED',
+        for card_text in ('New Co', 'MN-2', 'Notified', 'Cleared Co', 'Cleared',
                           'Phase 1 &middot;', 'Pending Co', '1 Apr 2026'):
             assert card_text in _text(sections)
             assert card_text not in unlinked
@@ -652,3 +652,41 @@ def test_main_sends_once_both_checks_pass(monkeypatch):
         monkeypatch, _response(200, {'id': 'topic'}), _response(200, {'id': 'b_1', 'topic_id': 'topic'}))
     swe.main()
     sent.assert_called_once_with('k', 'b_1')
+
+
+# ---------------------------------------------------------------------------
+# Cutting the snippet at the "(the Acquisition)" defined term
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("raw, expected", [
+    ("Acme proposes to acquire Target Pty Ltd (the **Acquisition**).",
+     "Acme proposes to acquire Target Pty Ltd."),
+    ("Acme acquires Target (**the Acquisition**).", "Acme acquires Target."),
+    ("Acme acquires Target (the\xa0**Proposed Acquisition**).", "Acme acquires Target."),
+    ("Acme acquires Target and Other (together, the Acquisition).",
+     "Acme acquires Target and Other."),
+    ("Acme acquires Target (Acquisition)", "Acme acquires Target."),
+    # Whatever follows the defining sentence is detail.
+    ("Acme acquires Target (the Acquisition). The Acquisition comprises a mill.",
+     "Acme acquires Target."),
+    ("Acme acquires Target (Target), (the Acquisition) by way of merger.",
+     "Acme acquires Target (Target)."),
+])
+def test_truncate_cuts_at_acquisition_term(raw, expected):
+    assert swe.truncate(raw) == expected
+
+
+@pytest.mark.parametrize("raw", [
+    # A party's short name still carries information.
+    "Acme acquires Target Holdings (KKR).",
+    # "acquisition" inside a substantive bracket is not the defined term.
+    "Acme acquires Target (other than vehicles set up for the proposed acquisition).",
+])
+def test_truncate_keeps_other_parentheticals(raw):
+    assert swe.truncate(raw) == raw
+
+
+def test_truncate_still_caps_a_long_defining_sentence():
+    raw = "Acme acquires " + "word " * 60 + "(the Acquisition). More."
+    out = swe.truncate(raw)
+    assert out.endswith("…") and len(out) <= 201

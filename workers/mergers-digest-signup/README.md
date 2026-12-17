@@ -6,8 +6,9 @@ frontend:
 - `POST /` — weekly-digest email signup. Validates a Cloudflare
   Turnstile token and adds the contact to a Resend audience.
 - `POST /app-signup`, `GET /confirm`, `POST /confirm` — the same signup from
-  the Android app (`nwbort/accc-mergers-app`), double opt-in instead of
-  Turnstile (see below).
+  the Android and iOS apps (`nwbort/accc-mergers-app`,
+  `nwbort/accc-mergers-app-ios`), double opt-in instead of Turnstile (see
+  below).
 - `POST /feedback` — stores feedback submissions in a Cloudflare D1
   database.
 - `POST /event` — bumps a privacy-preserving, aggregate-only
@@ -25,9 +26,9 @@ frontend:
 The corresponding admin viewer lives in [`../feedback-admin/`](../feedback-admin/),
 which reads from the same `mergers-feedback` D1 database.
 
-## The Android app's signup (double opt-in)
+## The apps' signup (double opt-in)
 
-The app isn't a browser, so it can't show Turnstile. `POST /app-signup` with
+The Android and iOS apps send the same request. An app isn't a browser, so it can't show Turnstile. `POST /app-signup` with
 `{ "email": "..." }` takes no CAPTCHA and adds nobody: it emails the address a
 link to confirm, so only someone who can read that inbox can subscribe it, and
 the open route can't sign up other people. The link

@@ -14,6 +14,9 @@ import { EVENT_ENDPOINT } from '../config';
 export const FEATURE_EVENTS = {
   FEEDBACK_POPUP_DISMISSED: 'feedback_popup_dismissed',
   FEEDBACK_POPUP_CLICKED: 'feedback_popup_clicked',
+  // The popup's one-tap verdict on the redesign, counted like any other event.
+  DESIGN_LOVE: 'design_love',
+  DESIGN_HATE: 'design_hate',
   PROMO_CARD_DISMISSED: 'promo_card_dismissed',
   PROMO_CARD_CLICKED: 'promo_card_clicked',
 };

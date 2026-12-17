@@ -3,7 +3,7 @@
     {
       "id": "coles",
       "name": "Coles Group",
-      "merger_count": 25
+      "merger_count": 26
     },
     {
       "id": "australian-venue-co",
@@ -13,7 +13,12 @@
     {
       "id": "eqt-fund-management-s-r-l",
       "name": "EQT Fund Management",
-      "merger_count": 13
+      "merger_count": 15
+    },
+    {
+      "id": "cvc-capital-partners",
+      "name": "CVC Capital Partners",
+      "merger_count": 12
     },
     {
       "id": "genesis-capital",
@@ -31,11 +36,6 @@
       "merger_count": 10
     },
     {
-      "id": "cvc-capital-partners",
-      "name": "CVC Capital Partners",
-      "merger_count": 10
-    },
-    {
       "id": "national-dental-care",
       "name": "National Dental Care",
       "merger_count": 9
@@ -43,6 +43,11 @@
     {
       "id": "redcape-fund",
       "name": "Redcape Fund",
+      "merger_count": 9
+    },
+    {
+      "id": "tpg-inc",
+      "name": "TPG Inc.",
       "merger_count": 9
     },
     {
@@ -68,11 +73,6 @@
     {
       "id": "kkr-co-inc",
       "name": "KKR & Co. Inc.",
-      "merger_count": 8
-    },
-    {
-      "id": "tpg-inc",
-      "name": "TPG Inc.",
       "merger_count": 8
     },
     {
@@ -131,8 +131,18 @@
       "merger_count": 5
     },
     {
+      "id": "advent-international",
+      "name": "Advent International",
+      "merger_count": 5
+    },
+    {
       "id": "apollo-capital-management-l-p",
       "name": "Apollo Capital Management, L.P.",
+      "merger_count": 5
+    },
+    {
+      "id": "az-next-generation-advisory-pty-ltd",
+      "name": "Az Next Generation Advisory Pty Ltd",
       "merger_count": 5
     },
     {
@@ -186,8 +196,13 @@
       "merger_count": 5
     },
     {
-      "id": "advent-international",
-      "name": "Advent International",
+      "id": "seidler-equity",
+      "name": "Seidler Equity",
+      "merger_count": 5
+    },
+    {
+      "id": "aip-llc",
+      "name": "Aip, Llc",
       "merger_count": 4
     },
     {
@@ -213,11 +228,6 @@
     {
       "id": "aub-group",
       "name": "AUB Group",
-      "merger_count": 4
-    },
-    {
-      "id": "az-next-generation-advisory-pty-ltd",
-      "name": "Az Next Generation Advisory Pty Ltd",
       "merger_count": 4
     },
     {
@@ -286,11 +296,6 @@
       "merger_count": 4
     },
     {
-      "id": "seidler-equity",
-      "name": "Seidler Equity",
-      "merger_count": 4
-    },
-    {
       "id": "sojitz",
       "name": "Sojitz",
       "merger_count": 4
@@ -336,13 +341,18 @@
       "merger_count": 3
     },
     {
-      "id": "aip-llc",
-      "name": "Aip, Llc",
+      "id": "anglo-american-plc",
+      "name": "Anglo American",
       "merger_count": 3
     },
     {
-      "id": "anglo-american-plc",
-      "name": "Anglo American",
+      "id": "az-aust-holdings-pty-ltd",
+      "name": "Az Aust Holdings Pty Ltd",
+      "merger_count": 3
+    },
+    {
+      "id": "az-nga-holdings-pty-ltd",
+      "name": "Az Nga Holdings Pty Ltd",
       "merger_count": 3
     },
     {
@@ -476,6 +486,11 @@
       "merger_count": 3
     },
     {
+      "id": "metcash",
+      "name": "Metcash",
+      "merger_count": 3
+    },
+    {
       "id": "shareholder-representative-services-llc",
       "name": "Shareholder Representative Services, LLC",
       "merger_count": 3
@@ -483,6 +498,11 @@
     {
       "id": "south32",
       "name": "South32",
+      "merger_count": 3
+    },
+    {
+      "id": "steadfast-group",
+      "name": "Steadfast Group",
       "merger_count": 3
     },
     {
@@ -508,6 +528,11 @@
     {
       "id": "thoma-bravo",
       "name": "Thoma Bravo",
+      "merger_count": 3
+    },
+    {
+      "id": "uber",
+      "name": "Uber",
       "merger_count": 3
     },
     {
@@ -548,6 +573,11 @@
     {
       "id": "achronite-bidco-ltd",
       "name": "Achronite Bidco Ltd",
+      "merger_count": 2
+    },
+    {
+      "id": "action-supermarkets-pty-ltd",
+      "name": "Action Supermarkets Pty Ltd",
       "merger_count": 2
     },
     {
@@ -616,6 +646,11 @@
       "merger_count": 2
     },
     {
+      "id": "associated-planners-financial-services-pty-limited",
+      "name": "Associated Planners Financial Services Pty Limited",
+      "merger_count": 2
+    },
+    {
       "id": "australia-and-new-zealand-banking-group-limited",
       "name": "Australia And New Zealand Banking Group Limited",
       "merger_count": 2
@@ -643,16 +678,6 @@
     {
       "id": "autosports-group",
       "name": "Autosports Group",
-      "merger_count": 2
-    },
-    {
-      "id": "az-aust-holdings-pty-ltd",
-      "name": "Az Aust Holdings Pty Ltd",
-      "merger_count": 2
-    },
-    {
-      "id": "az-nga-holdings-pty-ltd",
-      "name": "Az Nga Holdings Pty Ltd",
       "merger_count": 2
     },
     {
@@ -806,6 +831,11 @@
       "merger_count": 2
     },
     {
+      "id": "delivery-hero",
+      "name": "Delivery Hero",
+      "merger_count": 2
+    },
+    {
       "id": "discovery-holiday-parks",
       "name": "Discovery Holiday Parks",
       "merger_count": 2
@@ -818,6 +848,11 @@
     {
       "id": "donna-lea-buikstra-family-will-trust",
       "name": "Donna Lea Buikstra Family Will Trust",
+      "merger_count": 2
+    },
+    {
+      "id": "e-b-mawson-sons-proprietary-limited",
+      "name": "E.B. Mawson & Sons Proprietary Limited",
       "merger_count": 2
     },
     {
@@ -1106,11 +1141,6 @@
       "merger_count": 2
     },
     {
-      "id": "metcash",
-      "name": "Metcash",
-      "merger_count": 2
-    },
-    {
       "id": "midea-group-co-ltd",
       "name": "Midea Group Co., Ltd.",
       "merger_count": 2
@@ -1193,6 +1223,11 @@
     {
       "id": "origin-energy-limited",
       "name": "Origin Energy Limited",
+      "merger_count": 2
+    },
+    {
+      "id": "pacific-equity-partners",
+      "name": "Pacific Equity Partners",
       "merger_count": 2
     },
     {
@@ -1346,11 +1381,6 @@
       "merger_count": 2
     },
     {
-      "id": "steadfast-group",
-      "name": "Steadfast Group",
-      "merger_count": 2
-    },
-    {
       "id": "stichting-pensioenfonds-abp",
       "name": "Stichting Pensioenfonds ABP",
       "merger_count": 2
@@ -1423,11 +1453,6 @@
     {
       "id": "tyden-power-pty-limited",
       "name": "Tyden Power Pty. Limited",
-      "merger_count": 2
-    },
-    {
-      "id": "uber",
-      "name": "Uber",
       "merger_count": 2
     },
     {
@@ -1646,11 +1671,6 @@
       "merger_count": 1
     },
     {
-      "id": "action-supermarkets-pty-ltd",
-      "name": "Action Supermarkets Pty Ltd",
-      "merger_count": 1
-    },
-    {
       "id": "activ-medical-disposable",
       "name": "Activ Medical Disposable",
       "merger_count": 1
@@ -1778,6 +1798,11 @@
     {
       "id": "ahp-anlg-iv-llc",
       "name": "Ahp-Anlg Iv, Llc",
+      "merger_count": 1
+    },
+    {
+      "id": "aipcf-viii-indirect-investor-aiv-lp",
+      "name": "AIPCF VIII Indirect Investor AIV LP",
       "merger_count": 1
     },
     {
@@ -2521,11 +2546,6 @@
       "merger_count": 1
     },
     {
-      "id": "associated-planners-financial-services-pty-limited",
-      "name": "Associated Planners Financial Services Pty Limited",
-      "merger_count": 1
-    },
-    {
       "id": "astemo-ltd",
       "name": "Astemo, Ltd",
       "merger_count": 1
@@ -2981,6 +3001,16 @@
       "merger_count": 1
     },
     {
+      "id": "banpu-energy-australia-pty-ltd",
+      "name": "Banpu Energy Australia Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "banpu-public-company-limited",
+      "name": "Banpu Public Company Limited",
+      "merger_count": 1
+    },
+    {
       "id": "barangaroo-pty-limited-as-trustee-for-barangaroo-trust",
       "name": "Barangaroo Pty Limited as trustee for Barangaroo Trust",
       "merger_count": 1
@@ -3018,6 +3048,11 @@
     {
       "id": "barro-group-pty-ltd",
       "name": "Barro Group Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "barry-smithers",
+      "name": "Barry Smithers",
       "merger_count": 1
     },
     {
@@ -3361,6 +3396,11 @@
       "merger_count": 1
     },
     {
+      "id": "blueprint-planning-pty-ltd",
+      "name": "Blueprint Planning Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "bluestar",
       "name": "BlueStar",
       "merger_count": 1
@@ -3416,6 +3456,11 @@
       "merger_count": 1
     },
     {
+      "id": "body-corporate-brokers-pty-ltd",
+      "name": "Body Corporate Brokers Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "bolt-s-p-a",
       "name": "Bolt S.p.A",
       "merger_count": 1
@@ -3433,6 +3478,11 @@
     {
       "id": "boots",
       "name": "Boots",
+      "merger_count": 1
+    },
+    {
+      "id": "borealis-information-strategies-2014-inc",
+      "name": "Borealis Information Strategies 2014 Inc",
       "merger_count": 1
     },
     {
@@ -4191,6 +4241,11 @@
       "merger_count": 1
     },
     {
+      "id": "cms2-solutions-pty-ltd",
+      "name": "cms2 Solutions Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "coastal-advisory-australia-pty-ltd",
       "name": "Coastal Advisory Australia Pty Ltd",
       "merger_count": 1
@@ -4456,6 +4511,11 @@
       "merger_count": 1
     },
     {
+      "id": "coverforce-aughtersons-pty-ltd",
+      "name": "Coverforce Aughtersons Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "covetrus",
       "name": "Covetrus",
       "merger_count": 1
@@ -4603,6 +4663,21 @@
     {
       "id": "crown-hybrid-pty-ltd",
       "name": "Crown Hybrid Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "crown-nl-bidco-b-v",
+      "name": "Crown NL Bidco B.V.",
+      "merger_count": 1
+    },
+    {
+      "id": "crown-nl-topco-b-v",
+      "name": "Crown NL Topco B.V.",
+      "merger_count": 1
+    },
+    {
+      "id": "crown-topco-s-r-l",
+      "name": "Crown Topco S.\u00e0 r.l.",
       "merger_count": 1
     },
     {
@@ -4833,11 +4908,6 @@
     {
       "id": "delinea-inc",
       "name": "Delinea Inc.",
-      "merger_count": 1
-    },
-    {
-      "id": "delivery-hero",
-      "name": "Delivery Hero",
       "merger_count": 1
     },
     {
@@ -5156,11 +5226,6 @@
       "merger_count": 1
     },
     {
-      "id": "e-b-mawson-sons-proprietary-limited",
-      "name": "E.B. Mawson & Sons Proprietary Limited",
-      "merger_count": 1
-    },
-    {
       "id": "e-merck-kg",
       "name": "E. Merck KG",
       "merger_count": 1
@@ -5448,6 +5513,11 @@
     {
       "id": "enerflex-ltd",
       "name": "Enerflex Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "energy-bay-group-pty-ltd",
+      "name": "Energy Bay Group Pty Ltd",
       "merger_count": 1
     },
     {
@@ -5926,6 +5996,16 @@
       "merger_count": 1
     },
     {
+      "id": "fibrotex-technologies-ltd",
+      "name": "Fibrotex Technologies Ltd.",
+      "merger_count": 1
+    },
+    {
+      "id": "fibrotex-usa-inc",
+      "name": "Fibrotex USA, Inc.",
+      "merger_count": 1
+    },
+    {
       "id": "figtree-head-topco-ii-pty-ltd",
       "name": "Figtree Head Topco Ii Pty Ltd",
       "merger_count": 1
@@ -6148,6 +6228,11 @@
     {
       "id": "frames-exchangeco-ltd",
       "name": "Frames ExchangeCo Ltd.",
+      "merger_count": 1
+    },
+    {
+      "id": "frank-pepper-pty-ltd-as-trustee-for-the-nmh-north-west-building-trust",
+      "name": "Frank Pepper Pty Ltd as trustee for the NMH North West Building Trust",
       "merger_count": 1
     },
     {
@@ -6483,6 +6568,11 @@
     {
       "id": "glenn-ian-livingstone-in-his-capacity-as-administrator-of-hudson-global-resource",
       "name": "Glenn Ian Livingstone in his capacity as Administrator of Hudson Global Resources (Aust) Pty Limited",
+      "merger_count": 1
+    },
+    {
+      "id": "glenrowan-quarries-pty-limited",
+      "name": "Glenrowan Quarries Pty. Limited",
       "merger_count": 1
     },
     {
@@ -6978,6 +7068,21 @@
     {
       "id": "hi-tech-coatings-international-b-v",
       "name": "Hi-Tech Coatings International B.V.",
+      "merger_count": 1
+    },
+    {
+      "id": "hide-arctic-oy",
+      "name": "Hide Arctic Oy",
+      "merger_count": 1
+    },
+    {
+      "id": "hide-desert-acquico-ltd",
+      "name": "Hide Desert AcquiCo Ltd.",
+      "merger_count": 1
+    },
+    {
+      "id": "hide-mountain-lp",
+      "name": "Hide Mountain, LP",
       "merger_count": 1
     },
     {
@@ -7486,6 +7591,16 @@
       "merger_count": 1
     },
     {
+      "id": "innisfallen-enterprises-pty-ltd",
+      "name": "Innisfallen Enterprises Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "innovative-chemical-products-group-llc",
+      "name": "Innovative Chemical Products Group LLC",
+      "merger_count": 1
+    },
+    {
       "id": "inos-15-045-ug-haftungsbeschr-nkt",
       "name": "INOS 15-045 UG (haftungsbeschr\u00e4nkt)",
       "merger_count": 1
@@ -7673,6 +7788,11 @@
     {
       "id": "iron-mine-services-pty-ltd",
       "name": "Iron Mine Services Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "irth-llc",
+      "name": "Irth LLC",
       "merger_count": 1
     },
     {
@@ -8306,6 +8426,11 @@
       "merger_count": 1
     },
     {
+      "id": "lake-boga-quarries-pty-limited",
+      "name": "Lake Boga Quarries Pty. Limited",
+      "merger_count": 1
+    },
+    {
       "id": "lake-vermont-marketing-pty-ltd",
       "name": "Lake Vermont Marketing Pty Ltd",
       "merger_count": 1
@@ -8346,6 +8471,16 @@
       "merger_count": 1
     },
     {
+      "id": "ldi-logistics-inc",
+      "name": "LDI Logistics, Inc.",
+      "merger_count": 1
+    },
+    {
+      "id": "ldi-ltd-llc",
+      "name": "LDI Ltd., LLC",
+      "merger_count": 1
+    },
+    {
       "id": "le-n-activos-aeron-uticos-s-l-u",
       "name": "Le\u00f3n Activos Aeron\u00e1uticos, S.L.U.",
       "merger_count": 1
@@ -8373,6 +8508,11 @@
     {
       "id": "lenton-management-and-marketing-pty-ltd",
       "name": "Lenton Management And Marketing Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "leo-technologies-oy",
+      "name": "Leo Technologies OY",
       "merger_count": 1
     },
     {
@@ -8891,6 +9031,16 @@
       "merger_count": 1
     },
     {
+      "id": "masdevallia-group-pty-limited",
+      "name": "Masdevallia Group Pty Limited",
+      "merger_count": 1
+    },
+    {
+      "id": "masdevallia-topco-pty-limited",
+      "name": "Masdevallia Topco Pty Limited",
+      "merger_count": 1
+    },
+    {
       "id": "maseco-llp",
       "name": "Maseco Llp",
       "merger_count": 1
@@ -8973,6 +9123,16 @@
     {
       "id": "mayne-pharma-group-limited",
       "name": "Mayne Pharma Group Limited",
+      "merger_count": 1
+    },
+    {
+      "id": "mbb-bidco-pty-ltd",
+      "name": "Mbb Bidco Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "mbb-holdco-pty-ltd",
+      "name": "Mbb Holdco Pty Ltd",
       "merger_count": 1
     },
     {
@@ -9293,6 +9453,11 @@
     {
       "id": "minto-marketplace-pty-ltd",
       "name": "Minto Marketplace Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "mipela-g-i-s-pty-ltd",
+      "name": "Mipela (G.I.S.) Pty Ltd",
       "merger_count": 1
     },
     {
@@ -10086,6 +10251,11 @@
       "merger_count": 1
     },
     {
+      "id": "oia-global-australia-pty-ltd",
+      "name": "Oia Global (Australia) Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "oih-mackay-pty-ltd",
       "name": "OIH Mackay Pty Ltd",
       "merger_count": 1
@@ -10261,6 +10431,11 @@
       "merger_count": 1
     },
     {
+      "id": "oregon-international-afc-australia-pty-ltd",
+      "name": "Oregon International Afc (Australia) Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "organon-co",
       "name": "Organon & Co.",
       "merger_count": 1
@@ -10338,11 +10513,6 @@
     {
       "id": "pac-ware-pty-ltd",
       "name": "Pac Ware Pty Ltd",
-      "merger_count": 1
-    },
-    {
-      "id": "pacific-equity-partners",
-      "name": "Pacific Equity Partners",
       "merger_count": 1
     },
     {
@@ -10496,8 +10666,23 @@
       "merger_count": 1
     },
     {
+      "id": "pep-investor-administration-secure-assets-ii-c-pty-ltd",
+      "name": "Pep Investor Administration Secure Assets Ii C Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "pep-investors-administration-cirque-feeder-pty-limited",
+      "name": "Pep Investors Administration Cirque Feeder Pty Limited",
+      "merger_count": 1
+    },
+    {
       "id": "perch-infrastructure-pty-ltd",
       "name": "Perch Infrastructure Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "peries-iga-group",
+      "name": "Peries IGA Group",
       "merger_count": 1
     },
     {
@@ -10533,6 +10718,21 @@
     {
       "id": "perpetual-trustees-w-a-ltd",
       "name": "Perpetual Trustees W.A. Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "persol-apac-business-support-services-sdn-bhd",
+      "name": "PERSOL APAC Business Support Services Sdn. Bhd",
+      "merger_count": 1
+    },
+    {
+      "id": "persol-asia-pacific-pte-ltd",
+      "name": "PERSOL Asia Pacific Pte Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "persol-holdings-co-ltd",
+      "name": "Persol Holdings Co., Ltd",
       "merger_count": 1
     },
     {
@@ -10786,6 +10986,11 @@
       "merger_count": 1
     },
     {
+      "id": "precision-fresh-pty-ltd",
+      "name": "Precision Fresh Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "precision-poultry-holdco-pty-ltd",
       "name": "Precision Poultry Holdco Pty Ltd",
       "merger_count": 1
@@ -10798,6 +11003,11 @@
     {
       "id": "presidental-pty-limited",
       "name": "Presidental Pty Limited",
+      "merger_count": 1
+    },
+    {
+      "id": "prestige-topco-pty-ltd",
+      "name": "Prestige Topco Pty Ltd",
       "merger_count": 1
     },
     {
@@ -10971,6 +11181,16 @@
       "merger_count": 1
     },
     {
+      "id": "qiagen-n-v",
+      "name": "Qiagen N.V.",
+      "merger_count": 1
+    },
+    {
+      "id": "qiagen-pty-ltd",
+      "name": "Qiagen Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "qsr-pty-ltd",
       "name": "QSR Pty Ltd",
       "merger_count": 1
@@ -11121,6 +11341,21 @@
       "merger_count": 1
     },
     {
+      "id": "range-group-aust-holdings-pty-ltd",
+      "name": "Range Group (Aust) Holdings Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "range-group-holdings-pty-ltd",
+      "name": "Range Group Holdings Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "rangecon-pty-ltd",
+      "name": "Rangecon Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "rasier-pacific-pty-ltd",
       "name": "Rasier Pacific Pty Ltd",
       "merger_count": 1
@@ -11203,6 +11438,11 @@
     {
       "id": "redpoint-investments-pte-ltd",
       "name": "Redpoint Investments Pte Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "redwood-software-international-inc",
+      "name": "Redwood Software International Inc.",
       "merger_count": 1
     },
     {
@@ -11356,6 +11596,11 @@
       "merger_count": 1
     },
     {
+      "id": "revolt-energy-holdings-pty-ltd-as-trustee-for-the-revolt-energy-holdings-trust-a",
+      "name": "ReVolt Energy Holdings Pty Ltd as trustee for the ReVolt Energy Holdings Trust (ABN 47 282 868 042)",
+      "merger_count": 1
+    },
+    {
       "id": "rexel",
       "name": "Rexel",
       "merger_count": 1
@@ -11413,6 +11658,16 @@
     {
       "id": "river-capital-pty-ltd",
       "name": "River Capital Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "riverina-holdco-pty-ltd",
+      "name": "Riverina HoldCo Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "riverina-holdco-trust",
+      "name": "Riverina HoldCo Trust",
       "merger_count": 1
     },
     {
@@ -11741,6 +11996,11 @@
       "merger_count": 1
     },
     {
+      "id": "sb-holdings-international-inc",
+      "name": "SB Holdings International, Inc.",
+      "merger_count": 1
+    },
+    {
       "id": "sba-architects-ppt-nominees-pty-ltd",
       "name": "SBA Architects PPT Nominees Pty Ltd",
       "merger_count": 1
@@ -11758,6 +12018,11 @@
     {
       "id": "sbs-optionco-llc",
       "name": "SBS Optionco, LLC",
+      "merger_count": 1
+    },
+    {
+      "id": "scan-global-logistics-pty-ltd",
+      "name": "Scan Global Logistics Pty Ltd",
       "merger_count": 1
     },
     {
@@ -11826,6 +12091,11 @@
       "merger_count": 1
     },
     {
+      "id": "sedayu-whitby-commercial-pty-ltd",
+      "name": "Sedayu Whitby Commercial Pty Ltd",
+      "merger_count": 1
+    },
+    {
       "id": "sedex-information-exchange-limited",
       "name": "Sedex Information Exchange Limited",
       "merger_count": 1
@@ -11891,6 +12161,11 @@
       "merger_count": 1
     },
     {
+      "id": "service-stream-limited",
+      "name": "Service Stream Limited",
+      "merger_count": 1
+    },
+    {
       "id": "service-stream-maintenance-pty-ltd",
       "name": "Service Stream Maintenance Pty Ltd",
       "merger_count": 1
@@ -11908,6 +12183,16 @@
     {
       "id": "sg-fleet",
       "name": "SG Fleet",
+      "merger_count": 1
+    },
+    {
+      "id": "sgl-australia-pty-ltd",
+      "name": "Sgl Australia Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "sgl-group-aps",
+      "name": "SGL Group ApS",
       "merger_count": 1
     },
     {
@@ -12038,6 +12323,11 @@
     {
       "id": "sinopec-hong-kong-limited",
       "name": "Sinopec (Hong Kong) Limited",
+      "merger_count": 1
+    },
+    {
+      "id": "skill-us-bidco-inc",
+      "name": "Skill US BidCo Inc.",
       "merger_count": 1
     },
     {
@@ -12641,8 +12931,18 @@
       "merger_count": 1
     },
     {
+      "id": "stonebranch-inc",
+      "name": "Stonebranch, Inc.",
+      "merger_count": 1
+    },
+    {
       "id": "stonepeak-motion-poolingco-limited",
       "name": "Stonepeak Motion PoolingCo Limited",
+      "merger_count": 1
+    },
+    {
+      "id": "storrie-investments-pty-ltd-as-trustee-for-the-jkd-north-west-trust",
+      "name": "Storrie Investments Pty Ltd as trustee for the JKD North West Trust",
       "merger_count": 1
     },
     {
@@ -12788,6 +13088,11 @@
     {
       "id": "surfside-buslines-pty-ltd",
       "name": "Surfside Buslines Pty. Ltd.",
+      "merger_count": 1
+    },
+    {
+      "id": "sustainable-australian-real-asset-company-pty-limited",
+      "name": "Sustainable Australian Real Asset Company Pty Limited",
       "merger_count": 1
     },
     {
@@ -13203,6 +13508,11 @@
     {
       "id": "the-charalambous-family",
       "name": "The Charalambous Family",
+      "merger_count": 1
+    },
+    {
+      "id": "the-commercial-advisory-partnership-pty-ltd",
+      "name": "The Commercial Advisory Partnership Pty Ltd",
       "merger_count": 1
     },
     {
@@ -14191,6 +14501,11 @@
       "merger_count": 1
     },
     {
+      "id": "vault-bidco-b-v",
+      "name": "Vault Bidco B.V.",
+      "merger_count": 1
+    },
+    {
       "id": "vector-jv-bidco-inc",
       "name": "Vector JV Bidco, Inc.",
       "merger_count": 1
@@ -14241,6 +14556,11 @@
       "merger_count": 1
     },
     {
+      "id": "vermeg-group-b-v",
+      "name": "Vermeg Group B.V.",
+      "merger_count": 1
+    },
+    {
       "id": "vermont-information-processing-inc",
       "name": "Vermont Information Processing Inc",
       "merger_count": 1
@@ -14283,6 +14603,16 @@
     {
       "id": "veza-technologies-inc",
       "name": "Veza Technologies, Inc.",
+      "merger_count": 1
+    },
+    {
+      "id": "viburnum-funds-pty-ltd",
+      "name": "Viburnum Funds Pty Ltd",
+      "merger_count": 1
+    },
+    {
+      "id": "viburnum-private-iii-lp",
+      "name": "Viburnum Private III, LP",
       "merger_count": 1
     },
     {
@@ -14358,6 +14688,11 @@
     {
       "id": "vivax-metrotech",
       "name": "Vivax Metrotech",
+      "merger_count": 1
+    },
+    {
+      "id": "vivienne-smithers",
+      "name": "Vivienne Smithers",
       "merger_count": 1
     },
     {
@@ -15106,5 +15441,5 @@
       "merger_count": 1
     }
   ],
-  "total_parties": 3021
+  "total_parties": 3088
 }

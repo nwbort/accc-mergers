@@ -1,4 +1,4 @@
-import { FaLayerGroup, FaHourglassHalf } from 'react-icons/fa6';
+import { HourglassIcon, StacksIcon } from '../icons';
 import StatCard from './StatCard';
 import { getOutcomeFill } from '../constants/cardStyles';
 import { summarisePhase2 } from '../utils/phase2Summary';
@@ -9,9 +9,12 @@ import { CARD } from '../utils/classNames';
 // outcome. Everything is derived from phase2.json (see utils/phase2Summary.js)
 // so the cards can never drift from the matters listed underneath them.
 //
-// The two figure cards carry a number and nothing else — the lists below are
-// where a reader goes for the detail — so they drop StatCard's two-line label
-// reserve, which would otherwise leave a gap under a one-line title.
+// The two figure cards carry a number and nothing else, so they drop
+// StatCard's two-line label reserve, which would otherwise leave a gap under
+// a one-line title. Each goes where its figure is spelled out, as the
+// dashboard's stat cards do, which is also what gives them StatCard's hover
+// motion: the count to every matter that reached Phase 2 on the merger list,
+// the average to the completed matters (with their durations) below.
 //
 // The split's segments and legend dots are filled from the same table as the
 // determination-coloured cards further down the page, so an outcome is the
@@ -33,13 +36,15 @@ function Phase2SummaryCards({ current = [], completed = [] }) {
         <StatCard
           title="Referred to Phase 2"
           value={total}
-          icon={<FaLayerGroup />}
+          icon={<StacksIcon />}
+          href="/mergers?phase=phase2"
           reserveTitleLines={false}
         />
         <StatCard
           title="Average time in Phase 2"
           value={averageDays === null ? 'N/A' : `${averageDays} days`}
-          icon={<FaHourglassHalf />}
+          icon={<HourglassIcon />}
+          href="#phase2-completed-heading"
           reserveTitleLines={false}
         />
       </div>
@@ -53,16 +58,18 @@ function Phase2SummaryCards({ current = [], completed = [] }) {
         ) : (
           <>
             {/* Decorative: every segment is spelled out in the list below, so
-                the bar would only repeat it to a screen reader. */}
-            <div
-              className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-gray-100"
-              aria-hidden="true"
-            >
+                the bar would only repeat it to a screen reader. A segmented
+                indicator, as M3 Expressive draws one: each outcome its own
+                rounded segment, a gap between them, so two neighbouring
+                colours never run together. Each segment grows by its count
+                from a zero basis, so the gaps come out of the whole rather
+                than throwing the shares off. */}
+            <div className="mt-3 flex h-2.5 w-full gap-1" aria-hidden="true">
               {outcomes.map((outcome) => (
                 <div
                   key={outcome.label}
-                  className={`h-full ${getOutcomeFill(outcome.label)}`}
-                  style={{ width: `${(outcome.count / completedCount) * 100}%` }}
+                  className={`h-full min-w-2.5 basis-0 rounded-full ${getOutcomeFill(outcome.label)}`}
+                  style={{ flexGrow: outcome.count }}
                 />
               ))}
             </div>

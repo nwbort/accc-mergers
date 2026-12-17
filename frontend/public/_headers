@@ -40,10 +40,21 @@
 #   and checks the app's signing key against it. It must be served as JSON,
 #   with no redirect; Pages would infer the type, but this makes it explicit.
 
-# - /assets/* is Vite's build output only (nothing in public/ lands there), and
-#   every filename carries a content hash, so a changed file is a new URL and
-#   the old one can be cached for good. /fonts/ is deliberately not included:
-#   its filenames are fixed, so a replaced font would stay stale for a year.
+# - /.well-known/apple-app-site-association is its iOS twin, for the iOS app
+#   (nwbort/accc-mergers-app-ios): Apple's CDN fetches it at install and the
+#   app opens the pages it lists. It has no extension, and Apple needs JSON.
+
+# - Vite's build output (/static/, vite.config.js's assetsDir) gets no long
+#   Cache-Control, though every filename carries a content hash. Pages answers
+#   a URL with no file of its own with index.html, 200, and a _headers rule
+#   matches the request path, not the file served: a "/static/*  immutable"
+#   rule stamps that fallback immutable too. A chunk asked for before its
+#   deployment reaches an edge (or after a rollback) then caches the HTML under
+#   the chunk's URL for a year, at the edge and in the browser, and the deploy
+#   that does have the chunk can never be loaded there again. That happened to
+#   the redesign deploy of 16 Dec 2026, twice. Pages' default (max-age=0,
+#   must-revalidate, with an ETag) costs a 304 per file instead.
+#   frontend/src/utils/__tests__/headers.test.js holds the line.
 
 /*
   X-Content-Type-Options: nosniff
@@ -62,11 +73,12 @@
   Content-Type: application/json
   Cache-Control: public, max-age=3600
 
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
 # - /sw.js is the browser-notification service worker (src/push/sw.js). Its
 #   URL is fixed, so it must never be cached stale: browsers check it for
 #   updates, but only past a cache they'd otherwise honour.
 /sw.js
   Cache-Control: no-cache
-
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable

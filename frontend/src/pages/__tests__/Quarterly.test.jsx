@@ -184,7 +184,7 @@ describe('Quarterly report', () => {
   it('colours a slower median as adverse', async () => {
     renderPage();
     await ready();
-    expect(screen.getByText('5 days slower than Q2 2026')).toHaveClass('text-declined-dark');
+    expect(screen.getByText('5 days slower than Q2 2026')).toHaveClass('text-refused');
   });
 
   it('lists post-phase-1 milestones with links to the matter', async () => {
@@ -231,7 +231,7 @@ describe('Quarterly report', () => {
     renderPage();
     await ready();
     const href = (name) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(href('Volume by quarter')).toBe('/analysis');
+    expect(href('Volume by quarter')).toBe('/stats');
     expect(href('Pre-notification')).toBe('/current-status');
     expect(href('Where the deals were')).toBe('/industries');
     expect(href('Beyond phase 1')).toBe('/phase-2');
@@ -316,7 +316,7 @@ describe('Quarterly report pre-notification', () => {
     await ready();
     const card = screen.getByRole('heading', { name: 'Pre-notification' }).closest('section');
     expect(within(card).getByText(/113 notifications/)).toBeInTheDocument();
-    expect(within(card).getByText('1.5 longer than Q2 2026')).toHaveClass('text-declined-dark');
+    expect(within(card).getByText('1.5 longer than Q2 2026')).toHaveClass('text-refused');
     expect(within(card).getByText('90% within')).toBeInTheDocument();
   });
 

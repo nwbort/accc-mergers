@@ -15,14 +15,6 @@
  * polygons, but the same silhouettes at the sizes the site draws them.
  *
  * Paths are in a 100×100 box centred on (50, 50).
- *
- * Copied from the Material 3 Expressive redesign branch (PR #1138), which is
- * where it belongs once that lands. It is here now because /merged wears the
- * app's shape language and needed it before the redesign was ready. Reconcile
- * the two when #1138 merges rather than keeping two copies — and note the two
- * deliberate departures from that copy, both of them corrections toward the
- * app's real outlines: `cookie4` is far deeper, and `gem` is no longer
- * squashed. Each is marked where it is defined.
  */
 
 import { MERGER_STATUS } from '../constants/mergerStatus';

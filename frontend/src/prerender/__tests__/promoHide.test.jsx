@@ -1,17 +1,23 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { renderHome } from '../renderStatic.jsx';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { promoHideScript } from '../../../prerender.js';
 import { PROMO_HIDE_STYLE_ID, promoDismissedKey } from '../../utils/promoDismissal';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import PromoStack from '../../components/PromoStack';
-import { DASHBOARD_PROMOS } from '../../constants/promo';
-import realStats from '../../../public/data/stats.json';
+import { ANDROID_TESTERS_PROMO, AUSTRALIA_MERGED_PROMO } from '../../constants/promo';
 
-// The prerendered homepage's head script, run against the dashboard top the
-// build renders, as a browser would before first paint. Rendered once, up
-// front and with nothing dismissed, as the build (which has no storage) does.
-const built = renderHome(realStats);
+// The prerendered homepage's head script, run against a promo stack rendered
+// as the build renders the dashboard's, as a browser would before first
+// paint. Rendered once, up front and with nothing dismissed, as the build
+// (which has no storage) does. A fixed pair rather than DASHBOARD_PROMOS, so
+// the test still means something while the dashboard runs no banners.
+const PROMOS = [AUSTRALIA_MERGED_PROMO, ANDROID_TESTERS_PROMO];
+const built = renderToStaticMarkup(
+  <MemoryRouter initialEntries={['/']}>
+    <PromoStack promos={PROMOS} />
+  </MemoryRouter>,
+);
 function load() {
   document.body.innerHTML = built;
   const campaigns = [...document.querySelectorAll('[data-promo-campaign]')].map((el) => el.dataset.promoCampaign);
@@ -53,7 +59,7 @@ describe('promoHideScript', () => {
     expect(document.getElementById(PROMO_HIDE_STYLE_ID)).toBeTruthy();
     render(
       <MemoryRouter>
-        <PromoStack promos={DASHBOARD_PROMOS} />
+        <PromoStack promos={PROMOS} />
       </MemoryRouter>,
     );
     expect(document.getElementById(PROMO_HIDE_STYLE_ID)).toBeNull();

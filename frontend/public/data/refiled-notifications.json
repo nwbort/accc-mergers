@@ -1,6 +1,21 @@
 {
   "current": [
     {
+      "waiver_id": "WA-90039",
+      "waiver_name": "Uber \u2013 Delivery Hero",
+      "waiver_filed_date": "2026-09-24T12:00:00Z",
+      "waiver_declined_date": "2026-10-22T12:00:00Z",
+      "notification_id": "MN-15063",
+      "notification_name": "Uber \u2013 Delivery Hero",
+      "notification_filed_date": "2026-12-16T12:00:00Z",
+      "notification_status": "Under assessment",
+      "notification_determination": null,
+      "notification_determination_date": null,
+      "notification_phase_1_determination": null,
+      "notification_phase_1_end_date": null,
+      "notification_end_of_determination_period": "2027-02-16T12:00:00Z"
+    },
+    {
       "waiver_id": "WA-70044",
       "waiver_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, Melbourne (also known as The Carson)",
       "waiver_filed_date": "2026-10-09T12:00:00Z",
@@ -305,6 +320,12 @@
   ],
   "not_refiled": [
     {
+      "waiver_id": "WA-55055",
+      "waiver_name": "Mawsons - quarry site at Tocumwal, NSW",
+      "waiver_filed_date": "2026-11-26T12:00:00Z",
+      "waiver_declined_date": "2026-12-17T12:00:00Z"
+    },
+    {
       "waiver_id": "WA-30047",
       "waiver_name": "Sullivan Nicolaides Pathology \u2013 leases and equipment at Mater hospitals in South Brisbane, Springfield and Redland, Qld",
       "waiver_filed_date": "2026-11-12T12:00:00Z",
@@ -327,12 +348,6 @@
       "waiver_name": "New England Motor Group \u2013 Armidale Automotive Group",
       "waiver_filed_date": "2026-10-20T12:00:00Z",
       "waiver_declined_date": "2026-11-12T12:00:00Z"
-    },
-    {
-      "waiver_id": "WA-90039",
-      "waiver_name": "Uber \u2013 Delivery Hero",
-      "waiver_filed_date": "2026-09-24T12:00:00Z",
-      "waiver_declined_date": "2026-10-22T12:00:00Z"
     },
     {
       "waiver_id": "WA-85051",
@@ -366,7 +381,7 @@
     }
   ],
   "count": {
-    "current": 2,
+    "current": 3,
     "completed": 18,
     "not_refiled": 10
   },
@@ -377,10 +392,10 @@
     "rate": 0.944
   },
   "straight_phase_1_clearance_rate": {
-    "cleared": 293,
+    "cleared": 299,
     "referred": 10,
-    "total": 303,
-    "rate": 0.967
+    "total": 309,
+    "rate": 0.968
   },
   "phase_duration": {
     "average_days": 27.6,
@@ -390,10 +405,10 @@
     "completed_count": 18
   },
   "straight_phase_duration": {
-    "average_days": 29.6,
+    "average_days": 29.5,
     "median_days": 26,
-    "average_business_days": 20.3,
+    "average_business_days": 20.2,
     "median_business_days": 18,
-    "completed_count": 303
+    "completed_count": 309
   }
 }

@@ -1,38 +1,27 @@
-import { GLYPH_ICONS, glyphTone } from '../constants/mergedTones';
-import { outcomeShape, shapeClipPath } from '../utils/materialShapes';
+import { shapePath } from '../utils/materialShapes';
 
 /**
- * An outcome as a Material shape, as the Android app's StatusGlyph: the
- * outcome's own outline (the sunny seal for cleared, the four-sided cookie for
- * refused, the twelve-sided cookie while it runs, the gem for ceased) filled
- * in the outcome's colour, with its glyph inside.
+ * One of Material 3 Expressive's shapes (utils/materialShapes.js) as an
+ * inline SVG filled with `currentColor`, so its colour is a text utility
+ * (`text-primary`). Decorative by default; anything it means has to be said
+ * in words beside it, as the outcome glyphs do.
  *
- * `size` is in pixels because `clip-path: path()` is: the path is generated at
- * the tile's exact size, so the caller fixes it rather than letting the layout
- * decide. Shape is never the only signal — the outcome goes to the accessible
- * name unless `decorative`, where the words are already beside it.
+ * `children` are drawn on top in the same 100×100 box, for a glyph inside the
+ * shape.
  */
-export default function MaterialShape({ status, size = 36, decorative = false, className = '' }) {
-  const Icon = GLYPH_ICONS[status] || null;
+function MaterialShape({ shape, className = '', children, style }) {
   return (
-    <span
-      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': status })}
-      className={`inline-grid flex-shrink-0 place-items-center ${glyphTone(status)} ${className}`}
-      style={{
-        width: size,
-        height: size,
-        clipPath: shapeClipPath(outcomeShape(status), size),
-      }}
+    <svg
+      viewBox="0 0 100 100"
+      className={className}
+      style={style}
+      aria-hidden="true"
+      focusable="false"
     >
-      {Icon ? (
-        <Icon style={{ width: size * 0.4, height: size * 0.4 }} aria-hidden="true" />
-      ) : (
-        <span
-          className="rounded-full bg-current"
-          style={{ width: size * 0.22, height: size * 0.22 }}
-          aria-hidden="true"
-        />
-      )}
-    </span>
+      <path d={shapePath(shape)} fill="currentColor" />
+      {children}
+    </svg>
   );
 }
+
+export default MaterialShape;

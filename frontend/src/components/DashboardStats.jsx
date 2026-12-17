@@ -1,4 +1,4 @@
-import { FaMagnifyingGlass, FaStopwatch, FaChartLine } from 'react-icons/fa6';
+import { SearchIcon, ShowChartIcon, TimerIcon } from '../icons';
 import StatCard from './StatCard';
 import { formatMedian } from '../utils/formatMedian';
 import { MERGER_STATUS } from '../constants/mergerStatus';
@@ -16,7 +16,7 @@ export default function DashboardStats({ stats }) {
         title="Mergers"
         value={`${stats.by_status[MERGER_STATUS.UNDER_ASSESSMENT] || 0} under assessment`}
         subtitle={`${stats.total_mergers} notified${stats.total_waivers ? ` and ${stats.total_waivers} waiver${stats.total_waivers !== 1 ? 's' : ''}` : ''}`}
-        icon={<FaMagnifyingGlass />}
+        icon={<SearchIcon />}
         href={`/mergers?status=${MERGER_STATUS.UNDER_ASSESSMENT}`}
       />
       <StatCard
@@ -31,8 +31,8 @@ export default function DashboardStats({ stats }) {
             ? `${Math.round(stats.phase_duration.average_days)} calendar days`
             : null
         }
-        icon={<FaStopwatch />}
-        href="/analysis"
+        icon={<TimerIcon />}
+        href="/stats"
       />
       <StatCard
         title="Median phase 1 duration"
@@ -46,8 +46,8 @@ export default function DashboardStats({ stats }) {
             ? `${formatMedian(stats.phase_duration.median_days)} calendar days`
             : null
         }
-        icon={<FaChartLine />}
-        href="/analysis"
+        icon={<ShowChartIcon />}
+        href="/stats"
       />
     </div>
   );

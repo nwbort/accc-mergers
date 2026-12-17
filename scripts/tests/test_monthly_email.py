@@ -190,7 +190,7 @@ def test_email_renders_every_section(issue):
 def test_email_renders_without_any_hand_written_parts(issue):
     bare = {**issue, "takeaways": [], "story": None, "feature": {}, "did_you_know": None}
     html = sme.build_html_email(bare)
-    assert "The month in brief".upper() in html  # the findings stand in
+    assert "The month in brief" in html  # the findings stand in
     assert "In focus" not in html
 
 
