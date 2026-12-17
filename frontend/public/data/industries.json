@@ -3,9 +3,9 @@
     {
       "code": "6240",
       "name": "Financial Asset Investing",
-      "merger_count": 280,
+      "merger_count": 281,
       "notification_count": 71,
-      "waiver_count": 209
+      "waiver_count": 210
     },
     {
       "code": "6419",
@@ -1527,6 +1527,13 @@
       "waiver_count": 3
     },
     {
+      "code": "3800",
+      "name": "Commission-Based Wholesaling",
+      "merger_count": 3,
+      "notification_count": 0,
+      "waiver_count": 3
+    },
+    {
       "code": "2311",
       "name": "Motor Vehicle Manufacturing",
       "merger_count": 3,
@@ -1914,13 +1921,6 @@
     {
       "code": "3331",
       "name": "Timber Wholesaling",
-      "merger_count": 2,
-      "notification_count": 0,
-      "waiver_count": 2
-    },
-    {
-      "code": "3800",
-      "name": "Commission-Based Wholesaling",
       "merger_count": 2,
       "notification_count": 0,
       "waiver_count": 2
@@ -2570,8 +2570,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 985,
+  "total_mergers": 986,
   "total_notifications": 363,
-  "total_waivers": 622,
+  "total_waivers": 623,
   "total_industries": 367
 }
