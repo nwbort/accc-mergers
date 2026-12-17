@@ -16,7 +16,7 @@ on:
         default: true
         type: boolean
       audience:
-        description: 'Resend audience to send to'
+        description: 'Resend segment to send to (either way scoped to the Monthly insights topic)'
         required: false
         default: 'test'
         type: choice
@@ -54,11 +54,15 @@ jobs:
           MONTH: ${{ inputs.month }}
         run: python -m scripts.generate.generate_monthly_email ${MONTH:+--month "$MONTH"}
 
+      # Production goes to the weekly's segment, scoped to the "Monthly
+      # insights" Resend Topic (RESEND_MONTHLY_TOPIC_ID), so only
+      # readers subscribed to that topic receive it.
       - name: Send monthly email
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESEND_MONTHLY_AUDIENCE_ID: ${{ secrets.RESEND_MONTHLY_AUDIENCE_ID }}
+          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
           RESEND_TEST_AUDIENCE_ID: ${{ secrets.RESEND_TEST_AUDIENCE_ID }}
+          RESEND_MONTHLY_TOPIC_ID: ${{ secrets.RESEND_MONTHLY_TOPIC_ID }}
           AUDIENCE: ${{ inputs.audience }}
           DRY_RUN: ${{ inputs.dry_run }}
           OUTPUT: /tmp/monthly_email_preview.html

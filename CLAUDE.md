@@ -464,8 +464,9 @@ scripts/                  # A Python package — entry points run as `python -m 
 ├── check_phase2_notice_ocr_needed.py # CI helper: does a pending Phase 2 Notice need OCR?
 ├── send_weekly_email.py  # Send weekly digest email via Cloudflare Worker
 ├── send_monthly_email.py # Draw (and send, as a Resend broadcast) one monthly email issue, reusing
-│                         #   the weekly's helpers. Production needs RESEND_MONTHLY_AUDIENCE_ID and
-│                         #   never falls back to the weekly's audience. See docs/monthly-email.md
+│                         #   the weekly's helpers. Production goes to the weekly's segment
+│                         #   (RESEND_AUDIENCE_ID) scoped to the "Monthly insights" Resend Topic
+│                         #   (RESEND_MONTHLY_TOPIC_ID), so only its subscribers get it. See docs/monthly-email.md
 ├── fix_missing_notification_dates.py # Suggest freezing missing notification dates (review PR
 │                         #   from pipeline.yml; carries its earlier guess forward, see its docstring)
 ├── compress_pdfs.py      # Shrink oversized PDFs so Pages will serve them

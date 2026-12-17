@@ -21,12 +21,19 @@ Environment variables:
     OUTPUT                         Where a dry run writes the HTML
     AUDIENCE                       'production' (default) or 'test'
     RESEND_API_KEY                 Required unless DRY_RUN
-    RESEND_MONTHLY_AUDIENCE_ID     The monthly email's own audience (production)
-    RESEND_TEST_AUDIENCE_ID        The test audience (AUDIENCE=test)
+    RESEND_AUDIENCE_ID             The weekly digest's segment (production)
+    RESEND_TEST_AUDIENCE_ID        The test segment (AUDIENCE=test)
+    RESEND_MONTHLY_TOPIC_ID        The "Monthly insights" Resend Topic every send is
+                                   scoped to. Required unless DRY_RUN
 
-The production audience is deliberately its own variable rather than the
-weekly's RESEND_AUDIENCE_ID: who gets the monthly is a decision to make once,
-on purpose, not something a missing variable should decide.
+The monthly goes to the weekly's own segment, scoped to the "Monthly
+insights" Resend Topic (RESEND_MONTHLY_TOPIC_ID): only the contacts subscribed to
+that topic receive it, and Resend's unsubscribe page lists the topic, so a
+reader can drop the monthly without dropping the weekly. Who gets the monthly is decided by the topic's
+subscriptions, not by a separate list. The topic was created with an opt-out
+default, so a contact receives it only once subscribed to it. Test sends are
+scoped to the same topic, so a test proves the scoping too: a test contact
+must be subscribed to receive one.
 """
 
 from __future__ import annotations
@@ -63,6 +70,8 @@ from scripts.send_weekly_email import (
     build_promo,
     create_broadcast,
     pluralise,
+    require_broadcast_topic,
+    require_topic,
     section_head,
     send_broadcast,
     strip_markdown,
@@ -563,9 +572,10 @@ def main(argv: list[str] | None = None) -> None:
     is_test = audience_mode == "test"
     # Never fall back from one audience to the other: a misconfigured test
     # send must fail rather than email real subscribers.
-    audience_var = "RESEND_TEST_AUDIENCE_ID" if is_test else "RESEND_MONTHLY_AUDIENCE_ID"
+    audience_var = "RESEND_TEST_AUDIENCE_ID" if is_test else "RESEND_AUDIENCE_ID"
     audience_id = os.environ.get(audience_var, "").strip()
     api_key = os.environ.get("RESEND_API_KEY", "").strip()
+    topic_id = os.environ.get("RESEND_MONTHLY_TOPIC_ID", "").strip()
     if not dry_run:
         if not api_key:
             print("ERROR: RESEND_API_KEY environment variable is not set.", file=sys.stderr)
@@ -574,6 +584,12 @@ def main(argv: list[str] | None = None) -> None:
             print(f"ERROR: {audience_var} environment variable is not set "
                   f"(required for AUDIENCE={audience_mode}).", file=sys.stderr)
             sys.exit(1)
+        # Never send unscoped: without the topic the monthly would reach the
+        # whole weekly segment, subscribed to it or not.
+        if not topic_id:
+            print("ERROR: RESEND_MONTHLY_TOPIC_ID environment variable is not set.", file=sys.stderr)
+            sys.exit(1)
+        require_topic(api_key, topic_id)
 
     issue = load_issue(month)
     subject = build_subject(issue)
@@ -593,8 +609,11 @@ def main(argv: list[str] | None = None) -> None:
         print(text)
         return
 
-    broadcast_id = create_broadcast(api_key, audience_id, subject, html, name, text)
+    broadcast_id = create_broadcast(
+        api_key, audience_id, subject, html, name, text, topic_id=topic_id,
+    )
     print(f"Broadcast created: {broadcast_id}")
+    require_broadcast_topic(api_key, broadcast_id, topic_id)
     send_broadcast(api_key, broadcast_id)
     print("Broadcast sent.")
 

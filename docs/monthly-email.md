@@ -64,11 +64,32 @@ serving: the issue reads the generated files, not the raw register.
 
 ## Sending
 
-`AUDIENCE=test` sends to `RESEND_TEST_AUDIENCE_ID`; production sends to
-`RESEND_MONTHLY_AUDIENCE_ID`, the monthly's own audience. Neither falls back
-to the other, and production does not borrow the weekly's
-`RESEND_AUDIENCE_ID`: who receives the monthly is decided once, by setting
-that secret, not by a missing variable. Neither secret exists yet.
+Production sends to the weekly digest's own segment (`RESEND_AUDIENCE_ID`),
+scoped to the **Monthly insights** [Resend Topic](https://resend.com/docs/dashboard/topics/introduction)
+(the `RESEND_MONTHLY_TOPIC_ID` secret). There is one list of
+readers; the topic decides which of them want the monthly. Resend skips every
+contact in the segment not subscribed to the topic, and its unsubscribe page
+lists the topic, so a reader can drop the monthly and keep the weekly. (The
+weekly is scoped the same way, to the opt-in **Weekly digest** topic, in
+`RESEND_WEEKLY_TOPIC_ID`.)
+
+The topic was created with an **opt-out default**, which Resend cannot change
+later: a contact receives the monthly only once subscribed to the topic, in
+the dashboard (Contacts, bulk edit, *Subscribe to Topics*) or through the
+contact topics API. A production send to a segment where nobody has
+subscribed goes to nobody. The topic is public, so every reader also sees it
+on the unsubscribe page and can opt in there.
+
+`AUDIENCE=test` sends to `RESEND_TEST_AUDIENCE_ID`, scoped to the same topic,
+so a test proves the scoping as well: subscribe the test contacts to the
+topic, or the test reaches no one. Neither audience falls back to the other.
+Nothing is sent unless the topic is there. A send stops, before anything is
+created in Resend, if the `RESEND_MONTHLY_TOPIC_ID` secret is missing or empty
+or if Resend doesn't have a topic with that ID (deleted, mistyped, or an API
+key that can't read it). Once the broadcast draft is created, it is read back
+and sent only if Resend stored it with that topic; otherwise the draft is left
+unsent for you to delete. The weekly is checked the same way against
+`RESEND_WEEKLY_TOPIC_ID`.
 
 A test send's subject starts `[TEST]`. The workflow's defaults are a dry run
 to the test audience, so a run started without changing anything sends

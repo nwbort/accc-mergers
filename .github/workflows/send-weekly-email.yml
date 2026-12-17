@@ -85,6 +85,8 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
           RESEND_TEST_AUDIENCE_ID: ${{ secrets.RESEND_TEST_AUDIENCE_ID }}
+          # The "Weekly digest" Resend Topic every send is scoped to
+          RESEND_WEEKLY_TOPIC_ID: ${{ secrets.RESEND_WEEKLY_TOPIC_ID }}
           # Scheduled runs have no inputs and default to production
           AUDIENCE: ${{ inputs.audience || 'production' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
