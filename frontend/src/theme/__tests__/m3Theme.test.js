@@ -92,7 +92,7 @@ describe('custom colour contrast (WCAG 2.2 AA)', () => {
     const channel = (i) => Math.round(parseInt(ink.slice(i, i + 2), 16) * 0.08 + parseInt(fill.slice(i, i + 2), 16) * 0.92);
     return `#${[1, 3, 5].map((i) => channel(i).toString(16).padStart(2, '0')).join('')}`;
   };
-  const outcomes = ['approved', 'refused', 'ceased', 'suspended', 'referral', 'appeal', 'refiled'];
+  const outcomes = ['approved', 'refused', 'ceased', 'suspended', 'referral', 'appeal', 'refiled', 'new-item'];
   const categories = ['blue', 'sky', 'teal', 'emerald', 'amber', 'orange', 'rose', 'purple'];
 
   it.each(outcomes)('%s: the on-colour and container ink clear 4.5:1, hovered or not', (name) => {
