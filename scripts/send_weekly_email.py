@@ -1570,6 +1570,79 @@ def create_broadcast(
     return broadcast_id
 
 
+def _error_name(resp) -> str:
+    """The error's ``name`` from a Resend response, never its body.
+
+    Resend error bodies can include recipient metadata that would end up in
+    public GitHub Actions logs.
+    """
+    try:
+        return str(resp.json().get("name", "unknown"))
+    except Exception:
+        return "unknown"
+
+
+def require_topic(api_key: str, topic_id: str) -> None:
+    """Exit unless ``topic_id`` names a Topic that exists in Resend.
+
+    Checked before the broadcast is created, so a deleted or mistyped topic
+    stops the send rather than leaving Resend to decide what an unknown topic
+    means.
+    """
+    try:
+        resp = requests.get(
+            f"{RESEND_API_BASE}/topics/{topic_id}",
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=30,
+        )
+    except requests.RequestException as exc:
+        print(f"ERROR: could not look up the Resend topic ({type(exc).__name__}). "
+              "Nothing was sent.", file=sys.stderr)
+        sys.exit(1)
+    if not resp.ok:
+        print(f"ERROR: the Resend topic is not available: {resp.status_code} "
+              f"{_error_name(resp)}. Nothing was sent.", file=sys.stderr)
+        sys.exit(1)
+    try:
+        found = resp.json().get("id")
+    except Exception:
+        found = None
+    if found != topic_id:
+        print("ERROR: Resend did not return the topic asked for. Nothing was sent.",
+              file=sys.stderr)
+        sys.exit(1)
+
+
+def require_broadcast_topic(api_key: str, broadcast_id: str, topic_id: str) -> None:
+    """Exit unless the created broadcast draft is scoped to ``topic_id``.
+
+    The last check before sending: a draft Resend stored without the topic
+    would go to the whole segment. The draft is left unsent in Resend.
+    """
+    try:
+        resp = requests.get(
+            f"{RESEND_API_BASE}/broadcasts/{broadcast_id}",
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=30,
+        )
+    except requests.RequestException as exc:
+        print(f"ERROR: could not read back broadcast {broadcast_id} "
+              f"({type(exc).__name__}). It was not sent.", file=sys.stderr)
+        sys.exit(1)
+    if not resp.ok:
+        print(f"ERROR: could not read back broadcast {broadcast_id}: {resp.status_code} "
+              f"{_error_name(resp)}. It was not sent.", file=sys.stderr)
+        sys.exit(1)
+    try:
+        stored = resp.json().get("topic_id")
+    except Exception:
+        stored = None
+    if stored != topic_id:
+        print(f"ERROR: broadcast {broadcast_id} is not scoped to the topic. "
+              "It was not sent; delete the draft in Resend.", file=sys.stderr)
+        sys.exit(1)
+
+
 def send_broadcast(api_key: str, broadcast_id: str) -> None:
     """Trigger sending of a previously created broadcast."""
     resp = requests.post(
@@ -1626,6 +1699,7 @@ def main() -> None:
         if not topic_id:
             print("ERROR: RESEND_WEEKLY_TOPIC_ID environment variable is not set.", file=sys.stderr)
             sys.exit(1)
+        require_topic(api_key, topic_id)
 
     print("Loading digest.json…")
     digest = load_digest()
@@ -1669,6 +1743,7 @@ def main() -> None:
         api_key, audience_id, subject, html, broadcast_name, text, topic_id=topic_id,
     )
     print(f"Broadcast created: {broadcast_id}")
+    require_broadcast_topic(api_key, broadcast_id, topic_id)
 
     print("Sending broadcast…")
     send_broadcast(api_key, broadcast_id)

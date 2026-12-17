@@ -83,8 +83,13 @@ on the unsubscribe page and can opt in there.
 `AUDIENCE=test` sends to `RESEND_TEST_AUDIENCE_ID`, scoped to the same topic,
 so a test proves the scoping as well: subscribe the test contacts to the
 topic, or the test reaches no one. Neither audience falls back to the other.
-A send without `RESEND_MONTHLY_TOPIC_ID` fails rather than go out unscoped to
-the whole segment.
+Nothing is sent unless the topic is there. A send stops, before anything is
+created in Resend, if the `RESEND_MONTHLY_TOPIC_ID` secret is missing or empty
+or if Resend doesn't have a topic with that ID (deleted, mistyped, or an API
+key that can't read it). Once the broadcast draft is created, it is read back
+and sent only if Resend stored it with that topic; otherwise the draft is left
+unsent for you to delete. The weekly is checked the same way against
+`RESEND_WEEKLY_TOPIC_ID`.
 
 A test send's subject starts `[TEST]`. The workflow's defaults are a dry run
 to the test audience, so a run started without changing anything sends

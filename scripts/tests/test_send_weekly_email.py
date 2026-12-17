@@ -525,6 +525,8 @@ def _run_main(monkeypatch, env):
     sent = unittest.mock.MagicMock()
     monkeypatch.setattr(swe, 'create_broadcast', created)
     monkeypatch.setattr(swe, 'send_broadcast', sent)
+    monkeypatch.setattr(swe, 'require_topic', unittest.mock.MagicMock())
+    monkeypatch.setattr(swe, 'require_broadcast_topic', unittest.mock.MagicMock())
     swe.main()
     return created, sent
 
@@ -556,3 +558,97 @@ def test_create_broadcast_sends_the_topic(monkeypatch):
     assert post.call_args.kwargs['json']['topic_id'] == 'topic'
     swe.create_broadcast('k', 'seg', 'S', '<p>', 'n', 't')
     assert 'topic_id' not in post.call_args.kwargs['json']
+
+
+# ---------------------------------------------------------------------------
+# The topic must exist, and the draft must carry it, or nothing is sent
+# ---------------------------------------------------------------------------
+
+def _response(status=200, body=None):
+    resp = unittest.mock.MagicMock()
+    resp.ok = 200 <= status < 300
+    resp.status_code = status
+    resp.json.return_value = body if body is not None else {}
+    return resp
+
+
+def _patch_get(monkeypatch, resp):
+    get = unittest.mock.MagicMock(return_value=resp)
+    monkeypatch.setattr(swe.requests, 'get', get)
+    return get
+
+
+def test_require_topic_passes_for_an_existing_topic(monkeypatch):
+    get = _patch_get(monkeypatch, _response(200, {'object': 'topic', 'id': 'topic'}))
+    swe.require_topic('k', 'topic')
+    assert get.call_args.args[0].endswith('/topics/topic')
+
+
+@pytest.mark.parametrize('resp', [
+    _response(404, {'name': 'not_found'}),
+    _response(401, {'name': 'restricted_api_key'}),
+    _response(200, {'object': 'topic', 'id': 'another'}),
+    _response(200, {}),
+])
+def test_require_topic_stops_when_the_topic_is_not_available(monkeypatch, resp):
+    _patch_get(monkeypatch, resp)
+    with pytest.raises(SystemExit):
+        swe.require_topic('k', 'topic')
+
+
+def test_require_broadcast_topic_passes_when_the_draft_is_scoped(monkeypatch):
+    get = _patch_get(monkeypatch, _response(200, {'id': 'b_1', 'topic_id': 'topic'}))
+    swe.require_broadcast_topic('k', 'b_1', 'topic')
+    assert get.call_args.args[0].endswith('/broadcasts/b_1')
+
+
+@pytest.mark.parametrize('resp', [
+    _response(200, {'id': 'b_1', 'topic_id': None}),
+    _response(200, {'id': 'b_1', 'topic_id': 'another'}),
+    _response(200, {'id': 'b_1'}),
+    _response(500, {'name': 'application_error'}),
+])
+def test_require_broadcast_topic_stops_an_unscoped_draft(monkeypatch, resp):
+    _patch_get(monkeypatch, resp)
+    with pytest.raises(SystemExit):
+        swe.require_broadcast_topic('k', 'b_1', 'topic')
+
+
+def _run_main_with_real_checks(monkeypatch, topic_resp, draft_resp):
+    for var in ('DRY_RUN', 'AUDIENCE', 'BANNER', 'RESEND_TEST_AUDIENCE_ID'):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv('RESEND_API_KEY', 'k')
+    monkeypatch.setenv('RESEND_AUDIENCE_ID', 'weekly')
+    monkeypatch.setenv('RESEND_WEEKLY_TOPIC_ID', 'topic')
+    monkeypatch.setattr(swe, 'load_digest', lambda: _digest())
+    monkeypatch.setattr(swe.requests, 'get', unittest.mock.MagicMock(side_effect=[topic_resp, draft_resp]))
+    created = unittest.mock.MagicMock(return_value='b_1')
+    sent = unittest.mock.MagicMock()
+    monkeypatch.setattr(swe, 'create_broadcast', created)
+    monkeypatch.setattr(swe, 'send_broadcast', sent)
+    return created, sent
+
+
+def test_main_creates_nothing_when_the_topic_is_missing(monkeypatch):
+    created, sent = _run_main_with_real_checks(
+        monkeypatch, _response(404, {'name': 'not_found'}), None)
+    with pytest.raises(SystemExit):
+        swe.main()
+    created.assert_not_called()
+    sent.assert_not_called()
+
+
+def test_main_does_not_send_a_draft_without_the_topic(monkeypatch):
+    created, sent = _run_main_with_real_checks(
+        monkeypatch, _response(200, {'id': 'topic'}), _response(200, {'id': 'b_1', 'topic_id': None}))
+    with pytest.raises(SystemExit):
+        swe.main()
+    created.assert_called_once()
+    sent.assert_not_called()
+
+
+def test_main_sends_once_both_checks_pass(monkeypatch):
+    created, sent = _run_main_with_real_checks(
+        monkeypatch, _response(200, {'id': 'topic'}), _response(200, {'id': 'b_1', 'topic_id': 'topic'}))
+    swe.main()
+    sent.assert_called_once_with('k', 'b_1')

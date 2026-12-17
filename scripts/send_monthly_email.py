@@ -70,6 +70,8 @@ from scripts.send_weekly_email import (
     build_promo,
     create_broadcast,
     pluralise,
+    require_broadcast_topic,
+    require_topic,
     section_head,
     send_broadcast,
     strip_markdown,
@@ -587,6 +589,7 @@ def main(argv: list[str] | None = None) -> None:
         if not topic_id:
             print("ERROR: RESEND_MONTHLY_TOPIC_ID environment variable is not set.", file=sys.stderr)
             sys.exit(1)
+        require_topic(api_key, topic_id)
 
     issue = load_issue(month)
     subject = build_subject(issue)
@@ -610,6 +613,7 @@ def main(argv: list[str] | None = None) -> None:
         api_key, audience_id, subject, html, name, text, topic_id=topic_id,
     )
     print(f"Broadcast created: {broadcast_id}")
+    require_broadcast_topic(api_key, broadcast_id, topic_id)
     send_broadcast(api_key, broadcast_id)
     print("Broadcast sent.")
 

@@ -19,6 +19,7 @@ sys.modules.setdefault('requests', unittest.mock.MagicMock())
 
 from scripts.generate import generate_monthly_email as gen  # noqa: E402
 from scripts import send_monthly_email as sme  # noqa: E402
+from scripts import send_weekly_email as swe  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -208,6 +209,8 @@ def _run_main(monkeypatch, env, issue):
     sent = unittest.mock.MagicMock()
     monkeypatch.setattr(sme, "create_broadcast", created)
     monkeypatch.setattr(sme, "send_broadcast", sent)
+    monkeypatch.setattr(sme, "require_topic", unittest.mock.MagicMock())
+    monkeypatch.setattr(sme, "require_broadcast_topic", unittest.mock.MagicMock())
     return created, sent
 
 
@@ -264,3 +267,32 @@ def test_test_send_is_marked(monkeypatch, issue):
     assert created.call_args.args[2].startswith("[TEST] ")
     assert created.call_args.kwargs["topic_id"] == "topic"
     sent.assert_called_once_with("k", "b_1")
+
+
+def test_send_stops_when_the_topic_is_not_available(monkeypatch, issue):
+    # The real check, against a Resend that no longer has the topic.
+    created, sent = _run_main(monkeypatch, {
+        "RESEND_API_KEY": "k", "RESEND_AUDIENCE_ID": "weekly", "RESEND_MONTHLY_TOPIC_ID": "topic",
+    }, issue)
+    monkeypatch.setattr(sme, "require_topic", swe.require_topic)
+    missing = unittest.mock.MagicMock(ok=False, status_code=404)
+    missing.json.return_value = {"name": "not_found"}
+    monkeypatch.setattr(swe.requests, "get", unittest.mock.MagicMock(return_value=missing))
+    with pytest.raises(SystemExit):
+        sme.main(["--month", "2026-11"])
+    created.assert_not_called()
+    sent.assert_not_called()
+
+
+def test_send_stops_when_the_draft_lost_its_topic(monkeypatch, issue):
+    created, sent = _run_main(monkeypatch, {
+        "RESEND_API_KEY": "k", "RESEND_AUDIENCE_ID": "weekly", "RESEND_MONTHLY_TOPIC_ID": "topic",
+    }, issue)
+    monkeypatch.setattr(sme, "require_broadcast_topic", swe.require_broadcast_topic)
+    draft = unittest.mock.MagicMock(ok=True, status_code=200)
+    draft.json.return_value = {"id": "b_1", "topic_id": None}
+    monkeypatch.setattr(swe.requests, "get", unittest.mock.MagicMock(return_value=draft))
+    with pytest.raises(SystemExit):
+        sme.main(["--month", "2026-11"])
+    created.assert_called_once()
+    sent.assert_not_called()
