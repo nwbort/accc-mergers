@@ -3,12 +3,12 @@
   "total_waivers": 627,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 320,
-    "Under assessment": 38,
+    "Assessment completed": 321,
+    "Under assessment": 37,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 312,
+    "Approved": 313,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 318,
+    "cleared": 319,
     "not_cleared": 2,
-    "total": 320,
+    "total": 321,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.43730886850153,
-    "median_days": 26,
-    "average_business_days": 20.159021406727827,
-    "median_business_days": 18,
+    "average_days": 29.475609756097562,
+    "median_days": 26.0,
+    "average_business_days": 20.1890243902439,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 66,
-        "percentage": 20.2
+        "percentage": 20.1
       },
       "day20": {
         "count": 235,
-        "percentage": 71.9
+        "percentage": 71.6
       },
       "day30": {
-        "count": 305,
+        "count": 306,
         "percentage": 93.3
       }
     }
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-20046",
+      "merger_name": "Autosports Group - Mercedes-Benz Parramatta and Castle Hill, Chery Castle Hill",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-17T22:17:20+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-25069",
       "merger_name": "Steadfast - Innisfallen Enterprises",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-14T12:00:00Z",
       "page_modified_datetime": "2026-12-14T18:14:52+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-55054",
-      "merger_name": "Associated Planners Financial Services - Blueprint Planning",
-      "determination": "Approved",
-      "determination_date": "2026-12-14T12:00:00Z",
-      "page_modified_datetime": "2026-12-14T17:19:32+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

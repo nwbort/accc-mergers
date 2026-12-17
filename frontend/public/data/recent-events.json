@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-18T12:00:00Z",
+      "merger_id": "MN-20046",
+      "merger_name": "Autosports Group - Mercedes-Benz Parramatta and Castle Hill, Chery Castle Hill",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-20046/Autosports - Straightforward Phase 1 determination without conditions - 17 December 2026.pdf"
+    },
+    {
       "type": "waiver_determination",
       "title": "Waiver application determination: Approved",
       "date": "2026-12-17T12:00:00Z",
@@ -630,135 +640,8 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-75059/MGIF SERV - Phase 1 determination - 4 December 2026.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-15046",
-      "merger_name": "Boston Scientific Corporation - Penumbra",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "remedy_offer",
-      "title": "Remedy offer - Boston Scientific - Penumbra - 3 December 2026",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-15046",
-      "merger_name": "Boston Scientific Corporation - Penumbra",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-15046/BSC - ACCC divestiture s87B undertaking (non-confidential public draft - 3 December 2026)_2.pdf"
-    },
-    {
-      "type": "remedy_questionnaire",
-      "title": "Phase 1 consultation - Acquisition and Remedy Offer",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-15046",
-      "merger_name": "Boston Scientific Corporation - Penumbra",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-15046/BSC-Penumbra - 3rd party questionnaire - 3 Dec 26_3.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-25056",
-      "merger_name": "Amwins / Dragoneer / KKR / Temasek Consortium \u2013 Steadfast",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-25056/Amwins - Dragoneer - KKR - Temasek Consortium \u2013 Steadfast - Phase 1 Determination_1.pdf"
-    },
-    {
-      "type": "questionnaire",
-      "title": "TPG (The Rise Fund IV Acacia)- AlayaCare - Third-Party Questionnaire",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-25063",
-      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-25063/TPG - AlayaCare - Third-Party Questionnaire.pdf"
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-60068",
-      "merger_name": "Eli Lilly and Company - Calytrix Bio, Inc.",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-60068/MN-60068 - Eli Lilly-Calytrix Bio - Questionnaire_0.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-90047",
-      "merger_name": "Salesforce \u2013 Cresta",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "MN-90047",
-      "merger_name": "Salesforce \u2013 Cresta",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-90047/Salesforce - Cresta - Third party questionnaire.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "WA-20062",
-      "merger_name": "Stealth Group Holdings - Pacific Optics",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20062/Stealth Group Holdings - Pacific Optics (WA-20062) - Notification waiver determination - 3 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "WA-25068",
-      "merger_name": "Merchant Wealth Partners - minority investment in Smith Coffey",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-25068/Merchant Wealth Partners - minority investment in Smith Coffey (WA-25068) - Notification waiver determination - 3 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "WA-55053",
-      "merger_name": "Merchant Wealth Partners - minority investment in Esencia Wealth",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-55053/Merchant Wealth Partners - minority investment in Esencia Wealth (WA-55053) - Notification waiver determination - 3 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "WA-60067",
-      "merger_name": "Bastion \u2013 HOERBIGER Safety Business Unit",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-60067/Bastion \u2013 HOERBIGER Safety Business Unit (WA-60067) - Notification waiver determination - 3 December 2026.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-03T12:00:00Z",
-      "merger_id": "WA-70056",
-      "merger_name": "Scan Global Logistics - LDI Logistics",
-      "stage": "Waiver application",
-      "is_waiver": true
     }
   ],
-  "count": 77,
+  "count": 65,
   "days_back": 14
 }
