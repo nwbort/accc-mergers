@@ -450,7 +450,29 @@ def _extract_basic_info(soup):
     id_tag = soup.select_one('.field--name-dynamic-token-fieldnode-acccgov-merger-id .field__item')
     data['merger_id'] = id_tag.get_text(strip=True) if id_tag else None
 
+    quick_code = _extract_quick_code(soup)
+    if quick_code:
+        data['quick_code'] = quick_code
+
     return data
+
+
+_QUICK_CODE_PATTERN = re.compile(r'\bQC\s*(\d+)\b')
+
+
+def _extract_quick_code(soup):
+    """The ACCC's "Quick Code" for the page, e.g. ``'181771'`` for "QC 181771".
+
+    Every accc.gov.au page carries one in a block below the article; searching
+    the ACCC site for it goes straight to the page. Returned as the digits
+    only (a string, since it is an identifier, not a quantity), or None when
+    the block is missing.
+    """
+    block = soup.select_one('.accc-quick-code')
+    if not block:
+        return None
+    match = _QUICK_CODE_PATTERN.search(block.get_text(' ', strip=True))
+    return match.group(1) if match else None
 
 
 def _extract_dates_and_status(soup, merger_id, existing_merger_data):
@@ -1310,7 +1332,29 @@ def _matches_existing_event(scraped_event, existing_event):
                 and _dates_within_one_day(
                     scraped_event.get('date', ''), existing_event.get('date', '')))
             or _same_consultation_document(scraped_event, existing_event)
-            or _same_relocated_document(scraped_event, existing_event))
+            or _same_relocated_document(scraped_event, existing_event)
+            or _same_renamed_party_document(scraped_event, existing_event))
+
+
+def _same_renamed_party_document(scraped_event, existing_event):
+    """True when a re-upload kept its file and date but renamed the parties.
+
+    MN-20048's "Endeavour - retail liquor site in Darch, WA - Phase 1
+    Determination" was replaced by a corrected PDF under the same name with a
+    fresh CMS suffix (_0), in a row now titled "Endeavour Group - ...". The
+    directory didn't move, so _same_relocated_document doesn't apply, and the
+    title changed rather than lost its prefix. Everything after the parties'
+    name must still match, as must the attachment's name and the date, so two
+    different documents of the same matter can't pair up.
+    """
+    name = _normalize_attachment_name(scraped_event.get('url'))
+    if name is None or name != _normalize_attachment_name(existing_event.get('url')):
+        return False
+    if not _dates_within_one_day(scraped_event.get('date', ''), existing_event.get('date', '')):
+        return False
+    rest_a = _normalize_event_title(scraped_event.get('title')).split(' - ', 1)
+    rest_b = _normalize_event_title(existing_event.get('title')).split(' - ', 1)
+    return len(rest_a) == 2 and len(rest_b) == 2 and rest_a[1] == rest_b[1]
 
 
 def _dates_within_one_day(date1, date2):
@@ -1518,6 +1562,21 @@ def _flag_determination_event(merger_data, phase, determination, det_date):
         )
         if prior_pdf_events:
             existing_det_event = prior_pdf_events[0]
+
+    # The ACCC sometimes lists the determination as a plain row before its PDF
+    # is up ("Notification waiver determination published", WA-70056). Flag
+    # that row rather than adding a synthetic determination event beside it;
+    # once the PDF arrives _merge_events binds it to the same row.
+    if not existing_det_event:
+        existing_det_event = next(
+            (e for e in events
+             if not e.get('url')
+             and e.get('title') != determination_title
+             and 'determination' in e.get('title', '').lower()
+             and not _mentions_reasons(e)
+             and _dates_within_one_day(e.get('date'), det_date)),
+            None,
+        )
 
     if existing_det_event:
         existing_det_event['display_title'] = determination_title

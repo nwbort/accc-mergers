@@ -18,13 +18,13 @@
             "merger_id": "MN-60027",
             "merger_name": "Amadeus - Idemia Public Security",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-11T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-12-14T12:00:00Z"
           }
         ],
         "target": [],
@@ -34,8 +34,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 33.0,
+        "median_days": 33,
+        "average_business_days": 23.0,
+        "median_business_days": 23,
+        "completed_count": 1
+      },
       "waiver_duration": null
     },
     "bluefit-group-pty-ltd": {
@@ -502,6 +508,48 @@
         "median_days": 6,
         "average_business_days": 4.0,
         "median_business_days": 4,
+        "completed_count": 1
+      }
+    },
+    "masdevallia-topco-pty-limited": {
+      "id": "masdevallia-topco-pty-limited",
+      "canonical_name": "Masdevallia Topco Pty Limited",
+      "members": [
+        {
+          "name": "Masdevallia Topco Pty Limited",
+          "identifier": "684 979 404",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-60069",
+            "merger_name": "EQT Fund Management \u2013 Pickles Auctions",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-23T12:00:00Z",
+            "determination_date": "2026-12-17T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 24.0,
+        "median_days": 24,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
         "completed_count": 1
       }
     },

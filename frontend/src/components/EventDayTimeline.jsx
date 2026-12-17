@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { FaChevronDown } from 'react-icons/fa6';
+import { KeyboardArrowDownIcon } from '../icons';
 import { mergerPath } from '../utils/slug';
 import { CARD } from '../utils/classNames';
+import { shapeClipPath } from '../utils/materialShapes';
+
+// Each event's tile is the app's six-sided cookie (TileShape in its
+// DashboardScreen.kt, widget_tile.xml in its widget).
+const TILE_CLIP = { clipPath: shapeClipPath('cookie6', 36) };
 
 // The day-by-day event timeline the dashboard draws twice: forwards for
 // upcoming deadlines (UpcomingEventsTimeline) and backwards for what has
@@ -13,11 +18,12 @@ import { CARD } from '../utils/classNames';
 // `days`: [{ key, label, sublabel, urgency: { dot, text }, events,
 //            collapseThreshold }] in display order, each day's events
 //            already sorted.
-// `getEventType(type)`: { label, Icon, tile, chip }.
+// `getEventType(type)`: { label, Icon, tile, text, hover, hoverText }, the
+//            colours from constants/eventAccents.js.
 // `groupLabel(group, eventType)`: the collapsed row's text, e.g.
 //            "4 consultations due".
 // `renderDetail(event)`: optional extra items for the row's meta line,
-//            after the chip.
+//            after the type's label.
 // `eventKey(event)`: a key unique within the timeline.
 // `getHref(event)`: where the row links; the merger's page when omitted.
 
@@ -42,25 +48,23 @@ function EventRow({ event, eventType, detail, href }) {
   return (
     <Link
       to={href}
-      className="group relative flex items-center gap-3 rounded-xl -mx-2 px-2 py-2 transition-colors hover:bg-gray-50"
+      className={`group relative flex items-center gap-3 rounded-2xl -mx-2 px-2 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${eventType.hover}`}
       aria-label={`${eventType.label} for ${event.merger_name}`}
     >
       <span
-        className={`flex h-8 w-8 flex-none items-center justify-center rounded-lg ${eventType.tile}`}
+        className={`flex h-9 w-9 flex-none items-center justify-center ${eventType.tile}`}
+        style={TILE_CLIP}
         aria-hidden="true"
       >
         <Icon className="h-3.5 w-3.5" />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-sm font-semibold text-gray-900 transition-colors group-hover:text-primary">
+        <div className={`truncate text-sm font-semibold text-gray-900 transition-colors ${eventType.hoverText}`}>
           {event.merger_name}
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
-          <span
-            className={`inline-flex items-center rounded-md border px-1.5 py-0.5 font-medium ${eventType.chip}`}
-          >
-            {eventType.label}
-          </span>
+          <span className={`font-semibold ${eventType.text}`}>{eventType.label}</span>
+          <span aria-hidden="true">·</span>
           {detail}
         </div>
       </div>
@@ -76,16 +80,17 @@ function EventGroupSummary({ label, eventType, expanded, onToggle, panelId }) {
       onClick={onToggle}
       aria-expanded={expanded}
       aria-controls={panelId}
-      className="flex w-full items-center gap-3 rounded-xl -mx-2 px-2 py-2 text-left transition-colors hover:bg-gray-50"
+      className={`flex w-full items-center gap-3 rounded-2xl -mx-2 px-2 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${eventType.hover}`}
     >
       <span
-        className={`flex h-8 w-8 flex-none items-center justify-center rounded-lg ${eventType.tile}`}
+        className={`flex h-9 w-9 flex-none items-center justify-center ${eventType.tile}`}
+        style={TILE_CLIP}
         aria-hidden="true"
       >
         <Icon className="h-3.5 w-3.5" />
       </span>
       <div className="min-w-0 flex-1 text-sm font-semibold text-gray-900">{label}</div>
-      <FaChevronDown
+      <KeyboardArrowDownIcon
         className={`h-3.5 w-3.5 flex-none text-gray-500 transition-transform ${expanded ? 'rotate-180' : ''}`}
         aria-hidden="true"
       />
@@ -130,7 +135,7 @@ function EventDayTimeline({
 
   return (
     <section aria-labelledby={headingId}>
-      <h2 id={headingId} className="text-lg font-semibold text-gray-900 mb-4">
+      <h2 id={headingId} className="text-xl font-bold tracking-tight text-gray-900 mb-4">
         {heading}
       </h2>
       <div className={`${CARD} overflow-hidden`}>

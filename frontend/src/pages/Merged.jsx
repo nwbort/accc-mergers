@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { FaArrowDown, FaArrowLeft, FaArrowUp, FaRedo } from 'react-icons/fa';
+import { ArrowBackIcon, ArrowDownwardIcon, ArrowUpwardIcon, RedoIcon } from '../icons';
 import ReactMarkdown from 'react-markdown';
 import { format } from 'date-fns';
 import { parseDateOnly } from '../utils/dates';
@@ -262,7 +262,7 @@ function ComingSoon({ card }) {
             to="/"
             className="inline-flex items-center gap-2.5 text-sm font-semibold text-m3-on-surface-variant hover:text-m3-on-surface"
           >
-            <FaArrowLeft aria-hidden="true" />
+            <ArrowBackIcon aria-hidden="true" />
             Back to the dashboard
           </Link>
         }
@@ -281,7 +281,7 @@ function ComingSoon({ card }) {
  * the scroll or the key on a desktop. `motion-reduce` stops the nudge.
  */
 function NudgeArrow({ coarse }) {
-  const Arrow = coarse ? FaArrowUp : FaArrowDown;
+  const Arrow = coarse ? ArrowUpwardIcon : ArrowDownwardIcon;
   return (
     <Arrow
       aria-hidden="true"
@@ -541,8 +541,8 @@ export default function Merged() {
               index === current
                 ? 'h-1.5 bg-m3-primary'
                 : index < current
-                  ? 'h-1 bg-[color-mix(in_srgb,#335145_55%,transparent)]'
-                  : 'h-1 bg-[color-mix(in_srgb,#2b3530_18%,transparent)]'
+                  ? 'h-1 bg-[#335145]/[0.55]'
+                  : 'h-1 bg-[#2b3530]/[0.18]'
             }`}
           />
         ))}
@@ -600,7 +600,7 @@ export default function Merged() {
                   onClick={startAgain}
                   className={`${PILL_BUTTON} mt-6 border border-current/25 bg-transparent text-m3-on-surface`}
                 >
-                  <FaRedo aria-hidden="true" />
+                  <RedoIcon aria-hidden="true" />
                   Start again
                 </button>
               ) : (
@@ -620,16 +620,18 @@ export default function Merged() {
         ))}
       </div>
 
-      {/* The app's floating toolbar: where you are, and the way out of here. */}
-      <div className="fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-m3-surface-container-highest p-1.5 shadow-card-hover">
+      {/* The app's floating toolbar: where you are, and the way out of here.
+          It floats above the phone bottom navigation bar (--bottom-bar, set
+          by Navbar), as FeedbackPopup does, or the bar covers it. */}
+      <div className="fixed bottom-[calc(var(--bottom-bar,0px)+1rem)] left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-m3-surface-container-highest p-1.5 shadow-card-hover">
         <button
           type="button"
           onClick={() => go(current - 1)}
           disabled={current === 0}
           aria-label="Previous card"
-          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
+          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[#2b3530]/[0.09] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
-          <FaArrowUp aria-hidden="true" />
+          <ArrowUpwardIcon aria-hidden="true" />
         </button>
         <span
           // Keyed on the score, so each point remounts it and it bumps.
@@ -647,9 +649,9 @@ export default function Merged() {
           onClick={() => go(current + 1)}
           disabled={current === cards.length - 1}
           aria-label="Next card"
-          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[color-mix(in_srgb,#2b3530_9%,transparent)] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
+          className="grid h-10 w-10 place-items-center rounded-full text-m3-on-surface transition-[border-radius] duration-300 ease-m3-emphasized hover:bg-[#2b3530]/[0.09] active:rounded-m3-sm disabled:opacity-35 motion-reduce:transition-none"
         >
-          <FaArrowDown aria-hidden="true" />
+          <ArrowDownwardIcon aria-hidden="true" />
         </button>
       </div>
     </>

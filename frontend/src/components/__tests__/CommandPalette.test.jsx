@@ -94,6 +94,18 @@ describe('CommandPalette', () => {
     expect(screen.queryByRole('option', { name: 'Woolworths / Some Target' })).not.toBeInTheDocument();
   });
 
+  it.each([
+    ['analysis', 'Statistics'],
+    ['stats', 'Statistics'],
+    ['catch me', 'Digest'],
+  ])('finds a page by its navbar label or an alias (%s)', async (query, page) => {
+    dataCache.set('mergers-list', { mergers: [] });
+    const user = userEvent.setup();
+    renderPalette();
+    await user.type(screen.getByRole('combobox'), query);
+    expect(screen.getByRole('option', { name: page })).toBeInTheDocument();
+  });
+
   it('searches cached parties and lists them in a Parties group', async () => {
     dataCache.set('parties-list', partiesFixture);
     const user = userEvent.setup();

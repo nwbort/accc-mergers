@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 
-import { Chart as ChartJS } from 'chart.js';
+import { Chart as ChartJS, DoughnutController } from 'chart.js';
 import '../chartSetup.js';
 
 // Vitest runs with the frontend project dir as cwd.
@@ -46,6 +46,16 @@ describe('chartSetup', () => {
     // The caseload and turnaround charts use `fill: true`; without Filler the
     // area silently renders as a bare line rather than throwing.
     expect(ChartJS.registry.plugins.get('filler')).toBeTruthy();
+  });
+
+  it('keeps the doughnut gap when react-chartjs-2 registers its controller', () => {
+    // The gap is a dataset default that only exists once the controller is
+    // registered, and a first registration merges the controller's own
+    // `spacing: 0` over whatever was set before it. chartSetup registers the
+    // controller itself so its default sticks; the component's registration
+    // must then be the no-op it is for anything already registered.
+    ChartJS.register(DoughnutController);
+    expect(ChartJS.defaults.datasets.doughnut.spacing).toBeGreaterThan(0);
   });
 
   it('is imported by every module that renders a chart', () => {

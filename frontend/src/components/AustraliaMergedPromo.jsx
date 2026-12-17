@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { Link } from 'react-router';
-import { FaArrowRight, FaXmark } from 'react-icons/fa6';
+import { ArrowForwardIcon, CloseIcon } from '../icons';
 import ShapeConfetti from './ShapeConfetti';
 import { FEATURE_EVENTS, pingFeatureEvent } from '../utils/trackEvent';
 
@@ -70,7 +70,7 @@ export default function AustraliaMergedPromo({ to, title, eyebrow, description, 
         {cta && (
           <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary transition-[gap] duration-300 ease-m3-spring group-hover:gap-3 motion-reduce:transition-none">
             {cta}
-            <FaArrowRight className="h-3 w-3" aria-hidden="true" />
+            <ArrowForwardIcon className="h-3 w-3" aria-hidden="true" />
           </span>
         )}
       </Link>
@@ -80,7 +80,7 @@ export default function AustraliaMergedPromo({ to, title, eyebrow, description, 
         aria-label={`Dismiss: ${title}`}
         className="absolute right-3 top-3 rounded-full bg-primary/60 p-1.5 text-white/80 backdrop-blur-sm transition-colors hover:text-white"
       >
-        <FaXmark className="h-3.5 w-3.5" aria-hidden="true" />
+        <CloseIcon className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
     </div>
   );

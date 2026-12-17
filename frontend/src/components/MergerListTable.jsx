@@ -1,4 +1,4 @@
-import { FaArrowDown, FaStar } from 'react-icons/fa';
+import { ArrowDownwardIcon, StarIcon } from '../icons';
 import { Link, useNavigate } from 'react-router';
 import StatusBadge from './StatusBadge';
 import WaiverBadge from './WaiverBadge';
@@ -11,7 +11,7 @@ import { formatDate } from '../utils/dates';
 import { mergerPath } from '../utils/slug';
 import { CARD } from '../utils/classNames';
 
-const HEADER_CELL = 'px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap';
+const HEADER_CELL = 'px-4 py-3 text-xs font-semibold text-gray-600 tracking-wide whitespace-nowrap';
 
 // A column header that sorts the list by its field. The sort itself lives in
 // ?sort=, shared with the select above the list, so the two never disagree.
@@ -26,13 +26,13 @@ function SortableHeader({ field, label, sortField, sortDir, onSort, className = 
       <button
         type="button"
         onClick={() => onSort(field)}
-        className={`inline-flex items-center gap-1.5 uppercase tracking-wider hover:text-gray-700 transition-colors ${
-          active ? 'text-gray-700' : ''
+        className={`inline-flex items-center gap-1.5 hover:text-gray-900 transition-colors ${
+          active ? 'text-gray-900' : ''
         }`}
       >
         {label}
         {active && (
-          <FaArrowDown
+          <ArrowDownwardIcon
             className={`h-3 w-3 transition-transform ${sortDir === 'asc' ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
@@ -71,7 +71,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
     <div className={`${CARD} overflow-x-auto`}>
       <table className="min-w-full text-sm">
         <caption className="sr-only">Mergers</caption>
-        <thead className="bg-gray-50 text-left border-b border-gray-100">
+        <thead className="bg-surface-container-low text-left">
           <tr>
             <SortableHeader field="name" label="Merger" {...sortProps} />
             <th scope="col" className={HEADER_CELL}>Outcome</th>
@@ -80,7 +80,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
             <th scope="col" className={`${HEADER_CELL} hidden lg:table-cell`}>Stage</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-surface-container-high">
           {mergers.map((merger, idx) => {
             const path = mergerPath(merger.merger_id, merger.merger_name);
             const tracked = isTracked(merger.merger_id);
@@ -95,14 +95,14 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
                   if (e.target.closest('a, button')) return;
                   navigate(path);
                 }}
-                className={`align-top cursor-pointer transition-colors hover:bg-gray-50 ${
+                className={`align-top cursor-pointer transition-colors hover:bg-gray-900/[0.04] ${
                   idx === selectedIndex ? 'bg-primary/5' : ''
                 }`}
               >
                 <td className="px-4 py-3 sm:min-w-[14rem]">
                   <div className="flex items-start gap-1.5">
                     {tracked && (
-                      <FaStar className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" aria-label="Tracked" role="img" />
+                      <StarIcon className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" aria-label="Tracked" role="img" />
                     )}
                     <div className="min-w-0">
                       <Link to={path} className="font-medium text-gray-900 hover:text-primary transition-colors">

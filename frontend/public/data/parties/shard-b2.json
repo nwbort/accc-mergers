@@ -107,13 +107,13 @@
             "merger_id": "MN-80056",
             "merger_name": "Cognizant \u2013 DyFlex",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-12-16T12:00:00Z"
           }
         ],
         "target": [],
@@ -136,8 +136,14 @@
       "phase_1_count": 1,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 1,
-      "phase_duration": null,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      },
       "waiver_duration": {
         "average_days": 14.0,
         "median_days": 14,
@@ -269,6 +275,48 @@
         "median_days": 14,
         "average_business_days": 10.0,
         "median_business_days": 10,
+        "completed_count": 1
+      }
+    },
+    "glenrowan-quarries-pty-limited": {
+      "id": "glenrowan-quarries-pty-limited",
+      "canonical_name": "Glenrowan Quarries Pty. Limited",
+      "members": [
+        {
+          "name": "GLENROWAN QUARRIES PTY. LIMITED",
+          "identifier": "11 004 815 632",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-55055",
+            "merger_name": "Mawsons - quarry site at Tocumwal, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Not approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": "2026-12-17T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
         "completed_count": 1
       }
     },

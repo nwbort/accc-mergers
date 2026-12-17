@@ -217,6 +217,48 @@
       },
       "waiver_duration": null
     },
+    "lake-boga-quarries-pty-limited": {
+      "id": "lake-boga-quarries-pty-limited",
+      "canonical_name": "Lake Boga Quarries Pty. Limited",
+      "members": [
+        {
+          "name": "LAKE BOGA QUARRIES PTY. LIMITED",
+          "identifier": "90 004 421 916",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-55055",
+            "merger_name": "Mawsons - quarry site at Tocumwal, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Not approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": "2026-12-17T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      }
+    },
     "organon-co": {
       "id": "organon-co",
       "canonical_name": "Organon & Co.",
@@ -281,7 +323,7 @@
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
-            "notification_date": "2026-12-09T12:00:00Z",
+            "notification_date": "2026-12-14T12:00:00Z",
             "determination_date": null
           }
         ],

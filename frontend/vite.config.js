@@ -40,6 +40,13 @@ function serviceWorker() {
 export default defineConfig({
   plugins: [react(), prerenderMergers(), serviceWorker()],
   build: {
+    // Not Vite's default `assets`. Until 16 Dec 2026 _headers served
+    // /assets/* immutable for a year, which Pages also stamped on the
+    // index.html it answers for a chunk it doesn't have, so the redesign
+    // deploy's chunk URLs are cached as HTML at edges and in browsers until
+    // late 2027 (see public/_headers). A new directory gives every file a URL
+    // nothing has cached. Don't move back to `assets` before 2028.
+    assetsDir: 'static',
     rollupOptions: {
       output: {
         // Function form, matching on node_modules paths. The object form
@@ -66,5 +73,9 @@ export default defineConfig({
     // --localstorage-file is undefined and shadows jsdom's. Turn it off so
     // the tests see jsdom's storage, as the browser would.
     execArgv: ['--no-experimental-webstorage'],
+    // material-color-utilities 0.4.0 ships one extensionless relative import,
+    // which Node's ESM loader refuses; bundling it through Vite resolves it.
+    // Only the theme test reads it (src/theme/), never the app.
+    server: { deps: { inline: ['@material/material-color-utilities'] } },
   },
 })

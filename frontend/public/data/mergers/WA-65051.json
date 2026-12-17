@@ -1,0 +1,133 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/mbb-group-the-commercial-advisory-partnership",
+  "merger_name": "MBB Group - The Commercial Advisory Partnership",
+  "status": "Assessment completed",
+  "merger_id": "WA-65051",
+  "effective_notification_datetime": "2026-11-20T12:00:00Z",
+  "original_notification_datetime": "2026-11-20T12:00:00Z",
+  "stage": "Waiver application",
+  "determination_publication_date": "2026-12-16T12:00:00Z",
+  "accc_determination": "Approved",
+  "acquirers": [
+    {
+      "name": "MBB BIDCO PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "48 670 358 497",
+      "party_page": {
+        "id": "mbb-bidco-pty-ltd",
+        "name": "Mbb Bidco Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "THE COMMERCIAL ADVISORY PARTNERSHIP PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "13 625 880 819",
+      "party_page": {
+        "id": "the-commercial-advisory-partnership-pty-ltd",
+        "name": "The Commercial Advisory Partnership Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Seidler Equity Australia II LP",
+      "identifier_type": "ABN",
+      "identifier": "49 173 538 970",
+      "party_page": {
+        "id": "seidler-equity",
+        "name": "Seidler Equity",
+        "curated": true
+      }
+    },
+    {
+      "name": "MBB HOLDCO PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "29 670 357 543",
+      "party_page": {
+        "id": "mbb-holdco-pty-ltd",
+        "name": "Mbb Holdco Pty Ltd"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "6962",
+      "name": "Management Advice and Related Consulting Services"
+    }
+  ],
+  "merger_description": "MBB BidCo Pty Ltd (**MBB Bidco**), a wholly owned subsidiary of MBB HoldCo Pty Ltd (together with its subsidiaries, **MBB Group**), proposes to acquire the business, assets and goodwill of The Commercial Advisory Partnership Pty Ltd (**TCAP**)\n\nMBB Group is majority owned by Seidler Equity Australia II LP, a fund managed by Seidler Equity Australia (**SEA**). SEA is a private equity investor with portfolio companies across a range of industries in Australia.\n\nMBB Group is an Australian infrastructure consultancy founded in Sydney in 2014. It provides strategic advisory, commercial and transaction services, project development, project oversight, risk advisory, project controls and technical management services to government and private sector clients. Its clients include those undertaking transport, energy, defence, resources and social infrastructure projects. MBB Group operates from offices in Sydney, Melbourne, Brisbane, Adelaide, Perth and Auckland.\n\nTCAP is a strategic and commercial advisory firm with offices in Melbourne and Sydney. It advises public and private sector clients on infrastructure, operations and complex services projects, including strategy and options analysis, business cases, market soundings, procurement strategy and support, commercial contract design, tender documentation and evaluation, and negotiation support.\n\nTCAP is currently owned by four shareholders, each a trustee company of a family trust associated with one of TCAP\u2019s four equity partners. The equity partners are expected to join MBB Group on completion.\n\nMBB Group and TCAP both supply commercial advisory services to public and private sector clients in connection with infrastructure and government services projects. Commercial advisory services include providing strategic, commercial and financial advice to project owners and bidders on the commercial aspects of a project across its lifecycle.",
+  "events": [
+    {
+      "date": "2026-12-16T12:00:00Z",
+      "title": "Notification waiver determination published",
+      "display_title": "Waiver application determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/MBB%20Group%20-%20The%20Commercial%20Advisory%20Partnership%20%28WA-65051%29%20-%20Notification%20waiver%20determination%20-%2016%20December%202026.pdf",
+      "determination_table_content": [
+        {
+          "item": "Explanation for\ndetermination",
+          "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information provided in the application, the ACCC\nconsiders that the Acquisition is unlikely to give rise to any material\nlessening of competition given:\na. there is a small horizontal overlap between MBB Group and\nTCAS in the supply of commercial advisory services in NSW,\nVictoria and across Australia\nb. the parties\u2019 combined share in the supply of commercial\nadvisory services in NSW, Victoria and across Australia is\nestimated to be low and the increase in share of supply\narising from the Acquisition would be small\nc. there are alternative suppliers of commercial advisory\nservices in NSW, Victoria and across Australia.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+        }
+      ],
+      "url_gh": "/mergers/WA-65051/MBB Group - The Commercial Advisory Partnership (WA-65051) - Notification waiver determination - 16 December 2026.pdf",
+      "is_determination_event": true,
+      "phase": "Waiver"
+    },
+    {
+      "date": "2026-11-20T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": true,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-01112",
+      "merger_name": "State Swim \u2013 In2Swim",
+      "acquirers": [
+        "DOLPHIN BIDCO PTY LTD"
+      ],
+      "targets": [
+        "IN2SWIM PTY LIMITED"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-40055",
+      "merger_name": "Sheffield Group \u2013 Champion Fasteners",
+      "acquirers": [
+        "SHEFFIELD TOPCO PTY LTD"
+      ],
+      "targets": [
+        "Champion Fasteners Pty Ltd",
+        "CHAMPION PARTS PROPRIETARY LIMITED"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-20064",
+      "merger_name": "Seidler Equity \u2013 Sunlover",
+      "acquirers": [
+        "Seidler Equity Partners",
+        "SINGER BIDCO PTY LTD"
+      ],
+      "targets": [
+        "Sunlover Enterprises Pty Ltd",
+        "Oasis Trademarks Pty Ltd"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "og_card": "notification-waiver-granted.png"
+}

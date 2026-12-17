@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { FaRegQuestionCircle } from 'react-icons/fa';
+import { HelpIcon, StarShineIcon } from '../icons';
+import SectionIcon from './SectionIcon';
 import { formatDateLong } from '../utils/dates';
 import {
   PRE_NOTIFICATION_AFTER,
@@ -24,11 +25,11 @@ const CORRECTION_PROMPT = 'Not quite right? Let us know what it should be';
  * sentence says the same thing however well evidenced it is.
  */
 const CONFIDENCE_UNDERLINES = {
-  // Deep shades, not the 500s: the rule is the only thing carrying the rating
-  // on screen, so it has to clear 3:1 against the card the way any meaningful
-  // non-text mark does (WCAG 1.4.11).
-  [PRE_NOTIFICATION_CONFIDENCE.HIGH]: 'decoration-emerald-700',
-  [PRE_NOTIFICATION_CONFIDENCE.MEDIUM]: 'decoration-amber-700',
+  // The event colours' inks (tone 30), not their containers: the rule is the
+  // only thing carrying the rating on screen, so it has to clear 3:1 against
+  // the card the way any meaningful non-text mark does (WCAG 1.4.11).
+  [PRE_NOTIFICATION_CONFIDENCE.HIGH]: 'decoration-on-emerald-container',
+  [PRE_NOTIFICATION_CONFIDENCE.MEDIUM]: 'decoration-on-amber-container',
   [PRE_NOTIFICATION_CONFIDENCE.LOW]: 'decoration-gray-500',
 };
 
@@ -77,7 +78,7 @@ function ConfidenceMark({ confidence, children }) {
         // above would put the label over the words it is annotating.
         <span
           aria-hidden="true"
-          className="absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white shadow-lg"
+          className="absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded bg-gray-800 px-2 h-6 inline-flex items-center text-xs font-medium text-white"
         >
           {label}
         </span>
@@ -135,9 +136,9 @@ function CorrectionLink({ mergerId, className, onClick }) {
       title={CORRECTION_PROMPT}
       aria-label={`${CORRECTION_PROMPT} — pre-notification estimate for ${mergerId}`}
       onClick={onClick}
-      className={`p-1 -m-1 text-red-500/60 hover:text-red-600 transition-colors ${className}`}
+      className={`p-1 -m-1 text-error/60 hover:text-error transition-colors ${className}`}
     >
-      <FaRegQuestionCircle className="h-3.5 w-3.5" aria-hidden="true" />
+      <HelpIcon className="h-3.5 w-3.5" aria-hidden="true" />
     </Link>
   );
 }
@@ -168,10 +169,8 @@ function PreNotificationEstimate({ merger }) {
   };
 
   return (
-    <div className="flex items-center gap-3 bg-gray-50/80 rounded-2xl border border-gray-200/60 shadow-card p-4 mb-6">
-      <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center">
-        <span className="text-lg leading-none" aria-hidden="true">✨</span>
-      </div>
+    <div className="flex items-center gap-4 bg-white rounded-2xl shadow-card px-6 py-4 mb-6">
+      <SectionIcon shape="softBurst" icon={StarShineIcon} tone="tertiary" />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900">
           Our market intelligence suggests that {claim.lead}
@@ -188,7 +187,7 @@ function PreNotificationEstimate({ merger }) {
         {promptShown && (
           <Link
             to={correctionLink(merger.merger_id)}
-            className="sm:hidden block mt-1.5 text-xs text-red-500/80 hover:text-red-600 transition-colors"
+            className="sm:hidden block mt-1.5 text-xs text-error/80 hover:text-error transition-colors"
           >
             {CORRECTION_PROMPT} →
           </Link>

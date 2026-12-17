@@ -1,6 +1,253 @@
 {
   "events": [
     {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "WA-25069",
+      "merger_name": "Steadfast - Innisfallen Enterprises",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-25069/Steadfast - Innisfallen Enterprises (WA-25069) - Notification waiver determination - 17 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "WA-35060",
+      "merger_name": "Viburnum \u2013 Rangecon",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-35060/Viburnum \u2013 Rangecon (WA-35060) - Notification waiver determination - 17 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Not approved",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "WA-55055",
+      "merger_name": "Mawsons - quarry site at Tocumwal, NSW",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-55055/Mawsons - quarry site at Tocumwal, NSW (WA-55055) - Notification waiver determination - 17 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "WA-60069",
+      "merger_name": "EQT Fund Management \u2013 Pickles Auctions",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-60069/EQT Fund Management - Pickles Auctions (WA-60069) - Notification waiver determination - 17 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "WA-85074",
+      "merger_name": "Redwood Software International - Stonebranch",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-85074/Redwood Software International - Stonebranch (WA-85074) - Notification waiver determination - 17 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "WA-95053",
+      "merger_name": "Banpu Energy \u2013 Riverina Battery Energy Storage System",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-95053/Banpu Energy \u2013 Riverina Battery Energy Storage System (WA-95053) - Notification waiver determination - 17 December 2026.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "MN-15063",
+      "merger_name": "Uber \u2013 Delivery Hero",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "MN-15063",
+      "merger_name": "Uber \u2013 Delivery Hero",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-15063/Uber - Delivery Hero - Phase 1 questionnaire.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "MN-80056",
+      "merger_name": "Cognizant \u2013 DyFlex",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-80056/Cognizant - DyFlex - Phase 1 determination.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-16T12:00:00Z",
+      "merger_id": "WA-65051",
+      "merger_name": "MBB Group - The Commercial Advisory Partnership",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-65051/MBB Group - The Commercial Advisory Partnership (WA-65051) - Notification waiver determination - 16 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-15T12:00:00Z",
+      "merger_id": "WA-70056",
+      "merger_name": "Scan Global Logistics - LDI Logistics",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-70056/Scan Global Logistics - LDI Logistics (WA-70056) - Notification waiver determination - 15 December 2026_0.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-05067",
+      "merger_name": "Coles - supermarket site in Whitby, WA",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-05067",
+      "merger_name": "Coles - supermarket site in Whitby, WA",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-05067/Coles - supermarket site in Whitby WA - third party questionnaire_0.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-15054",
+      "merger_name": "Endeavour Group \u2013 retail liquor store and adjacent property on Russell Island (QLD)",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-15054/Endeavour Group \u2013 retail liquor store and adjacent property on Russell Island (QLD) - Phase 1 Determination.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-25024",
+      "merger_name": "Steadfast - Axiom Insurance Brokers",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-25024/Steadfast - Axiom Insurance Brokers - Phase 1 Determination.pdf"
+    },
+    {
+      "type": "questionnaire",
+      "title": "Notification Phase 1 Questionnaire",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-25066",
+      "merger_name": "Service Stream - Programmed",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-25066/Service Stream - Programmed - Third party questionnaire_3.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-60027",
+      "merger_name": "Amadeus - Idemia Public Security",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-60027/Amadeus - Idemia Public Security - Phase 1 determination - 14 December 2026.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-65044",
+      "merger_name": "TDR Capital - OCU Group",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-65044/TDR Capital - OCU Group - Phase 1 Determination - 11 December 2026.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-65046",
+      "merger_name": "Metcash \u2013 15 Peries IGA Stores and Independent Produce Professionals",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
+    },
+    {
+      "type": "questionnaire",
+      "title": "Questionnaire",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-65046",
+      "merger_name": "Metcash \u2013 15 Peries IGA Stores and Independent Produce Professionals",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-65046/Metcash_-_Peries_IGA_Group__-_Third-party_questionnaire_32822075(1796778988)_3.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "MN-85069",
+      "merger_name": "Endeavour Group \u2013 retail liquor site in Cowes, VIC",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-85069/Endeavour - retail liquor site in Cowes, Vic - Phase 1 Determination - 11 December 2026_1.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "WA-25067",
+      "merger_name": "Irth Solutions \u2013 Mipela GeoSolutions",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-25067/Irth Solutions - Mipela Geosolutions (WA-25067) - Notification waiver determination - 14 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "WA-30049",
+      "merger_name": "EQT Fund Management - QIAGEN",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-30049/EQT Fund Management - QIAGEN (WA-30049) - Notification waiver determination - 11 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "WA-55050",
+      "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-55050/CVC Capital Partners - minority stake in Fibrotex (WA-55050) - Notification waiver determination - 14 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-14T12:00:00Z",
+      "merger_id": "WA-55054",
+      "merger_name": "Associated Planners Financial Services - Blueprint Planning",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-55054/Associated Planners Financial Services - Blueprint Planning (WA-55054) - Notification waiver determination - 14 December 2026.pdf"
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-12-11T12:00:00Z",
@@ -28,16 +275,46 @@
       "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
-      "url_gh": "/mergers/MN-20048/Endeavour - retail liquor site in Darch, WA - Phase 1 Determination - 11 December 2026.pdf"
+      "url_gh": "/mergers/MN-20048/Endeavour - retail liquor site in Darch, WA - Phase 1 Determination - 11 December 2026_0.pdf"
     },
     {
-      "type": "other",
-      "title": "Endeavour Group - retail liquor site in Darch, WA - Phase 1 Determination",
+      "type": "notified",
+      "title": "Merger notified to ACCC",
       "date": "2026-12-11T12:00:00Z",
-      "merger_id": "MN-20048",
-      "merger_name": "Endeavour Group - retail liquor site in Darch, WA",
+      "merger_id": "MN-25066",
+      "merger_name": "Service Stream - Programmed",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-11T12:00:00Z",
+      "merger_id": "WA-01137",
+      "merger_name": "Advent - Vermeg",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-01137/Advent - Vermeg (WA-01137) - Notification waiver determination - 11 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-11T12:00:00Z",
+      "merger_id": "WA-05062",
+      "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-05062/Pacific Equity Partners \u2013 Energy Bay (WA-05062) - Notification waiver determination - 11 December 2026.pdf"
+    },
+    {
+      "type": "waiver_determination",
+      "title": "Waiver application determination: Approved",
+      "date": "2026-12-11T12:00:00Z",
+      "merger_id": "WA-70057",
+      "merger_name": "American Industrial Partners \u2013 Innovative Chemical Products Group",
+      "stage": "Waiver application",
+      "is_waiver": true,
+      "url_gh": "/mergers/WA-70057/American Industrial Partners - Innovative Chemical Products Group (WA-70057) - Notification waiver determination - 11 December 2026.pdf"
     },
     {
       "type": "notified",
@@ -56,7 +333,7 @@
       "merger_name": "A.P. M\u00f8ller Capital \u2013 Euroports",
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
-      "url_gh": "/mergers/MN-20055/A.P. M\u00f8ller Capital \u2013 Euroports - Questionnaire_1.pdf"
+      "url_gh": "/mergers/MN-20055/A.P. M\u00f8ller Capital \u2013 Euroports - Questionnaire_2.pdf"
     },
     {
       "type": "waiver_determination",
@@ -374,7 +651,7 @@
       "url_gh": "/mergers/MN-15046/BSC - ACCC divestiture s87B undertaking (non-confidential public draft - 3 December 2026)_2.pdf"
     },
     {
-      "type": "remedy_offer",
+      "type": "remedy_questionnaire",
       "title": "Phase 1 consultation - Acquisition and Remedy Offer",
       "date": "2026-12-03T12:00:00Z",
       "merger_id": "MN-15046",
@@ -473,475 +750,15 @@
       "url_gh": "/mergers/WA-60067/Bastion \u2013 HOERBIGER Safety Business Unit (WA-60067) - Notification waiver determination - 3 December 2026.pdf"
     },
     {
-      "type": "reasons",
-      "title": "Saipem - Subsea7 - Statement of reasons",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "MN-01072",
-      "merger_name": "Saipem S.p.A - Subsea7 S.A.",
-      "stage": "Phase 2 - detailed assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Statement of reasons - 1 December 2026.pdf"
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "MN-05066",
-      "merger_name": "HIBV and F7 \u2013 Greenstone",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-05066/HIBV and F7 and Greenstone \u2013 Questionnaire \u2013 December 2026.pdf"
-    },
-    {
-      "type": "questionnaire",
-      "title": "Notification Phase 1 Questionnaire",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "MN-15062",
-      "merger_name": "ARA Group \u2013 Optic Security Group",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-15062/ARA Group - Optic Security - third-party questionnaire.pdf"
-    },
-    {
-      "type": "phase_2_referral",
-      "title": "Notification is subject to Phase 2 review",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "MN-20040",
-      "merger_name": "Tabcorp - BetMakers",
-      "stage": "Phase 2 - detailed assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-20040/Tabcorp - BetMakers - Phase 2 notice.pdf"
-    },
-    {
       "type": "notified",
       "title": "Merger notified to ACCC",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "MN-25063",
-      "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "MN-60068",
-      "merger_name": "Eli Lilly and Company - Calytrix Bio, Inc.",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "MN-65045",
-      "merger_name": "Too Lost \u2013 Xelon Entertainment",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-65045/Too Lost - Xelon Entertainment (MN-65045) - Phase 1 determination - 2 December 2026_0.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "WA-05060",
-      "merger_name": "Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic",
+      "date": "2026-12-03T12:00:00Z",
+      "merger_id": "WA-70056",
+      "merger_name": "Scan Global Logistics - LDI Logistics",
       "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-05060/Sawicki \u2013 motor vehicle dealership business (Skoda, Deepal and Foton) in Frankston, Vic - Notification waiver determination - 2 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "WA-20064",
-      "merger_name": "Seidler Equity \u2013 Sunlover",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20064/Seidler Equity - Sunlover (WA-20064) - Notification waiver determination - 2 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-02T12:00:00Z",
-      "merger_id": "WA-70052",
-      "merger_name": "Herron Todd White - APV Valuers and Asset Management",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-70052/Herron Todd White - APV Valuers and Asset Management (WA-70052) - Notification waiver determination - 2 December 2026.pdf"
-    },
-    {
-      "type": "phase_2_determination",
-      "title": "Phase 2 - detailed assessment determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-01072",
-      "merger_name": "Saipem S.p.A - Subsea7 S.A.",
-      "stage": "Phase 2 - detailed assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Determination - 1 December 2026_0.pdf"
-    },
-    {
-      "type": "reasons",
-      "title": "Saipem - Subsea7 - Summary of reasons",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-01072",
-      "merger_name": "Saipem S.p.A - Subsea7 S.A.",
-      "stage": "Phase 2 - detailed assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-01072/Saipem - Subsea7 - Summary of Reasons - 1 December 2026.pdf"
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-05065",
-      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-05065/Tilt Renewables - Lotus Creek Wind Farm - questionnaire.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-05066",
-      "merger_name": "HIBV and F7 \u2013 Greenstone",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-15062",
-      "merger_name": "ARA Group \u2013 Optic Security Group",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-35056",
-      "merger_name": "Adbri - Karreman Quarries",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-35056",
-      "merger_name": "Adbri - Karreman Quarries",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-35056/Adbri-Karreman - Questionnaire.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-45041",
-      "merger_name": "Lactalis \u2013 Saputo Dairy UK",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-45041/Lactalis - Saputo Dairy UK - Phase 1 determination.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-55046",
-      "merger_name": "USCO \u2013 ITM",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-55046/USCO - ITM - Phase 1 Determination.pdf"
-    },
-    {
-      "type": "phase_1_determination",
-      "title": "Phase 1 - initial assessment determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-75058",
-      "merger_name": "Kinetic - Tassielink",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-75058/Kinetic - Tassielink - Phase 1 determination.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-85073",
-      "merger_name": "Ampcontrol - POWINS",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "MN-85073",
-      "merger_name": "Ampcontrol - POWINS",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-85073/Ampcontrol \u2013 POWINS - Questionnaire - 1 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "WA-20061",
-      "merger_name": "Bupa Health Centres \u2013 Complete Family Care medical centre in Newport, VIC",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20061/Bupa Health Centres - Complete Family Care medical centre in Newport, VIC (WA-20061) - Notification waiver determination - 1 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "WA-35059",
-      "merger_name": "Monash University - Hudson Institute of Medical Research",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-35059/Monash University - Hudson Institute of Medical Research (WA-35059) - Notification waiver determination - 1 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "WA-40057",
-      "merger_name": "BGIS - Western Aire",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-40057/BGIS - Western Aire (WA-40057) - Notification waiver determination - 1 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "WA-40058",
-      "merger_name": "Blackbird Ventures - Halter",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-40058/Blackbird Ventures - Halter (WA-40058) - Notification waiver determination - 1 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "WA-40059",
-      "merger_name": "PAI Partners \u2013 Elemis",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-40059/PAI Partners \u2013 Elemis (WA-40059) - Notification waiver determination - 1 December 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-12-01T12:00:00Z",
-      "merger_id": "WA-75074",
-      "merger_name": "Royal Bank of Canada \u2013 Yarra Capital Management",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-75074/Royal Bank of Canada \u2013 Yarra Capital Management (WA-75074) - Notification waiver determination - 1 December 2026.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "MN-05065",
-      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "timeline_extension",
-      "title": "Timeline extended by 15 business days \u2013 following remedy offered by parties",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "MN-75031",
-      "merger_name": "VetPartners \u2013 VetLove",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "remedy_questionnaire",
-      "title": "VetPartners-VetLove - Questionnaire - Remedy Offer - 26 November 2026",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "MN-75031",
-      "merger_name": "VetPartners \u2013 VetLove",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-75031/VetPartners-VetLove - Questionnaire - Remedy Offer - 26 November 2026.pdf"
-    },
-    {
-      "type": "questionnaire",
-      "title": "AG Warehouse \u2013 Brown's Fertiliser - Third-Party Questionnaire",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "MN-75071",
-      "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-75071/AG Warehouse - Brown's Fertilisers - Third-Party Questionnaire.pdf"
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "MN-90048",
-      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-90048/Australian Venue Co - assets of 318 Little Collins Street, The Carson, Melbourne - Third-party questionnaire.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-10051",
-      "merger_name": "Tony White Group - Stewart Automotive Group (Toyota, Lexus and Hyundai), Sydney NSW",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-10051/Tony White Group - Stewart Automotive Group (Toyota Lexus and Hyundai) - Notification waiver determination - 30 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-20057",
-      "merger_name": "Pine Australia \u2013 Progressive Business Technologies",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20057/Pine Australia \u2013 Progressive Business Technologies (WA-20057) - Notification waiver determination - 27 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-20058",
-      "merger_name": "Star Hotels Group \u2013 Withcott Estate Hotel, Withcott, QLD",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20058/Star Hotels Group \u2013 Withcott Estate Hotel, Withcott, QLD (WA-20058) - Notification waiver determination - 27 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-20059",
-      "merger_name": "EQT Fund Management \u2013 Cleanaway",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20059/EQT Fund Management - Cleanaway (WA-20059) - Notification waiver determination - 28 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-20063",
-      "merger_name": "Australian Venue Co - Assets of Grand Terminus Hotel, Bairnsdale VIC",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-20063/Australian Venue Co - Assets of Grand Terminus Hotel Bairnsdale VIC - Notification waiver determination - 27 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-45042",
-      "merger_name": "Titan Mining \u2013 Global Lithium Resources",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-45042/Titan Mining \u2013 Global Lithium Resources (WA-45042) - Notification waiver determination - 28 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-50044",
-      "merger_name": "TDR Capital \u2013 Lovehoney Group",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-50044/TDR Capital \u2013 Lovehoney Group (WA-50044) - Notification waiver determination - 28 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-60063",
-      "merger_name": "CBRE \u2013 Onnec",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-60063/CBRE \u2013 Onnec (WA-60063) - Notification waiver determination - 30 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-75073",
-      "merger_name": "Respect Group \u2013 Alino Living \u2013 Rumbalara House aged care and Adelene Village retirement village, Wyoming NSW",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-75073/Respect Group - Alino Living - Rumbalara House aged care and Adelene Village, Wyoming NSW (WA-75073) - Notification waiver determination - 30 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-75075",
-      "merger_name": "Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-75075/Aware Super \u2013 units in the BlackRock Aware Global Equity Alpha Advantage Fund (WA-75075) - Notification waiver determination - 27 November 2026.pdf"
-    },
-    {
-      "type": "waiver_determination",
-      "title": "Waiver application determination: Approved",
-      "date": "2026-11-30T12:00:00Z",
-      "merger_id": "WA-75077",
-      "merger_name": "Bank Australia - Police and Nurses Bank",
-      "stage": "Waiver application",
-      "is_waiver": true,
-      "url_gh": "/mergers/WA-75077/Bank Australia - Police and Nurses Bank (WA-75077) - Notification waiver determination - 27 November 2026_0.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-27T12:00:00Z",
-      "merger_id": "MN-40056",
-      "merger_name": "Coles - supermarket site in Narangba East, QLD",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "questionnaire",
-      "title": "Phase 1 consultation",
-      "date": "2026-11-27T12:00:00Z",
-      "merger_id": "MN-40056",
-      "merger_name": "Coles - supermarket site in Narangba East, QLD",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false,
-      "url_gh": "/mergers/MN-40056/Coles - Narangba East, QLD - Third-party questionnaire_0.pdf"
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-27T12:00:00Z",
-      "merger_id": "MN-75071",
-      "merger_name": "Ag Warehouse \u2013 Brown's Fertilisers",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
-    },
-    {
-      "type": "notified",
-      "title": "Merger notified to ACCC",
-      "date": "2026-11-27T12:00:00Z",
-      "merger_id": "MN-90048",
-      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
-      "stage": "Phase 1 - initial assessment",
-      "is_waiver": false
+      "is_waiver": true
     }
   ],
-  "count": 96,
+  "count": 77,
   "days_back": 14
 }

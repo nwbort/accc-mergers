@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router';
 import { mergerPath, industryPath } from '../utils/slug';
-import { FaBell, FaCheckCircle } from 'react-icons/fa';
+import { CheckCircleIcon, NotificationsFilledIcon } from '../icons';
 import { useTracking } from '../context/TrackingContext';
 import { Spinner } from './LoadingSpinner';
 import PushToggle from './PushToggle';
@@ -21,14 +21,19 @@ const UPCOMING_EVENT_TYPES = new Set([
 ]);
 
 // Each event row is a link to its place on the merger's page. A new row keeps
-// its emerald box; every row gets a subtle outline on hover so it reads as
+// its emerald box (a faint tint of the emerald event colour's container, with
+// M3's state layer on hover); every row gets a subtle outline on hover so it reads as
 // clickable. The plain row's negative margins cancel its padding, so the
 // hover box grows around the text without shifting it.
 function eventRowClass(isNew) {
-  return `flex items-start gap-2 group/event rounded-md transition-colors ${
+  return `flex items-start gap-2 group/event rounded-lg transition-colors ${
     isNew
-      ? 'bg-emerald-50 ring-1 ring-emerald-200 px-2 py-1.5 -mx-1 hover:bg-emerald-100/60 hover:ring-emerald-300'
-      : 'px-2 py-1 -mx-2 -my-1 hover:bg-gray-50 hover:ring-1 hover:ring-gray-200'
+      ? [
+        'bg-[#eafdf5]', // emerald-container #96f5ce at 20% over white
+        'hover:bg-[#d7efe6]', // on-emerald-container #00513b at 8% over #eafdf5
+        'px-2 py-1.5 -mx-1',
+      ].join(' ')
+      : 'px-2 py-1 -mx-2 -my-1 hover:bg-gray-900/[0.04]'
   }`;
 }
 
@@ -81,11 +86,11 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
   seenPastEvents.sort((a, b) => new Date(b.date) - new Date(a.date));
 
   return (
-    <div className="p-4">
+    <div className="p-4 bg-white rounded-2xl">
       <Link
         to={mergerPath(group.merger_id, group.merger_name)}
         onClick={onClose}
-        className="block hover:bg-gray-50/80 -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-xl transition-colors"
+        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-2xl transition-colors"
       >
         <h3 className="text-sm font-medium text-gray-900 hover:text-primary transition-colors line-clamp-2">
           {group.merger_name}
@@ -114,13 +119,13 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
                 className={eventRowClass(isNew)}
               >
                 <span className={`mt-0.5 flex-shrink-0 w-2 h-2 rounded-full ${
-                  isNew ? 'bg-emerald-500' : isUpcoming ? 'bg-amber-400' : 'bg-gray-300'
+                  isNew ? 'bg-on-emerald-container' : isUpcoming ? 'bg-on-amber-container' : 'bg-gray-300'
                 }`} />
                 <div className="flex-1 min-w-0">
                   <p className={`truncate group-hover/event:text-primary transition-colors ${isNew ? 'text-gray-900 font-medium' : 'text-gray-700'}`}>
                     {event.display_title || event.event_type_display || event.title}
                     {isNew && (
-                      <span className="ml-1.5 inline-block align-middle text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
+                      <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-on-emerald-container">
                         New
                       </span>
                     )}
@@ -128,10 +133,10 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
                   <p className="text-gray-500">
                     {eventDateLabel(event)}
                     {isOngoing && (
-                      <span className="ml-1 text-amber-700 font-medium">(ongoing)</span>
+                      <span className="ml-1 text-on-amber-container font-medium">(ongoing)</span>
                     )}
                     {isUpcoming && !isOngoing && daysRemaining > 0 && (
-                      <span className="ml-1 text-amber-700 font-medium">
+                      <span className="ml-1 text-on-amber-container font-medium">
                         ({daysRemaining} day{daysRemaining !== 1 ? 's' : ''})
                       </span>
                     )}
@@ -153,11 +158,11 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
               onClick={onClose}
               className={eventRowClass(true)}
             >
-              <span className="mt-0.5 flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="mt-0.5 flex-shrink-0 w-2 h-2 rounded-full bg-on-emerald-container" />
               <div className="flex-1 min-w-0">
                 <p className="text-gray-900 font-medium truncate group-hover/event:text-primary transition-colors">
                   {event.display_title || event.event_type_display || event.title}
-                  <span className="ml-1.5 inline-block align-middle text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
+                  <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-on-emerald-container">
                     New
                   </span>
                 </p>
@@ -232,7 +237,7 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
       >
         <span className={`mt-0.5 flex-shrink-0 w-2 h-2 rounded-full ${
           isNew
-            ? 'bg-emerald-500'
+            ? 'bg-on-emerald-container'
             : event.type === 'industry_new_merger' ? 'bg-primary/40' : 'bg-gray-300'
         }`} />
         <div className="flex-1 min-w-0">
@@ -242,7 +247,7 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
           <p className="text-gray-500">
             {event.display_title} · {formatDate(event.date)}
             {isNew && (
-              <span className="ml-1.5 inline-block align-middle text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
+              <span className="ml-1.5 inline-block align-middle text-xs font-semibold text-on-emerald-container">
                 New
               </span>
             )}
@@ -253,11 +258,11 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
   );
 
   return (
-    <div className="p-4">
+    <div className="p-4 bg-white rounded-2xl">
       <Link
         to={industryPath(group.industry_code, group.industry_name)}
         onClick={onClose}
-        className="block hover:bg-gray-50/80 -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-xl transition-colors"
+        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-2xl transition-colors"
       >
         <h3 className="text-sm font-medium text-gray-900 hover:text-primary transition-colors line-clamp-2">
           {group.industry_name}
@@ -460,24 +465,24 @@ function NotificationPanel({ isOpen, onClose }) {
   return (
     <div
       ref={panelRef}
-      className="fixed left-1/2 -translate-x-1/2 top-16 sm:absolute sm:left-auto sm:translate-x-0 sm:right-0 sm:top-full sm:mt-2 w-[calc(100vw-1rem)] sm:w-96 bg-white/95 backdrop-blur-lg rounded-2xl shadow-elevated border border-gray-100 z-50 max-h-[70vh] sm:max-h-[80vh] overflow-hidden flex flex-col"
+      className="fixed inset-x-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-surface-container-low rounded-3xl shadow-elevated z-50 animate-pop-in origin-top-right max-h-[70vh] sm:max-h-[80vh] overflow-hidden flex flex-col"
       role="dialog"
       aria-label="Notifications panel"
     >
       {/* Header */}
-      <div className="px-5 py-3.5 border-b border-gray-100 bg-gray-50/80 flex-shrink-0">
-        <h2 className="text-sm font-semibold text-gray-900">
+      <div className="px-5 pt-4 pb-2 flex-shrink-0">
+        <h2 className="text-lg font-semibold tracking-tight text-gray-900">
           Notifications
         </h2>
       </div>
 
       {/* Content */}
-      <div className="overflow-y-auto flex-1">
+      <div className="overflow-y-auto flex-1 pb-3">
         {nothingTracked ? (
           <PanelEmptyState
             iconBg="bg-gray-50"
             iconColor="text-gray-300"
-            Icon={FaBell}
+            Icon={NotificationsFilledIcon}
             title="Nothing tracked yet"
             subtitle="Track a merger, or follow an industry to hear about new filings and determinations"
           />
@@ -488,9 +493,9 @@ function NotificationPanel({ isOpen, onClose }) {
           </div>
         ) : noRecentActivity ? (
           <PanelEmptyState
-            iconBg="bg-emerald-50"
-            iconColor="text-emerald-400"
-            Icon={FaCheckCircle}
+            iconBg="bg-emerald-container"
+            iconColor="text-on-emerald-container"
+            Icon={CheckCircleIcon}
             title="No recent events"
             subtitle="Events for your tracked mergers and industries will appear here"
           />
@@ -498,12 +503,12 @@ function NotificationPanel({ isOpen, onClose }) {
           <>
             {mergerGroups.length > 0 && (
               <>
-                <div className="px-5 py-2 bg-gray-50/60 border-y border-gray-100">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                <div className="px-5 pt-3 pb-2">
+                  <h3 className="text-xs font-semibold tracking-wide text-gray-500">
                     Tracked mergers
                   </h3>
                 </div>
-                <div className="divide-y divide-gray-50">
+                <div className="px-3 space-y-2">
                   {mergerGroups.map((group) => (
                     <MergerEventGroup
                       key={group.merger_id}
@@ -518,12 +523,12 @@ function NotificationPanel({ isOpen, onClose }) {
 
             {industryGroups.length > 0 && (
               <>
-                <div className="px-5 py-2 bg-gray-50/60 border-y border-gray-100">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                <div className="px-5 pt-3 pb-2">
+                  <h3 className="text-xs font-semibold tracking-wide text-gray-500">
                     Followed industries
                   </h3>
                 </div>
-                <div className="divide-y divide-gray-50">
+                <div className="px-3 space-y-2">
                   {industryGroups.map((group) => (
                     <IndustryEventGroup
                       key={group.industry_code}
@@ -541,7 +546,7 @@ function NotificationPanel({ isOpen, onClose }) {
 
       {/* Footer */}
       {!nothingTracked && (
-        <div className="px-5 py-3 border-t border-gray-100 bg-gray-50/80 flex-shrink-0">
+        <div className="px-5 py-3 mt-1 bg-surface-container flex-shrink-0">
           <PushToggle />
           <div className="flex items-center gap-1.5 text-xs font-medium">
             <Link

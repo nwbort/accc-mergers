@@ -1,4 +1,4 @@
-import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
+import { GLYPH_BADGE_SHAPE_CLASSES, SOLID_BADGE_SHAPE_CLASSES, TINT_BADGE_SHAPE_CLASSES } from '../constants/mergerStatus';
 
 const ARIA_LABEL = 'Merger type: Waiver application';
 
@@ -9,9 +9,10 @@ const ARIA_LABEL = 'Merger type: Waiver application';
 // `solid` matches StatusBadge's loud form for sitting directly beside a solid
 // StatusBadge — the merger list pairs them as "APPROVED · WAIVER". Shape comes
 // from the same SOLID_BADGE_SHAPE_CLASSES constant StatusBadge/AppealBadge
-// use; only the colour here is WaiverBadge's own. `waiver`'s DEFAULT is the
-// same amber-400 Tailwind uses for the referred-to-Phase-2 solid badge, so it
-// takes that badge's amber-950 text for the same 4.5:1 contrast reason.
+// use; only the colour here is WaiverBadge's own. The waiver is the referral's
+// yellow under its own name (src/theme/m3.js), so the solid form is its
+// fixed-dim tone with the on-fixed ink, as the referral's solid badge is: a
+// yellow can't carry white text.
 
 function WaiverBadge({ className = '', solid = false, glyph = false }) {
   // `glyph`: the solid colours as a symbol-only square, for the merger table
@@ -19,7 +20,7 @@ function WaiverBadge({ className = '', solid = false, glyph = false }) {
   if (glyph) {
     return (
       <span
-        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-waiver text-amber-950 border-waiver ${className}`}
+        className={`inline-flex items-center flex-shrink-0 border ${GLYPH_BADGE_SHAPE_CLASSES} bg-waiver-fixed-dim text-on-waiver-fixed border-waiver-fixed-dim ${className}`}
         role="img"
         aria-label={ARIA_LABEL}
         title="Waiver"
@@ -33,8 +34,8 @@ function WaiverBadge({ className = '', solid = false, glyph = false }) {
     <span
       className={`inline-flex items-center border ${
         solid
-          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-waiver text-amber-950 border-waiver`
-          : 'px-2 py-1 rounded-md text-xs font-medium leading-none bg-waiver-pale text-waiver-dark border-waiver-light/60'
+          ? `${SOLID_BADGE_SHAPE_CLASSES} bg-waiver-fixed-dim text-on-waiver-fixed border-waiver-fixed-dim`
+          : `${TINT_BADGE_SHAPE_CLASSES} bg-waiver-container text-on-waiver-container border-transparent`
       } ${className}`}
       role="img"
       aria-label={ARIA_LABEL}

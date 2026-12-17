@@ -62,7 +62,7 @@ function PartyMembers({ members = [], partyName = '' }) {
   const visibleRows = showAllRows ? rows : rows.slice(0, ROWS_PREVIEW_COUNT);
 
   return (
-    <div className="mt-4 pt-4 border-t border-gray-100">
+    <div className="mt-4">
       <h2 className={`${SECTION_HEADING} mb-2`}>
         Related parties
       </h2>

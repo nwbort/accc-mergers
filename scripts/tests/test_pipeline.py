@@ -717,6 +717,32 @@ class TestAddSyntheticEventsDeterminationTarget:
         assert by_title["Phase 2 determination"]["is_determination_event"] is True
         assert by_title["Phase 2 determination"]["display_title"] == self.DET_TITLE
 
+    def test_a_plain_determination_row_is_flagged_rather_than_twinned(self):
+        # WA-70056: "Notification waiver determination published" listed
+        # before its PDF was up. That row is the determination; the synthetic
+        # event earlier runs added beside it goes.
+        waiver_title = "Waiver application determination: Approved"
+        merger = {
+            "merger_id": "WA-70056",
+            "stage": "Waiver application",
+            "accc_determination": "Approved",
+            "determination_publication_date": "2026-12-15T12:00:00Z",
+            "events": [
+                {"date": "2026-12-15T12:00:00Z",
+                 "title": "Notification waiver determination published",
+                 "display_title": "Notification waiver determination published"},
+                {"date": "2026-12-15T12:00:00Z", "title": waiver_title,
+                 "display_title": waiver_title, "is_determination_event": True},
+            ],
+        }
+        _add_synthetic_events(merger)
+        assert len(merger["events"]) == 1
+        event = merger["events"][0]
+        assert event["title"] == "Notification waiver determination published"
+        assert event["display_title"] == waiver_title
+        assert event["is_determination_event"] is True
+        assert event["phase"] == "Waiver"
+
     def test_reasons_doc_used_when_it_is_the_only_candidate(self):
         merger = self._merger([
             self._doc("Phase 2 determination - Summary of reasons", "https://accc.gov.au/summary.pdf"),
@@ -4305,6 +4331,29 @@ class TestMergeEventsRelocatedDocument:
         assert merged[0]['url'] == self.RELOCATED_URL
         assert merged[0]['status'] == 'live'
 
+    # MN-20048's determination: a corrected PDF under the same name with a
+    # fresh suffix, in the same directory and on the same date, in a row whose
+    # parties' name changed ("Endeavour - ..." -> "Endeavour Group - ...").
+    def test_rebinds_a_reupload_whose_party_name_changed(self):
+        existing = self._existing()
+        existing['events'][0]['is_determination_event'] = True
+        merged = _merge_events(
+            self._scraped(date='2026-07-28T12:00:00Z',
+                          title='AbbVie Inc - Apogee - Questionnaire'),
+            existing, 'MN-90027', set(),
+        )
+        assert len(merged) == 1
+        assert merged[0]['url'] == self.NEW_URL
+        assert merged[0]['is_determination_event'] is True
+
+    def test_a_party_rename_must_keep_the_rest_of_the_title(self):
+        merged = _merge_events(
+            self._scraped(date='2026-07-28T12:00:00Z',
+                          title='AbbVie Inc - Apogee - Remedy offer'),
+            self._existing(), 'MN-90027', set(),
+        )
+        assert len(merged) == 2
+
     def test_a_different_undated_document_is_not_rebound(self):
         merged = _merge_events(
             self._scraped(url=('https://www.accc.gov.au/system/files/'
@@ -4368,3 +4417,38 @@ class TestFetchAttachmentRetries:
         assert len(calls) == attempts
         assert not path.exists()
         assert not (tmp_path / 'x.pdf.part').exists()
+
+
+class TestExtractQuickCode:
+    """The "QC 123456" block every ACCC page carries below the article."""
+
+    BLOCK = (
+        '<div id="block-acccgov-theme-acccquickcodeblock" class="block block-accc-quick-code">'
+        '<div class="accc-quick-code">'
+        '<span tabindex="0" data-toggle="tooltip" title="Quick Code – The unique identifier for this page.">'
+        '\n    QC 181771 <svg class="fa-question-circle-regular" aria-hidden="true"></svg>\n'
+        '</span></div></div>'
+    )
+
+    def _soup(self, body):
+        return BeautifulSoup(
+            '<html><body><h1 class="page-title">X</h1>'
+            '<div class="field--name-dynamic-token-fieldnode-acccgov-merger-id">'
+            f'<div class="field__item">WA-70056</div></div>{body}</body></html>',
+            'lxml',
+        )
+
+    def test_reads_the_digits(self):
+        assert extract_mergers._extract_quick_code(self._soup(self.BLOCK)) == '181771'
+
+    def test_stored_after_merger_id(self):
+        info = extract_mergers._extract_basic_info(self._soup(self.BLOCK))
+        assert info['quick_code'] == '181771'
+        keys = list(info)
+        assert keys.index('quick_code') == keys.index('merger_id') + 1
+
+    def test_ignores_a_qc_in_the_body_text(self):
+        soup = self._soup('<p>See QC 999999 for more.</p>')
+        assert extract_mergers._extract_quick_code(soup) is None
+        assert 'quick_code' not in extract_mergers._extract_basic_info(soup)
+

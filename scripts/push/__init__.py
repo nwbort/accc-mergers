@@ -1,1 +1,1 @@
-"""Push notifications to the Android app (see docs/android-push.md)."""
+"""Push notifications to the Android and iOS apps (see docs/android-push.md)."""

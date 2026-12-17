@@ -7,11 +7,18 @@
 // deliberate option, not an oversight. The fields:
 //
 //   inNavbar / navOrder      — shown in the navbar, in navOrder order
+//   fullNavbarOnly           — with inNavbar: shown only in the full (widest)
+//                              navbar, never in the condensed layout's More
+//                              menu or the phone's bottom bar
 //   inPalette / paletteOrder — listed in the command palette, in paletteOrder
 //   shortcut                 — the key that follows `g` to reach the page. Also
 //                              what the navbar draws as a hint badge while `g`
 //                              is held. Must be unique across this table;
 //                              navPages.test.js enforces that.
+//   aliases                  — other words the command palette finds the page
+//                              by, besides its label and navbarLabel: a name
+//                              it used to go by, say, so a returning reader
+//                              typing the old one still finds it.
 //
 // Array order is itself meaningful: it is the order the keyboard-shortcut help
 // overlay lists the chords in, so keep this list in a sensible reading order.
@@ -25,7 +32,8 @@ export const NAV_PAGES = [
   // navbar to make room for Current status without a seventh link.
   { label: 'Industries', path: '/industries', shortcut: 'i', inNavbar: false, inPalette: true, paletteOrder: 4 },
   { label: 'Parties', path: '/parties', shortcut: 'p', inNavbar: false, inPalette: true, paletteOrder: 5 },
-  { label: 'Analysis', path: '/analysis', shortcut: 'a', inNavbar: true, navOrder: 5, inPalette: true, paletteOrder: 6 },
+  // Was "Analysis" at /analysis (which 301s here), hence its `g a` chord.
+  { label: 'Statistics', navbarLabel: 'Stats', aliases: ['Analysis'], path: '/stats', shortcut: 'a', inNavbar: true, navOrder: 5, inPalette: true, paletteOrder: 6 },
   { label: 'Commentary', path: '/commentary', shortcut: 'c', inNavbar: false, inPalette: true, paletteOrder: 7 },
   {
     label: 'Digest',
@@ -36,6 +44,9 @@ export const NAV_PAGES = [
     inPalette: true,
     paletteOrder: 8,
   },
+  // Who runs the site. A link in the widest navbar only: the condensed and
+  // phone layouts have no room to spare, and the footer reaches it there.
+  { label: 'About', path: '/nick-twort', inNavbar: true, fullNavbarOnly: true, navOrder: 7, inPalette: false },
   { label: 'Refiled waivers', path: '/refiled-notifications', inNavbar: false, inPalette: true, paletteOrder: 10 },
   { label: 'Quarterly report', path: '/quarterly', shortcut: 'q', inNavbar: false, inPalette: true, paletteOrder: 11 },
   // Australia Merged, the year in review. Seasonal, so it stays off the
