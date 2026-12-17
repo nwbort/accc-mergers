@@ -12,14 +12,16 @@ const SIZE = 32;
  * the outcome's glyph inside. role="img" with the outcome in words, like
  * every badge, so neither colour nor shape is the only signal. `decorative`
  * hides it from assistive tech where the outcome is written out beside it.
+ * `deep` is for a card filled in the outcome's colour (MergerGridCard): the
+ * shape flips to the fill's ink with the outcome's colour inside.
  */
-function StatusGlyph({ status, determination, hasConditions, appeal, decorative = false }) {
+function StatusGlyph({ status, determination, hasConditions, appeal, decorative = false, deep = false }) {
   const { styleKey, ariaLabel } = resolveStatusDisplay({ status, determination, hasConditions, appeal });
   const Icon = (styleKey && (OUTCOME_ICONS[styleKey] || LIVE_GLYPHS[styleKey])) || null;
   return (
     <span
       {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': ariaLabel })}
-      className={`inline-flex flex-shrink-0 items-center justify-center h-8 w-8 ${getOutcomeCardStyle(styleKey).glyph}`}
+      className={`inline-flex flex-shrink-0 items-center justify-center h-8 w-8 ${getOutcomeCardStyle(styleKey, { deep }).glyph}`}
       style={{ clipPath: shapeClipPath(outcomeShape(styleKey), SIZE) }}
     >
       {Icon ? (

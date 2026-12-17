@@ -9,8 +9,10 @@ import { MERGER_CARD_MOTION } from '../utils/classNames';
 /**
  * A merger in one of the CardCollapseGrid grids (the dashboard's recent
  * determinations and recently notified, the Phase 2 tracker's completed
- * matters), drawn as the merger list draws it (MergerCardFace on the
- * outcome's tint) so a matter looks the same here as on /mergers. The caller
+ * matters), drawn with the merger list's MergerCardFace but filled in the
+ * outcome's own colour rather than tinted (the deep register in
+ * constants/outcomeCard.js), as the detail page's header is: a grid is a
+ * handful of cards, so it can afford to say the outcome loudly. The caller
  * picks the meta line, which carries less than the list's: the id and one
  * date or duration, no stage and no business-day count. A matter the visitor
  * hasn't seen since their last visit (`isNew`) wears the New badge on its
@@ -21,12 +23,13 @@ function MergerGridCard({ mergerId, mergerName, statusInput, flags, meta, isNew 
     <Link
       to={mergerPath(mergerId, mergerName)}
       aria-label={`View merger details for ${mergerName}`}
-      className={`group block h-full w-full rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput)} ${
+      className={`group block h-full w-full rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput, { deep: true })} ${
         isNew ? NEW_ITEM_BORDER : ''
       } ${MERGER_CARD_MOTION} focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
     >
       <MergerCardFace
         {...statusInput}
+        deep
         flags={flags}
         Heading="h3"
         name={mergerName}
