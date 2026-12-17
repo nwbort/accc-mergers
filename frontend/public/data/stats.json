@@ -1,6 +1,6 @@
 {
   "total_mergers": 363,
-  "total_waivers": 626,
+  "total_waivers": 627,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 320,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 595,
+    "Approved": 596,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.19329073482428,
-    "median_days": 22.0,
-    "average_business_days": 14.615015974440894,
-    "median_business_days": 15.0
+    "average_days": 21.20255183413078,
+    "median_days": 22,
+    "average_business_days": 14.62200956937799,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 73
+      "count": 74
     },
     {
       "name": "Software Publishing",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-25069",
+      "merger_name": "Steadfast - Innisfallen Enterprises",
+      "determination": "Approved",
+      "determination_date": "2026-12-17T12:00:00Z",
+      "page_modified_datetime": "2026-12-17T19:47:11+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-55055",
       "merger_name": "Mawsons - quarry site at Tocumwal, NSW",
       "determination": "Not approved",
@@ -338,17 +349,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-15054",
-      "merger_name": "Endeavour Group \u2013 retail liquor store and adjacent property on Russell Island (QLD)",
-      "determination": "Approved",
-      "determination_date": "2026-12-14T12:00:00Z",
-      "page_modified_datetime": "2026-12-14T17:15:29+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]
