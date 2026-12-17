@@ -1,5 +1,6 @@
 // Variants for the small pill buttons (Track, Share) that sit in a page
-// header, on the three surfaces they appear on. `dark` is used by the merger
+// header, on the three surfaces they appear on (`light` also on the white
+// detail header of a matter under assessment). `dark` is used by the merger
 // detail header, whose title block is filled with the colour of whatever the
 // matter is carrying: the resting state darkens that fill rather than washing
 // it with white (a white/15 wash only reaches ~4.1:1 for the label), and the

@@ -238,9 +238,11 @@ function Navbar({ onOpenSearch }) {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
       } ${
-        // M3's top app bar: the page's own tone at rest, lifting to a
-        // container tone (not a shadow) once content scrolls under it.
-        isScrolled ? 'bg-surface-container' : 'bg-surface-container-low'
+        // M3's top app bar, white at rest on a hairline as the bar was before
+        // the redesign, lifting to a container tone (not a shadow) once
+        // content scrolls under it. The border stays, transparent, so the bar
+        // keeps its height. StaticNavbar draws the resting state.
+        isScrolled ? 'bg-surface-container border-b border-transparent' : 'bg-white border-b border-gray-100'
       }`}
     >
       <a

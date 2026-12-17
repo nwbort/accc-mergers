@@ -7,10 +7,11 @@ export const PROSE_MARKDOWN = "text-gray-600 prose prose-sm max-w-none leading-r
 
 /**
  * Base card container: a Material 3 card. White (surface-container-lowest) on
- * the tinted page, told apart by tone rather than by border or shadow, with
- * the Expressive scale's 24px corners.
+ * the slate page, with the Expressive scale's 24px corners and the resting
+ * `shadow-card` (a hairline and a soft shadow), since white on that page is
+ * too close in tone to stand apart by itself. prerender.js keeps a copy.
  */
-export const CARD = "bg-white rounded-2xl";
+export const CARD = "bg-white rounded-2xl shadow-card";
 
 /**
  * How a merger card (MergerCardFace on its outcome's tint: /mergers, the
@@ -21,7 +22,7 @@ export const CARD = "bg-white rounded-2xl";
  * transition, so the card must not set its own transition-property.
  */
 export const MERGER_CARD_MOTION =
-  "press-morph hover:rounded-[2.5rem] hover:shadow-card-hover active:scale-[0.97]";
+  "press-morph shadow-card hover:rounded-[2.5rem] hover:shadow-card-hover active:scale-[0.97]";
 
 /**
  * Title of a content card on a detail page ("Acquirers", "Phase 1 duration",
@@ -56,14 +57,14 @@ export const CALLOUT_CARD_LINK = `${CALLOUT_CARD} transition-shadow hover:shadow
 /**
  * A figure inside a card (a median, a count): a tonal tile on the white card,
  * told apart from its neighbours by tone and a gap rather than by the hairline
- * dividers the pages used before the Material 3 redesign. The tone is the
- * under-assessment card's tint, not surface-container-low: that is the page
- * behind the card, so a tile in it read as a hole cut through the card. On it
- * secondary text is gray-600 (gray-500 falls to 4.2:1), and a better/worse
- * figure takes the approved/refused roles, not the cleared/declined `dark`
- * shades, which fall short of 4.5:1 here. Bring your own padding.
+ * dividers the pages used before the Material 3 redesign. The tone is
+ * surface-container, a neutral grey a step below the page's: a tile in the
+ * page's own colour read as a hole cut through the card. On it secondary text
+ * is gray-600, and a better/worse figure takes the approved/refused roles
+ * (4.7:1 and 5.5:1), not the cleared/declined `dark` shades. Bring your own
+ * padding.
  */
-export const STAT_TILE = "rounded-xl bg-[#dae0de]";  // primary #335145 at 18% over white
+export const STAT_TILE = "rounded-xl bg-surface-container";
 
 /**
  * A text input or textarea: M3's filled field, in the tone of the merger

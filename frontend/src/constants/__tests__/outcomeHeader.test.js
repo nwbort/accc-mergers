@@ -85,7 +85,7 @@ describe('the two registers', () => {
       }
       expect(style.focus).toBeDefined();
       expect(style.heading).toBeDefined();
-      expect(['dark', 'tint']).toContain(style.tone);
+      expect(['dark', 'tint', 'light']).toContain(style.tone);
     }
   });
 });

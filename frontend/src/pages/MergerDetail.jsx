@@ -524,7 +524,7 @@ function MergerDetail() {
         </header>
 
         <section
-          className="bg-white rounded-t-md rounded-b-3xl px-6 pt-5 pb-6 sm:px-10 mt-1 mb-8"
+          className="bg-white shadow-card rounded-t-md rounded-b-3xl px-6 pt-5 pb-6 sm:px-10 mt-1 mb-8"
           aria-labelledby="assessment-timeline-heading"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
@@ -647,10 +647,10 @@ function MergerDetail() {
 
         {/* Commentary */}
         {merger.comments && merger.comments.length > 0 && (
-          // The site's own voice, so it takes the scheme's primary container
-          // (as the app's commentary does), softened halfway to white so the
-          // prose's gray-600 keeps its contrast.
-          <div className="bg-primary-container/50 rounded-2xl mb-6 overflow-hidden divide-y divide-primary/10">
+          // The site's own voice, marked by its icon rather than a fill: a
+          // mint block here was one more green on a page that already uses
+          // green for the brand and the outcome.
+          <div className={`${CARD} mb-6 overflow-hidden divide-y divide-gray-100`}>
             {[...merger.comments]
               .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
               .map((comment, commentIdx) => (
@@ -673,7 +673,7 @@ function MergerDetail() {
                         {comment.tags.map((tag, idx) => (
                           <span
                             key={`tag-${tag}-${idx}`}
-                            className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold leading-none bg-white/80 text-on-primary-container"
+                            className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold leading-none bg-surface-container text-on-primary-container"
                           >
                             {tag}
                           </span>

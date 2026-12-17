@@ -54,12 +54,17 @@ code {
   background: theme('colors.primary');
 }
 
-/* The page behind everything: the scheme's surface-container-low. White
-   cards (surface-container-lowest) stand on it by tone, without borders or
-   shadows; the scheme's own `surface` is too near white to do that. The name
-   is kept from the mesh gradient it replaced. */
+/* The page behind everything: surface-container-low, which the scheme pins to
+   the slate-50 the site had before the redesign (src/theme/m3.js), under the
+   same faint washes of the brand greens. White cards are told apart from it
+   by a hairline and a soft shadow (CARD in utils/classNames.js), since by tone
+   alone they all but vanish into it. */
 .gradient-mesh {
   background-color: theme('colors.surface-container-low');
+  background-image:
+    radial-gradient(at 40% 20%, rgba(51, 81, 69, 0.04) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(16, 185, 129, 0.03) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(51, 81, 69, 0.03) 0px, transparent 50%);
 }
 
 /* A raised surface over content (menus, the scrolled app bar). */

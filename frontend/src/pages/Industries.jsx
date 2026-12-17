@@ -221,7 +221,7 @@ function Industries() {
       </div>
 
       {/* Industries Table */}
-      <div className="bg-white rounded-2xl overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-card overflow-hidden">
         <table className="min-w-full divide-y divide-surface-container-high">
           <caption className="sr-only">
             {`Industry breakdown of Australian merger ${typeConfig.noun} by ANZSIC code, showing counts and each industry's share of all ${typeConfig.noun}`}

@@ -11,9 +11,10 @@
  *   - **Decided** matters take a deep fill with white text (ON_DARK). The
  *     result is what the reader came for, and the colour is the page's loudest
  *     statement.
- *   - **Live** matters take a pale tint of their status colour with dark text
- *     (ON_LIGHT): a pale container of its status colour (the brand's mint while
- *     under assessment). A matter that has
+ *   - **Live** matters take a light block with dark text (ON_LIGHT): white
+ *     while under assessment, its status line in the brand green, and a pale
+ *     container of its status colour for the rarer live states (suspended,
+ *     referred to phase 2), as the list cards are tinted. A matter that has
  *     not finished has nothing to announce yet; shouting a provisional status
  *     in the same voice as a determination would tell the reader the wrong
  *     thing, and nine pages in ten are live.
@@ -125,13 +126,16 @@ export const OUTCOME_HEADER_STYLES = {
     ...ON_LIGHT,
   },
   [MERGER_STATUS.UNDER_ASSESSMENT]: {
-    // The scheme's primary container rather than the list card's grey-green
-    // tint: the brand's own mint, so a running matter's page reads as alive
-    // rather than as a grey slab. Every layer on it is over 6:1.
-    bg: 'bg-primary-container',
-    heading: 'text-on-primary-container',
+    // White, as the matter's list card is: nothing is decided yet, and nine
+    // pages in ten are this one. The brand's mint here was the loudest green
+    // on the site. The status line keeps the brand green (8.7:1), and the
+    // pills on it take the neutral `light` variant, since a white pill would
+    // vanish into the block.
+    bg: 'bg-white shadow-card',
+    heading: 'text-primary',
     accent: ROLE.primary,
     ...ON_LIGHT,
+    tone: 'light',
   },
   [MERGER_STATUS.ASSESSMENT_SUSPENDED]: {
     bg: 'bg-suspended-container',

@@ -341,18 +341,22 @@ frontend/src/
 │                         #     registers: a decided matter takes a deep fill
 │                         #     with white text and flips the links and
 │                         #     TrackButton inside it to their on-dark treatment
-│                         #     (`onDark: true`), a live one takes a pale tint of
-│                         #     its status colour and keeps the light treatment.
+│                         #     (`onDark: true`), a live one is white (pale
+│                         #     tint of its status colour when suspended or
+│                         #     referred) and keeps the light treatment.
 │                         #     Only the deep fills wash out to indigo when a
 │                         #     matter is under appeal. The merger list cannot
 │                         #     borrow that fill — nine in ten matters are
 │                         #     "Approved", so it would colour the whole page.
 │                         #     Its cards follow the Android app's MergerCard
 │                         #     instead (MergerCardFace, shared with the industry
-│                         #     and party pages): tinted 10% with the outcome's
-│                         #     colour (constants/outcomeCard.js), led by the
+│                         #     and party pages): tinted by outcome
+│                         #     (constants/outcomeCard.js) in three steps —
+│                         #     white while live, a light 10% green once
+│                         #     approved, 18% for the rare outcomes — led by the
 │                         #     outcome's shape and glyph (StatusGlyph) and its
-│                         #     words with the flag badges on the same line, then
+│                         #     words in its colour, with the flag badges on the
+│                         #     same line, then
 │                         #     the name and one meta line (id, dates, business
 │                         #     day). Two to a row from `lg`. StatusBadge and
 │                         #     StatusGlyph resolve the outcome through the same
@@ -820,11 +824,13 @@ npm run tail         # stream live logs
 
 - **React**: Function components with hooks. PascalCase for components, camelCase for functions/utilities.
 - **State**: React Context (TrackingContext) for global tracking. localStorage for persistence. URL search params for filter state. Module-level in-memory cache (dataCache.js) to prevent refetch flicker.
-- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. An outcome is an M3 custom colour with its own roles (`approved`, `refused`, `ceased`, `suspended`, and the flags `appeal` and `refiled`: the colour with `on-*` ink, and `*-container` with `on-*-container`; the referral's yellow is `referral-fixed-dim` with `on-referral-fixed`), and each dashboard event kind a container pair named after its hue (`blue-container`, `on-blue-container`, …), all built in `src/theme/m3.js` from the colours the app uses — harmonised toward the brand green except where that would move a colour toward the neighbour it is told apart from. Badges, card fills, the detail header and event tiles use these, not Tailwind's hue scales; hover on a filled surface is M3's state layer (the ink at 8%), and error text is `text-error`. A mix of fixed colours (a tint over white, a state layer) is written out as its hex with the recipe, naming the role, in a comment beside it, never as `color-mix()`, which older browsers drop with the whole background; `constants/__tests__/precomputedTints.test.js` checks each against its recipe and the theme. Elevation is tonal: cards are white (`CARD` in `utils/classNames.js`, 24px corners, no border or shadow) on the `surface-container-low` page; menus and dialogs are surface containers at `shadow-elevated`. A figure inside a card (a median, a count) sits on a tonal `STAT_TILE`, not between hairline dividers; a card's title is `CARD_TITLE` with no rule beneath it. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
+- **Styling**: Utility-first Tailwind, in Material 3 Expressive, after the Android app. Colours are M3 roles from `src/theme/m3-theme.json` (`primary` `#335145`, `primary-container`, `secondary-container`, `surface-container-*`, `outline`, `error`, …); Tailwind's `gray` is the scheme's neutral palette, so `text-gray-*` stays on-theme. The neutrals (surfaces, greys, outlines, and `secondary`, the fill of every tonal control) are a cool grey of `m3.js`'s own, not TonalSpot's green ones: green is kept for the brand and for approvals, so it still means something. An outcome is an M3 custom colour with its own roles (`approved`, `refused`, `ceased`, `suspended`, and the flags `appeal` and `refiled`: the colour with `on-*` ink, and `*-container` with `on-*-container`; the referral's yellow is `referral-fixed-dim` with `on-referral-fixed`), and each dashboard event kind a container pair named after its hue (`blue-container`, `on-blue-container`, …), all built in `src/theme/m3.js` from the colours the app uses — harmonised toward the brand green except where that would move a colour toward the neighbour it is told apart from. `approved` is pinned to emerald-700 (`PINNED`), as `primary` is to the brand, since at tone 40 it reads as the brand green. Badges, card fills, the detail header and event tiles use these, not Tailwind's hue scales; hover on a filled surface is M3's state layer (the ink at 8%), and error text is `text-error`. A mix of fixed colours (a tint over white, a state layer) is written out as its hex with the recipe, naming the role, in a comment beside it, never as `color-mix()`, which older browsers drop with the whole background; `constants/__tests__/precomputedTints.test.js` checks each against its recipe and the theme. Cards are white (`CARD` in `utils/classNames.js`, 24px corners, `shadow-card`: a hairline and a soft shadow) on the `surface-container-low` page, which `m3.js` pins to the pre-redesign slate-50 (`PAGE`), under the old faint green washes (`.gradient-mesh`); white on it is too close in tone to stand apart unaided. The navbar is white on a hairline at rest; menus and dialogs are surface containers at `shadow-elevated`. A figure inside a card (a median, a count) sits on a tonal `STAT_TILE`, not between hairline dividers; a card's title is `CARD_TITLE` with no rule beneath it. Shapes follow the Expressive scale (`rounded-md` 8 → `rounded-3xl` 32); buttons are pills (`BUTTON_FILLED`/`BUTTON_TONAL`) with `press-morph`, which squares them off on press; option rows are connected button groups (`SegmentedToggle`). Motion: the default easing is M3's emphasized curve, `ease-spring` overshoots for things that grow or change shape. Headlines use `type-emphasized`. Mobile-first responsive design with sm/md/lg breakpoints. No scoped CSS — all Tailwind utility classes.
 - **Material 3 on `/merged`**: the Australia Merged deck predates the site-wide
   theme and still uses its `m3-*` names (colours, shape scale, the two easings).
-  They are aliases of the same generated scheme in `tailwind.config.js`; new
-  code uses the unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
+  They are aliases of the same generated scheme in `tailwind.config.js`,
+  except that its surfaces and containers are TonalSpot's own green ones (the
+  theme's `deck` block), where the site's are neutral; new code uses the
+  unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
   from the generic `MaterialShape`. A Material shape marks an *outcome* or a
   section; don't spend it as decoration on a card that isn't about one.
 - **Icons**: Material Symbols Rounded from `src/icons`, never Font Awesome.
