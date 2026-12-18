@@ -1,15 +1,15 @@
 {
   "summary": {
     "notifications_total": 364,
-    "matters_extended": 28,
-    "share_extended_pct": 7.7,
-    "extension_events_total": 47,
-    "total_extension_bd": 522,
-    "median_matter_extension_bd": 15,
+    "matters_extended": 29,
+    "share_extended_pct": 8.0,
+    "extension_events_total": 48,
+    "total_extension_bd": 541,
+    "median_matter_extension_bd": 15.0,
     "longest_single_bd": 33,
     "phase_2_total": 11,
     "extended_escalated_to_phase_2": 10,
-    "escalation_rate_given_extension_pct": 35.7,
+    "escalation_rate_given_extension_pct": 34.5,
     "phase_2_preceded_by_extension_pct": 90.9,
     "base_phase_2_rate_pct": 3.0,
     "statutory_phase_1_bd": 30
@@ -17,8 +17,8 @@
   "reasons": [
     {
       "category": "Requested by the merger parties",
-      "events": 33,
-      "business_days": 360
+      "events": 34,
+      "business_days": 379
     },
     {
       "category": "Remedy under consideration",
@@ -71,6 +71,10 @@
     {
       "month": "2026-11",
       "count": 11
+    },
+    {
+      "month": "2026-12",
+      "count": 1
     }
   ],
   "matters": [
@@ -414,6 +418,27 @@
           "reason_category": "Requested by the merger parties",
           "reason_detail": "request by parties",
           "title": "Timeline extended by 5 business days - following request by parties"
+        }
+      ]
+    },
+    {
+      "merger_id": "MN-25062",
+      "merger_name": "Coles \u2013 supermarket site in Rainbow Beach, NSW",
+      "stage": "Phase 1 - initial assessment",
+      "status": "Under assessment",
+      "notification_date": "2026-11-10T12:00:00Z",
+      "phase_1_determination": null,
+      "phase_1_determination_date": null,
+      "escalated_to_phase_2": false,
+      "total_extension_bd": 19,
+      "extension_count": 1,
+      "extensions": [
+        {
+          "date": "2026-12-18T12:00:00Z",
+          "business_days": 19,
+          "reason_category": "Requested by the merger parties",
+          "reason_detail": "request by parties",
+          "title": "Timeline extended by 19 business days \u2013 following request by parties"
         }
       ]
     },
