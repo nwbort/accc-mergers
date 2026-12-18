@@ -528,13 +528,13 @@
             "merger_id": "MN-01133",
             "merger_name": "Eagers - Zagame",
             "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
+            "status": "Assessment completed",
+            "determination": "Approved",
             "has_conditions": false,
             "under_appeal": false,
             "phase": "Phase 1",
             "notification_date": "2026-11-10T12:00:00Z",
-            "determination_date": null
+            "determination_date": "2026-12-18T12:00:00Z"
           },
           {
             "merger_id": "MN-05012",
@@ -555,13 +555,13 @@
       "phase_1_count": 2,
       "phase_2_count": 0,
       "waiver_count": 0,
-      "active_count": 1,
+      "active_count": 0,
       "phase_duration": {
-        "average_days": 35.0,
-        "median_days": 35,
-        "average_business_days": 22.0,
-        "median_business_days": 22,
-        "completed_count": 1
+        "average_days": 36.5,
+        "median_days": 36.5,
+        "average_business_days": 25.0,
+        "median_business_days": 25.0,
+        "completed_count": 2
       },
       "waiver_duration": null
     }

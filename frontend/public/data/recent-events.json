@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-18T12:00:00Z",
+      "merger_id": "MN-01133",
+      "merger_name": "Eagers - Zagame",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-01133/Eagers - Zagame - Phase 1 determination - 18 December 2026_4.pdf"
+    },
+    {
       "type": "questionnaire",
       "title": "Phase 1 consultation",
       "date": "2026-12-18T12:00:00Z",
@@ -29,6 +39,15 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-30044/Ampol - Evie Networks - Phase 1 Determination.pdf"
+    },
+    {
+      "type": "phase_1_determination",
+      "title": "Phase 1 - initial assessment determination: Approved",
+      "date": "2026-12-18T12:00:00Z",
+      "merger_id": "MN-50043",
+      "merger_name": "General Pharma - Mayne Pharma",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
     },
     {
       "type": "phase_1_determination",
@@ -751,6 +770,6 @@
       "url_gh": "/mergers/MN-75059/MGIF SERV - Phase 1 determination - 4 December 2026.pdf"
     }
   ],
-  "count": 76,
+  "count": 78,
   "days_back": 14
 }

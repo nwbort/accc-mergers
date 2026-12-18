@@ -3,12 +3,12 @@
   "total_waivers": 634,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 323,
-    "Under assessment": 36,
+    "Assessment completed": 325,
+    "Under assessment": 34,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 315,
+    "Approved": 317,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,28 +23,28 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 321,
+    "cleared": 323,
     "not_cleared": 2,
-    "total": 323,
+    "total": 325,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.475757575757576,
+    "average_days": 29.481927710843372,
     "median_days": 26.0,
-    "average_business_days": 20.196969696969695,
+    "average_business_days": 20.210843373493976,
     "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 66,
-        "percentage": 20.0
+        "percentage": 19.9
       },
       "day20": {
-        "count": 236,
-        "percentage": 71.5
+        "count": 237,
+        "percentage": 71.4
       },
       "day30": {
-        "count": 308,
-        "percentage": 93.3
+        "count": 310,
+        "percentage": 93.4
       }
     }
   },
@@ -231,6 +231,17 @@
       "has_conditions": false
     },
     {
+      "merger_id": "MN-50043",
+      "merger_name": "General Pharma - Mayne Pharma",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:53:54+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-75068",
       "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
       "determination": "Approved",
@@ -250,6 +261,17 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-01133",
+      "merger_name": "Eagers - Zagame",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:44:03+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     },
     {
@@ -327,28 +349,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-25069",
-      "merger_name": "Steadfast - Innisfallen Enterprises",
-      "determination": "Approved",
-      "determination_date": "2026-12-17T12:00:00Z",
-      "page_modified_datetime": "2026-12-17T19:47:11+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-55055",
-      "merger_name": "Mawsons - quarry site at Tocumwal, NSW",
-      "determination": "Not approved",
-      "determination_date": "2026-12-17T12:00:00Z",
-      "page_modified_datetime": "2026-12-17T17:24:16+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]
