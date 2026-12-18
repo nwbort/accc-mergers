@@ -16,7 +16,8 @@ import { MERGER_CARD_MOTION } from '../utils/classNames';
  * picks the meta line, which carries less than the list's: the id and one
  * date or duration, no stage and no business-day count. A matter the visitor
  * hasn't seen since their last visit (`isNew`) wears the New badge on its
- * status line and the tertiary ring around the card.
+ * status line and the tertiary ring around the card. A long name is cut to
+ * two lines with an ellipsis, so one long title doesn't stretch its row.
  */
 function MergerGridCard({ mergerId, mergerName, statusInput, flags, meta, isNew = false }) {
   return (
@@ -30,6 +31,7 @@ function MergerGridCard({ mergerId, mergerName, statusInput, flags, meta, isNew 
       <MergerCardFace
         {...statusInput}
         deep
+        clampName
         flags={flags}
         Heading="h3"
         name={mergerName}
