@@ -20,8 +20,10 @@ import { getOutcomeCardStyleFor } from '../constants/outcomeCard';
  * pages. `trailing` sits at the end of the status line (the list's Track
  * button). `deep` says the wrapper is filled in the outcome's colour rather
  * than tinted (MergerGridCard), so the face's text and glyph take its ink.
+ * `clampName` cuts the name to two lines with an ellipsis (MergerGridCard, a
+ * grid whose cards should stay one height), the full name kept as a tooltip.
  */
-function MergerCardFace({ status, determination, hasConditions, appeal, flags = {}, name, Heading = 'h2', meta = [], trailing = null, deep = false }) {
+function MergerCardFace({ status, determination, hasConditions, appeal, flags = {}, name, Heading = 'h2', meta = [], trailing = null, deep = false, clampName = false }) {
   const statusInput = { status, determination, hasConditions, appeal };
   const style = getOutcomeCardStyleFor(statusInput, { deep });
   const { displayText, showConditions, appealSuffix } = resolveStatusDisplay(statusInput);
@@ -44,7 +46,10 @@ function MergerCardFace({ status, determination, hasConditions, appeal, flags = 
         </div>
         {trailing}
       </div>
-      <Heading className={`mt-2.5 text-base font-semibold leading-snug tracking-tight ${style.name}`}>
+      <Heading
+        className={`mt-2.5 text-base font-semibold leading-snug tracking-tight ${style.name} ${clampName ? 'line-clamp-2' : ''}`}
+        title={clampName ? name : undefined}
+      >
         {name}
       </Heading>
       {parts.length > 0 && (
