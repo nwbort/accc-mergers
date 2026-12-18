@@ -132,5 +132,23 @@
       "accc_determination": "Approved"
     }
   ],
+  "same_party_mergers": [
+    {
+      "merger_id": "WA-45019",
+      "merger_name": "Blackbird Ventures \u2013 Baseten Labs",
+      "is_waiver": true,
+      "effective_notification_datetime": "2026-06-19T12:00:00Z",
+      "accc_determination": "Approved",
+      "label": "Series F"
+    },
+    {
+      "merger_id": "WA-60061",
+      "merger_name": "Blackbird Ventures \u2013 Baseten Labs",
+      "is_waiver": true,
+      "effective_notification_datetime": "2026-11-04T12:00:00Z",
+      "accc_determination": "Approved",
+      "label": "Series G"
+    }
+  ],
   "og_card": "notification-waiver-granted.png"
 }

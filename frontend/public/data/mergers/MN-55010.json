@@ -183,5 +183,21 @@
     "start_date": "2026-02-26",
     "confidence": "high"
   },
+  "same_party_mergers": [
+    {
+      "merger_id": "MN-40013",
+      "merger_name": "Calvary - Hobart Private Hospital",
+      "is_waiver": false,
+      "effective_notification_datetime": "2026-06-16T12:00:00Z",
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-10040",
+      "merger_name": "Calvary \u2013 14 Healthscope hospitals and Healthscope Independence Services",
+      "is_waiver": false,
+      "effective_notification_datetime": "2026-10-29T12:00:00Z",
+      "accc_determination": "Approved"
+    }
+  ],
   "og_card": "cleared-by-the-accc.png"
 }

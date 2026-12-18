@@ -97,6 +97,7 @@ from scripts.generate.static_data.loaders import (
     load_foi_disclosures,
 )
 from scripts.generate.static_data.referral_model import referral_probability_by_day
+from scripts.generate.static_data.same_parties import link_same_party_mergers
 from scripts.generate.static_data.outputs import (
     analysis,
     api as api_out,
@@ -247,6 +248,12 @@ def main(argv: list[str] | None = None):
 
     party_groups = parties.build_party_pages(enriched, related_parties)
     print(f"✓ Built {len(party_groups)} party page group(s)")
+    # Other matters between the same acquirer and target (successive funding
+    # rounds, several assets from one seller): reads the party_page ids just
+    # attached, so it runs after build_party_pages.
+    same_party_linked = link_same_party_mergers(enriched)
+    if same_party_linked:
+        print(f"  Linked other matters between the same parties for {same_party_linked} merger(s)")
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     DATA_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

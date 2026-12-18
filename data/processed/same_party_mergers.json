@@ -1,0 +1,10 @@
+{
+  "_README": "Hand overrides for the 'other matters between these parties' links (scripts/generate/static_data/same_parties.py), which are otherwise worked out at generation time: two matters are linked when they share an acquirer and a target party page (related_parties.json groups decide which names count as one party), or when their merger names are the same. A matter's refile partner from related_mergers.json is never listed, since it already has its own link. `added` links a pair the rule misses and `excluded` unlinks one it wrongly finds, each { \"from\": \"...\", \"to\": \"...\" } plus an optional \"note\"; order within a pair doesn't matter. `labels` gives a matter short text shown beside it wherever it is listed (e.g. which funding round it was).",
+  "added": [],
+  "excluded": [],
+  "labels": {
+    "WA-55004": "Series E",
+    "WA-45019": "Series F",
+    "WA-60061": "Series G"
+  }
+}
