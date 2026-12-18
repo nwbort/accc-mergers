@@ -1,6 +1,6 @@
 {
   "total_mergers": 364,
-  "total_waivers": 627,
+  "total_waivers": 630,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 321,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 596,
+    "Approved": 599,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.20255183413078,
-    "median_days": 22,
-    "average_business_days": 14.62200956937799,
-    "median_business_days": 15
+    "average_days": 21.1984126984127,
+    "median_days": 22.0,
+    "average_business_days": 14.623809523809523,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 283
+      "count": 286
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 131
+      "count": 132
     },
     {
       "name": "Computer System Design and Related Services",
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 74
+      "count": 75
     },
     {
       "name": "Software Publishing",
@@ -220,6 +220,39 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-60071",
+      "merger_name": "GTB Private Capital \u2013 Majority interest in Zagga Holdings",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:34:26+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-60070",
+      "merger_name": "Imagine Corporate Services \u2013 Imagine Education Group",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:34:12+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-95054",
+      "merger_name": "OEP X \u2013 Nexora",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:33:54+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-20046",
       "merger_name": "Autosports Group - Mercedes-Benz Parramatta and Castle Hill, Chery Castle Hill",
       "determination": "Approved",
@@ -316,39 +349,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-70056",
-      "merger_name": "Scan Global Logistics - LDI Logistics",
-      "determination": "Approved",
-      "determination_date": "2026-12-15T12:00:00Z",
-      "page_modified_datetime": "2026-12-16T10:58:46+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-55050",
-      "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
-      "determination": "Approved",
-      "determination_date": "2026-12-14T12:00:00Z",
-      "page_modified_datetime": "2026-12-14T18:30:38+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-25067",
-      "merger_name": "Irth Solutions \u2013 Mipela GeoSolutions",
-      "determination": "Approved",
-      "determination_date": "2026-12-14T12:00:00Z",
-      "page_modified_datetime": "2026-12-14T18:14:52+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]

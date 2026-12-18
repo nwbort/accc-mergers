@@ -2,6 +2,48 @@
   "shard": 51,
   "shard_count": 256,
   "parties": {
+    "adler-investments-pty-ltd": {
+      "id": "adler-investments-pty-ltd",
+      "canonical_name": "Adler Investments Pty Ltd",
+      "members": [
+        {
+          "name": "Adler Investments Pty Ltd",
+          "identifier": "117 444 309",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-60070",
+            "merger_name": "Imagine Corporate Services \u2013 Imagine Education Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": "2026-12-18T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "ash-promotions-pty-ltd": {
       "id": "ash-promotions-pty-ltd",
       "canonical_name": "Ash Promotions Pty Ltd",
