@@ -87,9 +87,16 @@
     {
       "code": "3109",
       "name": "Other Heavy and Civil Engineering Construction",
-      "merger_count": 29,
-      "notification_count": 14,
+      "merger_count": 30,
+      "notification_count": 15,
       "waiver_count": 15
+    },
+    {
+      "code": "3020",
+      "name": "Non-Residential Building Construction",
+      "merger_count": 27,
+      "notification_count": 11,
+      "waiver_count": 16
     },
     {
       "code": "3911",
@@ -97,13 +104,6 @@
       "merger_count": 26,
       "notification_count": 11,
       "waiver_count": 15
-    },
-    {
-      "code": "3020",
-      "name": "Non-Residential Building Construction",
-      "merger_count": 26,
-      "notification_count": 10,
-      "waiver_count": 16
     },
     {
       "code": "2619",
@@ -225,6 +225,13 @@
       "waiver_count": 9
     },
     {
+      "code": "3019",
+      "name": "Other Residential Building Construction",
+      "merger_count": 17,
+      "notification_count": 8,
+      "waiver_count": 9
+    },
+    {
       "code": "2419",
       "name": "Other Professional and Scientific Equipment Manufacturing",
       "merger_count": 17,
@@ -244,13 +251,6 @@
       "merger_count": 16,
       "notification_count": 10,
       "waiver_count": 6
-    },
-    {
-      "code": "3019",
-      "name": "Other Residential Building Construction",
-      "merger_count": 16,
-      "notification_count": 7,
-      "waiver_count": 9
     },
     {
       "code": "6420",
@@ -407,6 +407,13 @@
       "waiver_count": 4
     },
     {
+      "code": "3101",
+      "name": "Road and Bridge Construction",
+      "merger_count": 11,
+      "notification_count": 5,
+      "waiver_count": 6
+    },
+    {
       "code": "4231",
       "name": "Hardware and Building Supplies Retailing",
       "merger_count": 11,
@@ -465,13 +472,6 @@
     {
       "code": "3499",
       "name": "Other Machinery and Equipment Wholesaling n.e.c.",
-      "merger_count": 10,
-      "notification_count": 4,
-      "waiver_count": 6
-    },
-    {
-      "code": "3101",
-      "name": "Road and Bridge Construction",
       "merger_count": 10,
       "notification_count": 4,
       "waiver_count": 6
@@ -1296,6 +1296,13 @@
       "waiver_count": 1
     },
     {
+      "code": "2034",
+      "name": "Concrete Product Manufacturing",
+      "merger_count": 3,
+      "notification_count": 3,
+      "waiver_count": 0
+    },
+    {
       "code": "2449",
       "name": "Other Domestic Appliance Manufacturing",
       "merger_count": 3,
@@ -1567,13 +1574,6 @@
       "merger_count": 2,
       "notification_count": 1,
       "waiver_count": 1
-    },
-    {
-      "code": "2034",
-      "name": "Concrete Product Manufacturing",
-      "merger_count": 2,
-      "notification_count": 2,
-      "waiver_count": 0
     },
     {
       "code": "2393",
@@ -2570,8 +2570,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 990,
-  "total_notifications": 363,
+  "total_mergers": 991,
+  "total_notifications": 364,
   "total_waivers": 627,
   "total_industries": 367
 }

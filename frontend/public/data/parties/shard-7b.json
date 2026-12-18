@@ -274,6 +274,42 @@
         "completed_count": 1
       }
     },
+    "daniel-kleinitz": {
+      "id": "daniel-kleinitz",
+      "canonical_name": "Daniel Kleinitz",
+      "members": [
+        {
+          "name": "Daniel Kleinitz",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-05070",
+            "merger_name": "Evolution Precast Systems Holdings \u2013 North-Vic Construction & Bridge Plant",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-17T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "hi-tech-coatings-international-b-v": {
       "id": "hi-tech-coatings-international-b-v",
       "canonical_name": "Hi-Tech Coatings International B.V.",

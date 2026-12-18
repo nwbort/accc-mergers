@@ -86,6 +86,42 @@
         "completed_count": 1
       }
     },
+    "bridge-plant-pty-ltd": {
+      "id": "bridge-plant-pty-ltd",
+      "canonical_name": "Bridge Plant Pty. Ltd.",
+      "members": [
+        {
+          "name": "BRIDGE PLANT PTY. LTD.",
+          "identifier": "79 101 477 703",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-05070",
+            "merger_name": "Evolution Precast Systems Holdings \u2013 North-Vic Construction & Bridge Plant",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-17T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "cmax-clinical-research-pty-ltd": {
       "id": "cmax-clinical-research-pty-ltd",
       "canonical_name": "Cmax Clinical Research Pty Ltd",

@@ -1,6 +1,16 @@
 {
   "events": [
     {
+      "type": "questionnaire",
+      "title": "Phase 1 consultation",
+      "date": "2026-12-18T12:00:00Z",
+      "merger_id": "MN-05070",
+      "merger_name": "Evolution Precast Systems Holdings \u2013 North-Vic Construction & Bridge Plant",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false,
+      "url_gh": "/mergers/MN-05070/Evolution Precast Systems Holdings \u2013 North-Vic Construction and Bridge Plant - Questionnaire.pdf"
+    },
+    {
       "type": "phase_1_determination",
       "title": "Phase 1 - initial assessment determination: Approved",
       "date": "2026-12-18T12:00:00Z",
@@ -9,6 +19,15 @@
       "stage": "Phase 1 - initial assessment",
       "is_waiver": false,
       "url_gh": "/mergers/MN-20046/Autosports - Straightforward Phase 1 determination without conditions - 17 December 2026.pdf"
+    },
+    {
+      "type": "notified",
+      "title": "Merger notified to ACCC",
+      "date": "2026-12-17T12:00:00Z",
+      "merger_id": "MN-05070",
+      "merger_name": "Evolution Precast Systems Holdings \u2013 North-Vic Construction & Bridge Plant",
+      "stage": "Phase 1 - initial assessment",
+      "is_waiver": false
     },
     {
       "type": "waiver_determination",
@@ -642,6 +661,6 @@
       "url_gh": "/mergers/MN-75059/MGIF SERV - Phase 1 determination - 4 December 2026.pdf"
     }
   ],
-  "count": 65,
+  "count": 67,
   "days_back": 14
 }

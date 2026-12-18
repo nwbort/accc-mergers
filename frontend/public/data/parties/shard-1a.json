@@ -122,6 +122,42 @@
         "completed_count": 1
       }
     },
+    "evolution-precast-systems-holdings-aust-pty-ltd": {
+      "id": "evolution-precast-systems-holdings-aust-pty-ltd",
+      "canonical_name": "Evolution Precast Systems Holdings (Aust) Pty Ltd",
+      "members": [
+        {
+          "name": "EVOLUTION PRECAST SYSTEMS HOLDINGS (AUST) PTY LTD",
+          "identifier": "53 651 491 557",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-05070",
+            "merger_name": "Evolution Precast Systems Holdings \u2013 North-Vic Construction & Bridge Plant",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-17T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "finxl-professional-services-pty-ltd": {
       "id": "finxl-professional-services-pty-ltd",
       "canonical_name": "FinXL Professional Services Pty Ltd",
