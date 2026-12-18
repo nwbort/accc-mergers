@@ -348,6 +348,11 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "MM FASTENERS PTY LIMITED",
+          "identifier": "96 657 573 236",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "MM SECURITY SUPPLIES PTY LIMITED",
           "identifier": "14 670 314 913",
           "identifier_type": "ABN"
@@ -356,10 +361,27 @@
           "name": "MML HOLDINGS LIMITED",
           "identifier": "55 084 402 380",
           "identifier_type": "ABN"
+        },
+        {
+          "name": "SYNERGY BUSINESS SYSTEMS PTY LTD",
+          "identifier": "98 142 397 886",
+          "identifier_type": "ABN"
         }
       ],
       "mergers": {
         "acquirer": [
+          {
+            "merger_id": "MN-10055",
+            "merger_name": "Synergy Business Systems - BBF Industrial",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-10T12:00:00Z",
+            "determination_date": null
+          },
           {
             "merger_id": "MN-65031",
             "merger_name": "Metal Manufactures - BayWa Solar Systems",
@@ -386,20 +408,7 @@
           }
         ],
         "target": [],
-        "other": [
-          {
-            "merger_id": "MN-10055",
-            "merger_name": "Synergy Business Systems - BBF Industrial",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-12-10T12:00:00Z",
-            "determination_date": null
-          }
-        ]
+        "other": []
       },
       "merger_count": 3,
       "phase_1_count": 3,

@@ -576,11 +576,6 @@
       "merger_count": 2
     },
     {
-      "id": "action-supermarkets-pty-ltd",
-      "name": "Action Supermarkets Pty Ltd",
-      "merger_count": 2
-    },
-    {
       "id": "adobe",
       "name": "Adobe",
       "merger_count": 2
@@ -1348,6 +1343,11 @@
     {
       "id": "schneider-electric",
       "name": "Schneider Electric",
+      "merger_count": 2
+    },
+    {
+      "id": "service-stream",
+      "name": "Service Stream",
       "merger_count": 2
     },
     {
@@ -8556,16 +8556,6 @@
       "merger_count": 1
     },
     {
-      "id": "ldi-logistics-inc",
-      "name": "LDI Logistics, Inc.",
-      "merger_count": 1
-    },
-    {
-      "id": "ldi-ltd-llc",
-      "name": "LDI Ltd., LLC",
-      "merger_count": 1
-    },
-    {
       "id": "le-n-activos-aeron-uticos-s-l-u",
       "name": "Le\u00f3n Activos Aeron\u00e1uticos, S.L.U.",
       "merger_count": 1
@@ -9601,11 +9591,6 @@
       "merger_count": 1
     },
     {
-      "id": "mm-fasteners-pty-limited",
-      "name": "Mm Fasteners Pty Limited",
-      "merger_count": 1
-    },
-    {
       "id": "mmz-21-pty-ltd",
       "name": "Mmz 21 Pty Ltd",
       "merger_count": 1
@@ -10372,7 +10357,7 @@
     },
     {
       "id": "oia-global-australia-pty-ltd",
-      "name": "Oia Global (Australia) Pty Ltd",
+      "name": "OIA Global",
       "merger_count": 1
     },
     {
@@ -10548,11 +10533,6 @@
     {
       "id": "orbenovo-advisory-llp",
       "name": "OrbeNovo Advisory LLP",
-      "merger_count": 1
-    },
-    {
-      "id": "oregon-international-afc-australia-pty-ltd",
-      "name": "Oregon International Afc (Australia) Pty Ltd",
       "merger_count": 1
     },
     {
@@ -10838,16 +10818,6 @@
     {
       "id": "perpetual-trustees-w-a-ltd",
       "name": "Perpetual Trustees W.A. Ltd",
-      "merger_count": 1
-    },
-    {
-      "id": "persol-apac-business-support-services-sdn-bhd",
-      "name": "PERSOL APAC Business Support Services Sdn. Bhd",
-      "merger_count": 1
-    },
-    {
-      "id": "persol-asia-pacific-pte-ltd",
-      "name": "PERSOL Asia Pacific Pte Ltd",
       "merger_count": 1
     },
     {
@@ -11596,11 +11566,6 @@
       "merger_count": 1
     },
     {
-      "id": "regional-property-holdings-pty-ltd",
-      "name": "Regional Property Holdings Pty Ltd",
-      "merger_count": 1
-    },
-    {
       "id": "regis-aged-care-pty-ltd",
       "name": "Regis Aged Care Pty Ltd",
       "merger_count": 1
@@ -12146,8 +12111,8 @@
       "merger_count": 1
     },
     {
-      "id": "scan-global-logistics-pty-ltd",
-      "name": "Scan Global Logistics Pty Ltd",
+      "id": "scan-global-logistics",
+      "name": "Scan Global Logistics",
       "merger_count": 1
     },
     {
@@ -12286,16 +12251,6 @@
       "merger_count": 1
     },
     {
-      "id": "service-stream-limited",
-      "name": "Service Stream Limited",
-      "merger_count": 1
-    },
-    {
-      "id": "service-stream-maintenance-pty-ltd",
-      "name": "Service Stream Maintenance Pty Ltd",
-      "merger_count": 1
-    },
-    {
       "id": "sesac-holdings-inc",
       "name": "SESAC Holdings, Inc",
       "merger_count": 1
@@ -12308,16 +12263,6 @@
     {
       "id": "sg-fleet",
       "name": "SG Fleet",
-      "merger_count": 1
-    },
-    {
-      "id": "sgl-australia-pty-ltd",
-      "name": "Sgl Australia Pty Ltd",
-      "merger_count": 1
-    },
-    {
-      "id": "sgl-group-aps",
-      "name": "SGL Group ApS",
       "merger_count": 1
     },
     {
@@ -12448,11 +12393,6 @@
     {
       "id": "sinopec-hong-kong-limited",
       "name": "Sinopec (Hong Kong) Limited",
-      "merger_count": 1
-    },
-    {
-      "id": "skill-us-bidco-inc",
-      "name": "Skill US BidCo Inc.",
       "merger_count": 1
     },
     {
@@ -13201,11 +13141,6 @@
       "merger_count": 1
     },
     {
-      "id": "superior-intermediate-llc",
-      "name": "Superior Intermediate LLC",
-      "merger_count": 1
-    },
-    {
       "id": "superloop-limited",
       "name": "Superloop Limited",
       "merger_count": 1
@@ -13318,11 +13253,6 @@
     {
       "id": "synack-inc",
       "name": "Synack, Inc.",
-      "merger_count": 1
-    },
-    {
-      "id": "synergy-business-systems-pty-ltd",
-      "name": "Synergy Business Systems Pty Ltd",
       "merger_count": 1
     },
     {
@@ -15581,5 +15511,5 @@
       "merger_count": 1
     }
   ],
-  "total_parties": 3116
+  "total_parties": 3102
 }

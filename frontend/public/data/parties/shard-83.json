@@ -866,6 +866,65 @@
         "completed_count": 1
       }
     },
+    "service-stream": {
+      "id": "service-stream",
+      "canonical_name": "Service Stream",
+      "members": [
+        {
+          "name": "SERVICE STREAM LIMITED",
+          "identifier": "46 072 369 870",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "SERVICE STREAM MAINTENANCE PTY LTD",
+          "identifier": "87 081 540 847",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-25066",
+            "merger_name": "Service Stream - Programmed",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-11T12:00:00Z",
+            "determination_date": null
+          },
+          {
+            "merger_id": "MN-50022",
+            "merger_name": "Service Stream \u2013 RiE",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-06-11T12:00:00Z",
+            "determination_date": "2026-07-03T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 2,
+      "phase_1_count": 2,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      },
+      "waiver_duration": null
+    },
     "time-design-international-pte-ltd": {
       "id": "time-design-international-pte-ltd",
       "canonical_name": "Kakaku.com",

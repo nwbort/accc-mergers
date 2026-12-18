@@ -259,6 +259,11 @@
       "canonical_name": "Metcash",
       "members": [
         {
+          "name": "ACTION SUPERMARKETS PTY LTD",
+          "identifier": "28 693 656 843",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "HOME TIMBER & HARDWARE GROUP PTY LTD",
           "identifier": "64 004 037 049",
           "identifier_type": "ABN"
@@ -277,21 +282,6 @@
       "mergers": {
         "acquirer": [
           {
-            "merger_id": "WA-20052",
-            "merger_name": "Home Timber & Hardware - Mitre 10, Picton NSW",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-10-27T12:00:00Z",
-            "determination_date": "2026-11-19T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": [
-          {
             "merger_id": "MN-65046",
             "merger_name": "Metcash \u2013 15 Peries IGA Stores and Independent Produce Professionals",
             "is_waiver": false,
@@ -302,6 +292,18 @@
             "phase": "Phase 1",
             "notification_date": "2026-12-14T12:00:00Z",
             "determination_date": null
+          },
+          {
+            "merger_id": "WA-20052",
+            "merger_name": "Home Timber & Hardware - Mitre 10, Picton NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-27T12:00:00Z",
+            "determination_date": "2026-11-19T12:00:00Z"
           },
           {
             "merger_id": "WA-35023",
@@ -315,7 +317,9 @@
             "notification_date": "2026-05-26T12:00:00Z",
             "determination_date": "2026-06-22T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
       "merger_count": 3,
       "phase_1_count": 1,

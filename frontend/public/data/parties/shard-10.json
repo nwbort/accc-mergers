@@ -241,8 +241,18 @@
     },
     "oia-global-australia-pty-ltd": {
       "id": "oia-global-australia-pty-ltd",
-      "canonical_name": "Oia Global (Australia) Pty Ltd",
+      "canonical_name": "OIA Global",
       "members": [
+        {
+          "name": "LDI Logistics, Inc.",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "LDI Ltd., LLC",
+          "identifier": null,
+          "identifier_type": null
+        },
         {
           "name": "OIA GLOBAL (AUSTRALIA) PTY LTD",
           "identifier": "82 681 383 997",
@@ -251,6 +261,11 @@
         {
           "name": "OIA GLOBAL HOLDINGS (AUSTRALIA) PTY LTD",
           "identifier": "62 681 308 001",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "OREGON INTERNATIONAL AFC (AUSTRALIA) PTY LTD",
+          "identifier": "26 681 384 001",
           "identifier_type": "ABN"
         }
       ],
