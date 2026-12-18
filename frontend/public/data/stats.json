@@ -1,6 +1,6 @@
 {
   "total_mergers": 364,
-  "total_waivers": 630,
+  "total_waivers": 632,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 321,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 599,
+    "Approved": 601,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.1984126984127,
+    "average_days": 21.199367088607595,
     "median_days": 22.0,
-    "average_business_days": 14.623809523809523,
+    "average_business_days": 14.626582278481013,
     "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 286
+      "count": 287
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 132
+      "count": 133
     },
     {
       "name": "Computer System Design and Related Services",
@@ -198,6 +198,16 @@
       "is_refiled": false
     },
     {
+      "merger_id": "WA-15064",
+      "merger_name": "Heidelberg Materials Australia \u2013 Freehold interest in land owned by MGH",
+      "status": "Assessment completed",
+      "accc_determination": "Approved",
+      "effective_notification_datetime": "2026-12-03T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:35:58+11:00",
+      "is_waiver": true,
+      "is_refiled": false
+    },
+    {
       "merger_id": "WA-70056",
       "merger_name": "Scan Global Logistics - LDI Logistics",
       "status": "Assessment completed",
@@ -206,19 +216,31 @@
       "page_modified_datetime": "2026-12-16T10:58:46+11:00",
       "is_waiver": true,
       "is_refiled": false
-    },
-    {
-      "merger_id": "MN-15046",
-      "merger_name": "Boston Scientific Corporation - Penumbra",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-04T11:30:27+11:00",
-      "is_waiver": false,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "WA-15061",
+      "merger_name": "dormakaba Holding AG \u2013 dormakaba group",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:37:14+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-15064",
+      "merger_name": "Heidelberg Materials Australia \u2013 Freehold interest in land owned by MGH",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:35:58+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
     {
       "merger_id": "WA-60071",
       "merger_name": "GTB Private Capital \u2013 Majority interest in Zagga Holdings",
@@ -327,28 +349,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-65051",
-      "merger_name": "MBB Group - The Commercial Advisory Partnership",
-      "determination": "Approved",
-      "determination_date": "2026-12-16T12:00:00Z",
-      "page_modified_datetime": "2026-12-16T16:49:49+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-80056",
-      "merger_name": "Cognizant \u2013 DyFlex",
-      "determination": "Approved",
-      "determination_date": "2026-12-16T12:00:00Z",
-      "page_modified_datetime": "2026-12-16T11:12:30+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

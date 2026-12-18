@@ -44,6 +44,48 @@
         "completed_count": 1
       }
     },
+    "dormakaba-holding-ag-dk-holding": {
+      "id": "dormakaba-holding-ag-dk-holding",
+      "canonical_name": "dormakaba Holding AG (dk Holding)",
+      "members": [
+        {
+          "name": "dormakaba Holding AG (dk Holding)",
+          "identifier": "Commercial Register of the Canton of Zurich  CH107.791.082",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-15061",
+            "merger_name": "dormakaba Holding AG \u2013 dormakaba group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-18T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 20,
+        "completed_count": 1
+      }
+    },
     "esperance-motor-group-pty-ltd": {
       "id": "esperance-motor-group-pty-ltd",
       "canonical_name": "Esperance Motor Group Pty Ltd",
