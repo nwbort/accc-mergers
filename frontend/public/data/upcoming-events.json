@@ -3,26 +3,6 @@
     {
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
-      "date": "2026-12-18T12:00:00Z",
-      "merger_id": "MN-05067",
-      "merger_name": "Coles - supermarket site in Whitby, WA",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-12-14T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
-      "date": "2026-12-18T12:00:00Z",
-      "merger_id": "MN-10055",
-      "merger_name": "Synergy Business Systems - BBF Industrial",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-12-10T12:00:00Z"
-    },
-    {
-      "type": "consultation_due",
-      "event_type_display": "Consultation responses due",
       "date": "2026-12-21T12:00:00Z",
       "merger_id": "MN-25066",
       "merger_name": "Service Stream - Programmed",
@@ -381,6 +361,16 @@
       "effective_notification_datetime": "2026-12-14T12:00:00Z"
     },
     {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-16T12:00:00Z",
+      "merger_id": "MN-15063",
+      "merger_name": "Uber \u2013 Delivery Hero",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-16T12:00:00Z"
+    },
+    {
       "type": "tribunal_hearing",
       "event_type_display": "Tribunal hearing",
       "date": "2027-03-30T12:00:00Z",
@@ -393,6 +383,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 39,
+  "count": 38,
   "days_ahead": 60
 }
