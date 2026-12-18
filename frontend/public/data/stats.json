@@ -1,6 +1,6 @@
 {
   "total_mergers": 364,
-  "total_waivers": 633,
+  "total_waivers": 634,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 323,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 602,
+    "Approved": 603,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.205371248025276,
-    "median_days": 22,
-    "average_business_days": 14.63349131121643,
-    "median_business_days": 15
+    "average_days": 21.197160883280755,
+    "median_days": 22.0,
+    "average_business_days": 14.629337539432177,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -61,7 +61,7 @@
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 133
+      "count": 134
     },
     {
       "name": "Computer System Design and Related Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-25071",
+      "merger_name": "Associated Planners Financial Services - Treysta Wealth Management",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T17:03:06+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-75068",
       "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Not approved",
       "determination_date": "2026-12-17T12:00:00Z",
       "page_modified_datetime": "2026-12-17T17:24:16+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-85074",
-      "merger_name": "Redwood Software International - Stonebranch",
-      "determination": "Approved",
-      "determination_date": "2026-12-17T12:00:00Z",
-      "page_modified_datetime": "2026-12-17T17:23:04+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
