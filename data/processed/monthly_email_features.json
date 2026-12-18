@@ -1,0 +1,105 @@
+{
+  "_README": "The site features the monthly email can spotlight in its 'On the site' card. An issue names one by id in data/processed/monthly_email.json (`feature`); an issue that names none gets the `rotation` entry for the month it covers ('11' is the November issue, sent early December). Each feature needs an `id`, a `title`, a `description` and a `path` on mergers.fyi (or an absolute `href`), and may carry an `eyebrow` (the small line over the title, 'On the site' if left out), a `cta` (the link's words) and `art`: a picture served from the site, {path, width, height} in CSS pixels, which makes it the tall card. Write each one so it stands alone: it is all a reader sees of the feature. Anything starting with an underscore is ignored.",
+  "rotation": {
+    "_README": "Keyed by the month an issue covers. The quarter-end months point at the quarterly report, because the report for that quarter is published as the email goes out.",
+    "01": "follow-a-merger",
+    "02": "current-status",
+    "03": "quarterly-report",
+    "04": "phase-2-tracker",
+    "05": "estimates",
+    "06": "quarterly-report",
+    "07": "questionnaires",
+    "08": "industries-and-parties",
+    "09": "quarterly-report",
+    "10": "refiled-waivers",
+    "11": "australia-merged",
+    "12": "quarterly-report"
+  },
+  "features": [
+    {
+      "id": "australia-merged",
+      "title": "Australia Merged",
+      "description": "Year one of mandatory merger review as a deck of cards, with five guess-the-answer questions along the way. How well do you know 2026?",
+      "path": "/merged",
+      "cta": "Play the year in review",
+      "art": {"path": "/email/australia-merged-promo.png", "width": 190, "height": 230}
+    },
+    {
+      "id": "follow-a-merger",
+      "title": "Follow a merger, or a whole industry",
+      "description": "Press Track on any matter and the bell in the menu collects what happens to it: a determination, a new document, a phase 2 referral, a date that moves. Follow an industry to see every new filing tagged to it.",
+      "path": "/faq#follow-a-merger",
+      "cta": "How following works"
+    },
+    {
+      "id": "current-status",
+      "title": "How fast is the ACCC deciding right now?",
+      "description": "Recent decision times for Phase 1 reviews and waivers, over the last 30 or 90 days, set against the all-time baseline.",
+      "path": "/current-status",
+      "cta": "See the current status"
+    },
+    {
+      "id": "quarterly-report",
+      "title": "The quarterly merger report",
+      "description": "Volumes, clearance rates, timing, industries and Tribunal reviews for each quarter, on one page and as a PDF.",
+      "path": "/quarterly",
+      "cta": "Read the latest report"
+    },
+    {
+      "id": "phase-2-tracker",
+      "title": "Every Phase 2 review in one place",
+      "description": "Where each in-depth review stands against its statutory milestones, and how the finished ones ended.",
+      "path": "/phase-2",
+      "cta": "Open the Phase 2 tracker"
+    },
+    {
+      "id": "estimates",
+      "title": "How long will this one take?",
+      "description": "Each open notification carries an estimate of how long its Phase 1 review is likely to run, drawn from finished reviews whose questionnaires were a similar length, and an estimate of how long the parties spent in pre-notification.",
+      "path": "/mergers",
+      "cta": "Browse open matters"
+    },
+    {
+      "id": "questionnaires",
+      "title": "Read what the ACCC is asking the market",
+      "description": "The questionnaire the ACCC sends to market participants sits on each matter's page, question by question.",
+      "path": "/mergers",
+      "cta": "Find a matter"
+    },
+    {
+      "id": "industries-and-parties",
+      "title": "Every deal in a sector, or by one company",
+      "description": "Industry pages group matters by ANZSIC code, from a whole division down to a single class. Party pages gather every deal a company has been part of, as acquirer or target.",
+      "path": "/industries",
+      "cta": "Explore industries"
+    },
+    {
+      "id": "refiled-waivers",
+      "title": "Declined waiver? Often not the end of the road",
+      "description": "Which waivers the ACCC declined came back as formal notifications, and how they fared.",
+      "path": "/refiled-notifications",
+      "cta": "See refiled waivers"
+    },
+    {
+      "id": "analysis",
+      "title": "The numbers behind the regime",
+      "description": "Monthly volumes, the open caseload, Phase 1 times by industry and who at the ACCC decides mergers and waivers.",
+      "path": "/analysis",
+      "cta": "Open the analysis"
+    },
+    {
+      "id": "keyboard-shortcuts",
+      "title": "Find any matter in two keystrokes",
+      "description": "Press Ctrl K (or Cmd K on a Mac) anywhere on the site to search every matter, industry and page. Press ? to see the rest of the shortcuts.",
+      "path": "/",
+      "cta": "Try it on the site"
+    },
+    {
+      "id": "commentary",
+      "title": "Commentary on notable matters",
+      "description": "Short notes on matters worth a closer look, beside the register's own record.",
+      "path": "/commentary",
+      "cta": "Read the commentary"
+    }
+  ]
+}
