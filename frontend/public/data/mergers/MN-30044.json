@@ -1,12 +1,14 @@
 {
   "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ampol-%E2%80%93-evie-networks",
   "merger_name": "Ampol \u2013 Evie Networks",
-  "status": "Under assessment",
+  "status": "Assessment completed",
   "merger_id": "MN-30044",
   "effective_notification_datetime": "2026-11-13T12:00:00Z",
   "original_notification_datetime": "2026-11-13T12:00:00Z",
   "stage": "Phase 1 - initial assessment",
   "end_of_determination_period": "2027-01-13T12:00:00Z",
+  "determination_publication_date": "2026-12-18T12:00:00Z",
+  "accc_determination": "Approved",
   "consultation_response_due_date": "2026-11-23T12:00:00Z",
   "acquirers": [
     {
@@ -38,7 +40,7 @@
       "name": "On Selling Electricity and Electricity Market Operation"
     }
   ],
-  "merger_description": "Ampol Energy Pty Ltd, a wholly owned subsidiary of Ampol Limited, (**Ampol**) proposes to acquire 100% of the shares in Fast Cities Australia Pty Ltd trading as Evie Networks (**Evie Networks**) (the **Acquisition**).\n\nAmpol is a transport energy provider which engages in purchasing, refining, and distributing petroleum products in Australia and has a network of fuel and retail convenience sites. Ampol also has operations and interests across Singapore, New Zealand, Philippines and the United States of America. In addition, Ampol has an energy solutions business focused on electric vehicle charging and renewable fuels.\n\nAmpol has an electric vehicle (**EV**) charging network which operates under the AmpCharge brand with approximately 400 charging bays across 104 sites in all states and territories other than South Australia, Tasmania and the Northern Territory.\n\nEvie Networks is an EV charging infrastructure company with an EV charging network operating under the Evie brand with approximately 1,000 charging bays across 323 sites in all states and territories in Australia. Evie also operates 33 managed sites. Shares in Evie Networks are held by:\n\n* Fast Cities Nominees Pty Ltd as trustee for the bare trust in favour of LFSP Beneficiaries\n* St Baker Fund II Co-Invest Pty Ltd as trustee for the St Baker Fund II Co-Investment Trust\n* St Baker Energy Holdings Pty Ltd as trustee for the St Baker Energy Innovation Trust\n* One Managed Investment Funds Limited as custodian for One Fund Services Ltd as trustee for the StB Capital Partners Energy Transition Fund II, and\n* RACQ Operations Pty Ltd.",
+  "merger_description": "Ampol Energy Pty Ltd, a wholly owned subsidiary of Ampol Limited (**Ampol**), proposes to acquire 100% of the shares in Fast Cities Australia Pty Ltd trading as Evie Networks (**Evie Networks**) (the **Acquisition**).\n\nAmpol is a transport energy provider which engages in purchasing, refining, and distributing petroleum products in Australia and has a network of fuel and retail convenience sites. Ampol also has operations and interests across Singapore, New Zealand, Philippines and the United States of America. In addition, Ampol has an energy solutions business focused on electric vehicle charging and renewable fuels.\n\nAmpol has an electric vehicle (**EV**) charging network which operates under the AmpCharge brand with approximately 400 charging bays across 104 sites in all states and territories other than South Australia, Tasmania and the Northern Territory.\n\nEvie Networks is an EV charging infrastructure company with an EV charging network operating under the Evie brand with approximately 1,000 charging bays across 323 sites in all states and territories in Australia. Evie also operates 33 managed sites. Shares in Evie Networks are held by:\n\n* Fast Cities Nominees Pty Ltd as trustee for the bare trust in favour of LFSP Beneficiaries\n* St Baker Fund II Co-Invest Pty Ltd as trustee for the St Baker Fund II Co-Investment Trust\n* St Baker Energy Holdings Pty Ltd as trustee for the St Baker Energy Innovation Trust\n* One Managed Investment Funds Limited as custodian for One Fund Services Ltd as trustee for the StB Capital Partners Energy Transition Fund II, and\n* RACQ Operations Pty Ltd.",
   "events": [
     {
       "date": "2026-11-16T12:00:00Z",
@@ -54,13 +56,27 @@
       "title": "Merger notified to ACCC",
       "display_title": "Merger notified to ACCC",
       "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-18T12:00:00Z",
+      "title": "Ampol - Evie Networks - Phase 1 determination",
+      "display_title": "Phase 1 - initial assessment determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Ampol%20-%20Evie%20Networks%20-%20Phase%201%20Determination.pdf",
+      "determination_table_content": [
+        {
+          "item": "Reasons for determination",
+          "details": "The reasons for the ACCC\u2019s determination are set out in section 2."
+        }
+      ],
+      "url_gh": "/mergers/MN-30044/Ampol - Evie Networks - Phase 1 Determination.pdf",
+      "is_determination_event": true,
+      "phase": "Phase 1"
     }
   ],
   "is_waiver": false,
-  "accc_determination": null,
   "has_conditions": false,
-  "phase_1_determination": null,
-  "phase_1_determination_date": null,
+  "phase_1_determination": "Approved",
+  "phase_1_determination_date": "2026-12-18T12:00:00Z",
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "has_questionnaire": true,
@@ -133,5 +149,5 @@
     "start_date": "2026-10-28",
     "confidence": "high"
   },
-  "og_card": "notified-to-the-accc.png"
+  "og_card": "cleared-by-the-accc.png"
 }

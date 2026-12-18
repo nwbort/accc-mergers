@@ -3,12 +3,12 @@
   "total_waivers": 633,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 321,
-    "Under assessment": 38,
+    "Assessment completed": 323,
+    "Under assessment": 36,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 313,
+    "Approved": 315,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 319,
+    "cleared": 321,
     "not_cleared": 2,
-    "total": 321,
+    "total": 323,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.475609756097562,
+    "average_days": 29.475757575757576,
     "median_days": 26.0,
-    "average_business_days": 20.1890243902439,
+    "average_business_days": 20.196969696969695,
     "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 66,
-        "percentage": 20.1
+        "percentage": 20.0
       },
       "day20": {
-        "count": 235,
-        "percentage": 71.6
+        "count": 236,
+        "percentage": 71.5
       },
       "day30": {
-        "count": 306,
+        "count": 308,
         "percentage": 93.3
       }
     }
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-75068",
+      "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:49:03+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-01139",
       "merger_name": "Verlinvest \u2013 Oatly",
       "determination": "Approved",
@@ -228,6 +239,17 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "MN-30044",
+      "merger_name": "Ampol \u2013 Evie Networks",
+      "determination": "Approved",
+      "determination_date": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-18T16:43:51+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     },
     {
@@ -324,28 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-17T12:00:00Z",
       "page_modified_datetime": "2026-12-17T17:23:04+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-35060",
-      "merger_name": "Viburnum \u2013 Rangecon",
-      "determination": "Approved",
-      "determination_date": "2026-12-17T12:00:00Z",
-      "page_modified_datetime": "2026-12-17T17:21:57+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-60069",
-      "merger_name": "EQT Fund Management \u2013 Pickles Auctions",
-      "determination": "Approved",
-      "determination_date": "2026-12-17T12:00:00Z",
-      "page_modified_datetime": "2026-12-17T17:20:27+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
