@@ -24,8 +24,12 @@
   display: none;
 }
 
+/* No browser tap highlight: mobile browsers flash a tinted rectangle over the
+   whole tapped element's box, which on the bottom bar is the full-height item,
+   not the pill indicator in it. Every control draws its own state layer. */
 html {
   overflow-y: scroll;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -121,8 +125,16 @@ code {
     transition-duration: 350ms;
     transition-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
   }
+  /* The press itself takes the emphasized curve, with no overshoot. A pill's
+     radius is rounded-full's 9999px, so the spring's overshoot on the way
+     down to 0.75rem would carry it far below zero (clamped to square
+     corners) before it settled: a rectangle flashing up under the pointer.
+     A transition runs on the timing of the state it is heading into, so the
+     release still springs: overshooting upward from 0.75rem only rounds an
+     already-round end. */
   .press-morph:active {
     border-radius: 0.75rem;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
 
   /* Display and headline numbers: M3's emphasized type, heavy and tight. */
