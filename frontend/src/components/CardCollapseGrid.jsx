@@ -16,12 +16,17 @@ const SM_QUERY = '(min-width: 640px)';
 
 // The toggle animates rather than snapping. The grid's height glides between
 // the two sizes (M3's emphasized curve), while revealed cards rise into place
-// one after another and hidden ones fade before the grid closes over them.
+// one after another. Collapsing plays that backwards: the hidden cards sink
+// away bottom card first (the one nearest the button), then the grid closes
+// over them.
 const EXPAND_MS = 450;
-const COLLAPSE_MS = 350;
-const FADE_OUT_MS = 150;
+const COLLAPSE_MS = 250;
+// animate-card-out's duration (tailwind.config.js).
+const CARD_OUT_MS = 180;
 const STAGGER_MS = 35;
 const MAX_STAGGER_MS = 300;
+const OUT_STAGGER_MS = 20;
+const MAX_OUT_STAGGER_MS = 100;
 const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
 
 function matches(query) {
@@ -81,7 +86,7 @@ function CardCollapseGrid({
   visibleDesktop = DEFAULT_VISIBLE_DESKTOP,
 }) {
   const [expanded, setExpanded] = useState(false);
-  // While collapsing, the cards about to hide stay in the grid, fading, until
+  // While collapsing, the cards about to hide stay in the grid, animating out, until
   // the height animation ends and `expanded` actually flips.
   const [collapsing, setCollapsing] = useState(false);
   // The first index the last expand revealed, so only those cards rise in.
@@ -142,7 +147,9 @@ function CardCollapseGrid({
     setCollapsing(true);
     setRevealFrom(null);
     const from = clip.getBoundingClientRect().height;
-    // Let the hidden cards start fading, then close the grid over them.
+    // Let the hidden cards mostly leave, then close the grid over them.
+    const hiddenCount = Math.max(list.children.length - kept, 0);
+    const lastOut = Math.min(Math.max(hiddenCount - 1, 0) * OUT_STAGGER_MS, MAX_OUT_STAGGER_MS);
     const delay = setTimeout(() => {
       cancelAnimation.current = animateHeight(clip, from, to, COLLAPSE_MS, () => {
         // Synchronously, so the cards are hidden before the height is freed.
@@ -151,7 +158,7 @@ function CardCollapseGrid({
           setExpanded(false);
         });
       });
-    }, FADE_OUT_MS / 2);
+    }, lastOut + CARD_OUT_MS * 0.5);
     cancelAnimation.current = () => clearTimeout(delay);
   };
 
@@ -163,20 +170,23 @@ function CardCollapseGrid({
       <ul ref={listRef} className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
           const revealing = expanded && !collapsing && revealFrom !== null && index >= revealFrom;
-          const fading = collapsing && index >= keptWhileCollapsing;
+          const leaving = collapsing && index >= keptWhileCollapsing;
           return (
             // A bare cell: renderBody draws the whole card (MergerGridCard),
             // hover and press motion included.
             <li
               key={getKey(item, index)}
               className={`relative ${visibilityClass(index)} flex-col ${revealing ? 'animate-card-in' : ''} ${
-                fading ? 'opacity-0 !transition-opacity' : ''
+                leaving ? 'animate-card-out' : ''
               }`}
               style={
                 revealing
                   ? { animationDelay: `${Math.min((index - revealFrom) * STAGGER_MS, MAX_STAGGER_MS)}ms` }
-                  : fading
-                    ? { transitionDuration: `${FADE_OUT_MS}ms` }
+                  : leaving
+                    ? {
+                        // Last card first, as the expand's rise in reverse.
+                        animationDelay: `${Math.min((items.length - 1 - index) * OUT_STAGGER_MS, MAX_OUT_STAGGER_MS)}ms`,
+                      }
                     : undefined
               }
             >
