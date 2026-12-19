@@ -117,7 +117,7 @@ export default {
         // Its reverse on "Show less": sinking and shrinking away on M3's
         // emphasized-accelerate curve. `both` so a staggered card holds still
         // until its turn and stays gone after.
-        'card-out': 'cardOut 0.22s cubic-bezier(0.3, 0, 0.8, 0.15) both',
+        'card-out': 'cardOut 0.18s cubic-bezier(0.3, 0, 0.8, 0.15) both',
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
         // /merged: a card's contents springing in as it lands.
         'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',

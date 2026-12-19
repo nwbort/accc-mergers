@@ -20,13 +20,13 @@ const SM_QUERY = '(min-width: 640px)';
 // away bottom card first (the one nearest the button), then the grid closes
 // over them.
 const EXPAND_MS = 450;
-const COLLAPSE_MS = 350;
+const COLLAPSE_MS = 250;
 // animate-card-out's duration (tailwind.config.js).
-const CARD_OUT_MS = 220;
+const CARD_OUT_MS = 180;
 const STAGGER_MS = 35;
 const MAX_STAGGER_MS = 300;
-const OUT_STAGGER_MS = 25;
-const MAX_OUT_STAGGER_MS = 150;
+const OUT_STAGGER_MS = 20;
+const MAX_OUT_STAGGER_MS = 100;
 const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
 
 function matches(query) {
@@ -158,7 +158,7 @@ function CardCollapseGrid({
           setExpanded(false);
         });
       });
-    }, lastOut + CARD_OUT_MS * 0.6);
+    }, lastOut + CARD_OUT_MS * 0.5);
     cancelAnimation.current = () => clearTimeout(delay);
   };
 
