@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadListView, saveListView } from '../mergerListView';
+import { loadListView, saveListView, showsRefiledPill } from '../mergerListView';
 
 beforeEach(() => {
   localStorage.clear();
@@ -25,5 +25,23 @@ describe('mergerListView', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
     expect(() => saveListView('table')).not.toThrow();
     expect(loadListView()).toBe('cards');
+  });
+});
+
+describe('showsRefiledPill', () => {
+  it('marks a matter later re-filed, whatever its status', () => {
+    expect(showsRefiledPill({ is_refiled: true, status: 'Assessment completed' })).toBe(true);
+  });
+
+  it('marks a re-filed matter while it is under assessment, as the dashboard does', () => {
+    expect(showsRefiledPill({ is_refiling: true, status: 'Under assessment' })).toBe(true);
+  });
+
+  it('drops the re-file mark once the matter is decided', () => {
+    expect(showsRefiledPill({ is_refiling: true, status: 'Assessment completed' })).toBe(false);
+  });
+
+  it('leaves an ordinary matter unmarked', () => {
+    expect(showsRefiledPill({ status: 'Under assessment' })).toBe(false);
   });
 });

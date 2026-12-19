@@ -5,6 +5,7 @@ import WaiverBadge from './WaiverBadge';
 import AppealBadge from './AppealBadge';
 import JudicialReviewBadge from './JudicialReviewBadge';
 import RefiledBadge from './RefiledBadge';
+import { showsRefiledPill } from '../utils/mergerListView';
 import MateriallyIncompleteBadge from './MateriallyIncompleteBadge';
 import MateriallyIncompletePending from './MateriallyIncompletePending';
 import { formatDate } from '../utils/dates';
@@ -134,7 +135,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
                     {merger.under_appeal && <AppealBadge glyph />}
                     {merger.under_judicial_review && <JudicialReviewBadge glyph />}
                     {merger.is_waiver && <WaiverBadge glyph />}
-                    {merger.is_refiled && <RefiledBadge glyph />}
+                    {showsRefiledPill(merger) && <RefiledBadge glyph />}
                     {merger.materially_incomplete && <MateriallyIncompleteBadge glyph />}
                   </div>
                   {/* The solid form, as on the cards, so the two views of
@@ -150,7 +151,7 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
                     {merger.under_appeal && <AppealBadge solid />}
                     {merger.under_judicial_review && <JudicialReviewBadge solid />}
                     {merger.is_waiver && <WaiverBadge solid />}
-                    {merger.is_refiled && <RefiledBadge solid />}
+                    {showsRefiledPill(merger) && <RefiledBadge solid />}
                     {merger.materially_incomplete && <MateriallyIncompleteBadge solid />}
                   </div>
                 </td>

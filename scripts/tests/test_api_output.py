@@ -56,7 +56,7 @@ def test_entry_keys_are_pinned():
     )
     keys = set(api._entry(m))
     assert keys <= api.API_ENTRY_KEYS, f"new list field(s) would reach the API: {keys - api.API_ENTRY_KEYS}"
-    always = api.API_ENTRY_KEYS - {"appeal", "under_judicial_review", "materially_incomplete", "reached_phase_2"}
+    always = api.API_ENTRY_KEYS - {"appeal", "under_judicial_review", "materially_incomplete", "reached_phase_2", "is_refiling"}
     assert always <= set(api._entry(_merger())), "a v1 field has disappeared from the list entry"
 
 

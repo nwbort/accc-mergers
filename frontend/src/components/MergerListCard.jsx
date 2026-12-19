@@ -7,6 +7,7 @@ import { getBusinessDayProgress } from '../utils/businessDayProgress';
 import { getOutcomeCardTint } from '../constants/outcomeCard';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 import { mergerPath } from '../utils/slug';
+import { showsRefiledPill } from '../utils/mergerListView';
 import { MERGER_CARD_MOTION } from '../utils/classNames';
 
 /**
@@ -91,7 +92,7 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
           underAppeal: merger.under_appeal,
           underJudicialReview: merger.under_judicial_review,
           waiver: merger.is_waiver,
-          refiled: merger.is_refiled,
+          refiled: showsRefiledPill(merger),
           materiallyIncomplete: merger.materially_incomplete,
         }}
         name={merger.merger_name}
