@@ -24,8 +24,12 @@
   display: none;
 }
 
+/* No browser tap highlight: mobile browsers flash a tinted rectangle over the
+   whole tapped element's box, which on the bottom bar is the full-height item,
+   not the pill indicator in it. Every control draws its own state layer. */
 html {
   overflow-y: scroll;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {

@@ -58,7 +58,7 @@ export const BOTTOM_ITEM =
   'group flex h-full w-full flex-col items-center justify-center gap-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 export const bottomIndicatorClass = (active) =>
   `flex h-8 w-14 items-center justify-center rounded-full transition-all duration-300 ease-spring ${
-    active ? 'bg-secondary-container text-on-secondary-container' : 'text-gray-600 group-hover:bg-gray-900/[0.08]'
+    active ? 'bg-secondary-container text-on-secondary-container' : 'text-gray-600 group-hover:bg-gray-900/[0.08] group-active:bg-gray-900/[0.12]'
   }`;
 export const bottomLabelClass = (active) =>
   `text-[11px] sm:text-xs whitespace-nowrap ${active ? 'font-bold text-gray-900' : 'font-medium text-gray-600'}`;
