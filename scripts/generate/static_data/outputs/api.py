@@ -66,6 +66,7 @@ API_ENTRY_KEYS = frozenset({
     "targets", "other_parties", "anzsic_codes", "pre_notification",
     # Only where they apply:
     "appeal", "under_judicial_review", "materially_incomplete", "reached_phase_2",
+    "is_refiling",
 })
 
 

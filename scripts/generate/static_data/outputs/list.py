@@ -10,7 +10,7 @@ from pathlib import Path
 from scripts.constants import merger_status
 
 from ..enrichment import reached_phase_2
-from ..loaders import FORWARD_REFILE_RELATIONSHIPS
+from ..loaders import BACKWARD_REFILE_RELATIONSHIPS, FORWARD_REFILE_RELATIONSHIPS
 from ..prune import prune_stale_files
 
 LIST_FILE = "list.json"
@@ -117,6 +117,12 @@ def _lightweight(m: dict) -> dict:
     # still on the register is stale. Carried only while true.
     if m.get('materially_incomplete'):
         entry["materially_incomplete"] = True
+    # The other side of is_refiled: this matter is itself the re-file of an
+    # earlier one (stats.py's is_refiled, which the dashboard's recent cards
+    # show). The list shows it as the Refiled pill while the matter is under
+    # assessment. Carried only while true, so the ordinary entry is no larger.
+    if (m.get('related_merger') or {}).get('relationship') in BACKWARD_REFILE_RELATIONSHIPS:
+        entry["is_refiling"] = True
     # A matter that has moved on from Phase 2 to the public benefit phase no
     # longer says "Phase 2" in its stage, but the list's Phase 2 filter should
     # still find it. Carried only where the stage doesn't already say so, so

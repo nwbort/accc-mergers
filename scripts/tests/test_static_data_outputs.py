@@ -2184,6 +2184,22 @@ class TestListGenerate:
         assert by_id['MN-0001']['is_refiled'] is True
         assert by_id['WA-0003']['is_refiled'] is False
 
+    def test_flags_the_later_matter_as_refiling(self, tmp_path):
+        # The re-filed notification carries is_refiling (only while true), so
+        # the list can show the dashboard's Refiled pill on it.
+        mergers = _raw_fixture()
+        mergers[0]['related_merger'] = {
+            'merger_id': 'WA-0003',
+            'relationship': 'refiled_from',
+            'merger_name': 'Epsilon waiver',
+        }
+        enriched = [enrich_merger(m) for m in mergers]
+        list_out.generate(enriched, tmp_path)
+        by_id = {m['merger_id']: m for m in _read_list(tmp_path)}
+        assert by_id['MN-0001']['is_refiling'] is True
+        assert by_id['MN-0001']['is_refiled'] is False
+        assert 'is_refiling' not in by_id['WA-0003']
+
     def test_prunes_the_retired_paginated_files(self, tmp_path):
         mergers_dir = tmp_path / 'mergers'
         mergers_dir.mkdir(parents=True)

@@ -95,6 +95,7 @@ carries, plus `pre_notification`:
 | `materially_incomplete` | Notification held materially incomplete; present only while true |
 | `reached_phase_2` | Went to Phase 2 even though the stage no longer says so; present only while true |
 | `is_refiled` | Later re-filed as a separate matter |
+| `is_refiling` | Itself the re-file of an earlier matter (a declined waiver, or a suspended assessment); present only while true |
 | `effective_notification_datetime`, `determination_publication_date`, `end_of_determination_period` | Register dates (stored at midday UTC; read the date part) |
 | `latest_event_date`, `page_modified_datetime` | When the matter last changed |
 | `acquirers`, `targets`, `other_parties` | `[{name, canonical?: {name}}]` |
