@@ -1,9 +1,10 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import Digest from '../Digest';
 import { dataCache } from '../../utils/dataCache';
+import { DIGEST_SIGNUP_HIDDEN_KEY } from '../../utils/digestSignupDismissal';
 
 function ok(json) {
   return { ok: true, status: 200, json: () => Promise.resolve(json) };
@@ -97,5 +98,72 @@ describe('Digest', () => {
     for (const el of table.querySelectorAll('tr')) expect(el).toHaveAttribute('role', 'row');
     for (const el of table.querySelectorAll('th')) expect(el).toHaveAttribute('role', 'columnheader');
     for (const el of table.querySelectorAll('td')) expect(el).toHaveAttribute('role', 'cell');
+  });
+
+  describe('email signup', () => {
+    const DAY = 24 * 60 * 60 * 1000;
+
+    beforeEach(() => {
+      localStorage.clear();
+      window.turnstile = { render: vi.fn(() => 'widget'), remove: vi.fn(), reset: vi.fn() };
+    });
+
+    afterEach(() => {
+      localStorage.clear();
+      delete window.turnstile;
+    });
+
+    function hiddenForDays() {
+      return (Number(localStorage.getItem(DIGEST_SIGNUP_HIDDEN_KEY)) - Date.now()) / DAY;
+    }
+
+    it('shows the form and its Turnstile widget by default', async () => {
+      renderPage(digest());
+      expect(await screen.findByLabelText('Get this delivered every Monday morning')).toBeInTheDocument();
+      expect(window.turnstile.render).toHaveBeenCalledTimes(1);
+    });
+
+    it('dismisses for about three months, tearing down the widget', async () => {
+      renderPage(digest());
+      fireEvent.click(await screen.findByRole('button', { name: 'Dismiss email signup' }));
+
+      expect(screen.queryByLabelText('Get this delivered every Monday morning')).not.toBeInTheDocument();
+      expect(window.turnstile.remove).toHaveBeenCalledWith('widget');
+      expect(hiddenForDays()).toBeGreaterThan(88);
+      expect(hiddenForDays()).toBeLessThan(93);
+    });
+
+    it('hides for about a year once subscribed, keeping the confirmation', async () => {
+      window.turnstile.render = vi.fn((_el, { callback }) => {
+        callback('token');
+        return 'widget';
+      });
+      renderPage(digest());
+      fireEvent.change(await screen.findByLabelText('Get this delivered every Monday morning'), {
+        target: { value: 'reader@example.com' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+
+      expect(await screen.findByText(/Subscribed!/)).toBeInTheDocument();
+      await waitFor(() => expect(localStorage.getItem(DIGEST_SIGNUP_HIDDEN_KEY)).not.toBeNull());
+      expect(hiddenForDays()).toBeGreaterThan(363);
+      expect(hiddenForDays()).toBeLessThan(367);
+    });
+
+    it('while hidden, renders no form and loads no Turnstile script', async () => {
+      delete window.turnstile;
+      localStorage.setItem(DIGEST_SIGNUP_HIDDEN_KEY, String(Date.now() + DAY));
+      renderPage(digest());
+
+      expect(await screen.findByText('Catch me up')).toBeInTheDocument();
+      expect(screen.queryByLabelText('Get this delivered every Monday morning')).not.toBeInTheDocument();
+      expect(document.querySelector('script[src*="challenges.cloudflare.com"]')).toBeNull();
+    });
+
+    it('comes back once the period has passed', async () => {
+      localStorage.setItem(DIGEST_SIGNUP_HIDDEN_KEY, String(Date.now() - 1));
+      renderPage(digest());
+      expect(await screen.findByLabelText('Get this delivered every Monday morning')).toBeInTheDocument();
+    });
   });
 });

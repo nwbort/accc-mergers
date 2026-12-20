@@ -13,6 +13,12 @@ import { formatDateMedium, formatDigestRange } from '../utils/dates';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTurnstile } from '../hooks/useTurnstile';
 import {
+  DISMISSED_HIDE_MONTHS,
+  SUBSCRIBED_HIDE_MONTHS,
+  hideDigestSignup,
+  isDigestSignupHidden,
+} from '../utils/digestSignupDismissal';
+import {
   DIGEST_COLOR_KEYS,
   DIGEST_COLOR_CLASSES as COLOR_CLASSES,
   MERGER_STATUS,
@@ -330,7 +336,23 @@ function GroupedDeterminationSection({
   );
 }
 
+// The signup, unless the reader subscribed or dismissed it recently
+// (utils/digestSignupDismissal.js). While hidden, the form never mounts, so
+// neither does its Turnstile widget: the challenge script isn't fetched.
 function DigestSignup() {
+  const [hidden, setHidden] = useState(() => isDigestSignupHidden());
+  if (hidden) return null;
+  return (
+    <DigestSignupForm
+      onDismiss={() => {
+        hideDigestSignup(DISMISSED_HIDE_MONTHS);
+        setHidden(true);
+      }}
+    />
+  );
+}
+
+function DigestSignupForm({ onDismiss }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [errorMsg, setErrorMsg] = useState('');
@@ -355,6 +377,8 @@ function DigestSignup() {
         setStatus('error');
         resetTurnstile();
       } else {
+        // Hidden from the next visit on; this one keeps the confirmation.
+        hideDigestSignup(SUBSCRIBED_HIDE_MONTHS);
         setStatus('success');
       }
     } catch {
@@ -378,11 +402,19 @@ function DigestSignup() {
   }
 
   return (
-    <div className={`mb-6 ${CARD} px-5 py-4`}>
+    <div className={`relative mb-6 ${CARD} px-5 py-4`}>
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label="Dismiss email signup"
+        className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-900/[0.08] hover:text-gray-700"
+      >
+        <CloseIcon className="h-3.5 w-3.5" aria-hidden="true" />
+      </button>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
           <div className="flex-1">
-            <label htmlFor="digest-email" className="mb-1 block text-sm font-medium text-gray-700">
+            <label htmlFor="digest-email" className="mb-1 block pr-8 text-sm font-medium text-gray-700">
               Get this delivered every Monday morning
             </label>
             <input
