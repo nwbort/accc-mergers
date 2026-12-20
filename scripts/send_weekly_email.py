@@ -96,6 +96,34 @@ PROMO: dict | None = {
 }
 
 
+# A note from the editor, under the lede: for a week that needs a word of its
+# own (the last digest before a break, a change to the email). Pinned to one
+# digest by `period_start` (the Monday it covers, YYYY-MM-DD), so it can't
+# ride along into a later send if nobody remembers to clear it. `body` is a
+# list of paragraphs, plain text. Set to None for none.
+NOTE: dict | None = {
+    "period_start": "2026-12-14",
+    "title": "See you in the new year",
+    "body": [
+        "That's a wrap on 2026, the first year of mandatory merger review. "
+        "The ACCC's statutory shutdown runs from 23 December to 10 January, "
+        "so this is our last digest of the year.",
+        "The next one lands in mid-January and will catch you up on everything "
+        "over the break. Until then mergers.fyi keeps tracking the register. "
+        "Thanks for reading this year, and have a safe and happy break.",
+    ],
+}
+
+
+def note_for(digest: dict, note: dict | None) -> dict | None:
+    """The note, if it is pinned to this digest's week."""
+    if not note:
+        return None
+    if digest.get("period_start", "")[:10] != note.get("period_start"):
+        return None
+    return note
+
+
 def promo_url(promo: dict) -> str | None:
     """Where a promo links: its `href` as given, else its `path` on the site,
     else nowhere (a teaser for something not yet published)."""
@@ -350,7 +378,9 @@ def _text_section(title: str, headers: list[str], rows: list[list[str]], empty_m
     return "\n".join(lines)
 
 
-def build_text_email(digest: dict, banner: str | None = None, promo: dict | None = PROMO) -> str:
+def build_text_email(
+    digest: dict, banner: str | None = None, promo: dict | None = PROMO, note: dict | None = NOTE,
+) -> str:
     """Build a plain-text version of the weekly digest email."""
     banner = banner or banner_choice()
     date_range = format_date_range(digest["period_start"], digest["period_end"])
@@ -394,6 +424,12 @@ def build_text_email(digest: dict, banner: str | None = None, promo: dict | None
     if ongoing_appeals:
         lines.append(f"Under appeal         : {len(ongoing_appeals)}")
     lines.append("")
+
+    note = note_for(digest, note)
+    if note:
+        lines += [note["title"].upper(), "-" * len(note["title"])]
+        for para in note["body"]:
+            lines += [para, ""]
 
     if promo:
         title = promo["title"]
@@ -1308,6 +1344,29 @@ def _promo_with_art(promo: dict, url: str) -> str:
                 </td>""")
 
 
+def build_note(note: dict | None) -> str:
+    """The editor's note: a ruled block between the lede and the scoreboard."""
+    if not note:
+        return ""
+    paras = "".join(
+        f'<div style="font-size:15px;line-height:23px;color:{BODY_TEXT};padding-top:{6 if i == 0 else 10}px;">{esc(p)}</div>'
+        for i, p in enumerate(note["body"])
+    )
+    return f"""<!-- NOTE -->
+        <tr>
+          <td class="gutter" bgcolor="#ffffff" style="background-color:#ffffff;padding-left:40px;padding-right:40px;padding-top:24px;">
+            <table {FULL_TABLE}>
+              <tr>
+                <td style="border-left:3px solid {GREEN};padding:2px 0 2px 18px;font-family:{FONT};">
+                  <div style="font-size:16px;line-height:22px;font-weight:700;color:{INK};">{esc(note["title"])}</div>
+                  {paras}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>"""
+
+
 def _promo_row(cell: str) -> str:
     """The promo's green cell, in the white gutter row it sits in."""
     return f"""<tr>
@@ -1321,7 +1380,9 @@ def _promo_row(cell: str) -> str:
         </tr>"""
 
 
-def build_html_email(digest: dict, banner: str | None = None, promo: dict | None = PROMO) -> str:
+def build_html_email(
+    digest: dict, banner: str | None = None, promo: dict | None = PROMO, note: dict | None = NOTE,
+) -> str:
     banner = banner or banner_choice()
     date_range = format_date_range(digest["period_start"], digest["period_end"])
     # "none" is an explicit choice for the week, so it outranks the feedback
@@ -1466,6 +1527,8 @@ def build_html_email(digest: dict, banner: str | None = None, promo: dict | None
             <div style="font-size:16px;line-height:26px;color:{BODY_TEXT};padding-top:16px;">{build_lede(c)}</div>
           </td>
         </tr>
+
+        {build_note(note_for(digest, note))}
 
         <!-- SCOREBOARD -->
         <tr>
