@@ -548,31 +548,31 @@ def test_truncate_still_caps_a_long_defining_sentence():
     assert out.endswith("…") and len(out) <= 201
 
 
+
 class TestNote:
     NOTE = {
         "period_start": "2026-12-14",
         "title": "See you in the new year",
-        "body": ["First paragraph.", "Second & last."],
+        "description": "Thanks & goodbye.",
     }
 
     def _week(self, monday):
         return {**_digest(), "period_start": f"{monday}T00:00:00+11:00"}
 
-    def test_the_note_shows_in_its_own_week_in_both_versions(self):
+    def test_the_note_replaces_the_social_strip_in_its_own_week(self):
         digest = self._week("2026-12-14")
-        html = swe.build_html_email(digest, note=self.NOTE)
+        html = swe.build_html_email(digest, banner="social", note=self.NOTE)
         assert "See you in the new year" in html
-        assert "Second &amp; last." in html
-        assert html.index("<!-- NOTE -->") < html.index("<!-- SCOREBOARD -->")
-        text = swe.build_text_email(digest, note=self.NOTE)
-        assert "SEE YOU IN THE NEW YEAR" in text
-        assert "Second & last." in text
+        assert "Thanks &amp; goodbye." in html
+        assert swe.LINKEDIN_URL not in html
+        text = swe.build_text_email(digest, banner="social", note=self.NOTE)
+        assert "See you in the new year" in text
+        assert "Thanks & goodbye." in text
+        assert swe.LINKEDIN_URL not in text
 
-    def test_another_week_does_not_carry_it(self):
+    def test_another_week_keeps_the_strip(self):
         digest = self._week("2027-01-11")
-        assert "<!-- NOTE -->" not in swe.build_html_email(digest, note=self.NOTE)
-        assert "NEW YEAR" not in swe.build_text_email(digest, note=self.NOTE)
-
-    def test_no_note(self):
-        digest = self._week("2026-12-14")
-        assert "<!-- NOTE -->" not in swe.build_html_email(digest, note=None)
+        html = swe.build_html_email(digest, banner="social", note=self.NOTE)
+        assert "<!-- NOTE -->" not in html
+        assert swe.LINKEDIN_URL in html
+        assert "new year" not in swe.build_text_email(digest, banner="social", note=self.NOTE)

@@ -96,22 +96,21 @@ PROMO: dict | None = {
 }
 
 
-# A note from the editor, under the lede: for a week that needs a word of its
-# own (the last digest before a break, a change to the email). Pinned to one
-# digest by `period_start` (the Monday it covers, YYYY-MM-DD), so it can't
-# ride along into a later send if nobody remembers to clear it. `body` is a
-# list of paragraphs, plain text. Set to None for none.
+# A second promo for one week, in place of the strip under the promo card
+# (social, signup or feedback): the same green card as PROMO, built by
+# build_promo, so it takes the same keys (a note with nothing to link to just
+# leaves `path`/`href` out). Pinned to one digest by `period_start` (the Monday
+# it covers, YYYY-MM-DD), so it can't ride along into a later send if nobody
+# remembers to clear it. Set to None for none.
 NOTE: dict | None = {
     "period_start": "2026-12-14",
     "title": "See you in the new year",
-    "body": [
+    "description": (
         "That's a wrap on 2026, the first year of mandatory merger review. "
-        "The ACCC's statutory shutdown runs from 23 December to 10 January, "
-        "so this is our last digest of the year.",
-        "The next one lands in mid-January and will catch you up on everything "
-        "over the break. Until then mergers.fyi keeps tracking the register. "
-        "Thanks for reading this year, and have a safe and happy break.",
-    ],
+        "With the ACCC's shutdown running from 23 December to 10 January, this "
+        "is our last digest of the year. Thanks for reading, and have a safe "
+        "and happy break."
+    ),
 }
 
 
@@ -425,12 +424,6 @@ def build_text_email(
         lines.append(f"Under appeal         : {len(ongoing_appeals)}")
     lines.append("")
 
-    note = note_for(digest, note)
-    if note:
-        lines += [note["title"].upper(), "-" * len(note["title"])]
-        for para in note["body"]:
-            lines += [para, ""]
-
     if promo:
         title = promo["title"]
         if promo.get("eyebrow"):
@@ -564,7 +557,10 @@ def build_text_email(
         "You're receiving this because you subscribed at mergers.fyi.",
         f"Unsubscribe: {unsub_var}",
     ]
-    if banner == "none":
+    note = note_for(digest, note)
+    if note:
+        footer[0:0] = [note["title"], note["description"]] + ([promo_url(note)] if promo_url(note) else [])
+    elif banner == "none":
         pass
     elif _is_feedback_week(digest.get("period_start", "")):
         footer.insert(0, "Got thoughts, feedback or any market gossip? Just reply to this email - we'd love to hear from you.")
@@ -1344,29 +1340,6 @@ def _promo_with_art(promo: dict, url: str) -> str:
                 </td>""")
 
 
-def build_note(note: dict | None) -> str:
-    """The editor's note: a ruled block between the lede and the scoreboard."""
-    if not note:
-        return ""
-    paras = "".join(
-        f'<div style="font-size:15px;line-height:23px;color:{BODY_TEXT};padding-top:{6 if i == 0 else 10}px;">{esc(p)}</div>'
-        for i, p in enumerate(note["body"])
-    )
-    return f"""<!-- NOTE -->
-        <tr>
-          <td class="gutter" bgcolor="#ffffff" style="background-color:#ffffff;padding-left:40px;padding-right:40px;padding-top:24px;">
-            <table {FULL_TABLE}>
-              <tr>
-                <td style="border-left:3px solid {GREEN};padding:2px 0 2px 18px;font-family:{FONT};">
-                  <div style="font-size:16px;line-height:22px;font-weight:700;color:{INK};">{esc(note["title"])}</div>
-                  {paras}
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>"""
-
-
 def _promo_row(cell: str) -> str:
     """The promo's green cell, in the white gutter row it sits in."""
     return f"""<tr>
@@ -1454,6 +1427,10 @@ def build_html_email(
             </table>
           </td>
         </tr>""" if show_banner else ""
+    # A week's note takes the strip's place, as a second promo card.
+    note = note_for(digest, note)
+    if note:
+        banner_row = "<!-- NOTE -->\n        " + build_promo(note)
 
     return f"""<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -1527,8 +1504,6 @@ def build_html_email(
             <div style="font-size:16px;line-height:26px;color:{BODY_TEXT};padding-top:16px;">{build_lede(c)}</div>
           </td>
         </tr>
-
-        {build_note(note_for(digest, note))}
 
         <!-- SCOREBOARD -->
         <tr>
