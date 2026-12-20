@@ -26,10 +26,21 @@ by the last scheduled run, falling back to the current digest.json only when
 the archive is unavailable. That isolation means a mid-week manual re-run of
 this script won't spoil the dedup baseline for next week's scheduled run.
 
+A digest covers everything since the last one that was emailed, not just
+the latest week. Each production send is recorded in
+data/digest-archive/sent.json (``--record-sent``, run by
+send-weekly-email.yml), and when the last one sent ended before this week
+began, the period reaches back to the Monday after it: the first digest after
+the summer shutdown (23 Dec - 10 Jan, during which none is sent) covers the
+whole break, whichever week it goes out in, with no dates to maintain. The
+same goes for any other week that goes unsent. Dedup is then against the
+digest that was sent, rather than an unsent one generated in between.
+
 Outputs:
 - digest.json in the frontend public data directory (the live digest)
 - data/digest-archive/digest-<YYYY-MM-DD>.json (dated snapshot, keyed by the
-  Monday of the period it covers)
+  Monday of the period it covers; a catch-up period keeps the same Monday
+  week after week, so its snapshot is rewritten until one is sent)
 """
 
 import json
@@ -56,6 +67,19 @@ OUTPUT_PATH = (
 # ACCC register after Sunday's scheduled run — won't corrupt the dedup
 # baseline for the next scheduled run.
 DIGEST_ARCHIVE_DIR = REPO_ROOT / 'data' / 'digest-archive'
+
+# The digests that actually went out, one entry per production send:
+# {"period_start", "period_end", "sent_at"}. Appended by send-weekly-email.yml
+# (record_sent below). A digest covers everything since the last one sent, so
+# a week or a whole holiday that goes unsent is caught up on by the next send
+# (see digest_period).
+SENT_LOG_PATH = DIGEST_ARCHIVE_DIR / 'sent.json'
+
+# How far back a catch-up digest may reach. Past this the last send is taken
+# to be stale (the log stopped being kept, say) and the digest is one week, as
+# if nothing had been recorded. The summer shutdown is three weeks; the first
+# digest after it covers at most four or five.
+MAX_CATCH_UP_WEEKS = 8
 
 # How far back to look for items that should appear in this digest.
 # Two weeks means: the prior Mon-Sun week plus the current Mon-Sun week.
@@ -99,6 +123,80 @@ def get_last_week_range() -> tuple[datetime, datetime]:
     sunday = monday + timedelta(days=6, hours=23, minutes=59, seconds=59, microseconds=999999)
 
     return monday, sunday
+
+
+def load_sent_log(path: Optional[Path] = None) -> list:
+    """The production sends recorded so far, oldest first; [] if none."""
+    if path is None:
+        path = SENT_LOG_PATH
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (json.JSONDecodeError, OSError):
+        return []
+    sends = data.get('sent') if isinstance(data, dict) else None
+    return [e for e in sends or [] if isinstance(e, dict) and e.get('period_start') and e.get('period_end')]
+
+
+def last_sent_before(sent_log: list, week_start: datetime) -> Optional[Dict[str, Any]]:
+    """The latest send whose period ended before this week began.
+
+    A send of this week's own digest (a re-run after sending) is not "the
+    last one": the period is still measured from the one before it, so a
+    re-run reproduces the digest that went out.
+    """
+    earlier = [
+        e for e in sent_log
+        if datetime.fromisoformat(e['period_end']) < week_start
+    ]
+    return max(earlier, key=lambda e: e['period_end'], default=None)
+
+
+def digest_period(
+    sent_log: list,
+    week: Optional[tuple[datetime, datetime]] = None,
+) -> tuple[datetime, datetime, Optional[Dict[str, Any]]]:
+    """The period this digest covers, and the send it follows on from.
+
+    Ordinarily the latest Monday-Sunday week. If the last digest sent ended
+    before that week began (a week went unsent, or the summer shutdown), the
+    period starts the Monday after it instead, so the next send catches up on
+    everything readers haven't had. Within MAX_CATCH_UP_WEEKS only; with no
+    usable send on record it is the week alone.
+    """
+    week_start, week_end = week or get_last_week_range()
+    last = last_sent_before(sent_log, week_start)
+    if last is None:
+        return week_start, week_end, None
+    sydney_tz = ZoneInfo('Australia/Sydney')
+    after = datetime.fromisoformat(last['period_end']).astimezone(sydney_tz)
+    start = (after + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    if start > week_start or week_start - start > timedelta(weeks=MAX_CATCH_UP_WEEKS):
+        return week_start, week_end, None
+    return start, week_end, last
+
+
+def record_sent(digest: Dict[str, Any], path: Optional[Path] = None, sent_at: Optional[datetime] = None) -> bool:
+    """Append a production send of ``digest`` to the sent log.
+
+    Returns False (and changes nothing) if that period is already recorded,
+    so a re-run of the send job doesn't log it twice.
+    """
+    if path is None:
+        path = SENT_LOG_PATH
+    sends = load_sent_log(path)
+    key = (digest['period_start'], digest['period_end'])
+    if any((e['period_start'], e['period_end']) == key for e in sends):
+        return False
+    sent_at = sent_at or datetime.now(ZoneInfo('Australia/Sydney'))
+    sends.append({
+        'period_start': digest['period_start'],
+        'period_end': digest['period_end'],
+        'sent_at': sent_at.isoformat(timespec='seconds'),
+    })
+    _write_json(path, {'sent': sends})
+    return True
 
 
 def is_in_week_range(date_str: str, period_start: datetime, period_end: datetime) -> bool:
@@ -272,6 +370,7 @@ def create_merger_summary(merger: Dict[str, Any]) -> Dict[str, Any]:
 
 def generate_weekly_digest(
     previous_digest: Optional[Dict[str, Any]] = None,
+    sent_log: Optional[list] = None,
 ) -> Dict[str, Any]:
     """Generate the weekly digest data.
 
@@ -285,6 +384,8 @@ def generate_weekly_digest(
             the time-scoped buckets so mergers already surfaced in last
             week's digest are not repeated. Defaults to reading the
             currently-on-disk digest.json.
+        sent_log: The production sends so far (see :func:`digest_period`).
+            Defaults to reading SENT_LOG_PATH.
     """
     enriched = [enrich_merger(m) for m in load_mergers()]
     # Layer on Australian Competition Tribunal appeal data so the digest can
@@ -293,13 +394,23 @@ def generate_weekly_digest(
     link_tribunal_appeals(enriched, load_tribunal_appeals())
     mergers = filter_active(enriched)
 
-    # Get the Monday-Sunday week range in Australian time (for display) and
-    # the widened lookback window that actually drives inclusion.
-    period_start, period_end = get_last_week_range()
+    # The period in Australian time (for display): the latest Monday-Sunday
+    # week, reaching back to the last send when weeks went unsent. Then the
+    # widened lookback window that actually drives inclusion.
+    if sent_log is None:
+        sent_log = load_sent_log()
+    period_start, period_end, last_sent = digest_period(sent_log)
     lookback_start = period_start - timedelta(days=7 * (LOOKBACK_WEEKS - 1))
 
     if previous_digest is None:
-        previous_digest = load_previous_digest(resolve_previous_digest_path(period_start))
+        # Dedup against what readers last received: the digest that was sent,
+        # not an unsent one generated in between.
+        if last_sent is not None:
+            sent_start = datetime.fromisoformat(last_sent['period_start'])
+            path = archive_path_for(sent_start)
+            previous_digest = load_previous_digest(path if path.exists() else None)
+        else:
+            previous_digest = load_previous_digest(resolve_previous_digest_path(period_start))
     already_notified = bucket_ids(previous_digest, 'new_deals_notified')
     already_cleared = bucket_ids(previous_digest, 'deals_cleared')
     already_referred = bucket_ids(previous_digest, 'deals_referred_to_phase_2')
@@ -496,7 +607,21 @@ def _write_json(path: Path, data: Dict[str, Any]) -> None:
 
 
 def main():
-    """Main entry point."""
+    """Main entry point. ``--record-sent [LOG]`` logs digest.json as sent to
+    LOG (default SENT_LOG_PATH) instead of generating a digest:
+    send-weekly-email.yml runs it after a production send, writing into a
+    checkout of main."""
+    import sys
+    args = sys.argv[1:]
+    if args[:1] == ['--record-sent']:
+        log_path = Path(args[1]) if len(args) > 1 else SENT_LOG_PATH
+        digest = json.loads(OUTPUT_PATH.read_text(encoding='utf-8'))
+        if record_sent(digest, log_path):
+            print(f"Recorded the {digest['period_start'][:10]} to {digest['period_end'][:10]} digest as sent")
+        else:
+            print("That digest was already recorded as sent")
+        return
+
     print("Generating weekly digest...")
 
     digest = generate_weekly_digest()
@@ -512,6 +637,7 @@ def main():
     _write_json(archive_path, digest)
 
     print(f"Digest generated: {OUTPUT_PATH}")
+    print(f"Period: {digest['period_start'][:10]} to {digest['period_end'][:10]}")
     print(f"Archive snapshot: {archive_path}")
     print("\nSummary:")
     print(f"  New deals notified (last week): {len(digest['new_deals_notified'])}")

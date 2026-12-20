@@ -197,11 +197,11 @@ carries each existing entry forward verbatim.
 
 ### `weekly-digest.yml` — Weekly digest generation (Sun 8:36 AM Sydney time)
 
-Runs `generate_weekly_digest.py` to generate `digest.json` for the weekly summary.
+Runs `generate_weekly_digest.py` to generate `digest.json` for the weekly summary: the latest week, or everything since the last digest emailed when weeks went unsent (the summer shutdown), going by `data/digest-archive/sent.json`.
 
 ### `send-weekly-email.yml` — Weekly email send (manual)
 
-Sends the weekly digest email via the Cloudflare Worker using `send_weekly_email.py`. Its Monday schedule is currently commented out, so it runs only on `workflow_dispatch` (with `dry_run`, `audience` and `banner` inputs).
+Sends the weekly digest email via the Cloudflare Worker using `send_weekly_email.py`. Its Monday schedule is currently commented out, so it runs only on `workflow_dispatch` (with `dry_run`, `audience` and `banner` inputs). A production send is logged in `data/digest-archive/sent.json` on `main`, whichever branch it ran from; the next digest reaches back to the day after it.
 
 ### `test.yml` — Python test suite
 

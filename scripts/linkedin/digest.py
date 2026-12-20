@@ -85,10 +85,16 @@ def headline(digest: dict) -> str:
         noun = f" {swe.pluralise(n, 'deal')}" if first else ""
         phrases.append(f"{number}{noun} {what}")
 
-    if not phrases:
+    if swe.is_catch_up(digest):
+        if not phrases:
+            return f"A quiet time in Australian mergers {swe.span(digest)}"
+        tagline = f"catching up on Australian mergers {swe.span(digest)}"
+    elif not phrases:
         return "A quiet week in Australian mergers"
+    else:
+        tagline = TAGLINE
     lead = swe.join_and(phrases) if has_callout else ", ".join(phrases)
-    return f"{lead}: {TAGLINE}"
+    return f"{lead}: {tagline}"
 
 
 def summary(digest: dict) -> str:

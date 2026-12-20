@@ -546,3 +546,69 @@ def test_truncate_still_caps_a_long_defining_sentence():
     raw = "Acme acquires " + "word " * 60 + "(the Acquisition). More."
     out = swe.truncate(raw)
     assert out.endswith("…") and len(out) <= 201
+
+
+
+class TestNote:
+    NOTE = {
+        "period_start": "2026-12-14",
+        "title": "See you in the new year",
+        "description": "Thanks & goodbye.",
+    }
+
+    def _week(self, monday):
+        return {**_digest(), "period_start": f"{monday}T00:00:00+11:00"}
+
+    def test_the_note_replaces_the_social_strip_in_its_own_week(self):
+        digest = self._week("2026-12-14")
+        html = swe.build_html_email(digest, banner="social", note=self.NOTE)
+        assert "See you in the new year" in html
+        assert "Thanks &amp; goodbye." in html
+        assert swe.LINKEDIN_URL not in html
+        text = swe.build_text_email(digest, banner="social", note=self.NOTE)
+        assert "See you in the new year" in text
+        assert "Thanks & goodbye." in text
+        assert swe.LINKEDIN_URL not in text
+
+    def test_another_week_keeps_the_strip(self):
+        digest = self._week("2027-01-11")
+        html = swe.build_html_email(digest, banner="social", note=self.NOTE)
+        assert "<!-- NOTE -->" not in html
+        assert swe.LINKEDIN_URL in html
+        assert "new year" not in swe.build_text_email(digest, banner="social", note=self.NOTE)
+
+
+class TestCatchUp:
+    """A digest reaching back over unsent weeks (the summer break) says so."""
+
+    def _catch_up(self, **kw):
+        return {
+            **_digest(**kw),
+            'period_start': '2026-12-21T00:00:00+11:00',
+            'period_end': '2027-01-17T23:59:59.999999+11:00',
+        }
+
+    def test_a_week_is_this_week(self):
+        assert not swe.is_catch_up(_digest())
+        assert swe.span(_digest()) == 'this week'
+
+    def test_a_catch_up_is_since_its_start(self):
+        digest = self._catch_up()
+        assert swe.is_catch_up(digest)
+        assert swe.span(digest) == 'since 21 December'
+        assert swe.span(digest, short=True) == 'since 21 Dec'
+
+    def test_the_email_never_calls_it_a_week(self):
+        digest = self._catch_up(new_deals=[{'merger_id': 'MN-1', 'merger_name': 'A – B'}])
+        html = swe.build_html_email(digest, note=None)
+        assert 'Catching up on' in html
+        assert 'Your week in' not in html
+        assert 'this week' not in html
+        assert 'Since 21 December' in html
+        text = swe.build_text_email(digest, note=None)
+        assert 'this week' not in text and 'Week of' not in text
+        assert swe.build_subject(digest).startswith('Merger digest since 21 December: 1 new deal')
+
+    def test_the_lede_says_since(self):
+        lede = swe.build_lede(swe._counts(self._catch_up(new_deals=[{'merger_id': 'MN-1'}])))
+        assert 'since 21 December' in lede
