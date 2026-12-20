@@ -104,11 +104,11 @@ PROMO: dict | None = {
 # remembers to clear it. Set to None for none.
 NOTE: dict | None = {
     "period_start": "2026-12-14",
-    "title": "That's a wrap on 2026",
+    "title": "See you in the new year",
     "description": (
         "With the ACCC's shutdown running from 23 December to 10 January, this "
         "will be our last digest of the year. Thank you for reading, and have a "
-        "safe and happy break. See you in the new year!"
+        "safe and happy break."
     ),
 }
 
