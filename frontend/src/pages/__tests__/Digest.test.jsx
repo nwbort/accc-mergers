@@ -133,7 +133,7 @@ describe('Digest', () => {
       expect(hiddenForDays()).toBeLessThan(93);
     });
 
-    it('hides for about six months once subscribed, keeping the confirmation', async () => {
+    it('hides for about a year once subscribed, keeping the confirmation', async () => {
       window.turnstile.render = vi.fn((_el, { callback }) => {
         callback('token');
         return 'widget';
@@ -146,8 +146,8 @@ describe('Digest', () => {
 
       expect(await screen.findByText(/Subscribed!/)).toBeInTheDocument();
       await waitFor(() => expect(localStorage.getItem(DIGEST_SIGNUP_HIDDEN_KEY)).not.toBeNull());
-      expect(hiddenForDays()).toBeGreaterThan(180);
-      expect(hiddenForDays()).toBeLessThan(185);
+      expect(hiddenForDays()).toBeGreaterThan(363);
+      expect(hiddenForDays()).toBeLessThan(367);
     });
 
     it('while hidden, renders no form and loads no Turnstile script', async () => {

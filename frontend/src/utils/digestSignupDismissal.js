@@ -7,7 +7,7 @@
 // is worth asking again a season later.
 export const DIGEST_SIGNUP_HIDDEN_KEY = 'digest_signup_hidden_until';
 
-export const SUBSCRIBED_HIDE_MONTHS = 6;
+export const SUBSCRIBED_HIDE_MONTHS = 12;
 export const DISMISSED_HIDE_MONTHS = 3;
 
 function addMonths(now, months) {
