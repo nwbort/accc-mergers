@@ -35,6 +35,10 @@ on:
         default: true
         type: boolean
 
+permissions:
+  # To record each production send in data/digest-archive/sent.json on main
+  contents: write
+
 jobs:
   send-email:
     runs-on: ubuntu-latest
@@ -92,6 +96,43 @@ jobs:
           # none: no strip at all, not even a feedback week's ask
           BANNER: ${{ inputs.banner || 'social' }}
         run: python -m scripts.send_weekly_email
+
+      # The next digest covers everything since the last one sent, so each
+      # production send is logged on main (data/digest-archive/sent.json; see
+      # generate_weekly_digest.digest_period). Recorded on main whichever
+      # branch the send ran from, since main's weekly run is what reads it.
+      # If this fails the email is already out: don't re-run the job (it would
+      # send again); run `python -m scripts.generate.generate_weekly_digest
+      # --record-sent` on main and commit sent.json by hand.
+      - name: Record the send
+        if: ${{ !inputs.dry_run && (inputs.audience || 'production') == 'production' }}
+        continue-on-error: true
+        run: |
+          # The log is written by this checkout's code (the code that sent)
+          # into a worktree of main, so a send from a branch records on main.
+          main="$RUNNER_TEMP/main"
+          for attempt in 1 2 3 4; do
+            git worktree remove --force "$main" 2>/dev/null || true
+            git fetch --depth 1 origin main
+            git worktree add --detach "$main" FETCH_HEAD
+            mkdir -p "$main/data/digest-archive"
+            python -m scripts.generate.generate_weekly_digest --record-sent "$main/data/digest-archive/sent.json"
+            cd "$main"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/digest-archive/sent.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m "chore: record digest send [skip ci]"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            cd "$GITHUB_WORKSPACE"
+            sleep $((attempt * 5))
+          done
+          echo "::error::Couldn't record the send on main. Run 'python -m scripts.generate.generate_weekly_digest --record-sent' there and commit data/digest-archive/sent.json by hand"
+          exit 1
 
       # Production sends only: never after a test send or a dry run.
       # scripts/linkedin/digest.py re-checks AUDIENCE as well. Runs only once

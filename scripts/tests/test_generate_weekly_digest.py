@@ -139,7 +139,7 @@ class TestWeeklyDigestBuckets:
         # cares about is injected directly onto the mergers passed in.
         monkeypatch.setattr(gwd, 'load_tribunal_appeals', lambda: {})
         monkeypatch.setattr(gwd, 'link_tribunal_appeals', lambda ms, appeals: 0)
-        return gwd.generate_weekly_digest(previous_digest=previous_digest or {})
+        return gwd.generate_weekly_digest(previous_digest=previous_digest or {}, sent_log=[])
 
     # -----------------------------------------------------------------
     # Normal (same-week) behaviour
@@ -817,3 +817,76 @@ class TestMainWritesArchive:
             "be re-included this week even though the live digest.json was "
             "clobbered by a mid-week rerun"
         )
+
+
+def _sent(monday_iso: str) -> dict:
+    start, end = _period(monday_iso)
+    return {'period_start': start.isoformat(), 'period_end': end.isoformat(), 'sent_at': 'x'}
+
+
+class TestDigestPeriod:
+    """The period reaches back to the Monday after the last digest sent."""
+
+    def test_no_sends_on_record_is_the_week(self):
+        week = _period('2027-01-11')
+        assert gwd.digest_period([], week) == (*week, None)
+
+    def test_last_week_sent_is_the_week(self):
+        week = _period('2027-01-11')
+        last = _sent('2027-01-04')
+        assert gwd.digest_period([last], week) == (*week, last)
+
+    def test_summer_break_is_caught_up_whichever_week_it_goes_out(self):
+        last = _sent('2026-12-14')
+        start, _ = _period('2026-12-21')
+        for monday in ('2027-01-04', '2027-01-11'):  # sent 11 Jan, or 18 Jan
+            week = _period(monday)
+            assert gwd.digest_period([last], week) == (start, week[1], last)
+
+    def test_a_rerun_after_sending_reproduces_the_digest_sent(self):
+        before = _sent('2026-12-14')
+        catch_up = {**_sent('2026-12-21'), 'period_end': _period('2027-01-04')[1].isoformat()}
+        week = _period('2027-01-04')
+        start, _ = _period('2026-12-21')
+        assert gwd.digest_period([before, catch_up], week) == (start, week[1], before)
+
+    def test_the_week_after_a_catch_up_is_a_week(self):
+        catch_up = {**_sent('2026-12-21'), 'period_end': _period('2027-01-04')[1].isoformat()}
+        week = _period('2027-01-11')
+        assert gwd.digest_period([catch_up], week) == (*week, catch_up)
+
+    def test_a_stale_log_is_ignored(self):
+        week = _period('2027-06-07')
+        assert gwd.digest_period([_sent('2026-12-14')], week) == (*week, None)
+
+    def test_dedups_against_the_digest_that_was_sent(self, monkeypatch, tmp_path):
+        """Not the unsent snapshot of the week before."""
+        import json
+        monkeypatch.setattr(gwd, 'DIGEST_ARCHIVE_DIR', tmp_path)
+        (tmp_path / 'digest-2026-12-14.json').write_text(
+            json.dumps({'deals_cleared': [{'merger_id': 'MN-1'}]}), encoding='utf-8')
+        monkeypatch.setattr(gwd, 'load_mergers', lambda: [{
+            'merger_id': 'MN-1', 'merger_name': 'Seen', 'status': merger_status.APPROVED,
+            'accc_determination': merger_status.APPROVED,
+            'determination_publication_date': '2026-12-18T12:00:00Z', 'events': [],
+        }])
+        monkeypatch.setattr(gwd, 'filter_active', lambda ms: ms)
+        monkeypatch.setattr(gwd, 'get_last_week_range', lambda: _period('2027-01-11'))
+        monkeypatch.setattr(gwd, 'load_tribunal_appeals', lambda: {})
+        monkeypatch.setattr(gwd, 'link_tribunal_appeals', lambda ms, appeals: 0)
+        digest = gwd.generate_weekly_digest(sent_log=[_sent('2026-12-14')])
+        assert digest['period_start'] == _period('2026-12-21')[0].isoformat()
+        assert digest['deals_cleared'] == []
+
+
+class TestRecordSent:
+    def test_appends_once(self, tmp_path):
+        import json
+        path = tmp_path / 'sent.json'
+        digest = _sent('2026-12-14')
+        assert gwd.record_sent(digest, path) is True
+        assert gwd.record_sent(digest, path) is False
+        sends = json.loads(path.read_text())['sent']
+        assert [(e['period_start'], e['period_end']) for e in sends] == [
+            (digest['period_start'], digest['period_end'])
+        ]

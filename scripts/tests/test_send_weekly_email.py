@@ -576,3 +576,39 @@ class TestNote:
         assert "<!-- NOTE -->" not in html
         assert swe.LINKEDIN_URL in html
         assert "new year" not in swe.build_text_email(digest, banner="social", note=self.NOTE)
+
+
+class TestCatchUp:
+    """A digest reaching back over unsent weeks (the summer break) says so."""
+
+    def _catch_up(self, **kw):
+        return {
+            **_digest(**kw),
+            'period_start': '2026-12-21T00:00:00+11:00',
+            'period_end': '2027-01-17T23:59:59.999999+11:00',
+        }
+
+    def test_a_week_is_this_week(self):
+        assert not swe.is_catch_up(_digest())
+        assert swe.span(_digest()) == 'this week'
+
+    def test_a_catch_up_is_since_its_start(self):
+        digest = self._catch_up()
+        assert swe.is_catch_up(digest)
+        assert swe.span(digest) == 'since 21 December'
+        assert swe.span(digest, short=True) == 'since 21 Dec'
+
+    def test_the_email_never_calls_it_a_week(self):
+        digest = self._catch_up(new_deals=[{'merger_id': 'MN-1', 'merger_name': 'A – B'}])
+        html = swe.build_html_email(digest, note=None)
+        assert 'Catching up on' in html
+        assert 'Your week in' not in html
+        assert 'this week' not in html
+        assert 'Since 21 December' in html
+        text = swe.build_text_email(digest, note=None)
+        assert 'this week' not in text and 'Week of' not in text
+        assert swe.build_subject(digest).startswith('Merger digest since 21 December: 1 new deal')
+
+    def test_the_lede_says_since(self):
+        lede = swe.build_lede(swe._counts(self._catch_up(new_deals=[{'merger_id': 'MN-1'}])))
+        assert 'since 21 December' in lede

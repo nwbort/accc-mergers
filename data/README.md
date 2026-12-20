@@ -128,8 +128,17 @@ tracked.
 
 ### `digest-archive/`
 
-Past weekly digests (`digest-YYYY-MM-DD.json`), retained so the next run
-of `generate_weekly_digest.py` can deduplicate against the prior week.
+Past weekly digests (`digest-YYYY-MM-DD.json`, keyed by the Monday the
+period starts), retained so the next run of `generate_weekly_digest.py` can
+deduplicate against the digest readers last received.
+
+`sent.json` logs each production send of the email (`period_start`,
+`period_end`, `sent_at`), committed to `main` by `send-weekly-email.yml`. A
+digest covers everything since the last one sent, so the first after weeks
+that went unsent (the summer shutdown) reaches back over them, and the email
+reads "since 21 December" rather than "this week". To record a send by hand,
+run `python -m scripts.generate.generate_weekly_digest --record-sent` on `main`
+and commit the file.
 
 ### Top-level files
 

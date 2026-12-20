@@ -774,7 +774,9 @@ data/
 │                         #   source of truth (the publish is an upsert). Its sibling
 │                         #   atproto_posts.json is the set of milestones already posted
 │                         #   to Bluesky. Both only exist once publishing is configured
-├── digest-archive/       # Past weekly digest.json snapshots
+├── digest-archive/       # Past weekly digest.json snapshots, plus sent.json: each production
+│                         #   send, so the next digest covers everything since the last one
+│                         #   emailed (the first after the summer shutdown reaches back over it)
 └── output/               # Not deployed. Full enriched mergers.json (offline analysis;
     │                     #   gitignored, written by every local generate_static_data run)
     └── cli/              # Bundled data files for accc-mergers-cli (only cli-manifest.json tracked)
@@ -1048,8 +1050,8 @@ exists rather than 404ing into the SPA's `index.html`.
 | `publish-cli-sqlite.yml` | Manual | Republish `cli.sqlite` + manifest to the orphan `cli-dist` branch. Regenerates from a fresh checkout (`generate_static_data --cli-bundle republish`), since nothing the bundle is built from is committed as such; publishes at the version main records and warns, rather than fails, if a later-day regeneration differs |
 | `publish-lexicons.yml` | Push to `main` touching `atproto/lexicons/**` or the workflow itself, manual (with a `dry_run` input) | Publish the `fyi.mergers.*` schemas as `com.atproto.lexicon.schema` records. Its own workflow rather than a pipeline step: a lexicon changes only when a person edits one, so a path-filtered push fires exactly then, where `pipeline.yml` would re-read both records several times a day to learn nothing moved. A missing `ATPROTO_APP_PASSWORD` skips a push run and fails a manual one |
 | `scrape-tribunal.yml` | Hourly at :23 from 8am-7pm Sydney time, weekdays only (`23 8-19 * * 1-5` with `timezone: Australia/Sydney`), manual | Scrape Australian Competition Tribunal matter pages into `tribunal_appeals.json`, then Federal Court files from the Commonwealth Courts Portal into `judicial_reviews.json`, and commit. Drives a real Chrome via nodriver (headful under Xvfb) to get past the tribunal site's Cloudflare challenge (and the Federal Court judgments site's), so it runs in CI; the portal itself is plain HTTP. Deps: `scripts/requirements-tribunal.txt` |
-| `weekly-digest.yml` | Weekly (Sunday, Sydney time), manual | Generate `digest.json` |
-| `send-weekly-email.yml` | Manual (schedule currently disabled) | Send the weekly digest email via the Cloudflare Worker, then, on a production send only, post it to LinkedIn through the Make.com webhook (`scripts/linkedin/digest.py`) |
+| `weekly-digest.yml` | Weekly (Sunday, Sydney time), manual | Generate `digest.json`: the latest week, or since the last digest sent (`data/digest-archive/sent.json`) when weeks went unsent |
+| `send-weekly-email.yml` | Manual (schedule currently disabled) | Send the weekly digest email via the Cloudflare Worker, log a production send in `data/digest-archive/sent.json` on `main`, then, on a production send only, post it to LinkedIn through the Make.com webhook (`scripts/linkedin/digest.py`) |
 | `test.yml` | Pull requests touching `scripts/**`, `atproto/**` or `fixtures/*.json`, manual | Run the Python test suite |
 | `frontend-test.yml` | Pull requests touching `frontend/**`, `functions/**` or `fixtures/*.json`, manual | Run the frontend test suite |
 | `check-deploy-assets.yml` | Push touching `data/raw/matters/**`, `frontend/public/**` or the check itself, manual | Guards both Cloudflare Pages limits that fail silently: opens a tracking issue for any asset over the 25 MiB per-file limit, and for the deployment approaching the 20,000-**file** cap (reports at 80%, fails the run once over). See `scripts/check_deploy_assets.py` |

@@ -129,3 +129,14 @@ def test_the_post_shows_the_digests_own_card():
     body = li_digest.payload(_digest())
     assert body["image_url"] == f"https://mergers.fyi/og/{DIGEST_CARD}"
     assert (OG_DIR / DIGEST_CARD).is_file()
+
+
+def test_a_catch_up_headline_says_since_when():
+    from scripts.linkedin import digest as ld
+    from scripts.tests.test_send_weekly_email import _digest
+    digest = {
+        **_digest(),
+        'period_start': '2026-12-21T00:00:00+11:00',
+        'period_end': '2027-01-17T23:59:59.999999+11:00',
+    }
+    assert ld.headline(digest) == 'A quiet time in Australian mergers since 21 December'

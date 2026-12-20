@@ -279,6 +279,26 @@ def format_date_range(period_start: str, period_end: str) -> str:
         return ""
 
 
+def is_catch_up(digest: dict) -> bool:
+    """A digest covering more than one week: the first after weeks that went
+    unsent, such as the summer shutdown (generate_weekly_digest.digest_period)."""
+    try:
+        start = datetime.fromisoformat(digest["period_start"])
+        end = datetime.fromisoformat(digest["period_end"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return end - start > timedelta(days=7)
+
+
+def span(digest: dict, short: bool = False) -> str:
+    """What the digest covers, mid-sentence: "this week", or "since 21
+    December" ("since 21 Dec" when short) for a catch-up."""
+    if not is_catch_up(digest):
+        return "this week"
+    start = datetime.fromisoformat(digest["period_start"])
+    return f"since {start.day} {start.strftime('%b' if short else '%B')}"
+
+
 def strip_markdown(text: str) -> str:
     """Strip common markdown markers so descriptions read cleanly in email."""
     if not text:
@@ -395,7 +415,7 @@ def build_text_email(
 
     lines = [
         "Australian Merger Tracker weekly digest",
-        f"Week of {date_range}",
+        date_range if is_catch_up(digest) else f"Week of {date_range}",
         f"{SITE_BASE}/digest",
         "",
         "SUMMARY",
@@ -436,14 +456,14 @@ def build_text_email(
         [m.get("merger_name", m["merger_id"]), format_date(m.get("effective_notification_datetime"))]
         for m in digest["new_deals_notified"]
     ]
-    lines.append(_text_section("NEW MERGERS NOTIFIED", ["Merger", "Notified"], new_rows, "No new mergers notified this week."))
+    lines.append(_text_section("NEW MERGERS NOTIFIED", ["Merger", "Notified"], new_rows, f"No new mergers notified {span(digest)}."))
     lines.append("")
     lines.append("")
 
     cleared_mergers = digest["deals_cleared"]
     cleared_title = "MERGERS APPROVED"
     if not cleared_mergers:
-        lines.append(_text_section(cleared_title, ["Merger", "Date"], [], "No mergers approved this week."))
+        lines.append(_text_section(cleared_title, ["Merger", "Date"], [], f"No mergers approved {span(digest)}."))
     else:
         cleared_groups = _cleared_groups(cleared_mergers)
         cleared_lines = [cleared_title, "-" * len(cleared_title)]
@@ -475,7 +495,7 @@ def build_text_email(
         [m.get("merger_name", m["merger_id"]), format_date(m.get("phase_1_determination_date"))]
         for m in referred
     ]
-    lines.append(_text_section("REFERRED TO PHASE 2", ["Merger", "Referral date"], referred_rows, "No mergers referred to phase 2 this week."))
+    lines.append(_text_section("REFERRED TO PHASE 2", ["Merger", "Referral date"], referred_rows, f"No mergers referred to phase 2 {span(digest)}."))
     lines.append("")
     lines.append("")
 
@@ -483,7 +503,7 @@ def build_text_email(
         [m.get("merger_name", m["merger_id"]), format_date(m.get("determination_publication_date"))]
         for m in digest["deals_declined"]
     ]
-    lines.append(_text_section("MERGERS DECLINED", ["Merger", "Date"], declined_rows, "No mergers declined this week."))
+    lines.append(_text_section("MERGERS DECLINED", ["Merger", "Date"], declined_rows, f"No mergers declined {span(digest)}."))
     lines.append("")
     lines.append("")
 
@@ -661,6 +681,7 @@ def _counts(digest: dict) -> dict:
         "p2": len(digest["ongoing_phase_2"]),
         "pb": len(digest.get("ongoing_public_benefit") or []),
         "on_appeal": len(digest.get("ongoing_tribunal_appeals") or []),
+        "span": span(digest),
     }
 
 
@@ -682,26 +703,28 @@ def build_lede(c: dict) -> str:
     # A conditional clearance is published as a plain "Approved", so the lede
     # spells the split out rather than letting it read as a clean sweep.
     conditions = conditions_note(c.get("cleared_with_conditions", 0))
+    when = c.get("span", "this week")
 
     sentences = []
     if c["new"] and c["cleared"]:
         sentences.append(
             f"The ACCC was notified of {b(c['new'])} new {pluralise(c['new'], 'deal')} "
-            f"this week and cleared {b(c['cleared'])}{conditions}."
+            f"{when} and cleared {b(c['cleared'])}{conditions}."
         )
     elif c["new"]:
         sentences.append(
-            f"The ACCC was notified of {b(c['new'])} new {pluralise(c['new'], 'deal')} this week, "
+            f"The ACCC was notified of {b(c['new'])} new {pluralise(c['new'], 'deal')} {when}, "
             "and cleared none."
         )
     elif c["cleared"]:
         sentences.append(
             f"The ACCC cleared {b(c['cleared'])} {pluralise(c['cleared'], 'deal')}{conditions} "
-            "this week, with no new deals notified."
+            f"{when}, with no new deals notified."
         )
     else:
+        quiet = "A quiet week at the ACCC" if when == "this week" else f"Quiet at the ACCC {when}"
         sentences.append(
-            "A quiet week at the ACCC – no new deals were notified and no clearances were published."
+            f"{quiet} – no new deals were notified and no clearances were published."
         )
 
     mid = []
@@ -811,7 +834,7 @@ def build_scoreboard(c: dict) -> str:
     if c["on_appeal"]:
         on_foot.append((c["on_appeal"], "On appeal", COLORS["tribunal_appeal"], "ongoing-tribunal-appeals"))
     return (
-        _eyebrow("This week") + _tiles(week)
+        _eyebrow((lambda w: w[0].upper() + w[1:])(c.get("span", "this week"))) + _tiles(week)
         + '<div style="font-size:1px;line-height:16px;">&nbsp;</div>'
         + _eyebrow("On foot") + _tiles(on_foot)
     )
@@ -877,12 +900,12 @@ def row_detail(text: str, href: str | None = None) -> str:
 # Section builders
 # ---------------------------------------------------------------------------
 
-def build_new_deals(mergers: list) -> str:
+def build_new_deals(mergers: list, when: str = "this week", when_short: str = "this week") -> str:
     c = COLORS["new_merger"]
     rows = section_head("New deals notified", c["border"],
-                        f"{len(mergers)} this week" if mergers else "")
+                        f"{len(mergers)} {when_short}" if mergers else "")
     if not mergers:
-        rows += empty_section_row("No new deals were notified this week.")
+        rows += empty_section_row(f"No new deals were notified {when}.")
     else:
         for i, m in enumerate(mergers):
             meta_bits = [
@@ -1074,9 +1097,9 @@ def _decision_entries(digest: dict) -> list[dict]:
 def build_decisions(digest: dict) -> str:
     entries = _decision_entries(digest)
     rows = section_head("Decisions", GREEN,
-                        f"{len(entries)} this week" if entries else "")
+                        f"{len(entries)} {span(digest, short=True)}" if entries else "")
     if not entries:
-        rows += empty_section_row("No decisions were published this week.")
+        rows += empty_section_row(f"No decisions were published {span(digest)}.")
     else:
         for i, e in enumerate(entries):
             m = e["merger"]
@@ -1138,13 +1161,13 @@ def _appeal_rows(mergers: list, chip_label: str, show_hearing: bool) -> str:
     return rows
 
 
-def build_tribunal_appeals(mergers: list) -> str:
+def build_tribunal_appeals(mergers: list, when: str = "this week", when_short: str = "this week") -> str:
     """Deals taken to the Australian Competition Tribunal for review this week."""
     c = COLORS["tribunal_appeal"]
     rows = section_head("Appealed to tribunal", c["border"],
-                        f"{len(mergers)} this week" if mergers else "")
+                        f"{len(mergers)} {when_short}" if mergers else "")
     if not mergers:
-        rows += empty_section_row("No deals were appealed to the tribunal this week.")
+        rows += empty_section_row(f"No deals were appealed to the tribunal {when}.")
     else:
         # This week's filings have no hearing listed yet often enough that the
         # date would read as noise; the ongoing section carries it instead.
@@ -1366,9 +1389,9 @@ def build_html_email(
     appealed = digest.get("deals_appealed_to_tribunal") or []
     ongoing_appeals = digest.get("ongoing_tribunal_appeals") or []
     sections = (
-        build_new_deals(digest["new_deals_notified"])
+        build_new_deals(digest["new_deals_notified"], span(digest), span(digest, short=True))
         + build_decisions(digest)
-        + (build_tribunal_appeals(appealed) if appealed else "")
+        + (build_tribunal_appeals(appealed, span(digest), span(digest, short=True)) if appealed else "")
         + build_pipeline(digest)
         + (build_ongoing_appeals(ongoing_appeals) if ongoing_appeals else "")
     )
@@ -1499,7 +1522,7 @@ def build_html_email(
         <!-- HEADLINE + LEDE -->
         <tr>
           <td class="gutter" {white}{gutter}padding-top:36px;font-family:{FONT};">
-            <div class="headline" style="font-size:34px;line-height:40px;font-weight:700;color:{INK};letter-spacing:-0.5px;">Your week in<br>Australian mergers</div>
+            <div class="headline" style="font-size:34px;line-height:40px;font-weight:700;color:{INK};letter-spacing:-0.5px;">{"Catching up on" if is_catch_up(digest) else "Your week in"}<br>Australian mergers</div>
             <div style="font-size:16px;line-height:26px;color:{BODY_TEXT};padding-top:16px;">{build_lede(c)}</div>
           </td>
         </tr>
@@ -1569,9 +1592,10 @@ def build_subject(digest: dict) -> str:
         )
     if not bits and c["declined"]:
         bits.append(f"{c['declined']} {pluralise(c['declined'], 'deal')} declined")
+    name = f"Merger digest {span(digest)}" if is_catch_up(digest) else "Weekly merger digest"
     if bits:
-        return f"Weekly merger digest: {', '.join(bits)}"
-    return f"Weekly merger digest: {date_range}"
+        return f"{name}: {', '.join(bits)}"
+    return f"{name}: {date_range}"
 
 # ---------------------------------------------------------------------------
 # Resend API calls
