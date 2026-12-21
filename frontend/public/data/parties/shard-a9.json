@@ -262,6 +262,18 @@
         "target": [],
         "other": [
           {
+            "merger_id": "WA-35067",
+            "merger_name": "KKR \u2013 Ichibanya",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-12-08T12:00:00Z",
+            "determination_date": "2026-12-21T12:00:00Z"
+          },
+          {
             "merger_id": "WA-30037",
             "merger_name": "KKR - Integer",
             "is_waiver": true,
@@ -311,18 +323,18 @@
           }
         ]
       },
-      "merger_count": 8,
+      "merger_count": 9,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 8,
+      "waiver_count": 9,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 23.125,
-        "median_days": 22.5,
-        "average_business_days": 15.875,
-        "median_business_days": 16.0,
-        "completed_count": 8
+        "average_days": 22.0,
+        "median_days": 20,
+        "average_business_days": 15.11111111111111,
+        "median_business_days": 14,
+        "completed_count": 9
       }
     },
     "majestic-acqco-llc": {

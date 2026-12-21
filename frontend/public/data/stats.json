@@ -1,6 +1,6 @@
 {
   "total_mergers": 369,
-  "total_waivers": 636,
+  "total_waivers": 637,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 326,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 605,
+    "Approved": 606,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.19496855345912,
-    "median_days": 22.0,
-    "average_business_days": 14.628930817610064,
-    "median_business_days": 15.0
+    "average_days": 21.18210361067504,
+    "median_days": 22,
+    "average_business_days": 14.620094191522764,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 291
+      "count": 292
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -85,7 +85,7 @@
     },
     {
       "name": "Cafes and Restaurants",
-      "count": 35
+      "count": 36
     },
     {
       "name": "Engineering Design and Engineering Consulting Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-35067",
+      "merger_name": "KKR \u2013 Ichibanya",
+      "determination": "Approved",
+      "determination_date": "2026-12-21T12:00:00Z",
+      "page_modified_datetime": "2026-12-21T17:01:10+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-05072",
       "merger_name": "MA Financial \u2013 Good Housing",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-18T12:00:00Z",
       "page_modified_datetime": "2026-12-18T16:35:58+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-60071",
-      "merger_name": "GTB Private Capital \u2013 Majority interest in Zagga Holdings",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T16:34:26+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
