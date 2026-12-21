@@ -41,6 +41,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from scripts.constants import merger_status
+from scripts.constants import tribunal
 from scripts.constants.tribunal import APPEAL_OUTCOME_LABELS, appeal_type_label
 from scripts.date_utils import parse_iso_datetime
 
@@ -82,18 +83,10 @@ def banner_choice() -> str:
 # `art`: a picture for the card's right-hand column, `{"path", "width",
 # "height"}` in CSS pixels, served from the site. Art makes it the tall card
 # the dashboard gives Australia Merged; without it the card is one block.
-PROMO: dict | None = {
-    "path": "/merged",
-    "eyebrow": "In case you missed it",
-    "title": "Australia Merged",
-    "description": (
-        "Last week we launched our quiz on year one of mandatory review. "
-        "Haven't played yet? There's still time to see how well you know it."
-    ),
-    "cta": "Take the quiz",
-    # Drawn by scripts/generate/merged_og.render_email_art (via og_cards).
-    "art": {"path": "/email/australia-merged-promo.png", "width": 190, "height": 230},
-}
+# None running. Australia Merged ran here until the January catch-up, whose
+# reader has had the quiz for a month; its art is still drawn
+# (/email/australia-merged-promo.png, by og_cards) should it come back.
+PROMO: dict | None = None
 
 
 # A second promo for one week, in place of the strip under the promo card
@@ -418,6 +411,8 @@ def build_text_email(
         date_range if is_catch_up(digest) else f"Week of {date_range}",
         f"{SITE_BASE}/digest",
         "",
+        *[f"{phrase}." for phrase in tribunal_decisions(digest)],
+        *([""] if tribunal_decisions(digest) else []),
         "SUMMARY",
         "-------",
         f"New deals notified   : {len(digest['new_deals_notified'])}",
@@ -665,8 +660,26 @@ def matter_id(merger: dict, color: str = MUTED) -> str:
     )
 
 
+def tribunal_decisions(digest: dict, *, past: bool = False) -> list[str]:
+    """Each Tribunal decision in the digest as a clause naming its matter
+    ("Competition Tribunal affirms ACCC decision not to clear Coles –
+    Kalgoorlie"), oldest first. A withdrawn review decides nothing and is left
+    out. The matter goes by the short name the year in review gives it, where
+    it has one, since a subject line has no room for the register's own."""
+    from scripts.generate.static_data.outputs.merged import SHORT_NAMES
+
+    phrases = []
+    for m in digest.get("deals_decided_by_tribunal") or []:
+        name = SHORT_NAMES.get(m.get("merger_id")) or m.get("merger_name") or m.get("merger_id", "")
+        phrase = tribunal.decision_phrase(m.get("appeal"), name, past=past)
+        if phrase:
+            phrases.append(phrase)
+    return phrases
+
+
 def _counts(digest: dict) -> dict:
     return {
+        "tribunal": tribunal_decisions(digest, past=True),
         "new": len(digest["new_deals_notified"]),
         "cleared": len(digest["deals_cleared"]),
         "cleared_with_conditions": sum(
@@ -706,6 +719,11 @@ def build_lede(c: dict) -> str:
     when = c.get("span", "this week")
 
     sentences = []
+    # A Tribunal decision is the rarest thing a digest carries and the last
+    # word on a matter, so it opens the lede.
+    if c.get("tribunal"):
+        lead = join_and([esc(phrase) for phrase in c["tribunal"]])
+        sentences.append(f'<strong style="color:{INK};">{lead[:1].upper()}{lead[1:]}.</strong>')
     if c["new"] and c["cleared"]:
         sentences.append(
             f"The ACCC was notified of {b(c['new'])} new {pluralise(c['new'], 'deal')} "
@@ -1012,7 +1030,18 @@ def _headline_determination(m: dict) -> str:
 def _tribunal_entry(m: dict) -> dict:
     appeal = m.get("appeal") or {}
     effective = appeal.get("effective_determination") or ""
-    if effective in merger_status.BLOCKED_DETERMINATIONS:
+    # The chip says what now stands and how it got there: a refusal the
+    # Tribunal left in place is upheld, as is a clearance; a clearance it gave
+    # (setting aside or varying a refusal or conditions) is cleared on appeal.
+    kind = tribunal.decision_kind(appeal)
+    cleared = effective in merger_status.CLEARED_DETERMINATIONS
+    if kind == tribunal.DECISION_AFFIRMS_REFUSAL:
+        chip_label, color, rank = "Refusal upheld", COLORS["declined"], _ADVERSE
+    elif kind == tribunal.DECISION_AFFIRMS_CLEARANCE:
+        chip_label, color, rank = "Clearance upheld", COLORS["cleared"], _CLEARANCE
+    elif kind and cleared:
+        chip_label, color, rank = "Cleared on appeal", COLORS["cleared"], _CLEARANCE
+    elif effective in merger_status.BLOCKED_DETERMINATIONS:
         chip_label, color, rank = "DECLINED", COLORS["declined"], _ADVERSE
     elif effective in merger_status.CLEARED_DETERMINATIONS:
         chip_label, color, rank = "CLEARED", COLORS["cleared"], _CLEARANCE
@@ -1027,6 +1056,9 @@ def _tribunal_entry(m: dict) -> dict:
         "detail": APPEAL_OUTCOME_LABELS.get(appeal.get("outcome"), ""),
         "group": TRIBUNAL,
         "rank": rank,
+        # Only where the Tribunal settled the conditions itself; otherwise the
+        # ACCC's own clearance, if conditional, already said so when it was made.
+        "with_conditions": cleared and appeal.get("effective_has_conditions") is True,
     }
 
 
@@ -1593,6 +1625,12 @@ def build_subject(digest: dict) -> str:
     if not bits and c["declined"]:
         bits.append(f"{c['declined']} {pluralise(c['declined'], 'deal')} declined")
     name = f"Merger digest {span(digest)}" if is_catch_up(digest) else "Weekly merger digest"
+    # A Tribunal decision leads the subject, ahead of the counts.
+    decided = tribunal_decisions(digest)
+    if len(decided) == 1:
+        return f"{name}: {decided[0]}" + (f"; {', '.join(bits)}" if bits else "")
+    if decided:
+        bits.insert(0, f"{len(decided)} Competition Tribunal decisions")
     if bits:
         return f"{name}: {', '.join(bits)}"
     return f"{name}: {date_range}"

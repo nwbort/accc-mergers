@@ -60,8 +60,8 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
   recommencing once the parties supply what was missing — only for a matter
   announced as notified before the hold — phase 2 referral,
   determination, public benefit application and determination, cessation,
-  Tribunal/Federal Court review, and a remedy offer made after filing — not
-  one filed with the notification). Needs
+  Tribunal/Federal Court review and the Tribunal's decision, and a remedy
+  offer made after filing — not one filed with the notification). Needs
   `ATPROTO_POST_ENABLED` on top of the credentials, and the first *enabled* run
   seeds rather than posts, so switching it on can't replay the back catalogue.
   Posted from `post-milestones.yml` after the pipeline, not from the pipeline
@@ -888,6 +888,34 @@ Two consequences worth knowing:
 The ACCC also now deletes the whole Consultation section once a consultation
 closes, where it previously left a "the period … has concluded" blurb behind —
 `consultation_response_due_date` still falls back to the stored value.
+
+### Recording a Tribunal decision
+
+The Tribunal's decision is hand-entered; the hourly tribunal scrape mirrors its
+orders and reasons but never sets the outcome. In the matter's record in
+`data/processed/tribunal_appeals.json` set `status: "concluded"`, `outcome`
+(`affirmed` / `set_aside` / `varied`; the Tribunal cannot remit),
+`effective_determination` (what now stands: `"Not approved"` when a refusal is
+affirmed, `"Approved"` when one is set aside) and `concluded_date` (the day it
+was handed down), plus `effective_has_conditions` only if the Tribunal settled
+conditions itself. Push to `main`. From that one edit:
+
+- the pipeline regenerates the site: the header and badges read "… · confirmed
+  on appeal" / "… · on appeal" / "… · varied on appeal", the matter drops out
+  of "under appeal", and its link card becomes the decision's
+  (`og_cards.CARDS`, drawn from `post_bluesky.TRIBUNAL_DECISION_HEADLINES`);
+- `post-milestones.yml` posts it to Bluesky and LinkedIn as a
+  `tribunal-decided` milestone (`--dry-run` shows the wording first);
+- the next digest leads with it: its own first section on /digest, the email's
+  subject, lede and a "Refusal upheld" / "Cleared on appeal" chip, and the
+  LinkedIn digest post's headline (`send_weekly_email.tribunal_decisions`).
+
+`/merged` only shows it if the deck is not frozen at an earlier date
+(`FREEZE_AFTER` in `outputs/merged.py`): its long-war card ends with the
+decision only when that is on or before the deck's `as_at`. For Coles –
+Kalgoorlie (MN-01068) the dashboard banner is written ahead too: swap
+`KALGOORLIE_TRIBUNAL_PROMO` in `DASHBOARD_PROMOS` (`constants/promo.js`) for
+`KALGOORLIE_DECISION_PROMOS.<outcome>`.
 
 ### Public benefit phase
 

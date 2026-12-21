@@ -223,9 +223,19 @@ What gets posted is deliberately narrow: a matter **arriving** (or being
 held **materially incomplete**, and its assessment **recommencing** once the
 parties supply what was missing), being **referred to phase 2**, being **decided**, its parties **applying for a public
 benefit determination** and that being **decided**, having its assessment
-**ceased**, going to the **Tribunal** or the **Federal Court**, or its parties
+**ceased**, going to the **Tribunal** or the **Federal Court**, the
+**Tribunal deciding** (not a withdrawal, which decides nothing), or its parties
 **offering a remedy** after filing (one filed with the notification is part of
 its arrival; see [linkedin.md](linkedin.md) for what counts as one offer).
+
+A Tribunal decision's headline says what now stands, from the appeal
+summary's `outcome` and `effective_determination`
+(`constants.tribunal.decision_kind`): "Competition Tribunal affirms ACCC
+decision not to clear", "… sets aside ACCC decision and clears acquisition"
+("… with conditions" when `effective_has_conditions`), "… varies ACCC
+determination", and their mirror images for a reviewed clearance. It is read
+off the merger-level summary, so two applicants heard together are one post,
+made once every matter against the decision has concluded.
 Questionnaires and timeline extensions are on the site and in the records;
 posting them would turn a useful account into a firehose.
 
@@ -292,7 +302,8 @@ as the blurb (the register's Markdown flattened to plain text, then
 drawn for that post by `scripts/atproto/card_image.py`: the milestone's
 headline, the matter's name and id, on the colour the site gives that outcome
 (green cleared, red refused, amber Phase 2 and refiles, indigo
-Tribunal/Federal Court, purple ceased, the site green otherwise). Bluesky never unfurls a link by
+Tribunal/Federal Court, purple ceased, the site green otherwise; a Tribunal
+decision takes the colour of what now stands, indigo for a variation). Bluesky never unfurls a link by
 itself — the card has to be in the record — and the image has to be uploaded
 as a blob first. The image is drawn in memory and uploaded straight away; it
 is never written to the repo or the Pages deployment, so it costs nothing

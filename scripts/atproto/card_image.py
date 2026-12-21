@@ -58,6 +58,21 @@ PHASE_2_ACCENT = "#fcd34d"
 #: not imported, since post_bluesky imports this module).
 _REFILED_HEADLINE = "Refiled with the ACCC"
 
+#: A Tribunal decision's colour is the colour of what now stands, read from
+#: its headline (``post_bluesky.TRIBUNAL_*``, copied for the same reason):
+#: a refusal left standing, or a clearance set aside, is red; a clearance,
+#: green; a variation (whose headline doesn't say which way) keeps the
+#: review's indigo.
+_TRIBUNAL_REFUSED = (
+    "Competition Tribunal affirms ACCC decision not to clear",
+    "Competition Tribunal sets aside ACCC decision to clear",
+)
+_TRIBUNAL_CLEARED = (
+    "Competition Tribunal affirms ACCC decision to clear",
+    "Competition Tribunal sets aside ACCC decision and clears acquisition",
+    "Competition Tribunal sets aside ACCC decision and clears acquisition with conditions",
+)
+
 #: Bold and regular faces, first hit wins. Liberation and DejaVu are on every
 #: Ubuntu runner and most dev machines; the last entries cover macOS.
 _BOLD_FONTS = (
@@ -100,6 +115,12 @@ def tone_for(key: str, headline: str) -> str:
     # (remedy-offer-1); the generic card's is bare.
     if kind == "phase-2" or kind.startswith("remedy-offer"):
         return "phase-2"
+    if kind == "tribunal-decided":
+        if headline in _TRIBUNAL_REFUSED:
+            return "refused"
+        if headline in _TRIBUNAL_CLEARED:
+            return "cleared"
+        return "contested"
     if kind in ("tribunal", "judicial-review"):
         return "contested"
     return "live"

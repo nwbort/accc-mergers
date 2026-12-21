@@ -24,7 +24,12 @@ import {
   MERGER_STATUS,
 } from '../constants/mergerStatus';
 import { CARD, SECTION_HEADING, TEXT_FIELD } from '../utils/classNames';
-import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL } from '../constants/appeal';
+import {
+  APPEAL_OUTCOME_LABELS,
+  APPEAL_TYPE_LABELS,
+  DEFAULT_APPEAL_LABEL,
+  resolveEffectiveDetermination,
+} from '../constants/appeal';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
 import { digestFetch } from '../utils/pageData';
 import MaterialShape from '../components/MaterialShape';
@@ -42,6 +47,7 @@ const SECTION_SHAPES = {
   'mergers-ceased': 'gem',
   'mergers-to-public-benefit': 'clover4',
   'mergers-appealed': 'pentagon',
+  'tribunal-decisions': 'pentagon',
   'ongoing-tribunal-appeals': 'pentagon',
   'mergers-referred': 'cookie12',
   'ongoing-phase-1': 'cookie12',
@@ -61,6 +67,7 @@ const SECTION_ICONS = {
   'mergers-ceased': BlockIcon,
   'mergers-to-public-benefit': GroupIcon,
   'mergers-appealed': GavelIcon,
+  'tribunal-decisions': GavelIcon,
   'ongoing-tribunal-appeals': GavelIcon,
   'mergers-referred': ArrowOutwardIcon,
   'ongoing-phase-1': ScheduleIcon,
@@ -509,6 +516,7 @@ function Digest() {
   const declinedMergers = digest.deals_declined || [];
   const ceasedMergers = digest.deals_assessment_ceased || [];
   const appealedMergers = digest.deals_appealed_to_tribunal || [];
+  const tribunalDecided = digest.deals_decided_by_tribunal || [];
   const ongoingPhase1 = digest.ongoing_phase_1 || [];
   const ongoingPhase2 = digest.ongoing_phase_2 || [];
   const ongoingPublicBenefit = digest.ongoing_public_benefit || [];
@@ -516,7 +524,10 @@ function Digest() {
 
   // A chip and its table appear together, or not at all — an empty section is
   // just a heading saying nothing happened, which is not worth the space.
+  // A Tribunal decision leads: it is rarer than anything else here, and the
+  // last word on a matter the ACCC has already decided.
   const summaryCards = [
+    { id: 'tribunal-decisions', colorKey: DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL, count: tribunalDecided.length, label: 'Decided by tribunal' },
     { id: 'new-mergers', colorKey: DIGEST_COLOR_KEYS.NEW_MERGER, count: newMergers.length, label: 'New deals notified' },
     { id: 'mergers-approved', colorKey: DIGEST_COLOR_KEYS.CLEARED, count: clearedMergers.length, label: 'Deals cleared' },
     { id: 'mergers-referred', colorKey: DIGEST_COLOR_KEYS.PHASE_2_REFERRAL, count: referredMergers.length, label: 'Referred to phase 2' },
@@ -595,6 +606,52 @@ function Digest() {
         )}
 
         <div className="space-y-6">
+          {tribunalDecided.length > 0 && (
+            <DigestSection
+              id="tribunal-decisions"
+              title="Decided by the Competition Tribunal"
+              colorKey={DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL}
+              mergers={tribunalDecided}
+              columns={['Merger', { label: 'Decided', thClassName: 'hidden sm:table-cell' }, 'Outcome']}
+              renderRow={(merger) => {
+                const appeal = merger.appeal || {};
+                const { determination, appealSuffix, conditions } = resolveEffectiveDetermination(
+                  merger.accc_determination,
+                  appeal
+                );
+                const conditional =
+                  determination === MERGER_STATUS.APPROVED &&
+                  (conditions ?? (Boolean(merger.has_conditions) && merger.accc_determination === MERGER_STATUS.APPROVED));
+                const stands = [
+                  determination && `${determination}${conditional ? ' with conditions' : ''}`,
+                  appealSuffix,
+                ].filter(Boolean).join(' · ');
+                return (
+                  <tr role="row" key={merger.merger_id} className="relative hover:bg-tribunal-appeal-dark/[0.08] transition-colors">
+                    <MergerNameCell
+                      merger={merger}
+                      colorKey={DIGEST_COLOR_KEYS.TRIBUNAL_APPEAL}
+                      mobileMeta={<span>Decided {appeal.concluded_date ? formatDateMedium(appeal.concluded_date) : 'N/A'}</span>}
+                    />
+                    <td role="cell" className="px-5 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-600 hidden sm:table-cell">
+                      {appeal.concluded_date ? formatDateMedium(appeal.concluded_date) : 'N/A'}
+                    </td>
+                    <td role="cell" className="px-5 sm:px-6 py-4 text-sm text-gray-600">
+                      <div className="font-medium text-gray-900">
+                        {APPEAL_OUTCOME_LABELS[appeal.outcome] || 'Appeal concluded'}
+                      </div>
+                      {(stands || appeal.tribunal_number) && (
+                        <div className="text-xs text-gray-500 mt-0.5">
+                          {[stands, appeal.tribunal_number].filter(Boolean).join(' · ')}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                );
+              }}
+            />
+          )}
+
           {newMergers.length > 0 && (
             <DigestSection
               id="new-mergers"

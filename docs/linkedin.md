@@ -12,8 +12,9 @@ posts to Bluesky, chosen by the same `milestones()` function, so the two
 accounts always announce the same things: a matter **arriving** (or held
 **materially incomplete**, then its assessment **recommencing**), being
 **referred to phase 2**, being **decided**, a **public benefit** application
-and its determination, a **ceased** assessment, and a **Tribunal** or
-**Federal Court** review, and a **remedy offer** made after filing.
+and its determination, a **ceased** assessment, a **Tribunal** or
+**Federal Court** review and the **Tribunal's decision**, and a **remedy
+offer** made after filing.
 
 A remedy offer reads "Remedy offered to the ACCC". Each
 offer made after filing is its own milestone, numbered per matter

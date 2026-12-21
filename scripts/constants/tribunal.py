@@ -128,6 +128,93 @@ APPEAL_OUTCOME_LABELS = {
     OUTCOME_DISMISSED: 'Appeal dismissed',
 }
 
+# What a concluded review did, as news: the outcome read against what now
+# stands (``effective_determination``), since affirming a refusal and affirming
+# a clearance are opposite stories. One classification shared by the Bluesky
+# and LinkedIn milestone (post_bluesky.tribunal_decision_headline) and the
+# digest email's lede and subject (send_weekly_email), so they cannot tell it
+# differently. The Tribunal can affirm, vary or set aside; it cannot remit.
+DECISION_AFFIRMS_REFUSAL = 'affirms_refusal'
+DECISION_AFFIRMS_CLEARANCE = 'affirms_clearance'
+DECISION_CLEARS = 'clears'
+DECISION_CLEARS_WITH_CONDITIONS = 'clears_with_conditions'
+DECISION_SETS_ASIDE_CLEARANCE = 'sets_aside_clearance'
+DECISION_SETS_ASIDE = 'sets_aside'
+DECISION_VARIES = 'varies'
+
+_CLEARED = frozenset({'Approved', 'Not opposed'})
+_BLOCKED = frozenset({'Not approved', 'Declined'})
+
+
+def decision_kind(appeal: dict | None) -> str | None:
+    """What a concluded review decided (``DECISION_*``), or ``None``.
+
+    ``None`` while the review runs and for a withdrawn one, which decides
+    nothing. A dismissal reads as an affirmation: either way the ACCC's
+    determination stands. An affirmation with no ``effective_determination``
+    is read as affirming a refusal, the only kind of review lodged so far.
+    """
+    appeal = appeal or {}
+    if appeal.get('status') != APPEAL_STATUS_CONCLUDED:
+        return None
+    outcome = appeal.get('outcome')
+    stands = appeal.get('effective_determination')
+    if outcome in (OUTCOME_AFFIRMED, OUTCOME_DISMISSED):
+        return DECISION_AFFIRMS_CLEARANCE if stands in _CLEARED else DECISION_AFFIRMS_REFUSAL
+    if outcome == OUTCOME_SET_ASIDE:
+        if stands in _CLEARED:
+            return (
+                DECISION_CLEARS_WITH_CONDITIONS
+                if appeal.get('effective_has_conditions') else DECISION_CLEARS
+            )
+        return DECISION_SETS_ASIDE_CLEARANCE if stands in _BLOCKED else DECISION_SETS_ASIDE
+    if outcome == OUTCOME_VARIED:
+        return DECISION_VARIES
+    return None
+
+
+# The decision as a clause about a named matter, present tense (a subject line,
+# a LinkedIn headline) and past (the email's lede). ``{name}`` is the matter.
+DECISION_PHRASES = {
+    DECISION_AFFIRMS_REFUSAL: (
+        'Competition Tribunal affirms ACCC decision not to clear {name}',
+        "the Competition Tribunal affirmed the ACCC's decision not to clear {name}",
+    ),
+    DECISION_AFFIRMS_CLEARANCE: (
+        'Competition Tribunal affirms ACCC decision to clear {name}',
+        "the Competition Tribunal affirmed the ACCC's decision to clear {name}",
+    ),
+    DECISION_CLEARS: (
+        'Competition Tribunal sets aside ACCC decision and clears {name}',
+        "the Competition Tribunal set aside the ACCC's decision and cleared {name}",
+    ),
+    DECISION_CLEARS_WITH_CONDITIONS: (
+        'Competition Tribunal sets aside ACCC decision and clears {name} with conditions',
+        "the Competition Tribunal set aside the ACCC's decision and cleared {name} with conditions",
+    ),
+    DECISION_SETS_ASIDE_CLEARANCE: (
+        'Competition Tribunal sets aside ACCC decision to clear {name}',
+        "the Competition Tribunal set aside the ACCC's decision to clear {name}",
+    ),
+    DECISION_SETS_ASIDE: (
+        'Competition Tribunal sets aside ACCC decision on {name}',
+        "the Competition Tribunal set aside the ACCC's decision on {name}",
+    ),
+    DECISION_VARIES: (
+        'Competition Tribunal varies ACCC determination on {name}',
+        "the Competition Tribunal varied the ACCC's determination on {name}",
+    ),
+}
+
+
+def decision_phrase(appeal: dict | None, name: str, *, past: bool = False) -> str | None:
+    """The decision on ``name`` as a clause, or ``None`` if there is none."""
+    kind = decision_kind(appeal)
+    if kind is None:
+        return None
+    return DECISION_PHRASES[kind][1 if past else 0].format(name=name)
+
+
 # outcome → short suffix appended to the effective determination on the status
 # badge, mirroring the "· with conditions" treatment (e.g. "Approved · on
 # appeal", "Not approved · confirmed on appeal"). Kept in sync with the

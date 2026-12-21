@@ -842,3 +842,63 @@ def test_the_extensions_card_counts_the_phase_2_card_s_referrals(payload):
     referrals, a matter filed in 2025 and referred in 2026 included."""
     facts = payload["facts"]
     assert facts["extensions"]["phase_2_total"] == facts["phase_2"]["referred"]
+
+
+# --------------------------------------------------------------------------
+# the long war, once the Tribunal has decided
+# --------------------------------------------------------------------------
+
+def _contest(register, **appeal):
+    """Take MN-00004's refusal to the Tribunal and the Federal Court."""
+    record = {"tribunal_number": "ACT 1 of 2026", "appellant": "Eta",
+              "filed_date": "2026-08-14", "hearing_date": "2026-10-05", **appeal}
+    for m in register:
+        if m["merger_id"] == "MN-00004":
+            m["appeals"] = [record]
+            m["appeal"] = record
+            m["judicial_reviews"] = [{"case_number": "NSD1/2026", "filed_date": "2026-08-15"}]
+    return register
+
+
+def test_the_long_war_continues_until_the_tribunal_decides(register, questionnaires):
+    war = card(merged.generate(_contest(register, status="current"), questionnaires,
+                               year=YEAR, today=AS_AT, live=True), "long-war")
+    assert war["heading"].endswith("continues.")
+    assert war["body"] == ["Tribunal decision forthcoming."]
+    assert war["coda"] is None
+
+
+@pytest.mark.parametrize("outcome, stands, label, body, coda, glyph", [
+    ("affirmed", merger_status.NOT_APPROVED, "**Tribunal affirmed** the refusal",
+     "The Competition Tribunal affirmed the ACCC's decision not to clear it.",
+     "The refusal stands.", merger_status.NOT_APPROVED),
+    ("set_aside", merger_status.APPROVED, "**Tribunal set aside** the refusal and cleared it",
+     "The Competition Tribunal set aside the ACCC's decision and cleared it.",
+     "Cleared, in the end.", merger_status.APPROVED),
+    ("varied", merger_status.APPROVED, "**Tribunal varied** the determination",
+     "The Competition Tribunal varied the ACCC's determination.",
+     None, merger_status.APPROVED),
+])
+def test_the_long_war_ends_with_the_tribunals_decision(register, questionnaires, outcome,
+                                                      stands, label, body, coda, glyph):
+    contested = _contest(register, status="concluded", outcome=outcome,
+                         effective_determination=stands, concluded_date="2026-11-20")
+    payload = merged.generate(contested, questionnaires, year=YEAR, today=AS_AT, live=True)
+    war = card(payload, "long-war")
+    assert war["heading"].endswith("went all the way to the Tribunal.")
+    assert war["timeline"][-1] == {"date": "2026-11-20", "label": label}
+    assert war["body"] == [body]
+    assert war["coda"] == coda
+    assert war["glyph"] == glyph
+    assert card(payload, "appeals")["heading"].endswith("All have been decided.")
+
+
+def test_a_frozen_deck_does_not_learn_of_a_later_decision(register, questionnaires):
+    contested = _contest(register, status="concluded", outcome="affirmed",
+                         effective_determination=merger_status.NOT_APPROVED,
+                         concluded_date="2026-12-22")
+    payload = merged.generate(contested, questionnaires, year=YEAR, today=dt.date(2026, 12, 23),
+                              live=True, freeze_after=FREEZE, previous=None)
+    war = card(payload, "long-war")
+    assert war["body"] == ["Tribunal decision forthcoming."]
+    assert card(payload, "appeals")["heading"].endswith("None has been decided.")

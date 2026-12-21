@@ -19,7 +19,7 @@
  * as a PromoCard.
  */
 
-import { AndroidIcon, LiveTvIcon, SwapHorizIcon } from '../icons';
+import { AndroidIcon, GavelIcon, LiveTvIcon, SwapHorizIcon } from '../icons';
 import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 
 // Waivers the ACCC declined that came back as formal notifications. Links to
@@ -96,6 +96,41 @@ export const KALGOORLIE_TRIBUNAL_PROMO = {
     }
     return {};
   },
+};
+
+// The banner that replaces the livestream once the Tribunal has decided Coles –
+// Kalgoorlie, one per outcome, written ahead so the day's change is a swap in
+// DASHBOARD_PROMOS (`KALGOORLIE_DECISION_PROMOS.affirmed`) alongside the
+// outcome in data/processed/tribunal_appeals.json. The wording matches the
+// Bluesky and LinkedIn posts (post_bluesky.TRIBUNAL_*). It runs through the
+// holidays, as the digest page's Australia Merged banner does.
+export const KALGOORLIE_DECISION_PROMO_UNTIL = new Date('2027-01-09T00:00:00+11:00');
+
+const kalgoorlieDecision = (outcome, title, description) => ({
+  campaign: `kalgoorlie-tribunal-decision-${outcome}`,
+  to: '/mergers/MN-01068',
+  icon: GavelIcon,
+  title,
+  description,
+  resolve: (now) => (now < KALGOORLIE_DECISION_PROMO_UNTIL ? {} : null),
+});
+
+export const KALGOORLIE_DECISION_PROMOS = {
+  affirmed: kalgoorlieDecision(
+    'affirmed',
+    'Competition Tribunal affirms ACCC decision not to clear Coles – Kalgoorlie',
+    'The refusal stands. Read the Tribunal\'s decision and the whole timeline',
+  ),
+  set_aside: kalgoorlieDecision(
+    'set-aside',
+    'Competition Tribunal sets aside ACCC decision and clears Coles – Kalgoorlie',
+    'Cleared on review. Read the Tribunal\'s decision and the whole timeline',
+  ),
+  varied: kalgoorlieDecision(
+    'varied',
+    'Competition Tribunal varies ACCC determination on Coles – Kalgoorlie',
+    'Read the Tribunal\'s decision and the whole timeline',
+  ),
 };
 
 // REFILED_WAIVERS_PROMO, AUSTRALIA_MERGED_PROMO and ANDROID_TESTERS_PROMO are

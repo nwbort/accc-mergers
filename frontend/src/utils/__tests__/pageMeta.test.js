@@ -24,7 +24,7 @@ import {
   serialiseJsonLd,
 } from '../pageMeta.js';
 import { BLUESKY_PROFILE_URL, LINKEDIN_PROFILE_URL } from '../../config.js';
-import { mergerOgImage as fnMergerOgImage } from '../../../../functions/mergers/[matter]/[[path]].js';
+import { mergerOgImage as fnMergerOgImage, ogDescription as fnOgDescription } from '../../../../functions/mergers/[matter]/[[path]].js';
 import {
   DETAIL_SUMMARY,
   HOME_PAGE_PATH,
@@ -450,6 +450,33 @@ describe('mergerOgImage', () => {
     for (const merger of cases) {
       expect(fnMergerOgImage(merger)).toBe(mergerOgImage(merger));
     }
+  });
+});
+
+describe('Pages Function description for preview bots', () => {
+  const base = { merger_name: 'Coles – Kalgoorlie', accc_determination: 'Not approved', stage: 'Phase 2' };
+
+  it('is the ACCC status while an appeal is live', () => {
+    const d = fnOgDescription({ ...base, appeal: { status: 'current' } });
+    expect(d).toMatch(/^Status: ACCC decision: Not approved - Phase 2\.&#10;/);
+    expect(d).not.toContain('Tribunal');
+  });
+
+  it('adds the Tribunal outcome once decided', () => {
+    expect(fnOgDescription({ ...base, appeal: { status: 'concluded', outcome: 'affirmed' } }))
+      .toContain('Competition Tribunal: ACCC decision affirmed.');
+    expect(fnOgDescription({
+      ...base,
+      appeal: { status: 'concluded', outcome: 'set_aside', effective_determination: 'Approved' },
+    })).toContain('Competition Tribunal: ACCC decision set aside; now Approved.');
+    expect(fnOgDescription({
+      ...base,
+      appeal: { status: 'concluded', outcome: 'varied', effective_determination: 'Approved', effective_has_conditions: true },
+    })).toContain('ACCC decision varied; now Approved with conditions.');
+  });
+
+  it('escapes what it is given', () => {
+    expect(fnOgDescription({ ...base, accc_determination: '<b>"x"</b>' })).not.toContain('<b>');
   });
 });
 

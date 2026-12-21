@@ -61,6 +61,17 @@ def headline(digest: dict) -> str:
     …" ("One deal blocked, two sent to phase 2, …" when both). A week
     with nothing at all is "A quiet week in Australian mergers".
     """
+    if swe.is_catch_up(digest):
+        tagline = f"catching up on Australian mergers {swe.span(digest)}"
+    else:
+        tagline = TAGLINE
+    # A Tribunal decision leads alone: it is the story, and the lede that
+    # follows it carries the week's counts. "Competition Tribunal affirms
+    # ACCC decision not to clear Coles – Kalgoorlie: your week in …".
+    decided = swe.tribunal_decisions(digest)
+    if decided:
+        return f"{'; '.join(decided)}: {tagline}"
+
     c = swe._counts(digest)
     # Only the opening item says "deal(s)": "One deal sent to phase 2,
     # 42 cleared and 4 new ones notified".

@@ -35,7 +35,7 @@ import math
 from collections import Counter, defaultdict
 from zoneinfo import ZoneInfo
 
-from scripts.constants import merger_status
+from scripts.constants import merger_status, tribunal
 from scripts.generate.static_data.business_days import (
     calculate_business_days,
     is_business_day,
@@ -656,7 +656,9 @@ def _appeals(mergers: list, year: int, as_at: dt.date) -> dict:
                     "number": appeal.get("tribunal_number"),
                     "filed_date": appeal.get("filed_date"),
                     "hearing_date": appeal.get("hearing_date"),
-                    "concluded": bool(appeal.get("concluded_date")),
+                    # As at the deck's date, so a frozen deck keeps the
+                    # count it had then.
+                    "concluded": (_date(appeal.get("concluded_date")) or dt.date.max) <= as_at,
                 })
     lodged.sort(key=lambda a: a.get("filed_date") or "")
 
@@ -672,7 +674,10 @@ def _appeals(mergers: list, year: int, as_at: dt.date) -> dict:
         m = contested[0]
         appeal = (m.get("appeals") or [{}])[0]
         review = (m.get("judicial_reviews") or [{}])[0]
-        review = (m.get("judicial_reviews") or [{}])[0]
+        decided = m.get("appeal") or {}
+        # A deck frozen before the decision says what it knew then.
+        if (_date(decided.get("concluded_date")) or as_at) > as_at:
+            decided = {}
         long_war = {
             **_ref(m),
             "short_name": SHORT_NAMES.get(m.get("merger_id"), m.get("merger_name")),
@@ -690,6 +695,14 @@ def _appeals(mergers: list, year: int, as_at: dt.date) -> dict:
             "court_filed_date": review.get("filed_date"),
             "court_outcome": review.get("outcome"),
             "court_concluded_date": review.get("concluded_date"),
+            # The Tribunal's decision, once every review of the decision has
+            # concluded: the merger-level summary, so two applicants heard
+            # together are one decision. ``tribunal_decision`` is
+            # constants.tribunal.decision_kind's reading, None until then.
+            "tribunal_decision": tribunal.decision_kind(decided),
+            "tribunal_outcome": decided.get("outcome"),
+            "tribunal_effective": decided.get("effective_determination"),
+            "tribunal_concluded_date": decided.get("concluded_date"),
         }
 
     # Two applicants can take the same decision to the Tribunal separately
@@ -910,6 +923,43 @@ def _check_short_names(mergers: list) -> None:
 def _short(merger_id: str | None, fallback: str | None) -> str:
     """How the deck says a matter's name inside a sentence."""
     return SHORT_NAMES.get(merger_id) or fallback or ""
+
+
+# The long-war card once the Tribunal has decided, keyed by
+# constants.tribunal.decision_kind: the timeline's last entry, the body, and
+# the coda that lands it. "It" is the matter the card's heading names.
+_TRIBUNAL_TIMELINE_LABELS = {
+    tribunal.DECISION_AFFIRMS_REFUSAL: "**Tribunal affirmed** the refusal",
+    tribunal.DECISION_AFFIRMS_CLEARANCE: "**Tribunal affirmed** the clearance",
+    tribunal.DECISION_CLEARS: "**Tribunal set aside** the refusal and cleared it",
+    tribunal.DECISION_CLEARS_WITH_CONDITIONS:
+        "**Tribunal set aside** the refusal and cleared it with conditions",
+    tribunal.DECISION_SETS_ASIDE_CLEARANCE: "**Tribunal set aside** the clearance",
+    tribunal.DECISION_SETS_ASIDE: "**Tribunal set aside** the determination",
+    tribunal.DECISION_VARIES: "**Tribunal varied** the determination",
+    tribunal.OUTCOME_WITHDRAWN: "**Tribunal review withdrawn**",
+}
+_TRIBUNAL_BODIES = {
+    tribunal.DECISION_AFFIRMS_REFUSAL:
+        "The Competition Tribunal affirmed the ACCC's decision not to clear it.",
+    tribunal.DECISION_AFFIRMS_CLEARANCE:
+        "The Competition Tribunal affirmed the ACCC's decision to clear it.",
+    tribunal.DECISION_CLEARS:
+        "The Competition Tribunal set aside the ACCC's decision and cleared it.",
+    tribunal.DECISION_CLEARS_WITH_CONDITIONS:
+        "The Competition Tribunal set aside the ACCC's decision and cleared it with conditions.",
+    tribunal.DECISION_SETS_ASIDE_CLEARANCE:
+        "The Competition Tribunal set aside the ACCC's decision to clear it.",
+    tribunal.DECISION_SETS_ASIDE:
+        "The Competition Tribunal set aside the ACCC's decision.",
+    tribunal.DECISION_VARIES:
+        "The Competition Tribunal varied the ACCC's determination.",
+}
+_TRIBUNAL_CODAS = {
+    tribunal.DECISION_AFFIRMS_REFUSAL: "The refusal stands.",
+    tribunal.DECISION_CLEARS: "Cleared, in the end.",
+    tribunal.DECISION_CLEARS_WITH_CONDITIONS: "Cleared, in the end.",
+}
 
 
 def _link(merger_id: str | None, fallback: str | None = None) -> str:
@@ -1518,18 +1568,32 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
     })
 
     if war:
+        decision = war.get("tribunal_decision")
+        ended = decision or war.get("tribunal_outcome") == tribunal.OUTCOME_WITHDRAWN
         cards.append({
             "id": "long-war",
             "kind": "timeline",
             "tone": "appeal",
-            "glyph": GLYPH_REFUSED,
+            # What stands once the Tribunal has spoken; the refusal until then.
+            "glyph": (
+                GLYPH_CLEARED
+                if decision and war.get("tribunal_effective") in merger_status.CLEARED_DETERMINATIONS
+                else GLYPH_REFUSED
+            ),
             "eyebrow": "The long war",
             "merger_id": war["merger_id"],
             "heading": (
-                f"{war['short_name']} was filed before the regime was mandatory, "
-                f"and it continues."
-                if war["filed_before_regime"]
-                else f"{war['short_name']} continues."
+                (
+                    f"{war['short_name']} was filed before the regime was mandatory, "
+                    f"and went all the way to the Tribunal."
+                    if war["filed_before_regime"]
+                    else f"{war['short_name']} went all the way to the Tribunal."
+                ) if ended else (
+                    f"{war['short_name']} was filed before the regime was mandatory, "
+                    f"and it continues."
+                    if war["filed_before_regime"]
+                    else f"{war['short_name']} continues."
+                )
             ),
             "timeline": [
                 {"date": war["filed_date"], "label": "**Filed**"
@@ -1544,8 +1608,16 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                  "label": f"**Federal Court review {war.get('court_outcome') or 'concluded'}**"},
                 {"date": war["hearing_date"], "end_date": war.get("hearing_end_date"),
                  "label": "**Tribunal hearing**"},
+                {"date": war.get("tribunal_concluded_date"),
+                 "label": _TRIBUNAL_TIMELINE_LABELS.get(
+                     decision or war.get("tribunal_outcome"), "**Tribunal decision**")},
             ],
-            "body": ["Tribunal decision forthcoming."],
+            "body": (
+                [_TRIBUNAL_BODIES[decision]] if decision
+                else ["The Tribunal review was withdrawn."] if ended
+                else ["Tribunal decision forthcoming."]
+            ),
+            "coda": _TRIBUNAL_CODAS.get(decision),
         })
 
     if appeals["lodged"]:
@@ -1567,7 +1639,13 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 + (
                     "None has been decided."
                     if appeals["undecided"] == len(appeals["lodged"])
-                    else f"{appeals['undecided']} are still undecided."
+                    else "All have been decided."
+                    if not appeals["undecided"]
+                    # Counted in reviews, not decisions, so it says so.
+                    else f"{len(appeals['lodged']) - appeals['undecided']} "
+                    f"{_plural(len(appeals['lodged']) - appeals['undecided'], 'review has', 'reviews have')} "
+                    f"been decided and {appeals['undecided']} "
+                    f"{_plural(appeals['undecided'], 'is', 'are')} still to be."
                 )
             ),
             # One row per decision under review, not per review: two applicants

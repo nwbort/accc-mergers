@@ -782,3 +782,78 @@ def test_a_redated_remedy_offer_is_not_posted_again():
     record = matter(events=[remedy("2026-10-02")])
     due = [m.key for m in pending([record], posted)]
     assert not [k for k in due if ":remedy-offer-" in k]
+
+
+# --- The Competition Tribunal's decision --------------------------------------
+
+def refused(**appeal):
+    """A refused matter whose refusal went to the Tribunal (Coles – Kalgoorlie)."""
+    return matter(
+        status="Assessment completed",
+        stage="Phase 2 - detailed assessment",
+        accc_determination="Not approved",
+        phase_1_determination="Referred to phase 2",
+        phase_1_determination_date="2026-01-29T12:00:00Z",
+        phase_2_determination="Not approved",
+        phase_2_determination_date="2026-07-01T12:00:00Z",
+        appeal={"filed_date": "2026-07-15", "tribunal_number": "ACT 1 of 2026", **appeal},
+    )
+
+
+def _decided(record):
+    return [m for m in milestones(record) if m.key.split(":")[1] == "tribunal-decided"]
+
+
+def test_a_running_review_has_no_decision_to_post():
+    assert _decided(refused(status="current")) == []
+
+
+@pytest.mark.parametrize("outcome, stands, conditions, headline", [
+    ("affirmed", "Not approved", None, "Competition Tribunal affirms ACCC decision not to clear"),
+    ("dismissed", "Not approved", None, "Competition Tribunal affirms ACCC decision not to clear"),
+    ("affirmed", "Approved", None, "Competition Tribunal affirms ACCC decision to clear"),
+    ("set_aside", "Approved", None,
+     "Competition Tribunal sets aside ACCC decision and clears acquisition"),
+    ("set_aside", "Approved", True,
+     "Competition Tribunal sets aside ACCC decision and clears acquisition with conditions"),
+    ("set_aside", "Not approved", None, "Competition Tribunal sets aside ACCC decision to clear"),
+    ("set_aside", None, None, "Competition Tribunal sets aside ACCC decision"),
+    ("varied", "Approved", False, "Competition Tribunal varies ACCC determination"),
+])
+def test_a_decision_is_posted_as_what_now_stands(outcome, stands, conditions, headline):
+    record = refused(status="concluded", outcome=outcome, effective_determination=stands,
+                     effective_has_conditions=conditions, concluded_date="2026-12-22")
+    [found] = _decided(record)
+    assert found.headline == headline
+    assert found.key == "MN-01016:tribunal-decided:2026-12-22"
+    assert found.detail == "MN-01016 · ACT 1 of 2026 · 22 Dec 2026"
+    assert post_text(found).startswith(f"{headline}: Asahi - Warehouse site\n")
+
+
+def test_a_withdrawn_review_decides_nothing_and_is_not_posted():
+    record = refused(status="concluded", outcome="withdrawn", concluded_date="2026-12-22")
+    assert _decided(record) == []
+
+
+def test_a_decision_without_a_date_is_still_posted():
+    record = refused(status="concluded", outcome="affirmed", effective_determination="Not approved")
+    [found] = _decided(record)
+    assert found.date == "undated"
+
+
+def test_the_lodgement_already_posted_does_not_hold_back_the_decision():
+    record = refused(status="concluded", outcome="affirmed",
+                     effective_determination="Not approved", concluded_date="2026-12-22")
+    state = {"posted": {m.key: "at://x" for m in milestones(record)
+                        if m.key.split(":")[1] != "tribunal-decided"}}
+    assert [m.key for m in pending([record], state)] == ["MN-01016:tribunal-decided:2026-12-22"]
+
+
+def test_every_decision_headline_is_its_own_prefix_for_recognising_a_post():
+    # already_posted matches a headline up to the ": " before the title, so
+    # one decision headline that begins another must still tell them apart.
+    from scripts.atproto.post_bluesky import TRIBUNAL_DECISION_HEADLINES
+
+    for headline in TRIBUNAL_DECISION_HEADLINES:
+        others = [h for h in TRIBUNAL_DECISION_HEADLINES if h != headline]
+        assert not any(f"{headline}: ".startswith(f"{o}: ") for o in others)

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { getDecidedOutcome, getHeaderStatus, getDeterminationDocUrl, getPhaseStatus } from '../mergerOutcome';
+import {
+  getDecidedOutcome,
+  getHeaderStatus,
+  getDeterminationDocUrl,
+  getOutcomeText,
+  getPhaseStatus,
+} from '../mergerOutcome';
+import { resolveStatusDisplay } from '../statusDisplay';
 
 const approved = {
   status: 'Assessment completed',
@@ -183,5 +190,51 @@ describe('getPhaseStatus', () => {
 
   it('is null when there is nothing to say', () => {
     expect(getPhaseStatus({})).toBeNull();
+  });
+});
+
+describe('a concluded Tribunal review that settled the conditions itself', () => {
+  const kalgoorlie = {
+    status: 'Assessment completed',
+    accc_determination: 'Not approved',
+    stage: 'Phase 2 - detailed assessment',
+    has_conditions: false,
+  };
+  const concluded = (appeal) => ({
+    ...kalgoorlie,
+    appeal: { status: 'concluded', concluded_date: '2026-12-22', ...appeal },
+  });
+
+  it('reads a refusal left standing as confirmed', () => {
+    expect(getOutcomeText(concluded({ outcome: 'affirmed', effective_determination: 'Not approved' })))
+      .toBe('Not approved · confirmed on appeal');
+  });
+
+  it('reads a refusal set aside for a clearance as approved on appeal', () => {
+    expect(getOutcomeText(concluded({ outcome: 'set_aside', effective_determination: 'Approved' })))
+      .toBe('Approved · on appeal');
+  });
+
+  it('says "with conditions" when the Tribunal imposed them', () => {
+    expect(getOutcomeText(concluded({
+      outcome: 'set_aside', effective_determination: 'Approved', effective_has_conditions: true,
+    }))).toBe('Approved with conditions · on appeal');
+    const display = resolveStatusDisplay({
+      status: 'Assessment completed',
+      determination: 'Not approved',
+      hasConditions: false,
+      appeal: { status: 'concluded', outcome: 'set_aside', effective_determination: 'Approved', effective_has_conditions: true },
+    });
+    expect(display.showConditions).toBe(true);
+  });
+
+  it('drops the ACCC\'s conditions when the Tribunal varied them away', () => {
+    const conditional = { ...kalgoorlie, accc_determination: 'Approved', has_conditions: true };
+    const varied = {
+      ...conditional,
+      appeal: { status: 'concluded', outcome: 'varied', effective_determination: 'Approved', effective_has_conditions: false },
+    };
+    expect(getOutcomeText(conditional)).toBe('Approved with conditions');
+    expect(getOutcomeText(varied)).toBe('Approved · varied on appeal');
   });
 });

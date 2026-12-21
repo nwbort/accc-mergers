@@ -31,7 +31,7 @@ const STYLED_STATUSES = [
  * `ariaLabel` the accessible name a badge or glyph gives it.
  */
 export function resolveStatusDisplay({ status, determination, label, hasConditions, appeal }) {
-  const { determination: effectiveDetermination, appealSuffix } =
+  const { determination: effectiveDetermination, appealSuffix, conditions } =
     resolveEffectiveDetermination(determination, appeal);
 
   let styleKey = null;
@@ -42,7 +42,8 @@ export function resolveStatusDisplay({ status, determination, label, hasConditio
   }
 
   const displayText = label || effectiveDetermination || status;
-  const showConditions = Boolean(hasConditions) && effectiveDetermination === MERGER_STATUS.APPROVED;
+  const showConditions =
+    (conditions ?? Boolean(hasConditions)) && effectiveDetermination === MERGER_STATUS.APPROVED;
 
   const ariaLabelBase = effectiveDetermination
     ? `Determination: ${effectiveDetermination}${showConditions ? ', with conditions' : ''}`

@@ -4,6 +4,7 @@ import {
   ANDROID_TESTER_MESSAGE,
   AUSTRALIA_MERGED_PROMO,
   DASHBOARD_PROMOS,
+  KALGOORLIE_DECISION_PROMOS,
   KALGOORLIE_TRIBUNAL_PROMO,
   MERGED_DIGEST_PROMO,
   MERGED_DIGEST_PROMO_UNTIL,
@@ -56,5 +57,24 @@ describe("the dashboard's Coles – Kalgoorlie Tribunal banner", () => {
     expect(at('2026-12-22T16:59:00+11:00').title).toMatch(/^Live now/);
     expect(at('2026-12-22T17:00:00+11:00')).toBeNull();
     expect(at('2026-12-23T09:00:00+11:00')).toBeNull();
+  });
+});
+
+describe("the Coles – Kalgoorlie decision banners, written ahead", () => {
+  it('has one per outcome, each linking to the matter and dismissed on its own', () => {
+    const promos = Object.values(KALGOORLIE_DECISION_PROMOS);
+    expect(Object.keys(KALGOORLIE_DECISION_PROMOS).sort()).toEqual(['affirmed', 'set_aside', 'varied']);
+    expect(new Set(promos.map((p) => p.campaign)).size).toBe(promos.length);
+    for (const promo of promos) {
+      expect(promo.to).toBe('/mergers/MN-01068');
+      expect(promo.title).toMatch(/^Competition Tribunal .*Coles – Kalgoorlie$/);
+    }
+  });
+
+  it('runs through the holidays, to the end of Friday 8 January', () => {
+    const { affirmed } = KALGOORLIE_DECISION_PROMOS;
+    expect(affirmed.resolve(new Date('2026-12-22T15:00:00+11:00'))).toEqual({});
+    expect(affirmed.resolve(new Date('2027-01-08T23:59:00+11:00'))).toEqual({});
+    expect(affirmed.resolve(new Date('2027-01-09T00:00:00+11:00'))).toBeNull();
   });
 });
