@@ -83,18 +83,10 @@ def banner_choice() -> str:
 # `art`: a picture for the card's right-hand column, `{"path", "width",
 # "height"}` in CSS pixels, served from the site. Art makes it the tall card
 # the dashboard gives Australia Merged; without it the card is one block.
-PROMO: dict | None = {
-    "path": "/merged",
-    "eyebrow": "In case you missed it",
-    "title": "Australia Merged",
-    "description": (
-        "Last week we launched our quiz on year one of mandatory review. "
-        "Haven't played yet? There's still time to see how well you know it."
-    ),
-    "cta": "Take the quiz",
-    # Drawn by scripts/generate/merged_og.render_email_art (via og_cards).
-    "art": {"path": "/email/australia-merged-promo.png", "width": 190, "height": 230},
-}
+# None running. Australia Merged ran here until the January catch-up, whose
+# reader has had the quiz for a month; its art is still drawn
+# (/email/australia-merged-promo.png, by og_cards) should it come back.
+PROMO: dict | None = None
 
 
 # A second promo for one week, in place of the strip under the promo card
