@@ -2310,7 +2310,8 @@ class TestUpcomingEventsGenerate:
         ]
         assert len(nocc_events) == 1
 
-    def _appealed_merger(self, hearing_date, status='current', hearing_end_date=None):
+    def _appealed_merger(self, hearing_date, status='current', hearing_end_date=None,
+                         listings=None):
         # A Phase 2 refusal now under (or past) tribunal appeal, with a
         # scheduled hearing. Built through the real link step so under_appeal /
         # appeal.hearing_date are populated the way the pipeline sets them.
@@ -2345,6 +2346,7 @@ class TestUpcomingEventsGenerate:
                 'filed_date': '2026-07-15',
                 'hearing_date': hearing_date,
                 'hearing_end_date': hearing_end_date,
+                **({'listings': listings} if listings is not None else {}),
                 'documents': [],
             }
         })
@@ -2422,6 +2424,57 @@ class TestUpcomingEventsGenerate:
 
     def test_no_hearing_date_means_no_hearing_event(self):
         payload = upcoming_events.generate(self._appealed_merger(None), days_ahead=60)
+        assert not any(e['type'] == 'tribunal_hearing' for e in payload['events'])
+
+    def test_further_listing_is_its_own_hearing_event(self):
+        # The hearing is over; a later sitting (a decision handed down, say)
+        # still shows, on its own day, with its time and livestream.
+        day = self._sydney_day(2)
+        payload = upcoming_events.generate(
+            self._appealed_merger(
+                self._sydney_day(-30), hearing_end_date=self._sydney_day(-20),
+                listings=[{'date': day, 'time': '14:15',
+                           'livestream_url': 'https://www.youtube.com/watch?v=x'}],
+            ),
+            days_ahead=60,
+        )
+        [ev] = [e for e in payload['events'] if e['type'] == 'tribunal_hearing']
+        assert ev['date'] == f'{day}T12:00:00Z'
+        assert 'end_date' not in ev
+        assert ev['time'] == '14:15'
+        assert ev['livestream_url'] == 'https://www.youtube.com/watch?v=x'
+        assert ev['tribunal_number'] == 'ACT 1 of 2026'
+
+    def test_further_listing_stays_through_its_day_and_drops_after(self):
+        for offset, shown in ((0, True), (-1, False)):
+            payload = upcoming_events.generate(
+                self._appealed_merger(
+                    self._sydney_day(-30),
+                    listings=[{'date': self._sydney_day(offset)}],
+                ),
+                days_ahead=60,
+            )
+            hearings = [e for e in payload['events'] if e['type'] == 'tribunal_hearing']
+            assert bool(hearings) is shown
+
+    def test_further_listing_alongside_an_upcoming_hearing(self):
+        start, later = self._sydney_day(5), self._sydney_day(40)
+        payload = upcoming_events.generate(
+            self._appealed_merger(start, listings=[{'date': later}, {'date': start}]),
+            days_ahead=60,
+        )
+        dates = [e['date'][:10] for e in payload['events'] if e['type'] == 'tribunal_hearing']
+        # The listing on the hearing's own first day isn't counted twice.
+        assert dates == [start, later]
+
+    def test_no_further_listing_once_concluded(self):
+        payload = upcoming_events.generate(
+            self._appealed_merger(
+                self._sydney_day(-30), status='concluded',
+                listings=[{'date': self._sydney_day(2)}],
+            ),
+            days_ahead=60,
+        )
         assert not any(e['type'] == 'tribunal_hearing' for e in payload['events'])
 
 

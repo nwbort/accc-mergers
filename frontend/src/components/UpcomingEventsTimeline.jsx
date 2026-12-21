@@ -7,6 +7,7 @@ import {
   isEventOngoing,
   australianToday,
   toDateString,
+  formatSittingTime,
 } from '../utils/dates';
 import { PHASES, isPublicBenefitStage } from '../constants/mergerStatus';
 import EmptyStateCard from './EmptyStateCard';
@@ -152,9 +153,11 @@ function spanLabel(event) {
   return formatDateRange(event.date, event.end_date);
 }
 
-// The meta line after the type's label: a multi-day event's span, then the matter.
+// The meta line after the type's label: a multi-day event's span, or the
+// time of a single sitting listed for one (a Tribunal decision handed down at
+// 2:15 pm), then the matter.
 function renderDetail(event) {
-  const span = spanLabel(event);
+  const span = spanLabel(event) || (event.time && formatSittingTime(event.date, event.time));
   return (
     <>
       {span && (

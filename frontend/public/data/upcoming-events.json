@@ -21,6 +21,19 @@
       "effective_notification_datetime": "2026-12-14T12:00:00Z"
     },
     {
+      "type": "tribunal_hearing",
+      "event_type_display": "Tribunal hearing",
+      "merger_id": "MN-01068",
+      "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+      "status": "Assessment completed",
+      "stage": "Phase 2 - detailed assessment",
+      "effective_notification_datetime": "2025-11-27T12:00:00Z",
+      "tribunal_number": "ACT 1 of 2026",
+      "date": "2026-12-22T12:00:00Z",
+      "time": "14:15",
+      "livestream_url": "https://www.youtube.com/watch?v=fq1Fv49Muaw"
+    },
+    {
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
       "date": "2026-12-23T12:00:00Z",
@@ -383,16 +396,16 @@
     {
       "type": "tribunal_hearing",
       "event_type_display": "Tribunal hearing",
-      "date": "2027-03-30T12:00:00Z",
       "merger_id": "MN-65005",
       "merger_name": "Insurance Australia Group \u2013 RAC Insurance",
       "status": "Under assessment",
       "stage": "Public benefit phase",
       "effective_notification_datetime": "2026-03-03T12:00:00Z",
       "tribunal_number": "ACT 3 of 2026 and ACT 4 of 2026",
+      "date": "2027-03-30T12:00:00Z",
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 39,
+  "count": 40,
   "days_ahead": 60
 }

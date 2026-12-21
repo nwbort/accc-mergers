@@ -4,6 +4,7 @@ import {
   calculateDuration,
   formatDate,
   formatDigestRange,
+  formatSittingTime,
   getBusinessDaysRemaining,
   getCalendarDaysUntil,
   getDaysRemaining,
@@ -421,5 +422,19 @@ describe('formatDigestRange', () => {
   it('says nothing rather than a wrong date', () => {
     expect(formatDigestRange(null, END)).toBe('');
     expect(formatDigestRange('nonsense', END)).toBe('');
+  });
+});
+
+describe('formatSittingTime', () => {
+  it('reads a 24-hour Sydney time on the clock, naming the zone for that day', () => {
+    expect(formatSittingTime('2026-12-22', '14:15')).toBe('2:15 pm AEDT');
+    expect(formatSittingTime('2026-07-01', '09:30')).toBe('9:30 am AEST');
+    expect(formatSittingTime('2026-07-01', '12:00')).toBe('12:00 pm AEST');
+    expect(formatSittingTime('2026-07-01', '00:05')).toBe('12:05 am AEST');
+  });
+
+  it('reads nothing for a missing or malformed time', () => {
+    expect(formatSittingTime('2026-12-22', undefined)).toBeNull();
+    expect(formatSittingTime('2026-12-22', '2.15pm')).toBeNull();
   });
 });

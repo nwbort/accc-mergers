@@ -240,6 +240,21 @@ describe('UpcomingEventsTimeline', () => {
     expect(within(link).getByText('30 Jun – 9 Jul')).toBeInTheDocument();
   });
 
+  it('shows the time a single sitting is listed for, in Sydney time', () => {
+    renderTimeline([
+      makeEvent({
+        date: '2026-06-30T12:00:00Z',
+        time: '14:15',
+        merger_id: 'MN-H',
+        merger_name: 'Coles Kalgoorlie',
+        type: 'tribunal_hearing',
+      }),
+    ]);
+    const link = screen.getByRole('link', { name: /Coles Kalgoorlie/ });
+    // A winter sitting: standard time.
+    expect(within(link).getByText('2:15 pm AEST')).toBeInTheDocument();
+  });
+
   it('collapses 3+ same-type events on a day into a summary, expandable on click', () => {
     renderTimeline([
       makeEvent({ date: '2026-06-30T12:00:00Z', merger_id: 'MN-1', merger_name: 'Alpha – One' }),

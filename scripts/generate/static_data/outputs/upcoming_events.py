@@ -171,23 +171,17 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
     # matter is already ACCC-determined by this stage, so it is handled
     # separately from the not-yet-determined candidate list above (waivers
     # and suspended assessments are still excluded).
+    # A further sitting listed after the hearing (appeal.listings, e.g. the
+    # day a reserved decision is handed down) is an event of its own, on its
+    # own day, until that day has passed.
     sydney_today = datetime.now(_SYDNEY).date()
     for m in exclude_for_public_output(mergers):
         appeal = m.get('appeal')
         if not appeal or not m.get('under_appeal'):
             continue
-        start = _calendar_day(appeal.get('hearing_date'))
-        if start is None:
-            continue
-        end = _calendar_day(appeal.get('hearing_end_date'))
-        if end is not None and end <= start:
-            end = None
-        if (end or start) < sydney_today:
-            continue
-        event = {
+        base = {
             "type": "tribunal_hearing",
             "event_type_display": "Tribunal hearing",
-            "date": f"{start.isoformat()}T12:00:00Z",
             "merger_id": m['merger_id'],
             "merger_name": m['merger_name'],
             "status": m.get('status'),
@@ -195,9 +189,26 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
             "effective_notification_datetime": m.get('effective_notification_datetime'),
             "tribunal_number": appeal.get('tribunal_number'),
         }
-        if end is not None:
-            event["end_date"] = f"{end.isoformat()}T12:00:00Z"
-        events.append(event)
+        start = _calendar_day(appeal.get('hearing_date'))
+        if start is not None:
+            end = _calendar_day(appeal.get('hearing_end_date'))
+            if end is not None and end <= start:
+                end = None
+            if (end or start) >= sydney_today:
+                event = {**base, "date": f"{start.isoformat()}T12:00:00Z"}
+                if end is not None:
+                    event["end_date"] = f"{end.isoformat()}T12:00:00Z"
+                events.append(event)
+        for listing in appeal.get('listings') or []:
+            day = _calendar_day(listing.get('date'))
+            if day is None or day < sydney_today or day == start:
+                continue
+            event = {**base, "date": f"{day.isoformat()}T12:00:00Z"}
+            if listing.get('time'):
+                event["time"] = listing['time']
+            if listing.get('livestream_url'):
+                event["livestream_url"] = listing['livestream_url']
+            events.append(event)
 
     # Federal Court hearings on a live judicial review, read off the court's
     # own listings (data/processed/judicial_reviews.json, scraped from the
