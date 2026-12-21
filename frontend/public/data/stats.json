@@ -3,12 +3,12 @@
   "total_waivers": 637,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 326,
-    "Under assessment": 38,
+    "Assessment completed": 327,
+    "Under assessment": 37,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 318,
+    "Approved": 319,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 324,
+    "cleared": 325,
     "not_cleared": 2,
-    "total": 326,
+    "total": 327,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.456456456456458,
-    "median_days": 26,
-    "average_business_days": 20.195195195195197,
-    "median_business_days": 18,
+    "average_days": 29.44311377245509,
+    "median_days": 26.0,
+    "average_business_days": 20.18562874251497,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 67,
         "percentage": 20.1
       },
       "day20": {
-        "count": 238,
-        "percentage": 71.5
+        "count": 239,
+        "percentage": 71.6
       },
       "day30": {
-        "count": 311,
+        "count": 312,
         "percentage": 93.4
       }
     }
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-90048",
+      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T09:36:51+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-35067",
       "merger_name": "KKR \u2013 Ichibanya",
       "determination": "Approved",
@@ -335,17 +346,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-18T12:00:00Z",
       "page_modified_datetime": "2026-12-18T16:37:14+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-15064",
-      "merger_name": "Heidelberg Materials Australia \u2013 Freehold interest in land owned by MGH",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T16:35:58+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",

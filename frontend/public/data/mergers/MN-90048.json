@@ -1,12 +1,14 @@
 {
   "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/australian-venue-co-%E2%80%93-assets-of-318-little-collins-street-the-carson-melbourne",
   "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
-  "status": "Under assessment",
+  "status": "Assessment completed",
   "merger_id": "MN-90048",
   "effective_notification_datetime": "2026-11-27T12:00:00Z",
   "original_notification_datetime": "2026-11-27T12:00:00Z",
   "stage": "Phase 1 - initial assessment",
   "end_of_determination_period": "2027-01-28T12:00:00Z",
+  "determination_publication_date": "2026-12-22T12:00:00Z",
+  "accc_determination": "Approved",
   "consultation_response_due_date": "2026-12-07T12:00:00Z",
   "acquirers": [
     {
@@ -73,13 +75,27 @@
       "title": "Merger notified to ACCC",
       "display_title": "Merger notified to ACCC",
       "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-22T12:00:00Z",
+      "title": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
+      "display_title": "Phase 1 - initial assessment determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Phase%201%20Determination%20-%20Australian%20Venue%20Co%20-%20assets%20of%20318%20Little%20Collins%20Street%2C%20The%20Carson%2C%20Melbourne.pdf",
+      "determination_table_content": [
+        {
+          "item": "Reasons for determination",
+          "details": "When making a determination in Phase 1, the Australian Competition\nand Consumer Commission (ACCC) undertakes a competition\nassessment and considers whether it is appropriate for an\nacquisition to be approved or subject to further assessment in\nPhase 2 in accordance with section 51ABZJ of the Competition and\nConsumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have\nregard to the object of the Act and all relevant matters, including the\ninterests of consumers.\nFor more information about the ACCC\u2019s approach to considering\nnotified acquisitions, see the ACCC\u2019s merger assessment guidelines\nand interim merger process guidelines.\nIn conducting its competition assessment, the ACCC has considered\nthe information and documents that were submitted with the\nnotification form, information from third parties and publicly\navailable information.\nThe ACCC has determined that the Acquisition may be put into\neffect as it considers that the Acquisition would be unlikely to have\nthe effect of substantially lessening competition in any market. In\nreaching its decision, and based on the material before it, the ACCC\nmakes the following findings.\n\u2022 AVC would continue to face competition from alternative retail\nhospitality venues in the local area surrounding The Carson.\n\u2022 The aggregation in retail hospitality venues within the central\nMelbourne local area arising from the Acquisition, including\nAVC\u2019s previous relevant acquisitions over the last three years, is\nnot sufficient to have a meaningful impact on competition."
+        }
+      ],
+      "url_gh": "/mergers/MN-90048/Phase 1 Determination - Australian Venue Co - assets of 318 Little Collins Street, The Carson, Melbourne.pdf",
+      "is_determination_event": true,
+      "phase": "Phase 1"
     }
   ],
   "is_waiver": false,
-  "accc_determination": null,
   "has_conditions": false,
-  "phase_1_determination": null,
-  "phase_1_determination_date": null,
+  "phase_1_determination": "Approved",
+  "phase_1_determination_date": "2026-12-22T12:00:00Z",
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "has_questionnaire": true,
@@ -156,5 +172,5 @@
     "start_date": "2026-11-19",
     "confidence": "low"
   },
-  "og_card": "refiled-with-the-accc.png"
+  "og_card": "cleared-by-the-accc.png"
 }

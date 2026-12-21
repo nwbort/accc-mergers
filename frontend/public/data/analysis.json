@@ -19,7 +19,7 @@
       "17": {
         "23": 10,
         "24": 2,
-        "25": 13,
+        "25": 14,
         "26": 9,
         "27": 3
       },
@@ -147,17 +147,17 @@
     },
     "stats": {
       "average": 20.2,
-      "median": 18,
+      "median": 18.0,
       "min": 15,
       "max": 60,
-      "count": 333
+      "count": 334
     },
     "calendar_stats": {
-      "average": 29.5,
-      "median": 26,
+      "average": 29.4,
+      "median": 26.0,
       "min": 21,
       "max": 103,
-      "count": 333
+      "count": 334
     }
   },
   "waiver_duration": {
@@ -441,7 +441,7 @@
       32,
       41,
       37,
-      38
+      37
     ],
     "waivers": [
       0,
@@ -490,16 +490,16 @@
         "days": 30,
         "notifications_filed": 33,
         "notifications": {
-          "median": 18.0,
-          "average": 22.0,
+          "median": 18,
+          "average": 21.9,
           "p90": 34,
           "min": 15,
           "max": 60,
-          "count": 34,
+          "count": 35,
           "duration_histogram": {
             "15": 6,
             "16": 5,
-            "17": 3,
+            "17": 4,
             "18": 6,
             "19": 3,
             "22": 1,
@@ -544,20 +544,20 @@
         "phase_1_speed": {
           "day15": {
             "count": 6,
-            "percentage": 17.6
+            "percentage": 17.1
           },
           "day20": {
-            "count": 23,
-            "percentage": 67.6
+            "count": 24,
+            "percentage": 68.6
           },
           "day30": {
-            "count": 30,
-            "percentage": 88.2
+            "count": 31,
+            "percentage": 88.6
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 32,
+            "Approved": 33,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -573,16 +573,16 @@
         "days": 90,
         "notifications_filed": 107,
         "notifications": {
-          "median": 18,
-          "average": 20.2,
+          "median": 18.0,
+          "average": 20.1,
           "p90": 25,
           "min": 15,
           "max": 60,
-          "count": 95,
+          "count": 96,
           "duration_histogram": {
             "15": 17,
             "16": 10,
-            "17": 12,
+            "17": 13,
             "18": 11,
             "19": 11,
             "20": 3,
@@ -601,7 +601,7 @@
             "44": 1,
             "60": 1
           },
-          "median_delta": 0
+          "median_delta": 0.0
         },
         "waivers": {
           "median": 17,
@@ -639,20 +639,20 @@
         "phase_1_speed": {
           "day15": {
             "count": 17,
-            "percentage": 17.9
+            "percentage": 17.7
           },
           "day20": {
-            "count": 64,
-            "percentage": 67.4
+            "count": 65,
+            "percentage": 67.7
           },
           "day30": {
-            "count": 90,
-            "percentage": 94.7
+            "count": 91,
+            "percentage": 94.8
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 93,
+            "Approved": 94,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -667,12 +667,12 @@
     ],
     "all_time": {
       "notifications": {
-        "median": 18,
+        "median": 18.0,
         "average": 20.2,
         "p90": 28,
         "min": 15,
         "max": 60,
-        "count": 333
+        "count": 334
       },
       "waivers": {
         "median": 15,
@@ -817,9 +817,9 @@
           "count": 36
         },
         {
-          "median": 18,
-          "average": 23.9,
-          "count": 23
+          "median": 18.0,
+          "average": 23.6,
+          "count": 24
         }
       ],
       "waivers": [
@@ -926,7 +926,7 @@
         32,
         41,
         37,
-        38
+        37
       ]
     }
   },
@@ -988,11 +988,11 @@
     {
       "code": "G",
       "name": "Retail Trade",
-      "average_business_days": 21.7,
-      "median_business_days": 18.0,
-      "average_calendar_days": 32.0,
-      "median_calendar_days": 26.0,
-      "count": 48
+      "average_business_days": 21.6,
+      "median_business_days": 18,
+      "average_calendar_days": 31.9,
+      "median_calendar_days": 26,
+      "count": 49
     },
     {
       "code": "F",
@@ -1031,15 +1031,6 @@
       "count": 34
     },
     {
-      "code": "H",
-      "name": "Accommodation and Food Services",
-      "average_business_days": 20.7,
-      "median_business_days": 18,
-      "average_calendar_days": 29.5,
-      "median_calendar_days": 24,
-      "count": 21
-    },
-    {
       "code": "N",
       "name": "Administrative and Support Services",
       "average_business_days": 20.6,
@@ -1047,6 +1038,15 @@
       "average_calendar_days": 29.2,
       "median_calendar_days": 24,
       "count": 9
+    },
+    {
+      "code": "H",
+      "name": "Accommodation and Food Services",
+      "average_business_days": 20.5,
+      "median_business_days": 17.5,
+      "average_calendar_days": 29.3,
+      "median_calendar_days": 24.5,
+      "count": 22
     },
     {
       "code": "Q",
@@ -1106,11 +1106,11 @@
   "by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 218,
+      "count": 219,
       "outcome_mix": {
-        "Approved": 218
+        "Approved": 219
       },
-      "median_business_days": 17.0
+      "median_business_days": 17
     },
     {
       "division": "A division of the Commission (s19 direction)",
@@ -1123,9 +1123,9 @@
     },
     {
       "division": "Not yet determined",
-      "count": 34,
+      "count": 33,
       "outcome_mix": {
-        "Unknown": 34
+        "Unknown": 33
       },
       "median_business_days": null
     },
@@ -1195,7 +1195,7 @@
     "histogram": {
       "15": 67,
       "16": 50,
-      "17": 37,
+      "17": 38,
       "18": 38,
       "19": 32,
       "20": 14,
@@ -1219,9 +1219,9 @@
     },
     "stats": {
       "mean_used_bd": 18.4,
-      "median_used_bd": 17,
+      "median_used_bd": 17.0,
       "pct_decided_final_3_bd": 2.9,
-      "count": 307
+      "count": 308
     },
     "extended_count": 15
   },
@@ -1301,11 +1301,11 @@
     {
       "code": "G",
       "name": "Retail Trade",
-      "approved": 45,
+      "approved": 46,
       "not_approved": 0,
       "referred": 3,
-      "in_progress": 10,
-      "phase2_referral_rate": 0.062
+      "in_progress": 9,
+      "phase2_referral_rate": 0.061
     },
     {
       "code": "L",
@@ -1391,10 +1391,10 @@
     {
       "code": "H",
       "name": "Accommodation and Food Services",
-      "approved": 21,
+      "approved": 22,
       "not_approved": 0,
       "referred": 0,
-      "in_progress": 3,
+      "in_progress": 2,
       "phase2_referral_rate": 0.0
     },
     {
