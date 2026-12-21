@@ -2,7 +2,7 @@
   "phase1_duration": {
     "duration_histogram": {
       "15": {
-        "21": 39,
+        "21": 40,
         "22": 14,
         "23": 3,
         "24": 5,
@@ -147,17 +147,17 @@
     },
     "stats": {
       "average": 20.2,
-      "median": 18.0,
+      "median": 18,
       "min": 15,
       "max": 60,
-      "count": 332
+      "count": 333
     },
     "calendar_stats": {
       "average": 29.5,
-      "median": 26.0,
+      "median": 26,
       "min": 21,
       "max": 103,
-      "count": 332
+      "count": 333
     }
   },
   "waiver_duration": {
@@ -441,7 +441,7 @@
       32,
       41,
       37,
-      35
+      34
     ],
     "waivers": [
       0,
@@ -490,14 +490,14 @@
         "days": 30,
         "notifications_filed": 29,
         "notifications": {
-          "median": 18,
-          "average": 22.2,
+          "median": 18.0,
+          "average": 22.0,
           "p90": 34,
           "min": 15,
           "max": 60,
-          "count": 33,
+          "count": 34,
           "duration_histogram": {
-            "15": 5,
+            "15": 6,
             "16": 5,
             "17": 3,
             "18": 6,
@@ -542,21 +542,21 @@
         },
         "phase_1_speed": {
           "day15": {
-            "count": 5,
-            "percentage": 15.2
+            "count": 6,
+            "percentage": 17.6
           },
           "day20": {
-            "count": 22,
-            "percentage": 66.7
+            "count": 23,
+            "percentage": 67.6
           },
           "day30": {
-            "count": 29,
-            "percentage": 87.9
+            "count": 30,
+            "percentage": 88.2
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 31,
+            "Approved": 32,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -572,14 +572,14 @@
         "days": 90,
         "notifications_filed": 104,
         "notifications": {
-          "median": 18,
-          "average": 20.2,
+          "median": 18.0,
+          "average": 20.1,
           "p90": 25,
           "min": 15,
           "max": 60,
-          "count": 95,
+          "count": 96,
           "duration_histogram": {
-            "15": 17,
+            "15": 18,
             "16": 10,
             "17": 12,
             "18": 11,
@@ -637,21 +637,21 @@
         },
         "phase_1_speed": {
           "day15": {
-            "count": 17,
-            "percentage": 17.9
+            "count": 18,
+            "percentage": 18.8
           },
           "day20": {
-            "count": 64,
-            "percentage": 67.4
+            "count": 65,
+            "percentage": 67.7
           },
           "day30": {
-            "count": 90,
-            "percentage": 94.7
+            "count": 91,
+            "percentage": 94.8
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 93,
+            "Approved": 94,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -667,12 +667,12 @@
     ],
     "all_time": {
       "notifications": {
-        "median": 18.0,
+        "median": 18,
         "average": 20.2,
         "p90": 28,
         "min": 15,
         "max": 60,
-        "count": 332
+        "count": 333
       },
       "waivers": {
         "median": 15.0,
@@ -817,9 +817,9 @@
           "count": 36
         },
         {
-          "median": 18.0,
-          "average": 24.3,
-          "count": 22
+          "median": 18,
+          "average": 23.9,
+          "count": 23
         }
       ],
       "waivers": [
@@ -926,7 +926,7 @@
         32,
         41,
         37,
-        35
+        34
       ]
     }
   },
@@ -995,15 +995,6 @@
       "count": 48
     },
     {
-      "code": "D",
-      "name": "Electricity, Gas, Water and Waste Services",
-      "average_business_days": 21.6,
-      "median_business_days": 19.5,
-      "average_calendar_days": 30.8,
-      "median_calendar_days": 27.5,
-      "count": 12
-    },
-    {
       "code": "F",
       "name": "Wholesale Trade",
       "average_business_days": 21.4,
@@ -1011,6 +1002,15 @@
       "average_calendar_days": 31.9,
       "median_calendar_days": 27.0,
       "count": 60
+    },
+    {
+      "code": "D",
+      "name": "Electricity, Gas, Water and Waste Services",
+      "average_business_days": 21.1,
+      "median_business_days": 19,
+      "average_calendar_days": 30.0,
+      "median_calendar_days": 27,
+      "count": 13
     },
     {
       "code": "M",
@@ -1106,11 +1106,11 @@
   "by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 217,
+      "count": 218,
       "outcome_mix": {
-        "Approved": 217
+        "Approved": 218
       },
-      "median_business_days": 17
+      "median_business_days": 17.0
     },
     {
       "division": "A division of the Commission (s19 direction)",
@@ -1123,9 +1123,9 @@
     },
     {
       "division": "Not yet determined",
-      "count": 31,
+      "count": 30,
       "outcome_mix": {
-        "Unknown": 31
+        "Unknown": 30
       },
       "median_business_days": null
     },
@@ -1193,7 +1193,7 @@
   ],
   "deadline_utilisation": {
     "histogram": {
-      "15": 66,
+      "15": 67,
       "16": 50,
       "17": 37,
       "18": 38,
@@ -1219,9 +1219,9 @@
     },
     "stats": {
       "mean_used_bd": 18.4,
-      "median_used_bd": 17.5,
+      "median_used_bd": 17,
       "pct_decided_final_3_bd": 2.9,
-      "count": 306
+      "count": 307
     },
     "extended_count": 15
   },
@@ -1364,10 +1364,10 @@
     {
       "code": "D",
       "name": "Electricity, Gas, Water and Waste Services",
-      "approved": 12,
+      "approved": 13,
       "not_approved": 0,
       "referred": 0,
-      "in_progress": 3,
+      "in_progress": 2,
       "phase2_referral_rate": 0.0
     },
     {
