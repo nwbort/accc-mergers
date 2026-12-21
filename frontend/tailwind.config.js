@@ -118,6 +118,10 @@ export default {
         // emphasized-accelerate curve. `both` so a staggered card holds still
         // until its turn and stays gone after.
         'card-out': 'cardOut 0.18s cubic-bezier(0.3, 0, 0.8, 0.15) both',
+        // The assessment clock's bar and marker running out from its start
+        // (MergerTimeline). Only the start is given: each ends where it sits.
+        'clock-run': 'clockRun 0.7s cubic-bezier(0.2, 0, 0, 1)',
+        'clock-fill': 'clockFill 0.7s cubic-bezier(0.2, 0, 0, 1)',
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
         // /merged: a card's contents springing in as it lands.
         'm3-rise': 'm3Rise 0.42s cubic-bezier(0.34, 1.45, 0.64, 1) both',
@@ -135,6 +139,8 @@ export default {
         'm3-turn': 'm3Turn 80s linear infinite',
       },
       keyframes: {
+        clockRun: { from: { left: '0' } },
+        clockFill: { from: { width: '0' } },
         m3Burst: {
           '0%': { opacity: '0', transform: 'translate(0, 0) scale(0.3) rotate(0deg)' },
           '15%': { opacity: '1' },

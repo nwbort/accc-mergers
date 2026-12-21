@@ -32,6 +32,11 @@ export function canAnimateSwap() {
     && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** Whether a swap that moves the header and clock in place is under way. */
+export function isSwappingInPlace() {
+  return document.documentElement.classList.contains(IN_PLACE_CLASS);
+}
+
 /** MergerDetail calls this once a matter is on the page. */
 export function mergerRendered(id) {
   if (waiting?.id === id) waiting.resolve();

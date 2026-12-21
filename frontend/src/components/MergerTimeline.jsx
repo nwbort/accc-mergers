@@ -16,6 +16,7 @@ import { getOutcomeDot } from '../constants/outcomeDotColors';
 import { SECTION_HEADING } from '../utils/classNames';
 import { extensionPhaseLabel, getTimelineExtensions, PUBLIC_BENEFIT } from '../utils/timelineExtensions';
 import MateriallyIncompletePending from './MateriallyIncompletePending';
+import { isSwappingInPlace } from '../utils/mergerTransition';
 
 // Statutory window the ACCC works to for merger waiver applications. Waivers
 // aren't published with an explicit end-of-determination date, so we derive the
@@ -292,6 +293,11 @@ function MergerTimeline({ merger }) {
   // holds for the fallback view too. Width stays 0 where ResizeObserver and
   // layout are unavailable, which reads as "can't tell" and shows the label.
   const trackRef = useRef(null);
+  // The bar and its marker run out from the start as the timeline appears,
+  // unless the page is swapping in place from another matter: there the swap
+  // itself moves them, from where that matter had them (index.css). Settled at
+  // mount, so the end of a swap doesn't set the run-out going.
+  const [runOut] = useState(() => (isSwappingInPlace() ? '' : 'animate-clock-run'));
   const [trackWidth, setTrackWidth] = useState(0);
 
   // Which marker's explanation is open, if any. The markers spell their detail
@@ -740,7 +746,7 @@ function MergerTimeline({ merger }) {
             {/* The rest of the track, after the gap beyond the marker. */}
             {fillPct < 100 && (
               <div
-                className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-secondary-container"
+                className={`pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-secondary-container ${runOut}`}
                 style={{ left: `calc(${fillPct}% + ${cutPx}px)`, height: `${TRACK_PX}px` }}
               >
                 {/* M3's stop indicator: where the track, and the clock, end. */}
@@ -754,7 +760,7 @@ function MergerTimeline({ merger }) {
             )}
             {/* The active indicator, up to the gap before the marker. */}
             <div
-              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary"
+              className={`clock-fill pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary ${runOut && 'animate-clock-fill'}`}
               style={{ width: `max(0px, calc(${fillPct}% - ${cutPx}px))`, height: `${TRACK_PX}px` }}
             />
             {/* Phase 1 determination marker (referred to Phase 2). Smaller and
@@ -850,13 +856,13 @@ function MergerTimeline({ merger }) {
             {/* End node: the outcome, when the axis ends on the determination. */}
             {endIsOutcome && (
               <span
-                className={`absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
+                className={`clock-marker absolute left-full top-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${outcomeDot} ${runOut}`}
               />
             )}
             {/* Determination marker, at the end of the active indicator. */}
             {decisionPct !== null && (
               <span
-                className={`absolute top-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
+                className={`clock-marker absolute top-1/2 h-4 w-4 rounded-full ${outcomeDot} ${runOut}`}
                 style={{ left: `${decisionPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Determination"
@@ -865,7 +871,7 @@ function MergerTimeline({ merger }) {
             {/* Today marker: M3's slider handle, between the gaps. */}
             {todayPct !== null && (
               <span
-                className="absolute top-1/2 h-6 w-1 rounded-full bg-primary"
+                className={`clock-marker absolute top-1/2 h-6 w-1 rounded-full bg-primary ${runOut}`}
                 style={{ left: `${todayPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Today"
