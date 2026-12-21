@@ -311,6 +311,42 @@
         "completed_count": 1
       }
     },
+    "nippon-paint-holdings-sg-pte-ltd": {
+      "id": "nippon-paint-holdings-sg-pte-ltd",
+      "canonical_name": "Nippon Paint Holdings SG Pte. Ltd.",
+      "members": [
+        {
+          "name": "Nippon Paint Holdings SG Pte. Ltd.",
+          "identifier": "UEN 199102568R",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-10049",
+            "merger_name": "DuluxGroup Australia \u2013 AkzoNobel\u2019s Australian decorative paints business",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-18T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "st-vincent-s-private-hospitals-limited": {
       "id": "st-vincent-s-private-hospitals-limited",
       "canonical_name": "St Vincent's Private Hospitals Limited",
