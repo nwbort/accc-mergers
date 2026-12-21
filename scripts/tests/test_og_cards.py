@@ -290,3 +290,30 @@ def test_every_piece_of_the_email_art_lands_on_it():
         assert cy - size < merged_og.EMAIL_ART_HEIGHT and cy + size > 0, (shape, cy)
         # The left edge borders the card's text, so nothing crosses it.
         assert cx - size >= 0, (shape, cx)
+
+
+def test_a_tribunal_decision_shows_its_own_card_in_the_colour_of_what_stands():
+    from scripts.atproto.card_image import tone_for
+
+    appeal = {"filed_date": "2026-07-15", "tribunal_number": "ACT 1 of 2026",
+              "status": "concluded", "concluded_date": "2026-12-22"}
+    refused = decided(accc_determination="Not approved", phase_1_determination="Not approved")
+    upheld = {**refused, "appeal": {**appeal, "outcome": "affirmed",
+                                    "effective_determination": "Not approved"}}
+    assert current_card(upheld) == "competition-tribunal-affirms-accc-decision-not-to-clear.png"
+    cleared = {**refused, "appeal": {**appeal, "outcome": "set_aside",
+                                     "effective_determination": "Approved"}}
+    assert current_card(cleared) == (
+        "competition-tribunal-sets-aside-accc-decision-and-clears-acquisition.png"
+    )
+    key = "MN-1:tribunal-decided:2026-12-22"
+    assert tone_for(key, "Competition Tribunal affirms ACCC decision not to clear") == "refused"
+    assert tone_for(key, "Competition Tribunal sets aside ACCC decision and clears acquisition") == "cleared"
+    assert tone_for(key, "Competition Tribunal varies ACCC determination") == "contested"
+
+
+def test_every_tribunal_decision_headline_has_a_card():
+    from scripts.atproto.post_bluesky import TRIBUNAL_DECISION_HEADLINES
+
+    carded = {headline for _, headline in CARDS}
+    assert set(TRIBUNAL_DECISION_HEADLINES) <= carded

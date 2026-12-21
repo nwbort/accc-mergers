@@ -140,3 +140,17 @@ def test_a_catch_up_headline_says_since_when():
         'period_end': '2027-01-17T23:59:59.999999+11:00',
     }
     assert ld.headline(digest) == 'A quiet time in Australian mergers since 21 December'
+
+
+def test_a_tribunal_decision_leads_the_headline_alone():
+    from scripts.linkedin import digest as ld
+    from scripts.tests.test_send_weekly_email import _catch_up, _tribunal_decided
+
+    digest = _catch_up(_tribunal_decided())
+    assert ld.headline(digest) == (
+        'Competition Tribunal affirms ACCC decision not to clear Coles – Kalgoorlie: '
+        'catching up on Australian mergers since 21 December'
+    )
+    assert ld.summary(digest).startswith(
+        "The Competition Tribunal affirmed the ACCC's decision not to clear Coles – Kalgoorlie."
+    )

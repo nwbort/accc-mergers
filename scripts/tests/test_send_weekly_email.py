@@ -612,3 +612,71 @@ class TestCatchUp:
     def test_the_lede_says_since(self):
         lede = swe.build_lede(swe._counts(self._catch_up(new_deals=[{'merger_id': 'MN-1'}])))
         assert 'since 21 December' in lede
+
+
+# --- A Competition Tribunal decision leads the digest -------------------------
+
+def _tribunal_decided(outcome='affirmed', stands='Not approved', **appeal):
+    return {
+        'merger_id': 'MN-01068',
+        'merger_name': 'Coles – supermarket and liquor site in Kalgoorlie, WA',
+        'accc_determination': 'Not approved',
+        'appeal': {
+            'status': 'concluded', 'outcome': outcome, 'effective_determination': stands,
+            'concluded_date': '2026-12-22', 'tribunal_number': 'ACT 1 of 2026', **appeal,
+        },
+    }
+
+
+def _catch_up(*decided, **rest):
+    return {
+        **_digest(**rest),
+        'period_start': '2026-12-21T00:00:00+11:00',
+        'period_end': '2027-01-10T23:59:59.999999+11:00',
+        'deals_decided_by_tribunal': list(decided),
+    }
+
+
+def test_a_tribunal_decision_leads_the_subject_by_its_short_name():
+    digest = _catch_up(_tribunal_decided(), new_deals=[_cleared('MN-2', 'X')])
+    assert swe.build_subject(digest) == (
+        'Merger digest since 21 December: Competition Tribunal affirms ACCC decision '
+        'not to clear Coles – Kalgoorlie; 1 new deal'
+    )
+
+
+def test_a_tribunal_decision_opens_the_lede():
+    import html
+
+    lede = html.unescape(_text(swe.build_lede(swe._counts(
+        _catch_up(_tribunal_decided('set_aside', 'Approved'))
+    ))))
+    assert lede.startswith(
+        "The Competition Tribunal set aside the ACCC's decision and cleared Coles – Kalgoorlie. "
+    )
+
+
+def test_a_withdrawn_review_does_not_lead_anything():
+    digest = _catch_up(_tribunal_decided('withdrawn', None))
+    assert 'Tribunal' not in swe.build_subject(digest)
+    assert 'Tribunal' not in _text(swe.build_lede(swe._counts(digest)))
+
+
+@pytest.mark.parametrize('outcome, stands, conditions, chip, pill', [
+    ('affirmed', 'Not approved', None, 'Refusal upheld', False),
+    ('affirmed', 'Approved', None, 'Clearance upheld', False),
+    ('set_aside', 'Approved', None, 'Cleared on appeal', False),
+    ('set_aside', 'Approved', True, 'Cleared on appeal', True),
+    ('varied', 'Approved', True, 'Cleared on appeal', True),
+])
+def test_the_tribunal_chip_says_what_stands(outcome, stands, conditions, chip, pill):
+    entry = swe._tribunal_entry(
+        _tribunal_decided(outcome, stands, effective_has_conditions=conditions)
+    )
+    assert swe._sentence(entry['chip_label']) == chip
+    assert entry['with_conditions'] is pill
+
+
+def test_the_text_email_opens_with_the_tribunal_decision():
+    lines = swe.build_text_email(_catch_up(_tribunal_decided())).splitlines()
+    assert 'Competition Tribunal affirms ACCC decision not to clear Coles – Kalgoorlie.' in lines[:6]

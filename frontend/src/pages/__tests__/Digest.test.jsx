@@ -74,6 +74,36 @@ describe('Digest', () => {
     expect(section).toHaveTextContent('Not approved');
   });
 
+  it('leads with a Tribunal decision, saying what it did and what now stands', async () => {
+    renderPage(digest({
+      deals_cleared: [{ merger_id: 'MN-1', merger_name: 'Alpha – Beta', accc_determination: 'Approved', events: [] }],
+      deals_decided_by_tribunal: [{
+        merger_id: 'MN-01068',
+        merger_name: 'Coles – supermarket and liquor site in Kalgoorlie, WA',
+        accc_determination: 'Not approved',
+        events: [],
+        appeal: {
+          status: 'concluded',
+          outcome: 'affirmed',
+          effective_determination: 'Not approved',
+          concluded_date: '2026-12-22',
+          tribunal_number: 'ACT 1 of 2026',
+        },
+      }],
+    }));
+
+    expect(await screen.findByText('Decided by tribunal')).toBeInTheDocument();
+    const section = document.getElementById('tribunal-decisions');
+    expect(section).toHaveTextContent('Decided by the Competition Tribunal');
+    expect(section).toHaveTextContent('Coles – supermarket and liquor site in Kalgoorlie, WA');
+    expect(section).toHaveTextContent('22 Dec 2026');
+    expect(section).toHaveTextContent('ACCC decision affirmed');
+    expect(section).toHaveTextContent('Not approved · confirmed on appeal · ACT 1 of 2026');
+    // First of the sections, ahead of the week's clearances.
+    expect(section.compareDocumentPosition(document.getElementById('mergers-approved')))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it('shows neither in a week without one, or for a digest that predates the field', async () => {
     const { deals_to_public_benefit: _omitted, ...older } = digest();
     renderPage(older);
