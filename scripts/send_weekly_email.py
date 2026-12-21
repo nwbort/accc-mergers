@@ -1039,13 +1039,15 @@ def _tribunal_entry(m: dict) -> dict:
     appeal = m.get("appeal") or {}
     effective = appeal.get("effective_determination") or ""
     # The chip says what now stands and how it got there: a refusal the
-    # Tribunal left in place is upheld, a clearance it gave or kept is
-    # cleared on appeal.
+    # Tribunal left in place is upheld, as is a clearance; a clearance it gave
+    # (setting aside or varying a refusal or conditions) is cleared on appeal.
     kind = tribunal.decision_kind(appeal)
+    cleared = effective in merger_status.CLEARED_DETERMINATIONS
     if kind == tribunal.DECISION_AFFIRMS_REFUSAL:
         chip_label, color, rank = "Refusal upheld", COLORS["declined"], _ADVERSE
-    elif kind in (tribunal.DECISION_CLEARS, tribunal.DECISION_CLEARS_WITH_CONDITIONS,
-                  tribunal.DECISION_AFFIRMS_CLEARANCE):
+    elif kind == tribunal.DECISION_AFFIRMS_CLEARANCE:
+        chip_label, color, rank = "Clearance upheld", COLORS["cleared"], _CLEARANCE
+    elif kind and cleared:
         chip_label, color, rank = "Cleared on appeal", COLORS["cleared"], _CLEARANCE
     elif effective in merger_status.BLOCKED_DETERMINATIONS:
         chip_label, color, rank = "DECLINED", COLORS["declined"], _ADVERSE
@@ -1062,7 +1064,9 @@ def _tribunal_entry(m: dict) -> dict:
         "detail": APPEAL_OUTCOME_LABELS.get(appeal.get("outcome"), ""),
         "group": TRIBUNAL,
         "rank": rank,
-        "with_conditions": kind == tribunal.DECISION_CLEARS_WITH_CONDITIONS,
+        # Only where the Tribunal settled the conditions itself; otherwise the
+        # ACCC's own clearance, if conditional, already said so when it was made.
+        "with_conditions": cleared and appeal.get("effective_has_conditions") is True,
     }
 
 

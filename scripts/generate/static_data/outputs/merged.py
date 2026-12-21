@@ -701,6 +701,7 @@ def _appeals(mergers: list, year: int, as_at: dt.date) -> dict:
             # constants.tribunal.decision_kind's reading, None until then.
             "tribunal_decision": tribunal.decision_kind(decided),
             "tribunal_outcome": decided.get("outcome"),
+            "tribunal_effective": decided.get("effective_determination"),
             "tribunal_concluded_date": decided.get("concluded_date"),
         }
 
@@ -927,11 +928,6 @@ def _short(merger_id: str | None, fallback: str | None) -> str:
 # The long-war card once the Tribunal has decided, keyed by
 # constants.tribunal.decision_kind: the timeline's last entry, the body, and
 # the coda that lands it. "It" is the matter the card's heading names.
-_TRIBUNAL_CLEARANCES = frozenset({
-    tribunal.DECISION_CLEARS,
-    tribunal.DECISION_CLEARS_WITH_CONDITIONS,
-    tribunal.DECISION_AFFIRMS_CLEARANCE,
-})
 _TRIBUNAL_TIMELINE_LABELS = {
     tribunal.DECISION_AFFIRMS_REFUSAL: "**Tribunal affirmed** the refusal",
     tribunal.DECISION_AFFIRMS_CLEARANCE: "**Tribunal affirmed** the clearance",
@@ -1578,8 +1574,11 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "id": "long-war",
             "kind": "timeline",
             "tone": "appeal",
+            # What stands once the Tribunal has spoken; the refusal until then.
             "glyph": (
-                GLYPH_CLEARED if decision in _TRIBUNAL_CLEARANCES else GLYPH_REFUSED
+                GLYPH_CLEARED
+                if decision and war.get("tribunal_effective") in merger_status.CLEARED_DETERMINATIONS
+                else GLYPH_REFUSED
             ),
             "eyebrow": "The long war",
             "merger_id": war["merger_id"],
