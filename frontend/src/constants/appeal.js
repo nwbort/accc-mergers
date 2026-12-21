@@ -72,16 +72,23 @@ export const DEFAULT_APPEAL_LABEL = 'Under review at the Competition Tribunal';
  * appeal is flagged separately (AppealBadge) and leaves the ACCC determination
  * untouched.
  *
+ * `conditions` is whether the standing determination carries conditions when
+ * the Tribunal decided that itself (`effective_has_conditions`: a refusal set
+ * aside for a conditional clearance, conditions varied away), and null when
+ * it didn't, leaving the matter's own `has_conditions` to speak.
+ *
  * Shared by StatusBadge and MergerOutcomeBanner so the badge and the banner
  * can never disagree about what a matter's outcome is.
  */
 export function resolveEffectiveDetermination(determination, appeal) {
   const concluded =
     appeal && appeal.status === APPEAL_STATUS.CONCLUDED ? appeal : null;
+  const conditions = concluded?.effective_has_conditions;
   return {
     determination: concluded?.effective_determination || determination,
     appealSuffix: concluded
       ? APPEAL_OUTCOME_BADGE_SUFFIX[concluded.outcome] || null
       : null,
+    conditions: typeof conditions === 'boolean' ? conditions : null,
   };
 }

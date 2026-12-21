@@ -842,6 +842,12 @@ def _appeal_record(appeal: dict) -> dict:
         # set aside. Stored explicitly (never derived) and used to render an
         # appeal-aware status badge, e.g. "Approved · on appeal".
         'effective_determination': appeal.get('effective_determination'),
+        # Whether the determination that stands carries conditions, when the
+        # Tribunal decided that itself (true/false); ``None`` leaves the ACCC's
+        # ``has_conditions`` to speak. Only matters where the Tribunal changed
+        # the conditions: a conditional clearance varied to an unconditional
+        # one, or a refusal set aside for a conditional clearance.
+        'effective_has_conditions': appeal.get('effective_has_conditions'),
         'filed_date': appeal.get('filed_date'),
         # Scheduled tribunal hearing start date (bare 'YYYY-MM-DD', optional).
         # Surfaced as a future "Tribunal hearing" event while the appeal is
@@ -950,6 +956,9 @@ def summarise_appeals(records: list[dict]) -> dict:
         'outcome': deciding.get('outcome') if deciding else None,
         'effective_determination': (
             deciding.get('effective_determination') if deciding else None
+        ),
+        'effective_has_conditions': (
+            deciding.get('effective_has_conditions') if deciding else None
         ),
         'filed_date': min(filed_dates) if filed_dates else None,
         'hearing_date': hearing_date,

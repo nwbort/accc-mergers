@@ -32,7 +32,7 @@ from pathlib import Path
 from scripts.atproto.card_image import PHASE_2_ACCENT, render_status_card
 from scripts.generate.merged_og import render as render_merged_card
 from scripts.generate.merged_og import render_email_art as render_merged_email_art
-from scripts.atproto.post_bluesky import Milestone, milestones
+from scripts.atproto.post_bluesky import TRIBUNAL_DECISION_HEADLINES, Milestone, milestones
 from scripts.generate.static_data.prune import prune_stale_files
 from scripts.paths import REPO_ROOT
 from scripts.slug import slugify
@@ -62,6 +62,7 @@ CARDS: tuple[tuple[str, str], ...] = (
     ("ceased", "Assessment ceased"),
     ("remedy-offer", "Remedy offered to the ACCC"),
     ("tribunal", "Under review in the Competition Tribunal"),
+    *(("tribunal-decided", headline) for headline in TRIBUNAL_DECISION_HEADLINES),
     ("judicial-review", "Under judicial review in the Federal Court"),
 )
 

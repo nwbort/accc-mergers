@@ -123,10 +123,18 @@ export function getOutcomeText(merger) {
   const headerStatus = getHeaderStatus(merger);
   if (!headerStatus) return null;
   const { label, appealSuffix } = headerStatus;
-  const showConditions =
-    Boolean(merger.has_conditions) && merger.accc_determination === MERGER_STATUS.APPROVED;
+  // A concluded Tribunal review that settled the conditions itself speaks
+  // for them; otherwise the ACCC's own flag does, on its own clearance.
+  const { conditions } = resolveEffectiveDetermination(
+    merger.accc_determination,
+    merger.appeal
+  );
+  const showConditions = conditions ?? (
+    Boolean(merger.has_conditions) && merger.accc_determination === MERGER_STATUS.APPROVED
+  );
+  const conditional = showConditions && label === MERGER_STATUS.APPROVED;
   const publicBenefit = getPublicBenefitQualifier(merger);
-  return `${label}${showConditions ? ' with conditions' : ''}${publicBenefit ? ` · ${publicBenefit}` : ''}${appealSuffix ? ` · ${appealSuffix}` : ''}`;
+  return `${label}${conditional ? ' with conditions' : ''}${publicBenefit ? ` · ${publicBenefit}` : ''}${appealSuffix ? ` · ${appealSuffix}` : ''}`;
 }
 
 /**

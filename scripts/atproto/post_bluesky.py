@@ -10,10 +10,10 @@ being held materially incomplete, so it has not yet arrived, and its
 assessment recommencing once the parties supply what was missing), being
 referred to phase 2, being decided, the parties applying for a public benefit
 determination and that being decided, having its assessment ceased, or going
-to the Tribunal or the Federal Court, or the parties offering a remedy after
-filing (see ``_remedy_offer_dates``). Questionnaires and timeline extensions
-are on the site and in the records, and posting them would turn a useful
-account into a firehose. A waiver application's arrival is not
+to the Tribunal or the Federal Court (and the Tribunal deciding), or the
+parties offering a remedy after filing (see ``_remedy_offer_dates``).
+Questionnaires and timeline extensions are on the site and in the records, and
+posting them would turn a useful account into a firehose. A waiver application's arrival is not
 posted either: the ACCC only publishes a waiver once it has been determined,
 so the notification date arrives already spent.
 
@@ -59,6 +59,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.atproto import config
+from scripts.constants import tribunal
 from scripts.atproto.card_image import render_card
 from scripts.atproto.client import XrpcError
 from scripts.atproto.connect import open_client
@@ -127,6 +128,50 @@ _OUTCOME_HEADLINES = {
     ("Not approved", True): "Notification waiver refused",
     ("Declined", True): "Notification waiver refused",
 }
+
+#: The Competition Tribunal's decision on review -> headline. The Tribunal can
+#: affirm, vary or set aside the ACCC's determination (it cannot remit it), and
+#: what the headline says depends on what now stands, the summary's
+#: ``effective_determination``: affirming a refusal and affirming a clearance
+#: are opposite news. Kept as constants so ``card_image.tone_for`` and
+#: ``og_cards.CARDS`` can name them.
+TRIBUNAL_AFFIRMS_REFUSAL = "Competition Tribunal affirms ACCC decision not to clear"
+TRIBUNAL_AFFIRMS_CLEARANCE = "Competition Tribunal affirms ACCC decision to clear"
+TRIBUNAL_CLEARS = "Competition Tribunal sets aside ACCC decision and clears acquisition"
+TRIBUNAL_CLEARS_WITH_CONDITIONS = (
+    "Competition Tribunal sets aside ACCC decision and clears acquisition with conditions"
+)
+TRIBUNAL_SETS_ASIDE_CLEARANCE = "Competition Tribunal sets aside ACCC decision to clear"
+TRIBUNAL_SETS_ASIDE = "Competition Tribunal sets aside ACCC decision"
+TRIBUNAL_VARIES = "Competition Tribunal varies ACCC determination"
+
+#: Every headline :func:`tribunal_decision_headline` can return.
+TRIBUNAL_DECISION_HEADLINES = (
+    TRIBUNAL_AFFIRMS_REFUSAL,
+    TRIBUNAL_AFFIRMS_CLEARANCE,
+    TRIBUNAL_CLEARS,
+    TRIBUNAL_CLEARS_WITH_CONDITIONS,
+    TRIBUNAL_SETS_ASIDE_CLEARANCE,
+    TRIBUNAL_SETS_ASIDE,
+    TRIBUNAL_VARIES,
+)
+
+_TRIBUNAL_HEADLINES = {
+    tribunal.DECISION_AFFIRMS_REFUSAL: TRIBUNAL_AFFIRMS_REFUSAL,
+    tribunal.DECISION_AFFIRMS_CLEARANCE: TRIBUNAL_AFFIRMS_CLEARANCE,
+    tribunal.DECISION_CLEARS: TRIBUNAL_CLEARS,
+    tribunal.DECISION_CLEARS_WITH_CONDITIONS: TRIBUNAL_CLEARS_WITH_CONDITIONS,
+    tribunal.DECISION_SETS_ASIDE_CLEARANCE: TRIBUNAL_SETS_ASIDE_CLEARANCE,
+    tribunal.DECISION_SETS_ASIDE: TRIBUNAL_SETS_ASIDE,
+    tribunal.DECISION_VARIES: TRIBUNAL_VARIES,
+}
+
+
+def tribunal_decision_headline(appeal: dict | None) -> str | None:
+    """The headline for a concluded Tribunal review, or ``None`` while it runs
+    or once withdrawn (see ``constants.tribunal.decision_kind``)."""
+    return _TRIBUNAL_HEADLINES.get(tribunal.decision_kind(appeal))
+
 
 #: The public benefit determination's outcome -> headline. It is not a second
 #: go at the competition test but a different one, so the headline says which.
@@ -340,6 +385,21 @@ def milestones(matter: dict) -> list[Milestone]:
         "Under review in the Competition Tribunal",
         _detail(merger_id, appeal.get("tribunal_number"), _date(appeal.get("filed_date"))),
     )
+
+    # The Tribunal's decision. Read off the merger-level summary, which only
+    # concludes once every matter against the decision has, so two applicants
+    # heard together are one post. A withdrawal is not a decision and is not
+    # posted (the review's card simply falls back to the determination).
+    headline = tribunal_decision_headline(appeal)
+    if headline:
+        decided = _date(appeal.get("concluded_date"))
+        add(
+            "tribunal-decided",
+            decided,
+            headline,
+            _detail(merger_id, appeal.get("tribunal_number"), decided),
+            undated=True,
+        )
 
     review = matter.get("judicial_review") or {}
     add(
