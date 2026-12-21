@@ -31,7 +31,9 @@ WIDTH, HEIGHT = 1200, 630
 #: The site's generic cards are drawn at twice that (2400x1260). LinkedIn
 #: re-encodes what it scrapes and a 1x card came back soft; the extra pixels
 #: survive that. Same aspect ratio, so every crop is unchanged. The per-post
-#: cards stay at 1x: they are uploaded as blobs, and Bluesky caps those at 1 MB.
+#: cards stay at 1x on Bluesky: they are uploaded as blobs, and Bluesky caps
+#: those at 1 MB. LinkedIn's per-post cards (``scripts/linkedin/webhook.py``)
+#: are drawn at this scale, for the same re-encoding.
 STATUS_CARD_SCALE = 2
 
 #: Card fills, keyed by tone. The hexes are the Tailwind 700 shades the site
@@ -103,14 +105,22 @@ def tone_for(key: str, headline: str) -> str:
     return "live"
 
 
-def render_card(*, key: str, headline: str, title: str, detail: str) -> bytes | None:
-    """The card as PNG bytes, or ``None`` if it could not be drawn."""
+def render_card(
+    *, key: str, headline: str, title: str, detail: str, scale: int = 1,
+) -> bytes | None:
+    """The card as PNG bytes, or ``None`` if it could not be drawn.
+
+    ``scale`` draws the same card with more pixels. Bluesky's stay at 1x (its
+    blobs are capped at 1 MB); LinkedIn's are drawn at
+    :data:`STATUS_CARD_SCALE`, since LinkedIn re-encodes what it is given.
+    """
     bold = _find(_BOLD_FONTS)
     regular = _find(_REGULAR_FONTS)
     if bold is None or regular is None:
         return None
     try:
-        return _draw(bold, regular, TONES[tone_for(key, headline)], headline, title, detail)
+        return _draw(bold, regular, TONES[tone_for(key, headline)], headline, title, detail,
+                     scale=scale)
     except (OSError, ValueError):
         return None
 

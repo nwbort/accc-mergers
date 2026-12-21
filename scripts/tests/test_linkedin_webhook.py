@@ -216,3 +216,36 @@ def test_a_sample_sends_the_latest_milestone_and_records_nothing(state_file, con
     assert main(["--sample"]) == 0
     assert sent == ["MN-02000:notified:2026-09-01"]  # already posted, sent anyway
     assert list(load_state(state_file)["posted"]) == ["MN-02000:notified:2026-09-01"]
+
+
+def test_the_payload_carries_the_posts_own_card():
+    import base64
+
+    record = matter()
+    (milestone,) = milestones(record)
+    body = payload(milestone, record)
+    png = base64.b64decode(body["image_base64"])
+    assert png.startswith(b"\x89PNG")
+    assert body["image_file_name"] == "MN-01016-notified-2026-08-15.png"
+    # Drawn at the generic cards' 2x, since LinkedIn re-encodes what it gets.
+    from PIL import Image
+    import io
+
+    assert Image.open(io.BytesIO(png)).size == (2400, 1260)
+
+
+def test_without_a_font_the_card_falls_back_to_the_generic_one(monkeypatch):
+    import base64
+
+    monkeypatch.setattr(webhook, "render_card", lambda **kwargs: None)
+    record = matter()
+    (milestone,) = milestones(record)
+    png = base64.b64decode(payload(milestone, record)["image_base64"])
+    assert png == (webhook.PUBLIC_DIR / "og" / "notified-to-the-accc.png").read_bytes()
+
+
+def test_a_dry_run_prints_the_images_size_not_its_bytes():
+    record = matter()
+    (milestone,) = milestones(record)
+    shown = webhook.printable(payload(milestone, record))
+    assert shown["image_base64"].startswith("<") and shown["image_base64"].endswith(" bytes of PNG>")

@@ -23,6 +23,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import os
@@ -35,7 +36,7 @@ from scripts.atproto.post_bluesky import CARD_DESCRIPTION_CHARS, first_sentence
 from scripts.linkedin import config
 from scripts.linkedin.text import MAX_POST_CHARS, escape, hashtag_templates, preview
 from scripts.generate.og_cards import DIGEST_CARD
-from scripts.linkedin.webhook import deliver
+from scripts.linkedin.webhook import PUBLIC_DIR, deliver, printable
 
 DIGEST_URL = f"{atproto_config.SITE_URL}/digest"
 HEADLINE = "Weekly merger digest"
@@ -135,7 +136,19 @@ def payload(digest: dict) -> dict:
         "url": DIGEST_URL,
         "description": first_sentence(lede, CARD_DESCRIPTION_CHARS),
         "image_url": f"{atproto_config.SITE_URL}/og/{DIGEST_CARD}",
+        # The same card, inline, as a milestone's own card travels: one
+        # scenario mapping serves both.
+        "image_base64": _digest_card_base64(),
+        "image_file_name": DIGEST_CARD,
     }
+
+
+def _digest_card_base64() -> str:
+    """The committed digest card, base64-encoded, or "" if it can't be read."""
+    try:
+        return base64.b64encode((PUBLIC_DIR / "og" / DIGEST_CARD).read_bytes()).decode("ascii")
+    except OSError:
+        return ""
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -146,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
 
     body = payload(swe.load_digest())
     if args.dry_run:
-        print(json.dumps(body, indent=2, ensure_ascii=False))
+        print(json.dumps(printable(body), indent=2, ensure_ascii=False))
         return 0
 
     audience = os.environ.get("AUDIENCE", "").strip().lower() or "production"
