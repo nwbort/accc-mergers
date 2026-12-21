@@ -166,7 +166,7 @@ Scenarios map these keys by name, so add new keys rather than renaming existing 
    - Link: URL `{{1.url}}`, Title `{{1.title}}`, Description `{{1.description}}`
    - Thumbnail: File name `{{1.image_file_name}}`, Data
      `{{toBinary(1.image_base64; "base64")}}`, Thumbnail Alt Text
-     `{{1.headline}}: {{1.title}}`. With the fallback download step (module
+     `{{1.headline}}`. With the fallback download step (module
      3), Data is `{{ifempty(toBinary(1.image_base64; "base64"); 3.data)}}`.
 
    Without the Article media type, the link shows as bare text with no card.
