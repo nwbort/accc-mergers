@@ -143,17 +143,22 @@ function ExpandableProse({ text }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white" aria-hidden="true" />
         )}
       </div>
+      {/* The button's target is the strip across the foot of the card, edge to
+          edge: its ::before fills this wrapper, whose negative margins undo the
+          card's padding. Only the pill shows. */}
       {long && (
-        <button
-          type="button"
-          onClick={() => setExpanded((open) => !open)}
-          className="press-morph mt-2 inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-secondary-container text-on-secondary-container text-sm font-semibold hover:shadow-card-hover"
-          aria-expanded={expanded}
-          aria-controls={panelId}
-        >
-          {expanded ? 'Show less' : 'Read more'}
-          <KeyboardArrowDownIcon className={`h-3 w-3 transition-transform duration-300 ease-spring ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
-        </button>
+        <div className="relative -mx-6 -mb-6 px-6 pt-2 pb-6 sm:-mx-7 sm:-mb-7 sm:px-7 sm:pb-7">
+          <button
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            className="press-morph before:absolute before:inset-0 before:rounded-b-2xl inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-secondary-container text-on-secondary-container text-sm font-semibold hover:shadow-card-hover"
+            aria-expanded={expanded}
+            aria-controls={panelId}
+          >
+            {expanded ? 'Show less' : 'Read more'}
+            <KeyboardArrowDownIcon className={`h-3 w-3 transition-transform duration-300 ease-spring ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+          </button>
+        </div>
       )}
     </>
   );
