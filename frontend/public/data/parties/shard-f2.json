@@ -380,6 +380,42 @@
         "completed_count": 1
       }
     },
+    "mdp-bauxite-pty-ltd": {
+      "id": "mdp-bauxite-pty-ltd",
+      "canonical_name": "Mdp Bauxite Pty Ltd",
+      "members": [
+        {
+          "name": "MDP BAUXITE PTY LTD",
+          "identifier": "55 646 550 129",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-75080",
+            "merger_name": "Rio Tinto \u2013 Aurukun Bauxite Project in Cape York, QLD",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-18T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "providence-consulting-group-pty-ltd": {
       "id": "providence-consulting-group-pty-ltd",
       "canonical_name": "Providence Consulting Group Pty Ltd",

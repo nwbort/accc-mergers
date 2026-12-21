@@ -114,6 +114,16 @@
       "effective_notification_datetime": "2026-10-09T12:00:00Z"
     },
     {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2027-01-20T12:00:00Z",
+      "merger_id": "MN-75080",
+      "merger_name": "Rio Tinto \u2013 Aurukun Bauxite Project in Cape York, QLD",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-18T12:00:00Z"
+    },
+    {
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2027-01-21T12:00:00Z",
@@ -424,6 +434,16 @@
       "effective_notification_datetime": "2026-12-18T12:00:00Z"
     },
     {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-18T12:00:00Z",
+      "merger_id": "MN-75080",
+      "merger_name": "Rio Tinto \u2013 Aurukun Bauxite Project in Cape York, QLD",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-18T12:00:00Z"
+    },
+    {
       "type": "tribunal_hearing",
       "event_type_display": "Tribunal hearing",
       "merger_id": "MN-65005",
@@ -436,6 +456,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 43,
+  "count": 45,
   "days_ahead": 60
 }

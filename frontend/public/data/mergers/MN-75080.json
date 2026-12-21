@@ -1,0 +1,158 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/rio-tinto-%E2%80%93-aurukun-bauxite-project-in-cape-york-qld",
+  "merger_name": "Rio Tinto \u2013 Aurukun Bauxite Project in Cape York, QLD",
+  "status": "Under assessment",
+  "merger_id": "MN-75080",
+  "effective_notification_datetime": "2026-12-18T12:00:00Z",
+  "original_notification_datetime": "2026-12-18T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-18T12:00:00Z",
+  "consultation_response_due_date": "2027-01-20T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "RTA Weipa Pty Ltd",
+      "identifier_type": "ABN",
+      "identifier": "54 137 266 285",
+      "party_page": {
+        "id": "rta-weipa-pty-ltd",
+        "name": "RTA Weipa Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "GLENCORE BAUXITE RESOURCES PTY LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "50 603 233 272",
+      "party_page": {
+        "id": "glencore-bauxite-resources-pty-limited",
+        "name": "Glencore Bauxite Resources Pty Limited"
+      }
+    },
+    {
+      "name": "MDP BAUXITE PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "55 646 550 129",
+      "party_page": {
+        "id": "mdp-bauxite-pty-ltd",
+        "name": "Mdp Bauxite Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "RIO TINTO LIMITED",
+      "identifier_type": "ABN",
+      "identifier": "96 004 458 404",
+      "party_page": {
+        "id": "rio-tinto-aluminium-limited",
+        "name": "Rio Tinto",
+        "curated": true
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "0802",
+      "name": "Bauxite Mining"
+    },
+    {
+      "code": "6961",
+      "name": "Corporate Head Office Management Services"
+    }
+  ],
+  "merger_description": "RTA Weipa Pty Ltd, a subsidiary of Rio Tinto Limited and Rio Tinto plc (together, **Rio Tinto**), proposes to acquire a 100% interest in the Aurukun Bauxite Project located in the Cape York region of Queensland (**Aurukun Bauxite Project) (Proposed Transaction**).\n\nRio Tinto is a global mining and metals group. In Australia, Rio Tinto's bauxite operations include the Andoom and Amrun mines in the Cape York region of Queensland and the Gove mine in the Northern Territory. Rio Tinto uses these operations to supply bauxite for both internal use at Rio Tinto's integrated alumina refineries in Australia and for export.\n\nThe Aurukun Bauxite Project is an undeveloped bauxite deposit located south of Rio Tinto's existing bauxite mines in Queensland and is owned as an unincorporated joint venture between Glencore Bauxite Resources Pty Limited, a subsidiary of Glencore plc (70%) and MDP Bauxite Pty Ltd, a subsidiary of Mitsubishi Development Pty Ltd (30%). The Aurukun Bauxite Project primarily comprises a mineral development licence, associated environment permits and information, and an application for two mining leases within the area of the mineral development licence. The Aurukun Bauxite Project is not currently operational.",
+  "events": [
+    {
+      "date": "2026-12-21T12:00:00Z",
+      "title": "Rio Tinto - Aurukun Bauxite Project in Cape York - third-party questionnaire - December 2026",
+      "display_title": "Rio Tinto - Aurukun Bauxite Project in Cape York - third-party questionnaire - December 2026",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Rio%20Tinto%20-%20Aurukun%20Bauxite%20Project%20in%20Cape%20York%20-%20third-party%20questionnaire%20-%20December%202026.docx",
+      "url_gh": "/mergers/MN-75080/Rio Tinto - Aurukun Bauxite Project in Cape York - third-party questionnaire - December 2026.pdf",
+      "phase": null
+    },
+    {
+      "date": "2026-12-18T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-35027",
+      "merger_name": "GPS Energy \u2013 Ryowa's interest in Gladstone Power Station Joint Venture",
+      "acquirers": [
+        "GPS ENERGY PTY LIMITED"
+      ],
+      "targets": [
+        "RYOWA II GPS PTY. LIMITED"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-85059",
+      "merger_name": "SMM Perth \u2013 mining tenements of Rio Tinto related to the Winu copper-gold project in Western Australia",
+      "acquirers": [
+        "SMM PERTH PTY LTD"
+      ],
+      "targets": [
+        "RIO TINTO WINU PTY LIMITED"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-20010",
+      "merger_name": "PT Asian Bulk Logistics \u2013 Engage Marine",
+      "acquirers": [
+        "Global Engage Marine Pty Ltd",
+        "PT Asian Bulk Logistics"
+      ],
+      "targets": [
+        "ENGAGE MARINE TOPCO PTY LTD"
+      ],
+      "accc_determination": "Not approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      15,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 229,
+    "as_of": "2026-12-18",
+    "estimated_at": "2026-12-21",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 32,
+    "min_days": null,
+    "max_days": 39,
+    "id_issued_estimated": "2026-11-16",
+    "id_issued_before": null,
+    "id_issued_after": "2026-11-09",
+    "min_days_witness": null,
+    "max_days_witness": "WA-75077",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-16",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}
