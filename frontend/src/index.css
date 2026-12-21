@@ -198,6 +198,26 @@ code {
   }
 }
 
+/* One merger page fading into another (utils/mergerTransition.js). The header
+   and the clock beneath it are named only when the swap starts at the top of
+   the page, where both are in the same place before and after: a longer title
+   then eases the clock down instead of jumping it. From further down the page
+   the whole view simply crossfades. */
+.merger-swap-in-place .merger-hero {
+  view-transition-name: merger-hero;
+}
+.merger-swap-in-place .merger-clock {
+  view-transition-name: merger-clock;
+}
+/* The page takes no presses while it fades, which is left as it is: the related
+   card is in the same place on both matters of a pair, so the second press of a
+   double-click would otherwise go straight back. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

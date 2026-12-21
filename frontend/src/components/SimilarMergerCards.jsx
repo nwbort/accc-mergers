@@ -1,7 +1,6 @@
-import { Link } from 'react-router';
 import MergerCardFace from './MergerCardFace';
+import MergerSwapLink from './MergerSwapLink';
 import { getOutcomeCardTint } from '../constants/outcomeCard';
-import { mergerPath } from '../utils/slug';
 import { MERGER_CARD_MOTION } from '../utils/classNames';
 
 /**
@@ -21,8 +20,9 @@ function SimilarMergerCards({ mergers }) {
         ].filter(Boolean).join(' → ');
         return (
           <li key={similar.merger_id}>
-            <Link
-              to={mergerPath(similar.merger_id, similar.merger_name)}
+            <MergerSwapLink
+              mergerId={similar.merger_id}
+              mergerName={similar.merger_name}
               className={`group block h-full rounded-2xl px-4 py-3.5 ${getOutcomeCardTint(statusInput)} ${MERGER_CARD_MOTION} focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
             >
               <MergerCardFace
@@ -32,7 +32,7 @@ function SimilarMergerCards({ mergers }) {
                 meta={[similar.merger_id]}
               />
               {parties && <p className="mt-1 line-clamp-2 text-xs text-gray-600">{parties}</p>}
-            </Link>
+            </MergerSwapLink>
           </li>
         );
       })}

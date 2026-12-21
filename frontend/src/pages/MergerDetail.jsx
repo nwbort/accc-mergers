@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useId } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useId } from 'react';
 import { flushSync } from 'react-dom';
 import { useParams, useNavigate, useLocation, Link } from 'react-router';
 import { ChatBubbleIcon, ChevronLeftIcon, ChevronRightIcon, DescriptionIcon, GavelIcon, KeyboardArrowDownIcon, LinkIcon } from '../icons';
@@ -21,6 +21,7 @@ import MergerOutcomeHeading from '../components/MergerOutcomeHeading';
 import JudicialReviewCard from '../components/JudicialReviewCard';
 import MergerComingUp from '../components/MergerComingUp';
 import MergerAtAGlance from '../components/MergerAtAGlance';
+import MergerSwapLink from '../components/MergerSwapLink';
 import SimilarMergerCards from '../components/SimilarMergerCards';
 import { HEADER_BUTTON_BASE, HEADER_BUTTON_VARIANTS } from '../constants/headerButton';
 import { useTracking } from '../context/TrackingContext';
@@ -39,7 +40,7 @@ import { REVIEW_FORUM_FEDERAL_COURT, judicialReviewsOf } from '../constants/judi
 import { OUTCOME_DOT_COLORS, DEFAULT_OUTCOME_DOT, APPEAL_DOT, getOutcomeDot } from '../constants/outcomeDotColors';
 import { getAppealFadeStyle, getOutcomeHeaderStyle } from '../constants/outcomeHeader';
 import { mergerDetailFetch } from '../utils/pageData';
-import { dataCache } from '../utils/dataCache';
+import { mergerRendered, prefetchMerger } from '../utils/mergerTransition';
 
 // Display text for each related-merger relationship. Keys match the
 // `relationship` values produced by the data pipeline (see
@@ -253,11 +254,14 @@ function MergerDetail() {
   // swaps one page for the other in place, with no loading screen between.
   const relatedId = merger?.related_merger?.merger_id;
   useEffect(() => {
-    if (!relatedId) return;
-    const [key, url] = mergerDetailFetch(relatedId);
-    // A failure is left for that page's own fetch to report.
-    if (!dataCache.has(key)) dataCache.load(key, url).catch(() => {});
+    if (relatedId) prefetchMerger(relatedId);
   }, [relatedId]);
+
+  // Tells an animated swap (MergerSwapLink) that its page is up.
+  const renderedId = merger?.merger_id;
+  useLayoutEffect(() => {
+    if (renderedId) mergerRendered(renderedId);
+  }, [renderedId]);
 
   // Such a swap keeps this component mounted, so what the reader opened on the
   // last matter is folded again here (and by the keys on the sections below).
@@ -489,7 +493,7 @@ function MergerDetail() {
             The assessment clock hangs off it as an M3 Expressive connected
             group: full corners outside, small ones where the two meet. */}
         <header
-          className={`rounded-t-3xl rounded-b-md px-6 pt-7 pb-6 sm:px-10 sm:pt-9 sm:pb-8 ${headerBlockStyle ? '' : headerStyle.bg} ${headerStyle.text}`}
+          className={`merger-hero rounded-t-3xl rounded-b-md px-6 pt-7 pb-6 sm:px-10 sm:pt-9 sm:pb-8 ${headerBlockStyle ? '' : headerStyle.bg} ${headerStyle.text}`}
           style={headerBlockStyle ?? undefined}
         >
           <MergerOutcomeHeading merger={merger} />
@@ -545,7 +549,7 @@ function MergerDetail() {
 
         <section
           key={`clock-${merger.merger_id}`}
-          className="bg-white shadow-card rounded-t-md rounded-b-3xl px-6 pt-5 pb-6 sm:px-10 mt-1 mb-8"
+          className="merger-clock bg-white shadow-card rounded-t-md rounded-b-3xl px-6 pt-5 pb-6 sm:px-10 mt-1 mb-8"
           aria-labelledby="assessment-timeline-heading"
         >
           {/* min-h-7: the business day pill's height, held without it too, so
@@ -590,8 +594,9 @@ function MergerDetail() {
         {/* Related merger link, first so that it holds the same place on both
             matters of a pair and a reader can flick between them. */}
         {merger.related_merger && (
-          <Link
-            to={mergerPath(merger.related_merger.merger_id, merger.related_merger.merger_name)}
+          <MergerSwapLink
+            mergerId={merger.related_merger.merger_id}
+            mergerName={merger.related_merger.merger_name}
             className={`${CALLOUT_CARD_LINK} group`}
           >
             <SectionIcon shape="square" icon={LinkIcon} tone="amber" turn />
@@ -606,7 +611,7 @@ function MergerDetail() {
               </p>
             </div>
             <ChevronRightIcon className="h-3.5 w-3.5 text-on-referral-container flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
+          </MergerSwapLink>
         )}
 
         {/* Estimated start of pre-notification (inferred, mandatory-regime

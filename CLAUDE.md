@@ -502,7 +502,12 @@ frontend/src/
 │                         #   on the detail timeline), mergerListView.js, quarterlyReport.js
 │                         #   (reading helpers for quarterly.json), share.js (share-menu URLs),
 │                         #   trackEvent.js (the anonymous feature-usage ping to the signup
-│                         #   Worker's POST /event)
+│                         #   Worker's POST /event),
+│                         #   mergerTransition.js (the fade from one merger page to another,
+│                         #   on the browser's View Transitions API, for links drawn with
+│                         #   components/MergerSwapLink; a plain navigation without it.
+│                         #   The detail page's header and clock hold one height across
+│                         #   matters so the swap doesn't jump)
 ├── prerender/            # renderStatic.jsx: pages rendered from their real components into the
 │                         #   build-time prerendered HTML (frontend/prerender.js loads it through a
 │                         #   throwaway Vite SSR server, since that plain Node module can't import
