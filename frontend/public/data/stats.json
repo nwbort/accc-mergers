@@ -1,10 +1,10 @@
 {
-  "total_mergers": 366,
+  "total_mergers": 367,
   "total_waivers": 634,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 326,
-    "Under assessment": 35,
+    "Under assessment": 36,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-20060",
+      "merger_name": "Sims \u2013 OneStop Metal Recycling (Tas) Business Assets",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-21T12:00:00Z",
+      "page_modified_datetime": "2026-12-21T15:42:11+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-95056",
       "merger_name": "United Parcel Service \u2013 Smartways",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-07T12:00:00Z",
       "page_modified_datetime": "2026-12-07T16:39:41+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-85072",
-      "merger_name": "Landmark Structures \u2013 CST Industries",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-05T12:00:00Z",
-      "page_modified_datetime": "2026-12-08T12:19:44+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

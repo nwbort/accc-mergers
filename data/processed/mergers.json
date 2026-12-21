@@ -15427,6 +15427,58 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/sims-%E2%80%93-onestop-metal-recycling-tas-business-assets",
+    "merger_name": "Sims \u2013 OneStop Metal Recycling (Tas) Business Assets",
+    "status": "Under assessment",
+    "merger_id": "MN-20060",
+    "quick_code": "182336",
+    "effective_notification_datetime": "2026-12-21T12:00:00Z",
+    "original_notification_datetime": "2026-12-21T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-19T12:00:00Z",
+    "page_modified_datetime": "2026-12-21T15:42:11+11:00",
+    "consultation_response_due_date": "2027-01-15T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "SIMS GROUP AUSTRALIA HOLDINGS LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "37 008 634 526"
+      }
+    ],
+    "targets": [
+      {
+        "name": "ONESTOP METAL RECYCLING (TAS) PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "23 165 418 959"
+      }
+    ],
+    "other_parties": [],
+    "anzsic_codes": [
+      {
+        "code": "2922",
+        "name": "Waste Remediation and Materials Recovery Services"
+      }
+    ],
+    "merger_description": "Sims Group Australia Holdings Limited, a wholly owned subsidiary of Sims Limited (ASX: SGM) (Sims), proposes to acquire the business assets of OneStop Metal Recycling (Tas) Pty Ltd (OneStop) by way of an asset sale (the Acquisition).\n\nSims is an ASX-listed Sydney-based scrap metal recycler, which offers scrap metal recycling and electronic & IT asset disposition services in Australia, New Zealand, Papua New Guinea and North America. Sims operates one scrap metal recycling yard in Bell Bay, Tasmania.\n\nOneStop is a Tasmania based metal recycling and demolition services provider.\u00a0OneStop operates two metal recycling sites in Tasmania (Glenorchy and Cooee).\n\nThe assets to be acquired pursuant to the Acquisition include:\n\n* OneStop\u2019s Glenorchy site in southern Tasmania;\n* OneStop\u2019s Cooee site on the north-west coast of Tasmania; and\n* plant and equipment, business contracts, intellectual property, goodwill and other assets used in the operation of the business.\n\nSims and OneStop overlap in:\n\n* the acquisition and processing of ferrous and non-ferrous scrap metal in Tasmania; and\n* the supply of ferrous and non-ferrous scrap metal in Australia.",
+    "events": [
+      {
+        "date": "2026-12-21T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/MN-20060%20-%20Sims-OneStop%20-%20Questionnaire.docx",
+        "url_gh": "/mergers/MN-20060/MN-20060 - Sims-OneStop - Questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-21T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/symal-group-timms-group-and-ld-group",
     "merger_name": "Symal Group - Timms Group and L&D Group",
     "status": "Assessment completed",

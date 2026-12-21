@@ -1400,6 +1400,20 @@
     "estimated_at": "2026-12-10",
     "method_version": 2
   },
+  "MN-20060": {
+    "expected_business_days": 20,
+    "range_business_days": [
+      16,
+      25
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "6-9",
+    "question_count": 6,
+    "sample_size": 28,
+    "as_of": "2026-12-21",
+    "estimated_at": "2026-12-21",
+    "method_version": 2
+  },
   "MN-25002": {
     "expected_business_days": 17,
     "range_business_days": [
