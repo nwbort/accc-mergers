@@ -656,7 +656,9 @@ def _appeals(mergers: list, year: int, as_at: dt.date) -> dict:
                     "number": appeal.get("tribunal_number"),
                     "filed_date": appeal.get("filed_date"),
                     "hearing_date": appeal.get("hearing_date"),
-                    "concluded": bool(appeal.get("concluded_date")),
+                    # As at the deck's date, so a frozen deck keeps the
+                    # count it had then.
+                    "concluded": (_date(appeal.get("concluded_date")) or dt.date.max) <= as_at,
                 })
     lodged.sort(key=lambda a: a.get("filed_date") or "")
 
@@ -1638,7 +1640,13 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 + (
                     "None has been decided."
                     if appeals["undecided"] == len(appeals["lodged"])
-                    else f"{appeals['undecided']} are still undecided."
+                    else "All have been decided."
+                    if not appeals["undecided"]
+                    # Counted in reviews, not decisions, so it says so.
+                    else f"{len(appeals['lodged']) - appeals['undecided']} "
+                    f"{_plural(len(appeals['lodged']) - appeals['undecided'], 'review has', 'reviews have')} "
+                    f"been decided and {appeals['undecided']} "
+                    f"{_plural(appeals['undecided'], 'is', 'are')} still to be."
                 )
             ),
             # One row per decision under review, not per review: two applicants
