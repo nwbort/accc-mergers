@@ -90,7 +90,10 @@ weekly digest (its own headline over the email's lede, linking to /digest) throu
 same webhook, from `send-weekly-email.yml` after a production send only —
 never a test send or dry run. `text.py` holds the post's
 wording, including LinkedIn's "little" text-format escaping, which Make's
-LinkedIn module needs. Those links unfurl with a generic card
+LinkedIn module needs. A webhook post's thumbnail is its own card, the one
+its Bluesky post carries (`card_image.render_card`, at 2x), sent base64 in
+the payload (`image_base64`) for Make to upload, never committed or deployed.
+The site's own links unfurl with a generic card
 for the matter's latest milestone — 18 committed PNGs in `frontend/public/og/` (plus
 Phase 2 variants of the two clearance cards, `PHASE_2_CARDS`),
 drawn by `scripts/generate/og_cards.py`, which also writes each detail file's

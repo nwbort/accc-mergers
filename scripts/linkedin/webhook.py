@@ -13,6 +13,14 @@ post; and the commentary in LinkedIn's "little" format (``scripts.linkedin.text`
 for Make's LinkedIn module, which passes its text to LinkedIn unchanged, where
 an unescaped ``(`` can truncate a post.
 
+The post's card image travels in the payload too (``image_base64``): the
+milestone's own card, drawn by the same ``card_image.render_card`` as the
+Bluesky posts' (headline, matter name, identifier, on the outcome's colour),
+in memory and never written to disk or deployed. Make uploads it with the post
+as the article's thumbnail, so the site keeps its generic per-milestone Open
+Graph cards and only the LinkedIn post wears the custom one. ``image_url``,
+the generic card, stays for a scenario that downloads its image instead.
+
 It runs in ``post-milestones.yml`` beside ``share_links``, after the
 pipeline, with ``--wait-for-deploy``: a milestone goes out only once
 mergers.fyi serves its matter's detail file as checked out here, so a link
@@ -34,6 +42,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import sys
 import time
@@ -42,6 +51,7 @@ from datetime import datetime, timezone
 import requests
 
 from scripts.atproto import config as atproto_config
+from scripts.atproto.card_image import STATUS_CARD_SCALE, render_card
 from scripts.atproto.post_bluesky import (
     CARD_DESCRIPTION_CHARS,
     DEFAULT_MAX_POSTS,
@@ -58,6 +68,7 @@ from scripts.atproto.refile_hold import held as refile_held
 from scripts.linkedin import config
 from scripts.linkedin.share_links import _matter_id, page_link, share_text, wait_for_deploy
 from scripts.linkedin.text import post_text, preview
+from scripts.paths import REPO_ROOT
 
 #: Gap between posts when several are due, so the page doesn't publish a
 #: burst at once.
@@ -72,6 +83,42 @@ def image_url(matter: dict) -> str:
     card = matter.get("og_card")
     path = f"og/{card}" if card else FALLBACK_IMAGE
     return f"{atproto_config.SITE_URL}/{path}"
+
+
+#: Where the site's generic cards are committed, the fallback when a post's
+#: own card can't be drawn.
+PUBLIC_DIR = REPO_ROOT / "frontend" / "public"
+
+
+def card_png(milestone: Milestone, matter: dict) -> bytes:
+    """The post's card image as PNG bytes.
+
+    The milestone's own card, as Bluesky's posts carry, drawn at the site's
+    generic cards' scale since LinkedIn re-encodes what it is given. Failing
+    that (no font on the runner), the generic card ``image_url`` names, read
+    from the checkout; failing that too, nothing, and the scenario's download
+    of ``image_url`` is left to fill in.
+    """
+    png = render_card(
+        key=milestone.key,
+        headline=milestone.headline,
+        title=milestone.title,
+        detail=milestone.detail,
+        scale=STATUS_CARD_SCALE,
+    )
+    if png is not None:
+        return png
+    card = matter.get("og_card")
+    path = PUBLIC_DIR / (f"og/{card}" if card else FALLBACK_IMAGE)
+    try:
+        return path.read_bytes()
+    except OSError:
+        return b""
+
+
+def image_file_name(milestone: Milestone) -> str:
+    """A file name for the uploaded card: the milestone's key, made path-safe."""
+    return milestone.key.replace(":", "-") + ".png"
 
 
 def payload(milestone: Milestone, matter: dict) -> dict:
@@ -95,7 +142,20 @@ def payload(milestone: Milestone, matter: dict) -> dict:
         "url": page_link(milestone),
         "description": first_sentence(plain_text(milestone.summary), CARD_DESCRIPTION_CHARS),
         "image_url": image_url(matter),
+        # The post's own card, for the scenario to upload as the thumbnail
+        # (Make: toBinary(image_base64; "base64")). Empty if none could be
+        # had, in which case the scenario falls back to image_url.
+        "image_base64": base64.b64encode(card_png(milestone, matter)).decode("ascii"),
+        "image_file_name": image_file_name(milestone),
     }
+
+
+def printable(body: dict) -> dict:
+    """``body`` for a dry run's output: the image's size, not its bytes."""
+    shown = dict(body)
+    encoded = shown.get("image_base64") or ""
+    shown["image_base64"] = f"<{len(base64.b64decode(encoded))} bytes of PNG>" if encoded else ""
+    return shown
 
 
 #: The header a Make webhook with API key authentication reads.
@@ -172,8 +232,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(due)} milestone(s) due:")
         for milestone in due[: args.max_posts]:
             print("-" * 60)
-            print(json.dumps(payload(milestone, by_id[_matter_id(milestone)]), indent=2,
-                             ensure_ascii=False))
+            print(json.dumps(printable(payload(milestone, by_id[_matter_id(milestone)])),
+                             indent=2, ensure_ascii=False))
         return 0
 
     url = config.webhook_url()
