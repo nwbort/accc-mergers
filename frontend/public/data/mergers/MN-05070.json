@@ -149,21 +149,21 @@
     "method_version": 2
   },
   "pre_notification": {
-    "estimated_days": 35,
-    "min_days": null,
+    "estimated_days": 29,
+    "min_days": 17,
     "max_days": 42,
-    "id_issued_estimated": "2026-11-12",
-    "id_issued_before": null,
+    "id_issued_estimated": "2026-11-18",
+    "id_issued_before": "2026-11-30",
     "id_issued_after": "2026-11-05",
-    "min_days_witness": null,
+    "min_days_witness": "WA-05072",
     "max_days_witness": "WA-05069",
-    "basis": "upper-bound-only",
+    "basis": "bracketed",
     "method_version": 1
   },
   "pre_notification_summary": {
-    "kind": "after",
-    "start_date": "2026-11-12",
-    "confidence": "low"
+    "kind": "around",
+    "start_date": "2026-11-18",
+    "confidence": "medium"
   },
   "og_card": "notified-to-the-accc.png"
 }
