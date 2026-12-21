@@ -472,6 +472,11 @@
       "canonical_name": "Sims Limited",
       "members": [
         {
+          "name": "AUSTRALIAN METAL RECYCLING NETWORK PTY LTD",
+          "identifier": "93 004 370 905",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "SIMS GROUP AUSTRALIA HOLDINGS LIMITED",
           "identifier": "37 008 634 526",
           "identifier_type": "ABN"
@@ -507,10 +512,7 @@
             "phase": "Waiver",
             "notification_date": "2026-10-13T12:00:00Z",
             "determination_date": "2026-11-05T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": [
+          },
           {
             "merger_id": "WA-80040",
             "merger_name": "Sims \u2013 business assets of OneStop Metal Recycling in TAS",
@@ -523,7 +525,9 @@
             "notification_date": "2026-08-20T12:00:00Z",
             "determination_date": "2026-09-16T12:00:00Z"
           }
-        ]
+        ],
+        "target": [],
+        "other": []
       },
       "merger_count": 3,
       "phase_1_count": 1,
