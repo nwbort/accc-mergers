@@ -14,6 +14,10 @@ const COMMIT_WAIT_MS = 600;
 // Set on <html> for a swap that starts at the top of the page: index.css then
 // moves the header and the assessment clock as blocks of their own.
 const IN_PLACE_CLASS = 'merger-swap-in-place';
+// Set beside it between the two matters of a related pair: the clock's bar and
+// marker then travel from one matter's position to the other's. Only there is
+// it the same deal carrying on; between unrelated matters it would mean nothing.
+const RELATED_CLASS = 'merger-swap-related';
 
 let latest = 0;
 let waiting = null; // { id, resolve } for the page a swap is waiting to see
@@ -32,18 +36,16 @@ export function canAnimateSwap() {
     && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Whether a swap that moves the header and clock in place is under way. */
-export function isSwappingInPlace() {
-  return document.documentElement.classList.contains(IN_PLACE_CLASS);
-}
-
 /** MergerDetail calls this once a matter is on the page. */
 export function mergerRendered(id) {
   if (waiting?.id === id) waiting.resolve();
 }
 
-/** Go to matter `id` by calling `go`, animating the change if its data is in. */
-export async function swapToMerger(id, go) {
+/**
+ * Go to matter `id` by calling `go`, animating the change if its data is in.
+ * `related`: the two are a related pair, so the clock moves between them.
+ */
+export async function swapToMerger(id, go, { related = false } = {}) {
   const turn = ++latest;
   const from = window.location.href;
   await Promise.race([prefetchMerger(id), timeout(DATA_WAIT_MS)]);
@@ -56,7 +58,9 @@ export async function swapToMerger(id, go) {
   }
 
   const root = document.documentElement;
-  root.classList.toggle(IN_PLACE_CLASS, window.scrollY < 1);
+  const inPlace = window.scrollY < 1;
+  root.classList.toggle(IN_PLACE_CLASS, inPlace);
+  root.classList.toggle(RELATED_CLASS, inPlace && related);
   const transition = document.startViewTransition(async () => {
     const rendered = new Promise((resolve) => { waiting = { id, resolve }; });
     go();
@@ -69,5 +73,5 @@ export async function swapToMerger(id, go) {
   // page has changed all the same.
   transition.ready.catch(() => {});
   await transition.finished.catch(() => {});
-  if (turn === latest) root.classList.remove(IN_PLACE_CLASS);
+  if (turn === latest) root.classList.remove(IN_PLACE_CLASS, RELATED_CLASS);
 }

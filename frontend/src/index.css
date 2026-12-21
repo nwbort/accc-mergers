@@ -213,11 +213,12 @@ code {
    card is in the same place on both matters of a pair, so the second press of a
    double-click would otherwise go straight back. */
 /* The clock's bar and its marker (today's handle, or the determination's dot)
-   travel from one matter's position to the other's. */
-.merger-swap-in-place .clock-fill {
+   travel from one matter's position to the other's, between a related pair
+   only. */
+.merger-swap-related .clock-fill {
   view-transition-name: clock-fill;
 }
-.merger-swap-in-place .clock-marker {
+.merger-swap-related .clock-marker {
   view-transition-name: clock-marker;
 }
 ::view-transition-group(*),

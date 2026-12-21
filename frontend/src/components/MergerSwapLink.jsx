@@ -6,8 +6,10 @@ import { canAnimateSwap, prefetchMerger, swapToMerger } from '../utils/mergerTra
  * A link from one merger's page to another's, fading between the two in place
  * (utils/mergerTransition.js). An ordinary link in every other way: a new tab,
  * a modified click and a browser without view transitions all work as usual.
+ * `related` marks the other matter of a related pair, whose assessment clock
+ * this one's moves into.
  */
-function MergerSwapLink({ mergerId, mergerName, children, ...props }) {
+function MergerSwapLink({ mergerId, mergerName, related = false, children, ...props }) {
   const navigate = useNavigate();
   const to = mergerPath(mergerId, mergerName);
   const prefetch = () => prefetchMerger(mergerId);
@@ -16,7 +18,7 @@ function MergerSwapLink({ mergerId, mergerName, children, ...props }) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (!canAnimateSwap()) return;
     event.preventDefault();
-    swapToMerger(mergerId, () => navigate(to));
+    swapToMerger(mergerId, () => navigate(to), { related });
   };
 
   return (

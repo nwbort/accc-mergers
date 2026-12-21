@@ -7,9 +7,9 @@ import { mergerRendered } from '../../utils/mergerTransition';
 
 const Where = () => <output>{useLocation().pathname}</output>;
 
-const renderLink = () => render(
+const renderLink = (props) => render(
   <MemoryRouter initialEntries={['/mergers/WA-1']}>
-    <MergerSwapLink mergerId="MN-2" mergerName="B">Go</MergerSwapLink>
+    <MergerSwapLink mergerId="MN-2" mergerName="B" {...props}>Go</MergerSwapLink>
     <Where />
   </MemoryRouter>,
 );
@@ -43,9 +43,18 @@ describe('MergerSwapLink', () => {
     expect(document.startViewTransition).toHaveBeenCalledTimes(1);
     expect(path()).toBe('/mergers/MN-2/b');
     expect(document.documentElement).toHaveClass('merger-swap-in-place');
+    expect(document.documentElement).not.toHaveClass('merger-swap-related');
     await act(async () => mergerRendered('MN-2'));
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
     expect(document.documentElement).not.toHaveClass('merger-swap-in-place');
+  });
+
+  it('moves the clock only between a related pair', async () => {
+    renderLink({ related: true });
+    await click();
+    expect(document.documentElement).toHaveClass('merger-swap-related');
+    await act(async () => mergerRendered('MN-2'));
+    expect(document.documentElement).not.toHaveClass('merger-swap-related');
   });
 
   it('navigates plainly when the data is slow', async () => {

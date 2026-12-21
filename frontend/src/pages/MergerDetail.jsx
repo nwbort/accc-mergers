@@ -595,6 +595,7 @@ function MergerDetail() {
             matters of a pair and a reader can flick between them. */}
         {merger.related_merger && (
           <MergerSwapLink
+            related
             mergerId={merger.related_merger.merger_id}
             mergerName={merger.related_merger.merger_name}
             className={`${CALLOUT_CARD_LINK} group`}
