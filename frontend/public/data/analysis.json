@@ -400,7 +400,7 @@
       0,
       0,
       0,
-      9,
+      6,
       60
     ]
   },
@@ -478,13 +478,13 @@
       0,
       0,
       0,
-      9,
-      68
+      6,
+      66
     ],
-    "as_at": "2026-12-21"
+    "as_at": "2026-12-22"
   },
   "current_status": {
-    "as_at": "2026-12-21",
+    "as_at": "2026-12-22",
     "windows": [
       {
         "days": 30,
@@ -571,16 +571,16 @@
       },
       {
         "days": 90,
-        "notifications_filed": 108,
+        "notifications_filed": 107,
         "notifications": {
-          "median": 18.0,
-          "average": 20.1,
+          "median": 18,
+          "average": 20.2,
           "p90": 25,
           "min": 15,
           "max": 60,
-          "count": 96,
+          "count": 95,
           "duration_histogram": {
-            "15": 18,
+            "15": 17,
             "16": 10,
             "17": 12,
             "18": 11,
@@ -601,7 +601,7 @@
             "44": 1,
             "60": 1
           },
-          "median_delta": 0.0
+          "median_delta": 0
         },
         "waivers": {
           "median": 17,
@@ -638,26 +638,25 @@
         },
         "phase_1_speed": {
           "day15": {
-            "count": 18,
-            "percentage": 18.8
+            "count": 17,
+            "percentage": 17.9
           },
           "day20": {
-            "count": 65,
-            "percentage": 67.7
+            "count": 64,
+            "percentage": 67.4
           },
           "day30": {
-            "count": 91,
-            "percentage": 94.8
+            "count": 90,
+            "percentage": 94.7
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 94,
+            "Approved": 93,
             "Referred to phase 2": 2
           },
           "phase_2": {
-            "Approved": 1,
-            "Not approved": 1
+            "Approved": 1
           },
           "waivers": {
             "Approved": 209,
@@ -697,12 +696,12 @@
           "median_delta": 6.0
         },
         {
-          "median": 19.0,
+          "median": 19,
           "average": 22.4,
           "p90": 40,
           "min": 0,
           "max": 128,
-          "count": 108,
+          "count": 107,
           "days": 90,
           "median_delta": 4.0
         }
