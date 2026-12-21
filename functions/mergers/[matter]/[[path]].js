@@ -54,13 +54,44 @@ function escapeHtml(str) {
   return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// A concluded Tribunal review's outcome, as the link card under this text
+// announces it: without it a refusal the Tribunal set aside would still read
+// "ACCC decision: Not approved" beneath a card saying it was cleared. Labels
+// mirror APPEAL_OUTCOME_LABELS in frontend/src/constants/appeal.js.
+const APPEAL_OUTCOME_LABELS = {
+  affirmed: 'ACCC decision affirmed',
+  dismissed: 'appeal dismissed',
+  set_aside: 'ACCC decision set aside',
+  varied: 'ACCC decision varied',
+  withdrawn: 'appeal withdrawn',
+};
+
+function tribunalClause(appeal) {
+  if (appeal?.status !== 'concluded') return '';
+  const label = APPEAL_OUTCOME_LABELS[appeal.outcome];
+  if (!label) return '';
+  // What now stands, where the Tribunal changed it.
+  const changed = appeal.outcome === 'set_aside' || appeal.outcome === 'varied';
+  const stands = changed && appeal.effective_determination
+    ? `; now ${appeal.effective_determination}${appeal.effective_has_conditions ? ' with conditions' : ''}`
+    : '';
+  return ` Competition Tribunal: ${label}${stands}.`;
+}
+
+// The description the preview bots see. Exported for its test only (see the
+// note on slugify above); escaped, since it goes straight into attributes.
+export function ogDescription(merger) {
+  const statusLabel = merger.accc_determination
+    ? `ACCC decision: ${merger.accc_determination}`
+    : (merger.status ?? '');
+  const stage = merger.stage ? ` - ${merger.stage}` : '';
+  const status = escapeHtml(`Status: ${statusLabel}${stage}.${tribunalClause(merger.appeal)}`);
+  return `${status}&#10;Find merger analysis, commentary, decisions and more. Track ACCC merger reviews on mergers.fyi`;
+}
+
 function buildOgHtml(merger, canonicalUrl) {
   const title = `${escapeHtml(merger.merger_name)} | Australian Merger Tracker`;
-  const statusLabel = merger.accc_determination
-    ? `ACCC decision: ${escapeHtml(merger.accc_determination)}`
-    : escapeHtml(merger.status ?? '');
-  const stage = merger.stage ? ` - ${escapeHtml(merger.stage)}` : '';
-  const description = `Status: ${statusLabel}${stage}.&#10;Find merger analysis, commentary, decisions and more. Track ACCC merger reviews on mergers.fyi`;
+  const description = ogDescription(merger);
   const publishDate = merger.effective_notification_datetime ?? merger.original_notification_datetime ?? '';
   const rawImage = mergerOgImage(merger);
   const image = escapeHtml(rawImage);
