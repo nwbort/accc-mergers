@@ -117,6 +117,16 @@
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
       "date": "2027-01-20T12:00:00Z",
+      "merger_id": "MN-55056",
+      "merger_name": "Pacific Equity Partners - Perth Radiological Clinic",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-18T12:00:00Z"
+    },
+    {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2027-01-20T12:00:00Z",
       "merger_id": "MN-75080",
       "merger_name": "Rio Tinto \u2013 Aurukun Bauxite Project in Cape York, QLD",
       "status": "Under assessment",
@@ -437,6 +447,16 @@
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2027-02-18T12:00:00Z",
+      "merger_id": "MN-55056",
+      "merger_name": "Pacific Equity Partners - Perth Radiological Clinic",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-18T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-18T12:00:00Z",
       "merger_id": "MN-75080",
       "merger_name": "Rio Tinto \u2013 Aurukun Bauxite Project in Cape York, QLD",
       "status": "Under assessment",
@@ -456,6 +476,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 45,
+  "count": 47,
   "days_ahead": 60
 }

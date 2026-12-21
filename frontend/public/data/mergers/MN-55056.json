@@ -1,0 +1,192 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/pacific-equity-partners-perth-radiological-clinic",
+  "merger_name": "Pacific Equity Partners - Perth Radiological Clinic",
+  "status": "Under assessment",
+  "merger_id": "MN-55056",
+  "effective_notification_datetime": "2026-12-18T12:00:00Z",
+  "original_notification_datetime": "2026-12-18T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-18T12:00:00Z",
+  "consultation_response_due_date": "2027-01-20T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "Protea BidCo Pty Ltd",
+      "identifier_type": "ACN",
+      "identifier": "672 326 359",
+      "party_page": {
+        "id": "protea-bidco-pty-ltd",
+        "name": "Protea BidCo Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "GAMMA INVESTMENTS HOLDCO PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "30 635 098 690",
+      "party_page": {
+        "id": "gamma-investments-holdco-pty-ltd",
+        "name": "Gamma Investments Holdco Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "PERTHRADCLINIC LTD",
+      "identifier_type": "ABN",
+      "identifier": "57 099 943 594",
+      "party_page": {
+        "id": "perthradclinic-ltd",
+        "name": "Perthradclinic Ltd"
+      }
+    },
+    {
+      "name": "NEW VANGUARD PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "99 634 063 782",
+      "party_page": {
+        "id": "new-vanguard-pty-ltd",
+        "name": "New Vanguard Pty Ltd"
+      }
+    },
+    {
+      "name": "PRCM PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "74 101 293 805",
+      "party_page": {
+        "id": "prcm-pty-ltd",
+        "name": "Prcm Pty Ltd"
+      }
+    },
+    {
+      "name": "GAMMA INVESTMENTS MIDCO PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "69 635 099 286",
+      "party_page": {
+        "id": "gamma-investments-midco-pty-ltd",
+        "name": "Gamma Investments Midco Pty Ltd"
+      }
+    },
+    {
+      "name": "GAMMA INVESTMENTS BIDCO PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "64 635 099 642",
+      "party_page": {
+        "id": "gamma-investments-bidco-pty-ltd",
+        "name": "Gamma Investments Bidco Pty Ltd"
+      }
+    },
+    {
+      "name": "OCEANIC MOLECULAR PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "17 608 006 097",
+      "party_page": {
+        "id": "oceanic-molecular-pty-ltd",
+        "name": "Oceanic Molecular Pty Ltd"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "8520",
+      "name": "Pathology and Diagnostic Imaging Services"
+    }
+  ],
+  "merger_description": "Pacific Equity Partners (**PEP**) proposes to acquire 100% of the share capital in Gamma Investments HoldCo Pty Ltd, the ultimate holding company for Perth Radiological Clinic (the **Acquisition**). The acquiring entity is Protea BidCo Pty Ltd.\n\nPEP is an Australian-based private markets fund manager specialising in private equity investments across Australia and New Zealand. PEP does not currently have any portfolio companies that supply diagnostic imaging services in Australia. PEP does manage or advise funds that own companies that operate in other parts of the healthcare industry in Australia: Healthe Care (private hospital operator), Healthia (allied health network), Magentus (global health technology provider), iNova Pharmaceuticals (consumer healthcare) and Opal Healthcare (residential aged care).\n\nPerth Radiological Clinic (PRC) is a diagnostic imaging provider operating 25 clinics across Western Australia. PRC offers a comprehensive range of diagnostic imaging services across the following modalities: Computed Tomography (CT) Scanning, Magnetic Resonance Imaging (MRI), Ultrasound, Positron Emission Tomography (PET), Nuclear Medicine and X-Ray. PRC\u2019s ultimate holding company is Gamma Investments HoldCo Pty Ltd (Gamma Holdco), which is owned by funds managed or advised by Allegro Funds. Under the Share Sale Agreement (SSA), Protea BidCo Pty Ltd proposes to acquire 100% of the shares in Gamma Holdco, as the holding entity for PRC.",
+  "events": [
+    {
+      "date": "2026-12-21T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Pacific%20Equity%20Partners%20-%20Perth%20Radiological%20Clinic%20-%20questionnaire%20for%20third%20parties_0.docx",
+      "url_gh": "/mergers/MN-55056/Pacific Equity Partners - Perth Radiological Clinic - questionnaire for third parties_0.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-18T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-25037",
+      "merger_name": "Sanad Services and Tikehau Capital \u2013 Revima",
+      "acquirers": [
+        "Dream BidCo"
+      ],
+      "targets": [
+        "Revima Holding SAS"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-85066",
+      "merger_name": "Pemba \u2013 Bio101",
+      "acquirers": [
+        "Roma BidCo Pty Ltd"
+      ],
+      "targets": [
+        "BIO101 FINANCIAL ADVISORY PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-45024",
+      "merger_name": "OEConnection - Epyx",
+      "acquirers": [
+        "OEC Bidco Limited"
+      ],
+      "targets": [
+        "Quadrum Investments Group Ltd (trading as \"Epyx\")"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      15,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 229,
+    "as_of": "2026-12-18",
+    "estimated_at": "2026-12-21",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 22,
+    "min_days": null,
+    "max_days": 29,
+    "id_issued_estimated": "2026-11-26",
+    "id_issued_before": null,
+    "id_issued_after": "2026-11-19",
+    "min_days_witness": null,
+    "max_days_witness": "WA-55055",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-26",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

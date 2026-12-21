@@ -271,6 +271,42 @@
       },
       "waiver_duration": null
     },
+    "gamma-investments-bidco-pty-ltd": {
+      "id": "gamma-investments-bidco-pty-ltd",
+      "canonical_name": "Gamma Investments Bidco Pty Ltd",
+      "members": [
+        {
+          "name": "GAMMA INVESTMENTS BIDCO PTY LTD",
+          "identifier": "64 635 099 642",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-55056",
+            "merger_name": "Pacific Equity Partners - Perth Radiological Clinic",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-18T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "made-brands-pte-ltd": {
       "id": "made-brands-pte-ltd",
       "canonical_name": "Made Brands Pte Ltd",

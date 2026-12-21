@@ -1,10 +1,10 @@
 {
-  "total_mergers": 368,
+  "total_mergers": 369,
   "total_waivers": 636,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 326,
-    "Under assessment": 37,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -57,7 +57,7 @@
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 290
+      "count": 291
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -114,6 +114,16 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-21T12:00:00Z",
       "page_modified_datetime": "2026-12-21T14:06:41+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
+    {
+      "merger_id": "MN-55056",
+      "merger_name": "Pacific Equity Partners - Perth Radiological Clinic",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-18T12:00:00Z",
+      "page_modified_datetime": "2026-12-21T16:58:19+11:00",
       "is_waiver": false,
       "is_refiled": false
     },
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-10T12:00:00Z",
       "page_modified_datetime": "2026-12-11T11:15:41+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-90040",
-      "merger_name": "FPA Patent Attorneys - Allens Patent Attorneys Practice",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-08T12:00:00Z",
-      "page_modified_datetime": "2026-12-09T10:04:45+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
