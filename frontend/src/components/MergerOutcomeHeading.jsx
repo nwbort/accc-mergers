@@ -42,8 +42,10 @@ function MergerOutcomeHeading({ merger }) {
   // its own further down the card.
   const stage = getStageLabel(merger);
 
+  // min-h-6 holds the line at a chip's height whether or not it carries one, so
+  // the title sits at the same place on a waiver and the notification it became.
   return (
-    <p className={`flex items-center gap-x-4 gap-y-2 flex-wrap mb-2 text-xs sm:text-sm font-bold uppercase tracking-wider sm:tracking-widest ${style.heading}`}>
+    <p className={`flex items-center min-h-6 gap-x-4 gap-y-2 flex-wrap mb-2 text-xs sm:text-sm font-bold uppercase tracking-wider sm:tracking-widest ${style.heading}`}>
       {/* Wraps as a line of text would, so a long status and stage on a
           phone break between words rather than into two columns. */}
       <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
