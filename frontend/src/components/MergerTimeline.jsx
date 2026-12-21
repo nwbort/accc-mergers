@@ -754,7 +754,7 @@ function MergerTimeline({ merger }) {
             )}
             {/* The active indicator, up to the gap before the marker. */}
             <div
-              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary"
+              className="clock-fill pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-primary"
               style={{ width: `max(0px, calc(${fillPct}% - ${cutPx}px))`, height: `${TRACK_PX}px` }}
             />
             {/* Phase 1 determination marker (referred to Phase 2). Smaller and
@@ -850,13 +850,13 @@ function MergerTimeline({ merger }) {
             {/* End node: the outcome, when the axis ends on the determination. */}
             {endIsOutcome && (
               <span
-                className={`absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
+                className={`clock-marker absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
               />
             )}
             {/* Determination marker, at the end of the active indicator. */}
             {decisionPct !== null && (
               <span
-                className={`absolute top-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
+                className={`clock-marker absolute top-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
                 style={{ left: `${decisionPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Determination"
@@ -865,7 +865,7 @@ function MergerTimeline({ merger }) {
             {/* Today marker: M3's slider handle, between the gaps. */}
             {todayPct !== null && (
               <span
-                className="absolute top-1/2 h-6 w-1 rounded-full bg-primary"
+                className="clock-marker absolute top-1/2 h-6 w-1 rounded-full bg-primary"
                 style={{ left: `${todayPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
                 aria-label="Today"

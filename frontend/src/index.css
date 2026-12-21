@@ -198,6 +198,55 @@ code {
   }
 }
 
+/* One merger page fading into another (utils/mergerTransition.js). The header
+   and the clock beneath it are named only when the swap starts at the top of
+   the page, where both are in the same place before and after: a longer title
+   then eases the clock down instead of jumping it. From further down the page
+   the whole view simply crossfades. */
+.merger-swap-in-place .merger-hero {
+  view-transition-name: merger-hero;
+}
+.merger-swap-in-place .merger-clock {
+  view-transition-name: merger-clock;
+}
+/* The page takes no presses while it fades, which is left as it is: the related
+   card is in the same place on both matters of a pair, so the second press of a
+   double-click would otherwise go straight back. */
+/* The clock's bar and its marker (today's handle, or the determination's dot)
+   travel from one matter's position to the other's, between a related pair
+   only. */
+.merger-swap-related .clock-fill {
+  view-transition-name: clock-fill;
+}
+.merger-swap-related .clock-marker {
+  view-transition-name: clock-marker;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+}
+::view-transition-group(clock-fill),
+::view-transition-group(clock-marker) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+/* The bar is one flat colour on every matter, so the moving box is painted
+   itself: stretching a picture of the bar would smear its round ends. */
+::view-transition-group(clock-fill) {
+  border-radius: 9999px;
+  background: theme('colors.primary');
+}
+::view-transition-image-pair(clock-fill) {
+  display: none;
+}
+/* The handle and the dot differ in shape: each fills the moving box, so one
+   turns into the other. */
+::view-transition-old(clock-marker),
+::view-transition-new(clock-marker) {
+  height: 100%;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
