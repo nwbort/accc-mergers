@@ -64,6 +64,11 @@
   "phase_2_determination": null,
   "phase_2_determination_date": null,
   "has_questionnaire": true,
+  "related_merger": {
+    "merger_id": "WA-80040",
+    "relationship": "refiled_from",
+    "merger_name": "Sims \u2013 business assets of OneStop Metal Recycling in TAS"
+  },
   "similar_mergers": [
     {
       "merger_id": "WA-40050",
@@ -75,17 +80,6 @@
         "PPM INDUSTRIES PTY. LTD."
       ],
       "accc_determination": "Approved"
-    },
-    {
-      "merger_id": "WA-80040",
-      "merger_name": "Sims \u2013 business assets of OneStop Metal Recycling in TAS",
-      "acquirers": [
-        "AUSTRALIAN METAL RECYCLING NETWORK PTY LTD"
-      ],
-      "targets": [
-        "ONESTOP METAL RECYCLING (TAS) PTY LTD"
-      ],
-      "accc_determination": "Not approved"
     },
     {
       "merger_id": "WA-25027",
@@ -130,5 +124,5 @@
     "start_date": "2026-11-08",
     "confidence": "high"
   },
-  "og_card": "notified-to-the-accc.png"
+  "og_card": "refiled-with-the-accc.png"
 }

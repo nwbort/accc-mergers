@@ -1,6 +1,21 @@
 {
   "current": [
     {
+      "waiver_id": "WA-80040",
+      "waiver_name": "Sims \u2013 business assets of OneStop Metal Recycling in TAS",
+      "waiver_filed_date": "2026-08-20T12:00:00Z",
+      "waiver_declined_date": "2026-09-16T12:00:00Z",
+      "notification_id": "MN-20060",
+      "notification_name": "Sims \u2013 OneStop Metal Recycling (Tas) Business Assets",
+      "notification_filed_date": "2026-12-21T12:00:00Z",
+      "notification_status": "Under assessment",
+      "notification_determination": null,
+      "notification_determination_date": null,
+      "notification_phase_1_determination": null,
+      "notification_phase_1_end_date": null,
+      "notification_end_of_determination_period": "2027-02-19T12:00:00Z"
+    },
+    {
       "waiver_id": "WA-90039",
       "waiver_name": "Uber \u2013 Delivery Hero",
       "waiver_filed_date": "2026-09-24T12:00:00Z",
@@ -362,12 +377,6 @@
       "waiver_declined_date": "2026-09-24T12:00:00Z"
     },
     {
-      "waiver_id": "WA-80040",
-      "waiver_name": "Sims \u2013 business assets of OneStop Metal Recycling in TAS",
-      "waiver_filed_date": "2026-08-20T12:00:00Z",
-      "waiver_declined_date": "2026-09-16T12:00:00Z"
-    },
-    {
       "waiver_id": "WA-05045",
       "waiver_name": "Grafton Motor Group \u2013 Grafton Mazda",
       "waiver_filed_date": "2026-07-31T12:00:00Z",
@@ -381,9 +390,9 @@
     }
   ],
   "count": {
-    "current": 3,
+    "current": 4,
     "completed": 18,
-    "not_refiled": 10
+    "not_refiled": 9
   },
   "phase_1_clearance_rate": {
     "cleared": 17,
