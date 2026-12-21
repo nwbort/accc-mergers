@@ -673,6 +673,9 @@ def _appeals(mergers: list, year: int, as_at: dt.date) -> dict:
         appeal = (m.get("appeals") or [{}])[0]
         review = (m.get("judicial_reviews") or [{}])[0]
         decided = m.get("appeal") or {}
+        # A deck frozen before the decision says what it knew then.
+        if (_date(decided.get("concluded_date")) or as_at) > as_at:
+            decided = {}
         long_war = {
             **_ref(m),
             "short_name": SHORT_NAMES.get(m.get("merger_id"), m.get("merger_name")),
