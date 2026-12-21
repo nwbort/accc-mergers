@@ -148,6 +148,20 @@ export function upcomingEventsFromMerger(merger, now = new Date()) {
       });
     }
   }
+  // A further sitting listed after the hearing (the day a reserved decision
+  // is handed down, say) is a hearing event of its own, on its own day.
+  if (merger.under_appeal && appeal) {
+    (appeal.listings || []).forEach((listing) => {
+      if (!listing.date || listing.date === appeal.hearing_date) return;
+      if (isDatePast(listing.date)) return;
+      events.push({
+        ...labelled('tribunal_hearing', 'Tribunal hearing', listing.date),
+        tribunal_number: appeal.tribunal_number,
+        ...(listing.time && { time: listing.time }),
+        ...(listing.livestream_url && { livestream_url: listing.livestream_url }),
+      });
+    });
+  }
 
   // Federal Court hearings on a live judicial review, the same way and
   // for the same reason: read off the court's listings, only those

@@ -428,3 +428,33 @@ export const trailingMonths = (block, { count = TRAILING_MONTHS, end, fill = nul
     return [key, window.map((label) => (position.has(label) ? value[position.get(label)] : fill))];
   }));
 };
+
+/**
+ * How a sitting's time of day reads: '14:15' on 2026-12-22 → "2:15 pm AEDT".
+ *
+ * The time is Sydney's (where the Tribunal lists its sittings), and the zone
+ * is named for that day, so a winter listing reads AEST.
+ *
+ * @param {string} dateString - The day, 'YYYY-MM-DD'
+ * @param {string} time - 24-hour 'HH:MM'
+ * @returns {string|null}
+ */
+export const formatSittingTime = (dateString, time) => {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(time || '');
+  if (!match) return null;
+  const hours = Number(match[1]);
+  const minutes = match[2];
+  const clock = `${hours % 12 || 12}:${minutes} ${hours < 12 ? 'am' : 'pm'}`;
+  let zone = null;
+  try {
+    zone = new Intl.DateTimeFormat('en-AU', {
+      timeZone: 'Australia/Sydney',
+      timeZoneName: 'short',
+    })
+      .formatToParts(new Date(`${String(dateString).slice(0, 10)}T12:00:00Z`))
+      .find((part) => part.type === 'timeZoneName')?.value;
+  } catch {
+    zone = null;
+  }
+  return zone ? `${clock} ${zone}` : clock;
+};

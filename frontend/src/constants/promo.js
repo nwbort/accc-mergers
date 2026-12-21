@@ -19,7 +19,7 @@
  * as a PromoCard.
  */
 
-import { AndroidIcon, SwapHorizIcon } from '../icons';
+import { AndroidIcon, LiveTvIcon, SwapHorizIcon } from '../icons';
 import AustraliaMergedPromo from '../components/AustraliaMergedPromo';
 
 // Waivers the ACCC declined that came back as formal notifications. Links to
@@ -61,10 +61,46 @@ export const ANDROID_TESTERS_PROMO = {
   description: 'Follow mergers and get notified on your phone. Tell us you\'re keen and we\'ll add you to the test',
 };
 
-// None currently run. REFILED_WAIVERS_PROMO, AUSTRALIA_MERGED_PROMO and
-// ANDROID_TESTERS_PROMO are kept for reuse (Australia Merged above the Android
-// testers, when both run).
-export const DASHBOARD_PROMOS = [];
+// The Tribunal's listing in Coles – Kalgoorlie (ACT 1 of 2026, MN-01068) on
+// Tuesday 22 December 2026 at 2:15 pm AEDT, after the hearing of 9-19
+// November. Links to the Federal Court's livestream of it. The listing
+// doesn't say what it is for, so the banner only asks whether it's the decision.
+export const KALGOORLIE_SITTING_START = new Date('2026-12-22T14:15:00+11:00');
+// Gone by the end of the afternoon: a sitting to hand down a decision is
+// short, and a banner for a livestream that has ended is a dead link.
+export const KALGOORLIE_SITTING_PROMO_UNTIL = new Date('2026-12-22T17:00:00+11:00');
+
+const sydneyDay = (date) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(date);
+
+export const KALGOORLIE_TRIBUNAL_PROMO = {
+  campaign: 'kalgoorlie-tribunal-2026-12-22',
+  href: 'https://www.youtube.com/watch?v=fq1Fv49Muaw',
+  icon: LiveTvIcon,
+  title: 'Coles – Kalgoorlie is back before the Tribunal',
+  description:
+    'Decision time? Hearing on Tuesday 22 December at 2:15 pm AEDT. Watch the livestream',
+  resolve: (now) => {
+    if (now >= KALGOORLIE_SITTING_PROMO_UNTIL) return null;
+    if (now >= KALGOORLIE_SITTING_START) {
+      return {
+        title: 'Live now: Coles – Kalgoorlie before the Tribunal',
+        description: 'Decision time? Hearing under way since 2:15 pm AEDT. Watch the livestream',
+      };
+    }
+    if (sydneyDay(now) === sydneyDay(KALGOORLIE_SITTING_START)) {
+      return {
+        description:
+          'Decision time? Hearing today at 2:15 pm AEDT. Watch the livestream',
+      };
+    }
+    return {};
+  },
+};
+
+// REFILED_WAIVERS_PROMO, AUSTRALIA_MERGED_PROMO and ANDROID_TESTERS_PROMO are
+// kept for reuse (Australia Merged above the Android testers, when both run).
+export const DASHBOARD_PROMOS = [KALGOORLIE_TRIBUNAL_PROMO];
 
 // When the digest page stops carrying the Australia Merged banner: once Friday
 // 8 January is over, Sydney time, so it sees out the holidays. The dashboard

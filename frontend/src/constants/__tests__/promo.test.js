@@ -3,6 +3,8 @@ import {
   ANDROID_TESTERS_PROMO,
   ANDROID_TESTER_MESSAGE,
   AUSTRALIA_MERGED_PROMO,
+  DASHBOARD_PROMOS,
+  KALGOORLIE_TRIBUNAL_PROMO,
   MERGED_DIGEST_PROMO,
   MERGED_DIGEST_PROMO_UNTIL,
 } from '../promo';
@@ -30,5 +32,29 @@ describe("the dashboard's Android tester banner", () => {
     expect(url.pathname).toBe('/feedback');
     expect(url.searchParams.get('message')).toBe(ANDROID_TESTER_MESSAGE);
     expect(url.searchParams.get('email')).toBe('required');
+  });
+});
+
+describe("the dashboard's Coles – Kalgoorlie Tribunal banner", () => {
+  const promo = KALGOORLIE_TRIBUNAL_PROMO;
+  const at = (iso) => promo.resolve(new Date(iso));
+
+  it('runs on the dashboard, linking out to the livestream', () => {
+    expect(DASHBOARD_PROMOS).toContain(promo);
+    expect(new URL(promo.href).hostname).toBe('www.youtube.com');
+    expect(promo.to).toBeUndefined();
+  });
+
+  it('names the day until it comes, then says today', () => {
+    expect(at('2026-12-21T20:00:00+11:00')).toEqual({});
+    expect(at('2026-12-22T00:00:00+11:00').description).toBe('Decision time? Hearing today at 2:15 pm AEDT. Watch the livestream');
+    expect(at('2026-12-22T14:14:00+11:00').description).toMatch(/today/);
+  });
+
+  it('reads as live from 2:15 pm, Sydney time, and is gone at 5 pm', () => {
+    expect(at('2026-12-22T14:15:00+11:00').title).toMatch(/^Live now/);
+    expect(at('2026-12-22T16:59:00+11:00').title).toMatch(/^Live now/);
+    expect(at('2026-12-22T17:00:00+11:00')).toBeNull();
+    expect(at('2026-12-23T09:00:00+11:00')).toBeNull();
   });
 });

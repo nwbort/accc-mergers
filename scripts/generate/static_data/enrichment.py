@@ -852,9 +852,32 @@ def _appeal_record(appeal: dict) -> dict:
         # (optional). With it the hearing is one event spanning the range,
         # still "upcoming" — in fact ongoing — until that day has passed.
         'hearing_end_date': appeal.get('hearing_end_date'),
+        # Further single-day sittings listed after the hearing proper, such
+        # as the day a reserved decision is handed down (optional, hand-
+        # entered): ``[{date, time?, livestream_url?}]``, ``date`` a bare
+        # 'YYYY-MM-DD' and ``time`` 24-hour Sydney time ('14:15'). Each is
+        # its own "Tribunal hearing" upcoming event, leaving ``hearing_date``
+        # to name the hearing itself.
+        'listings': _appeal_listings([appeal]),
         'concluded_date': appeal.get('concluded_date'),
         'documents': appeal.get('documents', []),
     }
+
+
+def _appeal_listings(records: list[dict]) -> list[dict]:
+    """The dated ``listings`` of ``records``, in order, one per day and time."""
+    listings = {}
+    for record in records:
+        for listing in record.get('listings') or []:
+            if not listing.get('date'):
+                continue
+            key = (str(listing['date'])[:10], listing.get('time') or '')
+            listings.setdefault(key, {
+                'date': key[0],
+                'time': listing.get('time'),
+                'livestream_url': listing.get('livestream_url'),
+            })
+    return [listings[key] for key in sorted(listings)]
 
 
 def _join_names(names: list) -> str | None:
@@ -895,6 +918,8 @@ def summarise_appeals(records: list[dict]) -> dict:
       * ``filed_date`` is the first lodgement, ``hearing_date`` the earliest
         hearing among the matters still current (or among all, once none is),
         and ``hearing_end_date`` the last day of that same hearing;
+      * ``listings`` are every further sitting of those same matters, joined
+        and in date order;
       * ``appellant`` and ``tribunal_number`` list every matter's, joined
         ("IAG and RACWA"); ``tribunal_url`` and ``appeal_type`` are the first
         matter's, since each names a single thing.
@@ -929,6 +954,7 @@ def summarise_appeals(records: list[dict]) -> dict:
         'filed_date': min(filed_dates) if filed_dates else None,
         'hearing_date': hearing_date,
         'hearing_end_date': max(hearing_ends) if hearing_date and hearing_ends else None,
+        'listings': _appeal_listings(current or records),
         'concluded_date': (
             max(concluded_dates) if deciding and concluded_dates else None
         ),

@@ -456,6 +456,22 @@ describe('TrackingContext multi-day tribunal hearings', () => {
     ).toHaveLength(0);
     expect(await hearingEvents({ hearing_date: '2026-11-09' })).toHaveLength(0);
   });
+
+  it('adds a further listing as a hearing of its own, with its time and livestream', async () => {
+    const events = await hearingEvents({
+      hearing_date: '2026-11-02',
+      hearing_end_date: '2026-11-09',
+      listings: [
+        { date: '2026-12-22', time: '14:15', livestream_url: 'https://www.youtube.com/watch?v=x' },
+        { date: '2026-11-09' },
+      ],
+    });
+    expect(events).toHaveLength(1);
+    expect(events[0].date).toBe('2026-12-22');
+    expect(events[0].end_date).toBeUndefined();
+    expect(events[0].time).toBe('14:15');
+    expect(events[0].livestream_url).toBe('https://www.youtube.com/watch?v=x');
+  });
 });
 
 describe('TrackingContext auto-tracking of Phase 2 matters', () => {
