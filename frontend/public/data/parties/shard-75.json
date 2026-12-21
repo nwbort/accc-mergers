@@ -180,6 +180,42 @@
         "completed_count": 1
       }
     },
+    "healthcare-operations-solutions-holdco-pty-ltd": {
+      "id": "healthcare-operations-solutions-holdco-pty-ltd",
+      "canonical_name": "Healthcare Operations Solutions Holdco Pty Ltd",
+      "members": [
+        {
+          "name": "HEALTHCARE OPERATIONS SOLUTIONS HOLDCO PTY LTD",
+          "identifier": "49 650 176 024",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-95056",
+            "merger_name": "United Parcel Service \u2013 Smartways",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-21T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "logic-technologies-pty-ltd": {
       "id": "logic-technologies-pty-ltd",
       "canonical_name": "Logic Technologies Pty Ltd",

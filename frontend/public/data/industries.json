@@ -309,6 +309,13 @@
       "waiver_count": 5
     },
     {
+      "code": "4610",
+      "name": "Road Freight Transport",
+      "merger_count": 13,
+      "notification_count": 5,
+      "waiver_count": 8
+    },
+    {
       "code": "0700",
       "name": "Oil and Gas Extraction",
       "merger_count": 13,
@@ -356,13 +363,6 @@
       "merger_count": 13,
       "notification_count": 1,
       "waiver_count": 12
-    },
-    {
-      "code": "4610",
-      "name": "Road Freight Transport",
-      "merger_count": 12,
-      "notification_count": 4,
-      "waiver_count": 8
     },
     {
       "code": "1090",
@@ -491,6 +491,13 @@
       "waiver_count": 7
     },
     {
+      "code": "5292",
+      "name": "Freight Forwarding Services",
+      "merger_count": 9,
+      "notification_count": 4,
+      "waiver_count": 5
+    },
+    {
       "code": "9412",
       "name": "Automotive Body, Paint and Interior Repair",
       "merger_count": 9,
@@ -503,6 +510,13 @@
       "merger_count": 9,
       "notification_count": 3,
       "waiver_count": 6
+    },
+    {
+      "code": "5309",
+      "name": "Other Warehousing and Storage Services",
+      "merger_count": 9,
+      "notification_count": 2,
+      "waiver_count": 7
     },
     {
       "code": "7211",
@@ -540,13 +554,6 @@
       "waiver_count": 6
     },
     {
-      "code": "5292",
-      "name": "Freight Forwarding Services",
-      "merger_count": 8,
-      "notification_count": 3,
-      "waiver_count": 5
-    },
-    {
       "code": "5299",
       "name": "Other Transport Support Services n.e.c.",
       "merger_count": 8,
@@ -568,13 +575,6 @@
       "waiver_count": 5
     },
     {
-      "code": "5309",
-      "name": "Other Warehousing and Storage Services",
-      "merger_count": 8,
-      "notification_count": 1,
-      "waiver_count": 7
-    },
-    {
       "code": "1214",
       "name": "Wine and Other Alcoholic Beverage Manufacturing",
       "merger_count": 8,
@@ -587,6 +587,13 @@
       "merger_count": 8,
       "notification_count": 7,
       "waiver_count": 1
+    },
+    {
+      "code": "5102",
+      "name": "Courier Pick-up and Delivery Services",
+      "merger_count": 8,
+      "notification_count": 3,
+      "waiver_count": 5
     },
     {
       "code": "6221",
@@ -675,13 +682,6 @@
     {
       "code": "2919",
       "name": "Other Waste Collection Services",
-      "merger_count": 7,
-      "notification_count": 2,
-      "waiver_count": 5
-    },
-    {
-      "code": "5102",
-      "name": "Courier Pick-up and Delivery Services",
       "merger_count": 7,
       "notification_count": 2,
       "waiver_count": 5
@@ -778,6 +778,13 @@
       "waiver_count": 4
     },
     {
+      "code": "4810",
+      "name": "Water Freight Transport",
+      "merger_count": 6,
+      "notification_count": 3,
+      "waiver_count": 3
+    },
+    {
       "code": "2394",
       "name": "Aircraft Manufacturing and Repair Services",
       "merger_count": 6,
@@ -832,6 +839,13 @@
       "merger_count": 6,
       "notification_count": 4,
       "waiver_count": 2
+    },
+    {
+      "code": "4900",
+      "name": "Air and Space Transport",
+      "merger_count": 6,
+      "notification_count": 2,
+      "waiver_count": 4
     },
     {
       "code": "6631",
@@ -946,13 +960,6 @@
       "waiver_count": 4
     },
     {
-      "code": "4810",
-      "name": "Water Freight Transport",
-      "merger_count": 5,
-      "notification_count": 2,
-      "waiver_count": 3
-    },
-    {
       "code": "3605",
       "name": "Fruit and Vegetable Wholesaling",
       "merger_count": 5,
@@ -1018,13 +1025,6 @@
     {
       "code": "8533",
       "name": "Physiotherapy Services",
-      "merger_count": 5,
-      "notification_count": 1,
-      "waiver_count": 4
-    },
-    {
-      "code": "4900",
-      "name": "Air and Space Transport",
       "merger_count": 5,
       "notification_count": 1,
       "waiver_count": 4
@@ -2591,8 +2591,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 999,
-  "total_notifications": 365,
+  "total_mergers": 1000,
+  "total_notifications": 366,
   "total_waivers": 634,
   "total_industries": 370
 }

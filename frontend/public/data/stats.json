@@ -1,14 +1,14 @@
 {
-  "total_mergers": 365,
+  "total_mergers": 366,
   "total_waivers": 634,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 325,
+    "Assessment completed": 326,
     "Under assessment": 35,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 317,
+    "Approved": 318,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 323,
+    "cleared": 324,
     "not_cleared": 2,
-    "total": 325,
+    "total": 326,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.481927710843372,
-    "median_days": 26.0,
-    "average_business_days": 20.210843373493976,
-    "median_business_days": 18.0,
+    "average_days": 29.456456456456458,
+    "median_days": 26,
+    "average_business_days": 20.195195195195197,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
-        "count": 66,
-        "percentage": 19.9
+        "count": 67,
+        "percentage": 20.1
       },
       "day20": {
-        "count": 237,
-        "percentage": 71.4
+        "count": 238,
+        "percentage": 71.5
       },
       "day30": {
-        "count": 310,
+        "count": 311,
         "percentage": 93.4
       }
     }
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-95056",
+      "merger_name": "United Parcel Service \u2013 Smartways",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-21T12:00:00Z",
+      "page_modified_datetime": "2026-12-21T14:06:41+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-10049",
       "merger_name": "DuluxGroup Australia \u2013 AkzoNobel\u2019s Australian decorative paints business",
@@ -206,19 +216,20 @@
       "page_modified_datetime": "2026-12-08T12:19:44+11:00",
       "is_waiver": false,
       "is_refiled": false
-    },
-    {
-      "merger_id": "WA-15064",
-      "merger_name": "Heidelberg Materials Australia \u2013 Freehold interest in land owned by MGH",
-      "status": "Assessment completed",
-      "accc_determination": "Approved",
-      "effective_notification_datetime": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T16:35:58+11:00",
-      "is_waiver": true,
-      "is_refiled": false
     }
   ],
   "recent_determinations": [
+    {
+      "merger_id": "MN-05065",
+      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
+      "determination": "Approved",
+      "determination_date": "2026-12-21T12:00:00Z",
+      "page_modified_datetime": "2026-12-21T12:04:56+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
     {
       "merger_id": "MN-50043",
       "merger_name": "General Pharma - Mayne Pharma",
@@ -338,17 +349,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-20046",
-      "merger_name": "Autosports Group - Mercedes-Benz Parramatta and Castle Hill, Chery Castle Hill",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-17T22:17:20+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

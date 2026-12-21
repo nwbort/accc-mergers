@@ -38,9 +38,9 @@ Like every other publisher here, it does nothing until it is configured.
 Without its secrets the step prints a reason and exits 0.
 
 Make's free plan covers it. A webhook spends credits only when it's called,
-about 3 per post (the trigger, the image download and the LinkedIn module).
-The register produces about 135 milestones a month (late 2026), so that's
-about 400 of the free 1,000 credits. An RSS trigger would cost more and be slower, because Make and Zapier
+about 2 per post (the trigger and the LinkedIn module; 3 with the optional
+image download). The register produces about 135 milestones a month (late
+2026), so that's about 270 of the free 1,000 credits. An RSS trigger would cost more and be slower, because Make and Zapier
 spend a credit on every poll whether or not anything is new. Zapier's free plan
 allows 100 tasks a month, which is too few to post every milestone.
 
@@ -64,8 +64,14 @@ MN-01016 · Phase 1 - initial assessment · 5 Sep 2026
 #accc
 ```
 
-The link to the matter page is the post's **article card**, with the generic
-card image for the matter's latest milestone (see the share links below).
+The link to the matter page is the post's **article card**. Its image is the
+post's **own card**, the one its Bluesky post carries: the milestone's
+headline, the matter's name and its identifier, stage and date, on the
+outcome's colour (`render_card` in `scripts/atproto/card_image.py`, drawn at
+2400×1260 since LinkedIn re-encodes what it is given). It is drawn in memory
+and sent in the webhook's payload, so it is never committed or deployed: the
+site's own Open Graph image stays the generic card for the milestone (see the
+share links below), and only the LinkedIn post wears the custom one.
 
 A re-filed notification is posted as **"Refiled with the ACCC"**, with a line
 naming the earlier matter after the headline and its own card
@@ -109,7 +115,9 @@ templates, using the same `POST_HASHTAGS` tuple that Bluesky uses.
   "commentary_little": "Cleared by the ACCC: Asahi – … Deer Park \\(Vic\\) … {hashtag|\\#|accc}",
   "url": "https://mergers.fyi/mergers/MN-01016?m=determined",
   "description": "Asahi will enter into an agreement for lease …",
-  "image_url": "https://mergers.fyi/og/cleared-by-the-accc.png"
+  "image_url": "https://mergers.fyi/og/cleared-by-the-accc.png",
+  "image_base64": "iVBORw0KGgo…",
+  "image_file_name": "MN-01016-determined-2025-09-05.png"
 }
 ```
 
@@ -118,9 +126,14 @@ templates, using the same `POST_HASHTAGS` tuple that Bluesky uses.
   as a hashtag template. Map **this** to the Make LinkedIn module's Content.
   The module passes Content to LinkedIn unchanged, so plain text with a
   `(` in it can be cut off.
-- `url`, `title`, `description` and `image_url` make the post's link card.
-  The image is the generic card for the matter's latest milestone (see the
-  share links below).
+- `url`, `title`, `description` and `image_base64` make the post's link card.
+  `image_base64` is the post's own card as a base64 PNG (about 90 KB encoded);
+  if the card can't be drawn (no font on the runner) it is the generic card
+  read from the checkout, and failing that an empty string.
+  `image_file_name` names it for the upload.
+- `image_url` is the generic card for the matter's latest milestone, as the
+  site serves it (see the share links below), for a scenario that downloads
+  its image rather than reading it from the payload.
 - `text` (the whole post as plain text, link included) and `commentary`
   (`commentary_little` without the escapes) are for a destination that wants
   plain text.
@@ -142,16 +155,20 @@ Scenarios map these keys by name, so add new keys rather than renaming existing 
    ```
 
    This sends the register's latest milestone and records nothing.
-3. Add **HTTP → Download a file** with URL `{{1.image_url}}`. LinkedIn
-   doesn't fetch link previews for posts Make creates, so the card image has
-   to be uploaded with the post.
+3. LinkedIn doesn't fetch link previews for posts Make creates, so the card
+   image has to be uploaded with the post. It arrives in the payload, so no
+   download step is needed. (Optionally, add **HTTP → Download a file** with
+   URL `{{1.image_url}}` as a fallback for a payload with an empty
+   `image_base64`; it costs a credit a post.)
 4. Add **LinkedIn → Create a Company Text Post**. Connect it as an admin of
    the page, pick the page, and set:
    - Content: `{{1.commentary_little}}`
    - Media Type: **Article**
    - Link: URL `{{1.url}}`, Title `{{1.title}}`, Description `{{1.description}}`
-   - Thumbnail: map the file from the Download step (File name `{{3.fileName}}`,
-     Data `{{3.data}}`), with Thumbnail Alt Text `{{1.headline}}`
+   - Thumbnail: File name `{{1.image_file_name}}`, Data
+     `{{toBinary(1.image_base64; "base64")}}`, Thumbnail Alt Text
+     `{{1.headline}}`. With the fallback download step (module
+     3), Data is `{{ifempty(toBinary(1.image_base64; "base64"); 3.data)}}`.
 
    Without the Article media type, the link shows as bare text with no card.
    Run the scenario once (**Run once**, then `--sample` again) and check the
