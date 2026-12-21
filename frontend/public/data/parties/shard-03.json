@@ -164,6 +164,16 @@
           "identifier_type": null
         },
         {
+          "name": "Masdevallia Group Pty Limited",
+          "identifier": "62 692 287 264",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Masdevallia Topco Pty Limited",
+          "identifier": "684 979 404",
+          "identifier_type": null
+        },
+        {
           "name": "Matrix Acquisition Bidco Ltd",
           "identifier": "17383901",
           "identifier_type": null
@@ -202,6 +212,18 @@
             "phase": "Phase 1",
             "notification_date": "2026-10-09T12:00:00Z",
             "determination_date": null
+          },
+          {
+            "merger_id": "WA-60069",
+            "merger_name": "EQT Fund Management \u2013 Pickles Auctions",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-23T12:00:00Z",
+            "determination_date": "2026-12-17T12:00:00Z"
           },
           {
             "merger_id": "WA-10053",
@@ -278,18 +300,6 @@
         ],
         "target": [],
         "other": [
-          {
-            "merger_id": "WA-60069",
-            "merger_name": "EQT Fund Management \u2013 Pickles Auctions",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-23T12:00:00Z",
-            "determination_date": "2026-12-17T12:00:00Z"
-          },
           {
             "merger_id": "WA-30049",
             "merger_name": "EQT Fund Management - QIAGEN",

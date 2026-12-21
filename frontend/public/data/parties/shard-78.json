@@ -414,6 +414,52 @@
       },
       "waiver_duration": null
     },
+    "nippon-paint": {
+      "id": "nippon-paint",
+      "canonical_name": "Nippon Paint",
+      "members": [
+        {
+          "name": "DULUXGROUP (AUSTRALIA) PTY LTD",
+          "identifier": "67 000 049 427",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Nippon Paint Holdings Co., Ltd",
+          "identifier": "JCN 7120001072994",
+          "identifier_type": null
+        },
+        {
+          "name": "Nippon Paint Holdings SG Pte. Ltd.",
+          "identifier": "UEN 199102568R",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-10049",
+            "merger_name": "DuluxGroup Australia \u2013 AkzoNobel\u2019s Australian decorative paints business",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-18T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "oscars-hotels": {
       "id": "oscars-hotels",
       "canonical_name": "Oscars Hotels",

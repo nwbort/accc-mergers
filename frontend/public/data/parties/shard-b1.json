@@ -7,6 +7,11 @@
       "canonical_name": "Advent Partners",
       "members": [
         {
+          "name": "ADVENT PARTNERS 4 FUND, LP",
+          "identifier": "66 279 887 278",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "ADVENT PARTNERS PTY LTD",
           "identifier": "29 006 235 632",
           "identifier_type": "ABN"
@@ -18,7 +23,20 @@
         }
       ],
       "mergers": {
-        "acquirer": [],
+        "acquirer": [
+          {
+            "merger_id": "WA-70051",
+            "merger_name": "Advent Partners \u2013 investment in Procare Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-27T12:00:00Z",
+            "determination_date": "2026-11-20T12:00:00Z"
+          }
+        ],
         "target": [],
         "other": [
           {
@@ -47,18 +65,18 @@
           }
         ]
       },
-      "merger_count": 2,
+      "merger_count": 3,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 2,
+      "waiver_count": 3,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 30.5,
-        "median_days": 30.5,
-        "average_business_days": 21.0,
-        "median_business_days": 21.0,
-        "completed_count": 2
+        "average_days": 28.333333333333332,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 19,
+        "completed_count": 3
       }
     },
     "ags-accounting-pty-limited": {

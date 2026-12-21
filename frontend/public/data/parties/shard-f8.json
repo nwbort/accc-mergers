@@ -217,6 +217,11 @@
       "canonical_name": "Imagine Education Holdings Pty Ltd",
       "members": [
         {
+          "name": "IMAGINE CORPORATE SERVICES PTY LTD",
+          "identifier": "35 696 463 082",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "IMAGINE EDUCATION GROUP PTY LTD",
           "identifier": "46 649 035 174",
           "identifier_type": "ABN"
@@ -235,6 +240,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "WA-60070",
+            "merger_name": "Imagine Corporate Services \u2013 Imagine Education Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": "2026-12-18T12:00:00Z"
+          },
+          {
             "merger_id": "MN-05049",
             "merger_name": "Imagine Education \u2013 Eden Academy",
             "is_waiver": false,
@@ -247,20 +264,7 @@
             "determination_date": "2026-10-29T12:00:00Z"
           }
         ],
-        "target": [
-          {
-            "merger_id": "WA-60070",
-            "merger_name": "Imagine Corporate Services \u2013 Imagine Education Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-26T12:00:00Z",
-            "determination_date": "2026-12-18T12:00:00Z"
-          }
-        ],
+        "target": [],
         "other": []
       },
       "merger_count": 2,

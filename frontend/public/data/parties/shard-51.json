@@ -7,6 +7,11 @@
       "canonical_name": "Akzo Nobel N.V.",
       "members": [
         {
+          "name": "AKZO NOBEL PTY LIMITED",
+          "identifier": "59 000 119 424",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "Akzo Nobel N.V.",
           "identifier": "Commercial registration # 09007809",
           "identifier_type": null
@@ -32,8 +37,7 @@
             "determination_date": "2026-07-21T12:00:00Z"
           }
         ],
-        "target": [],
-        "other": [
+        "target": [
           {
             "merger_id": "MN-10049",
             "merger_name": "DuluxGroup Australia \u2013 AkzoNobel\u2019s Australian decorative paints business",
@@ -46,7 +50,8 @@
             "notification_date": "2026-12-18T12:00:00Z",
             "determination_date": null
           }
-        ]
+        ],
+        "other": []
       },
       "merger_count": 2,
       "phase_1_count": 2,
@@ -61,6 +66,124 @@
         "completed_count": 1
       },
       "waiver_duration": null
+    },
+    "az-nga": {
+      "id": "az-nga",
+      "canonical_name": "AZ NGA",
+      "members": [
+        {
+          "name": "ASSOCIATED PLANNERS FINANCIAL SERVICES PTY LIMITED",
+          "identifier": "38 097 451 495",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "AZ AUST HOLDINGS PTY LTD",
+          "identifier": "74 675 083 717",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "AZ NEXT GENERATION ADVISORY PTY LTD",
+          "identifier": "57 167 960 018",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "AZ NGA HOLDINGS PTY LTD",
+          "identifier": "12 675 083 833",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-25071",
+            "merger_name": "Associated Planners Financial Services - Treysta Wealth Management",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-12-02T12:00:00Z",
+            "determination_date": "2026-12-18T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-55054",
+            "merger_name": "Associated Planners Financial Services - Blueprint Planning",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-19T12:00:00Z",
+            "determination_date": "2026-12-14T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-15010",
+            "merger_name": "AZ Next Generation Advisory \u2013 Intend Financial",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-03-06T12:00:00Z",
+            "determination_date": "2026-03-24T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-40035",
+            "merger_name": "SCM Financial Group - Strategic Wealth Services Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-30T12:00:00Z",
+            "determination_date": "2026-08-28T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-85041",
+            "merger_name": "AGS Financial Group - Hartley Financial Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-28T12:00:00Z",
+            "determination_date": "2026-08-26T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-85004",
+            "merger_name": "Treysta Wealth Management \u2013 Locumsgroup",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-01-03T12:00:00Z",
+            "determination_date": "2026-01-27T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 6,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 6,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.5,
+        "median_days": 24.5,
+        "average_business_days": 15.5,
+        "median_business_days": 14.5,
+        "completed_count": 6
+      }
     },
     "contitech-deutschland-gmbh": {
       "id": "contitech-deutschland-gmbh",

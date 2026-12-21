@@ -86,6 +86,53 @@
         "completed_count": 1
       }
     },
+    "oatly": {
+      "id": "oatly",
+      "canonical_name": "Oatly",
+      "members": [
+        {
+          "name": "Oatly Australia Pty Ltd",
+          "identifier": "92 644 817 327",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Oatly Group AB (publ)",
+          "identifier": "Organisation number (Sweden)  5590811989",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-01139",
+            "merger_name": "Verlinvest \u2013 Oatly",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-23T12:00:00Z",
+            "determination_date": "2026-12-18T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 19.0,
+        "median_business_days": 19,
+        "completed_count": 1
+      }
+    },
     "qatar-investment-authority": {
       "id": "qatar-investment-authority",
       "canonical_name": "Qatar Investment Authority",

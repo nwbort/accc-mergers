@@ -279,48 +279,6 @@
         "completed_count": 1
       }
     },
-    "imagine-corporate-services-pty-ltd": {
-      "id": "imagine-corporate-services-pty-ltd",
-      "canonical_name": "Imagine Corporate Services Pty Ltd",
-      "members": [
-        {
-          "name": "IMAGINE CORPORATE SERVICES PTY LTD",
-          "identifier": "35 696 463 082",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-60070",
-            "merger_name": "Imagine Corporate Services \u2013 Imagine Education Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-26T12:00:00Z",
-            "determination_date": "2026-12-18T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 22.0,
-        "median_days": 22,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "intellect-systems-pty-ltd": {
       "id": "intellect-systems-pty-ltd",
       "canonical_name": "Intellect Systems Pty Ltd",
