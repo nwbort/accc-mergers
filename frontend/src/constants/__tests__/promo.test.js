@@ -47,7 +47,7 @@ describe("the dashboard's Coles – Kalgoorlie Tribunal banner", () => {
 
   it('names the day until it comes, then says today', () => {
     expect(at('2026-12-21T20:00:00+11:00')).toEqual({});
-    expect(at('2026-12-22T00:00:00+11:00').description).toMatch(/sits today at 2:15 pm AEDT/);
+    expect(at('2026-12-22T00:00:00+11:00').description).toBe('Decision time? Hearing today at 2:15 pm AEDT. Watch the livestream');
     expect(at('2026-12-22T14:14:00+11:00').description).toMatch(/today/);
   });
 

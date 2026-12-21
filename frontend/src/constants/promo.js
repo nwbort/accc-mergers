@@ -63,8 +63,8 @@ export const ANDROID_TESTERS_PROMO = {
 
 // The Tribunal's listing in Coles – Kalgoorlie (ACT 1 of 2026, MN-01068) on
 // Tuesday 22 December 2026 at 2:15 pm AEDT, after the hearing of 9-19
-// November. Links to the Federal Court's livestream of it. Says when it sits
-// and nothing about what for: the listing doesn't say.
+// November. Links to the Federal Court's livestream of it. The listing
+// doesn't say what it is for, so the banner only asks whether it's the decision.
 export const KALGOORLIE_SITTING_START = new Date('2026-12-22T14:15:00+11:00');
 // Gone by the end of the afternoon: a sitting to hand down a decision is
 // short, and a banner for a livestream that has ended is a dead link.
@@ -79,19 +79,19 @@ export const KALGOORLIE_TRIBUNAL_PROMO = {
   icon: LiveTvIcon,
   title: 'Coles – Kalgoorlie is back before the Tribunal',
   description:
-    'The Australian Competition Tribunal sits on Tuesday 22 December at 2:15 pm AEDT. Watch the livestream',
+    'Decision time? Hearing on Tuesday 22 December at 2:15 pm AEDT. Watch the livestream',
   resolve: (now) => {
     if (now >= KALGOORLIE_SITTING_PROMO_UNTIL) return null;
     if (now >= KALGOORLIE_SITTING_START) {
       return {
         title: 'Live now: Coles – Kalgoorlie before the Tribunal',
-        description: 'The Australian Competition Tribunal has been sitting since 2:15 pm AEDT. Watch the livestream',
+        description: 'Decision time? Hearing under way since 2:15 pm AEDT. Watch the livestream',
       };
     }
     if (sydneyDay(now) === sydneyDay(KALGOORLIE_SITTING_START)) {
       return {
         description:
-          'The Australian Competition Tribunal sits today at 2:15 pm AEDT. Watch the livestream',
+          'Decision time? Hearing today at 2:15 pm AEDT. Watch the livestream',
       };
     }
     return {};
