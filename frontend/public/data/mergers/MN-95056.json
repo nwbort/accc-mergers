@@ -1,0 +1,166 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/united-parcel-service-%E2%80%93-smartways",
+  "merger_name": "United Parcel Service \u2013 Smartways",
+  "status": "Under assessment",
+  "merger_id": "MN-95056",
+  "effective_notification_datetime": "2026-12-21T12:00:00Z",
+  "original_notification_datetime": "2026-12-21T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-19T12:00:00Z",
+  "consultation_response_due_date": "2027-01-14T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "MNX INTERNATIONAL PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "46 622 208 762",
+      "party_page": {
+        "id": "mnx-international-pty-ltd",
+        "name": "Mnx International Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "HEALTHCARE OPERATIONS SOLUTIONS HOLDCO PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "49 650 176 024",
+      "party_page": {
+        "id": "healthcare-operations-solutions-holdco-pty-ltd",
+        "name": "Healthcare Operations Solutions Holdco Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "United Parcel Service of America, Inc",
+      "identifier_type": null,
+      "identifier": "Registration ID: 282209",
+      "party_page": {
+        "id": "united-parcel-service-of-america-inc",
+        "name": "United Parcel Service of America, Inc"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "4610",
+      "name": "Road Freight Transport"
+    },
+    {
+      "code": "4810",
+      "name": "Water Freight Transport"
+    },
+    {
+      "code": "4900",
+      "name": "Air and Space Transport"
+    },
+    {
+      "code": "5102",
+      "name": "Courier Pick-up and Delivery Services"
+    },
+    {
+      "code": "5292",
+      "name": "Freight Forwarding Services"
+    },
+    {
+      "code": "5309",
+      "name": "Other Warehousing and Storage Services"
+    }
+  ],
+  "merger_description": "United Parcel Service of America, Inc (**UPS**), through its wholly owned subsidiary, MNX International Pty Ltd, proposes to acquire 100% of the shares in Healthcare Operations Solutions HoldCo Pty Ltd, the ultimate holding company of the Smartways group (**Smartways**) (the **Acquisition**).\n\nUPS is a global third-party logistics provider. In Australia, UPS operates through a number of businesses, including:\n\n* **UPS Supply Chain Solutions**, which provides international freight forwarding, customs brokerage, warehousing and distribution, and other supply chain management services to customers across a broad range of industries globally, including retail and consumer goods, technology, industrial and manufacturing, automotive, and healthcare.\n* **UPS Precision Logistics**, which brings together the formerly separate Marken and MNX businesses, and provides specialised clinical and precision logistics services, including temperature-controlled (cold-chain) and time-critical transportation services. UPS Precision Logistics sits within UPS Supply Chain Solutions.\n* **UPS Healthcare**, which provides logistics services to healthcare customers, including domestic and international package delivery, international freight forwarding and customs brokerage services. UPS Healthcare sits within UPS Supply Chain Solutions; and\n* **UPS Small Package**,\u00a0which provides international package and express delivery services across countries worldwide, including Australia, together with associated customs clearance services.\n\nSmartways is a third-party logistics provider focused on serving healthcare customers in Australia. Its services include local point-to-point deliveries, domestic air and road freight, transport of heavy and bulky items, and temperature-controlled transport, as well as radiopharmaceutical transport in Australia. It also provides warehousing, storage, pick-and-pack and international freight forwarding services.\n\nIn Australia, UPS and Smartways both supply third party logistics services, comprising freight forwarding, warehousing and transportation services.",
+  "events": [
+    {
+      "date": "2026-12-21T12:00:00Z",
+      "title": "Phase 1 Consultation",
+      "display_title": "Phase 1 Consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/UPS%20-%20Smartways%20-%20ACCC%20questionnaire.docx",
+      "url_gh": "/mergers/MN-95056/UPS - Smartways - ACCC questionnaire.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-21T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-10040",
+      "merger_name": "Calvary \u2013 14 Healthscope hospitals and Healthscope Independence Services",
+      "acquirers": [
+        "LCMHC 2 LIMITED"
+      ],
+      "targets": [
+        "HEALTHSCOPE NEWCO PTY LTD",
+        "HEALTHSCOPE OPERATIONS PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-10043",
+      "merger_name": "ACURIO - Nepean, Sydney Southwest, and Campbelltown Private Hospitals",
+      "acquirers": [
+        "ACURIO Health Pty Ltd"
+      ],
+      "targets": [
+        "Healthscope Operations Pty Ltd",
+        "ANZ Hospitals Pty Ltd (administrators appointed) (receivers and managers appointed)"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-40013",
+      "merger_name": "Calvary - Hobart Private Hospital",
+      "acquirers": [
+        "LITTLE COMPANY OF MARY HEALTH CARE LIMITED"
+      ],
+      "targets": [
+        "HEALTHSCOPE OPERATIONS PTY LTD",
+        "ANZ HOSPITALS PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 234,
+    "as_of": "2026-12-21",
+    "estimated_at": "2026-12-21",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 25,
+    "min_days": null,
+    "max_days": 32,
+    "id_issued_estimated": "2026-11-26",
+    "id_issued_before": null,
+    "id_issued_after": "2026-11-19",
+    "min_days_witness": null,
+    "max_days_witness": "WA-95054",
+    "basis": "upper-bound-only",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "after",
+    "start_date": "2026-11-26",
+    "confidence": "low"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

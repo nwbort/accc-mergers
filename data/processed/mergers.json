@@ -49119,6 +49119,84 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/united-parcel-service-%E2%80%93-smartways",
+    "merger_name": "United Parcel Service \u2013 Smartways",
+    "status": "Under assessment",
+    "merger_id": "MN-95056",
+    "quick_code": "182331",
+    "effective_notification_datetime": "2026-12-21T12:00:00Z",
+    "original_notification_datetime": "2026-12-21T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-19T12:00:00Z",
+    "page_modified_datetime": "2026-12-21T14:06:41+11:00",
+    "consultation_response_due_date": "2027-01-14T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "MNX INTERNATIONAL PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "46 622 208 762"
+      }
+    ],
+    "targets": [
+      {
+        "name": "HEALTHCARE OPERATIONS SOLUTIONS HOLDCO PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "49 650 176 024"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "United Parcel Service of America, Inc",
+        "identifier_type": null,
+        "identifier": "Registration ID: 282209"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "4610",
+        "name": "Road Freight Transport"
+      },
+      {
+        "code": "4810",
+        "name": "Water Freight Transport"
+      },
+      {
+        "code": "4900",
+        "name": "Air and Space Transport"
+      },
+      {
+        "code": "5102",
+        "name": "Courier Pick-up and Delivery Services"
+      },
+      {
+        "code": "5292",
+        "name": "Freight Forwarding Services"
+      },
+      {
+        "code": "5309",
+        "name": "Other Warehousing and Storage Services"
+      }
+    ],
+    "merger_description": "United Parcel Service of America, Inc (**UPS**), through its wholly owned subsidiary, MNX International Pty Ltd, proposes to acquire 100% of the shares in Healthcare Operations Solutions HoldCo Pty Ltd, the ultimate holding company of the Smartways group (**Smartways**) (the **Acquisition**).\n\nUPS is a global third-party logistics provider. In Australia, UPS operates through a number of businesses, including:\n\n* **UPS Supply Chain Solutions**, which provides international freight forwarding, customs brokerage, warehousing and distribution, and other supply chain management services to customers across a broad range of industries globally, including retail and consumer goods, technology, industrial and manufacturing, automotive, and healthcare.\n* **UPS Precision Logistics**, which brings together the formerly separate Marken and MNX businesses, and provides specialised clinical and precision logistics services, including temperature-controlled (cold-chain) and time-critical transportation services. UPS Precision Logistics sits within UPS Supply Chain Solutions.\n* **UPS Healthcare**, which provides logistics services to healthcare customers, including domestic and international package delivery, international freight forwarding and customs brokerage services. UPS Healthcare sits within UPS Supply Chain Solutions; and\n* **UPS Small Package**,\u00a0which provides international package and express delivery services across countries worldwide, including Australia, together with associated customs clearance services.\n\nSmartways is a third-party logistics provider focused on serving healthcare customers in Australia. Its services include local point-to-point deliveries, domestic air and road freight, transport of heavy and bulky items, and temperature-controlled transport, as well as radiopharmaceutical transport in Australia. It also provides warehousing, storage, pick-and-pack and international freight forwarding services.\n\nIn Australia, UPS and Smartways both supply third party logistics services, comprising freight forwarding, warehousing and transportation services.",
+    "events": [
+      {
+        "date": "2026-12-21T12:00:00Z",
+        "title": "Phase 1 Consultation",
+        "display_title": "Phase 1 Consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/UPS%20-%20Smartways%20-%20ACCC%20questionnaire.docx",
+        "url_gh": "/mergers/MN-95056/UPS - Smartways - ACCC questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-21T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/accenture-%E2%80%93-faculty-science",
     "merger_name": "Accenture \u2013 Faculty Science",
     "status": "Assessment completed",

@@ -4955,5 +4955,19 @@
     "as_of": "2026-10-01",
     "estimated_at": "2026-10-02",
     "method_version": 2
+  },
+  "MN-95056": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 234,
+    "as_of": "2026-12-21",
+    "estimated_at": "2026-12-21",
+    "method_version": 2
   }
 }

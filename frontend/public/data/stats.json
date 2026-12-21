@@ -1,10 +1,10 @@
 {
-  "total_mergers": 365,
+  "total_mergers": 366,
   "total_waivers": 634,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 326,
-    "Under assessment": 34,
+    "Under assessment": 35,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-95056",
+      "merger_name": "United Parcel Service \u2013 Smartways",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-21T12:00:00Z",
+      "page_modified_datetime": "2026-12-21T14:06:41+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-10049",
       "merger_name": "DuluxGroup Australia \u2013 AkzoNobel\u2019s Australian decorative paints business",
@@ -205,16 +215,6 @@
       "effective_notification_datetime": "2026-12-05T12:00:00Z",
       "page_modified_datetime": "2026-12-08T12:19:44+11:00",
       "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "WA-15064",
-      "merger_name": "Heidelberg Materials Australia \u2013 Freehold interest in land owned by MGH",
-      "status": "Assessment completed",
-      "accc_determination": "Approved",
-      "effective_notification_datetime": "2026-12-03T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T16:35:58+11:00",
-      "is_waiver": true,
       "is_refiled": false
     }
   ],
