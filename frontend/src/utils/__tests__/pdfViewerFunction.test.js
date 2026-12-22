@@ -1,9 +1,12 @@
-import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { describe, it, expect, vi } from 'vitest';
 
 // The Pages Function that serves /mergers/{MN,WA}-XXXXX/<file>.pdf. Cloudflare
 // only invokes onRequest, so exercising it here means faking the two pieces of
 // the runtime it touches: the ASSETS binding and context.next().
 import { onRequest } from '../../../../functions/mergers/[matter]/[[path]].js';
+import { renderPage } from '../../../prerender.js';
+import { mergerMeta } from '../pageMeta.js';
 
 const PDF_PATH = '/mergers/MN-01068/Affidavit of Benjamin James Welk.pdf';
 const SOURCE_URL =
@@ -372,5 +375,91 @@ describe('link-preview page for bots', () => {
     expect(html).toContain('<meta property="og:image" content="https://mergers.fyi/og-image.png" />');
     expect(html).toContain('<meta property="og:image:width" content="1200" />');
     expect(html).toContain('<meta property="og:image:height" content="630" />');
+  });
+});
+
+describe('skipping the data fetch for a current slug', () => {
+  const template = readFileSync('index.html', 'utf8');
+  const html = { 'Content-Type': 'text/html; charset=utf-8' };
+  const currentPath = '/mergers/MN-01068/woolworths-coles-kalgoorlie';
+  const oldPath = '/mergers/MN-01068/coles-kalgoorlie';
+
+  // The page the build stamps for a matter of this name, from the real template.
+  const prerendered = (name) =>
+    renderPage(template, mergerMeta({ ...MERGER_JSON, merger_id: 'MN-01068', merger_name: name }), '<main></main>');
+
+  async function request(path, page, userAgent) {
+    const env = makeEnv({ [dataPath]: jsonResponse(MERGER_JSON) });
+    const dataFetch = vi.spyOn(env.ASSETS, 'fetch');
+    const context = makeContext({ url: `https://mergers.fyi${path}`, env, userAgent });
+    context.next = vi.fn(async () => page);
+    const response = await onRequest(context);
+    return { response, dataFetch, next: context.next };
+  }
+
+  it('serves the prerendered page whole, without reading the data', async () => {
+    const body = prerendered(MERGER_JSON.merger_name);
+    const page = new Response(body, { headers: { ...html, ETag: '"abc"' } });
+    const { response, dataFetch, next } = await request(currentPath, page);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('ETag')).toBe('"abc"');
+    expect(await response.text()).toBe(body);
+    expect(dataFetch).not.toHaveBeenCalled();
+    expect(next).toHaveBeenCalledTimes(1);
+  });
+
+  it('finds the canonical link when it is split across chunks', async () => {
+    const body = prerendered(MERGER_JSON.merger_name);
+    const bytes = new TextEncoder().encode(body);
+    const stream = new ReadableStream({
+      start(controller) {
+        for (let i = 0; i < bytes.length; i += 7) controller.enqueue(bytes.slice(i, i + 7));
+        controller.close();
+      },
+    });
+    const { response, dataFetch } = await request(currentPath, new Response(stream, { headers: html }));
+
+    expect(await response.text()).toBe(body);
+    expect(dataFetch).not.toHaveBeenCalled();
+  });
+
+  it('redirects a stale slug answered with the SPA shell', async () => {
+    const { response } = await request(oldPath, new Response(template, { headers: html }));
+    expect(response.status).toBe(301);
+    expect(new URL(response.headers.get('Location')).pathname).toBe(currentPath);
+  });
+
+  it('redirects a stale slug answered with its old page from an earlier deployment', async () => {
+    // Pages replays it from its preservation cache for up to a week, marked
+    // noindex. Its canonical link is the old URL, so the body alone looks right.
+    const page = new Response(prerendered('Coles Kalgoorlie'), {
+      headers: { ...html, 'X-Robots-Tag': 'noindex' },
+    });
+    const { response } = await request(oldPath, page);
+    expect(response.status).toBe(301);
+    expect(new URL(response.headers.get('Location')).pathname).toBe(currentPath);
+  });
+
+  it('checks the data for a 304, which says nothing about the page', async () => {
+    const stale = await request(oldPath, new Response(null, { status: 304 }));
+    expect(stale.response.status).toBe(301);
+
+    const current = await request(currentPath, new Response(null, { status: 304 }));
+    expect(current.response.status).toBe(304);
+    expect(current.next).toHaveBeenCalledTimes(1);
+  });
+
+  it('still serves bots the link-preview page', async () => {
+    const page = new Response(prerendered(MERGER_JSON.merger_name), { headers: html });
+    const env = makeEnv({});
+    env.ASSETS.fetch = async () => jsonResponse(MERGER_JSON);
+    const context = makeContext({ url: `https://mergers.fyi${currentPath}`, env, userAgent: 'LinkedInBot/1.0' });
+    context.next = vi.fn(async () => page);
+    const response = await onRequest(context);
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('og:title');
+    expect(context.next).not.toHaveBeenCalled();
   });
 });
