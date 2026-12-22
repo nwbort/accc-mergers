@@ -1493,14 +1493,14 @@ def _add_synthetic_events(merger_data, records=None):
     # as each re-scrape happened to carry them forward.
     flagged_phases = set()
     if merger_data.get('determination_publication_date'):
-        phase = merger_data.get('stage', 'Phase 1')
+        phase = merger_data.get('stage') or 'Phase 1'
         if records:
             owner = stage_determinations.headline_phase(merger_data, records)
             if owner and owner != merger_status.stage_phase(phase) and records.get(owner, {}).get('stage'):
                 phase = records[owner]['stage']
         _flag_determination_event(
             merger_data, phase,
-            merger_data.get('accc_determination', 'Decision made'),
+            merger_data.get('accc_determination') or 'Decision made',
             merger_data['determination_publication_date'],
         )
         flagged_phases.add(merger_status.stage_phase(phase))
@@ -1842,14 +1842,23 @@ def auto_fix_missing_event_dates(all_mergers_data, frozen_events_mergers):
 
     for merger in all_mergers_data:
         merger_id = merger.get('merger_id')
-        if not merger_id or merger_id in frozen_events_mergers:
+        if not merger_id:
             continue
+        spec = _freeze_spec_for(frozen_events_mergers, merger_id)
+        if spec is True:
+            continue
+        already_frozen_titles = spec if isinstance(spec, set) else set()
 
         fixed_events = []
         for event in merger.get('events', []):
-            if event.get('date') not in ('', None) or not _is_catchable_event(event.get('title', '')):
+            title = event.get('title', '')
+            if (
+                event.get('date') not in ('', None)
+                or title in already_frozen_titles
+                or not _is_catchable_event(title)
+            ):
                 continue
-            extracted_iso = parse_text_to_iso(event.get('title', ''), include_time=True)
+            extracted_iso = parse_text_to_iso(title, include_time=True)
             if extracted_iso:
                 event['date'] = extracted_iso
                 dt = datetime.strptime(extracted_iso, '%Y-%m-%dT%H:%M:%SZ')
@@ -1858,7 +1867,7 @@ def auto_fix_missing_event_dates(all_mergers_data, frozen_events_mergers):
                 event['date'] = today_iso
                 date_display = today_display
             fixed_events.append({
-                'event_title': event.get('title', ''),
+                'event_title': title,
                 'date_display': date_display,
                 'extracted_from_title': extracted_iso is not None,
             })
@@ -1897,18 +1906,22 @@ def auto_fix_missing_event_dates(all_mergers_data, frozen_events_mergers):
         )
         # Freeze only the specific events whose dates we auto-set, not the whole
         # list, so later events (e.g. a Phase 2 determination) still flow through
-        # from the scraped page. Dedupe titles while preserving order.
-        frozen_titles = list(dict.fromkeys(
-            fe['event_title'] for fe in item['fixed_events']
-        ))
-        frozen_data[mid] = {
-            "_comment": (
-                f"Event date(s) missing from ACCC page ({event_summaries}); "
-                "freezing these specific events to preserve the automatically set "
-                "date(s) while other events still update from the page."
-            ),
-            "freeze_events": frozen_titles,
-        }
+        # from the scraped page. Preserve any existing manual field overrides
+        # and extend any existing selective freeze_events list.
+        existing = frozen_data.get(mid)
+        entry = dict(existing) if isinstance(existing, dict) else {}
+        prior_titles = entry.get('freeze_events') if isinstance(entry.get('freeze_events'), list) else []
+        frozen_titles = list(dict.fromkeys([
+            *prior_titles,
+            *(fe['event_title'] for fe in item['fixed_events']),
+        ]))
+        entry['_comment'] = (
+            f"Event date(s) missing from ACCC page ({event_summaries}); "
+            "freezing these specific events to preserve the automatically set "
+            "date(s) while other events still update from the page."
+        )
+        entry['freeze_events'] = frozen_titles
+        frozen_data[mid] = entry
 
     with open(FROZEN_EVENTS_MERGERS_PATH, 'w', encoding='utf-8') as f:
         json.dump(frozen_data, f, indent=2)
@@ -2198,7 +2211,7 @@ def detect_missing_questionnaires(all_mergers_data, probe=None):
 
     for merger in all_mergers_data:
         merger_id = merger.get('merger_id')
-        if not merger_id or merger.get('is_waiver'):
+        if not merger_id or merger.get('is_waiver') or is_waiver_merger(merger):
             continue
         if _has_questionnaire_event(merger):
             resolved.append(merger_id)

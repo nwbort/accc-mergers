@@ -78,15 +78,16 @@ def normalize_determination(determination: str) -> str | None:
     # Remove 'ACCC Determination' prefix (with or without space)
     determination = determination.replace('ACCC Determination', '').strip()
 
-    # Normalize common patterns
-    # IMPORTANT: Check for "Not approved" BEFORE "Approved" to avoid substring match
-    if merger_status.NOT_APPROVED in determination or 'not approved' in determination:
+    # Normalize common patterns (case-insensitive)
+    # IMPORTANT: Check for "not approved" BEFORE "approved" to avoid substring match
+    det_lower = determination.lower()
+    if merger_status.NOT_APPROVED.lower() in det_lower:
         return merger_status.NOT_APPROVED
-    elif merger_status.APPROVED in determination or 'approved' in determination:
+    elif merger_status.APPROVED.lower() in det_lower:
         return merger_status.APPROVED
-    elif merger_status.DECLINED in determination or 'declined' in determination:
+    elif merger_status.DECLINED.lower() in det_lower:
         return merger_status.DECLINED
-    elif merger_status.NOT_OPPOSED in determination or 'not opposed' in determination:
+    elif merger_status.NOT_OPPOSED.lower() in det_lower:
         return merger_status.NOT_OPPOSED
 
     return determination

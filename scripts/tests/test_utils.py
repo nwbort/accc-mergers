@@ -350,3 +350,113 @@ class TestNormalizeDetermination:
         # Whitespace is truthy, so it falls through the "if not" check, and
         # strip() returns "" which matches none of the branches.
         assert normalize_determination("   ") == ""
+
+    @pytest.mark.parametrize(
+        "raw,expected",
+        [
+            ("Not Approved", "Not approved"),
+            ("NOT APPROVED", "Not approved"),
+            ("ACCC Determination Not Approved", "Not approved"),
+            ("APPROVED", "Approved"),
+            ("DECLINED", "Declined"),
+            ("Not Opposed", "Not opposed"),
+        ],
+    )
+    def test_mixed_and_upper_case_determinations(self, raw, expected):
+        assert normalize_determination(raw) == expected
+
+
+class TestExtractionEdgeCases:
+    def test_is_waiver_merger_handles_explicit_none_stage(self):
+        from scripts.cutoff import is_waiver_merger
+
+        assert is_waiver_merger({"merger_id": "MN-12345", "stage": None}) is False
+        assert is_waiver_merger({"merger_id": "WA-12345", "stage": None}) is True
+        assert is_waiver_merger({"merger_id": None, "stage": None}) is False
+
+    def test_add_synthetic_events_handles_explicit_none_stage(self):
+        from scripts.extract_mergers import _add_synthetic_events
+
+        merger = {
+            "merger_id": "MN-12345",
+            "stage": None,
+            "accc_determination": None,
+            "determination_publication_date": "2026-07-01T12:00:00Z",
+            "events": [
+                {
+                    "title": "Phase 1 determination",
+                    "date": "2026-07-01T12:00:00Z",
+                    "url": "https://www.accc.gov.au/det.pdf",
+                }
+            ],
+        }
+        _add_synthetic_events(merger)
+        assert merger["events"][0]["is_determination_event"] is True
+        assert merger["events"][0]["display_title"] == "Phase 1 determination: Decision made"
+
+    def test_detect_missing_questionnaires_ignores_waiver_without_is_waiver_flag(self, tmp_path, monkeypatch):
+        from scripts import extract_mergers as em
+
+        out = tmp_path / "missing_questionnaires.json"
+        monkeypatch.setattr(em, "MISSING_QUESTIONNAIRES_PATH", str(out))
+        probed = []
+        waiver = {
+            "merger_id": "WA-99999",
+            "merger_name": "Acme / Target",
+            "stage": "Waiver",
+            "status": "Under assessment",
+            "effective_notification_datetime": "2026-12-20T12:00:00Z",
+            "events": [],
+        }
+        em.detect_missing_questionnaires([waiver], probe=lambda m: probed.append(m["merger_id"]))
+        assert probed == []
+        assert not out.exists()
+
+    def test_auto_fix_preserves_field_overrides_and_extends_selective_freeze(self, tmp_path, monkeypatch):
+        import json
+        from scripts import extract_mergers as em
+
+        frozen_path = tmp_path / "frozen_events_mergers.json"
+        missing_path = tmp_path / "missing_event_dates.json"
+        frozen_path.write_text(
+            json.dumps({
+                "MN-10001": {"merger_name": "Manual Override Name"},
+                "MN-10002": {
+                    "_comment": "Prior freeze",
+                    "freeze_events": ["Questionnaire - 1 Jan 2026"],
+                    "status": "Under assessment",
+                },
+            }),
+            encoding="utf-8",
+        )
+        monkeypatch.setattr(em, "FROZEN_EVENTS_MERGERS_PATH", str(frozen_path))
+        monkeypatch.setattr(em, "MISSING_EVENT_DATES_PATH", str(missing_path))
+
+        mergers = [
+            {
+                "merger_id": "MN-10001",
+                "merger_name": "Manual Override Name",
+                "events": [{"title": "Questionnaire - 5 May 2026", "date": ""}],
+            },
+            {
+                "merger_id": "MN-10002",
+                "merger_name": "Second",
+                "events": [
+                    {"title": "Questionnaire - 1 Jan 2026", "date": ""},
+                    {"title": "Remedy offer - 10 May 2026", "date": ""},
+                ],
+            },
+        ]
+        frozen_specs = {"MN-10002": {"Questionnaire - 1 Jan 2026"}}
+        newly = em.auto_fix_missing_event_dates(mergers, frozen_specs)
+        assert newly == {"MN-10001", "MN-10002"}
+
+        saved = json.loads(frozen_path.read_text(encoding="utf-8"))
+        # Manual field overrides preserved on both matters
+        assert saved["MN-10001"]["merger_name"] == "Manual Override Name"
+        assert saved["MN-10001"]["freeze_events"] == ["Questionnaire - 5 May 2026"]
+        assert saved["MN-10002"]["status"] == "Under assessment"
+        assert saved["MN-10002"]["freeze_events"] == [
+            "Questionnaire - 1 Jan 2026",
+            "Remedy offer - 10 May 2026",
+        ]
