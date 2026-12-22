@@ -136,6 +136,42 @@
         "completed_count": 2
       }
     },
+    "care-more-pharmacy-pty-ltd": {
+      "id": "care-more-pharmacy-pty-ltd",
+      "canonical_name": "Care More Pharmacy Pty Ltd",
+      "members": [
+        {
+          "name": "CARE MORE PHARMACY PTY LTD",
+          "identifier": "42 164 467 225",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-30048",
+            "merger_name": "Pharmacy Alliance \u2013 Care More Pharmacy",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-21T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "clifton-co-op-hospital-ltd": {
       "id": "clifton-co-op-hospital-ltd",
       "canonical_name": "Clifton Co-Op Hospital Ltd",

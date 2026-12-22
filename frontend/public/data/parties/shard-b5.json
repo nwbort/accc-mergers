@@ -243,6 +243,42 @@
         "completed_count": 1
       }
     },
+    "cchj-holdings-pty-ltd-as-trustee-for-the-cchj-trust": {
+      "id": "cchj-holdings-pty-ltd-as-trustee-for-the-cchj-trust",
+      "canonical_name": "CCHJ Holdings Pty Ltd as trustee for the CCHJ Trust",
+      "members": [
+        {
+          "name": "CCHJ Holdings Pty Ltd as trustee for the CCHJ Trust",
+          "identifier": "165 846 613",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-30048",
+            "merger_name": "Pharmacy Alliance \u2013 Care More Pharmacy",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-21T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "consprop-projects-pty-ltd": {
       "id": "consprop-projects-pty-ltd",
       "canonical_name": "Consprop Projects Pty Ltd",
@@ -541,6 +577,42 @@
         "median_business_days": 10,
         "completed_count": 1
       }
+    },
+    "pharmacy-alliance-pty-ltd": {
+      "id": "pharmacy-alliance-pty-ltd",
+      "canonical_name": "Pharmacy Alliance Pty Ltd",
+      "members": [
+        {
+          "name": "PHARMACY ALLIANCE PTY LTD",
+          "identifier": "92 103 792 310",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-30048",
+            "merger_name": "Pharmacy Alliance \u2013 Care More Pharmacy",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-21T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
     },
     "powercon-usa-inc": {
       "id": "powercon-usa-inc",

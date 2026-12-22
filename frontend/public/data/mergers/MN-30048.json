@@ -1,0 +1,151 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/pharmacy-alliance-%E2%80%93-care-more-pharmacy",
+  "merger_name": "Pharmacy Alliance \u2013 Care More Pharmacy",
+  "status": "Under assessment",
+  "merger_id": "MN-30048",
+  "effective_notification_datetime": "2026-12-21T12:00:00Z",
+  "original_notification_datetime": "2026-12-21T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-19T12:00:00Z",
+  "consultation_response_due_date": "2027-01-15T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "PHARMACY ALLIANCE PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "92 103 792 310",
+      "party_page": {
+        "id": "pharmacy-alliance-pty-ltd",
+        "name": "Pharmacy Alliance Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "CCHJ Holdings Pty Ltd as trustee for the CCHJ Trust",
+      "identifier_type": "ACN",
+      "identifier": "165 846 613",
+      "party_page": {
+        "id": "cchj-holdings-pty-ltd-as-trustee-for-the-cchj-trust",
+        "name": "CCHJ Holdings Pty Ltd as trustee for the CCHJ Trust"
+      }
+    },
+    {
+      "name": "CARE MORE PHARMACY PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "42 164 467 225",
+      "party_page": {
+        "id": "care-more-pharmacy-pty-ltd",
+        "name": "Care More Pharmacy Pty Ltd"
+      }
+    }
+  ],
+  "other_parties": [],
+  "anzsic_codes": [
+    {
+      "code": "3720",
+      "name": "Pharmaceutical and Toiletry Goods Wholesaling"
+    },
+    {
+      "code": "6240",
+      "name": "Financial Asset Investing"
+    },
+    {
+      "code": "6962",
+      "name": "Management Advice and Related Consulting Services"
+    }
+  ],
+  "merger_description": "Pharmacy Alliance Pty Ltd (**Pharmacy Alliance**) proposes to acquire the remaining 50% of the issued shares in Care More Pharmacy Pty Ltd (**Care More**) that it does not already hold (the **Acquisition**).\n\nPharmacy Alliance is ultimately wholly owned and controlled by DBG Global Enterprises Pty Ltd (**DBG Health Group**), an Australian health, wellness, and beauty group active in pharmaceuticals, community pharmacy services, healthcare services, beauty and precision health.\n\nPharmacy Alliance forms part of DBG Health Group's 'Independent Pharmacies of Australia' (**IPA Group**) business. IPA Group is a provider of pharmacy banner, buying group and related support services to pharmacies across Australia.\n\nCare More is similarly a provider of pharmacy banner, buying group and related support services to independently owned community pharmacies. Care More's network comprises 108 pharmacies across Australia.",
+  "events": [
+    {
+      "date": "2026-12-22T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Pharmacy%20Alliance%20%E2%80%93%20Care%20More%20Pharmacy%20-%20third-party%20questionnaire%20-%2022%20December%202026.docx",
+      "url_gh": "/mergers/MN-30048/Pharmacy Alliance \u2013 Care More Pharmacy - third-party questionnaire - 22 December 2026.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-21T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-85018",
+      "merger_name": "Discovery Holiday Parks \u2013 Habitat Noosa Everglades Eco Camp",
+      "acquirers": [
+        "DISCOVERY HOLIDAY PARKS PTY LIMITED"
+      ],
+      "targets": [
+        "Eco Camp Pty Ltd as trustee for the MCB Trust"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-35054",
+      "merger_name": "Northpharm Services - Wesley Pharmacy Group",
+      "acquirers": [
+        "NORTHPHARM SERVICES PTY LTD"
+      ],
+      "targets": [
+        "WESLEY PHARMACY PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-50043",
+      "merger_name": "General Pharma - Mayne Pharma",
+      "acquirers": [
+        "Salisbury HoldCo Pty Ltd"
+      ],
+      "targets": [
+        "MAYNE PHARMA GROUP LIMITED",
+        "MAYNE PHARMA INTERNATIONAL PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 234,
+    "as_of": "2026-12-21",
+    "estimated_at": "2026-12-22",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 35,
+    "min_days": 31,
+    "max_days": 46,
+    "id_issued_estimated": "2026-11-16",
+    "id_issued_before": "2026-11-20",
+    "id_issued_after": "2026-11-05",
+    "min_days_witness": "WA-30049",
+    "max_days_witness": "WA-30047",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-11-16",
+    "confidence": "medium"
+  },
+  "og_card": "notified-to-the-accc.png"
+}

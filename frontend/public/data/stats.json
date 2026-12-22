@@ -1,10 +1,10 @@
 {
-  "total_mergers": 369,
+  "total_mergers": 370,
   "total_waivers": 637,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 327,
-    "Under assessment": 37,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -57,7 +57,7 @@
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 292
+      "count": 293
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-30048",
+      "merger_name": "Pharmacy Alliance \u2013 Care More Pharmacy",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-21T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T15:26:00+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-20060",
       "merger_name": "Sims \u2013 OneStop Metal Recycling (Tas) Business Assets",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-11T12:00:00Z",
       "page_modified_datetime": "2026-12-14T17:26:45+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-10055",
-      "merger_name": "Synergy Business Systems - BBF Industrial",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-10T12:00:00Z",
-      "page_modified_datetime": "2026-12-11T11:15:41+11:00",
       "is_waiver": false,
       "is_refiled": false
     }
