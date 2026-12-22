@@ -1170,6 +1170,13 @@
       "waiver_count": 2
     },
     {
+      "code": "1111",
+      "name": "Meat Processing",
+      "merger_count": 4,
+      "notification_count": 3,
+      "waiver_count": 1
+    },
+    {
       "code": "3411",
       "name": "Agricultural and Construction Machinery Wholesaling",
       "merger_count": 4,
@@ -1179,6 +1186,13 @@
     {
       "code": "1911",
       "name": "Polymer Film and Sheet Packaging Material Manufacturing",
+      "merger_count": 4,
+      "notification_count": 2,
+      "waiver_count": 2
+    },
+    {
+      "code": "1113",
+      "name": "Cured Meat and Smallgoods Manufacturing",
       "merger_count": 4,
       "notification_count": 2,
       "waiver_count": 2
@@ -1378,20 +1392,6 @@
       "merger_count": 3,
       "notification_count": 1,
       "waiver_count": 2
-    },
-    {
-      "code": "1111",
-      "name": "Meat Processing",
-      "merger_count": 3,
-      "notification_count": 3,
-      "waiver_count": 0
-    },
-    {
-      "code": "1113",
-      "name": "Cured Meat and Smallgoods Manufacturing",
-      "merger_count": 3,
-      "notification_count": 2,
-      "waiver_count": 1
     },
     {
       "code": "3502",
@@ -1679,6 +1679,13 @@
       "merger_count": 2,
       "notification_count": 2,
       "waiver_count": 0
+    },
+    {
+      "code": "1112",
+      "name": "Poultry Processing",
+      "merger_count": 2,
+      "notification_count": 1,
+      "waiver_count": 1
     },
     {
       "code": "3602",
@@ -2122,13 +2129,6 @@
       "waiver_count": 0
     },
     {
-      "code": "1112",
-      "name": "Poultry Processing",
-      "merger_count": 1,
-      "notification_count": 1,
-      "waiver_count": 0
-    },
-    {
       "code": "0112",
       "name": "Nursery Production (Outdoors)",
       "merger_count": 1,
@@ -2348,6 +2348,20 @@
     {
       "code": "6991",
       "name": "Professional Photographic Services",
+      "merger_count": 1,
+      "notification_count": 0,
+      "waiver_count": 1
+    },
+    {
+      "code": "1120",
+      "name": "Seafood Processing",
+      "merger_count": 1,
+      "notification_count": 0,
+      "waiver_count": 1
+    },
+    {
+      "code": "1320",
+      "name": "Leather Tanning, Fur Dressing and Leather Product Manufacturing",
       "merger_count": 1,
       "notification_count": 0,
       "waiver_count": 1
@@ -2598,8 +2612,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 1009,
+  "total_mergers": 1010,
   "total_notifications": 372,
-  "total_waivers": 637,
-  "total_industries": 371
+  "total_waivers": 638,
+  "total_industries": 373
 }

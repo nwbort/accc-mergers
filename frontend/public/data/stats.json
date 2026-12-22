@@ -1,6 +1,6 @@
 {
   "total_mergers": 372,
-  "total_waivers": 637,
+  "total_waivers": 638,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 330,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 606,
+    "Approved": 607,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.18210361067504,
-    "median_days": 22,
-    "average_business_days": 14.620094191522764,
-    "median_business_days": 15
+    "average_days": 21.18025078369906,
+    "median_days": 22.0,
+    "average_business_days": 14.619122257053291,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -237,6 +237,17 @@
       }
     },
     {
+      "merger_id": "WA-20067",
+      "merger_name": "JBS \u2013 Viva Joint Venture",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T16:21:51+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-85063",
       "merger_name": "William Adams - Clennett Hire",
       "determination": "Approved",
@@ -344,17 +355,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-75068",
-      "merger_name": "The Star - increased interest in Destination Gold Coast Consortium; Far East Consortium International Limited and Chow Tai Fook Enterprises Limited - Treasury Hotel and two car parks",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T16:49:03+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]
