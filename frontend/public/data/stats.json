@@ -220,6 +220,23 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-01068",
+      "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-09-03T16:56:44+10:00",
+      "determination_type": "tribunal",
+      "is_waiver": false,
+      "stage": "Phase 2 - detailed assessment",
+      "has_conditions": false,
+      "appeal": {
+        "status": "concluded",
+        "outcome": "set_aside",
+        "effective_determination": "Approved",
+        "effective_has_conditions": null
+      }
+    },
+    {
       "merger_id": "MN-90048",
       "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
       "determination": "Approved",
@@ -338,17 +355,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-15061",
-      "merger_name": "dormakaba Holding AG \u2013 dormakaba group",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T16:37:14+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]

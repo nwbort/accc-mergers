@@ -1,6 +1,91 @@
 {
   "items": [
     {
+      "merger_id": "MN-01068",
+      "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
+      "status": "Assessment completed",
+      "accc_determination": "Not approved",
+      "has_conditions": false,
+      "is_waiver": false,
+      "effective_notification_datetime": "2025-11-27T12:00:00Z",
+      "determination_publication_date": "2026-07-01T12:00:00Z",
+      "determination_url": "/mergers/MN-01068/Coles Kalgoorlie - FINAL - Phase 2 - Determination - AR version - 30 June 2026_0.pdf",
+      "stage": "Phase 2 - detailed assessment",
+      "acquirers": [
+        {
+          "name": "COLES SUPERMARKETS AUSTRALIA PTY LTD",
+          "identifier_type": "ABN",
+          "identifier": "45 004 189 708",
+          "canonical": {
+            "id": "coles",
+            "name": "Coles Group"
+          },
+          "party_page": {
+            "id": "coles",
+            "name": "Coles Group",
+            "curated": true
+          }
+        }
+      ],
+      "targets": [
+        {
+          "name": "M Holdings 4 Pty Ltd",
+          "identifier_type": "ACN",
+          "identifier": "652 075 799",
+          "party_page": {
+            "id": "m-holdings-4-pty-ltd",
+            "name": "M Holdings 4 Pty Ltd"
+          }
+        }
+      ],
+      "anzsic_codes": [
+        {
+          "code": "4110",
+          "name": "Supermarket and Grocery Stores"
+        },
+        {
+          "code": "4123",
+          "name": "Liquor Retailing"
+        },
+        {
+          "code": "6712",
+          "name": "Non-Residential Property Operators"
+        }
+      ],
+      "comments": [
+        {
+          "commentary": "Coles' proposed acquisition of a supermarket and liquor site in Kalgoorlie, WA was the first merger to be opposed by the ACCC at phase 2 under the new regime.",
+          "tags": [
+            "landmark"
+          ],
+          "date": "2026-07-01"
+        },
+        {
+          "commentary": "This matter was also the first to be [appealed to the Australian Competition Tribunal](https://www.competitiontribunal.gov.au/current-matters/act-1-of-2026) under the new regime, and the first to be the subject of an [application for Judicial Review](https://www.comcourts.gov.au/file/Federal/P/nsd1310/2026/actions).",
+          "tags": [
+            "landmark",
+            "tribunal-appeal",
+            "judicial-review"
+          ],
+          "date": "2026-07-21"
+        },
+        {
+          "commentary": "Coles has [discontinued its application for Judicial Review](https://www.comcourts.gov.au/file/Federal/P/nsd1310/2026/actions) in the Federal Court.",
+          "tags": [
+            "judicial-review"
+          ],
+          "date": "2026-08-25"
+        },
+        {
+          "commentary": "On 22 December 2026, the Competition Tribunal set aside the ACCC's decision and approved the merger.",
+          "tags": [
+            "tribunal-appeal"
+          ],
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
       "merger_id": "WA-80019",
       "merger_name": "Imagine Education \u2013 childcare centres ownership restructure",
       "status": "Assessment completed",
@@ -407,84 +492,6 @@
         "outcome": null,
         "effective_determination": null
       }
-    },
-    {
-      "merger_id": "MN-01068",
-      "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
-      "status": "Assessment completed",
-      "accc_determination": "Not approved",
-      "has_conditions": false,
-      "is_waiver": false,
-      "effective_notification_datetime": "2025-11-27T12:00:00Z",
-      "determination_publication_date": "2026-07-01T12:00:00Z",
-      "determination_url": "/mergers/MN-01068/Coles Kalgoorlie - FINAL - Phase 2 - Determination - AR version - 30 June 2026_0.pdf",
-      "stage": "Phase 2 - detailed assessment",
-      "acquirers": [
-        {
-          "name": "COLES SUPERMARKETS AUSTRALIA PTY LTD",
-          "identifier_type": "ABN",
-          "identifier": "45 004 189 708",
-          "canonical": {
-            "id": "coles",
-            "name": "Coles Group"
-          },
-          "party_page": {
-            "id": "coles",
-            "name": "Coles Group",
-            "curated": true
-          }
-        }
-      ],
-      "targets": [
-        {
-          "name": "M Holdings 4 Pty Ltd",
-          "identifier_type": "ACN",
-          "identifier": "652 075 799",
-          "party_page": {
-            "id": "m-holdings-4-pty-ltd",
-            "name": "M Holdings 4 Pty Ltd"
-          }
-        }
-      ],
-      "anzsic_codes": [
-        {
-          "code": "4110",
-          "name": "Supermarket and Grocery Stores"
-        },
-        {
-          "code": "4123",
-          "name": "Liquor Retailing"
-        },
-        {
-          "code": "6712",
-          "name": "Non-Residential Property Operators"
-        }
-      ],
-      "comments": [
-        {
-          "commentary": "Coles' proposed acquisition of a supermarket and liquor site in Kalgoorlie, WA was the first merger to be opposed by the ACCC at phase 2 under the new regime.",
-          "tags": [
-            "landmark"
-          ],
-          "date": "2026-07-01"
-        },
-        {
-          "commentary": "This matter was also the first to be [appealed to the Australian Competition Tribunal](https://www.competitiontribunal.gov.au/current-matters/act-1-of-2026) under the new regime, and the first to be the subject of an [application for Judicial Review](https://www.comcourts.gov.au/file/Federal/P/nsd1310/2026/actions).",
-          "tags": [
-            "landmark",
-            "tribunal-appeal",
-            "judicial-review"
-          ],
-          "date": "2026-07-21"
-        },
-        {
-          "commentary": "Coles has [discontinued its application for Judicial Review](https://www.comcourts.gov.au/file/Federal/P/nsd1310/2026/actions) in the Federal Court.",
-          "tags": [
-            "judicial-review"
-          ],
-          "date": "2026-08-25"
-        }
-      ]
     },
     {
       "merger_id": "MN-30002",
