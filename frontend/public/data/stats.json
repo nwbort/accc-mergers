@@ -1,16 +1,16 @@
 {
   "total_mergers": 376,
   "total_waivers": 646,
-  "total_conditional_approvals": 5,
+  "total_conditional_approvals": 6,
   "by_status": {
-    "Assessment completed": 332,
-    "Under assessment": 39,
+    "Assessment completed": 333,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
     "Approved": 324,
     "Referred to phase 2": 11,
-    "Approved with conditions": 4
+    "Approved with conditions": 5
   },
   "by_phase_2_determination": {
     "Approved with conditions": 1,
@@ -23,28 +23,28 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 330,
+    "cleared": 331,
     "not_cleared": 2,
-    "total": 332,
+    "total": 333,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.404129793510325,
-    "median_days": 26,
-    "average_business_days": 20.16519174041298,
-    "median_business_days": 18,
+    "average_days": 29.538235294117648,
+    "median_days": 26.0,
+    "average_business_days": 20.258823529411764,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 69,
-        "percentage": 20.4
+        "percentage": 20.3
       },
       "day20": {
         "count": 243,
-        "percentage": 71.7
+        "percentage": 71.5
       },
       "day30": {
         "count": 317,
-        "percentage": 93.5
+        "percentage": 93.2
       }
     }
   },
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "MN-75031",
+      "merger_name": "VetPartners \u2013 VetLove",
+      "determination": "Approved",
+      "determination_date": "2026-12-23T12:00:00Z",
+      "page_modified_datetime": "2026-12-23T08:46:22+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": true
+    },
+    {
       "merger_id": "MN-01068",
       "merger_name": "Coles \u2013 supermarket and liquor site in Kalgoorlie, WA",
       "determination": "Approved",
@@ -341,17 +352,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-22T12:00:00Z",
       "page_modified_datetime": "2026-12-22T16:25:19+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-20067",
-      "merger_name": "JBS \u2013 Viva Joint Venture",
-      "determination": "Approved",
-      "determination_date": "2026-12-22T12:00:00Z",
-      "page_modified_datetime": "2026-12-22T16:21:51+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
