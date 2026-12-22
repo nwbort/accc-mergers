@@ -34,6 +34,16 @@
       "type": "consultation_due",
       "event_type_display": "Consultation responses due",
       "date": "2027-01-14T12:00:00Z",
+      "merger_id": "MN-05073",
+      "merger_name": "Woolworths \u2013 supermarket site in Melrossa Rd, Traralgon East, VIC",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-21T12:00:00Z"
+    },
+    {
+      "type": "consultation_due",
+      "event_type_display": "Consultation responses due",
+      "date": "2027-01-14T12:00:00Z",
       "merger_id": "MN-10049",
       "merger_name": "DuluxGroup Australia \u2013 AkzoNobel\u2019s Australian decorative paints business",
       "status": "Under assessment",
@@ -434,6 +444,16 @@
       "type": "determination_due",
       "event_type_display": "Determination due",
       "date": "2027-02-19T12:00:00Z",
+      "merger_id": "MN-05073",
+      "merger_name": "Woolworths \u2013 supermarket site in Melrossa Rd, Traralgon East, VIC",
+      "status": "Under assessment",
+      "stage": "Phase 1 - initial assessment",
+      "effective_notification_datetime": "2026-12-21T12:00:00Z"
+    },
+    {
+      "type": "determination_due",
+      "event_type_display": "Determination due",
+      "date": "2027-02-19T12:00:00Z",
       "merger_id": "MN-20060",
       "merger_name": "Sims \u2013 OneStop Metal Recycling (Tas) Business Assets",
       "status": "Under assessment",
@@ -473,6 +493,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 47,
+  "count": 49,
   "days_ahead": 60
 }

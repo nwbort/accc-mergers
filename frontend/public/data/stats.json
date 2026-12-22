@@ -1,10 +1,10 @@
 {
-  "total_mergers": 370,
+  "total_mergers": 371,
   "total_waivers": 637,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 327,
-    "Under assessment": 38,
+    "Under assessment": 39,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 75
+      "count": 76
     },
     {
       "name": "Software Publishing",
@@ -81,7 +81,7 @@
     },
     {
       "name": "Supermarket and Grocery Stores",
-      "count": 38
+      "count": 39
     },
     {
       "name": "Cafes and Restaurants",
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-05073",
+      "merger_name": "Woolworths \u2013 supermarket site in Melrossa Rd, Traralgon East, VIC",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-21T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T15:35:00+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-30048",
       "merger_name": "Pharmacy Alliance \u2013 Care More Pharmacy",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-14T12:00:00Z",
       "page_modified_datetime": "2026-12-14T13:15:47+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-25066",
-      "merger_name": "Service Stream - Programmed",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-11T12:00:00Z",
-      "page_modified_datetime": "2026-12-14T17:26:45+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

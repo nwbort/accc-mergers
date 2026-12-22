@@ -7650,6 +7650,71 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/woolworths-%E2%80%93-supermarket-site-in-melrossa-rd-traralgon-east-vic",
+    "merger_name": "Woolworths \u2013 supermarket site in Melrossa Rd, Traralgon East, VIC",
+    "status": "Under assessment",
+    "merger_id": "MN-05073",
+    "quick_code": "182476",
+    "effective_notification_datetime": "2026-12-21T12:00:00Z",
+    "original_notification_datetime": "2026-12-21T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-19T12:00:00Z",
+    "page_modified_datetime": "2026-12-22T15:35:00+11:00",
+    "consultation_response_due_date": "2027-01-14T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "WOOLWORTHS GROUP LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "88 000 014 675"
+      },
+      {
+        "name": "FABCOT PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "55 002 960 983"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Names of the landholders are withheld under section 5-3 of the Competition and Consumer (Notification of Acquisitions) Determination 2025 (Cth)",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "other_parties": [],
+    "anzsic_codes": [
+      {
+        "code": "4110",
+        "name": "Supermarket and Grocery Stores"
+      },
+      {
+        "code": "6712",
+        "name": "Non-Residential Property Operators"
+      },
+      {
+        "code": "9603",
+        "name": "Undifferentiated Service-Producing Activities of Households for Own Use"
+      }
+    ],
+    "merger_description": "Woolworths Group Limited (**Woolworths**), via its subsidiary, Fabcot Pty Ltd (**Fabcot**), proposes to acquire the freehold interest in respect of a parcel of land located at 18 Melrossa Rd, Traralgon East, VIC (the **Target Site**) (the **Acquisition**).\n\nWoolworths is an ASX-listed retailer operating a national supermarket network across Australia and New Zealand, which includes full-line stores, Woolworths Metro outlets, and customer fulfilment centres. Its broader operations encompass discount department stores, specialty retail, wholesale food supply, and data analytics.\n\nThe vendors of the site are private individuals. [Names of the landholders are withheld under section 5-3 of the Competition and Consumer (Notification of Acquisitions) Determination 2025 (Cth)].\n\nThe proposed acquisition is of a parcel of land from its current private owners who have no participation in grocery retail. The Target Site is largely undeveloped residential acreage which is zoned residential.\n\nWoolworths proposes to rezone the Target Site to develop a new shopping centre, anchored by a full-line Woolworths Supermarket, with a trading area of approximately 2,700 square meters.\n\nThe Target Site is located approximately 168 kilometres southeast of the Melbourne CBD in Traralgon, based in the broader Gippsland region.\n\nFabcot acquires and develops non-residential property for the Woolworths Group\u2019s retail network.",
+    "events": [
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Woolworths%20-%20Traralgon%20East%20-%20Questionnaire.docx",
+        "url_gh": "/mergers/MN-05073/Woolworths - Traralgon East - Questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-21T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ibm-confluent",
     "merger_name": "IBM - Confluent",
     "status": "Assessment completed",

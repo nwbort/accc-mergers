@@ -493,6 +493,42 @@
         "completed_count": 1
       }
     },
+    "names-of-the-landholders-are-withheld-under-section-5-3-of-the-competition-and-c": {
+      "id": "names-of-the-landholders-are-withheld-under-section-5-3-of-the-competition-and-c",
+      "canonical_name": "Names of the landholders are withheld under section 5-3 of the Competition and Consumer (Notification of Acquisitions) Determination 2025 (Cth)",
+      "members": [
+        {
+          "name": "Names of the landholders are withheld under section 5-3 of the Competition and Consumer (Notification of Acquisitions) Determination 2025 (Cth)",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-05073",
+            "merger_name": "Woolworths \u2013 supermarket site in Melrossa Rd, Traralgon East, VIC",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-21T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "ocu-group": {
       "id": "ocu-group",
       "canonical_name": "OCU Group",
