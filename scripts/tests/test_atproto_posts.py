@@ -857,3 +857,44 @@ def test_every_decision_headline_is_its_own_prefix_for_recognising_a_post():
     for headline in TRIBUNAL_DECISION_HEADLINES:
         others = [h for h in TRIBUNAL_DECISION_HEADLINES if h != headline]
         assert not any(f"{headline}: ".startswith(f"{o}: ") for o in others)
+
+
+def test_second_remedy_offer_is_not_swallowed_by_first_remedy_offer_post():
+    from scripts.atproto.post_bluesky import Milestone, already_posted
+
+    url = "https://mergers.fyi/mergers/MN-75031"
+    m2 = Milestone(
+        key="MN-75031:remedy-offer-2",
+        date="2026-12-20",
+        headline="Remedy offered to the ACCC",
+        title="Acme - Target",
+        detail="MN-75031 · 20 Dec 2026",
+        url=url,
+        summary="Remedy offered",
+    )
+    recent = [
+        {
+            "uri": "at://did:plc:abc/app.bsky.feed.post/first",
+            "value": {
+                "text": "Remedy offered to the ACCC: Acme - Target\n\nMN-75031 · 1 Dec 2026",
+                "embed": {"external": {"uri": url}},
+            },
+        },
+    ]
+    # Without claimed_uris, the earlier post matches; with remedy-offer-1's URI
+    # claimed, remedy-offer-2 is recognised as unposted.
+    assert already_posted(m2, recent, claimed_uris={"at://did:plc:abc/app.bsky.feed.post/first"}) is None
+
+    # If remedy-offer-2 itself was posted under a second URI (lost state save),
+    # that second URI is still recovered.
+    recent.insert(0, {
+        "uri": "at://did:plc:abc/app.bsky.feed.post/second",
+        "value": {
+            "text": "Remedy offered to the ACCC: Acme - Target\n\nMN-75031 · 20 Dec 2026",
+            "embed": {"external": {"uri": url}},
+        },
+    })
+    assert (
+        already_posted(m2, recent, claimed_uris={"at://did:plc:abc/app.bsky.feed.post/first"})
+        == "at://did:plc:abc/app.bsky.feed.post/second"
+    )
