@@ -309,21 +309,19 @@ export const calculateDuration = (startDate, endDate) => {
   }
 };
 
+/**
+ * Get the number of calendar days left until a deadline: getCalendarDaysUntil,
+ * held at 0 once the date has passed.
+ * @param {string} endDate - End date in ISO format
+ * @returns {number|null} Calendar days remaining, or null if invalid
+ */
 export const getDaysRemaining = (endDate) => {
-  if (!endDate) return null;
-  try {
-    const parsed = parseDateOnly(endDate);
-    if (!isValid(parsed)) return null;
-    const days = differenceInDays(parsed, new Date());
-    return days > 0 ? days : 0;
-  } catch {
-    return null;
-  }
+  const days = getCalendarDaysUntil(endDate);
+  return days === null ? null : Math.max(days, 0);
 };
 
 /**
- * Get the number of calendar days from today until a date. Unlike
- * getDaysRemaining (which counts full 24-hour periods), this counts day-boundary
+ * Get the number of calendar days from today until a date. Counts day-boundary
  * crossings, so an event later today is 0, tomorrow is 1, and so on regardless
  * of the time of day. Past dates return a negative value.
  * @param {string} endDate - End date in ISO format
