@@ -38,7 +38,7 @@ One directory per Worker, each named after the Worker it deploys (the directory 
 
 The register is republished into the AT Protocol network — the same network
 Bluesky runs on — as typed records anything else can read without scraping.
-Three independent pieces, all inert until configured, on the ntfy principle (no
+Four independent pieces, all inert until configured, on the ntfy principle (no
 secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
 
 - **The handle.** `scripts/build.sh` writes `dist/.well-known/atproto-did` from
@@ -73,6 +73,15 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
   the data is regenerated with the pair, or for `REFILE_HOLD_SECONDS`
   (default 120) of an unreviewed suggestion, after which it goes out plain.
   Shared by the LinkedIn posters. See [`docs/atproto.md`](docs/atproto.md#refiles).
+
+- **Standard.site records.** One `site.standard.publication` for the site and a
+  `site.standard.document` per quarterly report, for ATmosphere reading apps
+  and Bluesky's richer link cards. Needs `ATPROTO_STANDARD_SITE_ENABLED`.
+  `standard_site.py` says what is a document (`SOURCES`);
+  `publish_standard_site.py` writes them in `pipeline.yml` and records them in
+  `frontend/standard-site.json`, from which `prerender.js` writes the
+  verification links (`/.well-known/site.standard.publication` and `<link>`
+  tags). See [`docs/atproto.md`](docs/atproto.md#4-standardsite-records).
 
 ### LinkedIn posting (`scripts/linkedin/`)
 
@@ -835,6 +844,7 @@ python -m scripts.generate.generate_static_data
 python -m scripts.atproto.publish_lexicons --dry-run
 python -m scripts.atproto.publish_matters --dry-run
 python -m scripts.atproto.post_bluesky --dry-run
+python -m scripts.atproto.publish_standard_site --dry-run
 python -m scripts.linkedin.webhook --dry-run   # LinkedIn via Make.com; see docs/linkedin.md
 
 # Tests

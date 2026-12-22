@@ -12,8 +12,8 @@ machine can use; putting it in the ATmosphere means an Australian competition
 researcher, a law firm's internal tool or somebody's weekend feed generator can
 build on ACCC merger reviews without scraping mergers.fyi or the ACCC.
 
-Three separate things live under this heading. They are independent — any one
-of them works without the others — and **all three are inert until configured**,
+Four separate things live under this heading. They are independent — any one
+of them works without the others — and **all four are inert until configured**,
 on the same principle as the ntfy notifications: a fork or a pull-request run
 has no secrets, and the pipeline must not go red because it could not reach a
 social network.
@@ -23,14 +23,15 @@ social network.
 | Handle | Makes `mergers.fyi` usable as an ATProto handle | A DID in `atproto/identity.json` |
 | Lexicons + matter records | Publishes the register as `fyi.mergers.matter` records | An account, an app password, one DNS record |
 | Bluesky posts | Posts milestones to a feed | The above, plus an explicit switch |
+| Standard.site records | Lists the quarterly reports in ATmosphere reading apps | An account, an app password, plus its own switch |
 
-All three hang off one account, so start there.
+All four hang off one account, so start there.
 
 ---
 
 ## The account
 
-All three pieces write into, or point at, one **account** — which in AT
+All four pieces write into, or point at, one **account** — which in AT
 Protocol terms is a *repo*: a signed collection of typed JSON records. Concretely,
 you create one by signing up for a Bluesky account. There is no separate
 "ATProto account" to make: the signup provisions the repo, hands you a
@@ -353,6 +354,57 @@ out undated (keyed `…:determined:undated`) rather than waiting a run for one.
 
 ---
 
+## 4. Standard.site records
+
+[Standard.site](https://standard.site) is the network's shared vocabulary for
+things people read. Reading apps index it, and Bluesky shows a richer card for
+a page that has a record. The site publishes one `site.standard.publication`
+(mergers.fyi itself) and one `site.standard.document` per quarterly report.
+
+**Off until the repo variable `ATPROTO_STANDARD_SITE_ENABLED` is `true`.** Then
+the pipeline publishes, commits `frontend/standard-site.json`, and the
+deploy that commit triggers adds the verification below. Check what it would
+write first:
+
+```bash
+python -m scripts.atproto.publish_standard_site --dry-run
+```
+
+### Verification
+
+A reader trusts a record only if the site links back to it. `prerender.js`
+writes both links from `standard-site.json`, so they only ever name records
+that exist:
+
+- `/.well-known/site.standard.publication`, whose body is the publication's
+  AT-URI;
+- `<link rel="site.standard.document">` in the raw HTML of any page whose path
+  has a document (and `rel="site.standard.publication"` there and on the
+  homepage).
+
+`standard-site.json` is under `frontend/`, not `data/processed/` with the other
+state files, because Pages only builds for paths on its
+[watch list](deployment.md#dashboard-settings). Losing it is harmless: record
+keys are derived from each page's path and first-published date, so the next
+run writes over the same records.
+
+### What counts as a document
+
+Something dated and written to be read, at an address that never shows anything
+else. That leaves out matters (database rows, already
+`fyi.mergers.matter`), the commentary (short notes sharing one page), and, for
+now, the weekly digest: `/digest` shows a different digest every week.
+
+**To add the digest later**, give each one a page of its own, prerendered like
+`/quarterly/26Q3`, then add a function returning a `Document` per digest to
+`SOURCES` in `scripts/atproto/standard_site.py`. Publishing, state,
+verification tags and the pipeline step all work from the path and need no
+change. The publication is the whole site rather than "Quarterly reports", so
+digests join it as they are; a separate publication, for people to subscribe to
+one series alone, would also still be possible.
+
+---
+
 ## Configuration
 
 ### Tracked, public
@@ -369,6 +421,7 @@ committed copy that the publishers, the build and this document all read.
 | `ATPROTO_APP_PASSWORD` | Repo secret | App password for the account. **Not** the account password — create one under Settings → Privacy and security → App passwords. |
 | `ATPROTO_IDENTIFIER` | Repo variable (optional) | Login identifier. Defaults to the DID in `identity.json`, which is always correct; only needed to point a run at a different account. |
 | `ATPROTO_POST_ENABLED` | Repo variable | `true` switches Bluesky posting on. |
+| `ATPROTO_STANDARD_SITE_ENABLED` | Repo variable | `true` switches the `site.standard.*` records on. |
 | `ATPROTO_DID` / `ATPROTO_SERVICE` | Env (optional) | Override the identity file — how the publishers get exercised against a throwaway account before the real one exists. |
 
 An app password can write anything into the repo it opens, posts included, so
@@ -414,6 +467,7 @@ Every entry point has `--dry-run`, and none of them need credentials for it:
 python -m scripts.atproto.publish_lexicons --dry-run
 python -m scripts.atproto.publish_matters --dry-run
 python -m scripts.atproto.post_bluesky --dry-run
+python -m scripts.atproto.publish_standard_site --dry-run
 ```
 
 To publish against a throwaway account, set `ATPROTO_DID` and
@@ -424,8 +478,6 @@ running in a scratch checkout.
 
 - **A feed generator.** `app.bsky.feed.generator` needs a always-on service
   indexing the firehose, which is a Worker and a database, not a static site.
-- **`site.standard.*` publication records.** The [Standard.site](https://standard.site)
-  lexicons model long-form articles. They would suit the weekly digest and the
-  commentary, and not the register — a matter is a database row, not an essay.
-  Worth revisiting if the commentary grows.
+- **Standard.site documents for matters, commentary or the digest.** See
+  [what counts as a document](#what-counts-as-a-document).
 - **Backfilling posts.** See the seeding rule above.

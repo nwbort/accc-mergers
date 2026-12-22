@@ -35,6 +35,9 @@
 #   reports the wrong content type here, the DNS TXT method at
 #   _atproto.mergers.fyi is the documented alternative — see docs/atproto.md.
 
+# - /.well-known/site.standard.publication names the site's Standard.site
+#   record (docs/atproto.md). Written by frontend/prerender.js once published.
+
 # - /.well-known/assetlinks.json lets the Android app (nwbort/accc-mergers-app)
 #   open mergers.fyi links without asking: Android fetches it once at install
 #   and checks the app's signing key against it. It must be served as JSON,
@@ -74,6 +77,11 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://signup.mergers.fyi https://challenges.cloudflare.com https://cloudflareinsights.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
 
 /.well-known/atproto-did
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
+/.well-known/site.standard.publication
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
