@@ -15648,6 +15648,64 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/salesforce-%E2%80%93-braze",
+    "merger_name": "Salesforce \u2013 Braze",
+    "status": "Under assessment",
+    "merger_id": "MN-20066",
+    "quick_code": "182566",
+    "effective_notification_datetime": "2026-12-22T12:00:00Z",
+    "original_notification_datetime": "2026-12-22T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-22T12:00:00Z",
+    "page_modified_datetime": "2026-12-22T18:20:23+11:00",
+    "consultation_response_due_date": "2027-01-19T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "Banff Acquisition Sub Inc.",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "targets": [
+      {
+        "name": "Braze, Inc.",
+        "identifier_type": null,
+        "identifier": "0001676238"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Salesforce, Inc.",
+        "identifier_type": null,
+        "identifier": "0001108524"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "7000",
+        "name": "Computer System Design and Related Services"
+      }
+    ],
+    "merger_description": "Salesforce, Inc. (**Salesforce**), through its wholly owned subsidiary Banff Acquisition Sub Inc., proposes to acquire all outstanding equity interests of Braze Inc. (**Braze**) by means of merger, with Braze surviving as a wholly owned subsidiary of Salesforce (the **Acquisition**).\n\nSalesforce is a global supplier of customer relationship management (**CRM**) software and other software-as-a-service solutions that enable companies to manage and improve their relationships with customers. Salesforce\u2019s offerings include Marketing Cloud, a CRM solution for marketing.\n\nBraze is a global cloud-based provider of customer engagement solutions for marketing purposes. Braze helps companies communicate with their customers in a personalised way across many channels (in-app messages, SMS/text, WhatsApp, etc.), plan such interactions through journey orchestration, and trigger those communications based on real-time customer behaviour.",
+    "events": [
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Salesforce%20-%20Braze%20-%20Third%20Party%20Questionnaire.docx",
+        "url_gh": "/mergers/MN-20066/Salesforce - Braze - Third Party Questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/symal-group-timms-group-and-ld-group",
     "merger_name": "Symal Group - Timms Group and L&D Group",
     "status": "Assessment completed",

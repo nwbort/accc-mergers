@@ -128,6 +128,42 @@
         "completed_count": 1
       }
     },
+    "braze-inc": {
+      "id": "braze-inc",
+      "canonical_name": "Braze, Inc.",
+      "members": [
+        {
+          "name": "Braze, Inc.",
+          "identifier": "0001676238",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-20066",
+            "merger_name": "Salesforce \u2013 Braze",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-22T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "command-alkon-australia-pty-ltd": {
       "id": "command-alkon-australia-pty-ltd",
       "canonical_name": "Command Alkon Australia Pty. Ltd.",
