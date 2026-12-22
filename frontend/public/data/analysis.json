@@ -25,7 +25,7 @@
       },
       "18": {
         "24": 4,
-        "26": 16,
+        "26": 17,
         "27": 11,
         "28": 6,
         "47": 1
@@ -147,17 +147,17 @@
     },
     "stats": {
       "average": 20.2,
-      "median": 18,
+      "median": 18.0,
       "min": 15,
       "max": 60,
-      "count": 335
+      "count": 336
     },
     "calendar_stats": {
       "average": 29.4,
-      "median": 26,
+      "median": 26.0,
       "min": 21,
       "max": 103,
-      "count": 335
+      "count": 336
     }
   },
   "waiver_duration": {
@@ -441,7 +441,7 @@
       32,
       41,
       37,
-      38
+      37
     ],
     "waivers": [
       0,
@@ -490,17 +490,17 @@
         "days": 30,
         "notifications_filed": 35,
         "notifications": {
-          "median": 18.0,
-          "average": 21.7,
+          "median": 18,
+          "average": 21.6,
           "p90": 34,
           "min": 15,
           "max": 60,
-          "count": 36,
+          "count": 37,
           "duration_histogram": {
             "15": 7,
             "16": 5,
             "17": 4,
-            "18": 6,
+            "18": 7,
             "19": 3,
             "22": 1,
             "23": 1,
@@ -544,20 +544,20 @@
         "phase_1_speed": {
           "day15": {
             "count": 7,
-            "percentage": 19.4
+            "percentage": 18.9
           },
           "day20": {
-            "count": 25,
-            "percentage": 69.4
+            "count": 26,
+            "percentage": 70.3
           },
           "day30": {
-            "count": 32,
-            "percentage": 88.9
+            "count": 33,
+            "percentage": 89.2
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 34,
+            "Approved": 35,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -573,17 +573,17 @@
         "days": 90,
         "notifications_filed": 109,
         "notifications": {
-          "median": 18,
+          "median": 18.0,
           "average": 20.1,
           "p90": 25,
           "min": 15,
           "max": 60,
-          "count": 97,
+          "count": 98,
           "duration_histogram": {
             "15": 18,
             "16": 10,
             "17": 13,
-            "18": 11,
+            "18": 12,
             "19": 11,
             "20": 3,
             "21": 9,
@@ -601,7 +601,7 @@
             "44": 1,
             "60": 1
           },
-          "median_delta": 0
+          "median_delta": 0.0
         },
         "waivers": {
           "median": 17,
@@ -639,20 +639,20 @@
         "phase_1_speed": {
           "day15": {
             "count": 18,
-            "percentage": 18.6
+            "percentage": 18.4
           },
           "day20": {
-            "count": 66,
-            "percentage": 68.0
+            "count": 67,
+            "percentage": 68.4
           },
           "day30": {
-            "count": 92,
-            "percentage": 94.8
+            "count": 93,
+            "percentage": 94.9
           }
         },
         "determinations": {
           "phase_1": {
-            "Approved": 95,
+            "Approved": 96,
             "Referred to phase 2": 2
           },
           "phase_2": {
@@ -667,12 +667,12 @@
     ],
     "all_time": {
       "notifications": {
-        "median": 18,
+        "median": 18.0,
         "average": 20.2,
         "p90": 28,
         "min": 15,
         "max": 60,
-        "count": 335
+        "count": 336
       },
       "waivers": {
         "median": 15,
@@ -817,9 +817,9 @@
           "count": 36
         },
         {
-          "median": 18,
-          "average": 23.2,
-          "count": 25
+          "median": 18.0,
+          "average": 23.0,
+          "count": 26
         }
       ],
       "waivers": [
@@ -926,7 +926,7 @@
         32,
         41,
         37,
-        38
+        37
       ]
     }
   },
@@ -1025,10 +1025,10 @@
       "code": "L",
       "name": "Rental, Hiring and Real Estate Services",
       "average_business_days": 20.7,
-      "median_business_days": 18.5,
-      "average_calendar_days": 30.3,
-      "median_calendar_days": 27.0,
-      "count": 34
+      "median_business_days": 18,
+      "average_calendar_days": 30.2,
+      "median_calendar_days": 27,
+      "count": 35
     },
     {
       "code": "N",
@@ -1106,11 +1106,11 @@
   "by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 220,
+      "count": 221,
       "outcome_mix": {
-        "Approved": 220
+        "Approved": 221
       },
-      "median_business_days": 17.0
+      "median_business_days": 17
     },
     {
       "division": "A division of the Commission (s19 direction)",
@@ -1123,9 +1123,9 @@
     },
     {
       "division": "Not yet determined",
-      "count": 34,
+      "count": 33,
       "outcome_mix": {
-        "Unknown": 34
+        "Unknown": 33
       },
       "median_business_days": null
     },
@@ -1196,7 +1196,7 @@
       "15": 68,
       "16": 50,
       "17": 38,
-      "18": 38,
+      "18": 39,
       "19": 32,
       "20": 14,
       "21": 20,
@@ -1219,9 +1219,9 @@
     },
     "stats": {
       "mean_used_bd": 18.4,
-      "median_used_bd": 17,
+      "median_used_bd": 17.0,
       "pct_decided_final_3_bd": 2.9,
-      "count": 309
+      "count": 310
     },
     "extended_count": 15
   },
@@ -1310,11 +1310,11 @@
     {
       "code": "L",
       "name": "Rental, Hiring and Real Estate Services",
-      "approved": 32,
+      "approved": 33,
       "not_approved": 0,
       "referred": 2,
-      "in_progress": 8,
-      "phase2_referral_rate": 0.059
+      "in_progress": 7,
+      "phase2_referral_rate": 0.057
     },
     {
       "code": "M",
