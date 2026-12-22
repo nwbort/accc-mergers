@@ -884,7 +884,8 @@ jobs:
           # Base the fix branches off the true latest main so the PR diffs are
           # clean whether or not this run committed. With the pipeline
           # serialised on main, origin/main is stable for the rest of the job.
-          git fetch origin main
+          # --depth=1 keeps a shallow clone shallow instead of pulling full history.
+          git fetch --depth=1 origin main
           echo "sha=$(git rev-parse origin/main)" >> "$GITHUB_OUTPUT"
 
           for pid in "${pids[@]}"; do
