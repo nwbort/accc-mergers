@@ -39,6 +39,7 @@ function RecentDeterminationsCards({ determinations }) {
               <span key="id">{item.merger_id}</span>,
               <span key="date">Determined {formatDateMedium(item.determination_date)}</span>,
             ]}
+            tribunalDecision={item.determination_type === 'tribunal'}
             isNew={isNewItem(item.merger_id)}
           />
         )}

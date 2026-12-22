@@ -22,8 +22,10 @@ import { getOutcomeCardStyleFor } from '../constants/outcomeCard';
  * than tinted (MergerGridCard), so the face's text and glyph take its ink.
  * `clampName` cuts the name to two lines with an ellipsis (MergerGridCard, a
  * grid whose cards should stay one height); the full name is on the detail page.
+ * `tribunalDecision` (MergerGridCard) puts the gavel in the outcome's shape and
+ * sets how the appeal ended as boldly as the outcome.
  */
-function MergerCardFace({ status, determination, hasConditions, appeal, flags = {}, name, Heading = 'h2', meta = [], trailing = null, deep = false, clampName = false }) {
+function MergerCardFace({ status, determination, hasConditions, appeal, flags = {}, name, Heading = 'h2', meta = [], trailing = null, deep = false, clampName = false, tribunalDecision = false }) {
   const statusInput = { status, determination, hasConditions, appeal };
   const style = getOutcomeCardStyleFor(statusInput, { deep });
   const { displayText, showConditions, appealSuffix } = resolveStatusDisplay(statusInput);
@@ -31,12 +33,12 @@ function MergerCardFace({ status, determination, hasConditions, appeal, flags = 
   return (
     <>
       <div className="flex items-center gap-2.5">
-        <StatusGlyph {...statusInput} decorative deep={deep} />
+        <StatusGlyph {...statusInput} decorative deep={deep} gavel={tribunalDecision} />
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
           <span className={`text-sm font-bold ${style.word}`}>
             {displayText}
             {showConditions && <span className="font-medium"> · with conditions</span>}
-            {appealSuffix && <span className="font-medium"> · {appealSuffix}</span>}
+            {appealSuffix && <span className={tribunalDecision ? '' : 'font-medium'}> · {appealSuffix}</span>}
           </span>
           {flags.underAppeal && <AppealBadge solid />}
           {flags.underJudicialReview && <JudicialReviewBadge solid />}

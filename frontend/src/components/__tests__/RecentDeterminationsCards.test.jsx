@@ -63,6 +63,20 @@ describe('RecentDeterminationsCards', () => {
     expect(screen.getByText(/· on appeal/)).toBeInTheDocument();
   });
 
+  it('frames only the Tribunal decision', () => {
+    renderCards([
+      {
+        ...approval,
+        merger_name: 'Gamma acquires Delta',
+        determination_type: 'tribunal',
+        appeal: { status: 'concluded', outcome: 'set_aside', effective_determination: 'Approved' },
+      },
+      approval,
+    ]);
+    expect(screen.getByRole('link', { name: /Gamma acquires Delta/ })).toHaveClass('border-appeal');
+    expect(screen.getByRole('link', { name: /Alpha acquires Beta/ })).not.toHaveClass('border-appeal');
+  });
+
   it('links the whole card to the matter', () => {
     renderCards([approval]);
     expect(screen.getByRole('link', { name: 'View merger details for Alpha acquires Beta' }))
