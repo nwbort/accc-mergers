@@ -1,0 +1,147 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/nuvei-payoneer",
+  "merger_name": "Nuvei - Payoneer",
+  "status": "Under assessment",
+  "merger_id": "MN-20065",
+  "effective_notification_datetime": "2026-12-21T12:00:00Z",
+  "original_notification_datetime": "2026-12-21T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-19T12:00:00Z",
+  "consultation_response_due_date": "2027-01-15T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "Neon Maple Parent Inc.",
+      "identifier_type": null,
+      "identifier": "Ontario Corporation Number  1000842348",
+      "party_page": {
+        "id": "neon-maple-parent-inc",
+        "name": "Neon Maple Parent Inc."
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Payoneer Global Inc",
+      "identifier_type": null,
+      "identifier": "File Number  00140547",
+      "party_page": {
+        "id": "payoneer-global-inc",
+        "name": "Payoneer Global Inc"
+      }
+    }
+  ],
+  "other_parties": [],
+  "anzsic_codes": [
+    {
+      "code": "6230",
+      "name": "Non-Depository Financing"
+    },
+    {
+      "code": "6419",
+      "name": "Other Auxiliary Finance and Investment Services"
+    },
+    {
+      "code": "6962",
+      "name": "Management Advice and Related Consulting Services"
+    },
+    {
+      "code": "7291",
+      "name": "Office Administrative Services"
+    }
+  ],
+  "merger_description": "Neon Maple Parent Inc (**NMPI**), the holding company of Nuvei Corporation (**Nuvei**), proposes to acquire 100% of the issued and outstanding shares of common stock of Payoneer Global Inc (**Payoneer**) (the **Acquisition**).\n\nNuvei is a Canadian global payments technology company that provides infrastructure for businesses to accept and process payments. Its platform enables companies to support payment solutions, offer payout options, issue cards, and manage risk and fraud. Nuvei acquired Till Payments Global, an Australian based payment solutions provider, in 2024.\n\nPayoneer is a financial technology company headquartered in New York, United States, and listed on the NASDAQ Global Market (ticker: PAYO). Payoneer focuses on cross-border payments and global payments. In addition, Payoneer provides workforce management services.  \n\n  \n\nBoth Nuvei and Payoneer supply payment services to business customers throughout Australia.",
+  "events": [
+    {
+      "date": "2026-12-22T12:00:00Z",
+      "title": "Nuvei - Payoneer - Phase 1 questionnaire - December 2026",
+      "display_title": "Nuvei - Payoneer - Phase 1 questionnaire - December 2026",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Nuvei%20-%20Payoneer%20-%20third-party%20questionnaire_1.docx",
+      "url_gh": "/mergers/MN-20065/Nuvei - Payoneer - third-party questionnaire_1.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-21T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-05014",
+      "merger_name": "Smile Partners Australia \u2013 Mehta Orthodontics",
+      "acquirers": [
+        "Smile Partners (NSW3) Pty Ltd"
+      ],
+      "targets": [
+        "Shrika Pty Ltd"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-50014",
+      "merger_name": "Searchlight Capital Partners - Additional interest in KORE Group Holdings Inc.",
+      "acquirers": [
+        "Searchlight Capital IV LP",
+        "KONA Merger Sub Co."
+      ],
+      "targets": [
+        "KORE Group Holdings, Inc."
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-01071",
+      "merger_name": "CSE Crosscom \u2013 Progility",
+      "acquirers": [
+        "CSE CROSSCOM PTY LTD",
+        "CSE-Global (Australia) Pty Ltd"
+      ],
+      "targets": [
+        "PROGILITY PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 234,
+    "as_of": "2026-12-21",
+    "estimated_at": "2026-12-22",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 30,
+    "min_days": 19,
+    "max_days": 42,
+    "id_issued_estimated": "2026-11-21",
+    "id_issued_before": "2026-12-02",
+    "id_issued_after": "2026-11-09",
+    "min_days_witness": "WA-20067",
+    "max_days_witness": "WA-20064",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-11-21",
+    "confidence": "medium"
+  },
+  "og_card": "notified-to-the-accc.png"
+}
