@@ -11,6 +11,7 @@ import MateriallyIncompletePending from './MateriallyIncompletePending';
 import { formatDate } from '../utils/dates';
 import { mergerPath } from '../utils/slug';
 import { CARD } from '../utils/classNames';
+import { routePrefetch } from '../utils/prefetch';
 
 const HEADER_CELL = 'px-4 py-3 text-xs font-semibold text-gray-600 tracking-wide whitespace-nowrap';
 
@@ -96,6 +97,8 @@ function MergerListTable({ mergers, selectedIndex, isTracked, sortField, sortDir
                   if (e.target.closest('a, button')) return;
                   navigate(path);
                 }}
+                // On the row, which hears its link's focus events bubble.
+                {...routePrefetch(path)}
                 className={`align-top cursor-pointer transition-colors hover:bg-gray-900/[0.04] ${
                   idx === selectedIndex ? 'bg-primary/5' : ''
                 }`}

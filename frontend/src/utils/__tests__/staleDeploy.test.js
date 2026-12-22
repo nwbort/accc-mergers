@@ -84,6 +84,18 @@ describe('installStaleDeployReload', () => {
     expect(reload).toHaveBeenCalledTimes(1);
   });
 
+  it('reloads during a background load once the reader is waiting on a chunk', async () => {
+    const { reload, fail } = page();
+    let waiting = false;
+    await withoutReload(async () => {
+      expect(fail().defaultPrevented).toBe(false);
+      waiting = true; // clicked
+      expect(fail().defaultPrevented).toBe(true);
+    }, () => waiting);
+    vi.runAllTimers();
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
   it('backs off across reloads, then lets the failure through', () => {
     for (const delay of RELOAD_DELAYS_MS) {
       const { reload, fail } = page(); // each reload is a fresh page load

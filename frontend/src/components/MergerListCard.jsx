@@ -10,6 +10,7 @@ import { MERGER_STATUS } from '../constants/mergerStatus';
 import { mergerPath } from '../utils/slug';
 import { showsRefiledPill } from '../utils/mergerListView';
 import { MERGER_CARD_MOTION } from '../utils/classNames';
+import { routePrefetch } from '../utils/prefetch';
 
 /**
  * One merger in the /mergers card view, after the Android app's MergerCard:
@@ -72,6 +73,7 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
       tabIndex={0}
       aria-label={`View merger details for ${merger.merger_name}`}
       onClick={() => navigate(path)}
+      {...routePrefetch(path)}
       // A middle press opens the matter in a new tab (onAuxClick); stop it
       // also starting the browser's autoscroll.
       onMouseDown={(e) => {

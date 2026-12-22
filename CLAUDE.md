@@ -509,6 +509,10 @@ frontend/src/
 │                         #   conventions), timelineExtensions.js (where each extension sits
 │                         #   on the detail timeline), mergerListView.js, quarterlyReport.js
 │                         #   (reading helpers for quarterly.json), share.js (share-menu URLs),
+│                         #   prefetch.js (a page's chunk and data fetched once the pointer or
+│                         #   focus rests on a link: spread routePrefetch(path) on it. It calls
+│                         #   routes.js's prefetchRoute, not preloadRoute, whose failed chunk
+│                         #   reloads the tab (staleDeploy.js)),
 │                         #   trackEvent.js (the anonymous feature-usage ping to the signup
 │                         #   Worker's POST /event),
 │                         #   mergerTransition.js (the fade from one merger page to another,

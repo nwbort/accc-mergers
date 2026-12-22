@@ -12,6 +12,7 @@
 import { matchRoutes } from 'react-router';
 import { dataCache } from './utils/dataCache';
 import { lazyChunk } from './utils/lazyChunk';
+import { withoutReload } from './utils/staleDeploy';
 import {
   analysisFetch,
   commentaryFetch,
@@ -136,8 +137,21 @@ export function routeData(pathname) {
 export function preloadRoute(pathname) {
   return Promise.allSettled([
     routeFor(pathname).page.load(),
-    ...routeData(pathname)
-      .filter(([cacheKey]) => !dataCache.has(cacheKey))
-      .map(([cacheKey, url]) => dataCache.load(cacheKey, url)),
+    dataCache.preload(routeData(pathname)),
+  ]);
+}
+
+/** Whether the page the reader is on is still waiting for its chunk. */
+export const pageIsWaiting = () => !routeFor(window.location.pathname).page.loaded();
+
+/**
+ * preloadRoute for a page the reader may be about to open (utils/prefetch.js).
+ * A chunk that fails must not reload the tab for a hover, unless the reader
+ * has since clicked and is waiting for a page. Never rejects.
+ */
+export function prefetchRoute(pathname) {
+  return Promise.allSettled([
+    withoutReload(() => routeFor(pathname).page.load(), pageIsWaiting),
+    dataCache.preload(routeData(pathname)),
   ]);
 }

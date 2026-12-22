@@ -20,8 +20,9 @@ const OVERLAYS = [CommandPalette, KeyboardShortcutsHelp, NotificationPanel];
 /**
  * Fetch every overlay's chunk. Never rejects, and never reloads the tab: a
  * failure here is nothing the reader asked for, and opening the overlay tries
- * again.
+ * again. `isWanted` is withoutReload's, for a call that may come before the
+ * page's own chunk is in.
  */
-export function preloadOverlays() {
-  return withoutReload(() => Promise.allSettled(OVERLAYS.map((overlay) => overlay.load())));
+export function preloadOverlays(isWanted) {
+  return withoutReload(() => Promise.allSettled(OVERLAYS.map((overlay) => overlay.load())), isWanted);
 }

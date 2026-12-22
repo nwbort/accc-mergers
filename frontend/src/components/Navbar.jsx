@@ -8,6 +8,7 @@ import { NAVBAR_SOCIAL_PROFILE } from '../constants/socialProfiles';
 import NavLabel from './NavLabel';
 import { NAV_SCREENS } from '../constants/navScreens';
 import { NotificationPanel } from '../overlays';
+import { onIntent, prefetchOverlays, prefetchSearch, routePrefetch } from '../utils/prefetch';
 import {
   fullNavLinks,
   mainNavLinks,
@@ -42,6 +43,7 @@ function DesktopNavLink({ path, label, shortcut, active, showShortcutHint }) {
   return (
     <Link
       to={path}
+      {...routePrefetch(path)}
       aria-current={active ? 'page' : undefined}
       className={`${NAV_PILL} ${active ? NAV_PILL_ACTIVE : NAV_PILL_IDLE}`}
     >
@@ -379,6 +381,7 @@ function Navbar({ onOpenSearch }) {
                         <Link
                           key={path}
                           to={path}
+                          {...routePrefetch(path)}
                           aria-current={isActive(path) ? 'page' : undefined}
                           className={`block px-4 py-2.5 rounded-xl text-sm ${
                             isActive(path)
@@ -416,6 +419,7 @@ function Navbar({ onOpenSearch }) {
             )}
             <button
               onClick={onOpenSearch}
+              {...onIntent(prefetchSearch)}
               className={ICON_BUTTON}
               aria-label="Search"
             >
@@ -425,6 +429,7 @@ function Navbar({ onOpenSearch }) {
               <button
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={() => setNotificationPanelOpen(!notificationPanelOpen)}
+                {...onIntent(prefetchOverlays)}
                 className={`relative ${ICON_BUTTON} ${notificationPanelOpen ? 'bg-secondary-container text-on-secondary-container' : ''}`}
                 aria-expanded={notificationPanelOpen}
                 aria-label={`Notifications${unseenCount > 0 ? `, ${unseenCount} new` : ''}`}

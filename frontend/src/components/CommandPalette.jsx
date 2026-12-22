@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { SearchIcon } from '../icons';
-import { API_ENDPOINTS } from '../config';
+import { prefetchRoute } from '../routes';
 import { dataCache } from '../utils/dataCache';
-import { MERGERS_LIST_KEY } from '../utils/mergerList';
+import { industriesListFetch, mergersListFetch, partiesListFetch } from '../utils/pageData';
+import { INTENT_MS } from '../utils/prefetch';
 import { buildSearchIndex, searchMergers } from '../utils/searchIndex';
 import { industryPath, mergerPath, partyPath } from '../utils/slug';
 import { NAV_PAGES } from '../constants/navPages';
@@ -46,21 +47,10 @@ function shareBudget(matchCounts) {
 // `parties.json`'s { parties, total_parties }, `industries.json`'s
 // { industries }) under the same key its page uses, so the two share one
 // fetch.
-const MERGERS_SOURCE = {
-  cacheKey: MERGERS_LIST_KEY,
-  url: API_ENDPOINTS.mergersList,
-  field: 'mergers',
-};
-const PARTIES_SOURCE = {
-  cacheKey: 'parties-list',
-  url: API_ENDPOINTS.parties,
-  field: 'parties',
-};
-const INDUSTRIES_SOURCE = {
-  cacheKey: 'industries-list',
-  url: API_ENDPOINTS.industries,
-  field: 'industries',
-};
+const source = ([cacheKey, url], field) => ({ cacheKey, url, field });
+const MERGERS_SOURCE = source(mergersListFetch(), 'mergers');
+const PARTIES_SOURCE = source(partiesListFetch(), 'parties');
+const INDUSTRIES_SOURCE = source(industriesListFetch(), 'industries');
 
 function cachedList({ cacheKey, field }) {
   return dataCache.get(cacheKey)?.[field] || [];
@@ -86,16 +76,15 @@ function useCachedList(isOpen, source) {
 
   const { cacheKey, url, field } = source;
   useEffect(() => {
-    if (!isOpen || dataCache.has(cacheKey)) return;
-    fetch(url)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Failed to fetch ${field}`);
-        return res.json();
-      })
-      .then((json) => {
-        dataCache.set(cacheKey, json);
-        setList(json?.[field] || []);
-      })
+    if (!isOpen) return;
+    // load() joins a request already under way (the search button's prefetch).
+    // One that landed between the render and this effect is read from the
+    // cache here, or its "Loading…" row would never go.
+    const ready = dataCache.has(cacheKey)
+      ? Promise.resolve(dataCache.get(cacheKey))
+      : dataCache.load(cacheKey, url);
+    ready
+      .then((json) => setList(json?.[field] || []))
       .catch((err) => console.error(`Command palette failed to load ${field}:`, err))
       .finally(() => setLoading(false));
   }, [isOpen, cacheKey, url, field]);
@@ -343,9 +332,18 @@ export default function CommandPalette({ isOpen, onClose }) {
     selected?.scrollIntoView?.({ block: 'nearest' });
   }, [selectedIndex]);
 
-  if (!isOpen) return null;
+  const { key: selectedKey, path: selectedPath } = items[selectedIndex] ?? {};
 
-  const selectedKey = items[selectedIndex]?.key;
+  // Prefetch the highlighted result's page once the highlight rests. Not the
+  // row highlighted merely because the palette has just opened.
+  const highlightChosen = Boolean(trimmedQuery) || selectedIndex > 0;
+  useEffect(() => {
+    if (!isOpen || !selectedPath || !highlightChosen) return undefined;
+    const timer = setTimeout(() => prefetchRoute(selectedPath), INTENT_MS);
+    return () => clearTimeout(timer);
+  }, [isOpen, selectedPath, highlightChosen]);
+
+  if (!isOpen) return null;
 
   return (
     <div
