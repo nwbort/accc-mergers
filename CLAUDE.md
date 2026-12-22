@@ -928,7 +928,12 @@ conditions itself. Push to `main`. From that one edit:
   `tribunal-decided` milestone (`--dry-run` shows the wording first);
 - the next digest leads with it: its own first section on /digest, the email's
   subject, lede and a "Refusal upheld" / "Cleared on appeal" chip, and the
-  LinkedIn digest post's headline (`send_weekly_email.tribunal_decisions`).
+  LinkedIn digest post's headline (`send_weekly_email.tribunal_decisions`);
+- the detail page links the decision from the appeal card, a "Tribunal
+  determination" header pill and the At a glance row, once a Tribunal-issued
+  decision dated on or after `concluded_date` is in `documents[]`: the summary
+  until the full reasons are listed, then those
+  (`getTribunalDecisionDocUrl` in `utils/mergerOutcome.js`).
 
 `/merged` only shows it if the deck is not frozen at an earlier date
 (`FREEZE_AFTER` in `outputs/merged.py`): its long-war card ends with the

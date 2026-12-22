@@ -130,6 +130,28 @@ describe('MergerDetail tribunal appeals', () => {
     expect(screen.getByText('RACWA · Non-confidential · ACT 4 of 2026')).toBeInTheDocument();
   });
 
+  it('links the decision from the card and the header once the Tribunal has decided', async () => {
+    const applied = matter('ACT 3 of 2026', 'IAG', '2026-10-01', 'https://example.test/iag.pdf');
+    const decided = {
+      ...applied,
+      status: 'concluded',
+      outcome: 'set_aside',
+      effective_determination: 'Approved',
+      concluded_date: '2026-12-22',
+      documents: [
+        { date: '2026-12-22', filed_by: '-', description: 'Summary of Determination', url_gh: '/summary.pdf' },
+        ...applied.documents,
+      ],
+    };
+    renderMerger({ ...merger([decided]), under_appeal: false, appeal: decided });
+
+    expect(await screen.findByRole('link', { name: /Tribunal decision on the appeal filed by IAG/ }))
+      .toHaveAttribute('href', '/summary.pdf');
+    expect(screen.getByRole('link', { name: /^View the Tribunal determination document/ }))
+      .toHaveAttribute('href', '/summary.pdf');
+    expect(screen.queryByRole('link', { name: /appeal document/ })).toBeNull();
+  });
+
   it('keeps the single-matter wording when there is one matter', async () => {
     renderMerger(merger([
       matter('ACT 3 of 2026', 'IAG', '2026-10-01', 'https://example.test/iag.pdf'),

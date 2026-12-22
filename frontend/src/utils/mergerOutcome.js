@@ -234,10 +234,11 @@ function latestEvent(events, predicate) {
 /**
  * The document that carries the ACCC's reasons: a Phase 2 matter publishes a
  * separate statement of reasons, everything else puts them in the
- * determination itself.
+ * determination itself. The Tribunal's documents share the timeline and can
+ * be titled the same way, so they are left out.
  */
 export function getDeterminationDocUrl(merger) {
-  const events = merger?.events || [];
+  const events = (merger?.events || []).filter((e) => !e.is_appeal);
   if (merger?.phase_2_determination) {
     const statement = latestEvent(
       events,
@@ -246,4 +247,69 @@ export function getDeterminationDocUrl(merger) {
     if (statement) return statement.url_gh;
   }
   return latestEvent(events, (e) => e.is_determination_event)?.url_gh ?? null;
+}
+
+/**
+ * The same for the Phase 2 determination in particular, which on a matter
+ * that went on to the public benefit phase is not the latest one.
+ */
+export function getPhase2DeterminationDocUrl(merger) {
+  if (!merger?.phase_2_determination) return null;
+  const applied = merger.public_benefit_application_date;
+  return getDeterminationDocUrl({
+    ...merger,
+    events: (merger.events || []).filter((e) => e.phase !== 'Public benefit'
+      && !(applied && (e.date || '') > applied)),
+  });
+}
+
+// How well a Tribunal document answers "what did it decide, and why?": its
+// full reasons, then the determination itself, then the summary it hands down
+// while the full document is being cleared for publication. 0 is not a
+// decision at all.
+function decisionDocumentRank(description = '') {
+  if (!/\b(determination|decision|reasons|judgment)\b/i.test(description)) return 0;
+  if (/\bsummary\b/i.test(description)) return 1;
+  return /\breasons\b/i.test(description) ? 3 : 2;
+}
+
+// The Tribunal's own documents have no filer, or a placeholder dash.
+const isTribunalIssued = (doc) => /^[\s\-–—]*$|tribunal/i.test(doc.filed_by ?? '');
+
+/**
+ * The Tribunal's decision on one of its matters (an entry of `appeals`), or
+ * null while there isn't one. Links the summary until the full document is
+ * published, then that.
+ *
+ * Only documents from the day the matter concluded count: the Tribunal titles
+ * its rulings along the way "Determination" too (MN-01068 has two).
+ */
+export function getTribunalDecisionDocUrl(appeal) {
+  if (appeal?.status !== APPEAL_STATUS.CONCLUDED
+    || !appeal.concluded_date
+    || appeal.outcome === APPEAL_OUTCOME.WITHDRAWN) return null;
+  const concluded = appeal.concluded_date.slice(0, 10);
+  const best = (appeal.documents || [])
+    .map((doc) => ({
+      url: doc.url_gh || doc.url,
+      date: (doc.date || '').slice(0, 10),
+      rank: isTribunalIssued(doc) ? decisionDocumentRank(doc.description) : 0,
+    }))
+    .filter((doc) => doc.url && doc.rank && doc.date >= concluded)
+    // Between equals the earliest, so a later ruling on costs doesn't take over.
+    .sort((a, b) => b.rank - a.rank || a.date.localeCompare(b.date))[0];
+  return best?.url ?? null;
+}
+
+/**
+ * The document behind getTribunalDecision: with several matters, one that
+ * reached the outcome the merger-level `appeal` summary reports.
+ */
+export function getMergerTribunalDecisionDocUrl(merger) {
+  if (!getTribunalDecision(merger)) return null;
+  for (const appeal of merger.appeals || []) {
+    const url = appeal.outcome === merger.appeal.outcome && getTribunalDecisionDocUrl(appeal);
+    if (url) return url;
+  }
+  return null;
 }

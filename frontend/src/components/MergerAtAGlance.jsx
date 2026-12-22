@@ -4,7 +4,12 @@ import { formatDateMedium, isDatePast } from '../utils/dates';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 import { APPEAL_STATUS, APPEAL_OUTCOME_LABELS } from '../constants/appeal';
 import { judicialReviewState } from '../constants/judicialReview';
-import { getTribunalDecision } from '../utils/mergerOutcome';
+import {
+  getDeterminationDocUrl,
+  getMergerTribunalDecisionDocUrl,
+  getPhase2DeterminationDocUrl,
+  getTribunalDecision,
+} from '../utils/mergerOutcome';
 
 const sameDay = (a, b) => (a || '').slice(0, 10) === (b || '').slice(0, 10);
 
@@ -17,10 +22,10 @@ const sameDay = (a, b) => (a || '').slice(0, 10) === (b || '').slice(0, 10);
  */
 function factRows(merger) {
   const rows = [];
-  const add = (label, value, on) => { if (value) rows.push({ label, value, on }); };
+  const add = (label, value, on, url) => { if (value) rows.push({ label, value, on, url }); };
   const date = (value) => (value ? formatDateMedium(value) : null);
-  // An outcome, with its date set beneath it.
-  const addOutcome = (label, outcome, value) => add(label, outcome, date(value));
+  // An outcome linked to the document it was given in, its date beneath it.
+  const addOutcome = (label, outcome, value, url) => add(label, outcome, date(value), url);
 
   add(merger.is_waiver ? 'Applied' : 'Notified', date(merger.effective_notification_datetime));
   if (merger.original_notification_datetime
@@ -31,7 +36,8 @@ function factRows(merger) {
     add('Referred to phase 2', date(merger.phase_1_determination_date));
   }
   if (merger.phase_2_determination) {
-    addOutcome('Phase 2 determination', merger.phase_2_determination, merger.phase_2_determination_date);
+    addOutcome('Phase 2 determination', merger.phase_2_determination,
+      merger.phase_2_determination_date, getPhase2DeterminationDocUrl(merger));
   }
   add('Public benefit application', date(merger.public_benefit_application_date));
   const tribunalDecision = getTribunalDecision(merger);
@@ -41,9 +47,11 @@ function factRows(merger) {
     // when it is the phase 2 determination above.
     if (merger.accc_determination && !(merger.phase_2_determination
       && sameDay(merger.phase_2_determination_date, merger.determination_publication_date))) {
-      addOutcome('ACCC determination', merger.accc_determination, merger.determination_publication_date);
+      addOutcome('ACCC determination', merger.accc_determination,
+        merger.determination_publication_date, getDeterminationDocUrl(merger));
     }
-    addOutcome('Tribunal decision', tribunalDecision.outcome, tribunalDecision.date);
+    addOutcome('Tribunal determination', tribunalDecision.outcome,
+      tribunalDecision.date, getMergerTribunalDecisionDocUrl(merger));
   } else if (merger.determination_publication_date) {
     add('Determined', date(merger.determination_publication_date));
   } else if (
@@ -79,11 +87,22 @@ function MergerAtAGlance({ merger, showDeterminationField, determinationDocUrl, 
     <section className={`${CARD} p-6`} aria-labelledby="at-a-glance-heading">
       <h2 id="at-a-glance-heading" className={`${CARD_TITLE} mb-2`}>At a glance</h2>
       <dl className="divide-y divide-surface-container-high">
-        {rows.map(({ label, value, on }) => (
+        {rows.map(({ label, value, on, url }) => (
           <div key={label} className="flex items-baseline justify-between gap-4 py-2.5">
             <dt className="text-sm text-gray-600">{label}</dt>
             <dd className="text-sm font-semibold text-gray-900 text-right tabular-nums">
-              {value}
+              {url ? (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK}
+                  aria-label={`${label}: ${value} (document, opens in new tab)`}
+                >
+                  {value}
+                  <ExternalLinkIcon />
+                </a>
+              ) : value}
               {on && <>{' '}<span className="block text-xs font-normal text-gray-600">{on}</span></>}
             </dd>
           </div>

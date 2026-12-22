@@ -3,6 +3,9 @@ import {
   getDecidedOutcome,
   getHeaderStatus,
   getDeterminationDocUrl,
+  getMergerTribunalDecisionDocUrl,
+  getPhase2DeterminationDocUrl,
+  getTribunalDecisionDocUrl,
   getOutcomeText,
   getPhaseStatus,
 } from '../mergerOutcome';
@@ -154,6 +157,92 @@ describe('getDeterminationDocUrl', () => {
   it('returns null when no document is attached', () => {
     expect(getDeterminationDocUrl({ events: [] })).toBeNull();
     expect(getDeterminationDocUrl({})).toBeNull();
+  });
+
+  it("never takes the Tribunal's reasons for the ACCC's", () => {
+    expect(
+      getDeterminationDocUrl({
+        phase_2_determination: 'Not approved',
+        events: [
+          { date: '2026-12-22', title: 'Statement of reasons', is_appeal: true, url_gh: '/tribunal.pdf' },
+          { date: '2026-06-30', title: 'Statement of reasons', url_gh: '/accc.pdf' },
+        ],
+      })
+    ).toBe('/accc.pdf');
+  });
+});
+
+describe('getPhase2DeterminationDocUrl', () => {
+  it('stays on the Phase 2 document after a public benefit determination', () => {
+    const events = [
+      { date: '2026-09-22T12:00:00Z', title: 'Statement of reasons', phase: 'Phase 2', url_gh: '/p2.pdf' },
+      { date: '2026-12-14T12:00:00Z', title: 'Statement of reasons', phase: 'Public benefit', url_gh: '/pb.pdf' },
+      { date: '2026-12-14T12:00:00Z', title: 'Statement of reasons', phase: null, url_gh: '/pb2.pdf' },
+    ];
+    expect(getPhase2DeterminationDocUrl({
+      phase_2_determination: 'Not approved',
+      public_benefit_application_date: '2026-10-05T12:00:00Z',
+      events,
+    })).toBe('/p2.pdf');
+    expect(getPhase2DeterminationDocUrl({ events })).toBeNull();
+  });
+});
+
+describe('getTribunalDecisionDocUrl', () => {
+  const doc = (date, description, url_gh, filed_by = '-') => ({ date, description, url_gh, filed_by });
+  // MN-01068: interlocutory rulings are titled "Determination" too.
+  const early = [
+    doc('2026-09-24', 'Determination', '/interlocutory.pdf'),
+    doc('2026-07-15', 'Application for review', '/application.pdf', 'Coles Supermarkets'),
+  ];
+  const summary = doc('2026-12-22', 'Summary of Determination', '/summary.pdf');
+  const decided = (documents, extra) => ({
+    status: 'concluded', outcome: 'set_aside', concluded_date: '2026-12-22', documents, ...extra,
+  });
+
+  it('links the summary until the full document is published', () => {
+    expect(getTribunalDecisionDocUrl(decided([summary, ...early]))).toBe('/summary.pdf');
+  });
+
+  it.each([
+    ['Determination', '2026-12-22'],
+    ['Reasons for Determination', '2027-01-15'],
+    ['Reasons for Judgment', '2027-01-15'],
+  ])('then links the full one (%s, %s)', (description, date) => {
+    expect(getTribunalDecisionDocUrl(decided([summary, doc(date, description, '/full.pdf'), ...early])))
+      .toBe('/full.pdf');
+  });
+
+  it('prefers the reasons to the bare determination, and the first to a later ruling', () => {
+    expect(getTribunalDecisionDocUrl(decided([
+      doc('2027-02-10', 'Reasons for determination', '/costs.pdf'),
+      doc('2026-12-22', 'Reasons for determination', '/reasons.pdf'),
+      doc('2026-12-22', 'Determination', '/determination.pdf'),
+    ]))).toBe('/reasons.pdf');
+  });
+
+  it("ignores directions, a party's documents and earlier rulings", () => {
+    expect(getTribunalDecisionDocUrl(decided([
+      doc('2026-12-23', 'Directions', '/directions.pdf'),
+      doc('2026-12-23', 'Submissions on the determination', '/party.pdf', 'Coles Supermarkets'),
+      ...early,
+    ]))).toBeNull();
+  });
+
+  it('has nothing for a live or withdrawn matter', () => {
+    expect(getTribunalDecisionDocUrl(decided([summary], { status: 'current' }))).toBeNull();
+    expect(getTribunalDecisionDocUrl(decided([summary], { outcome: 'withdrawn' }))).toBeNull();
+    expect(getTribunalDecisionDocUrl(null)).toBeNull();
+  });
+
+  it('reads the merger-level document from a matter that reached its outcome', () => {
+    const appeals = [
+      decided([summary], { outcome: 'dismissed' }),
+      decided([doc('2026-12-22', 'Determination', '/deciding.pdf')]),
+    ];
+    const appeal = { status: 'concluded', outcome: 'set_aside', effective_determination: 'Approved' };
+    expect(getMergerTribunalDecisionDocUrl({ appeal, appeals })).toBe('/deciding.pdf');
+    expect(getMergerTribunalDecisionDocUrl({ appeal: { status: 'current' }, appeals })).toBeNull();
   });
 });
 
