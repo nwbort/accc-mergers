@@ -32,7 +32,7 @@ import { eventAnchorId, ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor'
 import { PROSE_MARKDOWN, CARD, CARD_TITLE, SECTION_HEADING, CALLOUT_CARD_LINK } from '../utils/classNames';
 import { slugify, mergerPath, industryPath, partyPath } from '../utils/slug';
 import { mergerMeta } from '../utils/pageMeta';
-import { getDecidedOutcome, getHeaderStatus, getPhaseStatus, getDeterminationDocUrl, determinationForEvent } from '../utils/mergerOutcome';
+import { getDecidedOutcome, getHeaderStatus, getPhaseStatus, getDeterminationDocUrl, getTribunalDecisionDocUrl, getMergerTribunalDecisionDocUrl, determinationForEvent } from '../utils/mergerOutcome';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 import { RESTORE_LIST_POSITION_STATE } from '../utils/mergerListPosition';
 import { APPEAL_TYPE_LABELS, DEFAULT_APPEAL_LABEL, APPEAL_STATUS, APPEAL_OUTCOME_LABELS } from '../constants/appeal';
@@ -62,8 +62,9 @@ function relatedMergerLabel(related) {
     || RELATED_MERGER_LABELS.refiled_from;
 }
 
-// The document an appeal card links to: the application that started the
-// tribunal matter, rather than the matter page itself. Tribunal document lists
+// The document an appeal card links to until the Tribunal has decided (then it
+// is the decision, getTribunalDecisionDocUrl): the application that started
+// the tribunal matter, rather than the matter page itself. Tribunal document lists
 // aren't reliably date-sorted, so match on the description instead of
 // assuming a fixed position — loosely, since applicants word it differently
 // ("Application for Review", "Application to Tribunal for Review") — and fall
@@ -440,6 +441,7 @@ function MergerDetail() {
   // place the outcome appears.
   const showDeterminationField = Boolean(merger.accc_determination) && !decidedOutcome;
   const determinationDocUrl = getDeterminationDocUrl(merger);
+  const tribunalDecisionDocUrl = getMergerTribunalDecisionDocUrl(merger);
   // The hero's links are pills beside Track and Share, in the same tone.
   const heroButtons = HEADER_BUTTON_VARIANTS[headerStyle.tone];
   const heroLinkClass = `${HEADER_BUTTON_BASE} ${heroButtons.inactive} ${heroButtons.focus || ''}`;
@@ -549,6 +551,18 @@ function MergerDetail() {
                 <ExternalLinkIcon />
               </a>
             )}
+            {tribunalDecisionDocUrl && (
+              <a
+                href={tribunalDecisionDocUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={heroLinkClass}
+                aria-label={`View the Tribunal determination document for ${merger.merger_name}`}
+              >
+                Tribunal determination
+                <ExternalLinkIcon />
+              </a>
+            )}
           </div>
         </header>
 
@@ -625,12 +639,13 @@ function MergerDetail() {
         <PreNotificationEstimate merger={merger} />
 
         {/* Tribunal appeal links, one per matter — mirror the related-merger
-            link styling, but point to the appeal document itself (e.g. the
-            Application for Review) rather than the tribunal matter page, which
+            link styling, but point to the Tribunal's decision once there is
+            one, and until then the Application for Review, rather than the tribunal matter page, which
             is linked from the "Tribunal appeal" field in the header card
             instead. */}
         {tribunalMatters.map((appeal, i) => {
-          const url = appealDocumentUrl(appeal);
+          const decisionUrl = getTribunalDecisionDocUrl(appeal);
+          const url = decisionUrl ?? appealDocumentUrl(appeal);
           if (!url) return null;
           return (
             <a
@@ -639,7 +654,7 @@ function MergerDetail() {
               target="_blank"
               rel="noopener noreferrer"
               className={`${CALLOUT_CARD_LINK} group`}
-              aria-label={`View the appeal document${appeal.appellant ? ` filed by ${appeal.appellant}` : ''}${appeal.tribunal_number ? ` (${appeal.tribunal_number})` : ''}`}
+              aria-label={`View the ${decisionUrl ? 'Tribunal decision on the appeal' : 'appeal document'}${appeal.appellant ? ` filed by ${appeal.appellant}` : ''}${appeal.tribunal_number ? ` (${appeal.tribunal_number})` : ''}`}
             >
               {/* The digest's appeal pentagon, with the gavel AppealBadge wears. */}
               <SectionIcon shape="pentagon" icon={GavelIcon} tone="amber" turn />

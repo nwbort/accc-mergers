@@ -60,9 +60,26 @@ describe('MergerAtAGlance', () => {
     it('gives its decision its own row, without needing an event for it', () => {
       glance({ ...refused, appeal: appeal(), events: [] });
       expectOutcome('Phase 2 determination', 'Not approved', '01 Jul 2026');
-      expectOutcome('Tribunal decision', 'Approved', '22 Dec 2026');
+      expectOutcome('Tribunal determination', 'Approved', '22 Dec 2026');
       expect(screen.queryByText('Determined')).toBeNull();
       expect(screen.queryByText('ACCC determination')).toBeNull();
+    });
+
+    it('links each outcome to its own document', () => {
+      const decided = appeal();
+      glance({
+        ...refused,
+        appeal: decided,
+        appeals: [{
+          ...decided,
+          documents: [{ date: '2026-12-22', filed_by: '-', description: 'Summary of Determination', url_gh: '/tribunal.pdf' }],
+        }],
+        events: [
+          { date: '2026-06-30T12:00:00Z', title: 'Phase 2 determination', phase: 'Phase 2', is_determination_event: true, url_gh: '/accc.pdf' },
+        ],
+      });
+      expect(screen.getByRole('link', { name: /^Phase 2 determination: Not approved/ })).toHaveAttribute('href', '/accc.pdf');
+      expect(screen.getByRole('link', { name: /^Tribunal determination: Approved/ })).toHaveAttribute('href', '/tribunal.pdf');
     });
 
     it('names the ACCC determination when phase 2 has not already given it', () => {
@@ -73,7 +90,7 @@ describe('MergerAtAGlance', () => {
         appeal: appeal({ effective_determination: 'Not approved' }),
       });
       expectOutcome('ACCC determination', 'Approved', '01 Jul 2026');
-      expectOutcome('Tribunal decision', 'Not approved', '22 Dec 2026');
+      expectOutcome('Tribunal determination', 'Not approved', '22 Dec 2026');
     });
 
     it.each([
@@ -82,7 +99,7 @@ describe('MergerAtAGlance', () => {
       ['no word on what stands', { effective_determination: null }, 'ACCC decision set aside'],
     ])('reads %s', (_, overrides, expected) => {
       glance({ ...refused, appeal: appeal(overrides) });
-      expectOutcome('Tribunal decision', expected, '22 Dec 2026');
+      expectOutcome('Tribunal determination', expected, '22 Dec 2026');
     });
 
     it.each([
@@ -90,7 +107,7 @@ describe('MergerAtAGlance', () => {
       ['withdrawn', { outcome: 'withdrawn', effective_determination: 'Not approved' }],
     ])('adds nothing for a %s review', (_, overrides) => {
       glance({ ...refused, appeal: appeal(overrides) });
-      expect(screen.queryByText('Tribunal decision')).toBeNull();
+      expect(screen.queryByText('Tribunal determination')).toBeNull();
       expect(within(row('Determined')).getByText('01 Jul 2026')).toBeInTheDocument();
     });
   });

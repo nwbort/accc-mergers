@@ -982,13 +982,24 @@ class TestConcludedMatters:
         )
 
     def test_grace_period_boundary(self):
-        record = self._record(concluded_date='2026-10-05')   # 30 days before TODAY
+        record = self._record(concluded_date='2026-09-20')   # 45 days before TODAY
         assert not scrape_tribunal.is_settled(record, today=self.TODAY)
-        record['concluded_date'] = '2026-10-04'
+        record['concluded_date'] = '2026-09-19'
         assert scrape_tribunal.is_settled(record, today=self.TODAY)
 
     def test_no_concluded_date_has_no_grace(self):
         assert scrape_tribunal.is_settled(self._record(concluded_date=None), today=self.TODAY)
+
+    def test_only_a_summary_is_never_settled(self):
+        record = self._record(concluded_date='2026-01-10')
+        ruling = {'date': '2025-12-01', 'filed_by': '-', 'description': 'Determination'}
+        summary = {'date': '2026-01-10', 'filed_by': '-', 'description': 'Summary of Determination'}
+        party = {'date': '2026-01-20', 'filed_by': 'Coles', 'description': 'Submissions on reasons'}
+        record['documents'] = [party, summary, ruling]
+        assert not scrape_tribunal.is_settled(record, today=self.TODAY)
+        record['documents'].append(
+            {'date': '2026-03-01', 'filed_by': None, 'description': 'Reasons for Determination'})
+        assert scrape_tribunal.is_settled(record, today=self.TODAY)
 
     def test_unmirrored_document_is_not_settled(self):
         record = self._record()

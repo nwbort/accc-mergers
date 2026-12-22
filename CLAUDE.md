@@ -617,7 +617,8 @@ scripts/                  # A Python package — entry points run as `python -m 
 │   ├── scrape_tribunal.py # Scrape Australian Competition Tribunal matter pages (drives a
 │                         #   real Chrome via nodriver; deps in requirements-tribunal.txt)
 │                         #   Skips a concluded matter once its documents are mirrored and
-│                         #   30 days have passed since concluded_date (--include-concluded)
+│                         #   45 days have passed since concluded_date, and for as long as
+│                         #   only a summary of the decision is out (--include-concluded)
 │   ├── comcourts_portal.py # Fetch + parse a Federal Court file on the Commonwealth Courts
 │                         #   Portal (plain urllib; ported from nwbort/scrape-fed)
 │   └── scrape_federal_court.py # Fill judicial_reviews.json's portal blocks; mirrors orders
@@ -928,7 +929,12 @@ conditions itself. Push to `main`. From that one edit:
   `tribunal-decided` milestone (`--dry-run` shows the wording first);
 - the next digest leads with it: its own first section on /digest, the email's
   subject, lede and a "Refusal upheld" / "Cleared on appeal" chip, and the
-  LinkedIn digest post's headline (`send_weekly_email.tribunal_decisions`).
+  LinkedIn digest post's headline (`send_weekly_email.tribunal_decisions`);
+- the detail page links the decision from the appeal card, a "Tribunal
+  determination" header pill and the At a glance row, once a Tribunal-issued
+  decision dated on or after `concluded_date` is in `documents[]`: the summary
+  until the full reasons are listed, then those
+  (`getTribunalDecisionDocUrl` in `utils/mergerOutcome.js`).
 
 `/merged` only shows it if the deck is not frozen at an earlier date
 (`FREEZE_AFTER` in `outputs/merged.py`): its long-war card ends with the
