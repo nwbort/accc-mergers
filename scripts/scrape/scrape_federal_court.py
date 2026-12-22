@@ -113,14 +113,16 @@ def file_ref(record: dict) -> dict | None:
 
 
 def unmirrored_urls(record: dict) -> list[str]:
-    """Every order or judgment on file that has no local copy yet."""
+    """Every mirrorable order or judgment on file that has no local copy yet."""
     return [
         item["url"]
         for app in (record.get("portal") or {}).get("applications") or []
         for event in app.get("events") or []
         for kind in ("orders", "judgments")
         for item in event.get(kind) or []
-        if item.get("url") and not item.get("url_gh")
+        if item.get("url")
+        and not item.get("url_gh")
+        and (kind != "orders" or is_portal_url(item["url"]))
     ]
 
 

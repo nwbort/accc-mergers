@@ -1272,3 +1272,50 @@ class TestFollowRedirects:
 
     def test_a_loop_terminates(self):
         assert scrape_tribunal.follow_redirects('a', {'a': 'b', 'b': 'a'}) == 'b'
+
+
+class TestSettlementAndAtomicDownload:
+    def test_off_domain_link_does_not_block_settlement(self):
+        from datetime import date
+
+        record = {
+            'status': 'concluded',
+            'concluded_date': '2026-01-01',
+            'documents': [
+                {
+                    'url': 'https://www.fedcourt.gov.au/file-store/Competition-Tribunal/bundle.pdf',
+                    'description': 'Joint document bundle of authorities',
+                },
+            ],
+        }
+        assert scrape_tribunal.unmirrored_documents(record) == []
+        assert scrape_tribunal.is_settled(record, today=date(2026, 6, 1)) is True
+
+    def test_mirrorable_tribunal_and_judgment_links_still_block_settlement(self):
+        record = {
+            'status': 'concluded',
+            'concluded_date': '2026-01-01',
+            'documents': [
+                {'url': 'https://www.competitiontribunal.gov.au/__data/assets/pdf_file/0001/1/doc.pdf'},
+                {'url': DECISION_URL},
+            ],
+        }
+        assert len(scrape_tribunal.unmirrored_documents(record)) == 2
+
+    def test_interrupted_download_does_not_leave_partial_file(self, tmp_path, monkeypatch):
+        import requests
+
+        monkeypatch.setattr(scrape_tribunal, 'MATTERS_DIR', tmp_path)
+
+        class BrokenResponse:
+            def raise_for_status(self):
+                pass
+
+            def iter_content(self, chunk_size=8192):
+                yield b'%PDF-1.7 partial'
+                raise requests.ConnectionError('dropped mid-stream')
+
+        monkeypatch.setattr(scrape_tribunal.requests, 'get', lambda *a, **kw: BrokenResponse())
+        url = 'https://www.competitiontribunal.gov.au/__data/assets/pdf_file/0001/1/doc.pdf'
+        assert scrape_tribunal.download_document('MN-0001', url) is None
+        assert list((tmp_path / 'MN-0001').iterdir()) == []

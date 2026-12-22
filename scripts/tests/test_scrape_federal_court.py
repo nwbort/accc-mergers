@@ -488,3 +488,19 @@ class TestMaintenanceNotice:
         session, _ = self._session(monkeypatch, [notice, notice])
         with pytest.raises(portal.FetchError, match='maintenance notice'):
             session.get_html(ACTIONS)
+
+
+def test_off_portal_order_does_not_block_settlement():
+    record = {
+        'status': 'concluded',
+        'portal': {
+            'applications': [{
+                'events': [{
+                    'orders': [{'url': 'https://example.com/external.pdf'}],
+                    'judgments': [],
+                }],
+            }],
+        },
+    }
+    assert fc.unmirrored_urls(record) == []
+    assert fc.is_settled(record) is True

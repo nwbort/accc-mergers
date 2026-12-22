@@ -572,6 +572,7 @@ def download_document(
     if extra_headers:
         headers.update(extra_headers)
 
+    part_path = local_path.with_name(f".{local_path.name}.part")
     try:
         local_path.parent.mkdir(parents=True, exist_ok=True)
         resp = requests.get(
@@ -588,15 +589,18 @@ def download_document(
                 file=sys.stderr,
             )
             return None
-        with open(local_path, "wb") as f:
+        with open(part_path, "wb") as f:
             if first:
                 f.write(first)
             for chunk in chunks:
                 f.write(chunk)
+        part_path.replace(local_path)
     except requests.RequestException as e:
+        part_path.unlink(missing_ok=True)
         print(f"    Warning: failed to download {url}: {e}", file=sys.stderr)
         return None
     except OSError as e:
+        part_path.unlink(missing_ok=True)
         print(f"    Warning: failed to save {local_path}: {e}", file=sys.stderr)
         return None
 
@@ -1591,11 +1595,17 @@ def awaiting_full_decision(record: dict) -> bool:
 
 
 def unmirrored_documents(record: dict) -> list[str]:
-    """Every document on file with a link but no local copy yet."""
+    """Every mirrorable document on file with a link but no local copy yet.
+
+    Off-domain links are deliberately never mirrored (see ``is_safe_document_url``),
+    so they must not keep a concluded matter unsettled forever.
+    """
     return [
         doc["url"]
         for doc in record.get("documents") or []
-        if doc.get("url") and not doc.get("url_gh")
+        if doc.get("url")
+        and not doc.get("url_gh")
+        and is_safe_document_url(doc["url"])
     ]
 
 
@@ -1786,6 +1796,8 @@ async def scrape_matters(
                             )
                             or tab
                         )
+                        # Refresh cookies if we fall back to requests below.
+                        session_headers = None
                         url_gh = await download_document_via_browser(
                             tab, mid, doc["url"]
                         )
