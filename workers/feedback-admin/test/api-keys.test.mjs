@@ -9,6 +9,7 @@ import {
   generateKey,
   hashKey,
   keyHint,
+  parseArgs,
   revokeSql,
   usageSql,
 } from '../scripts/api-keys.mjs';
@@ -56,4 +57,36 @@ test('usage takes only a sane number of days', () => {
   assert.match(usageSql(30), /-30 days/);
   assert.throws(() => usageSql('30; DROP TABLE api_usage'));
   assert.throws(() => usageSql(0));
+});
+
+test('parseArgs accepts both --flag value and --flag=value and rejects malformed flags', () => {
+  assert.deepEqual(parseArgs(['revoke', 'smith-legal', '--key', 'mfyi_live_3f9a1c']), {
+    command: 'revoke',
+    label: 'smith-legal',
+    local: false,
+    key: 'mfyi_live_3f9a1c',
+    days: undefined,
+  });
+  assert.deepEqual(parseArgs(['revoke', 'smith-legal', '--key=mfyi_live_3f9a1c', '--local']), {
+    command: 'revoke',
+    label: 'smith-legal',
+    local: true,
+    key: 'mfyi_live_3f9a1c',
+    days: undefined,
+  });
+  assert.deepEqual(parseArgs(['usage', '--days=90']), {
+    command: 'usage',
+    label: undefined,
+    local: false,
+    key: undefined,
+    days: '90',
+  });
+
+  // Malformed flags must throw rather than silently revoking every key.
+  assert.throws(() => parseArgs(['revoke', 'smith-legal', '--key']));
+  assert.throws(() => parseArgs(['revoke', 'smith-legal', '--key=']));
+  assert.throws(() => parseArgs(['revoke', 'smith-legal', '--key', '--local']));
+  assert.throws(() => parseArgs(['revoke', 'smith-legal', '--keys', 'mfyi_live_3f9a1c']));
+  assert.throws(() => parseArgs(['usage', '--days']));
+  assert.throws(() => parseArgs(['list', '--key', 'mfyi_live_3f9a1c']));
 });

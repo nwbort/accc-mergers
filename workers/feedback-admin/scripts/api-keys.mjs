@@ -89,14 +89,56 @@ function d1(sql, { local }) {
   return first || { results: [], meta: {} };
 }
 
+export function parseArgs(argv) {
+  let local = false;
+  const flags = {};
+  const positionals = [];
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--local') {
+      local = true;
+      continue;
+    }
+    if (arg.startsWith('--')) {
+      const eq = arg.indexOf('=');
+      let name;
+      let value;
+      if (eq !== -1) {
+        name = arg.slice(0, eq);
+        value = arg.slice(eq + 1);
+      } else {
+        name = arg;
+        value = argv[i + 1];
+        i += 1;
+      }
+      if (name !== '--key' && name !== '--days') {
+        throw new Error(`Unknown option: ${name}`);
+      }
+      if (!value || value.startsWith('--')) {
+        throw new Error(`${name} requires a value`);
+      }
+      flags[name] = value;
+      continue;
+    }
+    positionals.push(arg);
+  }
+
+  const [command, label, ...extra] = positionals;
+  if (extra.length) {
+    throw new Error(`Unexpected argument(s): ${extra.join(' ')}`);
+  }
+  if (flags['--key'] !== undefined && command !== 'revoke') {
+    throw new Error('--key is only valid with the revoke command');
+  }
+  if (flags['--days'] !== undefined && command !== 'usage') {
+    throw new Error('--days is only valid with the usage command');
+  }
+  return { command, label, local, key: flags['--key'], days: flags['--days'] };
+}
+
 function main(argv) {
-  const local = argv.includes('--local');
-  const rest = argv.filter((a) => a !== '--local');
-  const flag = (name) => {
-    const i = rest.indexOf(name);
-    return i === -1 ? undefined : rest[i + 1];
-  };
-  const [command, label] = rest;
+  const { command, label, local, key: hint, days } = parseArgs(argv);
 
   switch (command) {
     case 'create': {
@@ -109,7 +151,6 @@ function main(argv) {
       return;
     }
     case 'revoke': {
-      const hint = flag('--key');
       // RETURNING rather than meta.changes, which local D1 doesn't report.
       const { results } = d1(revokeSql(label, hint), { local });
       console.log(
@@ -126,7 +167,7 @@ function main(argv) {
       return;
     }
     case 'usage': {
-      const { results } = d1(usageSql(flag('--days') ?? 30), { local });
+      const { results } = d1(usageSql(days ?? 30), { local });
       if (!results.length) return console.log('No API requests in that period.');
       console.table(results);
       return;

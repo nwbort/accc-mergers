@@ -4,13 +4,14 @@ const CORS = {
   "Access-Control-Allow-Headers": "x-secret",
 };
 
-function timingSafeEqual(a, b) {
+async function timingSafeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string") return false;
   const enc = new TextEncoder();
-  const ab = enc.encode(a);
-  const bb = enc.encode(b);
-  if (ab.byteLength !== bb.byteLength) return false;
-  return crypto.subtle.timingSafeEqual(ab, bb);
+  const [ah, bh] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  return crypto.subtle.timingSafeEqual(ah, bh);
 }
 
 export default {
@@ -21,7 +22,7 @@ export default {
 
     // Fail closed when SECRET is not configured: two empty strings would
     // otherwise compare equal and let a request with no header straight in.
-    if (!env.SECRET || !timingSafeEqual(request.headers.get("x-secret") || "", env.SECRET)) {
+    if (!env.SECRET || !(await timingSafeEqual(request.headers.get("x-secret") || "", env.SECRET))) {
       return new Response("Forbidden", { status: 403, headers: CORS });
     }
 
