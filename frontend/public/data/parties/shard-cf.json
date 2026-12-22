@@ -86,6 +86,48 @@
       },
       "waiver_duration": null
     },
+    "australian-bearings-corporation-pty-ltd": {
+      "id": "australian-bearings-corporation-pty-ltd",
+      "canonical_name": "Australian Bearings Corporation Pty Ltd",
+      "members": [
+        {
+          "name": "AUSTRALIAN BEARINGS CORPORATION PTY LTD",
+          "identifier": "15 139 918 013",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-95055",
+            "merger_name": "Tasmea \u2013 Australian Bearings Corporation and Tincone",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-27T12:00:00Z",
+            "determination_date": "2026-12-22T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
+    },
     "barings-llc": {
       "id": "barings-llc",
       "canonical_name": "Barings LLC",

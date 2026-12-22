@@ -1,6 +1,6 @@
 {
   "total_mergers": 372,
-  "total_waivers": 641,
+  "total_waivers": 642,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 331,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 610,
+    "Approved": 611,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.15600624024961,
-    "median_days": 22,
-    "average_business_days": 14.60374414976599,
-    "median_business_days": 15
+    "average_days": 21.161993769470406,
+    "median_days": 22.0,
+    "average_business_days": 14.607476635514018,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -237,6 +237,17 @@
       }
     },
     {
+      "merger_id": "WA-95055",
+      "merger_name": "Tasmea \u2013 Australian Bearings Corporation and Tincone",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T16:41:46+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-35062",
       "merger_name": "Five V Capital \u2013 Australian Strata Community Group",
       "determination": "Approved",
@@ -260,7 +271,7 @@
     },
     {
       "merger_id": "MN-85068",
-      "merger_name": "Galderma - ZO Skin Health Phase 1 determination",
+      "merger_name": "Galderma - ZO Skin Health",
       "determination": "Approved",
       "determination_date": "2026-12-22T12:00:00Z",
       "page_modified_datetime": "2026-12-22T16:25:47+11:00",
@@ -341,17 +352,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-21T12:00:00Z",
       "page_modified_datetime": "2026-12-21T17:01:10+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-05072",
-      "merger_name": "MA Financial \u2013 Good Housing",
-      "determination": "Approved",
-      "determination_date": "2026-12-21T12:00:00Z",
-      "page_modified_datetime": "2026-12-21T16:51:20+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
