@@ -15,14 +15,14 @@ const parse = (dateStr) => {
 };
 
 /**
- * `{ filedStr, hearingStr, endStr, endLabel, concluded, afterHearing, pending,
- * outcome, hint }`,
+ * `{ filedStr, hearingStr, endStr, endLabel, concluded, pending, outcome,
+ * hint }`,
  * or null when the timeline should end with the ACCC as usual.
  *
  * A concluded review ends on the Tribunal's decision (or the withdrawal). A
- * live one is heading for a decision with no published date: its line runs to
- * the last hearing day, which the decision comes after (`afterHearing`), or to
- * today once that has passed or while no hearing is listed (`pending`).
+ * live one ends on the last day the Tribunal has to decide, which the pipeline
+ * works out from the Act (`decision_due_date` in scripts/constants/tribunal.py),
+ * or on today where there is no such date or it has passed (`pending`).
  *
  * Left out while a public benefit application is on foot: the ACCC's clock is
  * running again alongside the review, and one line can't carry both. For the
@@ -44,7 +44,6 @@ export function getTribunalReview(merger) {
     filedStr: appeal.filed_date,
     hearingStr: appeal.hearing_date || null,
     concluded: false,
-    afterHearing: false,
     pending: false,
     outcome: null,
   };
@@ -70,28 +69,25 @@ export function getTribunalReview(merger) {
     };
   }
 
+  // Past its deadline, the likeliest story is an extension nobody has recorded
+  // yet, so the line runs to today rather than naming a day that has gone.
   const today = australianToday();
+  const due = parse(appeal.decision_due_date);
+  const pending = !due || due < today;
+  if (pending && (today <= determined || today < filed)) return null;
   const hearingEndStr = appeal.hearing_end_date || appeal.hearing_date;
-  const hearingEnd = parse(hearingEndStr);
-  if (hearingEnd && hearingEnd > today && hearingEnd > filed) {
-    const several = appeal.hearing_date && appeal.hearing_date !== hearingEndStr;
-    return {
-      ...base,
-      endStr: hearingEndStr,
-      endLabel: 'Tribunal decision due',
-      afterHearing: true,
-      hint: {
-        title: 'Tribunal review',
-        body: `${filedText}; hearing ${several ? `${formatDateMedium(appeal.hearing_date)} to ` : ''}${formatDateMedium(hearingEndStr)}, with the decision to follow.`,
-      },
-    };
-  }
-  if (today <= determined || today < filed) return null;
+  const hearingText = hearingEndStr
+    ? `; hearing ${hearingEndStr !== appeal.hearing_date ? `${formatDateMedium(appeal.hearing_date)} to ` : ''}${formatDateMedium(hearingEndStr)}`
+    : '';
+  const dueText = pending
+    ? 'Not yet decided.'
+    : `The Tribunal has until ${formatDateMedium(appeal.decision_due_date)} to decide${
+      appeal.extension_days ? `, including a ${appeal.extension_days}-day extension` : ''}.`;
   return {
     ...base,
-    endStr: toDateString(today),
-    endLabel: 'Tribunal decision',
-    pending: true,
-    hint: { title: 'Tribunal review', body: `${filedText}; not yet decided.` },
+    endStr: pending ? toDateString(today) : appeal.decision_due_date,
+    endLabel: pending ? 'Tribunal decision' : 'Tribunal decision due',
+    pending,
+    hint: { title: 'Tribunal review', body: `${filedText}${hearingText}. ${dueText}` },
   };
 }

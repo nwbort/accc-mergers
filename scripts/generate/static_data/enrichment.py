@@ -828,7 +828,7 @@ def _appeal_event(doc: dict, appeal: dict) -> dict:
     }
 
 
-def _appeal_record(appeal: dict) -> dict:
+def _appeal_record(appeal: dict, determination_date: str | None = None) -> dict:
     """One tribunal matter as published on a merger's ``appeals`` list."""
     return {
         'tribunal_number': appeal.get('tribunal_number'),
@@ -865,6 +865,10 @@ def _appeal_record(appeal: dict) -> dict:
         # its own "Tribunal hearing" upcoming event, leaving ``hearing_date``
         # to name the hearing itself.
         'listings': _appeal_listings([appeal]),
+        # Last day the Tribunal has to decide, worked out from the Act, and
+        # the extension already counted in it (constants.tribunal).
+        'decision_due_date': tribunal.decision_due_date(appeal, determination_date),
+        'extension_days': appeal.get('extension_days'),
         'concluded_date': appeal.get('concluded_date'),
         'documents': appeal.get('documents', []),
     }
@@ -924,6 +928,8 @@ def summarise_appeals(records: list[dict]) -> dict:
       * ``filed_date`` is the first lodgement, ``hearing_date`` the earliest
         hearing among the matters still current (or among all, once none is),
         and ``hearing_end_date`` the last day of that same hearing;
+      * ``decision_due_date`` is the last of those same matters' statutory
+        deadlines, with that matter's ``extension_days``;
       * ``listings`` are every further sitting of those same matters, joined
         and in date order;
       * ``appellant`` and ``tribunal_number`` list every matter's, joined
@@ -943,6 +949,11 @@ def summarise_appeals(records: list[dict]) -> dict:
         a['hearing_end_date'] for a in (current or records)
         if a.get('hearing_date') == hearing_date and a.get('hearing_end_date')
     ]
+    # The matters are decided together, so the last deadline is the merger's.
+    latest_due = max(
+        (a for a in (current or records) if a.get('decision_due_date')),
+        key=lambda a: a['decision_due_date'], default={},
+    )
     concluded_dates = [a['concluded_date'] for a in concluded if a.get('concluded_date')]
 
     return {
@@ -964,6 +975,8 @@ def summarise_appeals(records: list[dict]) -> dict:
         'hearing_date': hearing_date,
         'hearing_end_date': max(hearing_ends) if hearing_date and hearing_ends else None,
         'listings': _appeal_listings(current or records),
+        'decision_due_date': latest_due.get('decision_due_date'),
+        'extension_days': latest_due.get('extension_days'),
         'concluded_date': (
             max(concluded_dates) if deciding and concluded_dates else None
         ),
@@ -1067,7 +1080,10 @@ def link_tribunal_appeals(enriched_mergers: list, appeals: dict) -> int:
         raw_records = sorted(
             raw_records, key=lambda a: (a.get('filed_date') is None, a.get('filed_date') or '')
         )
-        records = [_appeal_record(a) for a in raw_records]
+        records = [
+            _appeal_record(a, merger.get('determination_publication_date'))
+            for a in raw_records
+        ]
 
         merger['under_appeal'] = any(tribunal.is_current_appeal(a) for a in records)
         merger['appeals'] = records

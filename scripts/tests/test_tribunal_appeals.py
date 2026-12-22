@@ -16,6 +16,8 @@ sys.modules.setdefault('pdfplumber', unittest.mock.MagicMock())
 sys.modules.setdefault('markdownify', unittest.mock.MagicMock())
 sys.modules.setdefault('requests', unittest.mock.MagicMock())
 
+import pytest
+
 from scripts.constants import tribunal
 from scripts.generate.static_data import loaders
 from scripts.generate.static_data.enrichment import (
@@ -621,3 +623,40 @@ class TestRealDataFile:
                 for doc in appeal.get('documents', []):
                     assert doc['date']
                     assert doc['description']
+
+
+class TestDecisionDueDate:
+    """The Tribunal's statutory deadline (s 100P)."""
+
+    COLES = {'tribunal_number': 'ACT 1 of 2026', 'filed_date': '2026-07-15'}
+
+    def test_ninety_days_from_the_last_day_for_the_concise_statement(self):
+        # The Tribunal's directions of 21 July 2026 put that at 14 August.
+        assert tribunal.decision_due_date(self.COLES, '2026-07-01T12:00:00Z') == '2026-11-12'
+
+    def test_extension_is_added(self):
+        appeal = {**self.COLES, 'extension_days': 60}
+        assert tribunal.decision_due_date(appeal, '2026-07-01T12:00:00Z') == '2027-01-11'
+
+    def test_known_statement_date_counts_only_past_the_application_window(self):
+        early = {**self.COLES, 'filed_date': '2026-07-02', 'concise_statement_date': '2026-07-02'}
+        assert tribunal.decision_due_date(early, '2026-07-01') == '2026-10-13'
+        later = {**self.COLES, 'concise_statement_date': '2026-07-20'}
+        assert tribunal.decision_due_date(later, '2026-07-01') == '2026-10-18'
+
+    def test_none_without_a_determination_the_application_follows(self):
+        assert tribunal.decision_due_date(self.COLES, None) is None
+        assert tribunal.decision_due_date(self.COLES, '2026-08-01') is None
+
+    def test_an_extension_the_act_does_not_allow_is_refused(self):
+        with pytest.raises(ValueError):
+            tribunal.decision_due_date({**self.COLES, 'extension_days': 30}, '2026-07-01')
+
+    def test_published_on_the_matter_and_the_latest_on_the_summary(self):
+        first = {**_appeal()['MN-0001'], 'extension_days': 60}
+        second = {**first, 'tribunal_number': 'ACT 2 of 2026', 'filed_date': '2026-07-10'}
+        mergers = [enrich_merger(_phase2_not_approved())]
+        link_tribunal_appeals(mergers, {'MN-0001': [first, second]})
+        assert [a['decision_due_date'] for a in mergers[0]['appeals']] == ['2027-01-06', '2027-01-11']
+        assert mergers[0]['appeal']['decision_due_date'] == '2027-01-11'
+        assert mergers[0]['appeal']['extension_days'] == 60

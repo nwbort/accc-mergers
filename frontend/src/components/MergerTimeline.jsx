@@ -287,7 +287,7 @@ function getPublicBenefitMarkers(merger, start, end) {
  *
  * A decision taken to the Competition Tribunal carries the line on past the
  * ACCC's determination, in the appeal indigo, to the Tribunal's own decision
- * (or, until there is one, the end of its hearing): see utils/tribunalReview.js.
+ * (or, until there is one, the day it is due): see utils/tribunalReview.js.
  */
 function MergerTimeline({ merger }) {
   // Measured so the prediction label can stand down when it would collide with
@@ -1025,7 +1025,6 @@ function MergerTimeline({ merger }) {
         <div className="relative w-20 sm:w-24 shrink-0 h-24">
           <span className={`${aboveLine} inset-x-0 text-left ${labelClass}`}>{endLabel}</span>
           <span className={`${belowLine} inset-x-0 text-left`}>
-            {tribunal?.afterHearing && <span className="block text-[11px] text-gray-500">After</span>}
             <span className={`block ${dateClass}`}>{tribunal?.pending ? 'Pending' : formatDateMedium(endStr)}</span>
             {endNote && <span className={`block text-[11px] ${endNoteClass}`}>{endNote}</span>}
           </span>

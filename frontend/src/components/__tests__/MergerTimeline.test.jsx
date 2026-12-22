@@ -663,6 +663,8 @@ describe('MergerTimeline', () => {
       filed_date: '2026-07-15',
       hearing_date: '2026-11-09',
       hearing_end_date: '2026-11-19',
+      decision_due_date: '2027-01-11',
+      extension_days: 60,
     };
     const decided = {
       ...live,
@@ -689,18 +691,23 @@ describe('MergerTimeline', () => {
       expect(screen.getByRole('button', { name: 'Tribunal hearing started 09 Nov 2026' })).toBeInTheDocument();
     });
 
-    it('ends a live review on a decision due after its hearing', () => {
+    it('ends a live review on the day its decision is due', () => {
       vi.setSystemTime(new Date('2026-09-01T00:00:00Z'));
       render(<MergerTimeline merger={{ ...matter, appeal: live }} />);
 
       expect(screen.getByText('Tribunal decision due')).toBeInTheDocument();
-      expect(screen.getByText('After')).toBeInTheDocument();
-      expect(screen.getByText('19 Nov 2026')).toBeInTheDocument();
+      expect(screen.getByText('11 Jan 2027')).toBeInTheDocument();
       expect(screen.getByText('Today')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Tribunal hearing starts 09 Nov 2026' })).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: /^Tribunal review/ }));
+      expect(screen.getByText(
+        'Filed 15 Jul 2026 by Coles; hearing 09 Nov 2026 to 19 Nov 2026. The Tribunal has until 11 Jan 2027 to decide, including a 60-day extension.'
+      )).toBeInTheDocument();
     });
 
-    it('reads as pending once the hearing is over', () => {
-      vi.setSystemTime(new Date('2026-12-01T00:00:00Z'));
+    it('reads as pending once the deadline we know of has passed', () => {
+      vi.setSystemTime(new Date('2027-01-20T00:00:00Z'));
       render(<MergerTimeline merger={{ ...matter, appeal: live }} />);
 
       expect(screen.getByText('Tribunal decision')).toBeInTheDocument();
