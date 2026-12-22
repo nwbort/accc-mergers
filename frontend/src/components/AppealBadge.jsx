@@ -17,14 +17,14 @@ const LIVE_ARIA_LABEL = 'Under appeal at the Australian Competition Tribunal';
 // the colour here is AppealBadge's own.
 //
 // `outcome` (an APPEAL_OUTCOME) says how a concluded appeal ended instead,
-// "Overturned on appeal", for a card that keeps showing the ACCC's own
+// "Overturned", for a card that keeps showing the ACCC's own
 // determination. An outcome with no label draws nothing rather than claiming
 // a live appeal.
 
 function AppealBadge({ className = '', solid = false, glyph = false, outcome = null }) {
   const label = outcome ? APPEAL_OUTCOME_CHIP_LABELS[outcome] : LIVE_LABEL;
   if (!label) return null;
-  const ariaLabel = outcome ? `${label}, Australian Competition Tribunal` : LIVE_ARIA_LABEL;
+  const ariaLabel = outcome ? `${label}, Australian Competition Tribunal appeal` : LIVE_ARIA_LABEL;
 
   // `glyph`: the solid colours as a symbol-only square, for the merger table
   // at phone width. The words stay in the accessible name and the tooltip.

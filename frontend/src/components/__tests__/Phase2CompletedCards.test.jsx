@@ -52,7 +52,7 @@ describe('Phase2CompletedCards', () => {
   it('says how a concluded appeal ended beside the ACCC determination', () => {
     renderCards([{ ...matter, determination: 'Not approved', appeal_outcome: 'set_aside' }]);
     expect(screen.getByText('Not approved')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /^Overturned on appeal/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Overturned, .*appeal$/ })).toBeInTheDocument();
     expect(screen.queryByText('Under appeal')).not.toBeInTheDocument();
   });
 

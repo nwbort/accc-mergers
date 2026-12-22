@@ -7,7 +7,7 @@ import MergerGridCard from './MergerGridCard';
 // the Refiled, Under appeal and Under judicial review badges on the status
 // line, then the id and how long the review took. The outcome is always the
 // ACCC's own Phase 2 determination, as the summary above counts it, so a
-// concluded appeal is a badge too ("Overturned on appeal") rather than
+// concluded appeal is a badge too ("Overturned") rather than
 // replacing it. A public benefit
 // application made after the determination joins that line, saying the
 // matter isn't over or what the public benefit determination was. Nine show
