@@ -79,9 +79,34 @@ test("no more than the daily cap of confirmation emails across everyone", async 
   assert.equal(calls.length, CONFIRM_DAILY_CAP);
 });
 
-test("a failed send is reported, not claimed as sent", async () => {
+test("a failed send is reported, not claimed as sent, and a retry actually sends", async () => {
   resendStatus = 500;
   assert.equal((await appSignup("b@example.com")).status, 503);
+  assert.equal(calls.length, 1);
+
+  // Once Resend recovers, retrying within the hour must actually send rather
+  // than returning 200 OK from the per-address cooldown.
+  resendStatus = 200;
+  const retry = await appSignup("b@example.com");
+  assert.equal(retry.status, 200);
+  assert.equal(calls.length, 2);
+
+  // A subsequent request after a successful send is still suppressed for the hour.
+  const again = await appSignup("b@example.com");
+  assert.equal(again.status, 200);
+  assert.equal(calls.length, 2);
+});
+
+test("failed sends do not consume the daily confirmation cap", async () => {
+  resendStatus = 500;
+  for (let i = 0; i < 3; i++) {
+    assert.equal((await appSignup(`fail${i}@example.com`, `10.1.0.${i}`)).status, 503);
+  }
+  resendStatus = 200;
+  for (let i = 0; i < CONFIRM_DAILY_CAP; i++) {
+    assert.equal((await appSignup(`ok${i}@example.com`, `10.2.0.${Math.floor(i / 5)}`)).status, 200);
+  }
+  assert.equal((await appSignup("over@example.com", "10.3.0.1")).status, 503);
 });
 
 test("the link's page confirms by posting its form; fetching it subscribes nobody", async () => {

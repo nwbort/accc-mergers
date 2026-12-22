@@ -151,6 +151,18 @@ function jsonResponse(body, status, origin = "", env = {}) {
 // KV rejects an expirationTtl under this many seconds.
 const KV_MIN_TTL_SECONDS = 60;
 
+async function isRateLimited(env, key, limit) {
+  try {
+    const now = Date.now();
+    const raw = await env.RATE_LIMIT_KV.get(key);
+    const entry = raw ? JSON.parse(raw) : null;
+    return Boolean(entry && typeof entry.count === "number" && entry.resetAt > now && entry.count >= limit);
+  } catch (err) {
+    console.error("Rate limit read failed, allowing request:", err);
+    return false;
+  }
+}
+
 async function checkRateLimit(env, key, limit, windowSeconds) {
   try {
     const now = Date.now();
@@ -462,12 +474,15 @@ async function handleAppSignup(request, env, origin) {
   }
 
   const sent = { success: true, message: "Check your inbox: we’ve sent a link to confirm." };
-  // Asked again within the hour: say the same, send nothing more.
+  // Asked again within the hour after a successful send: say the same, send nothing more.
+  // Check without incrementing first so a failed send (503) or daily-cap refusal
+  // doesn't poison the per-address key and cause retries to falsely return 200 OK.
   const perAddress = `confirm-sent:${await sha256Hex(email)}`;
-  if (!(await checkRateLimit(env, perAddress, 1, CONFIRM_RESEND_SECONDS))) {
+  if (await isRateLimited(env, perAddress, 1)) {
     return jsonResponse(sent, 200, origin, env);
   }
-  if (!(await checkRateLimit(env, `confirm-day:${sydneyDay()}`, CONFIRM_DAILY_CAP, 86400))) {
+  const dailyKey = `confirm-day:${sydneyDay()}`;
+  if (await isRateLimited(env, dailyKey, CONFIRM_DAILY_CAP)) {
     return jsonResponse({ error: "Sign-ups are busy right now. Please try again tomorrow." }, 503, origin, env);
   }
 
@@ -479,6 +494,9 @@ async function handleAppSignup(request, env, origin) {
     ok = false;
   }
   if (!ok) return jsonResponse({ error: "Couldn’t send the email. Please try again." }, 503, origin, env);
+
+  await checkRateLimit(env, perAddress, 1, CONFIRM_RESEND_SECONDS);
+  await checkRateLimit(env, dailyKey, CONFIRM_DAILY_CAP, 86400);
   return jsonResponse(sent, 200, origin, env);
 }
 
