@@ -1,10 +1,10 @@
 {
-  "total_mergers": 372,
+  "total_mergers": 373,
   "total_waivers": 642,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 331,
-    "Under assessment": 36,
+    "Under assessment": 37,
     "Assessment ceased": 5
   },
   "by_determination": {
@@ -97,6 +97,16 @@
     }
   ],
   "recent_mergers": [
+    {
+      "merger_id": "MN-40062",
+      "merger_name": "Discovery Holiday Parks \u2013 Village National Emerald workforce accommodation village",
+      "status": "Under assessment",
+      "accc_determination": null,
+      "effective_notification_datetime": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T17:06:33+11:00",
+      "is_waiver": false,
+      "is_refiled": false
+    },
     {
       "merger_id": "MN-35063",
       "merger_name": "Bending Spoons - Mailchimp",
@@ -204,16 +214,6 @@
       "accc_determination": null,
       "effective_notification_datetime": "2026-12-14T12:00:00Z",
       "page_modified_datetime": "2026-12-15T17:17:25+11:00",
-      "is_waiver": false,
-      "is_refiled": false
-    },
-    {
-      "merger_id": "MN-65046",
-      "merger_name": "Metcash \u2013 15 Peries IGA Stores and Independent Produce Professionals",
-      "status": "Under assessment",
-      "accc_determination": null,
-      "effective_notification_datetime": "2026-12-14T12:00:00Z",
-      "page_modified_datetime": "2026-12-14T17:44:26+11:00",
       "is_waiver": false,
       "is_refiled": false
     }

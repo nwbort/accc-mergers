@@ -643,6 +643,42 @@
         "completed_count": 1
       }
     },
+    "village-national-pritchard-properties-pty-ltd": {
+      "id": "village-national-pritchard-properties-pty-ltd",
+      "canonical_name": "Village National Pritchard Properties Pty Ltd",
+      "members": [
+        {
+          "name": "Village National Pritchard Properties Pty Ltd",
+          "identifier": "47 159 365 063",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-40062",
+            "merger_name": "Discovery Holiday Parks \u2013 Village National Emerald workforce accommodation village",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-22T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "watson-bidco-b-v": {
       "id": "watson-bidco-b-v",
       "canonical_name": "Watson BidCo B.V.",

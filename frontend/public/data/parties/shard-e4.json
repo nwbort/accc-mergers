@@ -101,6 +101,11 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "Discovery Holiday Parks Pty Ltd",
+          "identifier": "50 111 782 846",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "Discovery Parks Holdings Pty Limited",
           "identifier": "61 127 847 269",
           "identifier_type": "ABN"
@@ -113,6 +118,18 @@
       ],
       "mergers": {
         "acquirer": [
+          {
+            "merger_id": "MN-40062",
+            "merger_name": "Discovery Holiday Parks \u2013 Village National Emerald workforce accommodation village",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-22T12:00:00Z",
+            "determination_date": null
+          },
           {
             "merger_id": "MN-01103",
             "merger_name": "Discovery Holiday Parks \u2013 four Breeze Holiday Parks",
@@ -141,11 +158,11 @@
         "target": [],
         "other": []
       },
-      "merger_count": 2,
-      "phase_1_count": 1,
+      "merger_count": 3,
+      "phase_1_count": 2,
       "phase_2_count": 0,
       "waiver_count": 1,
-      "active_count": 0,
+      "active_count": 1,
       "phase_duration": {
         "average_days": 28.0,
         "median_days": 28,
