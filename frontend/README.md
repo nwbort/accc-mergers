@@ -40,6 +40,7 @@ npm run build     # Production build to dist/
 npm run preview   # Preview the production build
 npm run lint      # ESLint
 npm test          # Vitest suite (npm run test:watch to iterate)
+npm run icons     # Copy the SVGs src/icons uses out of @material-symbols/svg-400
 ```
 
 ## See also

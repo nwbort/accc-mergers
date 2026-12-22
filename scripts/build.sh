@@ -15,7 +15,10 @@ DATA_DIR="data/raw/matters"
 # --no-audit/--no-fund drop two registry round-trips whose output nobody reads
 # here; `npm audit` still runs in CI and locally.
 cd "$FRONTEND_DIR"
-npm ci --no-audit --no-fund
+# --omit=dev skips the test and lint packages, over half the files installed.
+# So anything `npm run build` needs, Vite and Tailwind included, has to be in
+# package.json's `dependencies`; frontend-test.yml builds the same way to check.
+npm ci --omit=dev --no-audit --no-fund
 npm run build
 
 # 2. Publish the site's AT Protocol DID, so `mergers.fyi` can be used as an

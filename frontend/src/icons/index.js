@@ -10,10 +10,13 @@
  * side effects is loaded wherever this file is imported. Don't define an icon
  * in this file (__tests__/icons.test.js).
  *
- * A symbol's SVG is read from @material-symbols/svg-400 at build time: Vite's
- * `?raw` import inlines the file's text, so the package itself never ships.
- * Add one by copying a file in symbols/, pointing it at the SVG (the `-fill`
- * file for the filled style), and exporting it here.
+ * A symbol's SVG is read from svg/ at build time: Vite's `?raw` import inlines
+ * the file's text. svg/ holds copies of the few files used from the
+ * @material-symbols/svg-400 devDependency, whose 23,000 files the deploy build
+ * then needn't install. Add an icon by copying a file in symbols/, pointing it
+ * at the SVG's name in the package's rounded/ directory (the `-fill` file for
+ * the filled style), exporting it here, and running `npm run icons`, which
+ * copies the SVG in.
  *
  * Filled or outlined follows M3: icons that sit on a tonal tile or shape (the
  * event tiles, section icons, stat-card icons) and icons that mark a selected

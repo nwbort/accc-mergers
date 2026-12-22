@@ -1,4 +1,4 @@
-import svg from '@material-symbols/svg-400/rounded/draft-fill.svg?raw';
+import svg from '../svg/draft-fill.svg?raw';
 import { createSymbol } from '../createIcon';
 
 export default /*#__PURE__*/ createSymbol(svg, 'DraftIcon');
