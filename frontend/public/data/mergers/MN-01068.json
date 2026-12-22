@@ -1086,16 +1086,16 @@
       "accc_determination": "Approved"
     }
   ],
-  "under_appeal": true,
+  "under_appeal": false,
   "appeals": [
     {
       "tribunal_number": "ACT 1 of 2026",
       "tribunal_url": "https://www.competitiontribunal.gov.au/current-matters/act-1-of-2026",
       "appeal_type": "party_denial",
       "appellant": "Coles",
-      "status": "current",
-      "outcome": null,
-      "effective_determination": null,
+      "status": "concluded",
+      "outcome": "set_aside",
+      "effective_determination": "Approved",
       "effective_has_conditions": null,
       "filed_date": "2026-07-15",
       "hearing_date": "2026-11-09",
@@ -1107,7 +1107,7 @@
           "livestream_url": "https://www.youtube.com/watch?v=fq1Fv49Muaw"
         }
       ],
-      "concluded_date": null,
+      "concluded_date": "2026-12-22",
       "documents": [
         {
           "date": "2026-11-19",
@@ -1558,9 +1558,9 @@
     "tribunal_url": "https://www.competitiontribunal.gov.au/current-matters/act-1-of-2026",
     "appeal_type": "party_denial",
     "appellant": "Coles",
-    "status": "current",
-    "outcome": null,
-    "effective_determination": null,
+    "status": "concluded",
+    "outcome": "set_aside",
+    "effective_determination": "Approved",
     "effective_has_conditions": null,
     "filed_date": "2026-07-15",
     "hearing_date": "2026-11-09",
@@ -1572,7 +1572,7 @@
         "livestream_url": "https://www.youtube.com/watch?v=fq1Fv49Muaw"
       }
     ],
-    "concluded_date": null
+    "concluded_date": "2026-12-22"
   },
   "judicial_reviews": [
     {
@@ -1650,5 +1650,5 @@
     "basis": "lower-bound-only",
     "method_version": 1
   },
-  "og_card": "under-review-in-the-competition-tribunal.png"
+  "og_card": "competition-tribunal-sets-aside-accc-decision-and-clears-acquisition.png"
 }
