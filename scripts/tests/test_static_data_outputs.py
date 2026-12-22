@@ -3487,3 +3487,54 @@ def test_ceased_phase_1_assessments_are_excluded_from_division_stats():
         'events': [{'title': 'Consideration of Notification ceased', 'date': '2025-06-20T09:00:00Z', 'url': 'e1'}],
     }]
     assert analysis.generate([enrich_merger(m) for m in raw])['by_commission_division'] == []
+
+
+def test_commission_division_falls_back_past_corrupted_text():
+    from scripts.generate.static_data.outputs.analysis import _commission_division_for
+
+    merger = {
+        'events': [
+            {'determination_commission_division': 'x' * 500},
+            {'phase2_notice_commission_division': (
+                'Determination made by a division of the Commission constituted by a '
+                'direction issued pursuant to section 19 of the Act'
+            )},
+        ]
+    }
+    assert _commission_division_for(merger) == 'A division of the Commission (s19 direction)'
+
+
+def test_calculate_calendar_days_handles_mixed_naive_aware_and_time_of_day():
+    from scripts.generate.static_data.business_days import calculate_calendar_days
+
+    assert calculate_calendar_days('2026-07-01', '2026-07-10T12:00:00Z') == 9
+    assert calculate_calendar_days('2026-07-01T12:00:00Z', '2026-07-02T00:00:00Z') == 1
+
+
+def test_federal_court_hearing_stays_upcoming_all_day_in_sydney(monkeypatch):
+    from datetime import datetime, timezone
+    from scripts.generate.static_data.outputs import upcoming_events
+
+    class FakeDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            # 2026-07-21 04:00 UTC == 2026-07-21 14:00 AEST (afternoon on hearing day)
+            utc = datetime(2026, 7, 21, 4, 0, 0, tzinfo=timezone.utc)
+            return utc.astimezone(tz) if tz else utc.replace(tzinfo=None)
+
+    monkeypatch.setattr(upcoming_events, 'datetime', FakeDateTime)
+    merger = {
+        'merger_id': 'MN-01068',
+        'merger_name': 'Woolworths – Coles Kalgoorlie',
+        'status': 'Determined',
+        'stage': 'Phase 2 - detailed assessment',
+        'is_waiver': False,
+        'under_judicial_review': True,
+        'judicial_reviews': [{
+            'case_number': 'NSD1310/2026',
+            'status': 'current',
+            'listings': [{'date': '2026-07-21', 'hearing': True, 'reason': 'Hearing'}],
+        }],
+    }
+    payload = upcoming_events.generate([merger])
+    assert any(e['type'] == 'federal_court_hearing' for e in payload['events'])

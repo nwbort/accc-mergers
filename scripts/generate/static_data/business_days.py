@@ -251,6 +251,6 @@ def calculate_calendar_days(start_date_str: str, end_date_str: str) -> int | Non
         end = parse_iso_datetime(end_date_str)
         if start is None or end is None:
             return None
-        return (end - start).days
+        return end.toordinal() - start.toordinal()
     except (ValueError, AttributeError):
         return None

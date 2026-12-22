@@ -502,7 +502,7 @@ def _public_benefit(all_matters: list, year: int) -> dict:
     live, decided = [], []
     for m in all_matters:
         applied = m.get("public_benefit_application_date")
-        if not applied:
+        if not applied or not _in_year(applied, year):
             continue
         entry = {
             **_ref(m),
@@ -739,11 +739,19 @@ def _refiles(mergers: list, year: int) -> dict:
     from scripts.generate.static_data.outputs import refiled as refiled_out
 
     payload = refiled_out.generate(mergers)
-    completed = payload.get("completed") or []
-    current = payload.get("current") or []
+    def _refile_in_year(r: dict) -> bool:
+        return _in_year(r.get("waiver_declined_date"), year) or _in_year(
+            r.get("notification_filed_date"), year
+        )
+    completed = [r for r in (payload.get("completed") or []) if _refile_in_year(r)]
+    current = [r for r in (payload.get("current") or []) if _refile_in_year(r)]
     cleared = [
         r for r in completed
         if r.get("notification_determination") in merger_status.CLEARED_DETERMINATIONS
+    ]
+    cleared_phase_1 = [
+        r for r in cleared
+        if r.get("notification_phase_1_determination") != merger_status.REFERRED_TO_PHASE_2
     ]
     first = min(
         (r for r in completed + current if _in_year(r.get("waiver_declined_date"), year)),
@@ -777,6 +785,7 @@ def _refiles(mergers: list, year: int) -> dict:
         "refiled": len(completed) + len(current),
         "completed": len(completed),
         "cleared": len(cleared),
+        "cleared_phase_1": len(cleared_phase_1),
         "first": first_detail,
     }
 
@@ -1382,7 +1391,11 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "heading": "deals were refused a waiver and came back as a full notification",
             "body": [
                 f"Of the {refiles['completed']} that have finished, "
-                f"**{refiles['cleared']} were cleared at phase 1.**",
+                + (
+                    f"**{refiles['cleared']} were cleared at phase 1.**"
+                    if refiles.get("cleared_phase_1", refiles["cleared"]) == refiles["cleared"]
+                    else f"**{refiles['cleared']} were cleared.**"
+                ),
                 f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
                 f"the first knocked back, {first_refile['waiver_business_days']} business "
                 f"days after filing, only to come back stronger "

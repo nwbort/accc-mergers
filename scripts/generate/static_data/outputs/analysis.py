@@ -204,12 +204,16 @@ def _commission_division_for(merger: dict) -> str | None:
     for event in events:
         raw = event.get('determination_commission_division')
         if raw is not None:
-            return _normalise_division(raw)
+            normalised = _normalise_division(raw)
+            if normalised is not None:
+                return normalised
 
     for event in events:
         raw = event.get('phase2_notice_commission_division')
         if raw is not None:
-            return _normalise_division(raw)
+            normalised = _normalise_division(raw)
+            if normalised is not None:
+                return normalised
 
     return None
 
@@ -233,7 +237,9 @@ def _phase_1_decision_maker(merger: dict) -> str | None:
     for event in merger.get('events') or []:
         raw = event.get('phase2_notice_commission_division')
         if raw is not None:
-            return _normalise_division(raw)
+            normalised = _normalise_division(raw)
+            if normalised is not None:
+                return normalised
     return None
 
 

@@ -902,3 +902,15 @@ def test_a_frozen_deck_does_not_learn_of_a_later_decision(register, questionnair
     war = card(payload, "long-war")
     assert war["body"] == ["Tribunal decision forthcoming."]
     assert card(payload, "appeals")["heading"].endswith("None has been decided.")
+
+
+def test_public_benefit_and_refiles_filter_by_year():
+    pb = merged._public_benefit(
+        [
+            {"merger_id": "MN-1", "merger_name": "2026 Deal", "public_benefit_application_date": "2026-10-12T12:00:00Z"},
+            {"merger_id": "MN-2", "merger_name": "2027 Deal", "public_benefit_application_date": "2027-02-05T12:00:00Z"},
+        ],
+        year=2026,
+    )
+    assert pb["applications"] == 1
+    assert [e["merger_id"] for e in pb["live"]] == ["MN-1"]
