@@ -1,6 +1,10 @@
 import { renderNotFound, renderViewer } from '../../_lib/pdf-viewer.js';
 
-const BOT_UA_RE = /LinkedInBot|facebookexternalhit|Twitterbot|Slackbot|Discordbot|TelegramBot|WhatsApp|bingbot|Pinterestbot|Applebot|Iframely|rogerbot|embedly|outbrain|quora link preview|Slack|vkShare|W3C_Validator|redditbot|flipboard|tumblr|bitlybot|SkypeUriPreview|nuzzel|Disqus|Qwantify|pinterestbot|Baiduspider/i;
+// Link-preview and crawler User-Agents. Avoid matching bare "Slack" or
+// "WhatsApp" inside a browser UA (e.g. Slack/WhatsApp in-app mobile browsers):
+// Slack's unfurler identifies as "Slackbot" / "Slack-ImgProxy" and WhatsApp's
+// link preview fetcher starts with "WhatsApp/".
+const BOT_UA_RE = /LinkedInBot|facebookexternalhit|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|TelegramBot|^WhatsApp\/|bingbot|Pinterestbot|Applebot|Iframely|rogerbot|embedly|outbrain|quora link preview|vkShare|W3C_Validator|redditbot|flipboard|tumblr|bitlybot|SkypeUriPreview|nuzzel|Disqus|Qwantify|Baiduspider/i;
 
 function isBotRequest(request) {
   const ua = request.headers.get('User-Agent') || '';
@@ -122,7 +126,7 @@ ${publishDate ? `<meta property="article:published_time" content="${escapeHtml(p
 <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 </head>
 <body>
-<script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+<p><a href="${escapeHtml(canonicalUrl)}">${title}</a></p>
 </body>
 </html>`;
 }
@@ -148,7 +152,10 @@ async function serveOgPage(matterId, origin, env) {
   return new Response(buildOgHtml(merger, canonicalUrl), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600',
+      // UA-branched response: keep out of shared/edge caches so a bot stub is
+      // never served to a human visitor at the same URL.
+      'Cache-Control': 'private, max-age=3600',
+      Vary: 'User-Agent',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
     },
@@ -261,12 +268,16 @@ const VIEWER_CSP = [
   "upgrade-insecure-requests",
 ].join('; ');
 
-function viewerResponse(html, { status = 200, cacheControl = 'public, max-age=3600' } = {}) {
+function viewerResponse(
+  html,
+  { status = 200, cacheControl = 'private, max-age=3600', varyUserAgent = true } = {},
+) {
   return new Response(html, {
     status,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': cacheControl,
+      ...(varyUserAgent ? { Vary: 'User-Agent' } : {}),
       'Content-Security-Policy': VIEWER_CSP,
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
@@ -286,7 +297,7 @@ function notFoundResponse(matterId, displayName, merger) {
     mergerPageUrl: merger ? mergerPath(matterId, merger.merger_name) : '/mergers',
     backLabel: merger ? 'Back to merger' : 'Browse all mergers',
   });
-  return viewerResponse(html, { status: 404, cacheControl: 'public, max-age=300' });
+  return viewerResponse(html, { status: 404, cacheControl: 'public, max-age=300', varyUserAgent: false });
 }
 
 const SLUG_PATH_RE = /^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/;
@@ -441,11 +452,24 @@ export async function onRequest(context) {
 
   // If ?raw param is present, serve the actual PDF from static assets
   // (used by the embedded viewer and direct download links).
-  // Mobile browsers (Android, iPhone, iPod) don't support inline PDF rendering
-  // via <object> tags — serve the raw PDF directly instead of the viewer wrapper
-  const ua = request.headers.get('User-Agent') || '';
-  if (url.searchParams.has('raw') || /Android|iPhone|iPod/i.test(ua)) {
+  if (url.searchParams.has('raw')) {
     return located.asset;
+  }
+
+  // Mobile browsers (Android, iPhone, iPod) don't support inline PDF rendering
+  // via <object> tags — serve the raw PDF directly instead of the viewer wrapper.
+  // Because this shares a URL with the desktop HTML wrapper, mark it private
+  // with Vary: User-Agent so edge/shared caches never cross-serve the two.
+  const ua = request.headers.get('User-Agent') || '';
+  if (/Android|iPhone|iPod/i.test(ua)) {
+    const headers = new Headers(located.asset.headers);
+    headers.set('Cache-Control', 'private, max-age=3600');
+    headers.set('Vary', 'User-Agent');
+    return new Response(located.asset.body, {
+      status: located.asset.status,
+      statusText: located.asset.statusText,
+      headers,
+    });
   }
 
   // The viewer only needed to know the file exists; the <object> below fetches

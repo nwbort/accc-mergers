@@ -376,6 +376,61 @@ describe('link-preview page for bots', () => {
     expect(html).toContain('<meta property="og:image:width" content="1200" />');
     expect(html).toContain('<meta property="og:image:height" content="630" />');
   });
+
+  it('does not include a self-redirecting script and marks bot responses private with Vary: User-Agent', async () => {
+    const env = makeEnv({ [dataPath]: jsonResponse(MERGER_JSON) });
+    const response = await onRequest(makeContext({ url: detailUrl, env, userAgent: bot }));
+    expect(response.headers.get('Cache-Control')).toBe('private, max-age=3600');
+    expect(response.headers.get('Vary')).toBe('User-Agent');
+    const html = await response.text();
+    expect(html).not.toContain('window.location.replace');
+  });
+
+  it('passes Slack and WhatsApp in-app mobile browsers through instead of serving bot HTML', async () => {
+    const env = makeEnv({ [dataPath]: jsonResponse(MERGER_JSON) });
+    for (const ua of [
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Slack/24.08.10',
+      'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Mobile Safari/537.36 WhatsApp/2.24.1',
+    ]) {
+      const response = await onRequest(makeContext({ url: detailUrl, env, userAgent: ua }));
+      expect(response.status).toBe(599);
+    }
+  });
+
+  it('still serves link-preview HTML to Slackbot and WhatsApp unfurlers', async () => {
+    for (const ua of [
+      'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)',
+      'WhatsApp/2.23.20.0 A',
+    ]) {
+      const env = makeEnv({ [dataPath]: jsonResponse(MERGER_JSON) });
+      const response = await onRequest(makeContext({ url: detailUrl, env, userAgent: ua }));
+      expect(response.status).toBe(200);
+      expect(await response.text()).toContain('og:title');
+    }
+  });
+
+  it('marks UA-branched PDF viewer and mobile PDF responses private with Vary: User-Agent', async () => {
+    const env = makeEnv({ [PDF_PATH]: pdfResponse() });
+    const desktop = await onRequest(
+      makeContext({ url: `https://mergers.fyi${encodeURI(PDF_PATH)}`, env }),
+    );
+    expect(desktop.status).toBe(200);
+    expect(desktop.headers.get('Cache-Control')).toBe('private, max-age=3600');
+    expect(desktop.headers.get('Vary')).toBe('User-Agent');
+
+    const env2 = makeEnv({ [PDF_PATH]: pdfResponse() });
+    const mobile = await onRequest(
+      makeContext({
+        url: `https://mergers.fyi${encodeURI(PDF_PATH)}`,
+        env: env2,
+        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)',
+      }),
+    );
+    expect(mobile.status).toBe(200);
+    expect(mobile.headers.get('Content-Type')).toBe('application/pdf');
+    expect(mobile.headers.get('Cache-Control')).toBe('private, max-age=3600');
+    expect(mobile.headers.get('Vary')).toBe('User-Agent');
+  });
 });
 
 describe('skipping the data fetch for a current slug', () => {
