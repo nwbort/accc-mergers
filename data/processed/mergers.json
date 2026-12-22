@@ -13166,14 +13166,17 @@
   {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/ara-group-%E2%80%93-optic-security-group",
     "merger_name": "ARA Group \u2013 Optic Security Group",
-    "status": "Under assessment",
+    "status": "Assessment completed",
     "merger_id": "MN-15062",
     "quick_code": "180831",
     "effective_notification_datetime": "2026-12-01T12:00:00Z",
     "original_notification_datetime": "2026-12-01T12:00:00Z",
     "stage": "Phase 1 - initial assessment",
     "end_of_determination_period": "2027-02-01T12:00:00Z",
-    "page_modified_datetime": "2026-12-02T10:42:29+11:00",
+    "determination_publication_date": "2026-12-22T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-22T15:45:33+11:00",
     "consultation_response_due_date": "2026-12-09T12:00:00Z",
     "acquirers": [
       {
@@ -13215,6 +13218,43 @@
         "date": "2026-12-01T12:00:00Z",
         "title": "Merger notified to ACCC",
         "display_title": "Merger notified to ACCC"
+      },
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "ARA Group - Optic Security Group - Phase 1 determination",
+        "display_title": "Phase 1 - initial assessment determination: Approved",
+        "url": "https://www.accc.gov.au/system/files/moderated_files/ARA%20Group%20-%20Optic%20Security%20-%20Phase%201%20determination.pdf",
+        "determination_commission_division": "Determination made by Commissioner Williams pursuant to a delegation under section 25(1) of the Act",
+        "determination_table_content": [
+          {
+            "item": "Notified acquisition",
+            "details": "ARA Group Limited (ARA) proposes to acquire 100% of the issued\nshare capital of Frosh Private Equity Limited (Administrators\nAppointed) (Frosh), the ultimate holding company of Optic Security\ngroup of companies (Optic Security Group), from Arena Optic\nSecurity Investor SPV, LP (Arena) (the Acquisition). The Acquisition\nwill occur pursuant to a share sale agreement to be entered into\nbetween ARA and Arena for the sale of all of Arena's shares in\nFrosh."
+          },
+          {
+            "item": "Determination",
+            "details": "The Australian Competition and Consumer Commission has\ndetermined under section 51ABZE(1) of the Competition and\nConsumer Act 2010 (Cth) that the Acquisition may be put into effect."
+          },
+          {
+            "item": "Parties to the Acquisition",
+            "details": "The acquirer, ARA, is an employee-owned company that provides\nessential services for facilities and infrastructure in Australia and\nNew Zealand. It operates through four divisions: Fire & Security,\nElectrical, Building Services and Products. ARA\u2019s electronic security\nbusiness is focused on customers in the financial services sector\nand large corporates, including commercial banks.\nThe target, Optic Security Group, is an electronic security integrator\noperating in Australia and New Zealand. Optic Security Group\npredominantly supplies to government agencies and critical-sector\norganisations."
+          },
+          {
+            "item": "Relevant areas of\ncompetition",
+            "details": "ARA and Optic Security Group overlap in the supply of electronic\nsecurity installation and servicing solutions to non-residential\ncustomers in Australia."
+          },
+          {
+            "item": "Reasons for determination",
+            "details": "When making a determination in Phase 1, the Australian Competition\nand Consumer Commission (ACCC) undertakes a competition\nassessment and considers whether it is appropriate for an\nacquisition to be approved or subject to further assessment in\nPhase 2 in accordance with section 51ABZJ of the Competition and\nConsumer Act 2010 (Cth) (the Act). In doing so, the ACCC must have\nregard to the object of the Act and all relevant matters, including the\ninterests of consumers.\nFor more information about the ACCC\u2019s approach to considering\nnotified acquisitions, see the ACCC\u2019s merger assessment guidelines\nand interim merger process guidelines.\nIn conducting its competition assessment, the ACCC has considered\nthe information and documents that were submitted with the\nnotification form, information from the Administrators of Optic\nSecurity Group, submissions from third partes, and publicly available\ninformation.\nThe ACCC has determined that the Acquisition may be put into\neffect as it considers that the Acquisition would be unlikely to have\nthe effect of substantially lessening competition in any market. In\nreaching its decision, and based on the material before it, the ACCC\nmakes the following findings.\n\u2022 The market share aggregation resulting from the Acquisition is\nlow.\n\u2022 ARA would likely continue to face competition from several\nalternative suppliers of electronic security installation and\nservicing solutions in Australia."
+          },
+          {
+            "item": "Applications for review",
+            "details": "A notifying party, or other person who has been allowed to do so by\nthe Australian Competition Tribunal, may apply for review if they are\ndissatisfied with the determination. Pursuant to section 100C of the\nAct, applications for review of the determination are to be made to\nthe Australian Competition Tribunal before the end of 14 calendar\ndays after this statement of reasons was included on the ACCC\u2019s\nAcquisitions Register. To confirm whether there has been any\napplication for review, please contact the Australian Competition\nTribunal."
+          }
+        ],
+        "url_gh": "/mergers/MN-15062/ARA Group - Optic Security - Phase 1 determination.pdf",
+        "status": "live",
+        "is_determination_event": true,
+        "phase": "Phase 1"
       }
     ],
     "is_waiver": false

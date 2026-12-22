@@ -3,12 +3,12 @@
   "total_waivers": 637,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 327,
-    "Under assessment": 39,
+    "Assessment completed": 328,
+    "Under assessment": 38,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 319,
+    "Approved": 320,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 325,
+    "cleared": 326,
     "not_cleared": 2,
-    "total": 327,
+    "total": 328,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.44311377245509,
-    "median_days": 26.0,
-    "average_business_days": 20.18562874251497,
-    "median_business_days": 18.0,
+    "average_days": 29.417910447761194,
+    "median_days": 26,
+    "average_business_days": 20.170149253731342,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
-        "count": 67,
-        "percentage": 20.1
+        "count": 68,
+        "percentage": 20.3
       },
       "day20": {
-        "count": 239,
+        "count": 240,
         "percentage": 71.6
       },
       "day30": {
-        "count": 312,
+        "count": 313,
         "percentage": 93.4
       }
     }
@@ -237,6 +237,17 @@
       }
     },
     {
+      "merger_id": "MN-15062",
+      "merger_name": "ARA Group \u2013 Optic Security Group",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T15:45:33+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-90048",
       "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
       "determination": "Approved",
@@ -341,17 +352,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-18T12:00:00Z",
       "page_modified_datetime": "2026-12-18T16:44:03+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-30044",
-      "merger_name": "Ampol \u2013 Evie Networks",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T16:43:51+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
