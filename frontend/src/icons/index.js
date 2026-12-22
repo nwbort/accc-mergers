@@ -1,13 +1,19 @@
 /**
- * Every icon on the site that isn't a brand mark: Google's Material Symbols,
- * Rounded, weight 400 — the Material 3 icon set, whose rounded terminals
- * match the Expressive shapes. Brand marks (LinkedIn, Bluesky, GitHub) aren't
- * in Material Symbols and stay on react-icons.
+ * Every icon on the site: Google's Material Symbols, Rounded, weight 400 — the
+ * Material 3 icon set, whose rounded terminals match the Expressive shapes —
+ * plus the brand marks (LinkedIn, Bluesky, GitHub) it doesn't have.
  *
- * Each SVG is read from @material-symbols/svg-400 at build time: Vite's `?raw`
- * import inlines the file's text, so only the icons named here are bundled and
- * the package itself never ships. Add an icon by importing its file here (the
- * `-fill` file for the filled style) and exporting it through createSymbol.
+ * Each icon is a module of its own, and this file only re-exports them, because
+ * Rollup puts a whole module in one chunk: with every icon defined here, the
+ * navbar's few pulled the icons of every page into the initial bundle. The
+ * calls in those modules are marked pure for the same reason: a module with
+ * side effects is loaded wherever this file is imported. Don't define an icon
+ * in this file (__tests__/icons.test.js).
+ *
+ * A symbol's SVG is read from @material-symbols/svg-400 at build time: Vite's
+ * `?raw` import inlines the file's text, so the package itself never ships.
+ * Add one by copying a file in symbols/, pointing it at the SVG (the `-fill`
+ * file for the filled style), and exporting it here.
  *
  * Filled or outlined follows M3: icons that sit on a tonal tile or shape (the
  * event tiles, section icons, stat-card icons) and icons that mark a selected
@@ -15,132 +21,70 @@
  * Where a symbol has no visible difference between the two, the plain file
  * is used.
  */
-import { createSymbol } from './createSymbol';
+export { default as AccountBalanceIcon } from './symbols/AccountBalanceIcon';
+export { default as AddIcon } from './symbols/AddIcon';
+export { default as AddCircleIcon } from './symbols/AddCircleIcon';
+export { default as AndroidIcon } from './symbols/AndroidIcon';
+export { default as ApprovalIcon } from './symbols/ApprovalIcon';
+export { default as ArrowBackIcon } from './symbols/ArrowBackIcon';
+export { default as ArrowDownwardIcon } from './symbols/ArrowDownwardIcon';
+export { default as ArrowForwardIcon } from './symbols/ArrowForwardIcon';
+export { default as ArrowOutwardIcon } from './symbols/ArrowOutwardIcon';
+export { default as ArrowRightAltIcon } from './symbols/ArrowRightAltIcon';
+export { default as ArrowUpwardIcon } from './symbols/ArrowUpwardIcon';
+export { default as BalanceIcon } from './symbols/BalanceIcon';
+export { default as BlockIcon } from './symbols/BlockIcon';
+export { default as CalendarMonthIcon } from './symbols/CalendarMonthIcon';
+export { default as ChatBubbleIcon } from './symbols/ChatBubbleIcon';
+export { default as CheckIcon } from './symbols/CheckIcon';
+export { default as CheckCircleIcon } from './symbols/CheckCircleIcon';
+export { default as ChevronLeftIcon } from './symbols/ChevronLeftIcon';
+export { default as ChevronRightIcon } from './symbols/ChevronRightIcon';
+export { default as CloseIcon } from './symbols/CloseIcon';
+export { default as ContractEditIcon } from './symbols/ContractEditIcon';
+export { default as DescriptionIcon } from './symbols/DescriptionIcon';
+export { default as DraftIcon } from './symbols/DraftIcon';
+export { default as ErrorIcon } from './symbols/ErrorIcon';
+export { default as ForumIcon } from './symbols/ForumIcon';
+export { default as GavelIcon } from './symbols/GavelIcon';
+export { default as LiveTvIcon } from './symbols/LiveTvIcon';
+export { default as GroupIcon } from './symbols/GroupIcon';
+export { default as HandshakeIcon } from './symbols/HandshakeIcon';
+export { default as HelpIcon } from './symbols/HelpIcon';
+export { default as HomeIcon } from './symbols/HomeIcon';
+export { default as HomeFilledIcon } from './symbols/HomeFilledIcon';
+export { default as HourglassIcon } from './symbols/HourglassIcon';
+export { default as InfoIcon } from './symbols/InfoIcon';
+export { default as KeyboardArrowDownIcon } from './symbols/KeyboardArrowDownIcon';
+export { default as LinkIcon } from './symbols/LinkIcon';
+export { default as ListIcon } from './symbols/ListIcon';
+export { default as MailIcon } from './symbols/MailIcon';
+export { default as ManageSearchIcon } from './symbols/ManageSearchIcon';
+export { default as MoreHorizIcon } from './symbols/MoreHorizIcon';
+export { default as NewspaperIcon } from './symbols/NewspaperIcon';
+export { default as NewspaperFilledIcon } from './symbols/NewspaperFilledIcon';
+export { default as NotificationsIcon } from './symbols/NotificationsIcon';
+export { default as NotificationsFilledIcon } from './symbols/NotificationsFilledIcon';
+export { default as OpenInNewIcon } from './symbols/OpenInNewIcon';
+export { default as PauseIcon } from './symbols/PauseIcon';
+export { default as ProgressActivityIcon } from './symbols/ProgressActivityIcon';
+export { default as QuizIcon } from './symbols/QuizIcon';
+export { default as RedoIcon } from './symbols/RedoIcon';
+export { default as ScheduleIcon } from './symbols/ScheduleIcon';
+export { default as SearchIcon } from './symbols/SearchIcon';
+export { default as ShareIcon } from './symbols/ShareIcon';
+export { default as ShowChartIcon } from './symbols/ShowChartIcon';
+export { default as StacksIcon } from './symbols/StacksIcon';
+export { default as StarIcon } from './symbols/StarIcon';
+export { default as StarShineIcon } from './symbols/StarShineIcon';
+export { default as SwapHorizIcon } from './symbols/SwapHorizIcon';
+export { default as TableIcon } from './symbols/TableIcon';
+export { default as TimerIcon } from './symbols/TimerIcon';
+export { default as TuneIcon } from './symbols/TuneIcon';
+export { default as ViewAgendaIcon } from './symbols/ViewAgendaIcon';
+export { default as VolunteerActivismIcon } from './symbols/VolunteerActivismIcon';
+export { default as WarningIcon } from './symbols/WarningIcon';
 
-import accountBalanceFillSvg from '@material-symbols/svg-400/rounded/account_balance-fill.svg?raw';
-import addSvg from '@material-symbols/svg-400/rounded/add.svg?raw';
-import addCircleFillSvg from '@material-symbols/svg-400/rounded/add_circle-fill.svg?raw';
-import androidSvg from '@material-symbols/svg-400/rounded/android.svg?raw';
-import approvalFillSvg from '@material-symbols/svg-400/rounded/approval-fill.svg?raw';
-import arrowBackSvg from '@material-symbols/svg-400/rounded/arrow_back.svg?raw';
-import arrowDownwardSvg from '@material-symbols/svg-400/rounded/arrow_downward.svg?raw';
-import arrowForwardSvg from '@material-symbols/svg-400/rounded/arrow_forward.svg?raw';
-import arrowOutwardSvg from '@material-symbols/svg-400/rounded/arrow_outward.svg?raw';
-import arrowRightAltSvg from '@material-symbols/svg-400/rounded/arrow_right_alt.svg?raw';
-import arrowUpwardSvg from '@material-symbols/svg-400/rounded/arrow_upward.svg?raw';
-import balanceSvg from '@material-symbols/svg-400/rounded/balance.svg?raw';
-import blockSvg from '@material-symbols/svg-400/rounded/block.svg?raw';
-import calendarMonthFillSvg from '@material-symbols/svg-400/rounded/calendar_month-fill.svg?raw';
-import chatBubbleFillSvg from '@material-symbols/svg-400/rounded/chat_bubble-fill.svg?raw';
-import checkSvg from '@material-symbols/svg-400/rounded/check.svg?raw';
-import checkCircleFillSvg from '@material-symbols/svg-400/rounded/check_circle-fill.svg?raw';
-import chevronLeftSvg from '@material-symbols/svg-400/rounded/chevron_left.svg?raw';
-import chevronRightSvg from '@material-symbols/svg-400/rounded/chevron_right.svg?raw';
-import closeSvg from '@material-symbols/svg-400/rounded/close.svg?raw';
-import contractEditFillSvg from '@material-symbols/svg-400/rounded/contract_edit-fill.svg?raw';
-import descriptionFillSvg from '@material-symbols/svg-400/rounded/description-fill.svg?raw';
-import draftFillSvg from '@material-symbols/svg-400/rounded/draft-fill.svg?raw';
-import errorFillSvg from '@material-symbols/svg-400/rounded/error-fill.svg?raw';
-import forumFillSvg from '@material-symbols/svg-400/rounded/forum-fill.svg?raw';
-import gavelSvg from '@material-symbols/svg-400/rounded/gavel.svg?raw';
-import liveTvFillSvg from '@material-symbols/svg-400/rounded/live_tv-fill.svg?raw';
-import groupFillSvg from '@material-symbols/svg-400/rounded/group-fill.svg?raw';
-import handshakeFillSvg from '@material-symbols/svg-400/rounded/handshake-fill.svg?raw';
-import helpSvg from '@material-symbols/svg-400/rounded/help.svg?raw';
-import homeSvg from '@material-symbols/svg-400/rounded/home.svg?raw';
-import homeFillSvg from '@material-symbols/svg-400/rounded/home-fill.svg?raw';
-import hourglassTopFillSvg from '@material-symbols/svg-400/rounded/hourglass_top-fill.svg?raw';
-import infoFillSvg from '@material-symbols/svg-400/rounded/info-fill.svg?raw';
-import keyboardArrowDownSvg from '@material-symbols/svg-400/rounded/keyboard_arrow_down.svg?raw';
-import linkSvg from '@material-symbols/svg-400/rounded/link.svg?raw';
-import formatListBulletedSvg from '@material-symbols/svg-400/rounded/format_list_bulleted.svg?raw';
-import mailSvg from '@material-symbols/svg-400/rounded/mail.svg?raw';
-import manageSearchSvg from '@material-symbols/svg-400/rounded/manage_search.svg?raw';
-import moreHorizSvg from '@material-symbols/svg-400/rounded/more_horiz.svg?raw';
-import newspaperSvg from '@material-symbols/svg-400/rounded/newspaper.svg?raw';
-import newspaperFillSvg from '@material-symbols/svg-400/rounded/newspaper-fill.svg?raw';
-import notificationsSvg from '@material-symbols/svg-400/rounded/notifications.svg?raw';
-import notificationsFillSvg from '@material-symbols/svg-400/rounded/notifications-fill.svg?raw';
-import openInNewSvg from '@material-symbols/svg-400/rounded/open_in_new.svg?raw';
-import pauseSvg from '@material-symbols/svg-400/rounded/pause.svg?raw';
-import progressActivitySvg from '@material-symbols/svg-400/rounded/progress_activity.svg?raw';
-import quizFillSvg from '@material-symbols/svg-400/rounded/quiz-fill.svg?raw';
-import redoSvg from '@material-symbols/svg-400/rounded/redo.svg?raw';
-import scheduleSvg from '@material-symbols/svg-400/rounded/schedule.svg?raw';
-import searchSvg from '@material-symbols/svg-400/rounded/search.svg?raw';
-import shareSvg from '@material-symbols/svg-400/rounded/share.svg?raw';
-import showChartSvg from '@material-symbols/svg-400/rounded/show_chart.svg?raw';
-import stacksFillSvg from '@material-symbols/svg-400/rounded/stacks-fill.svg?raw';
-import starFillSvg from '@material-symbols/svg-400/rounded/star-fill.svg?raw';
-import starShineFillSvg from '@material-symbols/svg-400/rounded/star_shine-fill.svg?raw';
-import swapHorizSvg from '@material-symbols/svg-400/rounded/swap_horiz.svg?raw';
-import tableSvg from '@material-symbols/svg-400/rounded/table.svg?raw';
-import timerFillSvg from '@material-symbols/svg-400/rounded/timer-fill.svg?raw';
-import tuneSvg from '@material-symbols/svg-400/rounded/tune.svg?raw';
-import viewAgendaSvg from '@material-symbols/svg-400/rounded/view_agenda.svg?raw';
-import volunteerActivismFillSvg from '@material-symbols/svg-400/rounded/volunteer_activism-fill.svg?raw';
-import warningFillSvg from '@material-symbols/svg-400/rounded/warning-fill.svg?raw';
-
-export const AccountBalanceIcon = createSymbol(accountBalanceFillSvg, 'AccountBalanceIcon');
-export const AddIcon = createSymbol(addSvg, 'AddIcon');
-export const AddCircleIcon = createSymbol(addCircleFillSvg, 'AddCircleIcon');
-export const AndroidIcon = createSymbol(androidSvg, 'AndroidIcon');
-export const ApprovalIcon = createSymbol(approvalFillSvg, 'ApprovalIcon');
-export const ArrowBackIcon = createSymbol(arrowBackSvg, 'ArrowBackIcon');
-export const ArrowDownwardIcon = createSymbol(arrowDownwardSvg, 'ArrowDownwardIcon');
-export const ArrowForwardIcon = createSymbol(arrowForwardSvg, 'ArrowForwardIcon');
-export const ArrowOutwardIcon = createSymbol(arrowOutwardSvg, 'ArrowOutwardIcon');
-export const ArrowRightAltIcon = createSymbol(arrowRightAltSvg, 'ArrowRightAltIcon');
-export const ArrowUpwardIcon = createSymbol(arrowUpwardSvg, 'ArrowUpwardIcon');
-export const BalanceIcon = createSymbol(balanceSvg, 'BalanceIcon');
-export const BlockIcon = createSymbol(blockSvg, 'BlockIcon');
-export const CalendarMonthIcon = createSymbol(calendarMonthFillSvg, 'CalendarMonthIcon');
-export const ChatBubbleIcon = createSymbol(chatBubbleFillSvg, 'ChatBubbleIcon');
-export const CheckIcon = createSymbol(checkSvg, 'CheckIcon');
-export const CheckCircleIcon = createSymbol(checkCircleFillSvg, 'CheckCircleIcon');
-export const ChevronLeftIcon = createSymbol(chevronLeftSvg, 'ChevronLeftIcon');
-export const ChevronRightIcon = createSymbol(chevronRightSvg, 'ChevronRightIcon');
-export const CloseIcon = createSymbol(closeSvg, 'CloseIcon');
-export const ContractEditIcon = createSymbol(contractEditFillSvg, 'ContractEditIcon');
-export const DescriptionIcon = createSymbol(descriptionFillSvg, 'DescriptionIcon');
-export const DraftIcon = createSymbol(draftFillSvg, 'DraftIcon');
-export const ErrorIcon = createSymbol(errorFillSvg, 'ErrorIcon');
-export const ForumIcon = createSymbol(forumFillSvg, 'ForumIcon');
-export const GavelIcon = createSymbol(gavelSvg, 'GavelIcon');
-export const LiveTvIcon = createSymbol(liveTvFillSvg, 'LiveTvIcon');
-export const GroupIcon = createSymbol(groupFillSvg, 'GroupIcon');
-export const HandshakeIcon = createSymbol(handshakeFillSvg, 'HandshakeIcon');
-export const HelpIcon = createSymbol(helpSvg, 'HelpIcon');
-export const HomeIcon = createSymbol(homeSvg, 'HomeIcon');
-export const HomeFilledIcon = createSymbol(homeFillSvg, 'HomeFilledIcon');
-export const HourglassIcon = createSymbol(hourglassTopFillSvg, 'HourglassIcon');
-export const InfoIcon = createSymbol(infoFillSvg, 'InfoIcon');
-export const KeyboardArrowDownIcon = createSymbol(keyboardArrowDownSvg, 'KeyboardArrowDownIcon');
-export const LinkIcon = createSymbol(linkSvg, 'LinkIcon');
-export const ListIcon = createSymbol(formatListBulletedSvg, 'ListIcon');
-export const MailIcon = createSymbol(mailSvg, 'MailIcon');
-export const ManageSearchIcon = createSymbol(manageSearchSvg, 'ManageSearchIcon');
-export const MoreHorizIcon = createSymbol(moreHorizSvg, 'MoreHorizIcon');
-export const NewspaperIcon = createSymbol(newspaperSvg, 'NewspaperIcon');
-export const NewspaperFilledIcon = createSymbol(newspaperFillSvg, 'NewspaperFilledIcon');
-export const NotificationsIcon = createSymbol(notificationsSvg, 'NotificationsIcon');
-export const NotificationsFilledIcon = createSymbol(notificationsFillSvg, 'NotificationsFilledIcon');
-export const OpenInNewIcon = createSymbol(openInNewSvg, 'OpenInNewIcon');
-export const PauseIcon = createSymbol(pauseSvg, 'PauseIcon');
-export const ProgressActivityIcon = createSymbol(progressActivitySvg, 'ProgressActivityIcon');
-export const QuizIcon = createSymbol(quizFillSvg, 'QuizIcon');
-export const RedoIcon = createSymbol(redoSvg, 'RedoIcon');
-export const ScheduleIcon = createSymbol(scheduleSvg, 'ScheduleIcon');
-export const SearchIcon = createSymbol(searchSvg, 'SearchIcon');
-export const ShareIcon = createSymbol(shareSvg, 'ShareIcon');
-export const ShowChartIcon = createSymbol(showChartSvg, 'ShowChartIcon');
-export const StacksIcon = createSymbol(stacksFillSvg, 'StacksIcon');
-export const StarIcon = createSymbol(starFillSvg, 'StarIcon');
-export const StarShineIcon = createSymbol(starShineFillSvg, 'StarShineIcon');
-export const SwapHorizIcon = createSymbol(swapHorizSvg, 'SwapHorizIcon');
-export const TableIcon = createSymbol(tableSvg, 'TableIcon');
-export const TimerIcon = createSymbol(timerFillSvg, 'TimerIcon');
-export const TuneIcon = createSymbol(tuneSvg, 'TuneIcon');
-export const ViewAgendaIcon = createSymbol(viewAgendaSvg, 'ViewAgendaIcon');
-export const VolunteerActivismIcon = createSymbol(volunteerActivismFillSvg, 'VolunteerActivismIcon');
-export const WarningIcon = createSymbol(warningFillSvg, 'WarningIcon');
+export { default as BlueskyIcon } from './brands/BlueskyIcon';
+export { default as GitHubIcon } from './brands/GitHubIcon';
+export { default as LinkedInIcon } from './brands/LinkedInIcon';

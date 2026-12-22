@@ -62,10 +62,29 @@ function writeStreak(streak) {
   }
 }
 
+// How many withoutReload calls are under way.
+let quiet = 0;
+
+/**
+ * Run `load`, a background fetch of chunks nobody has asked for yet, with a
+ * failure left to reject rather than reload the tab under the reader. The event
+ * doesn't say which import failed, so this covers any that fails meanwhile:
+ * start it only once the page's own chunk is in.
+ */
+export async function withoutReload(load) {
+  quiet += 1;
+  try {
+    return await load();
+  } finally {
+    quiet -= 1;
+  }
+}
+
 export function installStaleDeployReload(win = window) {
   // One page load can fail several chunks; only the first schedules a reload.
   let scheduled = false;
   win.addEventListener('vite:preloadError', (event) => {
+    if (quiet > 0) return;
     if (scheduled) {
       event.preventDefault();
       return;

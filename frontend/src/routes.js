@@ -9,9 +9,9 @@
 // render waits on (`data`) — so main.jsx can keep the prerendered HTML on
 // screen until the page can render in full. A route without `data` still
 // shows its own loading state once mounted.
-import { lazy } from 'react';
 import { matchRoutes } from 'react-router';
 import { dataCache } from './utils/dataCache';
+import { lazyChunk } from './utils/lazyChunk';
 import {
   analysisFetch,
   commentaryFetch,
@@ -32,55 +32,27 @@ import {
   refiledNotificationsFetch,
 } from './utils/pageData';
 
-// A page's chunk, loaded once whether main.jsx or React asks first. The
-// promise is tagged fulfilled as it settles, the way React tags the promises
-// it tracks: React reads that tag when main.jsx mounts (in a transition), so a
-// page whose chunk has already arrived renders on the first pass. Untagged,
-// React only learns of it a tick later and, in a real browser, paints the
-// Suspense fallback in between (a jsdom test doesn't show this; the tag's own
-// test in routes.test.jsx guards it, and it was checked in Chromium).
-function page(load) {
-  let promise = null;
-  const loadOnce = () => {
-    if (!promise) {
-      const loading = load();
-      promise = loading;
-      loading.then(
-        (mod) => {
-          loading.status = 'fulfilled';
-          loading.value = mod;
-        },
-        () => {
-          promise = null; // let a later attempt retry a failed download
-        },
-      );
-    }
-    return promise;
-  };
-  return { Component: lazy(loadOnce), load: loadOnce };
-}
-
-const Dashboard = page(() => import('./pages/Dashboard'));
-const Mergers = page(() => import('./pages/Mergers'));
-const MergerDetail = page(() => import('./pages/MergerDetail'));
-const Industries = page(() => import('./pages/Industries'));
-const IndustryDetail = page(() => import('./pages/IndustryDetail'));
-const Parties = page(() => import('./pages/Parties'));
-const PartyDetail = page(() => import('./pages/PartyDetail'));
-const Commentary = page(() => import('./pages/Commentary'));
-const Digest = page(() => import('./pages/Digest'));
-const NickTwort = page(() => import('./pages/NickTwort'));
-const Statistics = page(() => import('./pages/Statistics'));
-const Phase2 = page(() => import('./pages/Phase2'));
-const RefiledNotifications = page(() => import('./pages/RefiledNotifications'));
-const CurrentStatus = page(() => import('./pages/CurrentStatus'));
-const Quarterly = page(() => import('./pages/Quarterly'));
-const Merged = page(() => import('./pages/Merged'));
-const PrivacyPolicy = page(() => import('./pages/PrivacyPolicy'));
-const Copyright = page(() => import('./pages/Copyright'));
-const Faq = page(() => import('./pages/Faq'));
-const Feedback = page(() => import('./pages/Feedback'));
-const NotFound = page(() => import('./pages/NotFound'));
+const Dashboard = lazyChunk(() => import('./pages/Dashboard'));
+const Mergers = lazyChunk(() => import('./pages/Mergers'));
+const MergerDetail = lazyChunk(() => import('./pages/MergerDetail'));
+const Industries = lazyChunk(() => import('./pages/Industries'));
+const IndustryDetail = lazyChunk(() => import('./pages/IndustryDetail'));
+const Parties = lazyChunk(() => import('./pages/Parties'));
+const PartyDetail = lazyChunk(() => import('./pages/PartyDetail'));
+const Commentary = lazyChunk(() => import('./pages/Commentary'));
+const Digest = lazyChunk(() => import('./pages/Digest'));
+const NickTwort = lazyChunk(() => import('./pages/NickTwort'));
+const Statistics = lazyChunk(() => import('./pages/Statistics'));
+const Phase2 = lazyChunk(() => import('./pages/Phase2'));
+const RefiledNotifications = lazyChunk(() => import('./pages/RefiledNotifications'));
+const CurrentStatus = lazyChunk(() => import('./pages/CurrentStatus'));
+const Quarterly = lazyChunk(() => import('./pages/Quarterly'));
+const Merged = lazyChunk(() => import('./pages/Merged'));
+const PrivacyPolicy = lazyChunk(() => import('./pages/PrivacyPolicy'));
+const Copyright = lazyChunk(() => import('./pages/Copyright'));
+const Faq = lazyChunk(() => import('./pages/Faq'));
+const Feedback = lazyChunk(() => import('./pages/Feedback'));
+const NotFound = lazyChunk(() => import('./pages/NotFound'));
 
 // `data(params)` lists what the page's first render waits on, as the
 // [cacheKey, url] pairs its useFetchData calls use (utils/pageData.js, shared

@@ -29,8 +29,8 @@ const mount = () =>
 // sooner swaps it for a spinner, then the page. And mount in a transition: a
 // plain first render is synchronous, and a synchronous render paints the
 // Suspense fallback for a lazy page even when its chunk has already arrived,
-// where a transition sees the chunk is there (routes.js tags its promise
-// fulfilled) and renders the page outright.
+// where a transition sees the chunk is there (utils/lazyChunk.js tags its
+// promise fulfilled) and renders the page outright.
 // The static page's links work without React, but its keyboard shortcuts
 // and anything typed need the app, so the first key that means "use the app"
 // (utils/appKeys.js) ends the wait at once, taking a brief spinner over keys
