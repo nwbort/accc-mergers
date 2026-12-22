@@ -15,16 +15,17 @@ const parse = (dateStr) => {
 };
 
 /**
- * `{ filedStr, hearingStr, endStr, endLabel, concluded, withdrawnStr, pending,
- * outcome, hint }`,
- * or null when the timeline should end with the ACCC as usual.
+ * `{ filedStr, hearingStr, endStr, endLabel, concluded, closedStr, closedLabel,
+ * pending, outcome, hint }`, or null when the timeline should end with the ACCC
+ * as usual.
  *
- * A decided review ends on the Tribunal's decision. A withdrawn one keeps the
- * deadline it was running to, with the withdrawal marked where it happened
- * (`withdrawnStr`), or ends on the withdrawal when no deadline is known. A
- * live one ends on the last day the Tribunal has to decide, which the pipeline
- * works out from the Act (`decision_due_date` in scripts/constants/tribunal.py),
- * or on today where there is no such date or it has passed (`pending`).
+ * The line ends on the last day the Tribunal has to decide, which the pipeline
+ * works out from the Act (`decision_due_date` in scripts/constants/tribunal.py).
+ * A review decided or withdrawn before then keeps that end, with the decision or
+ * withdrawal marked where it happened (`closedStr`), as an early determination
+ * sits inside the ACCC's deadline. One closed on or after that day, or with no
+ * known deadline, ends on the decision or withdrawal itself (`concluded`). A live
+ * one with no deadline, or past it, runs to today (`pending`).
  *
  * Left out while a public benefit application is on foot: the ACCC's clock is
  * running again alongside the review, and one line can't carry both. For the
@@ -46,7 +47,8 @@ export function getTribunalReview(merger) {
     filedStr: appeal.filed_date,
     hearingStr: appeal.hearing_date || null,
     concluded: false,
-    withdrawnStr: null,
+    closedStr: null,
+    closedLabel: null,
     pending: false,
     outcome: null,
   };
@@ -57,33 +59,34 @@ export function getTribunalReview(merger) {
     const withdrawn = appeal.outcome === APPEAL_OUTCOME.WITHDRAWN;
     const when = formatDateMedium(appeal.concluded_date);
     const outcome = getTribunalDecision(merger)?.outcome ?? null;
+    const closedLabel = withdrawn ? 'Appeal withdrawn' : 'Tribunal decision';
+    const closedText = withdrawn
+      ? `${filedText}; withdrawn ${when}.`
+      : `${filedText}; decided ${when}${outcome ? `: ${outcome}` : ''}.`;
     const deadline = parse(appeal.decision_due_date);
-    if (withdrawn && deadline && deadline > concluded) {
+    if (deadline && deadline > concluded) {
       return {
         ...base,
-        // A hearing listed for after the withdrawal never took place.
+        // A hearing listed for after the review closed never took place.
         hearingStr: parse(appeal.hearing_date) < concluded ? base.hearingStr : null,
         endStr: appeal.decision_due_date,
         endLabel: 'Tribunal deadline',
-        withdrawnStr: appeal.concluded_date,
+        closedStr: appeal.concluded_date,
+        closedLabel,
+        outcome,
         hint: {
           title: 'Tribunal review',
-          body: `${filedText}; withdrawn ${when}. The Tribunal had until ${formatDateMedium(appeal.decision_due_date)} to decide.`,
+          body: `${closedText} The Tribunal had until ${formatDateMedium(appeal.decision_due_date)} to decide.`,
         },
       };
     }
     return {
       ...base,
       endStr: appeal.concluded_date,
-      endLabel: withdrawn ? 'Appeal withdrawn' : 'Tribunal decision',
+      endLabel: closedLabel,
       concluded: true,
       outcome,
-      hint: {
-        title: 'Tribunal review',
-        body: withdrawn
-          ? `${filedText}; withdrawn ${when}.`
-          : `${filedText}; decided ${when}${outcome ? `: ${outcome}` : ''}.`,
-      },
+      hint: { title: 'Tribunal review', body: closedText },
     };
   }
 
