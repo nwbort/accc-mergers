@@ -15,6 +15,13 @@ const glance = (merger) => render(
 
 const row = (label) => screen.getByText(label).closest('div');
 
+// An outcome row: what was decided, with the date on its own line beneath.
+const expectOutcome = (label, outcome, date) => {
+  const value = within(row(label)).getByRole('definition');
+  expect(value).toHaveTextContent(`${outcome} ${date}`);
+  expect(within(value).getByText(date)).toHaveClass('block');
+};
+
 describe('MergerAtAGlance', () => {
   it('lists the phases a matter has been through, with their dates', () => {
     glance({
@@ -28,7 +35,7 @@ describe('MergerAtAGlance', () => {
     });
     expect(within(row('Notified')).getByText('03 Mar 2026')).toBeInTheDocument();
     expect(within(row('Referred to phase 2')).getByText('16 Apr 2026')).toBeInTheDocument();
-    expect(within(row('Phase 2 determination')).getByText('Not approved · 23 Sep 2026')).toBeInTheDocument();
+    expectOutcome('Phase 2 determination', 'Not approved', '23 Sep 2026');
     // Notified once, so no separate first-notified row.
     expect(screen.queryByText('First notified')).toBeNull();
   });
@@ -52,8 +59,8 @@ describe('MergerAtAGlance', () => {
 
     it('gives its decision its own row, without needing an event for it', () => {
       glance({ ...refused, appeal: appeal(), events: [] });
-      expect(within(row('Phase 2 determination')).getByText('Not approved · 01 Jul 2026')).toBeInTheDocument();
-      expect(within(row('Tribunal decision')).getByText('Approved · 22 Dec 2026')).toBeInTheDocument();
+      expectOutcome('Phase 2 determination', 'Not approved', '01 Jul 2026');
+      expectOutcome('Tribunal decision', 'Approved', '22 Dec 2026');
       expect(screen.queryByText('Determined')).toBeNull();
       expect(screen.queryByText('ACCC determination')).toBeNull();
     });
@@ -65,17 +72,17 @@ describe('MergerAtAGlance', () => {
         determination_publication_date: '2026-07-01T12:00:00Z',
         appeal: appeal({ effective_determination: 'Not approved' }),
       });
-      expect(within(row('ACCC determination')).getByText('Approved · 01 Jul 2026')).toBeInTheDocument();
-      expect(within(row('Tribunal decision')).getByText('Not approved · 22 Dec 2026')).toBeInTheDocument();
+      expectOutcome('ACCC determination', 'Approved', '01 Jul 2026');
+      expectOutcome('Tribunal decision', 'Not approved', '22 Dec 2026');
     });
 
     it.each([
-      ['a refusal affirmed', { outcome: 'affirmed', effective_determination: 'Not approved' }, 'Not approved · 22 Dec 2026'],
-      ['a clearance on conditions', { effective_has_conditions: true }, 'Approved with conditions · 22 Dec 2026'],
-      ['no word on what stands', { effective_determination: null }, 'ACCC decision set aside · 22 Dec 2026'],
+      ['a refusal affirmed', { outcome: 'affirmed', effective_determination: 'Not approved' }, 'Not approved'],
+      ['a clearance on conditions', { effective_has_conditions: true }, 'Approved with conditions'],
+      ['no word on what stands', { effective_determination: null }, 'ACCC decision set aside'],
     ])('reads %s', (_, overrides, expected) => {
       glance({ ...refused, appeal: appeal(overrides) });
-      expect(within(row('Tribunal decision')).getByText(expected)).toBeInTheDocument();
+      expectOutcome('Tribunal decision', expected, '22 Dec 2026');
     });
 
     it.each([
