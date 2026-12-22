@@ -12,9 +12,10 @@ import {
   australianToday,
 } from '../utils/dates';
 import { MERGER_STATUS } from '../constants/mergerStatus';
-import { getOutcomeDot } from '../constants/outcomeDotColors';
+import { APPEAL_DOT, getOutcomeDot } from '../constants/outcomeDotColors';
 import { SECTION_HEADING } from '../utils/classNames';
 import { extensionPhaseLabel, getTimelineExtensions, PUBLIC_BENEFIT } from '../utils/timelineExtensions';
+import { getTribunalReview } from '../utils/tribunalReview';
 import MateriallyIncompletePending from './MateriallyIncompletePending';
 
 // Statutory window the ACCC works to for merger waiver applications. Waivers
@@ -283,6 +284,10 @@ function getPublicBenefitMarkers(merger, start, end) {
  * its start (notification or waiver application) to its end (the published
  * determination once decided, otherwise the statutory decision deadline), with
  * a "today" marker and progress fill while the assessment is still running.
+ *
+ * A decision taken to the Competition Tribunal carries the line on past the
+ * ACCC's determination, in the appeal indigo, to the Tribunal's own decision
+ * (or, until there is one, the day it is due): see utils/tribunalReview.js.
  */
 function MergerTimeline({ merger }) {
   // Measured so the prediction label can stand down when it would collide with
@@ -359,12 +364,19 @@ function MergerTimeline({ merger }) {
   // is one — including for decided mergers, where the actual determination is
   // shown as a marker along the axis so you can see how early it landed. Only
   // when there's no deadline (e.g. waivers) does a completed merger end on its
-  // determination date.
+  // determination date. A Tribunal review runs past both, and its own end
+  // takes over.
+  const tribunal = getTribunalReview(merger);
   let endStr;
   let end;
   let endLabel;
   let endIsOutcome = false;
-  if (hasDeadline) {
+  if (tribunal) {
+    endStr = tribunal.endStr;
+    end = parseDateOnly(endStr);
+    endLabel = tribunal.endLabel;
+    endIsOutcome = tribunal.concluded;
+  } else if (hasDeadline) {
     endStr = deadlineStr;
     end = deadline;
     endLabel = 'Deadline';
@@ -389,8 +401,8 @@ function MergerTimeline({ merger }) {
   const businessDaysRemaining = getBusinessDaysRemaining(deadlineStr);
 
   // Mid-axis "determination" marker for decided mergers whose endpoint is the
-  // deadline.
-  const decisionPct = isComplete && hasDeadline
+  // deadline, or the end of a Tribunal review.
+  const decisionPct = isComplete && (hasDeadline || tribunal)
     ? axisPct(parseDateOnly(effectiveDeterminationDate), start, end)
     : null;
 
@@ -572,19 +584,62 @@ function MergerTimeline({ merger }) {
   if (todayPct !== null) cutPx = HANDLE_HALF_PX + TRACK_GAP_PX;
   else if (decisionPct !== null || endIsOutcome) cutPx = DOT_HALF_PX + TRACK_GAP_PX;
 
+  // The Tribunal's stretch: from filing to its decision, or to today while the
+  // review is live, with the hearing marked along it.
+  const tribunalFromPct = tribunal ? axisPct(parseDateOnly(tribunal.filedStr), start, end) : null;
+  let tribunalToPct = null;
+  let tribunalHearing = null;
+  if (tribunal) {
+    const today = australianToday();
+    tribunalToPct = tribunal.concluded || tribunal.pending
+      ? 100
+      : axisPct(tribunal.withdrawnStr ? parseDateOnly(tribunal.withdrawnStr) : today, start, end);
+    const hearing = tribunal.hearingStr ? parseDateOnly(tribunal.hearingStr) : null;
+    if (hearing && isValid(hearing) && hearing > parseDateOnly(tribunal.filedStr) && hearing < end) {
+      const when = formatDateMedium(tribunal.hearingStr);
+      const verb = hearing > today ? 'starts' : 'started';
+      tribunalHearing = {
+        pct: axisPct(hearing, start, end),
+        ahead: hearing > today,
+        title: `Tribunal hearing ${verb} \u00b7 ${when}`,
+        label: `Tribunal hearing ${verb} ${when}`,
+        hint: { title: 'Tribunal hearing', body: `${verb === 'starts' ? 'Starts' : 'Started'} ${when}.` },
+      };
+    }
+  }
+  const withdrawnStr = tribunal?.withdrawnStr;
+  const tribunalLive = Boolean(tribunal) && !tribunal.concluded && !withdrawnStr;
+  // What sits at the end of the stretch: the dot of the decision or the
+  // withdrawal, or today's handle.
+  const tribunalEndCutPx = (tribunalLive ? HANDLE_HALF_PX : DOT_HALF_PX) + TRACK_GAP_PX;
+  const tribunalEndDot = tribunal?.outcome
+    ? getOutcomeDot({ determination: merger.appeal.effective_determination || merger.accc_determination }).dot
+    : APPEAL_DOT.dot;
+
   // A single mid-axis marker: the determination (decided) or "today" (running).
   // These are mutually exclusive.
   const midPct = decisionPct !== null ? decisionPct : todayPct;
   const midIsDetermination = decisionPct !== null;
-  const midLabel = midIsDetermination ? (isCeased ? 'Ceased' : 'Determination') : 'Today';
+  const midLabel = midIsDetermination ? (isCeased ? 'Ceased' : tribunal ? 'ACCC determination' : 'Determination') : 'Today';
   // Shared positioning for the mid label and value so they stay aligned.
-  const midStyle = midPct === null ? null : {
+  const midLabelStyle = (pct) => ({
     width: MID_BOX,
     maxWidth: '100%',
-    left: `clamp(${MID_HALF}, ${midPct}%, calc(100% - ${MID_HALF}))`,
+    left: `clamp(${MID_HALF}, ${pct}%, calc(100% - ${MID_HALF}))`,
     transform: 'translateX(-50%)',
-    textAlign: midPct < MID_EDGE_ALIGN ? 'left' : midPct > 100 - MID_EDGE_ALIGN ? 'right' : 'center',
-  };
+    textAlign: pct < MID_EDGE_ALIGN ? 'left' : pct > 100 - MID_EDGE_ALIGN ? 'right' : 'center',
+  });
+  const midStyle = midPct === null ? null : midLabelStyle(midPct);
+
+  // A live review has a today marker as well as the ACCC's determination, and a
+  // withdrawn one its withdrawal. The determination's label wins where the two
+  // would collide (the withdrawal is also on the page's status line). At the very end of the line (a
+  // decision that is simply pending) the endpoint speaks for it.
+  const showTribunalLabel = ((tribunalLive && !tribunal.pending) || withdrawnStr) && (
+    trackWidth === 0
+    || Math.abs(clampedLabelCentre(tribunalToPct, MID_BOX_PX, trackWidth)
+      - clampedLabelCentre(midPct, MID_BOX_PX, trackWidth)) >= MID_BOX_PX + LABEL_GUTTER_PX
+  );
 
   // Where the "Today" label's box ends, in px along the track — the point both
   // prediction labels have to stay clear of. Mirrors the CSS clamp() on
@@ -642,7 +697,7 @@ function MergerTimeline({ merger }) {
   // arrived.
   let endNote = null;
   let endNoteClass = 'text-gray-500';
-  if (endIsOutcome && durationStr) {
+  if (endIsOutcome && durationStr && !tribunal) {
     endNote = durationStr;
   } else if (overdue) {
     endNote = 'Overdue';
@@ -667,6 +722,8 @@ function MergerTimeline({ merger }) {
       : openHintId === 'phase-2' ? phase2Hint
         : extensions.find((ext) => ext.id === openHintId)?.hint
           ?? publicBenefitMarkers.find((m) => m.id === openHintId)?.hint
+          ?? (openHintId === 'tribunal' ? tribunal?.hint : null)
+          ?? (openHintId === 'tribunal-hearing' ? tribunalHearing?.hint : null)
           ?? null;
 
   return (
@@ -692,6 +749,22 @@ function MergerTimeline({ merger }) {
               style={midStyle}
             >
               {midLabel}
+            </span>
+          )}
+
+          {showTribunalLabel && (
+            <span
+              className={`${aboveLine} ${
+                withdrawnStr ? labelClass : 'text-xs font-semibold text-primary tracking-wide'
+              }`}
+              style={midLabelStyle(tribunalToPct)}
+            >
+              {withdrawnStr ? 'Appeal withdrawn' : 'Today'}
+            </span>
+          )}
+          {showTribunalLabel && withdrawnStr && (
+            <span className={`${belowLine} leading-tight ${dateClass}`} style={midLabelStyle(tribunalToPct)}>
+              {formatDateMedium(withdrawnStr)}
             </span>
           )}
 
@@ -738,10 +811,42 @@ function MergerTimeline({ merger }) {
               />
             ))}
             {/* The rest of the track, after the gap beyond the marker. */}
-            {fillPct < 100 && (
+            {tribunal && (
+              <>
+                {/* The wait between the determination and the application. */}
+                <div
+                  className="pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-full bg-secondary-container"
+                  style={{
+                    left: `calc(${fillPct}% + ${cutPx}px)`,
+                    right: `calc(${100 - tribunalFromPct}% + ${TRACK_GAP_PX}px)`,
+                    height: `${TRACK_PX}px`,
+                  }}
+                />
+                <HintMarker
+                  hintId="tribunal"
+                  openHintId={openHintId}
+                  onToggle={toggleHint}
+                  className="absolute top-1/2 -translate-y-1/2 rounded-full bg-appeal cursor-help"
+                  style={{
+                    left: `max(${tribunalFromPct}%, calc(${fillPct}% + ${cutPx}px))`,
+                    right: `calc(${100 - tribunalToPct}% + ${tribunalEndCutPx}px)`,
+                    minWidth: `${MIN_BAND_PX}px`,
+                    height: `${TRACK_PX}px`,
+                  }}
+                  title={`${tribunal.hint.title} \u00b7 ${tribunal.hint.body}`}
+                  label={`${tribunal.hint.title}: ${tribunal.hint.body}`}
+                />
+              </>
+            )}
+            {(tribunal ? tribunalToPct : fillPct) < 100 && (
               <div
                 className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-secondary-container"
-                style={{ left: `calc(${fillPct}% + ${cutPx}px)`, height: `${TRACK_PX}px` }}
+                style={{
+                  left: tribunal
+                    ? `calc(${tribunalToPct}% + ${tribunalEndCutPx}px)`
+                    : `calc(${fillPct}% + ${cutPx}px)`,
+                  height: `${TRACK_PX}px`,
+                }}
               >
                 {/* M3's stop indicator: where the track, and the clock, end. */}
                 {!endIsOutcome && (
@@ -847,8 +952,52 @@ function MergerTimeline({ merger }) {
               />
             )}
 
+            {tribunalHearing && (
+              <HintMarker
+                hintId="tribunal-hearing"
+                openHintId={openHintId}
+                onToggle={toggleHint}
+                className={`absolute top-1/2 h-2.5 w-2.5 rounded-full cursor-help ${
+                  tribunalHearing.ahead ? 'bg-white ring-2 ring-appeal' : 'bg-appeal ring-2 ring-white'
+                }`}
+                style={{ left: `${tribunalHearing.pct}%`, transform: 'translate(-50%, -50%)' }}
+                title={tribunalHearing.title}
+                label={tribunalHearing.label}
+              />
+            )}
+
+            {/* The Tribunal's decision, or today while its review is live.
+                Neither is a `clock-marker`: that names one element per page
+                for the merger swap, and the ACCC's determination has it. */}
+            {tribunal?.concluded && (
+              <span
+                className={`absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${tribunalEndDot}`}
+                role="img"
+                aria-label={tribunal.outcome ? `${tribunal.endLabel}: ${tribunal.outcome}` : tribunal.endLabel}
+              />
+            )}
+            {withdrawnStr && (
+              <HintMarker
+                hintId="tribunal"
+                openHintId={openHintId}
+                onToggle={toggleHint}
+                className="absolute top-1/2 h-4 w-4 rounded-full bg-appeal cursor-help"
+                style={{ left: `${tribunalToPct}%`, transform: 'translate(-50%, -50%)' }}
+                title={`Appeal withdrawn \u00b7 ${formatDateMedium(withdrawnStr)}`}
+                label={`Appeal withdrawn ${formatDateMedium(withdrawnStr)}`}
+              />
+            )}
+            {tribunalLive && (
+              <span
+                className="absolute top-1/2 h-6 w-1 rounded-full bg-primary"
+                style={{ left: `${tribunalToPct}%`, transform: 'translate(-50%, -50%)' }}
+                role="img"
+                aria-label="Today"
+              />
+            )}
+
             {/* End node: the outcome, when the axis ends on the determination. */}
-            {endIsOutcome && (
+            {endIsOutcome && !tribunal && (
               <span
                 className={`clock-marker absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
               />
@@ -859,7 +1008,7 @@ function MergerTimeline({ merger }) {
                 className={`clock-marker absolute top-1/2 h-4 w-4 rounded-full ${outcomeDot}`}
                 style={{ left: `${decisionPct}%`, transform: 'translate(-50%, -50%)' }}
                 role="img"
-                aria-label="Determination"
+                aria-label={tribunal ? `ACCC determination: ${merger.accc_determination}` : 'Determination'}
               />
             )}
             {/* Today marker: M3's slider handle, between the gaps. */}
@@ -899,7 +1048,7 @@ function MergerTimeline({ merger }) {
         <div className="relative w-20 sm:w-24 shrink-0 h-24">
           <span className={`${aboveLine} inset-x-0 text-left ${labelClass}`}>{endLabel}</span>
           <span className={`${belowLine} inset-x-0 text-left`}>
-            <span className={`block ${dateClass}`}>{formatDateMedium(endStr)}</span>
+            <span className={`block ${dateClass}`}>{tribunal?.pending ? 'Pending' : formatDateMedium(endStr)}</span>
             {endNote && <span className={`block text-[11px] ${endNoteClass}`}>{endNote}</span>}
           </span>
         </div>

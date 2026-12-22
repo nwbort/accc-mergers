@@ -15,6 +15,8 @@ and surfaced on the frontend. The human-readable labels below must match the
 ``frontend/src/constants/appeal.js``.
 """
 
+from datetime import date, timedelta
+
 # A party to the merger seeking review of a refusal (Phase 2 or public benefits).
 PARTY_DENIAL = 'party_denial'
 # A party seeking review of a clearance granted only subject to conditions.
@@ -81,6 +83,61 @@ def is_current_appeal(appeal: dict) -> bool:
     if not appeal:
         return False
     return appeal.get('status', DEFAULT_APPEAL_STATUS) != APPEAL_STATUS_CONCLUDED
+
+
+# The Tribunal's clock, all in calendar days (Competition and Consumer Act 2010).
+# An application is made within 14 days of the ACCC's reasons going on the
+# register (s 100C(1)(b)), and the applicant's concise statement within 30 days
+# of applying (s 100D(3)(b)).
+APPLICATION_DAYS = 14
+CONCISE_STATEMENT_DAYS = 30
+# The Tribunal decides within 90 days of the later of the two (s 100P(2)). It
+# can add 60 days once (s 100P(3)) and 90 days once, for a complex matter or
+# new evidence (s 100P(5)).
+REVIEW_DAYS = 90
+EXTENSION_DAYS = frozenset({60, 90, 150})
+
+
+def _day(value: str | None) -> date | None:
+    try:
+        return date.fromisoformat((value or '')[:10])
+    except ValueError:
+        return None
+
+
+def decision_due_date(appeal: dict, determination_date: str | None) -> str | None:
+    """The last day the Tribunal has to decide ``appeal``, ``YYYY-MM-DD``.
+
+    ``determination_date`` is when the determination under review, and so the
+    ACCC's reasons, went on the register. Two things come from the hand-kept
+    record: ``extension_days``, the total the Tribunal has granted itself in
+    its directions (one of :data:`EXTENSION_DAYS`), and optionally
+    ``concise_statement_date``, the day the applicant gave the Tribunal its
+    concise statement. The latter is seldom public (the Tribunal lists the
+    redacted version, days later), so without it the last day allowed is used,
+    which makes the result the latest the deadline can be.
+
+    ``None`` without the dates to work from, and for an application made before
+    ``determination_date``: that is a review of an earlier (Phase 2)
+    determination on a matter since decided on public benefit grounds, whose
+    clock stopped for the public benefit application (s 100M(4)).
+    """
+    determined = _day(determination_date)
+    filed = _day(appeal.get('filed_date'))
+    if determined is None or filed is None or filed < determined:
+        return None
+    extension = appeal.get('extension_days') or 0
+    if extension and extension not in EXTENSION_DAYS:
+        raise ValueError(
+            f"{appeal.get('tribunal_number')}: extension_days is {extension!r}; "
+            f"s 100P allows {sorted(EXTENSION_DAYS)}"
+        )
+    statement = (
+        _day(appeal.get('concise_statement_date'))
+        or filed + timedelta(days=CONCISE_STATEMENT_DAYS)
+    )
+    clock_start = max(determined + timedelta(days=APPLICATION_DAYS), statement)
+    return (clock_start + timedelta(days=REVIEW_DAYS + extension)).isoformat()
 
 
 def appeal_records(entry) -> list[dict]:

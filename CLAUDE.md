@@ -326,7 +326,11 @@ frontend/src/
 │                         #     drawn as M3 Expressive's progress indicator: the
 │                         #     active indicator, a gap, the secondary-container
 │                         #     track with its stop dot, and today as the slider's
-│                         #     handle. Flat, not the wavy variant
+│                         #     handle. Flat, not the wavy variant. A Tribunal review
+│                         #     (utils/tribunalReview.js) carries the line past the
+│                         #     ACCC's determination, in the appeal indigo, to the
+│                         #     Tribunal's decision, or the day it is due while live; not
+│                         #     while a public benefit application is on foot
 │                         #   - Outcome: MergerOutcomeHeading — the status line
 │                         #     above every merger's title, stating the outcome
 │                         #     once decided and the live status until then
@@ -909,6 +913,30 @@ Two consequences worth knowing:
 The ACCC also now deletes the whole Consultation section once a consultation
 closes, where it previously left a "the period … has concluded" blurb behind —
 `consultation_response_due_date` still falls back to the stored value.
+
+### When a Tribunal decision is due
+
+`tribunal.decision_due_date` (`scripts/constants/tribunal.py`) works out the
+last day the Tribunal has to decide, from s 100P of the Act: 90 calendar days
+from the later of 14 days after the ACCC's reasons were published and the day
+the applicant gave its concise statement (assumed to be the last day allowed,
+30 days after filing, unless `concise_statement_date` is recorded). Extensions
+are hand-entered: when the Tribunal's directions extend the period ("Extended
+review period", usually in the first directions), set `extension_days` on the
+matter's record in `tribunal_appeals.json` to the total: 60 (s 100P(3), once),
+90 (s 100P(5), once) or 150. It is `null` while a public benefit application is
+on foot, which stops the clock. Published as `decision_due_date` on `appeals[]`
+and `appeal`. While a review is live the assessment timeline ends on it, and it
+is a `tribunal_decision_due` upcoming event: on the dashboard inside the usual
+60 days, in "Coming up" and follow alerts at any distance.
+
+**An appeal withdrawn** is hand-entered too: `status: "concluded"`,
+`outcome: "withdrawn"`, `concluded_date` (the day it was withdrawn) and
+`effective_determination` (the ACCC's own, which stands). The timeline keeps
+its end on the deadline and marks the withdrawal where it happened, "Appeal
+withdrawn by …" joins the event list (so followers are alerted), and the
+hearing and deadline stop being upcoming events. With several matters each is
+withdrawn on its own, and the review stays live until all are concluded.
 
 ### Recording a Tribunal decision
 

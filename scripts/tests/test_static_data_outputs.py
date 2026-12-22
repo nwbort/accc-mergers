@@ -2404,6 +2404,31 @@ class TestUpcomingEventsGenerate:
         # Bare date is stamped at noon Z so it groups/sorts like other events.
         assert ev['date'] == f'{far}T12:00:00Z'
 
+    def _decision_due(self, due, **kwargs):
+        from scripts.generate.static_data.outputs import upcoming_events
+        enriched = self._appealed_merger(None, **kwargs)
+        enriched[0]['appeal']['decision_due_date'] = due
+        payload = upcoming_events.generate(enriched, days_ahead=60)
+        return [e for e in payload['events'] if e['type'] == 'tribunal_decision_due']
+
+    def test_tribunal_decision_due_surfaces_inside_the_window(self):
+        from datetime import datetime, timedelta
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo('Australia/Sydney')).date()
+        soon = (today + timedelta(days=20)).isoformat()
+        [event] = self._decision_due(soon)
+        assert event['date'] == f'{soon}T12:00:00Z'
+        assert event['event_type_display'] == 'Tribunal decision due'
+        assert self._decision_due((today + timedelta(days=90)).isoformat()) == []
+        assert self._decision_due((today - timedelta(days=1)).isoformat()) == []
+        assert self._decision_due(None) == []
+
+    def test_tribunal_decision_due_excluded_once_decided(self):
+        # MN-01068 was decided on 22 December, before its 11 January deadline.
+        from datetime import datetime, timedelta, timezone
+        soon = (datetime.now(timezone.utc) + timedelta(days=20)).strftime('%Y-%m-%d')
+        assert self._decision_due(soon, status='concluded') == []
+
     def test_tribunal_hearing_excluded_when_concluded(self):
         # A concluded appeal is no longer "under appeal" → no hearing event.
         from datetime import datetime, timedelta, timezone
