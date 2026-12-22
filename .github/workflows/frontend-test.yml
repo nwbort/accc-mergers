@@ -5,6 +5,8 @@ on:
     paths:
       - 'frontend/**'
       - '.github/workflows/frontend-test.yml'
+      # The build job below installs the way this script does.
+      - 'scripts/build.sh'
       # The slugify sync test (src/utils/__tests__/slug.test.js) also validates
       # the inline copy in functions/ against the shared golden fixture, so run
       # it when either of those change too. shard-cases.json is the same deal
@@ -37,3 +39,27 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+  # The deploy build installs without devDependencies (scripts/build.sh), so a
+  # build-time package listed there passes the tests above and fails the deploy.
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies as the deploy does
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Build
+        run: npm run build

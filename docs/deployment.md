@@ -35,7 +35,7 @@ Build configuration is codified in the repo:
 - **`wrangler.toml`** — Pages project settings (name, output directory, compatibility date)
 - **`scripts/build.sh`** — Build script that compiles the frontend and copies PDFs into the output
 
-The build script runs `npm ci && npm run build`, then writes the site's ATProto DID to `dist/.well-known/atproto-did` (only when one is configured — see [`atproto.md`](atproto.md)) and copies all PDFs from `data/raw/matters/` into `dist/mergers/`, preserving the folder structure (e.g., `dist/mergers/MN-40008/file.pdf`). PDFs over Pages' 25 MiB per-asset limit are left out of `dist/`; the Pages Function redirects those to the document's source URL. Documents are served at `mergers.fyi/mergers/{id}/file.pdf`.
+The build script runs `npm ci --omit=dev && npm run build` (so everything the build needs, Vite and Tailwind included, is in `dependencies`; `devDependencies` holds only test, lint and code-generation packages), then writes the site's ATProto DID to `dist/.well-known/atproto-did` (only when one is configured — see [`atproto.md`](atproto.md)) and copies all PDFs from `data/raw/matters/` into `dist/mergers/`, preserving the folder structure (e.g., `dist/mergers/MN-40008/file.pdf`). PDFs over Pages' 25 MiB per-asset limit are left out of `dist/`; the Pages Function redirects those to the document's source URL. Documents are served at `mergers.fyi/mergers/{id}/file.pdf`.
 
 ### Dashboard settings
 

@@ -439,8 +439,10 @@ frontend/src/
 │                         #   index.js. Rollup puts a whole module in one chunk, so an icon
 │                         #   defined in index.js would ship in the initial bundle whichever
 │                         #   page uses it (__tests__/icons.test.js). symbols/: Material
-│                         #   Symbols Rounded (weight 400) from the @material-symbols/svg-400
-│                         #   devDependency, inlined at build time by Vite's `?raw` import;
+│                         #   Symbols Rounded (weight 400), inlined at build time by Vite's `?raw`
+│                         #   import from svg/, which `npm run icons` copies out of the
+│                         #   @material-symbols/svg-400 devDependency (the deploy build omits
+│                         #   devDependencies; __tests__/svg.test.js fails if the copies drift);
 │                         #   createIcon.jsx crops the viewBox to the 800-unit live area.
 │                         #   Filled on a tonal tile or shape and for a selected state,
 │                         #   outlined in buttons and menus. brands/: LinkedIn, Bluesky and
@@ -814,6 +816,7 @@ npm run lint      # ESLint
 npm run preview   # Preview production build
 npm test          # Vitest suite (~1030 tests); npm run test:watch to iterate
 npm run theme     # Regenerate src/theme/m3-theme.json (the M3 colour scheme)
+npm run icons     # Copy the SVGs src/icons uses out of @material-symbols/svg-400
 
 # Data pipeline (from repo root)
 pip install -r scripts/requirements.txt
@@ -1101,7 +1104,7 @@ exists rather than 404ing into the SPA's `index.html`.
 | `weekly-digest.yml` | Weekly (Sunday, Sydney time), manual | Generate `digest.json`: the latest week, or since the last digest sent (`data/digest-archive/sent.json`) when weeks went unsent |
 | `send-weekly-email.yml` | Manual (schedule currently disabled) | Send the weekly digest email via the Cloudflare Worker, log a production send in `data/digest-archive/sent.json` on `main`, then, on a production send only, post it to LinkedIn through the Make.com webhook (`scripts/linkedin/digest.py`) |
 | `test.yml` | Pull requests touching `scripts/**`, `atproto/**` or `fixtures/*.json`, manual | Run the Python test suite |
-| `frontend-test.yml` | Pull requests touching `frontend/**`, `functions/**` or `fixtures/*.json`, manual | Run the frontend test suite |
+| `frontend-test.yml` | Pull requests touching `frontend/**`, `functions/**`, `fixtures/*.json` or `scripts/build.sh`, manual | Run the frontend test suite, and build the site from `dependencies` alone, as the deploy does |
 | `check-deploy-assets.yml` | Push touching `data/raw/matters/**`, `frontend/public/**` or the check itself, manual | Guards both Cloudflare Pages limits that fail silently: opens a tracking issue for any asset over the 25 MiB per-file limit, and for the deployment approaching the 20,000-**file** cap (reports at 80%, fails the run once over). See `scripts/check_deploy_assets.py` |
 | `revert-auto-merge.yml` | `/revert` comment on an open `needs-verification` issue (owner/member/collaborator only) | Undo an auto-merged related-parties batch: move its groups into `related_parties.json`'s `rejected` list (so the detector never re-suggests them), push to `main`, dispatch `pipeline.yml`, close the issue. See `.github/actions/auto-merge-detection` |
 | `deploy-workers.yml` | Push to `main` touching `workers/accc-register-watcher/**`, `workers/mergers-digest-signup/**` or the workflow, manual (pick one Worker or both) | `npm test` then `wrangler deploy` for each changed Worker (both when the workflow changes). Needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them a push skips, a manual run fails. `feedback-admin` is still deployed by hand. See [`workers/README.md`](workers/README.md#deploying-from-github) |

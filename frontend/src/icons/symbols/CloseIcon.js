@@ -1,4 +1,4 @@
-import svg from '@material-symbols/svg-400/rounded/close.svg?raw';
+import svg from '../svg/close.svg?raw';
 import { createSymbol } from '../createIcon';
 
 export default /*#__PURE__*/ createSymbol(svg, 'CloseIcon');

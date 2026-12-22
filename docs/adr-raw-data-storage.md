@@ -80,7 +80,7 @@ verified against the current code:
    (`git add … data/raw/matters/ …`) and pushed.
 2. The push to `main` triggers a Cloudflare Pages build (git integration),
    which runs `bash scripts/build.sh` from the repo root.
-3. `scripts/build.sh` runs `npm ci && npm run build`, then **copies every
+3. `scripts/build.sh` runs `npm ci --omit=dev && npm run build`, then **copies every
    `*.pdf` under `data/raw/matters/` into
    `frontend/dist/mergers/`**, preserving the per-matter
    directory structure. The PDFs thereby become static assets of the deployed
