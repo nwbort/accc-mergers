@@ -329,7 +329,7 @@ frontend/src/
 │                         #     handle. Flat, not the wavy variant. A Tribunal review
 │                         #     (utils/tribunalReview.js) carries the line past the
 │                         #     ACCC's determination, in the appeal indigo, to the
-│                         #     Tribunal's decision, or its hearing while live; not
+│                         #     Tribunal's decision, due after its hearing while live; not
 │                         #     while a public benefit application is on foot
 │                         #   - Outcome: MergerOutcomeHeading — the status line
 │                         #     above every merger's title, stating the outcome

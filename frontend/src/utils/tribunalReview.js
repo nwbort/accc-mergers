@@ -15,12 +15,14 @@ const parse = (dateStr) => {
 };
 
 /**
- * `{ filedStr, hearingStr, endStr, endLabel, concluded, pending, outcome, hint }`,
+ * `{ filedStr, hearingStr, endStr, endLabel, concluded, afterHearing, pending,
+ * outcome, hint }`,
  * or null when the timeline should end with the ACCC as usual.
  *
  * A concluded review ends on the Tribunal's decision (or the withdrawal). A
- * live one ends on its hearing, or on today once that has passed or while none
- * is listed (`pending`), since the Tribunal's decision has no date to aim at.
+ * live one is heading for a decision with no published date: its line runs to
+ * the last hearing day, which the decision comes after (`afterHearing`), or to
+ * today once that has passed or while no hearing is listed (`pending`).
  *
  * Left out while a public benefit application is on foot: the ACCC's clock is
  * running again alongside the review, and one line can't carry both. For the
@@ -42,6 +44,7 @@ export function getTribunalReview(merger) {
     filedStr: appeal.filed_date,
     hearingStr: appeal.hearing_date || null,
     concluded: false,
+    afterHearing: false,
     pending: false,
     outcome: null,
   };
@@ -75,8 +78,12 @@ export function getTribunalReview(merger) {
     return {
       ...base,
       endStr: hearingEndStr,
-      endLabel: several ? 'Tribunal hearing ends' : 'Tribunal hearing',
-      hint: { title: 'Tribunal review', body: `${filedText}; not yet decided.` },
+      endLabel: 'Tribunal decision due',
+      afterHearing: true,
+      hint: {
+        title: 'Tribunal review',
+        body: `${filedText}; hearing ${several ? `${formatDateMedium(appeal.hearing_date)} to ` : ''}${formatDateMedium(hearingEndStr)}, with the decision to follow.`,
+      },
     };
   }
   if (today <= determined || today < filed) return null;

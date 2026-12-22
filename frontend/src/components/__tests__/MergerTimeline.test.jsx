@@ -689,11 +689,12 @@ describe('MergerTimeline', () => {
       expect(screen.getByRole('button', { name: 'Tribunal hearing started 09 Nov 2026' })).toBeInTheDocument();
     });
 
-    it('ends a live review on its hearing', () => {
+    it('ends a live review on a decision due after its hearing', () => {
       vi.setSystemTime(new Date('2026-09-01T00:00:00Z'));
       render(<MergerTimeline merger={{ ...matter, appeal: live }} />);
 
-      expect(screen.getByText('Tribunal hearing ends')).toBeInTheDocument();
+      expect(screen.getByText('Tribunal decision due')).toBeInTheDocument();
+      expect(screen.getByText('After')).toBeInTheDocument();
       expect(screen.getByText('19 Nov 2026')).toBeInTheDocument();
       expect(screen.getByText('Today')).toBeInTheDocument();
     });
