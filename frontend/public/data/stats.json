@@ -3,12 +3,12 @@
   "total_waivers": 640,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 330,
-    "Under assessment": 37,
+    "Assessment completed": 331,
+    "Under assessment": 36,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 322,
+    "Approved": 323,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 328,
+    "cleared": 329,
     "not_cleared": 2,
-    "total": 330,
+    "total": 331,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.439169139465875,
-    "median_days": 26,
-    "average_business_days": 20.18694362017804,
-    "median_business_days": 18,
+    "average_days": 29.428994082840237,
+    "median_days": 26.0,
+    "average_business_days": 20.180473372781066,
+    "median_business_days": 18.0,
     "percentiles": {
       "day15": {
         "count": 68,
-        "percentage": 20.2
+        "percentage": 20.1
       },
       "day20": {
-        "count": 241,
-        "percentage": 71.5
+        "count": 242,
+        "percentage": 71.6
       },
       "day30": {
-        "count": 315,
+        "count": 316,
         "percentage": 93.5
       }
     }
@@ -248,6 +248,17 @@
       "has_conditions": false
     },
     {
+      "merger_id": "MN-85068",
+      "merger_name": "Galderma - ZO Skin Health Phase 1 determination",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T16:25:47+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-45046",
       "merger_name": "Anthropic \u2013 Leasehold interest in Zerra DC data centre",
       "determination": "Approved",
@@ -344,17 +355,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-05065",
-      "merger_name": "Tilt Renewables \u2013 Lotus Creek Wind Farm",
-      "determination": "Approved",
-      "determination_date": "2026-12-21T12:00:00Z",
-      "page_modified_datetime": "2026-12-21T12:04:56+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

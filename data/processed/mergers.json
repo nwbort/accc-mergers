@@ -44309,16 +44309,19 @@
     "is_waiver": false
   },
   {
-    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/galderma-zo-skin-health",
-    "merger_name": "Galderma - ZO Skin Health",
-    "status": "Under assessment",
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/galderma-zo-skin-health-phase-1-determination",
+    "merger_name": "Galderma - ZO Skin Health Phase 1 determination",
+    "status": "Assessment completed",
     "merger_id": "MN-85068",
     "quick_code": "180536",
     "effective_notification_datetime": "2026-11-26T12:00:00Z",
     "original_notification_datetime": "2026-11-26T12:00:00Z",
     "stage": "Phase 1 - initial assessment",
     "end_of_determination_period": "2027-01-27T12:00:00Z",
-    "page_modified_datetime": "2026-11-26T16:48:43+11:00",
+    "determination_publication_date": "2026-12-22T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-22T16:25:47+11:00",
     "consultation_response_due_date": "2026-12-04T12:00:00Z",
     "acquirers": [
       {
@@ -44379,6 +44382,13 @@
         "date": "2026-11-26T12:00:00Z",
         "title": "Merger notified to ACCC",
         "display_title": "Merger notified to ACCC"
+      },
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "Galderma - ZO Skin Health Phase 1 Determination",
+        "display_title": "Phase 1 - initial assessment determination: Approved",
+        "is_determination_event": true,
+        "phase": "Phase 1"
       }
     ],
     "is_waiver": false
