@@ -50,6 +50,36 @@ def normalize_target(path: str) -> str:
     return unquote(segment).casefold()
 
 
+def known_target_paths(mergers, cutoff_weeks: int = CUTOFF_WEEKS,
+                       scrape_all: bool = False, include_ids=()) -> list[str]:
+    """Unique URL paths for known mergers that ``select_targets`` is guaranteed to fetch.
+
+    Every active merger (within cutoff, or all mergers under ``scrape_all``) plus
+    any merger named in ``include_ids`` will be fetched regardless of what the
+    register listing returns. Exposing them ahead of time lets ``scrape.py``
+    overlap fetching their matter pages with crawling the paginated listing.
+    """
+    include_ids = set(include_ids)
+    paths: list[str] = []
+    seen: set[str] = set()
+    for merger in mergers:
+        url = merger.get('url', '')
+        if not url:
+            continue
+        path = urlparse(url).path
+        if not path:
+            continue
+        if not scrape_all and should_skip_merger(merger, cutoff_weeks=cutoff_weeks):
+            if merger.get('merger_id') not in include_ids:
+                continue
+        key = normalize_target(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        paths.append(path)
+    return paths
+
+
 def select_targets(listing_paths, mergers, cutoff_weeks: int = CUTOFF_WEEKS,
                    scrape_all: bool = False, include_ids=()):
     """Choose the matter paths to fetch.

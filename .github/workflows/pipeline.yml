@@ -74,15 +74,36 @@ jobs:
             || echo '[]' > "${RUNNER_TEMP}/mergers-before.json"
 
       - name: Set up Python
+        id: setup-python
         uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-          cache: 'pip'
+
+      # Cache the built virtualenv rather than pip's wheel cache: restoring the
+      # venv skips pip's resolver, wheel unpack, and `pip install --upgrade pip`
+      # on every run (~5-6s saved). Keyed on the exact Python patch version so
+      # a hosted toolcache bump misses cleanly instead of keeping stale symlinks.
+      - name: Cache Python virtualenv
+        id: venv-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/venv
+          key: ${{ runner.os }}-venv-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('scripts/requirements.txt') }}
 
       - name: Install Python dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r scripts/requirements.txt
+          VENV="${RUNNER_TEMP}/venv"
+          if [ "${{ steps.venv-cache.outputs.cache-hit }}" != "true" ] || [ ! -x "$VENV/bin/python" ]; then
+            rm -rf "$VENV"
+            if command -v uv >/dev/null 2>&1; then
+              uv venv "$VENV" --python "$(which python)"
+              uv pip install --python "$VENV/bin/python" -r scripts/requirements.txt
+            else
+              python -m venv "$VENV"
+              "$VENV/bin/pip" install --no-input -r scripts/requirements.txt
+            fi
+          fi
+          echo "${VENV}/bin" >> "$GITHUB_PATH"
 
       # --- Scrape ---
 
@@ -433,7 +454,7 @@ jobs:
           # Also rebuilds the CLI bundle from the records it holds in memory,
           # bumping data/output/cli/cli-manifest.json only when the bundle's
           # content changed (scripts/generate/cli_bundle.py).
-          python -m scripts.generate.generate_static_data
+          python -m scripts.generate.generate_static_data --skip-full-output
           python -m scripts.generate.generate_rss_feed
           # Both feed.xml and sitemap.xml are derived from the data files
           # generate_static_data just wrote, so they belong on this run rather
@@ -519,13 +540,38 @@ jobs:
       # post-milestones.yml, after this run, beside LinkedIn: a new matter's
       # arrival waits there for the related-mergers review below, so a refile
       # is announced as one (scripts/atproto/refile_hold.py).
-      - name: Publish matters to the ATmosphere
-        if: steps.enrich-gate.outputs.run == 'true'
-        continue-on-error: true
+      - name: Publish matters to ATmosphere and refresh AltStore source
         env:
+          ENRICH_RAN: ${{ steps.enrich-gate.outputs.run }}
           ATPROTO_APP_PASSWORD: ${{ secrets.ATPROTO_APP_PASSWORD }}
           ATPROTO_IDENTIFIER: ${{ vars.ATPROTO_IDENTIFIER }}
-        run: python -m scripts.atproto.publish_matters
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # Both are independent network calls that must not fail the run:
+          # ATmosphere updates data/processed/atproto_records.json (only when
+          # the enrich phase ran) and AltStore updates frontend/public/altstore.json
+          # unconditionally. Run them concurrently to save a serial round-trip.
+          atproto_pid=""
+          if [ "$ENRICH_RAN" = "true" ]; then
+            (
+              python -m scripts.atproto.publish_matters \
+                || echo "::warning::ATmosphere publish failed (will retry on next run)"
+            ) &
+            atproto_pid=$!
+          fi
+
+          (
+            python -m scripts.generate.altstore_source \
+              || echo "::warning::AltStore source refresh failed (leaving published source as is)"
+          ) &
+          altstore_pid=$!
+
+          if [ -n "$atproto_pid" ]; then wait "$atproto_pid"; fi
+          wait "$altstore_pid"
+
+          if [ -f frontend/public/altstore.json ]; then
+            git add frontend/public/altstore.json
+          fi
 
       - name: Stage extracted data
         if: steps.enrich-gate.outputs.run == 'true'
@@ -544,19 +590,6 @@ jobs:
           # committed by post-milestones.yml.)
           state=data/processed/atproto_records.json
           if [ -f "$state" ]; then git add "$state"; fi
-
-      # The iOS app's AltStore source, from that repo's GitHub releases (see
-      # scripts/generate/altstore_source.py). Not behind the enrich gate: a
-      # release lands whatever the scrape found. Deterministic, so a run with
-      # no new release stages nothing; continue-on-error, so GitHub being
-      # unreachable leaves the published source as it was.
-      - name: Refresh the AltStore source
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python -m scripts.generate.altstore_source
-          if [ -f frontend/public/altstore.json ]; then git add frontend/public/altstore.json; fi
 
       # --- Single commit ---
 
@@ -726,17 +759,12 @@ jobs:
         run: |
           set -euo pipefail
 
-          work="${RUNNER_TEMP}/cli-dist-publish"
-          mkdir -p "$work"
-          cp "${RUNNER_TEMP}/cli-dist/cli.sqlite" "$work/cli.sqlite"
-          cp "${RUNNER_TEMP}/cli-dist/cli-manifest.json" "$work/cli-manifest.json"
-
-          cd "$work"
+          cd "${RUNNER_TEMP}/cli-dist"
           git init -q -b cli-dist
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          version=$(python -c 'import json; print(json.load(open("cli-manifest.json"))["version"])')
+          version=$(jq -r '.version' cli-manifest.json)
 
           git add cli.sqlite cli-manifest.json
           git commit -q -m "Publish cli.sqlite (data version ${version})"
@@ -816,6 +844,53 @@ jobs:
             echo "Created issue: $TITLE"
           done
 
+      # --- Prefetch GitHub issues, open PRs, and latest main SHA in parallel ---
+      # The tracking-issue and detection-PR steps below each need a read-only
+      # listing from GitHub (or origin/main). Issuing them concurrently turns
+      # ~8-9 sequential API/git round-trips (~5s) into one parallel burst (~0.5s).
+      # Every consumer falls back to its own `gh` query if a prefetched file is
+      # absent or empty.
+      - name: Prefetch issues, open PRs, and base SHA
+        id: detect_base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prefetch_issues() {
+            local file="$1" label="$2"
+            if [ -f "$file" ]; then
+              local out="${RUNNER_TEMP}/issues-${label}.json"
+              gh issue list \
+                --label "$label" \
+                --state all \
+                --limit 500 \
+                --json number,title,state > "${out}.tmp" 2>/dev/null \
+                && mv "${out}.tmp" "$out" || rm -f "${out}.tmp"
+            fi
+          }
+
+          pids=()
+          prefetch_issues data/processed/inferred_phase_2.json "inferred-phase-2" & pids+=($!)
+          prefetch_issues data/processed/missing_questionnaires.json "missing-questionnaire" & pids+=($!)
+          prefetch_issues data/processed/missing_waiver_determinations.json "missing-waiver-determination" & pids+=($!)
+          prefetch_issues data/processed/missing_determinations.json "missing-determination" & pids+=($!)
+
+          (
+            gh pr list --state open --limit 100 --json number,headRefName \
+              > "${RUNNER_TEMP}/open-prs.json.tmp" 2>/dev/null \
+              && mv "${RUNNER_TEMP}/open-prs.json.tmp" "${RUNNER_TEMP}/open-prs.json" \
+              || rm -f "${RUNNER_TEMP}/open-prs.json.tmp"
+          ) & pids+=($!)
+
+          # Base the fix branches off the true latest main so the PR diffs are
+          # clean whether or not this run committed. With the pipeline
+          # serialised on main, origin/main is stable for the rest of the job.
+          git fetch origin main
+          echo "sha=$(git rev-parse origin/main)" >> "$GITHUB_OUTPUT"
+
+          for pid in "${pids[@]}"; do
+            wait "$pid" || true
+          done
+
       # --- Manage inferred-Phase-2 tracking issues ---
       # detect_inferred_phase_2 writes inferred_phase_2.json when a merger has a
       # Phase 2 notice but the ACCC register still shows Phase 1 (the site treats
@@ -832,39 +907,26 @@ jobs:
             exit 0
           fi
 
-          # List this label's issues once, in both states, and match locally.
-          # Asking per merger cost an API call each, and gh's default page size
-          # of 30 meant both guards silently stopped seeing older issues once
-          # the label had more than 30. One listing covers both guards: the
-          # open-issue view is filtered out of it locally rather than costing a
-          # second identical query.
-          ALL_ISSUES="${RUNNER_TEMP}/inferred-phase-2-all.json"
-          gh issue list \
-            --label "inferred-phase-2" \
-            --state all \
-            --limit 500 \
-            --json number,title,state > "$ALL_ISSUES"
+          PREFETCHED="${RUNNER_TEMP}/issues-inferred-phase-2.json"
+          if [ -s "$PREFETCHED" ]; then
+            ALL_ISSUES="$PREFETCHED"
+          else
+            ALL_ISSUES="${RUNNER_TEMP}/inferred-phase-2-all.json"
+            gh issue list \
+              --label "inferred-phase-2" \
+              --state all \
+              --limit 500 \
+              --json number,title,state > "$ALL_ISSUES"
+          fi
 
           ALL_TITLES="${RUNNER_TEMP}/inferred-phase-2-titles.txt"
           jq -r '.[].title' "$ALL_ISSUES" > "$ALL_TITLES"
-
-          OPEN_ISSUES="${RUNNER_TEMP}/inferred-phase-2-open.json"
-          jq '[.[] | select(.state | ascii_upcase == "OPEN")]' "$ALL_ISSUES" > "$OPEN_ISSUES"
 
           # Open a tracking issue for each newly inferred Phase 2 merger.
           OPEN_COUNT=$(jq '.open | length' "$FILE")
           echo "Inferred Phase 2 mergers to open: $OPEN_COUNT"
 
-          # Only needed to label an issue we are about to create. `confirmed`
-          # only ever grows, so this step runs on every pipeline run with
-          # nothing to open — no reason to spend the call then.
-          if [ "$OPEN_COUNT" -gt 0 ]; then
-            gh label create "inferred-phase-2" \
-              --description "Merger inferred as Phase 2 from a notice; awaiting ACCC stage update" \
-              --color "d4c5f9" \
-              --force
-          fi
-
+          LABEL_ENSURED=false
           for i in $(seq 0 $((OPEN_COUNT - 1))); do
             MERGER_ID=$(jq -r ".open[$i].merger_id" "$FILE")
 
@@ -873,6 +935,14 @@ jobs:
             if grep -qF -- "$MERGER_ID" "$ALL_TITLES"; then
               echo "Issue already exists for $MERGER_ID — skipping"
               continue
+            fi
+
+            if [ "$LABEL_ENSURED" != "true" ]; then
+              gh label create "inferred-phase-2" \
+                --description "Merger inferred as Phase 2 from a notice; awaiting ACCC stage update" \
+                --color "d4c5f9" \
+                --force
+              LABEL_ENSURED=true
             fi
 
             TITLE=$(jq -r ".open[$i].title" "$FILE")
@@ -889,25 +959,25 @@ jobs:
           done
 
           # Auto-close tracking issues where the ACCC register now shows Phase 2.
-          # `confirmed` names every merger whose stage has caught up, so it only
-          # grows: nearly all of them were closed on an earlier run. Match it
-          # against the open issues already listed above rather than asking
-          # GitHub about each one, and report what was actually closed.
+          # Match all confirmed IDs against open issues in one jq invocation.
           CLOSE_COUNT=$(jq '.confirmed | length' "$FILE")
           CLOSED=0
-          for i in $(seq 0 $((CLOSE_COUNT - 1))); do
-            MERGER_ID=$(jq -r ".confirmed[$i]" "$FILE")
-            NUMBER=$(jq -r --arg id "$MERGER_ID" \
-              'map(select(.title | contains($id))) | .[0].number // empty' \
-              "$OPEN_ISSUES")
-            if [ -n "$NUMBER" ]; then
-              gh issue comment "$NUMBER" \
-                --body "The ACCC register now shows this merger at Phase 2 — closing automatically."
-              gh issue close "$NUMBER"
-              echo "Closed inferred Phase 2 issue #$NUMBER for $MERGER_ID"
-              CLOSED=$((CLOSED + 1))
-            fi
-          done
+          while IFS=$'\t' read -r NUMBER MERGER_ID; do
+            [ -n "$NUMBER" ] || continue
+            gh issue comment "$NUMBER" \
+              --body "The ACCC register now shows this merger at Phase 2 — closing automatically."
+            gh issue close "$NUMBER"
+            echo "Closed inferred Phase 2 issue #$NUMBER for $MERGER_ID"
+            CLOSED=$((CLOSED + 1))
+          done < <(jq -r --slurpfile issues "$ALL_ISSUES" '
+            ($issues[0] | map(select(.state | ascii_upcase == "OPEN"))) as $open
+            | if ($open | length) == 0 then empty
+              else
+                .confirmed[] as $id
+                | ($open | map(select(.title | contains($id))) | .[0].number // empty) as $num
+                | "\($num)\t\($id)"
+              end
+          ' "$FILE")
           echo "Confirmed Phase 2 mergers: ${CLOSE_COUNT}; tracking issues closed: ${CLOSED}"
 
       # --- Missing-document tracking issues ---
@@ -929,6 +999,7 @@ jobs:
           label-description: Notified merger with no questionnaire document on the ACCC register
           close-comment: A questionnaire is now on the ACCC register for this merger — closing automatically.
           notify-title: Missing questionnaire
+          issues-file: ${{ runner.temp }}/issues-missing-questionnaire.json
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
           ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}
@@ -942,6 +1013,7 @@ jobs:
           label-description: Decided waiver whose determination is missing from the ACCC register or failed to download
           close-comment: This waiver's determination is now on the ACCC register and downloaded — closing automatically.
           notify-title: Missing waiver determination
+          issues-file: ${{ runner.temp }}/issues-missing-waiver-determination.json
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
           ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}
@@ -955,6 +1027,7 @@ jobs:
           label-description: Decided notification whose determination is missing from the ACCC register or failed to download
           close-comment: This merger's determination is now on the ACCC register and downloaded — closing automatically.
           notify-title: Missing determination
+          issues-file: ${{ runner.temp }}/issues-missing-determination.json
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
           ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}
@@ -974,15 +1047,6 @@ jobs:
       # pipeline's own commit to main above. Running last keeps main's working
       # tree intact for every step before this.
 
-      - name: Record base for detection
-        id: detect_base
-        run: |
-          # Base the fix branches off the true latest main so the PR diffs are
-          # clean whether or not this run committed. With the pipeline
-          # serialised on main, origin/main is stable for the rest of the job.
-          git fetch origin main
-          echo "sha=$(git rev-parse origin/main)" >> "$GITHUB_OUTPUT"
-
       # -- Duplicate events → fix/duplicate-events --
 
       - name: Duplicate events review PR
@@ -1000,6 +1064,7 @@ jobs:
           pr-title: "fix: remove duplicate events ({date})"
           close-comment: >-
             All duplicate events resolved as of {date}. Closing automatically.
+          open-prs-file: ${{ runner.temp }}/open-prs.json
           github-token: ${{ github.token }}
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
@@ -1027,6 +1092,7 @@ jobs:
           close-comment: >-
             All detected related-merger pairs have been recorded as of {date}.
             Closing automatically.
+          open-prs-file: ${{ runner.temp }}/open-prs.json
           github-token: ${{ github.token }}
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
@@ -1076,6 +1142,7 @@ jobs:
           close-comment: >-
             All detected related-party groups have been recorded as of {date}.
             Closing automatically.
+          open-prs-file: ${{ runner.temp }}/open-prs.json
           github-token: ${{ github.token }}
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
@@ -1157,6 +1224,8 @@ jobs:
             No merger needs a default notification date as of {date}
             (each flagged one now has a date, or is a notification the ACCC
             holds materially incomplete). Closing automatically.
+          recover-previous: 'true'
+          open-prs-file: ${{ runner.temp }}/open-prs.json
           github-token: ${{ github.token }}
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}

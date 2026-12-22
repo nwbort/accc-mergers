@@ -79,6 +79,20 @@ inputs:
     description: ntfy server base URL.
     required: false
     default: 'https://ntfy.sh'
+  recover-previous:
+    description: >-
+      "true" to fetch the fix branch and expose its previous copy of data-file
+      as $PREVIOUS_DATA_FILE. Leave false for detectors that re-derive cleanly
+      from main, avoiding an extra git fetch per detector.
+    required: false
+    default: 'false'
+  open-prs-file:
+    description: >-
+      Optional path to a pre-fetched JSON array of open PRs
+      (`[{"number", "headRefName"}, ...]`). When present, skips the per-step
+      `gh pr list` API calls.
+    required: false
+    default: ''
 
 outputs:
   found:
@@ -113,12 +127,13 @@ runs:
     # unreviewed candidate, and drops a correction made on the branch), the
     # previous answer is state worth keeping.
     #
-    # So recover it here, from the branch itself: the last run's copy of this
-    # detector's data file is exposed as $PREVIOUS_DATA_FILE, and a detector
-    # that wants it reads it via its own flag. Detectors that re-derive cleanly
-    # just ignore the variable. Absent on the first run and after the branch is
-    # merged or deleted, which is why the path may simply not exist.
+    # So recover it here when opted in via `recover-previous: 'true'`, from
+    # the branch itself: the last run's copy of this detector's data file is
+    # exposed as $PREVIOUS_DATA_FILE, and a detector that wants it reads it via
+    # its own flag. Absent on the first run and after the branch is merged or
+    # deleted, which is why the path may simply not exist.
     - name: Recover the previous run's suggestions
+      if: inputs.recover-previous == 'true'
       shell: bash
       env:
         BRANCH: ${{ inputs.branch }}
@@ -205,13 +220,20 @@ runs:
         PR_TITLE: ${{ inputs.pr-title }}
         PR_BODY_FILE: ${{ inputs.pr-body-file }}
         FINGERPRINT: ${{ steps.commit.outputs.fingerprint }}
+        OPEN_PRS_FILE: ${{ inputs.open-prs-file }}
       run: |
         TITLE="${PR_TITLE//\{date\}/$(date -u +%Y-%m-%d)}"
-        EXISTING=$(gh pr list \
-          --head "$BRANCH" \
-          --state open \
-          --json number \
-          --jq '.[0].number' 2>/dev/null || echo "")
+        if [ -n "$OPEN_PRS_FILE" ] && [ -s "$OPEN_PRS_FILE" ]; then
+          EXISTING=$(jq -r --arg b "$BRANCH" \
+            '[.[] | select(.headRefName == $b)][0].number // empty' \
+            "$OPEN_PRS_FILE")
+        else
+          EXISTING=$(gh pr list \
+            --head "$BRANCH" \
+            --state open \
+            --json number \
+            --jq '.[0].number' 2>/dev/null || echo "")
+        fi
 
         # The fingerprint of the suggestions the open PR is already carrying,
         # parked in an HTML comment in its body — invisible when rendered, and
@@ -285,13 +307,19 @@ runs:
         GH_TOKEN: ${{ inputs.github-token }}
         BRANCH: ${{ inputs.branch }}
         CLOSE_COMMENT: ${{ inputs.close-comment }}
+        OPEN_PRS_FILE: ${{ inputs.open-prs-file }}
       run: |
         COMMENT="${CLOSE_COMMENT//\{date\}/$(date -u +%Y-%m-%d)}"
-        gh pr list \
-          --head "$BRANCH" \
-          --state open \
-          --json number \
-          --jq '.[].number' | \
+        if [ -n "$OPEN_PRS_FILE" ] && [ -s "$OPEN_PRS_FILE" ]; then
+          PRS=$(jq -r --arg b "$BRANCH" '.[] | select(.headRefName == $b) | .number' "$OPEN_PRS_FILE")
+        else
+          PRS=$(gh pr list \
+            --head "$BRANCH" \
+            --state open \
+            --json number \
+            --jq '.[].number')
+        fi
         while read -r num; do
+          [ -n "$num" ] || continue
           gh pr close "$num" --comment "$COMMENT" || true
-        done
+        done <<< "$PRS"

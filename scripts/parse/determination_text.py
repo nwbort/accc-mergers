@@ -38,31 +38,37 @@ _BULLET_CHARS = ("•", "▪")  # • and ▪
 
 def clean_explanation(text: str) -> str:
     """Apply the layout-vs-paragraph heuristics to PDF-extracted body text."""
-    if not isinstance(text, str) or "\n" not in text:
+    if not isinstance(text, str):
+        return text
+    pos = text.find("\n")
+    if pos == -1:
         return text
 
     out: list[str] = []
+    last = 0
     n = len(text)
-    for i, ch in enumerate(text):
-        if ch != "\n":
-            out.append(ch)
-            continue
-        before = text[i - 1] if i > 0 else ""
-        after = text[i + 1 : i + 3] if i + 1 < n else ""
+    while pos != -1:
+        if pos > last:
+            out.append(text[last:pos])
+        before = text[pos - 1] if pos > 0 else ""
+        after = text[pos + 1 : pos + 3] if pos + 1 < n else ""
 
         if before == "-":
-            continue
-        if after[:1] in _BULLET_CHARS:
+            pass
+        elif (
+            (after and after[0] in _BULLET_CHARS)
+            or (len(after) >= 2 and "a" <= after[0] <= "z" and after[1] == ".")
+            or (before in (".", ")") and after and "A" <= after[0] <= "Z")
+        ):
             out.append("\n\n")
-            continue
-        if _LETTER_LIST.match(after):
-            out.append("\n\n")
-            continue
-        if before in (".", ")") and _UPPERCASE.match(after):
-            out.append("\n\n")
-            continue
-        out.append(" ")
+        else:
+            out.append(" ")
 
+        last = pos + 1
+        pos = text.find("\n", last)
+
+    if last < n:
+        out.append(text[last:])
     return "".join(out)
 
 

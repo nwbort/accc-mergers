@@ -105,11 +105,33 @@ def find_pairs(mergers: list, overrides: dict | None = None) -> set[frozenset]:
     overrides = overrides or {'added': set(), 'excluded': set()}
     by_id = {m['merger_id']: m for m in mergers if m.get('merger_id')}
 
+    # Index by normalised merger name and by (acquirer, target) party_page pairs
+    # so we only pair mergers that actually share a key instead of scanning all
+    # O(N^2) combinations. Subtracting each merger's own acquirers from its
+    # targets is equivalent to `(tgt_a & tgt_b) - acq_a - acq_b` because
+    # `(A & B) - C - D == (A - C) & (B - D)`.
+    by_name: dict[str, list[str]] = {}
+    by_party_pair: dict[tuple[str, str], list[str]] = {}
+    for mid, m in by_id.items():
+        name = _name_key(m)
+        if name:
+            by_name.setdefault(name, []).append(mid)
+        acquirers = _page_ids(m, 'acquirers')
+        if acquirers:
+            targets = _page_ids(m, 'targets') - acquirers
+            for acq in acquirers:
+                for tgt in targets:
+                    by_party_pair.setdefault((acq, tgt), []).append(mid)
+
     pairs: set[frozenset] = set()
-    for a, b in combinations(by_id.values(), 2):
-        name_a = _name_key(a)
-        if (name_a and name_a == _name_key(b)) or _same_parties(a, b):
-            pairs.add(frozenset((a['merger_id'], b['merger_id'])))
+    for group in by_name.values():
+        if len(group) > 1:
+            for a, b in combinations(group, 2):
+                pairs.add(frozenset((a, b)))
+    for group in by_party_pair.values():
+        if len(group) > 1:
+            for a, b in combinations(group, 2):
+                pairs.add(frozenset((a, b)))
 
     pairs |= {p for p in overrides['added'] if p <= by_id.keys()}
     pairs -= overrides['excluded']

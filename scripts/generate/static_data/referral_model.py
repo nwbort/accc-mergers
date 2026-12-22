@@ -189,41 +189,102 @@ def _solve_day(adjustments: Counter, referred: int, pooled: float) -> float:
     return (lo + hi) / 2
 
 
-def _fit_baseline(rows: list[dict], beta: list[float], unknown_questions: float) -> list[float]:
-    """Per-day baseline log-odds given the coefficients, made non-decreasing."""
+def _day_buckets(rows: list[dict]) -> tuple[float, list[tuple[int, int, Counter]]]:
+    """Pre-aggregate per-day open matter counts by discrete ``(q_state, has_ext)``.
+
+    ``q_state`` is 0 (unknown), 1 (few questions), or 2 (many questions);
+    ``has_ext`` is 0 or 1. There are at most 6 distinct states per day, so
+    each baseline iteration solves over 6 buckets instead of scanning every
+    row on every day.
+    """
     pooled = sum(r['referred'] for r in rows) / len(rows)
-    baseline, weights = [], []
-    for day in range(max(r['days'] for r in rows) + 1):
-        still_open = [r for r in rows if r['days'] >= day]
-        adjustments = Counter(
-            _adjustment(r, day, beta, unknown_questions) for r in still_open
+    max_day = max(r['days'] for r in rows)
+    per_day: list[tuple[int, int, Counter]] = []
+    # Pre-extract tuple per row to keep inner loop tight.
+    compact = [
+        (
+            r['days'],
+            1 if r['referred'] else 0,
+            0 if r['question_count'] is None else (2 if r['question_count'] >= MANY_QUESTIONS_MIN else 1),
+            r['extension_day'],
         )
-        referred = sum(r['referred'] for r in still_open)
+        for r in rows
+    ]
+    for day in range(max_day + 1):
+        counts: Counter = Counter()
+        referred = 0
+        open_count = 0
+        for days, is_ref, q_state, ext in compact:
+            if days >= day:
+                open_count += 1
+                referred += is_ref
+                counts[(q_state, 1 if ext is not None and ext <= day else 0)] += 1
+        per_day.append((open_count, referred, counts))
+    return pooled, per_day
+
+
+def _fit_baseline_precomputed(
+    pooled: float,
+    per_day: list[tuple[int, int, Counter]],
+    beta: list[float],
+    unknown_questions: float,
+) -> list[float]:
+    b0, b1 = beta[0], beta[1]
+    adj_for_state = {
+        (0, 0): unknown_questions,
+        (0, 1): unknown_questions + b1,
+        (1, 0): 0.0,
+        (1, 1): b1,
+        (2, 0): b0,
+        (2, 1): b0 + b1,
+    }
+    baseline, weights = [], []
+    for open_count, referred, counts in per_day:
+        adjustments: Counter = Counter()
+        for state, n in counts.items():
+            adjustments[adj_for_state[state]] += n
         baseline.append(_solve_day(adjustments, referred, pooled))
-        weights.append(len(still_open) + PRIOR_WEIGHT)
+        weights.append(open_count + PRIOR_WEIGHT)
     return _isotonic(baseline, weights)
 
 
-def _fit_coefficients(rows: list[dict], baseline: list[float]) -> list[float]:
-    """Ridge logistic fit of ``[many_questions, extension]`` over the baseline.
+def _fit_baseline(rows: list[dict], beta: list[float], unknown_questions: float) -> list[float]:
+    """Per-day baseline log-odds given the coefficients, made non-decreasing."""
+    pooled, per_day = _day_buckets(rows)
+    return _fit_baseline_precomputed(pooled, per_day, beta, unknown_questions)
 
-    Newton's method on the two coefficients, with the baseline as a fixed
-    offset; rows without a question count sit out.
-    """
-    # Matter-days are interchangeable once their offset, features and outcome
-    # match, so fit on the distinct ones with counts.
-    obs = Counter()
+
+def _learnable_day_counts(rows: list[dict]) -> list[tuple[int, float, float, bool, int]]:
+    """Aggregate learnable matter-days by ``(day, x0, x1, referred)`` once."""
+    counts: Counter = Counter()
     for r in rows:
         if r['question_count'] is None:
             continue
+        x0 = 1.0 if r['question_count'] >= MANY_QUESTIONS_MIN else 0.0
+        ext = r['extension_day']
+        ref = bool(r['referred'])
         for day in range(r['days']):
-            obs[(_at(baseline, day), _features(r, day), r['referred'])] += 1
+            x1 = 1.0 if ext is not None and ext <= day else 0.0
+            counts[(day, x0, x1, ref)] += 1
+    return [(day, x0, x1, ref, n) for (day, x0, x1, ref), n in counts.items()]
+
+
+def _fit_coefficients_precomputed(
+    day_counts: list[tuple[int, float, float, bool, int]],
+    baseline: list[float],
+) -> list[float]:
+    obs: Counter = Counter()
+    max_idx = len(baseline) - 1
+    for day, x0, x1, ref, n in day_counts:
+        offset = baseline[day if day <= max_idx else max_idx]
+        obs[(offset, x0, x1, ref)] += n
     beta = [0.0, 0.0]
     for _ in range(50):
         g0, g1 = RIDGE * beta[0], RIDGE * beta[1]
         h00, h01, h11 = RIDGE, 0.0, RIDGE
-        for (offset, (x0, x1), referred), n in obs.items():
-            p = _sigmoid(offset + beta[0] * x0 + beta[1] * x1)
+        b0, b1 = beta[0], beta[1]
+        for (offset, x0, x1, referred), n in obs.items():
+            p = _sigmoid(offset + b0 * x0 + b1 * x1)
             r = n * (p - (1.0 if referred else 0.0))
             v = n * p * (1 - p)
             g0 += r * x0
@@ -234,10 +295,19 @@ def _fit_coefficients(rows: list[dict], baseline: list[float]) -> list[float]:
         det = h00 * h11 - h01 * h01
         s0 = (h11 * g0 - h01 * g1) / det
         s1 = (h00 * g1 - h01 * g0) / det
-        beta = [beta[0] - s0, beta[1] - s1]
+        beta = [b0 - s0, b1 - s1]
         if max(abs(s0), abs(s1)) < 1e-9:
             break
     return beta
+
+
+def _fit_coefficients(rows: list[dict], baseline: list[float]) -> list[float]:
+    """Ridge logistic fit of ``[many_questions, extension]`` over the baseline.
+
+    Newton's method on the two coefficients, with the baseline as a fixed
+    offset; rows without a question count sit out.
+    """
+    return _fit_coefficients_precomputed(_learnable_day_counts(rows), baseline)
 
 
 def fit(rows: list[dict]) -> tuple[list[float], list[float], float]:
@@ -251,13 +321,15 @@ def fit(rows: list[dict]) -> tuple[list[float], list[float], float]:
         return [], [0.0, 0.0], 0.0
     share = _many_share(rows)
     beta = [0.0, 0.0]
-    baseline = _fit_baseline(rows, beta, 0.0)
+    pooled, per_day = _day_buckets(rows)
+    baseline = _fit_baseline_precomputed(pooled, per_day, beta, 0.0)
     learnable = [r['referred'] for r in rows if r['question_count'] is not None]
     if not any(learnable) or all(learnable):
         return baseline, beta, 0.0
+    day_counts = _learnable_day_counts(rows)
     for _ in range(30):
-        new_beta = _fit_coefficients(rows, baseline)
-        baseline = _fit_baseline(rows, new_beta, new_beta[0] * share)
+        new_beta = _fit_coefficients_precomputed(day_counts, baseline)
+        baseline = _fit_baseline_precomputed(pooled, per_day, new_beta, new_beta[0] * share)
         settled = max(abs(a - b) for a, b in zip(new_beta, beta)) < 1e-6
         beta = new_beta
         if settled:

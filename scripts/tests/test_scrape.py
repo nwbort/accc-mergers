@@ -547,3 +547,68 @@ def test_scrape_recrawls_for_an_emailed_matter(sandbox, monkeypatch, capsys):
     assert 'Crawl 1 served 1 matter(s) the earlier crawl(s) missed.' in out
     assert 'Every emailed matter found after 1 extra listing crawl(s).' in out
     assert (sandbox / 'raw' / 'matters' / 'MN-99999.html').exists()
+
+
+def test_scrape_prefetches_known_active_matters_without_duplicating(sandbox, monkeypatch, capsys):
+    """Active matters from mergers.json are queued alongside listing pages, not fetched twice."""
+    import json
+
+    mergers = [
+        {
+            'merger_id': 'MN-00001',
+            'url': 'https://www.accc.gov.au/public-registers/x/acquisitions-register/a-b',
+            'status': 'Under assessment',
+        },
+        {
+            'merger_id': 'MN-OLD01',
+            'url': 'https://www.accc.gov.au/public-registers/x/acquisitions-register/old-one',
+            'status': 'Assessment completed',
+            'accc_determination': 'Approved',
+            'determination_publication_date': '2020-01-01T12:00:00Z',
+        },
+    ]
+    (sandbox / 'mergers.json').write_text(json.dumps({'mergers': mergers}), encoding='utf-8')
+
+    monkeypatch.setattr(scrape, 'fetch_register_index', lambda sleep: (200, LISTING))
+    monkeypatch.setattr(scrape, 'fetch_listing_page', lambda page: b'')
+
+    fetched_urls = []
+    numbers = {
+        '/public-registers/x/acquisitions-register/a-b': b'MN-00001',
+        '/public-registers/x/acquisitions-register/c-%E2%80%93-d': b'WA-00002',
+    }
+
+    def fake_fetch_page(url):
+        fetched_urls.append(url)
+        return _matter(numbers[url[len(scrape.BASE_URL):]])
+
+    monkeypatch.setattr(scrape, 'fetch_page', fake_fetch_page)
+
+    report = sandbox / 'report'
+    assert scrape.scrape(report_dir=report) == 0
+    # Each target fetched exactly once; past-cutoff MN-OLD01 never fetched.
+    assert sorted(fetched_urls) == [
+        scrape.BASE_URL + '/public-registers/x/acquisitions-register/a-b',
+        scrape.BASE_URL + '/public-registers/x/acquisitions-register/c-%E2%80%93-d',
+    ]
+    out = capsys.readouterr().out
+    assert '(1 already queued with listing)' in out
+    assert sorted(p.name for p in (sandbox / 'raw' / 'matters').iterdir()) == [
+        'MN-00001.html',
+        'WA-00002.html',
+    ]
+
+
+def test_clean_all_html_skips_provided_paths(sandbox):
+    matters = sandbox / 'raw' / 'matters'
+    matters.mkdir(parents=True)
+    raw_bytes, expected_bytes = PERL_CASES['asset and form tokens']
+    kept_untouched = matters / 'MN-1.html'
+    needs_clean = matters / 'MN-2.html'
+    kept_untouched.write_bytes(raw_bytes)
+    needs_clean.write_bytes(raw_bytes)
+
+    scrape.clean_all_html(skip={kept_untouched})
+    assert kept_untouched.read_bytes() == raw_bytes
+    assert needs_clean.read_bytes() == expected_bytes
+
