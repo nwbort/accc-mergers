@@ -92,6 +92,42 @@ Two things to know before editing this list:
 
 Configure your custom domain (e.g., `mergers.fyi`) in Cloudflare Pages settings.
 
+### Browser caching
+
+`frontend/public/_headers` is not the last word on `Cache-Control`. Two settings
+on the `mergers.fyi` **zone** (not the Pages project) also decide it, and
+nothing in the repo sets them. `mergers-fyi.pages.dev` is outside the zone, so
+compare the two hosts to see what the zone changes.
+
+**1. A Cache Response Rule for the hashed chunks.** Pages answers a missing
+chunk with `index.html` and a 200, so a `_headers` rule on `/static/*` would
+cache that HTML as the chunk (it did, on 16 Dec 2026). A Cache Response Rule can
+look at the response's type and skip it. Under **Caching → Cache Rules → Cache
+Response Rules**, with this expression:
+
+```
+starts_with(http.request.uri.path, "/static/") and http.response.code eq 200 and (any(http.response.headers["content-type"][*] contains "javascript") or any(http.response.headers["content-type"][*] contains "text/css"))
+```
+
+and the action **Modify Cache-Control**: set `max-age` to `31536000`, set
+`immutable`, remove `must-revalidate`.
+
+**2. Browser Cache TTL: Respect Existing Headers** (**Caching →
+Configuration**). The default, 4 hours, raises any lower `max-age` on the file
+types Cloudflare caches (`.js`, `.css`, `.woff2`, images; not `.json` or HTML).
+That includes the `index.html` served at a missing chunk's URL: the browser
+keeps it for 4 hours, and the reloads in `src/utils/staleDeploy.js` get the same
+cached copy each time. Set the rule in step 1 first, or chunks go back to being
+revalidated on every visit.
+
+To check, the first of these should say `max-age=0` and the second (any chunk
+named in the page source) `max-age=31536000`:
+
+```bash
+curl -sI https://mergers.fyi/static/no-such-chunk.js | grep -i cache-control
+curl -sI https://mergers.fyi/static/<chunk>.js | grep -i cache-control
+```
+
 ## Cloudflare Worker
 
 Standalone Workers all live under [`workers/`](../workers/), one directory
