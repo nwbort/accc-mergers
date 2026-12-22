@@ -24,9 +24,9 @@
     {
       "code": "6712",
       "name": "Non-Residential Property Operators",
-      "merger_count": 78,
+      "merger_count": 79,
       "notification_count": 26,
-      "waiver_count": 52
+      "waiver_count": 53
     },
     {
       "code": "5420",
@@ -38,9 +38,9 @@
     {
       "code": "4520",
       "name": "Pubs, Taverns and Bars",
-      "merger_count": 56,
+      "merger_count": 57,
       "notification_count": 16,
-      "waiver_count": 40
+      "waiver_count": 41
     },
     {
       "code": "4110",
@@ -50,18 +50,18 @@
       "waiver_count": 22
     },
     {
+      "code": "4123",
+      "name": "Liquor Retailing",
+      "merger_count": 36,
+      "notification_count": 15,
+      "waiver_count": 21
+    },
+    {
       "code": "4511",
       "name": "Cafes and Restaurants",
       "merger_count": 36,
       "notification_count": 9,
       "waiver_count": 27
-    },
-    {
-      "code": "4123",
-      "name": "Liquor Retailing",
-      "merger_count": 35,
-      "notification_count": 15,
-      "waiver_count": 20
     },
     {
       "code": "6923",
@@ -302,6 +302,13 @@
       "waiver_count": 8
     },
     {
+      "code": "6230",
+      "name": "Non-Depository Financing",
+      "merger_count": 14,
+      "notification_count": 3,
+      "waiver_count": 11
+    },
+    {
       "code": "6940",
       "name": "Advertising Services",
       "merger_count": 14,
@@ -328,13 +335,6 @@
       "merger_count": 13,
       "notification_count": 6,
       "waiver_count": 7
-    },
-    {
-      "code": "6230",
-      "name": "Non-Depository Financing",
-      "merger_count": 13,
-      "notification_count": 3,
-      "waiver_count": 10
     },
     {
       "code": "0600",
@@ -435,6 +435,20 @@
       "waiver_count": 7
     },
     {
+      "code": "1214",
+      "name": "Wine and Other Alcoholic Beverage Manufacturing",
+      "merger_count": 11,
+      "notification_count": 6,
+      "waiver_count": 5
+    },
+    {
+      "code": "3606",
+      "name": "Liquor and Tobacco Product Wholesaling",
+      "merger_count": 11,
+      "notification_count": 7,
+      "waiver_count": 4
+    },
+    {
       "code": "3491",
       "name": "Professional and Scientific Goods Wholesaling",
       "merger_count": 11,
@@ -475,20 +489,6 @@
       "merger_count": 10,
       "notification_count": 3,
       "waiver_count": 7
-    },
-    {
-      "code": "1214",
-      "name": "Wine and Other Alcoholic Beverage Manufacturing",
-      "merger_count": 10,
-      "notification_count": 6,
-      "waiver_count": 4
-    },
-    {
-      "code": "3606",
-      "name": "Liquor and Tobacco Product Wholesaling",
-      "merger_count": 10,
-      "notification_count": 7,
-      "waiver_count": 3
     },
     {
       "code": "5700",
@@ -2612,8 +2612,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 1017,
+  "total_mergers": 1018,
   "total_notifications": 373,
-  "total_waivers": 644,
+  "total_waivers": 645,
   "total_industries": 373
 }
