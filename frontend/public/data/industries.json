@@ -24,9 +24,9 @@
     {
       "code": "6712",
       "name": "Non-Residential Property Operators",
-      "merger_count": 76,
+      "merger_count": 77,
       "notification_count": 26,
-      "waiver_count": 50
+      "waiver_count": 51
     },
     {
       "code": "5420",
@@ -38,9 +38,9 @@
     {
       "code": "4520",
       "name": "Pubs, Taverns and Bars",
-      "merger_count": 54,
+      "merger_count": 55,
       "notification_count": 16,
-      "waiver_count": 38
+      "waiver_count": 39
     },
     {
       "code": "4110",
@@ -57,18 +57,18 @@
       "waiver_count": 27
     },
     {
+      "code": "4123",
+      "name": "Liquor Retailing",
+      "merger_count": 34,
+      "notification_count": 15,
+      "waiver_count": 19
+    },
+    {
       "code": "6923",
       "name": "Engineering Design and Engineering Consulting Services",
       "merger_count": 34,
       "notification_count": 12,
       "waiver_count": 22
-    },
-    {
-      "code": "4123",
-      "name": "Liquor Retailing",
-      "merger_count": 33,
-      "notification_count": 15,
-      "waiver_count": 18
     },
     {
       "code": "4400",
@@ -533,6 +533,20 @@
       "waiver_count": 7
     },
     {
+      "code": "1214",
+      "name": "Wine and Other Alcoholic Beverage Manufacturing",
+      "merger_count": 9,
+      "notification_count": 6,
+      "waiver_count": 3
+    },
+    {
+      "code": "3606",
+      "name": "Liquor and Tobacco Product Wholesaling",
+      "merger_count": 9,
+      "notification_count": 7,
+      "waiver_count": 2
+    },
+    {
       "code": "2922",
       "name": "Waste Remediation and Materials Recovery Services",
       "merger_count": 9,
@@ -587,20 +601,6 @@
       "merger_count": 8,
       "notification_count": 3,
       "waiver_count": 5
-    },
-    {
-      "code": "1214",
-      "name": "Wine and Other Alcoholic Beverage Manufacturing",
-      "merger_count": 8,
-      "notification_count": 6,
-      "waiver_count": 2
-    },
-    {
-      "code": "3606",
-      "name": "Liquor and Tobacco Product Wholesaling",
-      "merger_count": 8,
-      "notification_count": 7,
-      "waiver_count": 1
     },
     {
       "code": "5102",
@@ -759,6 +759,13 @@
     {
       "code": "2221",
       "name": "Structural Steel Fabricating",
+      "merger_count": 6,
+      "notification_count": 1,
+      "waiver_count": 5
+    },
+    {
+      "code": "3011",
+      "name": "House Construction",
       "merger_count": 6,
       "notification_count": 1,
       "waiver_count": 5
@@ -923,13 +930,6 @@
       "merger_count": 5,
       "notification_count": 2,
       "waiver_count": 3
-    },
-    {
-      "code": "3011",
-      "name": "House Construction",
-      "merger_count": 5,
-      "notification_count": 1,
-      "waiver_count": 4
     },
     {
       "code": "2700",
@@ -2612,8 +2612,8 @@
       "waiver_count": 1
     }
   ],
-  "total_mergers": 1015,
+  "total_mergers": 1016,
   "total_notifications": 373,
-  "total_waivers": 642,
+  "total_waivers": 643,
   "total_industries": 373
 }

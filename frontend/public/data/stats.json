@@ -1,6 +1,6 @@
 {
   "total_mergers": 373,
-  "total_waivers": 642,
+  "total_waivers": 643,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 332,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 611,
+    "Approved": 612,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.161993769470406,
-    "median_days": 22.0,
-    "average_business_days": 14.607476635514018,
-    "median_business_days": 15.0
+    "average_days": 21.16329704510109,
+    "median_days": 22,
+    "average_business_days": 14.60964230171073,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 76
+      "count": 77
     },
     {
       "name": "Software Publishing",
@@ -77,7 +77,7 @@
     },
     {
       "name": "Pubs, Taverns and Bars",
-      "count": 54
+      "count": 55
     },
     {
       "name": "Supermarket and Grocery Stores",
@@ -88,12 +88,12 @@
       "count": 36
     },
     {
-      "name": "Engineering Design and Engineering Consulting Services",
+      "name": "Liquor Retailing",
       "count": 34
     },
     {
-      "name": "Liquor Retailing",
-      "count": 33
+      "name": "Engineering Design and Engineering Consulting Services",
+      "count": 34
     }
   ],
   "recent_mergers": [
@@ -237,6 +237,17 @@
       }
     },
     {
+      "merger_id": "WA-65053",
+      "merger_name": "Endeavour Group - retail liquor site in South Ripley, Qld",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T17:20:58+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-85073",
       "merger_name": "Ampcontrol - POWINS",
       "determination": "Approved",
@@ -341,17 +352,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-22T12:00:00Z",
       "page_modified_datetime": "2026-12-22T15:34:09+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-90048",
-      "merger_name": "Australian Venue Co \u2013 assets of 318 Little Collins Street, The Carson, Melbourne",
-      "determination": "Approved",
-      "determination_date": "2026-12-22T12:00:00Z",
-      "page_modified_datetime": "2026-12-22T09:36:51+11:00",
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",

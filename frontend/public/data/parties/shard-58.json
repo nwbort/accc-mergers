@@ -104,6 +104,18 @@
       "mergers": {
         "acquirer": [
           {
+            "merger_id": "WA-65053",
+            "merger_name": "Endeavour Group - retail liquor site in South Ripley, Qld",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-30T12:00:00Z",
+            "determination_date": "2026-12-22T12:00:00Z"
+          },
+          {
             "merger_id": "MN-15054",
             "merger_name": "Endeavour Group \u2013 retail liquor store and adjacent property on Russell Island (QLD)",
             "is_waiver": false,
@@ -203,10 +215,10 @@
         "target": [],
         "other": []
       },
-      "merger_count": 8,
+      "merger_count": 9,
       "phase_1_count": 8,
       "phase_2_count": 0,
-      "waiver_count": 0,
+      "waiver_count": 1,
       "active_count": 0,
       "phase_duration": {
         "average_days": 23.5,
@@ -215,7 +227,13 @@
         "median_business_days": 16.0,
         "completed_count": 8
       },
-      "waiver_duration": null
+      "waiver_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
     },
     "equistone-partners-europe-fund-v-a-l-p": {
       "id": "equistone-partners-europe-fund-v-a-l-p",
