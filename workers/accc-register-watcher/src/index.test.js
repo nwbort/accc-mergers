@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isAllowedSender, extractMatterIds } from "./index.js";
+import worker, {
+  extractAddress,
+  isAllowedSender,
+  isHeaderFromAuthenticated,
+  extractMatterIds,
+} from "./index.js";
 
 test("rejects everything when ALLOWED_SENDERS is blank/unset", () => {
   assert.equal(isAllowedSender(["someone@example.com"], ""), false);
@@ -39,6 +44,108 @@ test("matches if any candidate (envelope or header from) is allowed", () => {
     ),
     true
   );
+});
+
+test("extractAddress ignores angle-bracketed addresses inside quoted display names", () => {
+  assert.equal(
+    extractAddress('"Update <do-not-reply@accc.gov.au>" <sender@attacker.example>'),
+    "sender@attacker.example"
+  );
+  assert.equal(
+    extractAddress('ACCC <do-not-reply@accc.gov.au>'),
+    "do-not-reply@accc.gov.au"
+  );
+  assert.equal(
+    extractAddress("do-not-reply@accc.gov.au"),
+    "do-not-reply@accc.gov.au"
+  );
+  assert.equal(
+    extractAddress('"ACCC" <do-not-reply@accc.gov.au>, <other@attacker.example>'),
+    ""
+  );
+});
+
+test("isHeaderFromAuthenticated checks DMARC/DKIM alignment and rejects dmarc=fail", () => {
+  assert.equal(
+    isHeaderFromAuthenticated(
+      "mx.cloudflare.net; spf=pass; dkim=pass header.d=accc.gov.au; dmarc=pass",
+      "do-not-reply@accc.gov.au"
+    ),
+    true
+  );
+  assert.equal(
+    isHeaderFromAuthenticated(
+      "mx.cloudflare.net; spf=pass; dkim=pass header.d=attacker.example; dmarc=fail",
+      "do-not-reply@accc.gov.au"
+    ),
+    false
+  );
+  assert.equal(
+    isHeaderFromAuthenticated(
+      "mx.cloudflare.net; dmarc=fail, forged.example; dmarc=pass",
+      "do-not-reply@accc.gov.au"
+    ),
+    false
+  );
+  assert.equal(
+    isHeaderFromAuthenticated("", "do-not-reply@accc.gov.au"),
+    false
+  );
+});
+
+test("email handler rejects display-name spoof and unauthenticated header From", async () => {
+  let dispatched = 0;
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    dispatched += 1;
+    return new Response(null, { status: 204 });
+  };
+
+  try {
+    const env = {
+      GITHUB_REPO: "nwbort/accc-mergers",
+      GITHUB_TOKEN: "tok",
+      ALLOWED_SENDERS: "do-not-reply@accc.gov.au",
+    };
+
+    const makeMessage = (envelopeFrom, headers) => ({
+      from: envelopeFrom,
+      headers: new Headers(headers),
+      raw: new TextEncoder().encode("Subject: Test\r\n\r\nMN-12345"),
+    });
+
+    // Display-name spoofing with attacker's own DMARC-passing domain
+    await worker.email(
+      makeMessage("sender@attacker.example", {
+        from: '"Update <do-not-reply@accc.gov.au>" <sender@attacker.example>',
+        "authentication-results": "mx.cloudflare.net; dmarc=pass; dkim=pass header.d=attacker.example",
+      }),
+      env
+    );
+    assert.equal(dispatched, 0);
+
+    // Spoofed From: header with failed DMARC
+    await worker.email(
+      makeMessage("bounce@attacker.example", {
+        from: "ACCC <do-not-reply@accc.gov.au>",
+        "authentication-results": "mx.cloudflare.net; dmarc=fail",
+      }),
+      env
+    );
+    assert.equal(dispatched, 0);
+
+    // Legitimate bulk-mail sender with DMARC pass on From: do-not-reply@accc.gov.au
+    await worker.email(
+      makeMessage("bounce-123@mail.us10.mcsignup.com", {
+        from: "ACCC <do-not-reply@accc.gov.au>",
+        "authentication-results": "mx.cloudflare.net; dkim=pass header.d=accc.gov.au; dmarc=pass",
+      }),
+      env
+    );
+    assert.equal(dispatched, 1);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });
 
 test("extractMatterIds finds the ID from a real ACCC update email body", () => {

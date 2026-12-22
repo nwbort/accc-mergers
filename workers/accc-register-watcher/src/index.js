@@ -31,10 +31,57 @@ const DISPATCH_EVENT_TYPE = "new_merger_detected";
 const MATTER_ID_RE = /\b[A-Z]{2}-\d{5}\b/g;
 
 // Pulls the bare address out of either a plain "user@domain" string or a
-// display-name form like "ACCC <user@domain>".
-function extractAddress(value) {
-  const match = (value || "").match(/<([^>]+)>/);
-  return (match ? match[1] : value || "").trim().toLowerCase();
+// display-name form like "ACCC <user@domain>". Strips RFC 5322 quoted strings
+// and comments first so a display name like `"<do-not-reply@accc.gov.au>"
+// <attacker@example.com>` cannot spoof the extracted address, and rejects
+// multi-address headers.
+export function extractAddress(value) {
+  if (!value) return "";
+  // Strip quoted strings (honouring backslash escapes) and simple comments.
+  const stripped = String(value)
+    .replace(/"(?:\\.|[^"\\])*"/g, " ")
+    .replace(/\([^()]*\)/g, " ")
+    .trim();
+  if (!stripped || stripped.includes(",")) return "";
+
+  const angleMatches = [...stripped.matchAll(/<([^<>@\s]+@[^<>@\s]+)>/g)];
+  if (angleMatches.length === 1) {
+    return angleMatches[0][1].trim().toLowerCase();
+  }
+  if (angleMatches.length > 1) return "";
+
+  const bare = stripped.match(/^([^\s<>@]+@[^\s<>@]+)$/);
+  return bare ? bare[1].toLowerCase() : "";
+}
+
+// Whether Cloudflare Email Routing's Authentication-Results header confirms
+// that `headerFrom` is authenticated (DMARC pass, or DKIM pass aligned with
+// the headerFrom domain). Used so a spoofed From: header cannot satisfy
+// ALLOWED_SENDERS when the envelope sender is not itself allowlisted.
+export function isHeaderFromAuthenticated(authResults, headerFrom) {
+  if (!authResults || !headerFrom) return false;
+  const at = headerFrom.lastIndexOf("@");
+  if (at === -1) return false;
+  const domain = headerFrom.slice(at + 1).toLowerCase();
+  const normalized = String(authResults).toLowerCase();
+
+  // Any explicit DMARC failure in the Authentication-Results chain disqualifies
+  // headerFrom (prevents an attacker-supplied earlier header from overriding
+  // Cloudflare Email Routing's dmarc=fail verdict).
+  if (/\bdmarc=fail\b/.test(normalized)) return false;
+
+  // DMARC pass implies alignment with the RFC 5322 From: domain.
+  if (/\bdmarc=pass\b/.test(normalized)) return true;
+
+  // Fallback: explicit DKIM pass whose signing domain matches headerFrom's
+  // domain (exact match or parent/child domain alignment).
+  const dkimSegments = normalized.split(";").filter((seg) => /\bdkim=pass\b/.test(seg));
+  return dkimSegments.some((seg) => {
+    const match = seg.match(/\bheader\.d=([a-z0-9.-]+)/);
+    if (!match) return false;
+    const d = match[1].replace(/\.$/, "");
+    return d === domain || domain.endsWith(`.${d}`);
+  });
 }
 
 // Extracts the distinct matter IDs mentioned in the email body, in the order
@@ -54,7 +101,7 @@ export function isAllowedSender(candidates, allowedSendersVar) {
   // ALLOWED_SENDERS can't silently let spoofed mail trigger pipeline runs.
   if (allowed.length === 0) return false;
 
-  return candidates.some((candidate) =>
+  return candidates.filter(Boolean).some((candidate) =>
     allowed.some((entry) =>
       entry.startsWith("@") ? candidate.endsWith(entry) : candidate === entry
     )
@@ -64,14 +111,21 @@ export function isAllowedSender(candidates, allowedSendersVar) {
 export default {
   async email(message, env, ctx) {
     // The envelope sender (message.from) and the From: header can differ for
-    // bulk mail senders — check both against the allowlist.
+    // bulk mail senders — accept envelopeFrom directly, or headerFrom when
+    // Authentication-Results confirms DMARC/DKIM authentication for that domain.
     const envelopeFrom = extractAddress(message.from);
     const headerFrom = extractAddress(message.headers.get("from"));
+    const authResults = message.headers.get("authentication-results") || "";
     const subject = message.headers.get("subject") || "(no subject)";
 
-    if (!isAllowedSender([envelopeFrom, headerFrom], env.ALLOWED_SENDERS)) {
+    const trustedCandidates = [envelopeFrom];
+    if (headerFrom && isHeaderFromAuthenticated(authResults, headerFrom)) {
+      trustedCandidates.push(headerFrom);
+    }
+
+    if (!isAllowedSender(trustedCandidates, env.ALLOWED_SENDERS)) {
       const reason = env.ALLOWED_SENDERS
-        ? `unrecognised sender (envelope: ${envelopeFrom}, header: ${headerFrom})`
+        ? `unrecognised or unauthenticated sender (envelope: ${envelopeFrom}, header: ${headerFrom})`
         : "ALLOWED_SENDERS is not configured";
       console.warn(`Ignoring email — ${reason}`);
       return;
