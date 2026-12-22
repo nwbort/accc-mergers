@@ -40,8 +40,9 @@ describe("the dashboard's Coles – Kalgoorlie Tribunal banner", () => {
   const promo = KALGOORLIE_TRIBUNAL_PROMO;
   const at = (iso) => promo.resolve(new Date(iso));
 
-  it('runs on the dashboard, linking out to the livestream', () => {
-    expect(DASHBOARD_PROMOS).toContain(promo);
+  it('has given way to the decision on the dashboard, and links out to the livestream', () => {
+    expect(DASHBOARD_PROMOS).not.toContain(promo);
+    expect(DASHBOARD_PROMOS).toContain(KALGOORLIE_DECISION_PROMOS.affirmed);
     expect(new URL(promo.href).hostname).toBe('www.youtube.com');
     expect(promo.to).toBeUndefined();
   });
