@@ -89,6 +89,21 @@ def document_files(record: dict) -> tuple[str | None, str | None]:
     return served, served
 
 
+def _version_identity(version: dict) -> tuple[str, str] | None:
+    """Stable identity key for a previous_versions entry.
+
+    Live-recorded entries have ``url``; backfilled entries (created from
+    on-disk files by :func:`backfill`) only have ``url_gh``. Keying solely on
+    ``v.get('url')`` collapsed every backfilled entry onto ``None`` and dropped
+    all but the first.
+    """
+    if version.get('url'):
+        return ('url', version['url'])
+    if version.get('url_gh'):
+        return ('url_gh', version['url_gh'])
+    return None
+
+
 def record_superseded(old_event: dict, new_event: dict, today: str | None = None) -> None:
     """Record ``old_event``'s document as a previous version of ``new_event``'s.
 
@@ -99,13 +114,16 @@ def record_superseded(old_event: dict, new_event: dict, today: str | None = None
     """
     old_url = old_event.get('url')
     new_url = new_event.get('url')
+    new_url_gh = new_event.get('url_gh')
     history = [dict(v) for v in new_event.get(FIELD) or []]
-    seen = {v.get('url') for v in history}
+    seen = {k for v in history if (k := _version_identity(v)) is not None}
     for version in old_event.get(FIELD) or []:
-        if version.get('url') not in seen:
+        key = _version_identity(version)
+        if key is None or key not in seen:
             history.append(dict(version))
-            seen.add(version.get('url'))
-    if old_url and old_url != new_url and old_url not in seen:
+            if key is not None:
+                seen.add(key)
+    if old_url and old_url != new_url and ('url', old_url) not in seen:
         entry = {
             'url': old_url,
             'url_gh': old_event.get('url_gh'),
@@ -114,8 +132,12 @@ def record_superseded(old_event: dict, new_event: dict, today: str | None = None
             'superseded_on': today or date.today().isoformat(),
         }
         history.append({k: v for k, v in entry.items() if v is not None})
-    # The ACCC can move a document back to a URL it used before.
-    history = [v for v in history if v.get('url') != new_url]
+    # The ACCC can move a document back to a URL or filename it used before.
+    history = [
+        v for v in history
+        if (not new_url or v.get('url') != new_url)
+        and (not new_url_gh or v.get('url_gh') != new_url_gh)
+    ]
     if history:
         new_event[FIELD] = history
 

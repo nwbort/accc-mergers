@@ -74,6 +74,24 @@ class TestRecordSuperseded:
         record_superseded(b, back)
         assert [v["url"] for v in back["previous_versions"]] == [b["url"]]
 
+    def test_preserves_multiple_backfilled_entries_without_url(self):
+        old = _event("Q_3.pdf", title="Notice")
+        old["previous_versions"] = [
+            {"url_gh": f"/mergers/{MID}/Q_0.pdf", "title": "Notice", "retired": True, "identical": True},
+            {"url_gh": f"/mergers/{MID}/Q_1.pdf", "title": "Notice", "retired": True, "identical": True},
+            {"url_gh": f"/mergers/{MID}/Q_2.pdf", "title": "Notice", "retired": True, "identical": True},
+        ]
+        new = _event("Q_4.pdf", title="Notice")
+        # Duplicate one backfilled entry on new_event to ensure it is deduped by url_gh.
+        new["previous_versions"] = [dict(old["previous_versions"][0])]
+        record_superseded(old, new, today="2026-12-22")
+        assert [v["url_gh"] for v in new["previous_versions"]] == [
+            f"/mergers/{MID}/Q_0.pdf",
+            f"/mergers/{MID}/Q_1.pdf",
+            f"/mergers/{MID}/Q_2.pdf",
+            f"/mergers/{MID}/Q_3.pdf",
+        ]
+
 
 class TestPruneSuperseded:
     def _pair(self, tmp_path, old_bytes, new_bytes, ext="pdf"):
