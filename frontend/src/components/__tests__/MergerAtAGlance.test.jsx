@@ -33,6 +33,61 @@ describe('MergerAtAGlance', () => {
     expect(screen.queryByText('First notified')).toBeNull();
   });
 
+  describe('once the Tribunal has decided', () => {
+    // MN-01068: refused at phase 2, cleared by the Tribunal.
+    const refused = {
+      status: 'Assessment completed',
+      accc_determination: 'Not approved',
+      determination_publication_date: '2026-07-01T12:00:00Z',
+      phase_2_determination: 'Not approved',
+      phase_2_determination_date: '2026-07-01T12:00:00Z',
+    };
+    const appeal = (overrides) => ({
+      status: 'concluded',
+      outcome: 'set_aside',
+      effective_determination: 'Approved',
+      concluded_date: '2026-12-22',
+      ...overrides,
+    });
+
+    it('gives its decision its own row, without needing an event for it', () => {
+      glance({ ...refused, appeal: appeal(), events: [] });
+      expect(within(row('Phase 2 determination')).getByText('Not approved · 01 Jul 2026')).toBeInTheDocument();
+      expect(within(row('Tribunal decision')).getByText('Approved · 22 Dec 2026')).toBeInTheDocument();
+      expect(screen.queryByText('Determined')).toBeNull();
+      expect(screen.queryByText('ACCC determination')).toBeNull();
+    });
+
+    it('names the ACCC determination when phase 2 has not already given it', () => {
+      glance({
+        status: 'Assessment completed',
+        accc_determination: 'Approved',
+        determination_publication_date: '2026-07-01T12:00:00Z',
+        appeal: appeal({ effective_determination: 'Not approved' }),
+      });
+      expect(within(row('ACCC determination')).getByText('Approved · 01 Jul 2026')).toBeInTheDocument();
+      expect(within(row('Tribunal decision')).getByText('Not approved · 22 Dec 2026')).toBeInTheDocument();
+    });
+
+    it.each([
+      ['a refusal affirmed', { outcome: 'affirmed', effective_determination: 'Not approved' }, 'Not approved · 22 Dec 2026'],
+      ['a clearance on conditions', { effective_has_conditions: true }, 'Approved with conditions · 22 Dec 2026'],
+      ['no word on what stands', { effective_determination: null }, 'ACCC decision set aside · 22 Dec 2026'],
+    ])('reads %s', (_, overrides, expected) => {
+      glance({ ...refused, appeal: appeal(overrides) });
+      expect(within(row('Tribunal decision')).getByText(expected)).toBeInTheDocument();
+    });
+
+    it.each([
+      ['live', { status: 'current', outcome: null, effective_determination: null, concluded_date: null }],
+      ['withdrawn', { outcome: 'withdrawn', effective_determination: 'Not approved' }],
+    ])('adds nothing for a %s review', (_, overrides) => {
+      glance({ ...refused, appeal: appeal(overrides) });
+      expect(screen.queryByText('Tribunal decision')).toBeNull();
+      expect(within(row('Determined')).getByText('01 Jul 2026')).toBeInTheDocument();
+    });
+  });
+
   it('gives a waiver its application date and no phase 1 forecast', () => {
     glance({
       status: 'Under assessment',

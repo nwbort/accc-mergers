@@ -10,7 +10,12 @@
  */
 
 import { MERGER_STATUS, PHASES, isPublicBenefitStage } from '../constants/mergerStatus';
-import { resolveEffectiveDetermination } from '../constants/appeal';
+import {
+  APPEAL_OUTCOME,
+  APPEAL_OUTCOME_LABELS,
+  APPEAL_STATUS,
+  resolveEffectiveDetermination,
+} from '../constants/appeal';
 import { UNDER_JUDICIAL_REVIEW_LABEL } from '../constants/judicialReview';
 
 // Determinations that end a matter. A live matter's accc_determination is null,
@@ -108,6 +113,43 @@ export function getStageLabel(merger) {
 }
 
 /**
+ * Whether `outcome`, the one now standing, is a clearance with conditions. A
+ * concluded Tribunal review that settled the conditions itself speaks for
+ * them; otherwise the ACCC's own flag does, on its own clearance.
+ */
+function isConditionalOutcome(merger, outcome) {
+  if (outcome !== MERGER_STATUS.APPROVED) return false;
+  const { conditions } = resolveEffectiveDetermination(
+    merger.accc_determination,
+    merger.appeal
+  );
+  return conditions ?? (
+    Boolean(merger.has_conditions) && merger.accc_determination === MERGER_STATUS.APPROVED
+  );
+}
+
+/**
+ * The Tribunal's decision on a matter, `{ outcome, date }`, or null while a
+ * review is live, for one withdrawn (which decides nothing) and without one.
+ *
+ * Read from the appeal record rather than the event timeline, since a decision
+ * is recorded the day it is handed down and its documents can follow later.
+ * `outcome` is the determination it left standing, or what it did to the
+ * ACCC's when the record doesn't say what stands.
+ */
+export function getTribunalDecision(merger) {
+  const appeal = merger?.appeal;
+  if (appeal?.status !== APPEAL_STATUS.CONCLUDED
+    || !appeal.outcome
+    || appeal.outcome === APPEAL_OUTCOME.WITHDRAWN) return null;
+  const stands = appeal.effective_determination;
+  const outcome = stands
+    ? `${stands}${isConditionalOutcome(merger, stands) ? ' with conditions' : ''}`
+    : APPEAL_OUTCOME_LABELS[appeal.outcome];
+  return outcome ? { outcome, date: appeal.concluded_date ?? null } : null;
+}
+
+/**
  * The status line's outcome as text: the header label plus whatever qualifies
  * it, e.g. "Approved with conditions" or "Not approved · confirmed on appeal".
  *
@@ -123,16 +165,7 @@ export function getOutcomeText(merger) {
   const headerStatus = getHeaderStatus(merger);
   if (!headerStatus) return null;
   const { label, appealSuffix } = headerStatus;
-  // A concluded Tribunal review that settled the conditions itself speaks
-  // for them; otherwise the ACCC's own flag does, on its own clearance.
-  const { conditions } = resolveEffectiveDetermination(
-    merger.accc_determination,
-    merger.appeal
-  );
-  const showConditions = conditions ?? (
-    Boolean(merger.has_conditions) && merger.accc_determination === MERGER_STATUS.APPROVED
-  );
-  const conditional = showConditions && label === MERGER_STATUS.APPROVED;
+  const conditional = isConditionalOutcome(merger, label);
   const publicBenefit = getPublicBenefitQualifier(merger);
   return `${label}${conditional ? ' with conditions' : ''}${publicBenefit ? ` · ${publicBenefit}` : ''}${appealSuffix ? ` · ${appealSuffix}` : ''}`;
 }
