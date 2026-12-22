@@ -450,6 +450,32 @@ describe('skipping the data fetch for a current slug', () => {
     expect(current.next).toHaveBeenCalledTimes(1);
   });
 
+  it('checks the data for a response that is not HTML', async () => {
+    const page = new Response(prerendered(MERGER_JSON.merger_name), {
+      headers: { 'Content-Type': 'text/plain' },
+    });
+    const { response, dataFetch } = await request(currentPath, page);
+    expect(response.status).toBe(200);
+    expect(dataFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives up on a body with no end to its head', async () => {
+    let sent = 0;
+    const stream = new ReadableStream({
+      pull(controller) {
+        sent += 1024;
+        // Errors rather than running for ever if the cap is ever lost.
+        if (sent > 1024 * 1024) controller.error(new Error('read past the cap'));
+        else controller.enqueue(new TextEncoder().encode('x'.repeat(1024)));
+      },
+    });
+    const { response, dataFetch } = await request(currentPath, new Response(stream, { headers: html }));
+    expect(response.status).toBe(200);
+    expect(dataFetch).toHaveBeenCalledTimes(1);
+    expect(sent).toBeLessThan(128 * 1024);
+    await response.body.cancel();
+  });
+
   it('still serves bots the link-preview page', async () => {
     const page = new Response(prerendered(MERGER_JSON.merger_name), { headers: html });
     const env = makeEnv({});

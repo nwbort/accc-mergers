@@ -319,6 +319,10 @@ async function redirectStaleSlug(path, url, env) {
   });
 }
 
+// Room to spare: the longest prerendered <head> is about 27,000 characters, its
+// canonical link nearly 20,000 in (MN-10007's, with a long description).
+const MAX_HEAD_LENGTH = 65536;
+
 // Whether `page`, the static response for `path`, is this deployment's own
 // prerendered page for it. frontend/prerender.js writes a page only at each
 // matter's current slug, so if so the slug is right and the detail file needn't
@@ -334,14 +338,16 @@ async function redirectStaleSlug(path, url, env) {
 //     for the shell and a replayed page too.
 async function isCurrentPage(page, path) {
   if (page.status !== 200 || !page.body || page.headers.has('X-Robots-Tag')) return false;
+  if (!(page.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return false;
 
   const canonical = `rel="canonical" href="https://mergers.fyi${path}"`;
-  // Read a copy, and only as far as the end of the <head>.
+  // Read a copy, and only as far as the end of the <head>. The cap bounds a
+  // body that has none.
   const reader = page.clone().body.getReader();
   const decoder = new TextDecoder();
   let head = '';
   try {
-    while (!head.includes('</head>')) {
+    while (head.length < MAX_HEAD_LENGTH && !head.includes('</head>')) {
       const { done, value } = await reader.read();
       if (done) break;
       head += decoder.decode(value, { stream: true });
