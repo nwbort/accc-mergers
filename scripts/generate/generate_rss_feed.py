@@ -12,6 +12,17 @@ Output:
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
+from scripts.generate.static_data.enrichment import (
+    enrich_merger,
+    link_foi_disclosures,
+    link_judicial_reviews,
+    link_tribunal_appeals,
+)
+from scripts.generate.static_data.loaders import (
+    load_foi_disclosures,
+    load_judicial_reviews,
+    load_tribunal_appeals,
+)
 from scripts.merger_filters import filter_active, load_mergers
 from scripts.paths import REPO_ROOT
 from scripts.slug import merger_path
@@ -26,6 +37,22 @@ AUTHOR_NAME = "Nick Twort"
 # Search Console as a sitemap, where it tells Google which pages just changed,
 # so it should reach back further than Google's gaps between fetches.
 MAX_ITEMS = 100
+
+
+def load_enriched_mergers() -> list:
+    """Load active mergers with enriched display titles and linked external events.
+
+    ``collect_feed_entries`` reads ``display_title``, ``appeal_base_title``,
+    ``tribunal_number`` and ``case_number`` — all produced by the static-data
+    enrichment and external-source linkers (Tribunal appeals, Federal Court
+    judicial reviews, FOI disclosures).
+    """
+    mergers = filter_active(load_mergers())
+    enriched = [enrich_merger(m) for m in mergers]
+    link_tribunal_appeals(enriched, load_tribunal_appeals())
+    link_foi_disclosures(enriched, load_foi_disclosures())
+    link_judicial_reviews(enriched, load_judicial_reviews())
+    return enriched
 
 
 def collect_feed_entries(mergers: list) -> list:
@@ -118,9 +145,9 @@ def generate_atom_xml(entries: list) -> str:
 
 
 def main():
-    print("Loading mergers.json...")
-    mergers = filter_active(load_mergers())
-    print(f"Loaded {len(mergers)} mergers (after filter_active)")
+    print("Loading and enriching mergers...")
+    mergers = load_enriched_mergers()
+    print(f"Loaded {len(mergers)} enriched mergers (after filter_active)")
 
     print("Collecting feed entries...")
     entries = collect_feed_entries(mergers)
