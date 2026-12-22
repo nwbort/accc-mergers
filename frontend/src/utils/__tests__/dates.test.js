@@ -12,6 +12,7 @@ import {
   isDatePast,
   isEventOngoing,
   isEventPast,
+  toDateString,
   trailingMonths,
 } from '../dates';
 
@@ -21,6 +22,18 @@ const d = (isoDate) => {
   const [y, m, day] = isoDate.split('-').map(Number);
   return new Date(y, m - 1, day);
 };
+
+describe('toDateString', () => {
+  it('pads the month and day', () => {
+    expect(toDateString(d('2026-01-05'))).toBe('2026-01-05');
+    expect(toDateString(d('2026-12-31'))).toBe('2026-12-31');
+  });
+
+  it('returns null for anything but a valid Date', () => {
+    expect(toDateString(new Date(NaN))).toBeNull();
+    expect(toDateString('2026-01-05')).toBeNull();
+  });
+});
 
 describe('isBusinessDay', () => {
   it('returns true for a regular Tuesday', () => {

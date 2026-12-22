@@ -1,0 +1,47 @@
+import { act, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router';
+import Navbar from '../Navbar';
+import { TrackingProvider } from '../../context/TrackingContext';
+
+function scrollTo(y) {
+  act(() => {
+    window.scrollY = y;
+    window.dispatchEvent(new Event('scroll'));
+  });
+}
+
+describe('Navbar on scroll', () => {
+  beforeEach(() => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+  });
+  afterEach(() => {
+    window.scrollY = 0;
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('hides scrolling down, returns scrolling up, and binds one listener', () => {
+    const listen = vi.spyOn(window, 'addEventListener');
+    render(
+      <TrackingProvider>
+        <MemoryRouter>
+          <Navbar onOpenSearch={() => {}} />
+        </MemoryRouter>
+      </TrackingProvider>
+    );
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(nav).toHaveClass('translate-y-0', 'bg-white');
+    scrollTo(20);
+    expect(nav).toHaveClass('translate-y-0', 'bg-surface-container');
+    scrollTo(400);
+    scrollTo(500);
+    expect(nav).toHaveClass('-translate-y-full');
+    scrollTo(450);
+    expect(nav).toHaveClass('translate-y-0');
+    scrollTo(0);
+    expect(nav).toHaveClass('bg-white');
+    expect(listen.mock.calls.filter(([type]) => type === 'scroll')).toHaveLength(1);
+  });
+});
