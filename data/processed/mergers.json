@@ -22688,6 +22688,131 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/colas-%E2%80%93-corps",
+    "merger_name": "Colas \u2013 CORPS",
+    "status": "Under assessment",
+    "merger_id": "MN-35064",
+    "quick_code": "182561",
+    "effective_notification_datetime": "2026-12-22T12:00:00Z",
+    "original_notification_datetime": "2026-12-22T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-22T12:00:00Z",
+    "page_modified_datetime": "2026-12-22T17:50:08+11:00",
+    "consultation_response_due_date": "2027-01-19T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "COLAS CONTRACTING PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "88 127 397 899"
+      }
+    ],
+    "targets": [
+      {
+        "name": "CORPS HOLDINGS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "36 667 461 841"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "CORPS PAVEMENT SERVICES PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "74 130 384 593"
+      },
+      {
+        "name": "SAMI GROUP HOLDINGS PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "96 001 631 045"
+      },
+      {
+        "name": "Karratha Recycling Pty Ltd",
+        "identifier_type": "ACN",
+        "identifier": "163 991 106"
+      },
+      {
+        "name": "KA PLANT HIRE PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "68 167 084 004"
+      },
+      {
+        "name": "ROAD HOLDINGS AUSTRALIA PTY LIMITED",
+        "identifier_type": "ABN",
+        "identifier": "85 128 842 419"
+      },
+      {
+        "name": "CORPS EARTHMOVING PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "90 650 586 511"
+      },
+      {
+        "name": "CORPS ENVIRONMENTAL PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "85 651 081 819"
+      },
+      {
+        "name": "COLAS AUSTRALIA GROUP PTY LTD",
+        "identifier_type": "ABN",
+        "identifier": "11 000 388 161"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "0911",
+        "name": "Gravel and Sand Quarrying"
+      },
+      {
+        "code": "0919",
+        "name": "Other Construction Material Mining"
+      },
+      {
+        "code": "1709",
+        "name": "Other Petroleum and Coal Product Manufacturing"
+      },
+      {
+        "code": "2922",
+        "name": "Waste Remediation and Materials Recovery Services"
+      },
+      {
+        "code": "3101",
+        "name": "Road and Bridge Construction"
+      },
+      {
+        "code": "3109",
+        "name": "Other Heavy and Civil Engineering Construction"
+      },
+      {
+        "code": "3212",
+        "name": "Site Preparation Services"
+      },
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      },
+      {
+        "code": "6631",
+        "name": "Heavy Machinery and Scaffolding Rental and Hiring"
+      }
+    ],
+    "merger_description": "Colas Contracting Pty Ltd (**Colas**), proposes to acquire all of the shares in CORPS Holdings Pty Ltd (**CORPS**), including CORPS\u2019 wholly owned subsidiaries, CORPS Earthmoving Pty Ltd, CORPS Environmental Pty Ltd, CORPS Pavement Services Pty Ltd and KA Plant Hire Pty Ltd.\n\nRoad Holdings Australia Pty Ltd (a connected entity of Colas) also proposes to acquire two freehold properties in Western Australia, the Gap Ridge depot in Karratha and the Roebuck depot near Broome from Karratha Recycling Pty Ltd (a connected entity of CORPS).\n\nTogether, these two acquisitions constitute the **Acquisition**.\n\nColas forms part of the Colas group, an Australian civil construction and engineering services group. Colas group\u2019s activities in Western Australia include:\n\n* spray sealing and asphalt paving services\n* asphalt mix production using mobile plants\n* supply of bituminous binders for use in asphalt production and spray sealing through SAMI Bitumen Technologies (**SAMI**).\n\nCORPS is a civil construction company. CORPS\u2019 activities in Western Australia include:\n\n* spray sealing and asphalt paving services\n* asphalt mix production from a fixed asphalt plant at Gap Ridge in Western Australia and mobile plants\n* plant and equipment hire\n* earthworks\n* construction waste recycling\n\nCORPS predominantly operates in north-west Western Australia.\n\nThe parties overlap in asphalt mix production, spray sealing and asphalt paving in Western Australia. Colas group, through SAMI, has also supplied bituminous binders to CORPS.",
+    "events": [
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Colas%20-%20CORPS%20-%20Third%20Party%20Questionnaire.docx",
+        "url_gh": "/mergers/MN-35064/Colas - CORPS - Third Party Questionnaire.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/henkel-%E2%80%93-atp-adhesives-systems-group",
     "merger_name": "Henkel \u2013 ATP Adhesives Systems Group",
     "status": "Assessment completed",

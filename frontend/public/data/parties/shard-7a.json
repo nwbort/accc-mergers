@@ -86,6 +86,42 @@
         "completed_count": 1
       }
     },
+    "corps-holdings-pty-ltd": {
+      "id": "corps-holdings-pty-ltd",
+      "canonical_name": "Corps Holdings Pty Ltd",
+      "members": [
+        {
+          "name": "CORPS HOLDINGS PTY LTD",
+          "identifier": "36 667 461 841",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-35064",
+            "merger_name": "Colas \u2013 CORPS",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-22T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "goodwin-plc": {
       "id": "goodwin-plc",
       "canonical_name": "Goodwin PLC",

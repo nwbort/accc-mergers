@@ -568,6 +568,66 @@
       "count": 2
     },
     {
+      "acquirer_name": "Colas",
+      "canonical_id": "colas",
+      "anzsic_code": "091",
+      "anzsic_name": "Construction Material Mining",
+      "merger_ids": [
+        "MN-25048",
+        "MN-35064"
+      ],
+      "dates": [
+        "2026-09-28T12:00:00Z",
+        "2026-12-22T12:00:00Z"
+      ],
+      "count": 2
+    },
+    {
+      "acquirer_name": "Colas",
+      "canonical_id": "colas",
+      "anzsic_code": "170",
+      "anzsic_name": "Petroleum and Coal Product Manufacturing",
+      "merger_ids": [
+        "MN-25048",
+        "MN-35064"
+      ],
+      "dates": [
+        "2026-09-28T12:00:00Z",
+        "2026-12-22T12:00:00Z"
+      ],
+      "count": 2
+    },
+    {
+      "acquirer_name": "Colas",
+      "canonical_id": "colas",
+      "anzsic_code": "310",
+      "anzsic_name": "Heavy and Civil Engineering Construction",
+      "merger_ids": [
+        "MN-25048",
+        "MN-35064"
+      ],
+      "dates": [
+        "2026-09-28T12:00:00Z",
+        "2026-12-22T12:00:00Z"
+      ],
+      "count": 2
+    },
+    {
+      "acquirer_name": "Colas",
+      "canonical_id": "colas",
+      "anzsic_code": "624",
+      "anzsic_name": "Financial Asset Investing",
+      "merger_ids": [
+        "MN-25048",
+        "MN-35064"
+      ],
+      "dates": [
+        "2026-09-28T12:00:00Z",
+        "2026-12-22T12:00:00Z"
+      ],
+      "count": 2
+    },
+    {
       "acquirer_name": "Woolworths Group",
       "canonical_id": "woolworths-group",
       "anzsic_code": "411",
@@ -1303,5 +1363,5 @@
       "count": 2
     }
   ],
-  "count": 76
+  "count": 80
 }

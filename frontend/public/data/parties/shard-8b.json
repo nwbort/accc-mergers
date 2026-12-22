@@ -347,6 +347,42 @@
         "completed_count": 1
       }
     },
+    "karratha-recycling-pty-ltd": {
+      "id": "karratha-recycling-pty-ltd",
+      "canonical_name": "Karratha Recycling Pty Ltd",
+      "members": [
+        {
+          "name": "Karratha Recycling Pty Ltd",
+          "identifier": "163 991 106",
+          "identifier_type": "ACN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "MN-35064",
+            "merger_name": "Colas \u2013 CORPS",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-22T12:00:00Z",
+            "determination_date": null
+          }
+        ]
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "primary-wave-music-ip-fund-4-lp": {
       "id": "primary-wave-music-ip-fund-4-lp",
       "canonical_name": "Primary Wave Music IP Fund 4, LP",
