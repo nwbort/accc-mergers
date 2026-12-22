@@ -289,6 +289,8 @@ function notFoundResponse(matterId, displayName, merger) {
   return viewerResponse(html, { status: 404, cacheControl: 'public, max-age=300' });
 }
 
+const SLUG_PATH_RE = /^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/;
+
 // The 301 for a detail URL carrying a slug that isn't the matter's current
 // one, or null. Only `/mergers/{id}/{slug}` is considered, with a segment
 // shaped like something slugify() makes (letters, digits, hyphens), so a
@@ -301,7 +303,7 @@ function notFoundResponse(matterId, displayName, merger) {
 // change again, even back, and a browser that kept an old 301 forever would
 // then loop between the two slugs.
 async function redirectStaleSlug(path, url, env) {
-  const match = path.match(/^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/);
+  const match = path.match(SLUG_PATH_RE);
   if (!match) return null;
   const matterId = match[1];
   const merger = await loadMerger(matterId, url.origin, env);
@@ -315,6 +317,46 @@ async function redirectStaleSlug(path, url, env) {
       'Cache-Control': 'public, max-age=86400',
     },
   });
+}
+
+// Room to spare: the longest prerendered <head> is about 27,000 characters, its
+// canonical link nearly 20,000 in (MN-10007's, with a long description).
+const MAX_HEAD_LENGTH = 65536;
+
+// Whether `page`, the static response for `path`, is this deployment's own
+// prerendered page for it. frontend/prerender.js writes a page only at each
+// matter's current slug, so if so the slug is right and the detail file needn't
+// be read to check it. Anything unproven returns false, which costs that read
+// and never a wrong answer:
+//   - the SPA shell, which Pages serves for a URL with no file, has no
+//     canonical link;
+//   - a page from an earlier deployment, which Pages keeps and replays for up
+//     to a week at a URL that has since lost its file (a renamed matter's old
+//     slug), carries its own canonical link, but Pages marks it noindex. So
+//     are all pages on a *.pages.dev preview, which just take the slower path;
+//   - a 304 or a HEAD response has no body to tell by, and Pages answers 304
+//     for the shell and a replayed page too.
+async function isCurrentPage(page, path) {
+  if (page.status !== 200 || !page.body || page.headers.has('X-Robots-Tag')) return false;
+  if (!(page.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return false;
+
+  const canonical = `rel="canonical" href="https://mergers.fyi${path}"`;
+  // Read a copy, and only as far as the end of the <head>. The cap bounds a
+  // body that has none.
+  const reader = page.clone().body.getReader();
+  const decoder = new TextDecoder();
+  let head = '';
+  try {
+    while (head.length < MAX_HEAD_LENGTH && !head.includes('</head>')) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      head += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    // Not awaited: cancelling one copy settles only once the other is done.
+    reader.cancel().catch(() => {});
+  }
+  return head.includes(canonical);
 }
 
 export async function onRequest(context) {
@@ -341,7 +383,17 @@ export async function onRequest(context) {
   // slug of a name the ACCC has since changed (MN-25063 was retitled hours
   // after it was listed) — is sent permanently to the current URL, so search
   // engines and old links settle on one address instead of the SPA rewriting
-  // it client-side.
+  // it client-side. Nearly every request has the right slug, so a reader's page
+  // is fetched first and the matter's data only if that doesn't settle it. A
+  // bot's isn't: its preview page needs the data anyway.
+  if (SLUG_PATH_RE.test(path) && !isBotRequest(request)) {
+    const page = await context.next();
+    if (await isCurrentPage(page, path)) return page;
+    const redirect = await redirectStaleSlug(path, url, env);
+    if (!redirect) return page;
+    await page.body?.cancel();
+    return redirect;
+  }
   const staleSlugRedirect = await redirectStaleSlug(path, url, env);
   if (staleSlugRedirect) return staleSlugRedirect;
 
