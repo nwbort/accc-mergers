@@ -60,6 +60,10 @@ def _entry(merger: dict) -> dict:
         # Whether the matter is under review at the Australian Competition
         # Tribunal — surfaces an "Under appeal" chip on the completed card.
         'under_appeal': bool(merger.get('under_appeal')),
+        # How a concluded Tribunal review ended (constants/tribunal.py), null
+        # while one is live or there was none. The card keeps the ACCC's own
+        # Phase 2 determination and says this in a chip beside it.
+        'appeal_outcome': (merger.get('appeal') or {}).get('outcome'),
         # Its Federal Court twin: an "Under judicial review" chip.
         'under_judicial_review': bool(merger.get('under_judicial_review')),
         # True for a matter (typically a ceased assessment) later re-filed as

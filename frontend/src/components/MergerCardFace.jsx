@@ -41,6 +41,7 @@ function MergerCardFace({ status, determination, hasConditions, appeal, flags = 
             {appealSuffix && <span className={tribunalDecision ? '' : 'font-medium'}> · {appealSuffix}</span>}
           </span>
           {flags.underAppeal && <AppealBadge solid />}
+          {!flags.underAppeal && flags.appealOutcome && <AppealBadge solid outcome={flags.appealOutcome} />}
           {flags.underJudicialReview && <JudicialReviewBadge solid />}
           {flags.waiver && <WaiverBadge solid />}
           {flags.refiled && <RefiledBadge solid />}

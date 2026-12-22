@@ -104,7 +104,7 @@ class TestReturnsValidShape:
         assert set(entry.keys()) == {
             'merger_id', 'merger_name', 'referral_date', 'nocc_date', 'nocc_issued',
             'end_of_determination_period', 'determination', 'determination_date',
-            'phase_2_inferred', 'is_refiled', 'under_appeal', 'under_judicial_review',
+            'phase_2_inferred', 'is_refiled', 'under_appeal', 'appeal_outcome', 'under_judicial_review',
             'has_conditions',
             'public_benefit_in_progress', 'public_benefits_determination',
         }
@@ -181,6 +181,25 @@ class TestCurrentVsCompleted:
         mergers = [enrich_merger(_completed_phase2('MN-0002'))]
         payload = phase2.generate(mergers)
         assert payload['completed'][0]['is_refiled'] is False
+
+
+class TestAppealOutcome:
+    def _entry(self, appeal):
+        merger = enrich_merger(_completed_phase2('MN-1', 'Not approved'))
+        if appeal:
+            merger['appeal'] = appeal
+        return phase2.generate([merger])['completed'][0]
+
+    def test_concluded_appeal_publishes_its_outcome_beside_the_accc_determination(self):
+        entry = self._entry({
+            'status': 'concluded', 'outcome': 'set_aside', 'effective_determination': 'Approved',
+        })
+        assert entry['appeal_outcome'] == 'set_aside'
+        assert entry['determination'] == 'Not approved'
+
+    def test_null_while_live_or_without_an_appeal(self):
+        assert self._entry({'status': 'current', 'outcome': None})['appeal_outcome'] is None
+        assert self._entry(None)['appeal_outcome'] is None
 
 
 class TestNoccFallsBackToComputedDueDate:

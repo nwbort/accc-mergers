@@ -52,6 +52,17 @@ export const APPEAL_OUTCOME_BADGE_SUFFIX = {
   [APPEAL_OUTCOME.VARIED]: 'varied on appeal',
 };
 
+// outcome → the chip a concluded appeal leaves beside the ACCC's own
+// determination (AppealBadge's `outcome`), on a card that keeps showing that
+// determination rather than the one that now stands (the Phase 2 tracker).
+export const APPEAL_OUTCOME_CHIP_LABELS = {
+  [APPEAL_OUTCOME.AFFIRMED]: 'Upheld on appeal',
+  [APPEAL_OUTCOME.SET_ASIDE]: 'Overturned on appeal',
+  [APPEAL_OUTCOME.VARIED]: 'Varied on appeal',
+  [APPEAL_OUTCOME.WITHDRAWN]: 'Appeal withdrawn',
+  [APPEAL_OUTCOME.DISMISSED]: 'Appeal dismissed',
+};
+
 // appeal_type → short human label shown on the tribunal link card.
 export const APPEAL_TYPE_LABELS = {
   [APPEAL_TYPES.PARTY_DENIAL]: 'Appeal against refusal',
