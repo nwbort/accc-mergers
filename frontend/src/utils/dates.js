@@ -45,7 +45,12 @@ export const parseDateOnly = (dateString) => {
  */
 export const toDateString = (date) => {
   if (!(date instanceof Date) || !isValid(date)) return null;
-  return format(date, 'yyyy-MM-dd');
+  // Assembled by hand rather than with date-fns' format(): isBusinessDay calls
+  // this for every day it walks over.
+  const year = String(date.getFullYear()).padStart(4, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 };
 
 // The ACCC works to the Canberra (ACT) calendar. Register dates are Australian
@@ -54,21 +59,21 @@ export const toDateString = (date) => {
 // days-remaining as one in Sydney, consistent with the identical dates shown.
 const AUSTRALIA_TIMEZONE = 'Australia/Sydney';
 
+// One formatter, reused: constructing it costs far more than formatting with
+// it. en-CA formats as YYYY-MM-DD; Intl handles AEST/AEDT (incl. DST) for us.
+const australianDayFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: AUSTRALIA_TIMEZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
 /**
  * The current date in the ACCC's timezone, as a Date anchored at local midnight
  * so it compares cleanly against parseDateOnly values.
  * @returns {Date} Today's Australian calendar day
  */
-export const australianToday = () => {
-  // en-CA formats as YYYY-MM-DD; Intl handles AEST/AEDT (incl. DST) for us.
-  const dateString = new Intl.DateTimeFormat('en-CA', {
-    timeZone: AUSTRALIA_TIMEZONE,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date());
-  return parseDateOnly(dateString);
-};
+export const australianToday = () => parseDateOnly(australianDayFormat.format(new Date()));
 
 /**
  * Check if a date falls in the Christmas/New Year period (23 Dec - 10 Jan)
@@ -105,8 +110,7 @@ export const isBusinessDay = (date) => {
   if (isChristmasNewYearPeriod(date)) return false;
 
   // Check if it's a public holiday
-  const dateString = format(date, 'yyyy-MM-dd');
-  if (publicHolidaySet.has(dateString)) return false;
+  if (publicHolidaySet.has(toDateString(date))) return false;
 
   return true;
 };

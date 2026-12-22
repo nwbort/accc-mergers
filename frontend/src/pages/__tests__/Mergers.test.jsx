@@ -1,7 +1,7 @@
 import { act, cleanup, configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Link, MemoryRouter, Route, Routes, useNavigate } from 'react-router';
+import { Link, MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import Mergers from '../Mergers';
 import { TrackingProvider } from '../../context/TrackingContext';
@@ -237,6 +237,78 @@ describe('Mergers', () => {
     renderPage();
     expect(await screen.findByRole('table')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Table view' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  describe('search box', () => {
+    // Shows the URL's search params, and counts how often they change.
+    let urls;
+    function Url() {
+      const { search } = useLocation();
+      if (urls[urls.length - 1] !== search) urls.push(search);
+      return null;
+    }
+
+    async function renderSearch(entry = '/mergers') {
+      urls = [];
+      render(
+        <HelmetProvider>
+          <TrackingProvider>
+            <MemoryRouter initialEntries={[entry]}>
+              <Url />
+              <Link to="/mergers">All mergers</Link>
+              <Link to="/mergers?q=wholesale">Wholesale</Link>
+              <Mergers />
+            </MemoryRouter>
+          </TrackingProvider>
+        </HelmetProvider>
+      );
+      await screen.findByText(shown(/^Showing/));
+      return screen.getByRole('textbox', { name: /^Search mergers/ });
+    }
+
+    it('filters and updates the URL once, after the reader pauses', async () => {
+      const user = userEvent.setup();
+      const box = await renderSearch();
+      await user.type(box, 'retail');
+      expect(box).toHaveValue('retail');
+      expect(await screen.findByText(shown('Showing 20 of 20 mergers'))).toBeInTheDocument();
+      expect(urls).toEqual(['', '?q=retail']);
+      expect(sessionStorage.getItem('mergers_filter_params')).toBe('q=retail');
+    });
+
+    it('keeps a word still being typed when a filter is picked', async () => {
+      const user = userEvent.setup();
+      const box = await renderSearch();
+      await user.click(screen.getByRole('button', { name: 'Change sort order to Oldest first' }));
+      await user.type(box, 'retail');
+      await user.click(screen.getByRole('button', { name: /^Change sort order/ }));
+      expect(await screen.findByText(shown('Showing 20 of 20 mergers'))).toBeInTheDocument();
+      expect(box).toHaveValue('retail');
+    });
+
+    it('follows a link to the list, over whatever was being typed', async () => {
+      const user = userEvent.setup();
+      const box = await renderSearch('/mergers?q=retail');
+      expect(box).toHaveValue('retail');
+      await user.type(box, ' deal');
+      await user.click(screen.getByRole('link', { name: 'Wholesale' }));
+      expect(box).toHaveValue('wholesale');
+      expect(screen.getByText(shown('Showing 50 of 180 mergers'))).toBeInTheDocument();
+      await user.click(screen.getByRole('link', { name: 'All mergers' }));
+      expect(box).toHaveValue('');
+      // The abandoned word never comes back.
+      await new Promise((resolve) => { setTimeout(resolve, 400); });
+      expect(box).toHaveValue('');
+      expect(urls[urls.length - 1]).toBe('');
+    });
+
+    it('clears at once', async () => {
+      const user = userEvent.setup();
+      const box = await renderSearch('/mergers?q=retail');
+      await user.click(screen.getByRole('button', { name: 'Clear search' }));
+      expect(box).toHaveValue('');
+      expect(screen.getByText(shown('Showing 50 of 200 mergers'))).toBeInTheDocument();
+    });
   });
 
   describe('date filter', () => {

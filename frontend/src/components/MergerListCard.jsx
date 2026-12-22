@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useNavigate } from 'react-router';
 import BellIcon from './BellIcon';
 import MergerCardFace from './MergerCardFace';
@@ -15,6 +16,9 @@ import { MERGER_CARD_MOTION } from '../utils/classNames';
  * the card tinted with its outcome's colour around MergerCardFace, with the
  * Track button on its status line. Its corners spring out on hover and it
  * squares off and squishes when pressed (MERGER_CARD_MOTION).
+ *
+ * Memoised, since the list can hold every merger: typing in the search box,
+ * loading the next page or moving the j/k selection leaves the other cards be.
  */
 function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) {
   const navigate = useNavigate();
@@ -126,4 +130,4 @@ function MergerListCard({ merger, index, selected, tracked, onToggleTracking }) 
   );
 }
 
-export default MergerListCard;
+export default memo(MergerListCard);

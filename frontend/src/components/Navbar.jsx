@@ -57,7 +57,6 @@ function DesktopNavLink({ path, label, shortcut, active, showShortcutHint }) {
 function Navbar({ onOpenSearch }) {
   const location = useLocation();
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -216,7 +215,10 @@ function Navbar({ onOpenSearch }) {
     };
   }, [showShortcutHints]);
 
+  // The last offset is a plain variable, not state, so scrolling only
+  // re-renders the bar when it hides, shows or changes tone.
   useEffect(() => {
+    let lastScrollY = 0;
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       setIsScrolled(currentScrollY > 10);
@@ -225,11 +227,11 @@ function Navbar({ onOpenSearch }) {
       } else if (currentScrollY > lastScrollY && currentScrollY > SCROLL_HIDE_THRESHOLD_PX) {
         setIsVisible(false);
       }
-      setLastScrollY(currentScrollY);
+      lastScrollY = currentScrollY;
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   return (
     <>

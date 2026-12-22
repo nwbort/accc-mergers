@@ -10,7 +10,6 @@ import DateRangeFilter from '../components/DateRangeFilter';
 import SEO from '../components/SEO';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTracking } from '../context/TrackingContext';
-import { useDebounce } from '../hooks/useDebounce';
 import { buildSearchIndex } from '../utils/searchIndex';
 import {
   FILTER_PARAMS, activeFilterTests, applyFilters, dateRangeFrom, filterOptions,
@@ -113,10 +112,12 @@ function Mergers() {
   const mergers = data?.mergers ?? NO_MERGERS;
   const searchIndex = useMemo(() => buildSearchIndex(mergers), [mergers]);
 
-  // searchTerm is kept as local state so the input is responsive and debouncing works.
-  // All other filter values are derived directly from the URL (source of truth).
-  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('q') || '');
-  const debouncedSearchTerm = useDebounce(searchTerm, SEARCH_DEBOUNCE_MS);
+  // Every filter is derived directly from the URL (source of truth), the
+  // search included. searchTerm is only what the box shows: it runs ahead of
+  // the URL while the reader types, and is written there once they pause (see
+  // below), since each URL change re-renders the whole list.
+  const urlSearch = searchParams.get('q') || '';
+  const [searchTerm, setSearchTerm] = useState(urlSearch);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { isTracked, toggleTracking } = useTracking();
 
@@ -162,7 +163,7 @@ function Mergers() {
   // holds or its order changes. Keyed on the inputs rather than on the
   // filtered array, so tracking a merger or a background data refresh leaves
   // the reader where they are.
-  const listKey = [debouncedSearchTerm, ...FILTER_PARAMS.map((k) => searchParams.get(k)), sortBy].join('\u0000');
+  const listKey = [urlSearch, ...FILTER_PARAMS.map((k) => searchParams.get(k)), sortBy].join('\u0000');
   const [pagedListKey, setPagedListKey] = useState(listKey);
   if (pagedListKey !== listKey) {
     setPagedListKey(listKey);
@@ -170,13 +171,40 @@ function Mergers() {
     setSelectedIndex(-1);
   }
 
-  // Sync searchTerm from URL on back/forward navigation; also persist filter state.
-  // For regular typing, searchTerm is set directly on the input (see onChange below)
-  // so React skips the extra render when this effect fires with the same value.
   useEffect(() => {
-    setSearchTerm(searchParams.get('q') || '');
     sessionStorage.setItem('mergers_filter_params', paramString);
-  }, [searchParams, paramString]);
+  }, [paramString]);
+
+  // Every change to the URL goes through here and carries what is in the
+  // search box with it, so picking a filter mid-word doesn't lose the word.
+  // replace: true avoids pushing a history entry per change, so Back doesn't
+  // have to walk through every intermediate filter state.
+  const writtenSearch = useRef(urlSearch);
+  const updateParams = useCallback((change, search = searchTerm) => {
+    const params = new URLSearchParams(searchParams);
+    if (search) params.set('q', search);
+    else params.delete('q');
+    change?.(params);
+    writtenSearch.current = search;
+    setSearchParams(params, { replace: true });
+  }, [searchParams, setSearchParams, searchTerm]);
+
+  // The box follows the URL when something else changes it (Back, or a link to
+  // the list), but not when the change is this page's own write arriving:
+  // the reader may have typed more since.
+  useEffect(() => {
+    if (urlSearch !== writtenSearch.current) {
+      writtenSearch.current = urlSearch;
+      setSearchTerm(urlSearch);
+    }
+  }, [urlSearch]);
+
+  // Search once the reader pauses.
+  useEffect(() => {
+    if (searchTerm === urlSearch) return undefined;
+    const timer = setTimeout(() => updateParams(), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchTerm, urlSearch, updateParams]);
 
   // Auto-open the filter panel on desktop when the page is loaded with active filters
   // (e.g. arriving from a shared link). Run once on mount only.
@@ -229,29 +257,23 @@ function Mergers() {
     return () => cancelAnimationFrame(frame);
   }, [restoredPosition, listReady]);
 
-  const updateParam = (key, value, defaultValue = '') => {
-    const params = new URLSearchParams(searchParams);
+  const updateParam = (key, value, defaultValue = '') => updateParams((params) => {
     if (value && value !== defaultValue) {
       params.set(key, value);
     } else {
       params.delete(key);
     }
-    // replace: true avoids pushing a history entry per keystroke/toggle, so
-    // Back doesn't have to walk through every intermediate filter state.
-    setSearchParams(params, { replace: true });
-  };
+  });
 
   // The date range is two params that always change together.
-  const setDateRange = (range) => {
-    const params = new URLSearchParams(searchParams);
+  const setDateRange = (range) => updateParams((params) => {
     params.delete('from');
     params.delete('to');
     if (range) {
       if (range.from !== '0000-01-01') params.set('from', range.from);
       if (range.to !== '9999-12-31') params.set('to', range.to);
     }
-    setSearchParams(params, { replace: true });
-  };
+  });
 
   const setSort = (field, dir) => updateParam('sort', `${field}-${dir}`, DEFAULT_SORT);
 
@@ -270,7 +292,7 @@ function Mergers() {
   const filterTests = useMemo(
     () => activeFilterTests(
       {
-        q: debouncedSearchTerm,
+        q: urlSearch,
         phase: phaseFilter,
         status: statusFilter,
         from: fromParam,
@@ -281,7 +303,7 @@ function Mergers() {
       },
       { isTracked, searchIndex },
     ),
-    [debouncedSearchTerm, phaseFilter, statusFilter, fromParam, toParam, industryFilter, conditionsOnly, trackedOnly, isTracked, searchIndex]
+    [urlSearch, phaseFilter, statusFilter, fromParam, toParam, industryFilter, conditionsOnly, trackedOnly, isTracked, searchIndex]
   );
 
   const filteredMergers = useMemo(() => applyFilters(mergers, filterTests), [mergers, filterTests]);
@@ -398,16 +420,13 @@ function Mergers() {
                 placeholder="Search mergers, companies, or industries..."
                 aria-label="Search mergers, companies, or industries"
                 value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  updateParam('q', e.target.value);
-                }}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
               {searchTerm && (
                 <button
                   onClick={() => {
                     setSearchTerm('');
-                    updateParam('q', '');
+                    updateParams(null, '');
                   }}
                   // right-2 + p-1 pads the 16px glyph out to a 24px hit area
                   // (WCAG 2.5.8) while leaving it where it was.
@@ -497,11 +516,9 @@ function Mergers() {
               {activeFilterCount > 0 && (
                 <div className="mt-4 flex justify-end">
                   <button
-                    onClick={() => {
-                      const params = new URLSearchParams(searchParams);
+                    onClick={() => updateParams((params) => {
                       FILTER_PARAMS.forEach((k) => params.delete(k));
-                      setSearchParams(params, { replace: true });
-                    }}
+                    })}
                     className="press-morph h-9 px-4 rounded-full text-sm font-semibold text-primary hover:bg-primary/[0.08] transition-colors"
                   >
                     Clear all filters
