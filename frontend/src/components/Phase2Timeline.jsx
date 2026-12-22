@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { mergerPath } from '../utils/slug';
-import { formatDateMedium } from '../utils/dates';
+import { australianToday, formatDateMedium, toDateString } from '../utils/dates';
 import { CARD } from '../utils/classNames';
 import { ABOVE_LINE, BELOW_LINE, clampedLabelStyle, percentAlong } from '../utils/timelineAxis';
 
@@ -25,7 +25,7 @@ const TODAY_CUT_PX = 2 + 4;
 function MatterBar({ matter }) {
   const { merger_id, merger_name, referral_date, nocc_date, nocc_issued, end_of_determination_period } = matter;
 
-  const todayPercent = percentAlong(new Date().toISOString(), referral_date, end_of_determination_period);
+  const todayPercent = percentAlong(toDateString(australianToday()), referral_date, end_of_determination_period);
   const noccPercent = percentAlong(nocc_date, referral_date, end_of_determination_period);
 
   const noccLabelStyle = noccPercent === null ? null : {

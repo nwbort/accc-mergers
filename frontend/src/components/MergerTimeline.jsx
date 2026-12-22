@@ -453,15 +453,14 @@ function MergerTimeline({ merger }) {
   let overdue = false;
   let dueToday = false;
   if (!isComplete) {
-    const now = new Date();
     const today = australianToday();
     if (today > end) {
       overdue = true;
     } else if (today.getTime() === end.getTime()) {
       dueToday = true;
-      todayPct = axisPct(now, start, end);
-    } else if (now > start) {
-      todayPct = axisPct(now, start, end);
+      todayPct = axisPct(today, start, end);
+    } else if (today >= start) {
+      todayPct = axisPct(today, start, end);
     }
   }
 

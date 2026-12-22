@@ -38,6 +38,10 @@ describe('percentAlong', () => {
   it('accepts full ISO datetimes, not just dates', () => {
     expect(percentAlong('2026-01-06T09:30:00Z', START, END)).toBe(50);
   });
+
+  it('compares YYYY-MM-DD and noon-UTC register timestamps on the same calendar footing', () => {
+    expect(percentAlong('2026-01-06', '2026-01-01T12:00:00Z', '2026-01-11T12:00:00Z')).toBe(50);
+  });
 });
 
 describe('clampedLabelStyle', () => {

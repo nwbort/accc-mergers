@@ -13,7 +13,8 @@
  * it keeps its own positioning code and only the conventions are shared.
  */
 
-import { differenceInCalendarDays, parseISO, isValid } from 'date-fns';
+import { differenceInCalendarDays, isValid } from 'date-fns';
+import { parseDateOnly } from './dates';
 
 // Every label sits its bottom this far above the line; every date sits its top
 // this far below it. Shared across the start/track/end columns so the three
@@ -33,9 +34,9 @@ export const BELOW_LINE = 'absolute top-1/2 mt-2';
  */
 export function percentAlong(dateStr, startStr, endStr) {
   if (!dateStr || !startStr || !endStr) return null;
-  const date = parseISO(dateStr);
-  const start = parseISO(startStr);
-  const end = parseISO(endStr);
+  const date = parseDateOnly(dateStr);
+  const start = parseDateOnly(startStr);
+  const end = parseDateOnly(endStr);
   if (!isValid(date) || !isValid(start) || !isValid(end)) return null;
   const total = differenceInCalendarDays(end, start);
   if (total <= 0) return null;
