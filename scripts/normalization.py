@@ -24,6 +24,27 @@ def normalize_dashes(text: str) -> str:
     return re.sub(f"[{_DASH_CHARS}]", "-", text)
 
 
+# A determination event's wording at the end of a matter's name, with whatever
+# separates it from the name ("A - B Phase 1 determination", "A - B - Phase 2
+# Determination").
+_DETERMINATION_SUFFIX = re.compile(
+    rf"[\s:{_DASH_CHARS}-]+phase\s+[12]\s+determination\s*$", re.IGNORECASE
+)
+
+
+def clean_merger_name(name: str | None) -> str | None:
+    """
+    Strip a trailing "Phase 1 determination" from a matter's name.
+
+    The ACCC sometimes gives the matter page the title meant for its
+    determination event (MN-85068, "Galderma - ZO Skin Health Phase 1
+    determination"). Only for matter names: event titles rightly end this way.
+    """
+    if not name:
+        return name
+    return _DETERMINATION_SUFFIX.sub("", name)
+
+
 def normalize_determination(determination: str) -> str | None:
     """
     Normalize determination strings to cleaner, standardized values.
