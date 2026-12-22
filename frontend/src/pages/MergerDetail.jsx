@@ -445,6 +445,9 @@ function MergerDetail() {
   // The hero's links are pills beside Track and Share, in the same tone.
   const heroButtons = HEADER_BUTTON_VARIANTS[headerStyle.tone];
   const heroLinkClass = `${HEADER_BUTTON_BASE} ${heroButtons.inactive} ${heroButtons.focus || ''}`;
+  // The Tribunal's decision is the one that now stands, so its pill takes the
+  // filled look of an active Track button (white on a decided matter's fill).
+  const heroLinkStrongClass = `${HEADER_BUTTON_BASE} ${heroButtons.active} ${heroButtons.focus || ''}`;
 
   // One entry per tribunal matter: each applicant can lodge its own (both
   // parties to MN-65005 did), and each has its own number, page and outcome.
@@ -556,7 +559,7 @@ function MergerDetail() {
                 href={tribunalDecisionDocUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={heroLinkClass}
+                className={heroLinkStrongClass}
                 aria-label={`View the Tribunal determination document for ${merger.merger_name}`}
               >
                 Tribunal determination
