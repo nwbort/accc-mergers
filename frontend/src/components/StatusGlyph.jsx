@@ -1,3 +1,4 @@
+import { GavelIcon } from '../icons';
 import { OUTCOME_ICONS, LIVE_GLYPHS } from '../constants/outcomeIcons';
 import { getOutcomeCardStyle } from '../constants/outcomeCard';
 import { outcomeShape, shapeClipPath } from '../utils/materialShapes';
@@ -14,10 +15,12 @@ const SIZE = 32;
  * hides it from assistive tech where the outcome is written out beside it.
  * `deep` is for a card filled in the outcome's colour (MergerGridCard): the
  * shape flips to the fill's ink with the outcome's colour inside.
+ * `gavel` swaps the outcome's glyph for the appeal's, for a card that is the
+ * Tribunal's decision; the shape and colour still say the outcome.
  */
-function StatusGlyph({ status, determination, hasConditions, appeal, decorative = false, deep = false }) {
+function StatusGlyph({ status, determination, hasConditions, appeal, decorative = false, deep = false, gavel = false }) {
   const { styleKey, ariaLabel } = resolveStatusDisplay({ status, determination, hasConditions, appeal });
-  const Icon = (styleKey && (OUTCOME_ICONS[styleKey] || LIVE_GLYPHS[styleKey])) || null;
+  const Icon = gavel ? GavelIcon : (styleKey && (OUTCOME_ICONS[styleKey] || LIVE_GLYPHS[styleKey])) || null;
   return (
     <span
       {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': ariaLabel })}

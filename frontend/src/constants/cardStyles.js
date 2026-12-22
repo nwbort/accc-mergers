@@ -15,6 +15,16 @@ import { MERGER_STATUS } from './mergerStatus';
 // cards met its neighbour's and read as one doubled line between them.
 export const NEW_ITEM_BORDER = 'ring-2 ring-new-item';
 
+// The frame on a Tribunal decision's card in the dashboard's recent
+// determinations: rare, and a bigger deal than the ACCC's own decisions around
+// it. A thick border in the appeal's indigo, with a white line inside it, since
+// the indigo and the outcome fills are too close in tone to part by themselves.
+// Drawn inside the card (a border and an inset outline), which leaves the ring
+// free for NEW_ITEM_BORDER and the focus ring. The padding is a grid card's
+// less the border, so the text lines up with its neighbours'.
+export const TRIBUNAL_DECISION_FRAME =
+  'border-4 border-appeal px-3 py-2.5 outline outline-2 -outline-offset-[6px] outline-white';
+
 // The outcomes' solid fills, for surfaces that colour something smaller than
 // a card by outcome: the Phase 2 tracker's outcome split bar and its legend
 // dots. The same M3 roles as the completed matters' glyphs below them, so a
