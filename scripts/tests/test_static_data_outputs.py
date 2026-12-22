@@ -262,6 +262,43 @@ class TestStatsGenerate:
         assert entry['determination'] == merger_status.ASSESSMENT_CEASED
         assert entry['determination_date'] == '2026-02-15T12:00:00Z'
 
+    @staticmethod
+    def _determinations_with_appeal(**appeal):
+        enriched = [enrich_merger(m) for m in _raw_fixture()]
+        merger = next(m for m in enriched if m['merger_id'] == 'MN-0001')
+        merger['accc_determination'] = merger_status.NOT_APPROVED
+        # Decided the same day as another matter's determination, which the
+        # register touched later.
+        other = next(m for m in enriched if m['merger_id'] == 'WA-0003')
+        other['determination_publication_date'] = '2026-12-22T12:00:00Z'
+        other['page_modified_datetime'] = '2026-12-22T17:00:00+11:00'
+        merger['appeal'] = {'status': 'concluded', 'concluded_date': '2026-12-22', **appeal}
+        return stats.generate(enriched)['recent_determinations']
+
+    def test_recent_determinations_includes_tribunal_decisions(self):
+        cards = self._determinations_with_appeal(
+            outcome='set_aside', effective_determination='Approved',
+        )
+        assert cards[0]['merger_id'] == 'MN-0001'
+        assert cards[0]['determination_type'] == 'tribunal'
+        assert cards[0]['determination'] == merger_status.APPROVED
+        assert cards[0]['determination_date'] == '2026-12-22T12:00:00Z'
+        assert cards[0]['appeal']['outcome'] == 'set_aside'
+        # The ACCC's own determination keeps its card, unchanged.
+        original = next(
+            c for c in cards
+            if c['merger_id'] == 'MN-0001' and c['determination_type'] == 'final'
+        )
+        assert original['determination'] == merger_status.NOT_APPROVED
+
+    def test_recent_determinations_leaves_out_undecided_appeals(self):
+        for appeal in (
+            {'status': 'current', 'concluded_date': None, 'outcome': None},
+            {'outcome': 'withdrawn', 'effective_determination': 'Not approved'},
+        ):
+            cards = self._determinations_with_appeal(**appeal)
+            assert not [c for c in cards if c['determination_type'] == 'tribunal']
+
     def test_recent_determinations_includes_phase_2_referrals(self):
         mergers = _raw_fixture()
         mergers.append({

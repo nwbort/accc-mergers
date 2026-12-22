@@ -53,6 +53,16 @@ describe('RecentDeterminationsCards', () => {
     expect(screen.queryByText(/Phase 2/)).not.toBeInTheDocument();
   });
 
+  it('says a Tribunal decision was made on appeal', () => {
+    renderCards([{
+      ...approval,
+      determination_type: 'tribunal',
+      appeal: { status: 'concluded', outcome: 'set_aside', effective_determination: 'Approved' },
+    }]);
+    expect(screen.getByText('Approved')).toBeInTheDocument();
+    expect(screen.getByText(/· on appeal/)).toBeInTheDocument();
+  });
+
   it('links the whole card to the matter', () => {
     renderCards([approval]);
     expect(screen.getByRole('link', { name: 'View merger details for Alpha acquires Beta' }))
