@@ -54,11 +54,9 @@ RECORD_STATE_PATH = REPO_ROOT / "data" / "processed" / "atproto_records.json"
 #: Matter events already posted to Bluesky, so a re-run cannot repost them.
 POST_STATE_PATH = REPO_ROOT / "data" / "processed" / "atproto_posts.json"
 
-#: Standard.site records as last published. Under ``frontend/`` because the
-#: build reads it, and so that a change to it is a deploy (see
-#: ``publish_standard_site``); not under ``frontend/src``, since it is data and
-#: no JavaScript bundle depends on it.
-STANDARD_SITE_STATE_PATH = REPO_ROOT / "frontend" / "standard-site.json"
+#: Standard.site records as last published. The frontend build reads this one
+#: too (see ``publish_standard_site``).
+STANDARD_SITE_STATE_PATH = REPO_ROOT / "data" / "processed" / "atproto_standard_site.json"
 
 #: Generated merger detail files - the same JSON the site itself serves, which
 #: is deliberately what gets republished: the ATmosphere records should say

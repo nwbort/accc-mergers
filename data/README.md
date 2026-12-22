@@ -98,6 +98,10 @@ Intermediate JSON written by the extraction pipeline (mainly
   optimisation, not a source of truth: the publish is an upsert, so losing
   this file costs one full republish and no correctness. Only exists once
   ATmosphere publishing is configured.
+- `atproto_standard_site.json` — the `site.standard.*` records as last
+  published. Also read by the frontend build, which writes the links that
+  verify them (see [`docs/atproto.md`](../docs/atproto.md#verification)). Only
+  exists once Standard.site publishing is switched on.
 - `atproto_posts.json` — merger milestones already posted to Bluesky, keyed
   `{merger_id}:{kind}:{date}`, so a re-run cannot repost them. The first
   enabled run writes every existing milestone here without posting, which is

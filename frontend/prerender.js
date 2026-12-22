@@ -620,7 +620,7 @@ export function renderPage(template, meta, body) {
 // latter keyed by page path. Null until something has been published.
 let standardSite = null;
 
-const STANDARD_SITE_STATE = 'standard-site.json';
+const STANDARD_SITE_STATE = '../data/processed/atproto_standard_site.json';
 
 export function setStandardSite(state) {
   standardSite = state?.publication?.uri ? state : null;

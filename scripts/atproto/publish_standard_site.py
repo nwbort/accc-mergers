@@ -7,9 +7,7 @@ holds a digest of each record as last written.
 The state file is also what the frontend build reads
 (``frontend/prerender.js``) to write ``/.well-known/site.standard.publication``
 and the ``<link>`` tags readers verify a record by. Those appear only for
-records that have actually been published, and disappear with the file. It
-lives under ``frontend/`` rather than in ``data/processed`` because only the
-former is in the Pages build watch paths, so a publish always deploys its tags.
+records that have actually been published, and disappear with the file.
 
 Nothing is ever deleted: a document that stops being generated is far likelier
 to be a bad run than a retraction, so it is reported and left alone.

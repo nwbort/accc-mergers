@@ -79,7 +79,7 @@ secret means skip, not fail). See [`docs/atproto.md`](docs/atproto.md).
   and Bluesky's richer link cards. Needs `ATPROTO_STANDARD_SITE_ENABLED`.
   `standard_site.py` says what is a document (`SOURCES`);
   `publish_standard_site.py` writes them in `pipeline.yml` and records them in
-  `frontend/standard-site.json`, from which `prerender.js` writes the
+  `data/processed/atproto_standard_site.json`, from which `prerender.js` writes the
   verification links (`/.well-known/site.standard.publication` and `<link>`
   tags). See [`docs/atproto.md`](docs/atproto.md#4-standardsite-records).
 

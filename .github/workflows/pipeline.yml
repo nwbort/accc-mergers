@@ -592,7 +592,7 @@ jobs:
           # configured, and `git add` on a missing path is an error.
           # (atproto_posts.json, linkedin_posts.json and refile_holds.json are
           # committed by post-milestones.yml.)
-          for state in data/processed/atproto_records.json frontend/standard-site.json; do
+          for state in data/processed/atproto_records.json data/processed/atproto_standard_site.json; do
             if [ -f "$state" ]; then git add "$state"; fi
           done
 

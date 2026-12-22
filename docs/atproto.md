@@ -362,8 +362,9 @@ a page that has a record. The site publishes one `site.standard.publication`
 (mergers.fyi itself) and one `site.standard.document` per quarterly report.
 
 **Off until the repo variable `ATPROTO_STANDARD_SITE_ENABLED` is `true`.** Then
-the pipeline publishes, commits `frontend/standard-site.json`, and the
-deploy that commit triggers adds the verification below. Check what it would
+the pipeline publishes, commits
+`data/processed/atproto_standard_site.json`, and the next deploy adds the
+verification below. Check what it would
 write first:
 
 ```bash
@@ -373,7 +374,7 @@ python -m scripts.atproto.publish_standard_site --dry-run
 ### Verification
 
 A reader trusts a record only if the site links back to it. `prerender.js`
-writes both links from `standard-site.json`, so they only ever name records
+writes both links from that file, so they only ever name records
 that exist:
 
 - `/.well-known/site.standard.publication`, whose body is the publication's
@@ -382,11 +383,14 @@ that exist:
   has a document (and `rel="site.standard.publication"` there and on the
   homepage).
 
-`standard-site.json` is under `frontend/`, not `data/processed/` with the other
-state files, because Pages only builds for paths on its
-[watch list](deployment.md#dashboard-settings). Losing it is harmless: record
-keys are derived from each page's path and first-published date, so the next
-run writes over the same records.
+Pages does not build for a commit that touches only `data/processed/` (see its
+[watch list](deployment.md#dashboard-settings)). The pipeline commits this file
+with the regenerated site data, which does build, so a new record's links go
+live with that deploy or, at worst, the next one. Later rewrites don't need a
+deploy: a record's URI never changes.
+
+Losing the file is harmless: record keys are derived from each page's path and
+first-published date, so the next run writes over the same records.
 
 ### What counts as a document
 
