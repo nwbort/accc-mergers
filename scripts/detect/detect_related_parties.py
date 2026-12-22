@@ -65,9 +65,12 @@ from collections import defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 
+import unicodedata
+
 from scripts.constants.site import REPO as _REPO, mergers_fyi_url
 from scripts.merger_filters import load_mergers
 from scripts.detect.party_matching import (
+    _NON_DECOMPOSING,
     build_group_lookups,
     load_parties_doc,
     match_party,
@@ -216,7 +219,12 @@ def _squash_name(name: str) -> str:
     written two ways, not merely similar. Sibling vehicles that differ by any
     real token (``... No. 1`` / ``... No. 2``) never collide here.
     """
-    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    lowered = (name or "").lower().translate(_NON_DECOMPOSING)
+    folded = "".join(
+        ch for ch in unicodedata.normalize("NFKD", lowered)
+        if unicodedata.category(ch) != "Mn"
+    )
+    return re.sub(r"[^\w]|_", "", folded)
 
 
 def _is_distinguishing_token(tok: str) -> bool:

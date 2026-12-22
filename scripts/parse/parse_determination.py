@@ -98,11 +98,11 @@ def extract_table_content(pdf_path: str) -> List[Dict[str, str]]:
                         continue
 
                     # Get the first two columns
-                    item = row[0] if row[0] else ""
+                    raw_item = row[0] if row[0] else ""
                     details = row[1] if row[1] else ""
 
                     # Clean up the text
-                    item = item.strip()
+                    item = raw_item.strip()
                     details = details.strip()
 
                     # Skip completely empty rows
@@ -113,7 +113,7 @@ def extract_table_content(pdf_path: str) -> List[Dict[str, str]]:
                     # Handles: empty item, lowercase/whitespace start, or bullet "•"
                     # (bullet markers appear when a spanning row has sub-points in the
                     # item column, e.g. the "Explanation for determination" continuation rows)
-                    if table_data and (not item or item == '•' or (item and item[0].islower()) or (item and item.startswith(' '))):
+                    if table_data and (not item or item == '•' or item[0].islower() or raw_item.startswith(' ')):
                         # Append to the previous row's details
                         continuation_text = (item.strip() + ' ' + details.strip()) if item else details.strip()
                         table_data[-1]['details'] += '\n' + continuation_text

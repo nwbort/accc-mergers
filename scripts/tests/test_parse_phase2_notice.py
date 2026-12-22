@@ -321,3 +321,26 @@ class TestFeedOcrLines:
             'First matter, from the vector-text page.',
             'Second matter, recovered via OCR.',
         ]
+
+
+def test_white_bullet_nests_as_sub_bullet():
+    from scripts.parse.parse_phase2_notice import _MattersBoxBuilder, _classify_line
+
+    assert _classify_line(_line('◦')) == 'sub_bullet'
+    assert _classify_line(_line('◦ Nested sub-matter')) == 'sub_bullet'
+
+    builder = _MattersBoxBuilder()
+    _feed_vector_lines(builder, [
+        _line('Relevant areas of competition', size=14.0),
+        _line('Matters the ACCC intends to investigate in Phase 2'),
+        _line('• Parent matter:'),
+        _line('◦ Nested sub-matter one.'),
+        _line('◦'),
+        _line('Nested sub-matter two.'),
+    ])
+    boxes = builder.finish()
+    assert len(boxes) == 1
+    assert boxes[0]['items'] == [{
+        'text': 'Parent matter:',
+        'sub_items': ['Nested sub-matter one.', 'Nested sub-matter two.'],
+    }]

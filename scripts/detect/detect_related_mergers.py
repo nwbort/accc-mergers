@@ -62,12 +62,23 @@ from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from datetime import timezone
 from scripts.constants import merger_status
 from scripts.constants.site import REPO as _REPO, mergers_fyi_url
-from scripts.date_utils import parse_iso_datetime as parse_date
+from scripts.date_utils import parse_iso_datetime as _parse_iso_datetime
 from scripts.merger_filters import load_mergers
 from scripts.detect.party_matching import normalise_name
 from scripts.paths import REPO_ROOT
+
+
+def parse_date(value):
+    """Parse an ISO date or datetime into a comparable naive UTC datetime."""
+    dt = _parse_iso_datetime(value)
+    if dt is None:
+        return None
+    if dt.tzinfo is not None:
+        return dt.astimezone(timezone.utc).replace(tzinfo=None)
+    return dt
 
 DEFAULT_MERGERS = REPO_ROOT / "data" / "processed" / "mergers.json"
 DEFAULT_RELATED = REPO_ROOT / "data" / "processed" / "related_mergers.json"

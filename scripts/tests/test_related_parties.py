@@ -748,3 +748,8 @@ def test_rejected_cluster_is_not_suggested_again_until_it_grows():
 
     mergers.append(_merger("MN-3", targets=[{"name": "Eurazeo Holdings", "identifier": "692 030 992"}]))
     assert len(drp.find_candidates(mergers, [], rejected=rejected)) == 1
+
+
+def test_squash_name_folds_accents_and_preserves_non_latin_scripts():
+    assert drp._squash_name("L'Oréal Australia") == drp._squash_name("L'Oreal Australia")
+    assert drp._squash_name("東京株式会社 Ltd") != drp._squash_name("大阪株式会社 Ltd")

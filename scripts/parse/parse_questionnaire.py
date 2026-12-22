@@ -571,11 +571,9 @@ def extract_questions(lines: List[Dict]) -> List[Dict[str, str]]:
                 for inline_q in inline_questions[1:]:
                     inline_match = re.match(r'^(\d+)\.\s*(.*)$', inline_q)
                     if inline_match:
+                        save_current_question()
                         current_question_num = int(inline_match.group(1))
                         current_question_text = [inline_match.group(2)]
-                        save_current_question()
-                        current_question_num = None
-                        current_question_text = []
             else:
                 current_question_text = [remaining_text] if remaining_text else []
         elif current_question_num is not None:
@@ -591,11 +589,9 @@ def extract_questions(lines: List[Dict]) -> List[Dict[str, str]]:
                 for inline_q in inline_split[1:]:
                     inline_match = re.match(r'^(\d+)\.\s*(.*)$', inline_q)
                     if inline_match:
+                        save_current_question()
                         current_question_num = int(inline_match.group(1))
                         current_question_text = [inline_match.group(2)]
-                        save_current_question()
-                        current_question_num = None
-                        current_question_text = []
             else:
                 current_question_text.append(text)
 
@@ -807,7 +803,6 @@ def process_all_questionnaires(
 
         if is_q:
             pdfs_by_matter.setdefault(matter_id, []).append(pdf_path)
-            matter_ids_with_q.add(matter_id)
 
     for matter_id, pdf_paths in pdfs_by_matter.items():
         parsed = []

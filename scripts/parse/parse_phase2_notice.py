@@ -35,7 +35,7 @@ _MATTERS_HEADING_NORM = 'matters the accc intends to investigate in phase 2'
 
 # U+F0B7 / U+F0A7 are Wingdings-style bullets some older Word-exported
 # notices use in place of a real bullet glyph.
-_BULLET_CHARS = ('•', '▪', '◦', chr(0xF0B7), chr(0xF0A7))
+_BULLET_CHARS = ('•', '▪', chr(0xF0B7), chr(0xF0A7))
 
 # Word's second-level bullet is a Courier "o" (or a real "◦"), which pdfplumber
 # extracts as a literal letter, usually on a line of its own because the glyph
