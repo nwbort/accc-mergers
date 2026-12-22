@@ -1,8 +1,7 @@
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import SEO from '../components/SEO';
 import { CARD, STAT_TILE } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
-import { MailIcon } from '../icons';
+import { GitHubIcon, LinkedInIcon, MailIcon } from '../icons';
 import { useFadeIn } from '../hooks/useFadeIn';
 
 // Title and description live in the shared table so this page and the
@@ -35,7 +34,7 @@ export default function NickTwort() {
               aria-label="LinkedIn profile"
               className="text-primary hover:opacity-75 transition-opacity"
             >
-              <FaLinkedin size={28} />
+              <LinkedInIcon size={28} />
             </a>
             <a
               href="https://github.com/nwbort"
@@ -44,7 +43,7 @@ export default function NickTwort() {
               aria-label="GitHub profile"
               className="text-primary hover:opacity-75 transition-opacity"
             >
-              <FaGithub size={28} />
+              <GitHubIcon size={28} />
             </a>
             <a
               href="mailto:nick@mergers.fyi"

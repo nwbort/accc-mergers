@@ -4,6 +4,7 @@ import {
   nextReload,
   RELOAD_DELAYS_MS,
   STREAK_RESET_MS,
+  withoutReload,
 } from '../staleDeploy';
 
 describe('nextReload', () => {
@@ -62,6 +63,22 @@ describe('installStaleDeployReload', () => {
   it('reloads once per page load, however many chunks fail', () => {
     const { reload, fail } = page();
     expect(fail().defaultPrevented).toBe(true);
+    expect(fail().defaultPrevented).toBe(true);
+    vi.runAllTimers();
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves a background load that fails to reject, then reloads as before', async () => {
+    const { reload, fail } = page();
+    await expect(
+      withoutReload(async () => {
+        expect(fail().defaultPrevented).toBe(false);
+        throw new Error('gone');
+      }),
+    ).rejects.toThrow('gone');
+    vi.runAllTimers();
+    expect(reload).not.toHaveBeenCalled();
+
     expect(fail().defaultPrevented).toBe(true);
     vi.runAllTimers();
     expect(reload).toHaveBeenCalledTimes(1);

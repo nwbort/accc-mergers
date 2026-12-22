@@ -2,11 +2,12 @@ import { Link, useLocation } from 'react-router';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { KeyboardArrowDownIcon, MoreHorizIcon, SearchIcon } from '../icons';
 import { useTracking } from '../context/TrackingContext';
-import NotificationPanel from './NotificationPanel';
+import LazyOverlay from './LazyOverlay';
 import BellIcon from './BellIcon';
 import { NAVBAR_SOCIAL_PROFILE } from '../constants/socialProfiles';
 import NavLabel from './NavLabel';
 import { NAV_SCREENS } from '../constants/navScreens';
+import { NotificationPanel } from '../overlays';
 import {
   fullNavLinks,
   mainNavLinks,
@@ -440,7 +441,8 @@ function Navbar({ onOpenSearch }) {
                   </span>
                 )}
               </button>
-              <NotificationPanel
+              <LazyOverlay
+                overlay={NotificationPanel}
                 isOpen={notificationPanelOpen}
                 onClose={() => setNotificationPanelOpen(false)}
               />

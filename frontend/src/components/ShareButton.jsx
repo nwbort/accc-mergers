@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FaLinkedin, FaBluesky } from 'react-icons/fa6';
 import { HEADER_BUTTON_BASE, HEADER_BUTTON_VARIANTS } from '../constants/headerButton';
-import { CheckIcon, LinkIcon, MailIcon, ShareIcon } from '../icons';
+import { BlueskyIcon, CheckIcon, LinkIcon, LinkedInIcon, MailIcon, ShareIcon } from '../icons';
 import { prefersNativeShare, shareTargets, shareUrl } from '../utils/share';
 
 const TARGET_ICONS = {
-  linkedin: FaLinkedin,
-  bluesky: FaBluesky,
+  linkedin: LinkedInIcon,
+  bluesky: BlueskyIcon,
   email: MailIcon,
 };
 

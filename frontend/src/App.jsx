@@ -4,8 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
-import KeyboardShortcutsHelp from './components/KeyboardShortcutsHelp';
-import CommandPalette from './components/CommandPalette';
+import LazyOverlay from './components/LazyOverlay';
 import FeedbackPopup from './components/FeedbackPopup';
 import LoadingSpinner from './components/LoadingSpinner';
 import { TrackingProvider } from './context/TrackingContext';
@@ -13,9 +12,19 @@ import { PushProvider } from './context/PushContext';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useBackgroundRefresh } from './hooks/useBackgroundRefresh';
 import ScrollToTop from './components/ScrollToTop';
-import { ROUTES } from './routes';
+import { CommandPalette, KeyboardShortcutsHelp, preloadOverlays } from './overlays';
+import { ROUTES, routeFor } from './routes';
 import { markAppSettled } from './utils/appMount';
 
+// Fetch the overlays once the first page's chunk is in and the browser is idle
+// (Safari has no requestIdleCallback).
+function preloadOverlaysWhenIdle() {
+  const whenIdle = window.requestIdleCallback ?? ((run) => setTimeout(run, 1000));
+  routeFor(window.location.pathname).page.load().then(
+    () => whenIdle(() => preloadOverlays()),
+    () => {}, // the page reports its own failure
+  );
+}
 
 function AppContent() {
   const [showShortcuts, setShowShortcuts] = useState(false);
@@ -26,6 +35,7 @@ function AppContent() {
 
   useKeyboardShortcuts({ onToggleHelp: toggleShortcuts, onTogglePalette: togglePalette });
   useEffect(markAppSettled, []);
+  useEffect(preloadOverlaysWhenIdle, []);
   useBackgroundRefresh();
 
   return (
@@ -45,11 +55,13 @@ function AppContent() {
         </main>
         <Footer />
       </div>
-      <KeyboardShortcutsHelp
+      <LazyOverlay
+        overlay={KeyboardShortcutsHelp}
         isOpen={showShortcuts}
         onClose={() => setShowShortcuts(false)}
       />
-      <CommandPalette
+      <LazyOverlay
+        overlay={CommandPalette}
         isOpen={showCommandPalette}
         onClose={() => setShowCommandPalette(false)}
       />

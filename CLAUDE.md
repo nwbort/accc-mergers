@@ -180,7 +180,7 @@ frontend/src/
 │                         #   sets before first paint) and the app mounts at once, so no reader
 │                         #   watches one layout swap for another.
 │                         #   That first render going straight to the page leans on a React
-│                         #   internal: routes.js tags each chunk's promise fulfilled, as React
+│                         #   internal: utils/lazyChunk.js tags each chunk's promise fulfilled, as React
 │                         #   tags the promises it tracks, and React reads the tag. jsdom can't
 │                         #   show the difference, so after upgrading React, load a prerendered
 │                         #   page on a throttled connection in Chromium and check no spinner
@@ -188,6 +188,11 @@ frontend/src/
 ├── App.jsx               # Router + layout (Navbar, Footer, KeyboardShortcutsHelp)
 ├── routes.js             # Every route and its code-split page (+ any data its first render
 │                         #   waits on), read by App.jsx's <Routes> and by preloadRoute
+├── overlays.js           # CommandPalette, KeyboardShortcutsHelp and NotificationPanel, each in
+│                         #   its own chunk (utils/lazyChunk.js, as the pages are), fetched in
+│                         #   the background once the first page is in. Render one with
+│                         #   components/LazyOverlay; importing it directly puts it back in the
+│                         #   initial bundle
 ├── config.js             # API endpoint constants, SUBSCRIBE_ENDPOINT, TURNSTILE_SITE_KEY
 ├── pages/                # Route components
 │   ├── Dashboard.jsx     # /
@@ -430,13 +435,16 @@ frontend/src/
 │                         #   service worker, built to /sw.js by vite.config.js: no fetch handler,
 │                         #   no caching). Inert until FIREBASE_WEB_CONFIG and FIREBASE_VAPID_KEY in
 │                         #   config.js are filled in
-├── icons/                # Every non-brand icon: Material Symbols Rounded (weight 400) from the
-│                         #   @material-symbols/svg-400 devDependency, inlined at build time by
-│                         #   Vite's `?raw` import (index.js names each one; createSymbol.jsx
-│                         #   gives it react-icons' props and crops the viewBox to the 800-unit
-│                         #   live area). Filled on a tonal tile or shape and for a selected
-│                         #   state, outlined in buttons and menus. Brand marks (LinkedIn,
-│                         #   Bluesky, GitHub) are the only react-icons left
+├── icons/                # Every icon, one module each (symbols/, brands/), re-exported by
+│                         #   index.js. Rollup puts a whole module in one chunk, so an icon
+│                         #   defined in index.js would ship in the initial bundle whichever
+│                         #   page uses it (__tests__/icons.test.js). symbols/: Material
+│                         #   Symbols Rounded (weight 400) from the @material-symbols/svg-400
+│                         #   devDependency, inlined at build time by Vite's `?raw` import;
+│                         #   createIcon.jsx crops the viewBox to the 800-unit live area.
+│                         #   Filled on a tonal tile or shape and for a selected state,
+│                         #   outlined in buttons and menus. brands/: LinkedIn, Bluesky and
+│                         #   GitHub, from Font Awesome Free
 ├── hooks/                # useDebounce.js, useFetchData.js, useKeyboardShortcuts.js,
 │                         #   useDecodedParam.js, useTurnstile.js (the Cloudflare
 │                         #   Turnstile widget lifecycle — script injection, explicit
@@ -843,7 +851,7 @@ npm run tail         # stream live logs
   unprefixed roles. Its outcome tile is `MergedGlyph`, distinct
   from the generic `MaterialShape`. A Material shape marks an *outcome* or a
   section; don't spend it as decoration on a card that isn't about one.
-- **Icons**: Material Symbols Rounded from `src/icons`, never Font Awesome.
+- **Icons**: Material Symbols Rounded from `src/icons`, never Font Awesome (its brand marks aside).
 - **Python**: Type hints in function signatures. Docstrings for modules and functions. ProcessPoolExecutor for concurrent extraction in extract_mergers.py.
 - **ESLint**: Flat config (eslint.config.js). Unused vars ignore pattern `^[A-Z_]`.
 - **Accessibility**: WCAG 2.2 AA. The colour families (`phase-1`, `phase-2`, `tribunal-appeal`, `waiver`, `cleared`, …; `families` in `src/theme/m3-theme.json`, built by `src/theme/m3.js` as one tonal palette each: DEFAULT tone 40, `dark` 30, `light` 80, `pale` 90) keep text on the `dark` shade, which `m3Theme.test.js` holds to 4.5:1 on white and on `pale`; badges are `role="img"`, never `role="status"`; charts pair a presentational canvas with a labelled wrapper and an `sr-only` data table; every route has an `h1`. See `docs/accessibility.md` for the conventions and how to re-run the axe audit.

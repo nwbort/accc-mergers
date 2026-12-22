@@ -13,7 +13,7 @@ import MaterialShape from './MaterialShape';
  * `onDismiss`. Render a campaign through PromoStack rather than on its own,
  * so the dismissal is remembered.
  *
- * `icon` is a component type (e.g. `FaGaugeHigh`), not an element, matching how
+ * `icon` is a component type (e.g. `StarIcon`), not an element, matching how
  * constants/outcomeIcons.js carries icons.
  *
  * `to` is a route inside the site; `href` an external URL, opened in a new tab.
