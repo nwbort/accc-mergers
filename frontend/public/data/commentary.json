@@ -970,9 +970,14 @@
           "name": "GPT PLATFORM PTY LIMITED",
           "identifier_type": "ABN",
           "identifier": "51 164 839 061",
+          "canonical": {
+            "id": "gpt-group",
+            "name": "GPT Group"
+          },
           "party_page": {
-            "id": "gpt-platform-pty-limited",
-            "name": "Gpt Platform Pty Limited"
+            "id": "gpt-group",
+            "name": "GPT Group",
+            "curated": true
           }
         }
       ],

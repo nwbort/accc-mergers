@@ -927,48 +927,6 @@
       },
       "waiver_duration": null
     },
-    "the-trustee-for-gpt-retail-subsidiary-trust": {
-      "id": "the-trustee-for-gpt-retail-subsidiary-trust",
-      "canonical_name": "The Trustee for GPT RETAIL SUBSIDIARY TRUST",
-      "members": [
-        {
-          "name": "The Trustee for GPT RETAIL SUBSIDIARY TRUST",
-          "identifier": "68 315 543 304",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-50045",
-            "merger_name": "Endeavour Group - retail liquor site in Highpoint Shopping Centre, Maribyrnong, Vic",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-27T12:00:00Z",
-            "determination_date": "2026-12-22T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 25.0,
-        "median_days": 25,
-        "average_business_days": 17.0,
-        "median_business_days": 17,
-        "completed_count": 1
-      }
-    },
     "united-parcel-service": {
       "id": "united-parcel-service",
       "canonical_name": "United Parcel Service",

@@ -343,6 +343,47 @@
       },
       "waiver_duration": null
     },
+    "village-national": {
+      "id": "village-national",
+      "canonical_name": "Village National",
+      "members": [
+        {
+          "name": "Village National Operations Pty Ltd",
+          "identifier": "91 154 330 257",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Village National Pritchard Properties Pty Ltd",
+          "identifier": "47 159 365 063",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "MN-40062",
+            "merger_name": "Discovery Holiday Parks \u2013 Village National Emerald workforce accommodation village",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-22T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "wearable-technologies-limited": {
       "id": "wearable-technologies-limited",
       "canonical_name": "Wearable Technologies Limited",

@@ -458,48 +458,6 @@
       "phase_duration": null,
       "waiver_duration": null
     },
-    "scentre-group-trust-3": {
-      "id": "scentre-group-trust-3",
-      "canonical_name": "Scentre Group Trust 3",
-      "members": [
-        {
-          "name": "SCENTRE GROUP TRUST 3",
-          "identifier": "11 517 229 138",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [
-          {
-            "merger_id": "WA-15004",
-            "merger_name": "Australian Retirement Trust \u2013 Interests in non-rental income (Westfield Sydney)",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-01-24T12:00:00Z",
-            "determination_date": "2026-02-20T12:00:00Z"
-          }
-        ],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 27.0,
-        "median_days": 27,
-        "average_business_days": 19.0,
-        "median_business_days": 19,
-        "completed_count": 1
-      }
-    },
     "state-street-australia-ltd": {
       "id": "state-street-australia-ltd",
       "canonical_name": "State Street Australia Ltd",
@@ -635,48 +593,6 @@
         "median_days": 27,
         "average_business_days": 19.0,
         "median_business_days": 19,
-        "completed_count": 1
-      }
-    },
-    "strata-community-services-pty-ltd": {
-      "id": "strata-community-services-pty-ltd",
-      "canonical_name": "Strata Community Services Pty Ltd",
-      "members": [
-        {
-          "name": "STRATA COMMUNITY SERVICES PTY LTD",
-          "identifier": "93 165 915 793",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-35062",
-            "merger_name": "Five V Capital \u2013 Australian Strata Community Group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-12-02T12:00:00Z",
-            "determination_date": "2026-12-22T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 20.0,
-        "median_days": 20,
-        "average_business_days": 14.0,
-        "median_business_days": 14,
         "completed_count": 1
       }
     },

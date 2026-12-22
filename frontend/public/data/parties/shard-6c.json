@@ -376,60 +376,6 @@
         "completed_count": 1
       }
     },
-    "scentre-group-limited": {
-      "id": "scentre-group-limited",
-      "canonical_name": "Scentre Group Limited",
-      "members": [
-        {
-          "name": "SCENTRE GROUP LIMITED",
-          "identifier": "66 001 671 496",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-80034",
-            "merger_name": "Australian Retirement Trust \u2013 Westfield Mt Gravatt",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-07-28T12:00:00Z",
-            "determination_date": "2026-08-25T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-15004",
-            "merger_name": "Australian Retirement Trust \u2013 Interests in non-rental income (Westfield Sydney)",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-01-24T12:00:00Z",
-            "determination_date": "2026-02-20T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 27.5,
-        "median_days": 27.5,
-        "average_business_days": 19.5,
-        "median_business_days": 19.5,
-        "completed_count": 2
-      }
-    },
     "sesac-holdings-inc": {
       "id": "sesac-holdings-inc",
       "canonical_name": "SESAC Holdings, Inc",
@@ -534,6 +480,75 @@
         "median_days": 24.5,
         "average_business_days": 17.0,
         "median_business_days": 17.0,
+        "completed_count": 2
+      }
+    },
+    "stockland": {
+      "id": "stockland",
+      "canonical_name": "Stockland",
+      "members": [
+        {
+          "name": "STOCKLAND CORPORATION LTD",
+          "identifier": "43 000 181 733",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "STOCKLAND LAND LEASE MANAGEMENT PTY LIMITED",
+          "identifier": "31 639 714 453",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Stockland LLC No. 2 Pty Ltd (as trustee for the Stockland LLC St Germain Trust)",
+          "identifier": "651 781 556",
+          "identifier_type": "ACN"
+        },
+        {
+          "name": "Stockland Trust (ARSN 092 897 348)",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-65053",
+            "merger_name": "Endeavour Group - retail liquor site in South Ripley, Qld",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-30T12:00:00Z",
+            "determination_date": "2026-12-22T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-10002",
+            "merger_name": "Stockland LLC \u2013 intragroup transfer of Halcyon Jardin and Evergreen projects",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-01-15T12:00:00Z",
+            "determination_date": "2026-02-13T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 2,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 2,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 25.5,
+        "median_days": 25.5,
+        "average_business_days": 18.0,
+        "median_business_days": 18.0,
         "completed_count": 2
       }
     },

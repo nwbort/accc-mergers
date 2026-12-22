@@ -260,6 +260,81 @@
         "completed_count": 1
       }
     },
+    "gpt-group": {
+      "id": "gpt-group",
+      "canonical_name": "GPT Group",
+      "members": [
+        {
+          "name": "GPT FUNDS MANAGEMENT LIMITED",
+          "identifier": "74 115 026 545",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "GPT PLATFORM PTY LIMITED",
+          "identifier": "51 164 839 061",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "The Trustee for GPT Highpoint Trust",
+          "identifier": "62 885 828 588",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "The Trustee for GPT RETAIL SUBSIDIARY TRUST",
+          "identifier": "68 315 543 304",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-50045",
+            "merger_name": "Endeavour Group - retail liquor site in Highpoint Shopping Centre, Maribyrnong, Vic",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-27T12:00:00Z",
+            "determination_date": "2026-12-22T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-01016",
+            "merger_name": "Asahi \u2013 Warehouse site on Tilburn Rd, Deer Park (Vic)",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2025-08-15T12:00:00Z",
+            "determination_date": "2025-09-05T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 2,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 21.0,
+        "median_days": 21,
+        "average_business_days": 15.0,
+        "median_business_days": 15,
+        "completed_count": 1
+      },
+      "waiver_duration": {
+        "average_days": 25.0,
+        "median_days": 25,
+        "average_business_days": 17.0,
+        "median_business_days": 17,
+        "completed_count": 1
+      }
+    },
     "rocket-merger-sub-inc": {
       "id": "rocket-merger-sub-inc",
       "canonical_name": "Rocket Merger Sub, Inc.",

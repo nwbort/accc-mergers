@@ -86,6 +86,58 @@
         "completed_count": 1
       }
     },
+    "australian-strata-community-group": {
+      "id": "australian-strata-community-group",
+      "canonical_name": "Australian Strata Community Group",
+      "members": [
+        {
+          "name": "AUSTRALIAN STRATA COMMUNITY GROUP PTY LTD",
+          "identifier": "70 166 256 257",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "STRATA COMMUNITY INSURANCE AGENCIES PTY LTD",
+          "identifier": "72 165 914 009",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "STRATA COMMUNITY SERVICES PTY LTD",
+          "identifier": "93 165 915 793",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-35062",
+            "merger_name": "Five V Capital \u2013 Australian Strata Community Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-12-02T12:00:00Z",
+            "determination_date": "2026-12-22T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 20.0,
+        "median_days": 20,
+        "average_business_days": 14.0,
+        "median_business_days": 14,
+        "completed_count": 1
+      }
+    },
     "barings-llc": {
       "id": "barings-llc",
       "canonical_name": "Barings LLC",
