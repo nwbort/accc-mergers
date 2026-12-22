@@ -135,7 +135,7 @@ export const KALGOORLIE_DECISION_PROMOS = {
 
 // REFILED_WAIVERS_PROMO, AUSTRALIA_MERGED_PROMO and ANDROID_TESTERS_PROMO are
 // kept for reuse (Australia Merged above the Android testers, when both run).
-export const DASHBOARD_PROMOS = [KALGOORLIE_TRIBUNAL_PROMO];
+export const DASHBOARD_PROMOS = [KALGOORLIE_DECISION_PROMOS.set_aside];
 
 // When the digest page stops carrying the Australia Merged banner: once Friday
 // 8 January is over, Sydney time, so it sees out the holidays. The dashboard
