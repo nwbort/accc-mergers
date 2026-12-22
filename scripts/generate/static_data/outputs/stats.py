@@ -3,7 +3,7 @@
 from collections import defaultdict
 from statistics import median
 
-from scripts.constants import merger_status
+from scripts.constants import merger_status, tribunal
 
 from ..durations import collect_phase_1_durations, collect_waiver_durations
 from ..enrichment import is_phase_2_referral_event, phase_2_outcome, reached_phase_2
@@ -133,6 +133,44 @@ def _appeal_card(merger: dict) -> dict | None:
         "tribunal_number": appeal.get('tribunal_number'),
         # Displayed on the card as "Appeal filed".
         "appeal_date": filed_date,
+    }
+
+
+def _tribunal_decision_card(merger: dict) -> dict | None:
+    """A "recent determinations" card for the Tribunal's decision on a merger.
+
+    ``None`` unless a review has concluded with a decision: a withdrawn appeal
+    decides nothing (see :func:`tribunal.decision_kind`). The ACCC's own
+    determination keeps its separate card on the day it was made.
+    """
+    appeal = merger.get('appeal') or {}
+    concluded_date = appeal.get('concluded_date')
+    if not concluded_date or tribunal.decision_kind(appeal) is None:
+        return None
+    determination = appeal.get('effective_determination') or merger.get('accc_determination')
+    if not determination:
+        return None
+    conditions = appeal.get('effective_has_conditions')
+    if conditions is None:
+        conditions = merger.get('has_conditions', False)
+    return {
+        "merger_id": merger['merger_id'],
+        "merger_name": merger['merger_name'],
+        "determination": determination,
+        # Stored date-only; the other cards' dates are at a nominal midday.
+        "determination_date": f"{concluded_date[:10]}T12:00:00Z",
+        "page_modified_datetime": merger.get('page_modified_datetime', ''),
+        "determination_type": "tribunal",
+        "is_waiver": merger.get('is_waiver', False),
+        "stage": merger.get('stage'),
+        "has_conditions": bool(determination == merger_status.APPROVED and conditions),
+        # What the card's "on appeal" / "confirmed on appeal" suffix reads.
+        "appeal": {
+            "status": appeal['status'],
+            "outcome": appeal['outcome'],
+            "effective_determination": appeal.get('effective_determination'),
+            "effective_has_conditions": appeal.get('effective_has_conditions'),
+        },
     }
 
 
@@ -270,7 +308,7 @@ def generate(mergers: list) -> dict:
         reverse=True,
     )[:12]
 
-    # Recent determinations (approvals, declines, stage transitions)
+    # Recent determinations (approvals, declines, stage transitions, Tribunal decisions)
     determination_events = []
 
     for m in mergers:
@@ -348,10 +386,20 @@ def generate(mergers: list) -> dict:
                 "stage": m.get('stage'),
             })
 
+        tribunal_card = _tribunal_decision_card(m)
+        if tribunal_card:
+            determination_events.append(tribunal_card)
+
     # Sort by determination date descending, then by page modification time descending
-    # This ensures determinations on the same day are sorted by the time they were added to the register
+    # This ensures determinations on the same day are sorted by the time they were added to the register.
+    # A Tribunal decision leads its day: it isn't on the register, so the page's
+    # modification time says nothing about when it was made.
     determination_events.sort(
-        key=lambda x: (x.get('determination_date', ''), x.get('page_modified_datetime', '')),
+        key=lambda x: (
+            x.get('determination_date', ''),
+            x.get('determination_type') == 'tribunal',
+            x.get('page_modified_datetime', ''),
+        ),
         reverse=True,
     )
     recent_determinations = determination_events[:12]

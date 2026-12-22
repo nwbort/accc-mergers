@@ -28,7 +28,12 @@ function RecentDeterminationsCards({ determinations }) {
           <MergerGridCard
             mergerId={item.merger_id}
             mergerName={item.merger_name}
-            statusInput={{ determination: item.determination, hasConditions: item.has_conditions }}
+            statusInput={{
+              determination: item.determination,
+              hasConditions: item.has_conditions,
+              // Only a Tribunal decision's card carries one.
+              appeal: item.appeal,
+            }}
             flags={{ waiver: item.is_waiver }}
             meta={[
               <span key="id">{item.merger_id}</span>,
