@@ -7,11 +7,12 @@ compatibility_date = "2024-09-23"
 GITHUB_REPO = "nwbort/accc-mergers"
 
 # Comma-separated allowlist of sender addresses/domains for the ACCC mailing
-# list, checked against both the envelope sender and the From: header.
+# list, checked against the From: address once Cloudflare's DMARC check has
+# passed for it (the envelope sender is ignored).
 # Leave blank/unset to REJECT all senders (a warning is logged) — this must
-# be set for the watcher to dispatch anything. Recommended: the mailing
-# list's known sender address below, or a domain entry like "@accc.gov.au"
-# to also tolerate a bulk-mail sender with a different envelope address.
+# be set for the watcher to dispatch anything. Use the mailing list's known
+# From: address, or a domain entry like "@accc.gov.au" to accept any address
+# at that domain.
 ALLOWED_SENDERS = "do-not-reply@accc.gov.au"
 
 # Secrets — set with:
