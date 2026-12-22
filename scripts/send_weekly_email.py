@@ -249,7 +249,12 @@ def format_date(date_str: str) -> str:
     if dt is None:
         return date_str
     try:
-        dt = dt.astimezone(ZoneInfo("Australia/Sydney"))
+        # Bare 'YYYY-MM-DD' strings (Tribunal dates) parse as naive datetimes
+        # already representing the Australian calendar day; calling .astimezone()
+        # on a naive datetime interprets it in the host's local timezone and
+        # shifts it backward on hosts east of Sydney.
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(ZoneInfo("Australia/Sydney"))
         return dt.strftime("%-d %b %Y")
     except (ValueError, AttributeError):
         return date_str
@@ -468,7 +473,10 @@ def build_text_email(
                 [
                     m.get("merger_name", m["merger_id"])
                     + (" (with conditions)" if with_conditions(m) else ""),
-                    format_date(m.get("determination_publication_date")),
+                    format_date(
+                        m.get("determination_publication_date")
+                        or m.get("phase_2_determination_date")
+                    ),
                 ]
                 for m in group_mergers
             ]
@@ -494,8 +502,23 @@ def build_text_email(
     lines.append("")
     lines.append("")
 
+    if to_public_benefit:
+        pb_rows = [
+            [m.get("merger_name", m["merger_id"]), format_date(m.get("public_benefit_application_date"))]
+            for m in to_public_benefit
+        ]
+        lines.append(_text_section("TO PUBLIC BENEFIT PHASE", ["Merger", "Application date"], pb_rows, ""))
+        lines.append("")
+        lines.append("")
+
     declined_rows = [
-        [m.get("merger_name", m["merger_id"]), format_date(m.get("determination_publication_date"))]
+        [
+            m.get("merger_name", m["merger_id"]),
+            format_date(
+                m.get("determination_publication_date")
+                or m.get("phase_2_determination_date")
+            ),
+        ]
         for m in digest["deals_declined"]
     ]
     lines.append(_text_section("MERGERS DECLINED", ["Merger", "Date"], declined_rows, f"No mergers declined {span(digest)}."))
@@ -1109,6 +1132,17 @@ def _decision_entries(digest: dict) -> list[dict]:
             "detail": _specific(_headline_determination(m)),
             "group": group,
             "rank": _ADVERSE,
+        })
+    for m in digest.get("deals_to_public_benefit") or []:
+        entries.append({
+            "merger": m,
+            "chip_label": "TO PUBLIC BENEFIT",
+            "color": COLORS["phase_2"],
+            "context": "Public benefit application",
+            "date": m.get("public_benefit_application_date"),
+            "detail": "",
+            "group": PUBLIC_BENEFIT,
+            "rank": _OTHER,
         })
     for m in digest.get("deals_assessment_ceased") or []:
         entries.append({

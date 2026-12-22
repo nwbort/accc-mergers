@@ -680,3 +680,72 @@ def test_the_tribunal_chip_says_what_stands(outcome, stands, conditions, chip, p
 def test_the_text_email_opens_with_the_tribunal_decision():
     lines = swe.build_text_email(_catch_up(_tribunal_decided())).splitlines()
     assert 'Competition Tribunal affirms ACCC decision not to clear Coles – Kalgoorlie.' in lines[:6]
+
+
+def test_deals_to_public_benefit_appear_in_html_and_text_bodies():
+    pb_deal = {
+        "merger_id": "MN-65005",
+        "merger_name": "IAG – RAC Insurance",
+        "stage": "Public benefit - detailed assessment",
+        "public_benefit_application_date": "2026-10-12T12:00:00Z",
+    }
+    digest = {
+        "period_start": "2026-10-12T00:00:00+11:00",
+        "period_end": "2026-10-18T23:59:59+11:00",
+        "new_deals_notified": [],
+        "deals_cleared": [],
+        "deals_referred_to_phase_2": [],
+        "deals_to_public_benefit": [pb_deal],
+        "deals_declined": [],
+        "ongoing_phase_1": [],
+        "ongoing_phase_2": [],
+    }
+    html = swe.build_html_email(digest)
+    assert "IAG – RAC Insurance" in html
+    assert "To public benefit" in html
+    assert "Public benefit application" in html
+
+    text = swe.build_text_email(digest)
+    assert "TO PUBLIC BENEFIT PHASE" in text
+    assert "IAG – RAC Insurance" in text
+    assert "12 Oct 2026" in text
+
+
+def test_text_email_falls_back_to_phase_2_determination_date():
+    declined_then_pb = {
+        "merger_id": "MN-65005",
+        "merger_name": "IAG – RAC Insurance",
+        "stage": "Public benefit - detailed assessment",
+        "determination_publication_date": None,
+        "phase_2_determination_date": "2026-09-25T12:00:00Z",
+        "phase_2_determination": "Not approved",
+    }
+    digest = {
+        "period_start": "2026-09-21T00:00:00+10:00",
+        "period_end": "2026-09-27T23:59:59+10:00",
+        "new_deals_notified": [],
+        "deals_cleared": [],
+        "deals_referred_to_phase_2": [],
+        "deals_declined": [declined_then_pb],
+        "ongoing_phase_1": [],
+        "ongoing_phase_2": [],
+    }
+    text = swe.build_text_email(digest)
+    assert "25 Sep 2026" in text
+    assert "N/A" not in text.split("MERGERS DECLINED")[1].split("ONGOING")[0]
+
+
+def test_format_date_preserves_naive_calendar_day_in_east_timezones(monkeypatch):
+    import os
+    import time
+
+    monkeypatch.setenv("TZ", "Pacific/Auckland")
+    if hasattr(time, "tzset"):
+        time.tzset()
+    try:
+        assert swe.format_date("2026-12-22") == "22 Dec 2026"
+        assert swe.format_date("2026-07-15") == "15 Jul 2026"
+    finally:
+        monkeypatch.delenv("TZ", raising=False)
+        if hasattr(time, "tzset"):
+            time.tzset()
