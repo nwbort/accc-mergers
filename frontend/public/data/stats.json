@@ -3,12 +3,12 @@
   "total_waivers": 642,
   "total_conditional_approvals": 5,
   "by_status": {
-    "Assessment completed": 331,
-    "Under assessment": 37,
+    "Assessment completed": 332,
+    "Under assessment": 36,
     "Assessment ceased": 5
   },
   "by_determination": {
-    "Approved": 323,
+    "Approved": 324,
     "Referred to phase 2": 11,
     "Approved with conditions": 4
   },
@@ -23,27 +23,27 @@
     "Not approved": 31
   },
   "clearance_rate": {
-    "cleared": 329,
+    "cleared": 330,
     "not_cleared": 2,
-    "total": 331,
+    "total": 332,
     "rate": 0.994
   },
   "phase_duration": {
-    "average_days": 29.428994082840237,
-    "median_days": 26.0,
-    "average_business_days": 20.180473372781066,
-    "median_business_days": 18.0,
+    "average_days": 29.404129793510325,
+    "median_days": 26,
+    "average_business_days": 20.16519174041298,
+    "median_business_days": 18,
     "percentiles": {
       "day15": {
-        "count": 68,
-        "percentage": 20.1
+        "count": 69,
+        "percentage": 20.4
       },
       "day20": {
-        "count": 242,
-        "percentage": 71.6
+        "count": 243,
+        "percentage": 71.7
       },
       "day30": {
-        "count": 316,
+        "count": 317,
         "percentage": 93.5
       }
     }
@@ -237,6 +237,17 @@
       }
     },
     {
+      "merger_id": "MN-85073",
+      "merger_name": "Ampcontrol - POWINS",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T16:46:33+11:00",
+      "determination_type": "final",
+      "is_waiver": false,
+      "stage": "Phase 1 - initial assessment",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-95055",
       "merger_name": "Tasmea \u2013 Australian Bearings Corporation and Tincone",
       "determination": "Approved",
@@ -344,17 +355,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-35067",
-      "merger_name": "KKR \u2013 Ichibanya",
-      "determination": "Approved",
-      "determination_date": "2026-12-21T12:00:00Z",
-      "page_modified_datetime": "2026-12-21T17:01:10+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]

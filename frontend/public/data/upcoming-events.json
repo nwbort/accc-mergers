@@ -233,16 +233,6 @@
     {
       "type": "determination_due",
       "event_type_display": "Determination due",
-      "date": "2027-02-01T12:00:00Z",
-      "merger_id": "MN-85073",
-      "merger_name": "Ampcontrol - POWINS",
-      "status": "Under assessment",
-      "stage": "Phase 1 - initial assessment",
-      "effective_notification_datetime": "2026-12-01T12:00:00Z"
-    },
-    {
-      "type": "determination_due",
-      "event_type_display": "Determination due",
       "date": "2027-02-02T12:00:00Z",
       "merger_id": "MN-25063",
       "merger_name": "TPG (The Rise Fund IV Acacia) - AlayaCare",
@@ -483,6 +473,6 @@
       "end_date": "2027-04-15T12:00:00Z"
     }
   ],
-  "count": 48,
+  "count": 47,
   "days_ahead": 60
 }
