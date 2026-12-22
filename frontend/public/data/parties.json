@@ -36,14 +36,14 @@
       "merger_count": 10
     },
     {
-      "id": "perpetual",
-      "name": "Perpetual",
+      "id": "endeavour",
+      "name": "Endeavour Group",
       "merger_count": 10
     },
     {
-      "id": "endeavour",
-      "name": "Endeavour Group",
-      "merger_count": 9
+      "id": "perpetual",
+      "name": "Perpetual",
+      "merger_count": 10
     },
     {
       "id": "kkr-co-inc",
@@ -6693,6 +6693,11 @@
     {
       "id": "gps-power-pty-limited",
       "name": "Gps Power Pty. Limited",
+      "merger_count": 1
+    },
+    {
+      "id": "gpt-funds-management-limited",
+      "name": "Gpt Funds Management Limited",
       "merger_count": 1
     },
     {
@@ -13591,6 +13596,16 @@
       "merger_count": 1
     },
     {
+      "id": "the-trustee-for-gpt-highpoint-trust",
+      "name": "The Trustee for GPT Highpoint Trust",
+      "merger_count": 1
+    },
+    {
+      "id": "the-trustee-for-gpt-retail-subsidiary-trust",
+      "name": "The Trustee for GPT RETAIL SUBSIDIARY TRUST",
+      "merger_count": 1
+    },
+    {
       "id": "the-trustee-for-grand-motors-group-sydney-unit-trust",
       "name": "The Trustee For Grand Motors Group - Sydney Unit Trust",
       "merger_count": 1
@@ -15326,5 +15341,5 @@
       "merger_count": 1
     }
   ],
-  "total_parties": 3065
+  "total_parties": 3068
 }
