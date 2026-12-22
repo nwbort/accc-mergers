@@ -648,6 +648,104 @@ describe('MergerTimeline', () => {
       });
     });
   });
+  describe('tribunal review', () => {
+    const matter = {
+      effective_notification_datetime: '2025-11-27T12:00:00Z',
+      end_of_determination_period: '2026-07-02T12:00:00Z',
+      determination_publication_date: '2026-07-01T12:00:00Z',
+      accc_determination: 'Not approved',
+      status: 'Assessment completed',
+    };
+    const live = {
+      appellant: 'Coles',
+      status: 'current',
+      outcome: null,
+      filed_date: '2026-07-15',
+      hearing_date: '2026-11-09',
+      hearing_end_date: '2026-11-19',
+    };
+    const decided = {
+      ...live,
+      status: 'concluded',
+      outcome: 'set_aside',
+      effective_determination: 'Approved',
+      concluded_date: '2026-12-22',
+    };
+
+    it('runs on to the Tribunal decision, with the ACCC determination along the way', () => {
+      vi.setSystemTime(new Date('2027-01-15T00:00:00Z'));
+      render(<MergerTimeline merger={{ ...matter, appeal: decided }} />);
+
+      expect(screen.getByText('ACCC determination')).toBeInTheDocument();
+      expect(screen.getByText('01 Jul 2026')).toBeInTheDocument();
+      expect(screen.getByText('Tribunal decision')).toBeInTheDocument();
+      expect(screen.getByText('22 Dec 2026')).toBeInTheDocument();
+      expect(screen.queryByText('Deadline')).not.toBeInTheDocument();
+      expect(screen.getByRole('img', { name: 'ACCC determination: Not approved' })).toHaveClass('bg-refused');
+      expect(screen.getByRole('img', { name: 'Tribunal decision: Approved' })).toHaveClass('bg-approved');
+
+      fireEvent.click(screen.getByRole('button', { name: /^Tribunal review/ }));
+      expect(screen.getByText('Filed 15 Jul 2026 by Coles; decided 22 Dec 2026: Approved.')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Tribunal hearing started 09 Nov 2026' })).toBeInTheDocument();
+    });
+
+    it('ends a live review on its hearing', () => {
+      vi.setSystemTime(new Date('2026-09-01T00:00:00Z'));
+      render(<MergerTimeline merger={{ ...matter, appeal: live }} />);
+
+      expect(screen.getByText('Tribunal hearing ends')).toBeInTheDocument();
+      expect(screen.getByText('19 Nov 2026')).toBeInTheDocument();
+      expect(screen.getByText('Today')).toBeInTheDocument();
+    });
+
+    it('reads as pending once the hearing is over', () => {
+      vi.setSystemTime(new Date('2026-12-01T00:00:00Z'));
+      render(<MergerTimeline merger={{ ...matter, appeal: live }} />);
+
+      expect(screen.getByText('Tribunal decision')).toBeInTheDocument();
+      expect(screen.getByText('Pending')).toBeInTheDocument();
+    });
+
+    it('ends on the withdrawal of an appeal, which decides nothing', () => {
+      vi.setSystemTime(new Date('2027-01-15T00:00:00Z'));
+      render(
+        <MergerTimeline
+          merger={{ ...matter, appeal: { ...decided, outcome: 'withdrawn', effective_determination: null } }}
+        />
+      );
+
+      expect(screen.getByText('Appeal withdrawn')).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: 'Appeal withdrawn' })).toHaveClass('bg-appeal');
+    });
+
+    it('leaves the timeline alone during a public benefit application', () => {
+      vi.setSystemTime(new Date('2026-12-22T00:00:00Z'));
+      render(
+        <MergerTimeline
+          merger={{
+            ...matter,
+            status: 'Under assessment',
+            accc_determination: null,
+            determination_publication_date: null,
+            public_benefit_in_progress: true,
+            end_of_determination_period: '2027-02-01T12:00:00Z',
+            appeal: live,
+          }}
+        />
+      );
+
+      expect(screen.getByText('Deadline')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Tribunal/ })).not.toBeInTheDocument();
+    });
+
+    it('leaves out a review filed before the determination the axis marks', () => {
+      vi.setSystemTime(new Date('2026-09-01T00:00:00Z'));
+      render(<MergerTimeline merger={{ ...matter, appeal: { ...live, filed_date: '2026-06-01' } }} />);
+
+      expect(screen.getByText('Deadline')).toBeInTheDocument();
+    });
+  });
+
   describe('timeline extensions', () => {
     const extended = {
       effective_notification_datetime: '2026-05-21T12:00:00Z',

@@ -326,7 +326,11 @@ frontend/src/
 │                         #     drawn as M3 Expressive's progress indicator: the
 │                         #     active indicator, a gap, the secondary-container
 │                         #     track with its stop dot, and today as the slider's
-│                         #     handle. Flat, not the wavy variant
+│                         #     handle. Flat, not the wavy variant. A Tribunal review
+│                         #     (utils/tribunalReview.js) carries the line past the
+│                         #     ACCC's determination, in the appeal indigo, to the
+│                         #     Tribunal's decision, or its hearing while live; not
+│                         #     while a public benefit application is on foot
 │                         #   - Outcome: MergerOutcomeHeading — the status line
 │                         #     above every merger's title, stating the outcome
 │                         #     once decided and the live status until then
