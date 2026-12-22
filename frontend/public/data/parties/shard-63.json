@@ -44,6 +44,47 @@
       },
       "waiver_duration": null
     },
+    "bending-spoons": {
+      "id": "bending-spoons",
+      "canonical_name": "Bending Spoons",
+      "members": [
+        {
+          "name": "Bending Spoons S.p.A.",
+          "identifier": "08931860962",
+          "identifier_type": null
+        },
+        {
+          "name": "Bending Spoons US Inc.",
+          "identifier": "EIN  992524257",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-35063",
+            "merger_name": "Bending Spoons - Mailchimp",
+            "is_waiver": false,
+            "status": "Under assessment",
+            "determination": null,
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-12-21T12:00:00Z",
+            "determination_date": null
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 1,
+      "phase_2_count": 0,
+      "waiver_count": 0,
+      "active_count": 1,
+      "phase_duration": null,
+      "waiver_duration": null
+    },
     "coastal-dental-care-australia-pty-ltd": {
       "id": "coastal-dental-care-australia-pty-ltd",
       "canonical_name": "Coastal Dental Care Australia Pty Ltd",

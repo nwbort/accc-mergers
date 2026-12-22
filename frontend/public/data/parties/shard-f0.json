@@ -219,6 +219,63 @@
         "completed_count": 1
       }
     },
+    "nexora": {
+      "id": "nexora",
+      "canonical_name": "Nexora",
+      "members": [
+        {
+          "name": "Hammer Consolidated Holdings Ltd.",
+          "identifier": "Companies House number 05301368",
+          "identifier_type": null
+        },
+        {
+          "name": "Jam Industries Ltd.",
+          "identifier": "Canadian Business Number (BN): 102577178RC0002",
+          "identifier_type": null
+        },
+        {
+          "name": "Nexora Continental Europe Holdings Limited",
+          "identifier": "Companies House number 03341568",
+          "identifier_type": null
+        },
+        {
+          "name": "Nexora Group Holdings Inc.",
+          "identifier": "Company number 6933604 (Delaware)",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-95054",
+            "merger_name": "OEP X \u2013 Nexora",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-26T12:00:00Z",
+            "determination_date": "2026-12-18T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 22.0,
+        "median_days": 22,
+        "average_business_days": 16.0,
+        "median_business_days": 16,
+        "completed_count": 1
+      }
+    },
     "resolution-medical-midco-llc": {
       "id": "resolution-medical-midco-llc",
       "canonical_name": "Resolution Medical MidCo, LLC",

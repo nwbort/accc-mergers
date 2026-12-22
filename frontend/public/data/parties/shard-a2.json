@@ -217,6 +217,53 @@
         "completed_count": 1
       }
     },
+    "mbb-group": {
+      "id": "mbb-group",
+      "canonical_name": "MBB Group",
+      "members": [
+        {
+          "name": "MBB BIDCO PTY LTD",
+          "identifier": "48 670 358 497",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "MBB HOLDCO PTY LTD",
+          "identifier": "29 670 357 543",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-65051",
+            "merger_name": "MBB Group - The Commercial Advisory Partnership",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-16T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 26.0,
+        "median_days": 26,
+        "average_business_days": 18.0,
+        "median_business_days": 18,
+        "completed_count": 1
+      }
+    },
     "miniclip-s-a": {
       "id": "miniclip-s-a",
       "canonical_name": "Miniclip S.A.",

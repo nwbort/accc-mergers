@@ -2,60 +2,6 @@
   "shard": 66,
   "shard_count": 256,
   "parties": {
-    "ai-infra-au-pty-ltd": {
-      "id": "ai-infra-au-pty-ltd",
-      "canonical_name": "Ai Infra Au Pty Ltd",
-      "members": [
-        {
-          "name": "AI INFRA AU PTY LTD",
-          "identifier": "57 697 188 195",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-25074",
-            "merger_name": "Anthropic \u2013 Leasehold interest in AirTrunk data centre",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-12-09T12:00:00Z",
-            "determination_date": "2026-12-22T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-45046",
-            "merger_name": "Anthropic \u2013 Leasehold interest in Zerra DC data centre",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-12-07T12:00:00Z",
-            "determination_date": "2026-12-22T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 2,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 2,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 14.0,
-        "median_days": 14.0,
-        "average_business_days": 10.0,
-        "median_business_days": 10.0,
-        "completed_count": 2
-      }
-    },
     "buccaneer-holdco-limited": {
       "id": "buccaneer-holdco-limited",
       "canonical_name": "Buccaneer Holdco Limited",

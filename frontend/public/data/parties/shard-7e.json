@@ -314,48 +314,6 @@
         "completed_count": 1
       }
     },
-    "range-group-aust-holdings-pty-ltd": {
-      "id": "range-group-aust-holdings-pty-ltd",
-      "canonical_name": "Range Group (Aust) Holdings Pty Ltd",
-      "members": [
-        {
-          "name": "Range Group (Aust) Holdings Pty Ltd",
-          "identifier": "703 736 270",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-35060",
-            "merger_name": "Viburnum \u2013 Rangecon",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-19T12:00:00Z",
-            "determination_date": "2026-12-17T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
-        "completed_count": 1
-      }
-    },
     "reliance-worldwide-corporation-limited": {
       "id": "reliance-worldwide-corporation-limited",
       "canonical_name": "Reliance Worldwide Corporation Limited",

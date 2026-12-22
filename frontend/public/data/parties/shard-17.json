@@ -163,6 +163,16 @@
           "identifier_type": "ABN"
         },
         {
+          "name": "Betar Prestige Cars Pty Ltd",
+          "identifier": "60 118 667 913",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Mosman Prestige Cars Pty Ltd",
+          "identifier": "16 149 346 476",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "NEW CENTENARY PTY LIMITED",
           "identifier": "21 168 183 864",
           "identifier_type": "ABN"
@@ -217,42 +227,6 @@
         "median_business_days": 8,
         "completed_count": 1
       }
-    },
-    "bending-spoons-us-inc": {
-      "id": "bending-spoons-us-inc",
-      "canonical_name": "Bending Spoons US Inc.",
-      "members": [
-        {
-          "name": "Bending Spoons US Inc.",
-          "identifier": "EIN  992524257",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-35063",
-            "merger_name": "Bending Spoons - Mailchimp",
-            "is_waiver": false,
-            "status": "Under assessment",
-            "determination": null,
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-12-21T12:00:00Z",
-            "determination_date": null
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 1,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 1,
-      "phase_duration": null,
-      "waiver_duration": null
     },
     "cja-lee-property-partnership": {
       "id": "cja-lee-property-partnership",

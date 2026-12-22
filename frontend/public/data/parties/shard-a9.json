@@ -384,48 +384,6 @@
         "completed_count": 1
       }
     },
-    "mankel-family-office-gmbh-mfo": {
-      "id": "mankel-family-office-gmbh-mfo",
-      "canonical_name": "Mankel Family Office GmbH (MFO)",
-      "members": [
-        {
-          "name": "Mankel Family Office GmbH (MFO)",
-          "identifier": "Commercial Register of the local court in Hagen, Germany (Handelsregister)  HRB 6797",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-15061",
-            "merger_name": "dormakaba Holding AG \u2013 dormakaba group",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": "2026-12-18T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 28.0,
-        "median_days": 28,
-        "average_business_days": 20.0,
-        "median_business_days": 20,
-        "completed_count": 1
-      }
-    },
     "mbs-insurance-pty-ltd": {
       "id": "mbs-insurance-pty-ltd",
       "canonical_name": "Mbs Insurance Pty Ltd",

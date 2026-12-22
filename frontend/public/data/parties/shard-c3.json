@@ -170,6 +170,53 @@
         "completed_count": 1
       }
     },
+    "irth-solutions": {
+      "id": "irth-solutions",
+      "canonical_name": "Irth Solutions",
+      "members": [
+        {
+          "name": "Borealis Information Strategies 2014 Inc",
+          "identifier": ": 45 927 322 663",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Irth LLC",
+          "identifier": "Ohio Registration Number 2157992",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-25067",
+            "merger_name": "Irth Solutions \u2013 Mipela GeoSolutions",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-16T12:00:00Z",
+            "determination_date": "2026-12-14T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 20,
+        "completed_count": 1
+      }
+    },
     "openai": {
       "id": "openai",
       "canonical_name": "OpenAI",

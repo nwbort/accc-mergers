@@ -170,48 +170,6 @@
       },
       "waiver_duration": null
     },
-    "hide-arctic-oy": {
-      "id": "hide-arctic-oy",
-      "canonical_name": "Hide Arctic Oy",
-      "members": [
-        {
-          "name": "Hide Arctic Oy",
-          "identifier": null,
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-55050",
-            "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": "2026-12-14T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "mindbody-inc-us": {
       "id": "mindbody-inc-us",
       "canonical_name": "MindBody, Inc.(US)",
@@ -595,6 +553,11 @@
       "canonical_name": "Zerra",
       "members": [
         {
+          "name": "WESTERN DOWNS DIGITAL PARK OPCO 1A PTY LTD",
+          "identifier": "28 701 770 569",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "Zerra WDDP HoldCo Pty Ltd as trustee for Zerra WDDP HoldCo Trust",
           "identifier": "701 254 239",
           "identifier_type": "ACN"
@@ -620,21 +583,34 @@
             "determination_date": "2026-11-10T12:00:00Z"
           }
         ],
-        "target": [],
+        "target": [
+          {
+            "merger_id": "WA-45046",
+            "merger_name": "Anthropic \u2013 Leasehold interest in Zerra DC data centre",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-12-07T12:00:00Z",
+            "determination_date": "2026-12-22T12:00:00Z"
+          }
+        ],
         "other": []
       },
-      "merger_count": 1,
+      "merger_count": 2,
       "phase_1_count": 0,
       "phase_2_count": 0,
-      "waiver_count": 1,
+      "waiver_count": 2,
       "active_count": 0,
       "phase_duration": null,
       "waiver_duration": {
-        "average_days": 21.0,
-        "median_days": 21,
-        "average_business_days": 15.0,
-        "median_business_days": 15,
-        "completed_count": 1
+        "average_days": 18.0,
+        "median_days": 18.0,
+        "average_business_days": 13.0,
+        "median_business_days": 13.0,
+        "completed_count": 2
       }
     }
   }

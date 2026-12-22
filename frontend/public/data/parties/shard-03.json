@@ -109,6 +109,21 @@
       "canonical_name": "EQT Fund Management",
       "members": [
         {
+          "name": "Crown NL Bidco B.V.",
+          "identifier": "42178508",
+          "identifier_type": null
+        },
+        {
+          "name": "Crown NL Topco B.V.",
+          "identifier": "42217512",
+          "identifier_type": null
+        },
+        {
+          "name": "Crown Topco S.\u00e0 r.l.",
+          "identifier": "B311959",
+          "identifier_type": null
+        },
+        {
           "name": "EQT Fund Management S.\u00e0 r.l",
           "identifier": "B167972",
           "identifier_type": null
@@ -226,6 +241,18 @@
             "determination_date": "2026-12-17T12:00:00Z"
           },
           {
+            "merger_id": "WA-30049",
+            "merger_name": "EQT Fund Management - QIAGEN",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-14T12:00:00Z"
+          },
+          {
             "merger_id": "WA-10053",
             "merger_name": "EQT Fund Management \u2013 Kelso Pharma",
             "is_waiver": true,
@@ -300,18 +327,6 @@
         ],
         "target": [],
         "other": [
-          {
-            "merger_id": "WA-30049",
-            "merger_name": "EQT Fund Management - QIAGEN",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": "2026-12-14T12:00:00Z"
-          },
           {
             "merger_id": "MN-01122",
             "merger_name": "Flick \u2013 GC Pest Control",

@@ -170,66 +170,6 @@
         "completed_count": 1
       }
     },
-    "perpetual-corporate-trust-limited": {
-      "id": "perpetual-corporate-trust-limited",
-      "canonical_name": "Perpetual Corporate Trust Limited",
-      "members": [
-        {
-          "name": "PERPETUAL CORPORATE TRUST LIMITED",
-          "identifier": "99 000 341 533",
-          "identifier_type": "ABN"
-        },
-        {
-          "name": "Perpetual Corporate Trust Limited as trustee for SP-Plus (Australia) Holdings 2 Trust",
-          "identifier": "99 000 341 533",
-          "identifier_type": "ABN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "MN-85047",
-            "merger_name": "Blackstone funds and Perpetual Trustees \u2013 HSBC loan portfolio",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-08-27T12:00:00Z",
-            "determination_date": "2026-09-18T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "MN-50026",
-            "merger_name": "Stonepeak-led consortium - Estia Health",
-            "is_waiver": false,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Phase 1",
-            "notification_date": "2026-06-29T12:00:00Z",
-            "determination_date": "2026-07-22T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 2,
-      "phase_1_count": 2,
-      "phase_2_count": 0,
-      "waiver_count": 0,
-      "active_count": 0,
-      "phase_duration": {
-        "average_days": 22.5,
-        "median_days": 22.5,
-        "average_business_days": 16.5,
-        "median_business_days": 16.5,
-        "completed_count": 2
-      },
-      "waiver_duration": null
-    },
     "samsung-biologics": {
       "id": "samsung-biologics",
       "canonical_name": "Samsung Biologics",

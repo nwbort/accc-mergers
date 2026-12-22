@@ -87,10 +87,37 @@
           "name": "CVC Capital Partners plc",
           "identifier": "Registration number (Jersey)  140080",
           "identifier_type": null
+        },
+        {
+          "name": "Hide Arctic Oy",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Hide Desert AcquiCo Ltd.",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Hide Mountain, LP",
+          "identifier": null,
+          "identifier_type": null
         }
       ],
       "mergers": {
         "acquirer": [
+          {
+            "merger_id": "WA-55050",
+            "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-20T12:00:00Z",
+            "determination_date": "2026-12-14T12:00:00Z"
+          },
           {
             "merger_id": "WA-15045",
             "merger_name": "CVC Capital Partners \u2013 Ambrose Construct Group",
@@ -141,18 +168,6 @@
             "phase": "Waiver",
             "notification_date": "2026-12-03T12:00:00Z",
             "determination_date": "2026-12-15T12:00:00Z"
-          },
-          {
-            "merger_id": "WA-55050",
-            "merger_name": "CVC Capital Partners - minority stake in Fibrotex",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": "2026-12-14T12:00:00Z"
           },
           {
             "merger_id": "WA-25041",

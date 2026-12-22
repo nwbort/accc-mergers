@@ -122,48 +122,6 @@
         "completed_count": 1
       }
     },
-    "crown-topco-s-r-l": {
-      "id": "crown-topco-s-r-l",
-      "canonical_name": "Crown Topco S.\u00e0 r.l.",
-      "members": [
-        {
-          "name": "Crown Topco S.\u00e0 r.l.",
-          "identifier": "B311959",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-30049",
-            "merger_name": "EQT Fund Management - QIAGEN",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-20T12:00:00Z",
-            "determination_date": "2026-12-14T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 16.0,
-        "median_business_days": 16,
-        "completed_count": 1
-      }
-    },
     "five-v-horizons-pty-ltd": {
       "id": "five-v-horizons-pty-ltd",
       "canonical_name": "Five V Horizons Pty Ltd",
@@ -416,48 +374,6 @@
         "completed_count": 1
       }
     },
-    "pep-investors-administration-cirque-feeder-pty-limited": {
-      "id": "pep-investors-administration-cirque-feeder-pty-limited",
-      "canonical_name": "Pep Investors Administration Cirque Feeder Pty Limited",
-      "members": [
-        {
-          "name": "PEP INVESTORS ADMINISTRATION CIRQUE FEEDER PTY LIMITED",
-          "identifier": "702 052 542",
-          "identifier_type": "ACN"
-        }
-      ],
-      "mergers": {
-        "acquirer": [
-          {
-            "merger_id": "WA-05062",
-            "merger_name": "Pacific Equity Partners \u2013 Energy Bay",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-11-17T12:00:00Z",
-            "determination_date": "2026-12-11T12:00:00Z"
-          }
-        ],
-        "target": [],
-        "other": []
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 24.0,
-        "median_days": 24,
-        "average_business_days": 18.0,
-        "median_business_days": 18,
-        "completed_count": 1
-      }
-    },
     "sg-fleet": {
       "id": "sg-fleet",
       "canonical_name": "SG Fleet",
@@ -543,6 +459,63 @@
         "median_days": 33,
         "average_business_days": 23.0,
         "median_business_days": 23,
+        "completed_count": 1
+      }
+    },
+    "viburnum-funds": {
+      "id": "viburnum-funds",
+      "canonical_name": "Viburnum Funds",
+      "members": [
+        {
+          "name": "Range Group (Aust) Holdings Pty Ltd",
+          "identifier": "703 736 270",
+          "identifier_type": "ACN"
+        },
+        {
+          "name": "Range Group Holdings Pty Ltd",
+          "identifier": "703 731 908",
+          "identifier_type": "ACN"
+        },
+        {
+          "name": "Viburnum Funds Pty Ltd",
+          "identifier": "26 126 348 990",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Viburnum Private III, LP",
+          "identifier": null,
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "WA-35060",
+            "merger_name": "Viburnum \u2013 Rangecon",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-19T12:00:00Z",
+            "determination_date": "2026-12-17T12:00:00Z"
+          }
+        ],
+        "target": [],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 28.0,
+        "median_days": 28,
+        "average_business_days": 20.0,
+        "median_business_days": 20,
         "completed_count": 1
       }
     }

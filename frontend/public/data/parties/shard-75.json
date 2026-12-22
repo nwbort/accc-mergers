@@ -300,6 +300,224 @@
       },
       "waiver_duration": null
     },
+    "perpetual": {
+      "id": "perpetual",
+      "canonical_name": "Perpetual",
+      "members": [
+        {
+          "name": "PERPETUAL CORPORATE TRUST LIMITED",
+          "identifier": "99 000 341 533",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "PERPETUAL LIMITED",
+          "identifier": "86 000 431 827",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Perpetual Corporate Trust Limited (as trustee for Volt Managed Investment Trust 1)",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "Perpetual Corporate Trust Limited as trustee for SP-Plus (Australia) Holdings 2 Trust",
+          "identifier": "99 000 341 533",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Perpetual Corporate Trust Limited as trustee for Volarae Living (Australia) Holdings 2 Trust",
+          "identifier": null,
+          "identifier_type": null
+        },
+        {
+          "name": "THE TRUST COMPANY (AUSTRALIA) LIMITED",
+          "identifier": "21 000 000 993",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "THE TRUST COMPANY (AUSTRALIA) LIMITED - atf the Phoenix Managed Investment Trust 1 and 2",
+          "identifier": "21 000 000 993",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "THE TRUST COMPANY (PTAL) LIMITED",
+          "identifier": "28 008 412 913",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "THE TRUST COMPANY LIMITED",
+          "identifier": "59 004 027 749",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "THE TRUST COMPANY LIMITED atf the Phoenix Managed Investment Trust 3",
+          "identifier": "59 004 027 749",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "The Trust Company (Australia) Limited (as trustee for Volt Managed Investment Trust 2)",
+          "identifier": "21 000 000 993",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "The Trust Company (Australia) Limited as trustee for Pearl Spring ZB 2016 Trust",
+          "identifier": "77 247 165 207",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "The Trust Company Limited atf ANZLAFF Sub 2",
+          "identifier": "59 004 027 749",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [
+          {
+            "merger_id": "MN-85047",
+            "merger_name": "Blackstone funds and Perpetual Trustees \u2013 HSBC loan portfolio",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-08-27T12:00:00Z",
+            "determination_date": "2026-09-18T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-90026",
+            "merger_name": "Abu Dhabi Investment Authority \u2013 Barings Darling Square Holding Trust",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-03T12:00:00Z",
+            "determination_date": "2026-07-29T12:00:00Z"
+          }
+        ],
+        "target": [
+          {
+            "merger_id": "WA-75069",
+            "merger_name": "Australian Rugby League Commission \u2013 Novotel Sydney International Airport, NSW",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-10-13T12:00:00Z",
+            "determination_date": "2026-10-23T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-80022",
+            "merger_name": "Bain Capital \u2013 Perpetual Wealth Management Group",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-06-03T12:00:00Z",
+            "determination_date": "2026-06-30T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-10011",
+            "merger_name": "Wentworth Capital \u2013 Novotel Darling Harbour and Ibis Darling Harbour",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-03-12T12:00:00Z",
+            "determination_date": "2026-04-07T12:00:00Z"
+          }
+        ],
+        "other": [
+          {
+            "merger_id": "WA-60066",
+            "merger_name": "KKR \u2013 further investment in CleanPeak",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-11-13T12:00:00Z",
+            "determination_date": "2026-12-09T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-85053",
+            "merger_name": "Funds managed by New Forests \u2013 Forestry plantations of AKD",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-10-12T12:00:00Z",
+            "determination_date": "2026-11-10T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-50026",
+            "merger_name": "Stonepeak-led consortium - Estia Health",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-06-29T12:00:00Z",
+            "determination_date": "2026-07-22T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-50031",
+            "merger_name": "New Forests Australia New Zealand Landscapes and Forestry Fund \u2013 Benditi Pastoral",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-07-01T12:00:00Z",
+            "determination_date": "2026-07-21T12:00:00Z"
+          },
+          {
+            "merger_id": "MN-90007",
+            "merger_name": "Volt Managed Investment Trusts \u2013 HMC Energy Transition Platform",
+            "is_waiver": false,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Phase 1",
+            "notification_date": "2026-05-14T12:00:00Z",
+            "determination_date": "2026-06-05T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 10,
+      "phase_1_count": 4,
+      "phase_2_count": 0,
+      "waiver_count": 6,
+      "active_count": 0,
+      "phase_duration": {
+        "average_days": 24.0,
+        "median_days": 22.5,
+        "average_business_days": 17.25,
+        "median_business_days": 16.5,
+        "completed_count": 4
+      },
+      "waiver_duration": {
+        "average_days": 22.5,
+        "median_days": 26.0,
+        "average_business_days": 15.333333333333334,
+        "median_business_days": 17.0,
+        "completed_count": 6
+      }
+    },
     "prime-property-fund-asia-limited-partnership": {
       "id": "prime-property-fund-asia-limited-partnership",
       "canonical_name": "Prime Property Fund Asia Limited Partnership",
