@@ -11,18 +11,22 @@ const PACKAGE_DIR = path('../../../node_modules/@material-symbols/svg-400/rounde
 
 const used = [
   ...new Set(
-    fs.readdirSync(SYMBOLS_DIR).map((file) => {
-      const source = fs.readFileSync(SYMBOLS_DIR + file, 'utf8');
-      const svg = source.match(/from '\.\.\/svg\/([\w-]+\.svg)\?raw'/);
-      if (!svg) throw new Error(`symbols/${file} doesn't import an SVG from ../svg/`);
-      return svg[1];
-    }),
+    fs
+      .readdirSync(SYMBOLS_DIR)
+      .filter((file) => file.endsWith('.js'))
+      .map((file) => {
+        const source = fs.readFileSync(SYMBOLS_DIR + file, 'utf8');
+        const svg = source.match(/from '\.\.\/svg\/([\w-]+\.svg)\?raw'/);
+        if (!svg) throw new Error(`symbols/${file} doesn't import an SVG from ../svg/`);
+        return svg[1];
+      }),
   ),
 ].sort();
 const committed = () => fs.readdirSync(SVG_DIR).filter((file) => file.endsWith('.svg')).sort();
 
 // `npm run icons` sets this to copy in the SVGs that symbols/ imports.
 if (process.env.UPDATE_ICONS) {
+  fs.mkdirSync(SVG_DIR, { recursive: true });
   for (const file of committed()) if (!used.includes(file)) fs.rmSync(SVG_DIR + file);
   for (const file of used) fs.copyFileSync(PACKAGE_DIR + file, SVG_DIR + file);
 }
