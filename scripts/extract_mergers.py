@@ -24,7 +24,7 @@ from scripts.parse.parse_questionnaire import (
     _NEG_CACHE_KEY as _Q_NEG_CACHE_KEY,
     _DUP_CACHE_KEY as _Q_DUP_CACHE_KEY,
 )
-from scripts.normalization import normalize_determination, normalize_dashes
+from scripts.normalization import clean_merger_name, normalize_determination, normalize_dashes
 from scripts.constants.site import REPO, mergers_fyi_url
 # Aliased: main() keeps the result in a local of the bare name.
 from scripts.cutoff import is_waiver_merger, parse_matter_ids, skipped_merger_ids as cutoff_skipped_merger_ids
@@ -442,7 +442,8 @@ def _extract_basic_info(soup):
     if canonical_link and canonical_link.has_attr('href'):
         data['url'] = canonical_link['href']
 
-    data['merger_name'] = soup.find('h1', class_='page-title').get_text(strip=True) if soup.find('h1', class_='page-title') else None
+    name_tag = soup.find('h1', class_='page-title')
+    data['merger_name'] = clean_merger_name(name_tag.get_text(strip=True)) if name_tag else None
 
     status_tag = soup.select_one('.field--name-field-acccgov-merger-status .field__item')
     data['status'] = status_tag.get_text(strip=True) if status_tag else None
