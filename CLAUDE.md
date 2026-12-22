@@ -617,7 +617,8 @@ scripts/                  # A Python package — entry points run as `python -m 
 │   ├── scrape_tribunal.py # Scrape Australian Competition Tribunal matter pages (drives a
 │                         #   real Chrome via nodriver; deps in requirements-tribunal.txt)
 │                         #   Skips a concluded matter once its documents are mirrored and
-│                         #   30 days have passed since concluded_date (--include-concluded)
+│                         #   45 days have passed since concluded_date, and for as long as
+│                         #   only a summary of the decision is out (--include-concluded)
 │   ├── comcourts_portal.py # Fetch + parse a Federal Court file on the Commonwealth Courts
 │                         #   Portal (plain urllib; ported from nwbort/scrape-fed)
 │   └── scrape_federal_court.py # Fill judicial_reviews.json's portal blocks; mirrors orders

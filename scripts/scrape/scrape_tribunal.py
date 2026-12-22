@@ -18,8 +18,8 @@ set of records in tribunal_appeals.json that carry a ``tribunal_url`` — that
 file is the manual list, maintained by hand when a new matter is added. Each
 matter page's documents go to its own record, never to a sibling matter's.
 A matter marked ``concluded`` is skipped once every document on it is mirrored
-and :data:`CONCLUDED_GRACE_DAYS` have passed since its ``concluded_date``
-(:func:`is_settled`); name its merger_id, or pass ``--include-concluded``, to
+and :data:`CONCLUDED_GRACE_DAYS` have passed since its ``concluded_date``,
+unless only a summary of the decision has been published (:func:`is_settled`); name its merger_id, or pass ``--include-concluded``, to
 scrape it anyway.
 
 Getting past Cloudflare — a real browser, in CI
@@ -1559,7 +1559,35 @@ def snapshot_name(merger_id: str, url: str) -> str:
 # How long after a matter's concluded_date it is still scraped. Its status is
 # set by hand, usually on the day the Tribunal decides, and the reasons (or a
 # corrected version) can be published on the matter page some days later.
-CONCLUDED_GRACE_DAYS = 30
+CONCLUDED_GRACE_DAYS = 45
+
+# What a document has to be called to be the Tribunal's decision, and a filer
+# that means the Tribunal itself (blank or a placeholder dash). Mirrors
+# decisionDocumentRank / isTribunalIssued in frontend/src/utils/mergerOutcome.js.
+_DECISION_TITLE = re.compile(r"\b(determination|decision|reasons|judgment)\b", re.IGNORECASE)
+_SUMMARY_TITLE = re.compile(r"\bsummary\b", re.IGNORECASE)
+_TRIBUNAL_FILER = re.compile(r"^[\s\-–—]*$|tribunal", re.IGNORECASE)
+
+
+def awaiting_full_decision(record: dict) -> bool:
+    """True while a summary is all the Tribunal has published of its decision.
+
+    The full reasons follow once the parties have had confidential material
+    redacted, which has no set timetable. Only documents dated from the
+    ``concluded_date`` count, since rulings made along the way are titled
+    "Determination" too.
+    """
+    concluded = normalise_date(record.get("concluded_date"))
+    if not concluded:
+        return False
+    titles = [
+        doc.get("description") or ""
+        for doc in record.get("documents") or []
+        if (doc.get("date") or "")[:10] >= concluded
+        and _TRIBUNAL_FILER.search(doc.get("filed_by") or "")
+        and _DECISION_TITLE.search(doc.get("description") or "")
+    ]
+    return bool(titles) and all(_SUMMARY_TITLE.search(title) for title in titles)
 
 
 def unmirrored_documents(record: dict) -> list[str]:
@@ -1576,8 +1604,13 @@ def is_settled(record: dict, today: date | None = None) -> bool:
     skips: ``status`` is ``concluded`` (set by hand; see
     :func:`scripts.constants.tribunal.is_current_appeal`), more than
     :data:`CONCLUDED_GRACE_DAYS` have passed since its ``concluded_date``
-    (when it has one), and every document on file is mirrored."""
-    if is_current_appeal(record) or unmirrored_documents(record):
+    (when it has one), every document on file is mirrored, and the decision
+    isn't still only a summary (:func:`awaiting_full_decision`)."""
+    if (
+        is_current_appeal(record)
+        or unmirrored_documents(record)
+        or awaiting_full_decision(record)
+    ):
         return False
     concluded = normalise_date(record.get("concluded_date"))
     if concluded:
@@ -1932,7 +1965,8 @@ def main() -> int:
         action="store_true",
         help=(
             "Also scrape concluded matters (by default skipped once every document "
-            f"is mirrored and {CONCLUDED_GRACE_DAYS} days have passed since concluded_date)."
+            f"is mirrored and {CONCLUDED_GRACE_DAYS} days have passed since concluded_date, "
+            "unless only a summary of the decision is out)."
         ),
     )
     args = parser.parse_args()

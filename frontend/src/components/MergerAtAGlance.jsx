@@ -1,4 +1,3 @@
-import ExternalLinkIcon from './ExternalLinkIcon';
 import { CARD, CARD_TITLE, SECTION_HEADING } from '../utils/classNames';
 import { formatDateMedium, isDatePast } from '../utils/dates';
 import { MERGER_STATUS } from '../constants/mergerStatus';
@@ -76,7 +75,7 @@ function factRows(merger) {
   return rows;
 }
 
-const LINK = 'inline-flex items-center gap-1 text-primary hover:text-primary-dark transition-colors';
+const LINK = 'text-primary hover:text-primary-dark hover:underline transition-colors';
 
 function MergerAtAGlance({ merger, showDeterminationField, determinationDocUrl, tribunalMatters, judicialReviews }) {
   const rows = factRows(merger);
@@ -100,7 +99,6 @@ function MergerAtAGlance({ merger, showDeterminationField, determinationDocUrl, 
                   aria-label={`${label}: ${value} (document, opens in new tab)`}
                 >
                   {value}
-                  <ExternalLinkIcon />
                 </a>
               ) : value}
               {on && <>{' '}<span className="block text-xs font-normal text-gray-600">{on}</span></>}
@@ -124,7 +122,6 @@ function MergerAtAGlance({ merger, showDeterminationField, determinationDocUrl, 
                 aria-label={`View determination document: ${merger.accc_determination} (opens in new tab)`}
               >
                 {merger.accc_determination}
-                <ExternalLinkIcon />
               </a>
             ) : (
               merger.accc_determination
@@ -158,7 +155,6 @@ function MergerAtAGlance({ merger, showDeterminationField, determinationDocUrl, 
                       aria-label={`View this matter on the Australian Competition Tribunal website${appeal.tribunal_number ? ` (${appeal.tribunal_number})` : ''}: ${state}`}
                     >
                       {text}
-                      <ExternalLinkIcon />
                     </a>
                   ) : (
                     text
@@ -192,7 +188,6 @@ function MergerAtAGlance({ merger, showDeterminationField, determinationDocUrl, 
                       aria-label={`View this file on the Commonwealth Courts Portal${review.case_number ? ` (${review.case_number})` : ''}: ${state}`}
                     >
                       {text}
-                      <ExternalLinkIcon />
                     </a>
                   ) : (
                     text
