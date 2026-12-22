@@ -930,6 +930,14 @@ and `appeal`. While a review is live the assessment timeline ends on it, and it
 is a `tribunal_decision_due` upcoming event: on the dashboard inside the usual
 60 days, in "Coming up" and follow alerts at any distance.
 
+**An appeal withdrawn** is hand-entered too: `status: "concluded"`,
+`outcome: "withdrawn"`, `concluded_date` (the day it was withdrawn) and
+`effective_determination` (the ACCC's own, which stands). The timeline keeps
+its end on the deadline and marks the withdrawal where it happened, "Appeal
+withdrawn by …" joins the event list (so followers are alerted), and the
+hearing and deadline stop being upcoming events. With several matters each is
+withdrawn on its own, and the review stays live until all are concluded.
+
 ### Recording a Tribunal decision
 
 The Tribunal's decision is hand-entered; the hourly tribunal scrape mirrors its

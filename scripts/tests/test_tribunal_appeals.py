@@ -660,3 +660,29 @@ class TestDecisionDueDate:
         assert [a['decision_due_date'] for a in mergers[0]['appeals']] == ['2027-01-06', '2027-01-11']
         assert mergers[0]['appeal']['decision_due_date'] == '2027-01-11'
         assert mergers[0]['appeal']['extension_days'] == 60
+
+
+class TestWithdrawalEvent:
+    def _events(self, *records):
+        mergers = [enrich_merger(_phase2_not_approved())]
+        link_tribunal_appeals(mergers, {'MN-0001': list(records)})
+        return mergers[0], [e for e in mergers[0]['events'] if 'withdrawn' in e['title']]
+
+    def test_each_withdrawn_matter_is_an_event(self):
+        withdrawn = _concluded_appeal(outcome=tribunal.OUTCOME_WITHDRAWN)['MN-0001']
+        other = {**_appeal()['MN-0001'], 'appellant': 'IGA'}
+        merger, [event] = self._events(withdrawn, other)
+        assert event['title'] == 'Appeal withdrawn by Coles'
+        assert event['date'] == '2026-11-01T12:00:00Z'
+        assert event['is_appeal'] is True
+        # The other matter goes on.
+        assert merger['under_appeal'] is True
+
+    def test_no_event_for_a_decision_or_a_live_appeal(self):
+        assert self._events(_concluded_appeal()['MN-0001'])[1] == []
+        assert self._events(_appeal()['MN-0001'])[1] == []
+
+    def test_reads_as_a_tribunal_event_in_the_feeds(self):
+        from scripts.generate.static_data.outputs import recent_events
+        _, [event] = self._events(_concluded_appeal(outcome=tribunal.OUTCOME_WITHDRAWN)['MN-0001'])
+        assert recent_events.classify(event) == 'tribunal'

@@ -591,7 +591,9 @@ function MergerTimeline({ merger }) {
   let tribunalHearing = null;
   if (tribunal) {
     const today = australianToday();
-    tribunalToPct = tribunal.concluded || tribunal.pending ? 100 : axisPct(today, start, end);
+    tribunalToPct = tribunal.concluded || tribunal.pending
+      ? 100
+      : axisPct(tribunal.withdrawnStr ? parseDateOnly(tribunal.withdrawnStr) : today, start, end);
     const hearing = tribunal.hearingStr ? parseDateOnly(tribunal.hearingStr) : null;
     if (hearing && isValid(hearing) && hearing > parseDateOnly(tribunal.filedStr) && hearing < end) {
       const when = formatDateMedium(tribunal.hearingStr);
@@ -605,8 +607,10 @@ function MergerTimeline({ merger }) {
       };
     }
   }
-  const tribunalLive = Boolean(tribunal) && !tribunal.concluded;
-  // What sits at the end of the stretch: the decision's dot or today's handle.
+  const withdrawnStr = tribunal?.withdrawnStr;
+  const tribunalLive = Boolean(tribunal) && !tribunal.concluded && !withdrawnStr;
+  // What sits at the end of the stretch: the dot of the decision or the
+  // withdrawal, or today's handle.
   const tribunalEndCutPx = (tribunalLive ? HANDLE_HALF_PX : DOT_HALF_PX) + TRACK_GAP_PX;
   const tribunalEndDot = tribunal?.outcome
     ? getOutcomeDot({ determination: merger.appeal.effective_determination || merger.accc_determination }).dot
@@ -627,10 +631,11 @@ function MergerTimeline({ merger }) {
   });
   const midStyle = midPct === null ? null : midLabelStyle(midPct);
 
-  // A live review has a today marker as well as the ACCC's determination, whose
-  // label wins where the two would collide. At the very end of the line (a
+  // A live review has a today marker as well as the ACCC's determination, and a
+  // withdrawn one its withdrawal. The determination's label wins where the two
+  // would collide (the withdrawal is also on the page's status line). At the very end of the line (a
   // decision that is simply pending) the endpoint speaks for it.
-  const showTribunalToday = tribunalLive && !tribunal.pending && (
+  const showTribunalLabel = ((tribunalLive && !tribunal.pending) || withdrawnStr) && (
     trackWidth === 0
     || Math.abs(clampedLabelCentre(tribunalToPct, MID_BOX_PX, trackWidth)
       - clampedLabelCentre(midPct, MID_BOX_PX, trackWidth)) >= MID_BOX_PX + LABEL_GUTTER_PX
@@ -747,12 +752,19 @@ function MergerTimeline({ merger }) {
             </span>
           )}
 
-          {showTribunalToday && (
+          {showTribunalLabel && (
             <span
-              className={`${aboveLine} text-xs font-semibold text-primary tracking-wide`}
+              className={`${aboveLine} ${
+                withdrawnStr ? labelClass : 'text-xs font-semibold text-primary tracking-wide'
+              }`}
               style={midLabelStyle(tribunalToPct)}
             >
-              Today
+              {withdrawnStr ? 'Appeal withdrawn' : 'Today'}
+            </span>
+          )}
+          {showTribunalLabel && withdrawnStr && (
+            <span className={`${belowLine} leading-tight ${dateClass}`} style={midLabelStyle(tribunalToPct)}>
+              {formatDateMedium(withdrawnStr)}
             </span>
           )}
 
@@ -962,6 +974,17 @@ function MergerTimeline({ merger }) {
                 className={`absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full ${tribunalEndDot}`}
                 role="img"
                 aria-label={tribunal.outcome ? `${tribunal.endLabel}: ${tribunal.outcome}` : tribunal.endLabel}
+              />
+            )}
+            {withdrawnStr && (
+              <HintMarker
+                hintId="tribunal"
+                openHintId={openHintId}
+                onToggle={toggleHint}
+                className="absolute top-1/2 h-4 w-4 rounded-full bg-appeal cursor-help"
+                style={{ left: `${tribunalToPct}%`, transform: 'translate(-50%, -50%)' }}
+                title={`Appeal withdrawn \u00b7 ${formatDateMedium(withdrawnStr)}`}
+                label={`Appeal withdrawn ${formatDateMedium(withdrawnStr)}`}
               />
             )}
             {tribunalLive && (

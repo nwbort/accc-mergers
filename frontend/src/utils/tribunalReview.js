@@ -15,11 +15,13 @@ const parse = (dateStr) => {
 };
 
 /**
- * `{ filedStr, hearingStr, endStr, endLabel, concluded, pending, outcome,
- * hint }`,
+ * `{ filedStr, hearingStr, endStr, endLabel, concluded, withdrawnStr, pending,
+ * outcome, hint }`,
  * or null when the timeline should end with the ACCC as usual.
  *
- * A concluded review ends on the Tribunal's decision (or the withdrawal). A
+ * A decided review ends on the Tribunal's decision. A withdrawn one keeps the
+ * deadline it was running to, with the withdrawal marked where it happened
+ * (`withdrawnStr`), or ends on the withdrawal when no deadline is known. A
  * live one ends on the last day the Tribunal has to decide, which the pipeline
  * works out from the Act (`decision_due_date` in scripts/constants/tribunal.py),
  * or on today where there is no such date or it has passed (`pending`).
@@ -44,6 +46,7 @@ export function getTribunalReview(merger) {
     filedStr: appeal.filed_date,
     hearingStr: appeal.hearing_date || null,
     concluded: false,
+    withdrawnStr: null,
     pending: false,
     outcome: null,
   };
@@ -54,6 +57,21 @@ export function getTribunalReview(merger) {
     const withdrawn = appeal.outcome === APPEAL_OUTCOME.WITHDRAWN;
     const when = formatDateMedium(appeal.concluded_date);
     const outcome = getTribunalDecision(merger)?.outcome ?? null;
+    const deadline = parse(appeal.decision_due_date);
+    if (withdrawn && deadline && deadline > concluded) {
+      return {
+        ...base,
+        // A hearing listed for after the withdrawal never took place.
+        hearingStr: parse(appeal.hearing_date) < concluded ? base.hearingStr : null,
+        endStr: appeal.decision_due_date,
+        endLabel: 'Tribunal deadline',
+        withdrawnStr: appeal.concluded_date,
+        hint: {
+          title: 'Tribunal review',
+          body: `${filedText}; withdrawn ${when}. The Tribunal had until ${formatDateMedium(appeal.decision_due_date)} to decide.`,
+        },
+      };
+    }
     return {
       ...base,
       endStr: appeal.concluded_date,

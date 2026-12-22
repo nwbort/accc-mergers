@@ -714,11 +714,36 @@ describe('MergerTimeline', () => {
       expect(screen.getByText('Pending')).toBeInTheDocument();
     });
 
-    it('ends on the withdrawal of an appeal, which decides nothing', () => {
+    it('keeps the deadline and marks a withdrawal where it happened', () => {
       vi.setSystemTime(new Date('2027-01-15T00:00:00Z'));
       render(
         <MergerTimeline
-          merger={{ ...matter, appeal: { ...decided, outcome: 'withdrawn', effective_determination: null } }}
+          merger={{
+            ...matter,
+            appeal: { ...live, status: 'concluded', outcome: 'withdrawn', concluded_date: '2026-10-20' },
+          }}
+        />
+      );
+
+      expect(screen.getByText('Tribunal deadline')).toBeInTheDocument();
+      expect(screen.getByText('11 Jan 2027')).toBeInTheDocument();
+      expect(screen.getByText('Appeal withdrawn')).toBeInTheDocument();
+      expect(screen.getByText('20 Oct 2026')).toBeInTheDocument();
+      expect(screen.queryByText('Today')).not.toBeInTheDocument();
+      // The hearing it was listed for never happened.
+      expect(screen.queryByRole('button', { name: /Tribunal hearing/ })).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Appeal withdrawn 20 Oct 2026' }));
+      expect(screen.getByText(
+        'Filed 15 Jul 2026 by Coles; withdrawn 20 Oct 2026. The Tribunal had until 11 Jan 2027 to decide.'
+      )).toBeInTheDocument();
+    });
+
+    it('ends on the withdrawal when no deadline is known', () => {
+      vi.setSystemTime(new Date('2027-01-15T00:00:00Z'));
+      render(
+        <MergerTimeline
+          merger={{ ...matter, appeal: { ...decided, outcome: 'withdrawn', effective_determination: null, decision_due_date: null } }}
         />
       );
 
