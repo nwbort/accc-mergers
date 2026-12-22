@@ -1,6 +1,6 @@
 {
   "total_mergers": 373,
-  "total_waivers": 645,
+  "total_waivers": 646,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 332,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 614,
+    "Approved": 615,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.175193798449612,
-    "median_days": 22,
-    "average_business_days": 14.617054263565892,
-    "median_business_days": 15
+    "average_days": 21.176470588235293,
+    "median_days": 22.0,
+    "average_business_days": 14.619195046439629,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
@@ -69,23 +69,23 @@
     },
     {
       "name": "Non-Residential Property Operators",
-      "count": 79
+      "count": 80
+    },
+    {
+      "name": "Pubs, Taverns and Bars",
+      "count": 58
     },
     {
       "name": "Software Publishing",
       "count": 57
     },
     {
-      "name": "Pubs, Taverns and Bars",
-      "count": 57
-    },
-    {
       "name": "Supermarket and Grocery Stores",
-      "count": 39
+      "count": 40
     },
     {
       "name": "Liquor Retailing",
-      "count": 36
+      "count": 37
     },
     {
       "name": "Cafes and Restaurants",
@@ -237,6 +237,17 @@
       }
     },
     {
+      "merger_id": "WA-75081",
+      "merger_name": "Endeavour Group - retail liquor site in Alkimos, WA",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T17:30:17+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-25070",
       "merger_name": "Endeavour Group \u2013 retail liquor site in Griffith, NSW",
       "determination": "Approved",
@@ -252,7 +263,7 @@
       "merger_name": "Endeavour Group - retail liquor site in Highpoint Shopping Centre, Maribyrnong, Vic",
       "determination": "Approved",
       "determination_date": "2026-12-22T12:00:00Z",
-      "page_modified_datetime": "2026-12-22T17:23:08+11:00",
+      "page_modified_datetime": "2026-12-22T17:24:37+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
@@ -344,17 +355,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-85063",
-      "merger_name": "William Adams - Clennett Hire",
-      "determination": "Approved",
-      "determination_date": "2026-12-22T12:00:00Z",
-      "page_modified_datetime": "2026-12-22T16:14:08+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]
