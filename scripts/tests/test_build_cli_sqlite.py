@@ -280,3 +280,79 @@ class TestPreNotificationSummary:
         # The raw estimate is kept alongside it.
         assert raw["pre_notification"] == estimate
         assert "pre_notification_summary" not in json.loads(rows["MN-2"][0])
+
+
+class TestNoccBulletListsAndAppealConditions:
+    def test_bullet_list_items_preserved_and_indexed_in_fts(self, tmp_path):
+        bundle = {
+            "mergers": [_merger("MN-01019")],
+            "noccs": {
+                "MN-01019": {
+                    "matter_id": "MN-01019",
+                    "sections": [
+                        {
+                            "number": "1",
+                            "title": "Background",
+                            "blocks": [
+                                {
+                                    "type": "bullet_list",
+                                    "items": [
+                                        "Bonney Energy operates 45 retail fuel sites.",
+                                        "Refuel Australia operates in Western Australia.",
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            },
+        }
+        db_path = tmp_path / "cli.sqlite"
+        build_database(db_path, bundle)
+        conn = sqlite3.connect(db_path)
+        try:
+            raw_json = conn.execute(
+                "SELECT raw_json FROM noccs WHERE merger_id = 'MN-01019'"
+            ).fetchone()[0]
+            block = json.loads(raw_json)["sections"][0]["blocks"][0]
+            assert block["items"] == [
+                "Bonney Energy operates 45 retail fuel sites.",
+                "Refuel Australia operates in Western Australia.",
+            ]
+            hits = conn.execute(
+                "SELECT merger_id FROM nocc_content WHERE nocc_content MATCH 'Bonney'"
+            ).fetchall()
+            assert hits == [("MN-01019",)]
+        finally:
+            conn.close()
+
+    def test_concluded_appeal_effective_has_conditions_overrides_accc_flag(self, tmp_path):
+        bundle = {
+            "mergers": [
+                _merger(
+                    "MN-1",
+                    accc_determination="Not approved",
+                    has_conditions=False,
+                    appeal={
+                        "status": "concluded",
+                        "outcome": "set_aside",
+                        "effective_determination": "Approved",
+                        "effective_has_conditions": True,
+                    },
+                ),
+                _merger(
+                    "MN-2",
+                    accc_determination="Approved",
+                    has_conditions=True,
+                    appeal={
+                        "status": "concluded",
+                        "outcome": "varied",
+                        "effective_determination": "Approved",
+                        "effective_has_conditions": False,
+                    },
+                ),
+            ]
+        }
+        rows = _rows(tmp_path, bundle, "determination, has_conditions")
+        assert rows["MN-1"] == ("Approved with conditions", 1)
+        assert rows["MN-2"] == ("Approved", 0)

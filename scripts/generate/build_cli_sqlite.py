@@ -148,6 +148,23 @@ def _join_names(items: Any, key: str = "name") -> str:
     return "; ".join(parts)
 
 
+def _effective_has_conditions(m: dict[str, Any]) -> bool:
+    """Whether the standing determination carries conditions.
+
+    A concluded Competition Tribunal appeal with an explicit boolean
+    ``effective_has_conditions`` overrides ``m['has_conditions']`` (matching
+    ``frontend/src/utils/mergerOutcome.js``).
+    """
+    appeal = m.get("appeal")
+    if (
+        isinstance(appeal, dict)
+        and appeal.get("status") == APPEAL_STATUS_CONCLUDED
+        and isinstance(appeal.get("effective_has_conditions"), bool)
+    ):
+        return appeal["effective_has_conditions"]
+    return bool(m.get("has_conditions"))
+
+
 def _compute_determination(m: dict[str, Any]) -> str | None:
     """The outcome the site's header states for a matter, or None while live.
 
@@ -158,10 +175,10 @@ def _compute_determination(m: dict[str, Any]) -> str | None:
     * a matter whose public benefit application is running is live again, even
       though its Phase 2 determination stands (``public_benefit_in_progress``);
     * a concluded Tribunal appeal's ``effective_determination`` replaces the
-      ACCC's own;
+      ACCC's own (and its ``effective_has_conditions`` overrides conditions);
     * a ceased assessment reads as "Assessment ceased" — it never gets a
       determination;
-    * "Approved" with ``has_conditions`` reads as "Approved with conditions".
+    * "Approved" with conditions reads as "Approved with conditions".
 
     Older records (no status, or a status other than completed/ceased) keep
     the original fallbacks through the phase determinations.
@@ -185,7 +202,7 @@ def _compute_determination(m: dict[str, Any]) -> str | None:
             return None
         else:
             determination = m.get("phase_1_determination")
-    if determination == APPROVED and m.get("has_conditions"):
+    if determination == APPROVED and _effective_has_conditions(m):
         return APPROVED_WITH_CONDITIONS
     return determination or None
 
@@ -277,7 +294,7 @@ def _insert_merger(conn: sqlite3.Connection, m: dict[str, Any]) -> None:
             1 if m.get("under_appeal") else 0,
             1 if _has_judicial_review(m) else 0,
             1 if m.get("under_judicial_review") else 0,
-            1 if m.get("has_conditions") else 0,
+            1 if _effective_has_conditions(m) else 0,
             phase_1_estimate.get("expected_business_days"),
             # Carries pre_notification_summary, the condensed pre-notification
             # reading the site and API show, attached during generation
@@ -357,11 +374,29 @@ def _insert_questionnaire(
         )
 
 
-def _insert_nocc(
-    conn: sqlite3.Connection, merger_id: str, n: dict[str, Any]
-) -> None:
-    sections = n.get("sections") or []
+def _block_text(block: dict[str, Any]) -> str:
+    """Extract searchable text from a NOCC block (paragraph or bullet_list)."""
+    text = block.get("text")
+    if isinstance(text, str) and text.strip():
+        return text
+    items = block.get("items")
+    if not isinstance(items, list):
+        return ""
+    parts: list[str] = []
+    for item in items:
+        if isinstance(item, str) and item.strip():
+            parts.append(item.strip())
+        elif isinstance(item, dict):
+            if isinstance(item.get("text"), str) and item["text"].strip():
+                parts.append(item["text"].strip())
+            for sub in item.get("sub_items") or []:
+                if isinstance(sub, str) and sub.strip():
+                    parts.append(sub.strip())
+    return "\n".join(parts)
 
+
+def _insert_nocc(conn: sqlite3.Connection, merger_id: str, n: dict[str, Any]) -> None:
+    sections = n.get("sections") or []
     normalised_sections = []
     for s in sections:
         if not isinstance(s, dict):
@@ -370,13 +405,14 @@ def _insert_nocc(
         for b in s.get("blocks") or []:
             if not isinstance(b, dict):
                 continue
-            blocks.append(
-                {
-                    "number": b.get("number"),
-                    "text": b.get("text"),
-                    "type": b.get("type"),
-                }
-            )
+            entry: dict[str, Any] = {
+                "number": b.get("number"),
+                "text": b.get("text"),
+                "type": b.get("type"),
+            }
+            if "items" in b:
+                entry["items"] = b["items"]
+            blocks.append(entry)
         normalised_sections.append(
             {"number": s.get("number"), "title": s.get("title"), "blocks": blocks}
         )
@@ -404,7 +440,7 @@ def _insert_nocc(
         section_number = str(section["number"] or "")
         section_title = section["title"] or ""
         for block in section["blocks"]:
-            text = block.get("text") or ""
+            text = _block_text(block)
             if not text.strip():
                 continue
             conn.execute(
