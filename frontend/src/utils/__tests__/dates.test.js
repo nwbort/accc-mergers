@@ -233,7 +233,8 @@ describe('calculateDuration', () => {
 describe('getDaysRemaining', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date(2025, 5, 10, 9, 0, 0));
+    // 10 Jun 2025, noon AEST.
+    vi.setSystemTime(new Date('2025-06-10T02:00:00Z'));
   });
 
   afterEach(() => {
@@ -241,9 +242,16 @@ describe('getDaysRemaining', () => {
   });
 
   it('returns the number of calendar days between now and the target', () => {
-    // Today = 10 Jun 2025 09:00. Target = 20 Jun 2025 00:00 UTC.
-    // differenceInDays truncates toward zero, so result is 9 (not 10).
-    expect(getDaysRemaining('2025-06-20')).toBe(9);
+    expect(getDaysRemaining('2025-06-20')).toBe(10);
+  });
+
+  it('tells a deadline tomorrow from one today, at any time of day', () => {
+    // 00:30 and 23:30 on 10 June in Sydney.
+    for (const now of ['2025-06-09T14:30:00Z', '2025-06-10T13:30:00Z']) {
+      vi.setSystemTime(new Date(now));
+      expect(getDaysRemaining('2025-06-10T12:00:00Z')).toBe(0);
+      expect(getDaysRemaining('2025-06-11T12:00:00Z')).toBe(1);
+    }
   });
 
   it('returns 0 when the target date has already passed', () => {
