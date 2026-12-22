@@ -287,7 +287,8 @@ function getPublicBenefitMarkers(merger, start, end) {
  *
  * A decision taken to the Competition Tribunal carries the line on past the
  * ACCC's determination, in the appeal indigo, to the Tribunal's own decision
- * (or, until there is one, the day it is due): see utils/tribunalReview.js.
+ * (to the day it is due, with an earlier decision marked along the way): see
+ * utils/tribunalReview.js.
  */
 function MergerTimeline({ merger }) {
   // Measured so the prediction label can stand down when it would collide with
@@ -593,7 +594,7 @@ function MergerTimeline({ merger }) {
     const today = australianToday();
     tribunalToPct = tribunal.concluded || tribunal.pending
       ? 100
-      : axisPct(tribunal.withdrawnStr ? parseDateOnly(tribunal.withdrawnStr) : today, start, end);
+      : axisPct(tribunal.closedStr ? parseDateOnly(tribunal.closedStr) : today, start, end);
     const hearing = tribunal.hearingStr ? parseDateOnly(tribunal.hearingStr) : null;
     if (hearing && isValid(hearing) && hearing > parseDateOnly(tribunal.filedStr) && hearing < end) {
       const when = formatDateMedium(tribunal.hearingStr);
@@ -607,8 +608,8 @@ function MergerTimeline({ merger }) {
       };
     }
   }
-  const withdrawnStr = tribunal?.withdrawnStr;
-  const tribunalLive = Boolean(tribunal) && !tribunal.concluded && !withdrawnStr;
+  const closedStr = tribunal?.closedStr;
+  const tribunalLive = Boolean(tribunal) && !tribunal.concluded && !closedStr;
   // What sits at the end of the stretch: the dot of the decision or the
   // withdrawal, or today's handle.
   const tribunalEndCutPx = (tribunalLive ? HANDLE_HALF_PX : DOT_HALF_PX) + TRACK_GAP_PX;
@@ -631,15 +632,19 @@ function MergerTimeline({ merger }) {
   });
   const midStyle = midPct === null ? null : midLabelStyle(midPct);
 
-  // A live review has a today marker as well as the ACCC's determination, and a
-  // withdrawn one its withdrawal. The determination's label wins where the two
-  // would collide (the withdrawal is also on the page's status line). At the very end of the line (a
-  // decision that is simply pending) the endpoint speaks for it.
-  const showTribunalLabel = ((tribunalLive && !tribunal.pending) || withdrawnStr) && (
-    trackWidth === 0
-    || Math.abs(clampedLabelCentre(tribunalToPct, MID_BOX_PX, trackWidth)
-      - clampedLabelCentre(midPct, MID_BOX_PX, trackWidth)) >= MID_BOX_PX + LABEL_GUTTER_PX
-  );
+  // A live review has a today marker as well as the ACCC's determination, and
+  // one closed early its decision or withdrawal. Where the two labels would
+  // collide, a decision's wins over the determination's (it is what now stands),
+  // and the determination's over the other two (a withdrawal is also on the
+  // page's status line). At the very end of the line (a decision that is simply
+  // pending) the endpoint speaks for it.
+  const labelsCollide = tribunalToPct !== null && midPct !== null && trackWidth > 0
+    && Math.abs(clampedLabelCentre(tribunalToPct, MID_BOX_PX, trackWidth)
+      - clampedLabelCentre(midPct, MID_BOX_PX, trackWidth)) < MID_BOX_PX + LABEL_GUTTER_PX;
+  const decidedEarly = Boolean(closedStr && tribunal.outcome);
+  const showTribunalLabel = ((tribunalLive && !tribunal.pending) || closedStr)
+    && (decidedEarly || !labelsCollide);
+  const showMidLabel = midPct !== null && !(decidedEarly && labelsCollide);
 
   // Where the "Today" label's box ends, in px along the track — the point both
   // prediction labels have to stay clear of. Mirrors the CSS clamp() on
@@ -741,7 +746,7 @@ function MergerTimeline({ merger }) {
         {/* Track region — the mid marker's label and value live inside it */}
         <div ref={trackRef} className="relative flex-1 min-w-0 h-24">
           {/* Mid marker label, above the line */}
-          {midPct !== null && (
+          {showMidLabel && (
             <span
               className={`${aboveLine} ${
                 midIsDetermination ? labelClass : 'text-xs font-semibold text-primary tracking-wide'
@@ -755,16 +760,16 @@ function MergerTimeline({ merger }) {
           {showTribunalLabel && (
             <span
               className={`${aboveLine} ${
-                withdrawnStr ? labelClass : 'text-xs font-semibold text-primary tracking-wide'
+                closedStr ? labelClass : 'text-xs font-semibold text-primary tracking-wide'
               }`}
               style={midLabelStyle(tribunalToPct)}
             >
-              {withdrawnStr ? 'Appeal withdrawn' : 'Today'}
+              {closedStr ? tribunal.closedLabel : 'Today'}
             </span>
           )}
-          {showTribunalLabel && withdrawnStr && (
+          {showTribunalLabel && closedStr && (
             <span className={`${belowLine} leading-tight ${dateClass}`} style={midLabelStyle(tribunalToPct)}>
-              {formatDateMedium(withdrawnStr)}
+              {formatDateMedium(closedStr)}
             </span>
           )}
 
@@ -976,15 +981,15 @@ function MergerTimeline({ merger }) {
                 aria-label={tribunal.outcome ? `${tribunal.endLabel}: ${tribunal.outcome}` : tribunal.endLabel}
               />
             )}
-            {withdrawnStr && (
+            {closedStr && (
               <HintMarker
                 hintId="tribunal"
                 openHintId={openHintId}
                 onToggle={toggleHint}
-                className="absolute top-1/2 h-4 w-4 rounded-full bg-appeal cursor-help"
+                className={`absolute top-1/2 h-4 w-4 rounded-full ${tribunalEndDot} cursor-help`}
                 style={{ left: `${tribunalToPct}%`, transform: 'translate(-50%, -50%)' }}
-                title={`Appeal withdrawn \u00b7 ${formatDateMedium(withdrawnStr)}`}
-                label={`Appeal withdrawn ${formatDateMedium(withdrawnStr)}`}
+                title={`${tribunal.closedLabel} \u00b7 ${formatDateMedium(closedStr)}`}
+                label={`${tribunal.closedLabel}${tribunal.outcome ? `: ${tribunal.outcome},` : ''} ${formatDateMedium(closedStr)}`}
               />
             )}
             {tribunalLive && (
@@ -1023,7 +1028,7 @@ function MergerTimeline({ merger }) {
           </div>
 
           {/* Mid marker value, below the line */}
-          {midPct !== null && (
+          {showMidLabel && (
             <span
               className={`${belowLine} leading-tight`}
               style={midStyle}

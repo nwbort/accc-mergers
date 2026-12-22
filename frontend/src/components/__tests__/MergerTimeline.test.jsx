@@ -674,7 +674,7 @@ describe('MergerTimeline', () => {
       concluded_date: '2026-12-22',
     };
 
-    it('runs on to the Tribunal decision, with the ACCC determination along the way', () => {
+    it('keeps the deadline and marks an early decision where it happened', () => {
       vi.setSystemTime(new Date('2027-01-15T00:00:00Z'));
       render(<MergerTimeline merger={{ ...matter, appeal: decided }} />);
 
@@ -682,13 +682,24 @@ describe('MergerTimeline', () => {
       expect(screen.getByText('01 Jul 2026')).toBeInTheDocument();
       expect(screen.getByText('Tribunal decision')).toBeInTheDocument();
       expect(screen.getByText('22 Dec 2026')).toBeInTheDocument();
+      expect(screen.getByText('Tribunal deadline')).toBeInTheDocument();
+      expect(screen.getByText('11 Jan 2027')).toBeInTheDocument();
       expect(screen.queryByText('Deadline')).not.toBeInTheDocument();
       expect(screen.getByRole('img', { name: 'ACCC determination: Not approved' })).toHaveClass('bg-refused');
-      expect(screen.getByRole('img', { name: 'Tribunal decision: Approved' })).toHaveClass('bg-approved');
+      expect(screen.getByRole('button', { name: 'Tribunal decision: Approved, 22 Dec 2026' })).toHaveClass('bg-approved');
 
       fireEvent.click(screen.getByRole('button', { name: /^Tribunal review/ }));
-      expect(screen.getByText('Filed 15 Jul 2026 by Coles; decided 22 Dec 2026: Approved.')).toBeInTheDocument();
+      expect(screen.getByText('Filed 15 Jul 2026 by Coles; decided 22 Dec 2026: Approved. The Tribunal had until 11 Jan 2027 to decide.')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Tribunal hearing started 09 Nov 2026' })).toBeInTheDocument();
+    });
+
+    it('ends on a decision handed down on the last day', () => {
+      vi.setSystemTime(new Date('2027-01-15T00:00:00Z'));
+      render(<MergerTimeline merger={{ ...matter, appeal: { ...decided, concluded_date: '2027-01-11' } }} />);
+
+      expect(screen.getByText('Tribunal decision')).toBeInTheDocument();
+      expect(screen.queryByText('Tribunal deadline')).not.toBeInTheDocument();
+      expect(screen.getByRole('img', { name: 'Tribunal decision: Approved' })).toHaveClass('bg-approved');
     });
 
     it('ends a live review on the day its decision is due', () => {
