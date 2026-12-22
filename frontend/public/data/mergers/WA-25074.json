@@ -1,0 +1,121 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/anthropic-%E2%80%93-leasehold-interest-in-airtrunk-data-centre",
+  "merger_name": "Anthropic \u2013 Leasehold interest in AirTrunk data centre",
+  "status": "Assessment completed",
+  "merger_id": "WA-25074",
+  "effective_notification_datetime": "2026-12-09T12:00:00Z",
+  "original_notification_datetime": "2026-12-09T12:00:00Z",
+  "stage": "Waiver application",
+  "determination_publication_date": "2026-12-22T12:00:00Z",
+  "accc_determination": "Approved",
+  "acquirers": [
+    {
+      "name": "AI INFRA AU PTY LTD",
+      "identifier_type": "ABN",
+      "identifier": "57 697 188 195",
+      "party_page": {
+        "id": "ai-infra-au-pty-ltd",
+        "name": "Ai Infra Au Pty Ltd"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "The Trustee for AirTrunk HTR1A Land Trust",
+      "identifier_type": "ABN",
+      "identifier": "67 325 207 242",
+      "party_page": {
+        "id": "the-trustee-for-airtrunk-htr1a-land-trust",
+        "name": "The Trustee for AirTrunk HTR1A Land Trust"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Anthropic, PBC",
+      "identifier_type": null,
+      "identifier": "",
+      "party_page": {
+        "id": "anthropic-pbc",
+        "name": "Anthropic, PBC"
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "5910",
+      "name": "Internet Service Providers and Web Search Portals"
+    },
+    {
+      "code": "7000",
+      "name": "Computer System Design and Related Services"
+    }
+  ],
+  "merger_description": "AI Infra AU Pty Ltd (**AI Infra**) proposes to acquire a leasehold interest in a data centre being developed by AirTrunk HTR1A Land Pty Ltd as trustee for AirTrunk HTR1A Land Trust (**AirTrunk HTR1A**), which will be located in Loxford, NSW.\n\nAI Infra is an indirect wholly-owned Australian subsidiary of American multinational AI company, Anthropic, PBC (**Anthropic**), and is the infrastructure operating company in Australia engaged to manage Australian third-party infrastructure providers and to oversee the deployment and ongoing operation of the AI compute, data centre and related digital infrastructure supporting Anthropic\u2019s business.\n\nAnthropic\u2019s relevant goods and services are the development, deployment and licensing of large-scale artificial intelligence models, principally its Claude family of large language models, which are designed for advanced reasoning, coding, document analysis and long-context tasks with a strong emphasis on safety and alignment.  \n\nAnthropic leases or licenses space in data centres which are developed, owned and operated by third parties. It does not currently develop its own data centres in Australia.\n\nAirTrunk HTR1A, part of the AirTrunk group, is a hyperscale data centre company based in the Asia-Pacific and Middle East. AirTrunk HTR1A develops and operates data centre campuses for cloud content and large enterprise customers.",
+  "events": [
+    {
+      "date": "2026-12-22T12:00:00Z",
+      "title": "Notification waiver determination published",
+      "display_title": "Waiver application determination: Approved",
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Anthropic%20%E2%80%93%20Leasehold%20interest%20in%20AirTrunk%20data%20centre%20%28WA-25074%29%20-%20Notification%20waiver%20determination%20-%2022%20December%202026.pdf",
+      "determination_table_content": [
+        {
+          "item": "Explanation for\ndetermination",
+          "details": "In making this notification waiver determination, the Australian\nCompetition and Consumer Commission (the ACCC) has considered\nthe information provided with the notification waiver application and\nhad regard to the factors in section 51ABV(2)(b) of the Competition\nand Consumer Act 2010 (Cth) (the Act).\nBased on the information currently before it, the ACCC considers that\nthe Acquisition is unlikely to give rise to any material lessening of\ncompetition given:\na. there is no removal of a competitor or an existing data\ncentre as a result of the Acquisition\nb. there are alternative suppliers of data centres in Australia\nand the Acquisition does not appear likely to otherwise limit\nor prevent competition from rivals.\nIn these circumstances, the ACCC does not consider it necessary to\nreach a concluded view on the likelihood of the notification\nthresholds being met.\nGiven that material competition concerns are unlikely to arise, the\nACCC has determined that the Acquisition is not required to be\nnotified.\nThe ACCC considers that the determination is consistent with the\nobject of the Act and the interests of consumers in promoting\ncompetition.\nFor more information about the ACCC\u2019s approach to considering\nnotification waiver applications and to assessing competition\neffects more generally, see the ACCC\u2019s guidance on notification\nwaivers and merger assessment guidelines."
+        }
+      ],
+      "url_gh": "/mergers/WA-25074/Anthropic \u2013 Leasehold interest in AirTrunk data centre (WA-25074) - Notification waiver determination - 22 December 2026.pdf",
+      "is_determination_event": true,
+      "phase": "Waiver"
+    },
+    {
+      "date": "2026-12-09T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": true,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "similar_mergers": [
+    {
+      "merger_id": "WA-45046",
+      "merger_name": "Anthropic \u2013 Leasehold interest in Zerra DC data centre",
+      "acquirers": [
+        "AI INFRA AU PTY LTD"
+      ],
+      "targets": [
+        "WESTERN DOWNS DIGITAL PARK OPCO 1A PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-25021",
+      "merger_name": "OpenAI - Tomoro",
+      "acquirers": [
+        "OpenAI Group PBC"
+      ],
+      "targets": [
+        "Tomoro AI Ltd"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "WA-45023",
+      "merger_name": "Pine Australia - Evolution Business Systems",
+      "acquirers": [
+        "Pine Australia Holdings Pty Ltd"
+      ],
+      "targets": [
+        "The Trustee for J Martin Family Trust",
+        "EVOLUTION BUSINESS SYSTEMS PTY LTD"
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "og_card": "notification-waiver-granted.png"
+}

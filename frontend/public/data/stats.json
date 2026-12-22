@@ -1,6 +1,6 @@
 {
   "total_mergers": 372,
-  "total_waivers": 638,
+  "total_waivers": 640,
   "total_conditional_approvals": 5,
   "by_status": {
     "Assessment completed": 330,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 607,
+    "Approved": 609,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,9 +49,9 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.18025078369906,
+    "average_days": 21.1578125,
     "median_days": 22.0,
-    "average_business_days": 14.619122257053291,
+    "average_business_days": 14.6046875,
     "median_business_days": 15.0
   },
   "top_industries": [
@@ -65,7 +65,7 @@
     },
     {
       "name": "Computer System Design and Related Services",
-      "count": 102
+      "count": 104
     },
     {
       "name": "Non-Residential Property Operators",
@@ -237,6 +237,28 @@
       }
     },
     {
+      "merger_id": "WA-25074",
+      "merger_name": "Anthropic \u2013 Leasehold interest in AirTrunk data centre",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T16:29:58+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
+      "merger_id": "WA-45046",
+      "merger_name": "Anthropic \u2013 Leasehold interest in Zerra DC data centre",
+      "determination": "Approved",
+      "determination_date": "2026-12-22T12:00:00Z",
+      "page_modified_datetime": "2026-12-22T16:25:19+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-20067",
       "merger_name": "JBS \u2013 Viva Joint Venture",
       "determination": "Approved",
@@ -333,28 +355,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-50043",
-      "merger_name": "General Pharma - Mayne Pharma",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T17:28:25+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-25071",
-      "merger_name": "Associated Planners Financial Services - Treysta Wealth Management",
-      "determination": "Approved",
-      "determination_date": "2026-12-18T12:00:00Z",
-      "page_modified_datetime": "2026-12-18T17:03:06+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]
