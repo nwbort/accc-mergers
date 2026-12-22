@@ -52,9 +52,18 @@
 #   deployment reaches an edge (or after a rollback) then caches the HTML under
 #   the chunk's URL for a year, at the edge and in the browser, and the deploy
 #   that does have the chunk can never be loaded there again. That happened to
-#   the redesign deploy of 16 Dec 2026, twice. Pages' default (max-age=0,
-#   must-revalidate, with an ETag) costs a 304 per file instead.
+#   the redesign deploy of 16 Dec 2026, twice.
 #   frontend/src/utils/__tests__/headers.test.js holds the line.
+#   Leaving it out gives Pages' default, max-age=0, but not on mergers.fyi
+#   itself: the zone's Browser Cache TTL raises any lower max-age on the file
+#   types Cloudflare caches (.js, .css, .woff2, not .json). That setting, and
+#   the rule that can cache chunks for longer without catching the fallback,
+#   are in docs/deployment.md ("Browser caching").
+
+# - /data/ gets no Cache-Control either, on purpose. stale-while-revalidate
+#   would show the old data on the first load after a deploy, and the page
+#   then treats it as just fetched (utils/dataCache.js). The apps also read
+#   /data/manifest.json the moment a push says it changed.
 
 /*
   X-Content-Type-Options: nosniff
@@ -82,3 +91,11 @@
 #   updates, but only past a cache they'd otherwise honour.
 /sw.js
   Cache-Control: no-cache
+
+# - The font can be cached for good because this is one exact path whose file
+#   ships in the same deployment as this rule, so it is never answered with
+#   index.html. The name carries no hash: a changed font needs a new file name
+#   (here, index.html, src/index.css and functions/_lib/pdf-viewer.js), or
+#   returning visitors keep the old one. headers.test.js pins the file.
+/fonts/inter-latin.woff2
+  Cache-Control: public, max-age=31536000, immutable

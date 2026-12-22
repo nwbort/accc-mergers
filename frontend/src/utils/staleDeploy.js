@@ -24,7 +24,9 @@
 // No reload can get past that fallback once it is *cached* under the chunk's
 // URL, which a long Cache-Control on the build directory does — the redesign
 // deploy of 16 Dec 2026 failed that way twice. public/_headers explains, and
-// __tests__/headers.test.js keeps that header off.
+// __tests__/headers.test.js keeps that header off. Cloudflare's Browser Cache
+// TTL does the same for as long as it is set to, and only the dashboard can
+// turn that off: see "Browser caching" in docs/deployment.md.
 
 const KEY = 'stale-deploy-reloads';
 export const RELOAD_DELAYS_MS = [0, 3_000, 10_000];

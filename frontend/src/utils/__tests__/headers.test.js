@@ -1,4 +1,5 @@
 /* global process */
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -57,6 +58,18 @@ describe('_headers', () => {
         expect(maxAge, path).toBe(0);
       }
     }
+  });
+
+  // Immutable, under a name with no hash: new bytes at the same URL would never
+  // reach a returning visitor. To change the font, give it a new file name,
+  // then update the rule and this pin.
+  it('caches the font for good, and only at the exact path of the file it was written for', () => {
+    const immutable = headerRules().filter(({ headers }) => headers.some((h) => /immutable/i.test(h)));
+    expect(immutable.map(({ path }) => path)).toEqual(['/fonts/inter-latin.woff2']);
+    const font = readFileSync(resolve(frontendRoot, 'public/fonts/inter-latin.woff2'));
+    expect(createHash('sha256').update(font).digest('hex')).toBe(
+      '3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62',
+    );
   });
 
   it('would have caught the rule that broke the redesign deploy', () => {
