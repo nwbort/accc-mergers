@@ -4,7 +4,7 @@ import { SearchIcon } from '../icons';
 import { prefetchRoute } from '../routes';
 import { dataCache } from '../utils/dataCache';
 import { industriesListFetch, mergersListFetch, partiesListFetch } from '../utils/pageData';
-import { INTENT_MS } from '../utils/prefetch';
+import { INTENT_MS, savesData } from '../utils/prefetch';
 import { buildSearchIndex, searchMergers } from '../utils/searchIndex';
 import { industryPath, mergerPath, partyPath } from '../utils/slug';
 import { NAV_PAGES } from '../constants/navPages';
@@ -24,6 +24,10 @@ const PAGES = NAV_PAGES.filter((p) => p.inPalette)
 // whichever groups still have matches — so two party matches and no industry
 // matches leaves room for four mergers, and vice versa.
 const MAX_ENTITY_RESULTS = 6;
+
+// How long typing must pause before the top result is prefetched: longer than
+// the gap between keystrokes, or each prefix of a word would fetch its own.
+const TYPING_PAUSE_MS = 250;
 
 function shareBudget(matchCounts) {
   const guaranteed = Math.floor(MAX_ENTITY_RESULTS / matchCounts.length);
@@ -337,11 +341,17 @@ export default function CommandPalette({ isOpen, onClose }) {
   // Prefetch the highlighted result's page once the highlight rests. Not the
   // row highlighted merely because the palette has just opened.
   const highlightChosen = Boolean(trimmedQuery) || selectedIndex > 0;
+  const lastQueryRef = useRef('');
   useEffect(() => {
-    if (!isOpen || !selectedPath || !highlightChosen) return undefined;
-    const timer = setTimeout(() => prefetchRoute(selectedPath), INTENT_MS);
+    const typed = lastQueryRef.current !== trimmedQuery;
+    lastQueryRef.current = trimmedQuery;
+    if (!isOpen || !selectedPath || !highlightChosen || savesData()) return undefined;
+    const timer = setTimeout(
+      () => prefetchRoute(selectedPath),
+      typed ? TYPING_PAUSE_MS : INTENT_MS,
+    );
     return () => clearTimeout(timer);
-  }, [isOpen, selectedPath, highlightChosen]);
+  }, [isOpen, trimmedQuery, selectedPath, highlightChosen]);
 
   if (!isOpen) return null;
 

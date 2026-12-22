@@ -55,6 +55,20 @@ describe('prefetching on intent', () => {
     expect(prefetchRoute).not.toHaveBeenCalled();
   });
 
+  it('fetches nothing for a finger, a cancelled pointer or under Data Saver', () => {
+    show(<MergerListCard merger={merger} onToggleTracking={() => {}} />);
+    const card = screen.getByRole('link');
+    fireEvent.pointerEnter(card, { pointerType: 'touch' });
+    vi.runAllTimers();
+    fireEvent.pointerEnter(card, { pointerType: 'pen' });
+    fireEvent.pointerCancel(card);
+    vi.runAllTimers();
+    vi.stubGlobal('navigator', { connection: { saveData: true } });
+    fireEvent.pointerEnter(card, { pointerType: 'mouse' });
+    vi.runAllTimers();
+    expect(prefetchRoute).not.toHaveBeenCalled();
+  });
+
   it('leaves it to the page once a click has navigated', () => {
     show(<MergerListCard merger={merger} onToggleTracking={() => {}} />);
     fireEvent.pointerEnter(screen.getByRole('link'));
