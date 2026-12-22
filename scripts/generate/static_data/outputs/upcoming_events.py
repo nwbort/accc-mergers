@@ -209,6 +209,17 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
             if listing.get('livestream_url'):
                 event["livestream_url"] = listing['livestream_url']
             events.append(event)
+        # The last day the Tribunal has to decide (constants.tribunal
+        # .decision_due_date). A statutory deadline like the ACCC's own
+        # "Determination due", so it keeps to the same days_ahead window.
+        due = _calendar_day(appeal.get('decision_due_date'))
+        if due is not None and sydney_today <= due <= sydney_today + timedelta(days=days_ahead):
+            events.append({
+                **base,
+                "type": "tribunal_decision_due",
+                "event_type_display": "Tribunal decision due",
+                "date": f"{due.isoformat()}T12:00:00Z",
+            })
 
     # Federal Court hearings on a live judicial review, read off the court's
     # own listings (data/processed/judicial_reviews.json, scraped from the

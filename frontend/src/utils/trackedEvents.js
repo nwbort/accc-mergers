@@ -161,6 +161,14 @@ export function upcomingEventsFromMerger(merger, now = new Date()) {
         ...(listing.livestream_url && { livestream_url: listing.livestream_url }),
       });
     });
+    // The last day the Tribunal has to decide. An extension moves it, and so
+    // makes it news again, as with the ACCC's own deadlines.
+    if (appeal.decision_due_date && !isDatePast(appeal.decision_due_date)) {
+      events.push({
+        ...labelled('tribunal_decision_due', 'Tribunal decision due', appeal.decision_due_date),
+        tribunal_number: appeal.tribunal_number,
+      });
+    }
   }
 
   // Federal Court hearings on a live judicial review, the same way and

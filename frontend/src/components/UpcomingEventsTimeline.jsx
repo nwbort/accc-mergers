@@ -59,6 +59,11 @@ const EVENT_TYPES = {
     Icon: BalanceIcon,
     ...EVENT_ACCENTS.rose,
   },
+  tribunal_decision_due: {
+    label: 'Tribunal decision',
+    Icon: GavelIcon,
+    ...EVENT_ACCENTS.rose,
+  },
   // The other review of an ACCC decision, styled as its peer.
   federal_court_hearing: {
     label: 'Federal Court hearing',
@@ -83,6 +88,7 @@ const getEventType = (type) => EVENT_TYPES[type] || DEFAULT_EVENT_TYPE;
 const EVENT_TYPE_ORDER = {
   tribunal_hearing: 0,
   federal_court_hearing: 0,
+  tribunal_decision_due: 0,
   determination_due: 1,
   public_benefit_assessment: 2,
   notice_of_competition_concerns: 2,

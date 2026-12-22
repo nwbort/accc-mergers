@@ -17,6 +17,7 @@ const UPCOMING_EVENT_TYPES = new Set([
   'public_benefit_assessment',
   'public_benefit_response_due',
   'tribunal_hearing',
+  'tribunal_decision_due',
   'federal_court_hearing',
 ]);
 

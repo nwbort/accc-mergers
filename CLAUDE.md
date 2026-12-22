@@ -926,7 +926,9 @@ review period", usually in the first directions), set `extension_days` on the
 matter's record in `tribunal_appeals.json` to the total: 60 (s 100P(3), once),
 90 (s 100P(5), once) or 150. It is `null` while a public benefit application is
 on foot, which stops the clock. Published as `decision_due_date` on `appeals[]`
-and `appeal`; the assessment timeline ends on it while a review is live.
+and `appeal`. While a review is live the assessment timeline ends on it, and it
+is a `tribunal_decision_due` upcoming event: on the dashboard inside the usual
+60 days, in "Coming up" and follow alerts at any distance.
 
 ### Recording a Tribunal decision
 
