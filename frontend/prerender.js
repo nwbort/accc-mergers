@@ -25,7 +25,7 @@
 // them too is what keeps them from re-forming the identical-HTML cluster that
 // this plugin exists to break.
 
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import {
   SITE_URL,
@@ -593,6 +593,7 @@ export function renderPage(template, meta, body) {
     meta.structuredData?.length
       ? `<script ${RH} type="application/ld+json">${serialiseJsonLd(meta.structuredData)}</script>`
       : '',
+    standardSiteLinks(meta.path),
     // Anything else one page needs in its head (the homepage's promoHideScript).
     meta.headHtml || '',
   ]
@@ -612,6 +613,35 @@ export function renderPage(template, meta, body) {
     .replace(/<meta[^>]* name="twitter:image"[^>]*>/, (tag) => (meta.image ? `<meta ${RH} name="twitter:image" content="${escapeHtml(meta.image)}" />` : tag))
     .replace(/<\/head>/, `    ${headExtras}\n  </head>`)
     .replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+}
+
+// The site's Standard.site records (docs/atproto.md), as last published by
+// scripts/atproto/publish_standard_site.py: {publication, documents}, the
+// latter keyed by page path. Null until something has been published.
+let standardSite = null;
+
+const STANDARD_SITE_STATE = '../data/processed/atproto_standard_site.json';
+
+export function setStandardSite(state) {
+  standardSite = state?.publication?.uri ? state : null;
+}
+
+// The <link>s that tie a page to its record. A reader trusts a document record
+// only if the page at its path links back to it from the raw HTML, so any page
+// whose path has a published document gets one, whatever kind of page it is.
+// A page that shows a document but isn't its address (/quarterly, which moves
+// on to the next quarter) gets none. The homepage names the publication.
+//
+// Not marked data-rh: <SEO> doesn't write these, and Helmet would strip them
+// on mount from under a reader that runs JavaScript.
+export function standardSiteLinks(path) {
+  if (!standardSite) return '';
+  const documentUri = standardSite.documents?.[path]?.uri;
+  if (!documentUri && path !== '/') return '';
+  const link = (kind, uri) => `<link rel="site.standard.${kind}" href="${escapeHtml(uri)}" />`;
+  return [link('publication', standardSite.publication.uri), documentUri && link('document', documentUri)]
+    .filter(Boolean)
+    .join('\n    ');
 }
 
 // Swap the template's stylesheet <link> for the stylesheet itself, inline.
@@ -728,6 +758,14 @@ export default function prerenderMergers() {
       const componentPages = await loadComponentRenderer(root, (msg) => this.warn(msg));
       setStaticFooter(componentPages?.footer);
       setStaticNavbars(componentPages?.navbars);
+      const standardSiteFile = join(root, STANDARD_SITE_STATE);
+      setStandardSite(existsSync(standardSiteFile) ? readJson(standardSiteFile) : null);
+      if (standardSite) {
+        // The other half of the publication's verification: its AT-URI as the
+        // whole body, no trailing newline.
+        mkdirSync(join(outDir, '.well-known'), { recursive: true });
+        writeFileSync(join(outDir, '.well-known', 'site.standard.publication'), standardSite.publication.uri);
+      }
       const dataDir = join(publicDir, 'data');
       // NOTE: scripts/check_deploy_assets.py derives this same count from the
       // data files, without running a build, to check the deployment against

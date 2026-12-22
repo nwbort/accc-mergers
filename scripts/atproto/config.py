@@ -54,6 +54,10 @@ RECORD_STATE_PATH = REPO_ROOT / "data" / "processed" / "atproto_records.json"
 #: Matter events already posted to Bluesky, so a re-run cannot repost them.
 POST_STATE_PATH = REPO_ROOT / "data" / "processed" / "atproto_posts.json"
 
+#: Standard.site records as last published. The frontend build reads this one
+#: too (see ``publish_standard_site``).
+STANDARD_SITE_STATE_PATH = REPO_ROOT / "data" / "processed" / "atproto_standard_site.json"
+
 #: Generated merger detail files - the same JSON the site itself serves, which
 #: is deliberately what gets republished: the ATmosphere records should say
 #: what the site says, not what some parallel view of the pipeline says.
@@ -148,8 +152,17 @@ def posting_enabled() -> bool:
     lands in people's feeds. Wiring the step into the pipeline should not be
     the thing that starts posting.
     """
-    return os.environ.get("ATPROTO_POST_ENABLED", "").strip().lower() in {
-        "1",
-        "true",
-        "yes",
-    }
+    return _switched_on("ATPROTO_POST_ENABLED")
+
+
+def standard_site_enabled() -> bool:
+    """Whether the ``site.standard.*`` records are switched on.
+
+    A switch of its own because, unlike the matters, these surface in other
+    people's reading apps as soon as they exist.
+    """
+    return _switched_on("ATPROTO_STANDARD_SITE_ENABLED")
+
+
+def _switched_on(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in {"1", "true", "yes"}

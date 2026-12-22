@@ -84,7 +84,8 @@ FILE_COUNT_WARN_RATIO = 0.8
 
 # Files in the deployment that come from neither source tree and can't be
 # counted without building: Vite's hashed JS/CSS chunks, plus the couple that
-# scripts/build.sh writes (data/manifest.json, .well-known/atproto-did).
+# scripts/build.sh writes (data/manifest.json, .well-known/atproto-did, and
+# prerender.js's .well-known/site.standard.publication).
 # Currently ~48; the
 # allowance is rounded up because the exact number moves with code splitting and
 # being a few dozen out against a 20,000 budget changes nothing.
