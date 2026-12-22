@@ -74,20 +74,6 @@
       ]
     },
     {
-      "id": "the-trust-company-australia-limited",
-      "canonical_name": "The Trust Company (Australia) Limited",
-      "members": [
-        {
-          "name": "THE TRUST COMPANY (AUSTRALIA) LIMITED",
-          "identifier": "21 000 000 993"
-        },
-        {
-          "name": "The Trust Company (Australia) Limited (as trustee for Volt Managed Investment Trust 2)",
-          "identifier": "21 000 000 993"
-        }
-      ]
-    },
-    {
       "id": "acclime-holdings-limited",
       "canonical_name": "Acclime",
       "members": [
@@ -3734,20 +3720,6 @@
       ]
     },
     {
-      "id": "perpetual-corporate-trust-limited",
-      "canonical_name": "Perpetual Corporate Trust Limited",
-      "members": [
-        {
-          "name": "PERPETUAL CORPORATE TRUST LIMITED",
-          "identifier": "99 000 341 533"
-        },
-        {
-          "name": "Perpetual Corporate Trust Limited as trustee for SP-Plus (Australia) Holdings 2 Trust",
-          "identifier": "99 000 341 533"
-        }
-      ]
-    },
-    {
       "id": "triton-fund-6-gp-sarl",
       "canonical_name": "Triton",
       "members": [
@@ -4228,24 +4200,6 @@
         {
           "name": "AZL-Argos 53 Vermögensverwaltungsgesellschaft mbH",
           "identifier": "HRB289086"
-        }
-      ]
-    },
-    {
-      "id": "the-trust-company-limited",
-      "canonical_name": "The Trust Company Limited",
-      "members": [
-        {
-          "name": "THE TRUST COMPANY LIMITED",
-          "identifier": "59 004 027 749"
-        },
-        {
-          "name": "The Trust Company Limited atf ANZLAFF Sub 2",
-          "identifier": "59 004 027 749"
-        },
-        {
-          "name": "THE TRUST COMPANY (PTAL) LIMITED",
-          "identifier": "28 008 412 913"
         }
       ]
     },
@@ -9512,6 +9466,56 @@
         {
           "name": "Edinburgh Group Investments Pty Ltd",
           "identifier": "685 755 266"
+        }
+      ]
+    },
+    {
+      "id": "perpetual",
+      "canonical_name": "Perpetual",
+      "members": [
+        {
+          "name": "PERPETUAL CORPORATE TRUST LIMITED",
+          "identifier": "99 000 341 533"
+        },
+        {
+          "name": "Perpetual Corporate Trust Limited as trustee for SP-Plus (Australia) Holdings 2 Trust",
+          "identifier": "99 000 341 533"
+        },
+        {
+          "name": "THE TRUST COMPANY LIMITED",
+          "identifier": "59 004 027 749"
+        },
+        {
+          "name": "The Trust Company Limited atf ANZLAFF Sub 2",
+          "identifier": "59 004 027 749"
+        },
+        {
+          "name": "THE TRUST COMPANY (PTAL) LIMITED",
+          "identifier": "28 008 412 913"
+        },
+        {
+          "name": "THE TRUST COMPANY (AUSTRALIA) LIMITED",
+          "identifier": "21 000 000 993"
+        },
+        {
+          "name": "The Trust Company (Australia) Limited (as trustee for Volt Managed Investment Trust 2)",
+          "identifier": "21 000 000 993"
+        },
+        {
+          "name": "PERPETUAL LIMITED",
+          "identifier": "86 000 431 827"
+        },
+        {
+          "name": "Perpetual Corporate Trust Limited as trustee for Volarae Living (Australia) Holdings 2 Trust",
+          "identifier": ""
+        },
+        {
+          "name": "Perpetual Corporate Trust Limited (as trustee for Volt Managed Investment Trust 1)",
+          "identifier": ""
+        },
+        {
+          "name": "The Trust Company (Australia) Limited as trustee for Pearl Spring ZB 2016 Trust",
+          "identifier": "77 247 165 207"
         }
       ]
     }
