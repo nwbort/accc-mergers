@@ -4,20 +4,23 @@ import { formatDateMedium, isDatePast } from '../utils/dates';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 import { APPEAL_STATUS, APPEAL_OUTCOME_LABELS } from '../constants/appeal';
 import { judicialReviewState } from '../constants/judicialReview';
+import { getTribunalDecision } from '../utils/mergerOutcome';
 
 const sameDay = (a, b) => (a || '').slice(0, 10) === (b || '').slice(0, 10);
 
 /**
  * The record of a matter in rows, after the Android app's Facts card: when it
- * was filed, each phase's outcome and date, how long a phase 1 like it
- * usually takes while it is still in one. What is still to come is
+ * was filed, each phase's outcome and date, the Tribunal's decision, how long
+ * a phase 1 like it usually takes while it is still in one. What is still to come is
  * MergerComingUp's; this is what has happened, plus an overdue deadline,
  * which is no longer "coming up" but is still the fact that matters.
  */
 function factRows(merger) {
   const rows = [];
-  const add = (label, value) => { if (value) rows.push([label, value]); };
+  const add = (label, value, on) => { if (value) rows.push({ label, value, on }); };
   const date = (value) => (value ? formatDateMedium(value) : null);
+  // An outcome, with its date set beneath it.
+  const addOutcome = (label, outcome, value) => add(label, outcome, date(value));
 
   add(merger.is_waiver ? 'Applied' : 'Notified', date(merger.effective_notification_datetime));
   if (merger.original_notification_datetime
@@ -28,11 +31,20 @@ function factRows(merger) {
     add('Referred to phase 2', date(merger.phase_1_determination_date));
   }
   if (merger.phase_2_determination) {
-    add('Phase 2 determination', [merger.phase_2_determination, date(merger.phase_2_determination_date)]
-      .filter(Boolean).join(' · '));
+    addOutcome('Phase 2 determination', merger.phase_2_determination, merger.phase_2_determination_date);
   }
   add('Public benefit application', date(merger.public_benefit_application_date));
-  if (merger.determination_publication_date) {
+  const tribunalDecision = getTribunalDecision(merger);
+  if (tribunalDecision) {
+    // Two bodies have now decided, so a bare "Determined" would read as the
+    // date of the outcome in the header. Name each, and leave out the ACCC's
+    // when it is the phase 2 determination above.
+    if (merger.accc_determination && !(merger.phase_2_determination
+      && sameDay(merger.phase_2_determination_date, merger.determination_publication_date))) {
+      addOutcome('ACCC determination', merger.accc_determination, merger.determination_publication_date);
+    }
+    addOutcome('Tribunal decision', tribunalDecision.outcome, tribunalDecision.date);
+  } else if (merger.determination_publication_date) {
     add('Determined', date(merger.determination_publication_date));
   } else if (
     merger.end_of_determination_period
@@ -67,10 +79,13 @@ function MergerAtAGlance({ merger, showDeterminationField, determinationDocUrl, 
     <section className={`${CARD} p-6`} aria-labelledby="at-a-glance-heading">
       <h2 id="at-a-glance-heading" className={`${CARD_TITLE} mb-2`}>At a glance</h2>
       <dl className="divide-y divide-surface-container-high">
-        {rows.map(([label, value]) => (
+        {rows.map(({ label, value, on }) => (
           <div key={label} className="flex items-baseline justify-between gap-4 py-2.5">
             <dt className="text-sm text-gray-600">{label}</dt>
-            <dd className="text-sm font-semibold text-gray-900 text-right tabular-nums">{value}</dd>
+            <dd className="text-sm font-semibold text-gray-900 text-right tabular-nums">
+              {value}
+              {on && <>{' '}<span className="block text-xs font-normal text-gray-600">{on}</span></>}
+            </dd>
           </div>
         ))}
       </dl>
