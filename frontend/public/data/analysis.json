@@ -1107,11 +1107,11 @@
   "by_commission_division": [
     {
       "division": "Commissioner Williams",
-      "count": 222,
+      "count": 223,
       "outcome_mix": {
-        "Approved": 222
+        "Approved": 223
       },
-      "median_business_days": 17.0
+      "median_business_days": 17
     },
     {
       "division": "A division of the Commission (s19 direction)",
@@ -1139,15 +1139,15 @@
       "median_business_days": 18.5
     },
     {
-      "division": "Unknown",
-      "count": 2,
+      "division": "The Commission",
+      "count": 1,
       "outcome_mix": {
-        "Approved": 2
+        "Approved": 1
       },
-      "median_business_days": 19.5
+      "median_business_days": 21
     },
     {
-      "division": "The Commission",
+      "division": "Unknown",
       "count": 1,
       "outcome_mix": {
         "Approved": 1
