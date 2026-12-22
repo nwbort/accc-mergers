@@ -22561,6 +22561,69 @@
     "is_waiver": false
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/bending-spoons-mailchimp",
+    "merger_name": "Bending Spoons - Mailchimp",
+    "status": "Under assessment",
+    "merger_id": "MN-35063",
+    "quick_code": "182481",
+    "effective_notification_datetime": "2026-12-21T12:00:00Z",
+    "original_notification_datetime": "2026-12-21T12:00:00Z",
+    "stage": "Phase 1 - initial assessment",
+    "end_of_determination_period": "2027-02-19T12:00:00Z",
+    "page_modified_datetime": "2026-12-22T16:09:30+11:00",
+    "consultation_response_due_date": "2027-01-15T12:00:00Z",
+    "acquirers": [
+      {
+        "name": "Bending Spoons S.p.A.",
+        "identifier_type": null,
+        "identifier": "08931860962"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Intuit Inc.",
+        "identifier_type": null,
+        "identifier": "Federal EIN  770034661 and CIK  0000896878"
+      },
+      {
+        "name": "Mailchimp",
+        "identifier_type": null,
+        "identifier": "Federal EIN  582554149"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Bending Spoons US Inc.",
+        "identifier_type": null,
+        "identifier": "EIN  992524257"
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "5420",
+        "name": "Software Publishing"
+      }
+    ],
+    "merger_description": "Bending Spoons US Inc., a wholly owned subsidiary of Bending Spoons S.p.A. (**Bending Spoons**), proposes to acquire sole control over the Mailchimp business of Intuit (the **Acquisition**).\n\nBending Spoons\u00a0is an Italian technology conglomerate that acquires and then manages existing digital products and services. Its connected entities include AOL, Vimeo, WeTransfer, and Eventbrite and Evernote.\n\nMailchimp operates a marketing automation platform, with email marketing as its core product. Mailchimp's customers and account users use the platform primarily to communicate via email with individuals in their audiences or distribution lists.",
+    "events": [
+      {
+        "date": "2026-12-22T12:00:00Z",
+        "title": "Phase 1 consultation",
+        "display_title": "Phase 1 consultation",
+        "is_questionnaire_event": true,
+        "url": "https://www.accc.gov.au/system/files/moderated_files/Bending%20Spoons%20-%20Mailchimp%20-%20third-party%20questionnaire%20-%2022%20December%202026.docx",
+        "url_gh": "/mergers/MN-35063/Bending Spoons - Mailchimp - third-party questionnaire - 22 December 2026.pdf",
+        "status": "live"
+      },
+      {
+        "date": "2026-12-21T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": false
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/henkel-%E2%80%93-atp-adhesives-systems-group",
     "merger_name": "Henkel \u2013 ATP Adhesives Systems Group",
     "status": "Assessment completed",

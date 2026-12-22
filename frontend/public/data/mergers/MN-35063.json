@@ -1,0 +1,155 @@
+{
+  "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/bending-spoons-mailchimp",
+  "merger_name": "Bending Spoons - Mailchimp",
+  "status": "Under assessment",
+  "merger_id": "MN-35063",
+  "effective_notification_datetime": "2026-12-21T12:00:00Z",
+  "original_notification_datetime": "2026-12-21T12:00:00Z",
+  "stage": "Phase 1 - initial assessment",
+  "end_of_determination_period": "2027-02-19T12:00:00Z",
+  "consultation_response_due_date": "2027-01-15T12:00:00Z",
+  "acquirers": [
+    {
+      "name": "Bending Spoons S.p.A.",
+      "identifier_type": null,
+      "identifier": "08931860962",
+      "party_page": {
+        "id": "bending-spoons-s-p-a",
+        "name": "Bending Spoons S.p.A."
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "Intuit Inc.",
+      "identifier_type": null,
+      "identifier": "Federal EIN  770034661 and CIK  0000896878",
+      "party_page": {
+        "id": "intuit-inc",
+        "name": "Intuit Inc."
+      }
+    },
+    {
+      "name": "Mailchimp",
+      "identifier_type": null,
+      "identifier": "Federal EIN  582554149",
+      "party_page": {
+        "id": "mailchimp",
+        "name": "Mailchimp"
+      }
+    }
+  ],
+  "other_parties": [
+    {
+      "name": "Bending Spoons US Inc.",
+      "identifier_type": null,
+      "identifier": "EIN  992524257",
+      "party_page": {
+        "id": "bending-spoons-us-inc",
+        "name": "Bending Spoons US Inc."
+      }
+    }
+  ],
+  "anzsic_codes": [
+    {
+      "code": "5420",
+      "name": "Software Publishing"
+    }
+  ],
+  "merger_description": "Bending Spoons US Inc., a wholly owned subsidiary of Bending Spoons S.p.A. (**Bending Spoons**), proposes to acquire sole control over the Mailchimp business of Intuit (the **Acquisition**).\n\nBending Spoons\u00a0is an Italian technology conglomerate that acquires and then manages existing digital products and services. Its connected entities include AOL, Vimeo, WeTransfer, and Eventbrite and Evernote.\n\nMailchimp operates a marketing automation platform, with email marketing as its core product. Mailchimp's customers and account users use the platform primarily to communicate via email with individuals in their audiences or distribution lists.",
+  "events": [
+    {
+      "date": "2026-12-22T12:00:00Z",
+      "title": "Phase 1 consultation",
+      "display_title": "Phase 1 consultation",
+      "is_questionnaire_event": true,
+      "url": "https://www.accc.gov.au/system/files/moderated_files/Bending%20Spoons%20-%20Mailchimp%20-%20third-party%20questionnaire%20-%2022%20December%202026.docx",
+      "url_gh": "/mergers/MN-35063/Bending Spoons - Mailchimp - third-party questionnaire - 22 December 2026.pdf",
+      "phase": "Phase 1"
+    },
+    {
+      "date": "2026-12-21T12:00:00Z",
+      "title": "Merger notified to ACCC",
+      "display_title": "Merger notified to ACCC",
+      "phase": "Phase 1"
+    }
+  ],
+  "is_waiver": false,
+  "accc_determination": null,
+  "has_conditions": false,
+  "phase_1_determination": null,
+  "phase_1_determination_date": null,
+  "phase_2_determination": null,
+  "phase_2_determination_date": null,
+  "has_questionnaire": true,
+  "similar_mergers": [
+    {
+      "merger_id": "MN-20009",
+      "merger_name": "Rocket Software \u2013 Vertica",
+      "acquirers": [
+        "Rocket Software AMC UK Ltd",
+        "Rocket Software, Inc."
+      ],
+      "targets": [
+        "Micro Focus IP Development Limited",
+        "Open Text Corporation"
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-25004",
+      "merger_name": "ServiceNow - Armis",
+      "acquirers": [
+        "ServiceNow, Inc."
+      ],
+      "targets": [
+        "Armis Security, Ltd.",
+        "Armis, Inc."
+      ],
+      "accc_determination": "Approved"
+    },
+    {
+      "merger_id": "MN-60022",
+      "merger_name": "Autodesk - MaintainX",
+      "acquirers": [
+        "Autodesk, Inc."
+      ],
+      "targets": [
+        "MaintainX, Inc."
+      ],
+      "accc_determination": "Approved"
+    }
+  ],
+  "phase_1_estimate": {
+    "expected_business_days": 17,
+    "range_business_days": [
+      16,
+      19
+    ],
+    "basis": "questionnaire",
+    "question_bucket": "3 or fewer",
+    "question_count": 3,
+    "sample_size": 234,
+    "as_of": "2026-12-21",
+    "estimated_at": "2026-12-22",
+    "method_version": 2
+  },
+  "pre_notification": {
+    "estimated_days": 24,
+    "min_days": 13,
+    "max_days": 39,
+    "id_issued_estimated": "2026-11-27",
+    "id_issued_before": "2026-12-08",
+    "id_issued_after": "2026-11-12",
+    "min_days_witness": "WA-35067",
+    "max_days_witness": "WA-35060",
+    "basis": "bracketed",
+    "method_version": 1
+  },
+  "pre_notification_summary": {
+    "kind": "around",
+    "start_date": "2026-11-27",
+    "confidence": "medium"
+  },
+  "og_card": "notified-to-the-accc.png"
+}
