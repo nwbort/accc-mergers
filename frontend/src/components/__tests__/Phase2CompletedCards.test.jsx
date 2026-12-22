@@ -49,6 +49,18 @@ describe('Phase2CompletedCards', () => {
     expect(screen.getByText('Under appeal')).toBeInTheDocument();
   });
 
+  it('says how a concluded appeal ended beside the ACCC determination', () => {
+    renderCards([{ ...matter, determination: 'Not approved', appeal_outcome: 'set_aside' }]);
+    expect(screen.getByText('Not approved')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Overturned, .*appeal$/ })).toBeInTheDocument();
+    expect(screen.queryByText('Under appeal')).not.toBeInTheDocument();
+  });
+
+  it('claims no appeal for an outcome it does not know', () => {
+    renderCards([{ ...matter, appeal_outcome: 'remitted' }]);
+    expect(screen.queryByText(/appeal/i)).not.toBeInTheDocument();
+  });
+
   it('gives how long the review took and any public benefit application', () => {
     renderCards([{ ...matter, public_benefit_in_progress: true }]);
     expect(screen.getByText('144 days in Phase 2')).toBeInTheDocument();
