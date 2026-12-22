@@ -147,6 +147,14 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
             "touches the manifest (publish-cli-sqlite.yml). Default: %(default)s"
         ),
     )
+    parser.add_argument(
+        "--skip-full-output",
+        action="store_true",
+        help=(
+            "Skip writing the gitignored data/output/mergers.json (used in CI "
+            "where nothing downstream reads it)."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -267,10 +275,11 @@ def main(argv: list[str] | None = None):
     # Full enriched mergers.json, for offline analysis (not deployed, and
     # gitignored: nothing in the pipeline reads it, and committing 10 MB on
     # every data run was most of the repository's growth).
-    mergers_json_path = DATA_OUTPUT_DIR / "mergers.json"
-    with open(mergers_json_path, 'w', encoding='utf-8') as f:
-        json.dump({"mergers": full_records}, f, indent=2)
-    print(f"✓ Generated {mergers_json_path}")
+    if not args.skip_full_output:
+        mergers_json_path = DATA_OUTPUT_DIR / "mergers.json"
+        with open(mergers_json_path, 'w', encoding='utf-8') as f:
+            json.dump({"mergers": full_records}, f, indent=2)
+        print(f"✓ Generated {mergers_json_path}")
 
     # Small single-file outputs: call generator → write result
     single_file_outputs = [

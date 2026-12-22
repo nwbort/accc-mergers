@@ -53,6 +53,13 @@ inputs:
   github-token:
     description: Token for the gh CLI.
     required: true
+  issues-file:
+    description: >-
+      Optional path to a pre-fetched JSON array of issues for this label
+      (`[{"number", "title", "state"}, ...]`). When present, skips the
+      per-step `gh issue list` API call.
+    required: false
+    default: ''
 
 outputs:
   created:
@@ -71,6 +78,7 @@ runs:
         LABEL: ${{ inputs.label }}
         LABEL_DESCRIPTION: ${{ inputs.label-description }}
         CLOSE_COMMENT: ${{ inputs.close-comment }}
+        ISSUES_FILE: ${{ inputs.issues-file }}
       run: |
         echo "created=0" >> "$GITHUB_OUTPUT"
         if [ ! -f "$FILE" ]; then
@@ -78,12 +86,16 @@ runs:
           exit 0
         fi
 
-        ALL_ISSUES="${RUNNER_TEMP}/${LABEL}-all.json"
-        gh issue list \
-          --label "$LABEL" \
-          --state all \
-          --limit 500 \
-          --json number,title,state > "$ALL_ISSUES"
+        if [ -n "$ISSUES_FILE" ] && [ -s "$ISSUES_FILE" ]; then
+          ALL_ISSUES="$ISSUES_FILE"
+        else
+          ALL_ISSUES="${RUNNER_TEMP}/${LABEL}-all.json"
+          gh issue list \
+            --label "$LABEL" \
+            --state all \
+            --limit 500 \
+            --json number,title,state > "$ALL_ISSUES"
+        fi
 
         ALL_TITLES="${RUNNER_TEMP}/${LABEL}-titles.txt"
         jq -r '.[].title' "$ALL_ISSUES" > "$ALL_TITLES"
@@ -91,13 +103,7 @@ runs:
         OPEN_COUNT=$(jq '.open | length' "$FILE")
         echo "Matters flagged ($LABEL): $OPEN_COUNT"
 
-        if [ "$OPEN_COUNT" -gt 0 ]; then
-          gh label create "$LABEL" \
-            --description "$LABEL_DESCRIPTION" \
-            --color "fbca04" \
-            --force
-        fi
-
+        LABEL_ENSURED=false
         CREATED=0
         NAMES=""
         for i in $(seq 0 $((OPEN_COUNT - 1))); do
@@ -108,6 +114,17 @@ runs:
           if grep -qF -- "($MERGER_ID)" "$ALL_TITLES"; then
             echo "Issue already exists for $MERGER_ID — skipping"
             continue
+          fi
+
+          # Ensure the label exists only when we are actually about to create
+          # an issue — avoids spending a write API call on every run when
+          # flagged matters already have closed issues.
+          if [ "$LABEL_ENSURED" != "true" ]; then
+            gh label create "$LABEL" \
+              --description "$LABEL_DESCRIPTION" \
+              --color "fbca04" \
+              --force
+            LABEL_ENSURED=true
           fi
 
           TITLE=$(jq -r ".open[$i].title" "$FILE")
@@ -126,18 +143,22 @@ runs:
         done
 
         # Close the issue of any matter whose document has appeared.
-        OPEN_ISSUES="${RUNNER_TEMP}/${LABEL}-open.json"
-        jq '[.[] | select(.state | ascii_upcase == "OPEN")]' "$ALL_ISSUES" > "$OPEN_ISSUES"
-        for MERGER_ID in $(jq -r '.resolved[]' "$FILE"); do
-          NUMBER=$(jq -r --arg id "($MERGER_ID)" \
-            'map(select(.title | contains($id))) | .[0].number // empty' \
-            "$OPEN_ISSUES")
-          if [ -n "$NUMBER" ]; then
-            gh issue comment "$NUMBER" --body "$CLOSE_COMMENT"
-            gh issue close "$NUMBER"
-            echo "Closed issue #$NUMBER for $MERGER_ID"
-          fi
-        done
+        # Match all resolved IDs against open issues in one jq invocation
+        # instead of spawning jq once per resolved merger (hundreds per run).
+        while IFS=$'\t' read -r NUMBER MERGER_ID; do
+          [ -n "$NUMBER" ] || continue
+          gh issue comment "$NUMBER" --body "$CLOSE_COMMENT"
+          gh issue close "$NUMBER"
+          echo "Closed issue #$NUMBER for $MERGER_ID"
+        done < <(jq -r --slurpfile issues "$ALL_ISSUES" '
+          ($issues[0] | map(select(.state | ascii_upcase == "OPEN"))) as $open
+          | if ($open | length) == 0 then empty
+            else
+              .resolved[] as $id
+              | ($open | map(select(.title | contains("(" + $id + ")"))) | .[0].number // empty) as $num
+              | "\($num)\t\($id)"
+            end
+        ' "$FILE")
 
         echo "created=$CREATED" >> "$GITHUB_OUTPUT"
         {

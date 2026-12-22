@@ -68,7 +68,12 @@ from scripts.cutoff import parse_matter_ids
 from scripts.merger_filters import load_mergers_or_empty
 from scripts.paths import REPO_ROOT
 from scripts.scrape.expected_matters import missing_ids
-from scripts.scrape.scrape_targets import print_selection_report, select_targets
+from scripts.scrape.scrape_targets import (
+    known_target_paths,
+    normalize_target,
+    print_selection_report,
+    select_targets,
+)
 
 BASE_URL = 'https://www.accc.gov.au'
 REGISTER_URL = (
@@ -281,9 +286,10 @@ def html_files_to_clean() -> list[Path]:
     return files
 
 
-def clean_all_html() -> None:
+def clean_all_html(skip: Iterable[Path] = ()) -> None:
     """Re-clean every saved HTML file (``--all``), including earlier runs' pages."""
-    files = html_files_to_clean()
+    skip_set = set(skip)
+    files = [path for path in html_files_to_clean() if path not in skip_set]
     if not files:
         print('No HTML files to clean.')
         return
@@ -453,7 +459,9 @@ class Manifest:
 
 def fetch_matter_page(link: str, manifest: Manifest,
                       fetch: Optional[Callable[[str], bytes]] = None,
-                      matters_dir: Optional[Path] = None) -> Optional[str]:
+                      matters_dir: Optional[Path] = None,
+                      written_paths: Optional[set[Path]] = None,
+                      written_lock: Optional[threading.Lock] = None) -> Optional[str]:
     """Fetch one matter page and save it cleaned. Returns an error, or None."""
     fetch = fetch or fetch_page
     matters_dir = matters_dir or MATTERS_DIR
@@ -486,7 +494,14 @@ def fetch_matter_page(link: str, manifest: Manifest,
         # Losing a section of the page would be worse than storing chrome.
         print(f'::warning::Stored {stem}.html whole: its site chrome could not be '
               f'trimmed safely (see trim_chrome in scrape.py). {full_url}')
-    (matters_dir / f'{stem}.html').write_bytes(stored)
+    out_path = matters_dir / f'{stem}.html'
+    out_path.write_bytes(stored)
+    if written_paths is not None:
+        if written_lock is not None:
+            with written_lock:
+                written_paths.add(out_path)
+        else:
+            written_paths.add(out_path)
     manifest.record('ok', number, link)
     return None
 
@@ -596,17 +611,48 @@ def scrape(*, scrape_all: bool = False, expect_ids: str = '',
 
     MATTERS_DIR.mkdir(parents=True, exist_ok=True)
 
+    mergers = load_mergers_or_empty(MERGERS_JSON)
+    expected_ids = parse_matter_ids(expect_ids)
+    written_paths: set[Path] = {MAIN_PAGE_FILE}
+    written_lock = threading.Lock()
+
     with ThreadPoolExecutor(max_workers=PARALLEL_JOBS) as pool:
         # 2. Every listing page, for its matter links. Every page any crawl
         #    fetched is kept, so the expected-matters check can read the case
         #    numbers off the cards of every crawl, not just the links.
+        #
+        #    Once page 0 confirms the register is serving links, known active
+        #    matters from mergers.json are guaranteed to be fetched regardless
+        #    of what the remaining listing pages return. Submit listing pages
+        #    first, then queue those known matters into the same 24-worker pool
+        #    so idle slots start fetching matter pages while slow listing tail
+        #    pages finish (keeping total concurrency capped at PARALLEL_JOBS).
         print('Extracting links from register pages...')
         listing_pages = [main_page]
         relative_links = listing_links(main_page)
         last_page = last_page_number(main_page)
+
+        prefetched_keys: set[str] = set()
+        matter_futures = []
         if last_page > 0:
             print(f'Register has {last_page + 1} pages. Fetching additional pages in parallel...')
-            pages = crawl_listing(range(1, last_page + 1), pool)
+            listing_futures = [pool.submit(fetch_listing_page, p) for p in range(1, last_page + 1)]
+            if relative_links and mergers:
+                pre_links = known_target_paths(
+                    mergers, scrape_all=scrape_all, include_ids=expected_ids
+                )
+                for link in pre_links:
+                    prefetched_keys.add(normalize_target(link))
+                    matter_futures.append(
+                        pool.submit(
+                            fetch_matter_page,
+                            link,
+                            manifest,
+                            written_paths=written_paths,
+                            written_lock=written_lock,
+                        )
+                    )
+            pages = [future.result() for future in listing_futures]
             listing_pages.extend(pages)
             for page in pages:
                 relative_links.extend(listing_links(page))
@@ -622,12 +668,11 @@ def scrape(*, scrape_all: bool = False, expect_ids: str = '',
         #    register shows it) is a warning, not a failure: the next run
         #    will pick it up.
         if expect_ids and relative_links:
-            expected = parse_matter_ids(expect_ids)
-            known = {m.get('merger_id') for m in load_mergers_or_empty(MERGERS_JSON)}
+            known = {m.get('merger_id') for m in mergers}
             crawl = 0
             while True:
                 pages_text = [p.decode('utf-8', errors='replace') for p in listing_pages]
-                missing = missing_ids(expected, pages_text, known)
+                missing = missing_ids(expected_ids, pages_text, known)
                 if not missing:
                     if crawl:
                         print(f'    Every emailed matter found after {crawl} extra listing crawl(s).')
@@ -664,11 +709,11 @@ def scrape(*, scrape_all: bool = False, expect_ids: str = '',
             print('Scraping all mergers (--all flag specified)')
         links_to_fetch, stats = select_targets(
             relative_links,
-            load_mergers_or_empty(MERGERS_JSON),
+            mergers,
             scrape_all=scrape_all,
             # Emailed matters are fetched even past cutoff: the email says
             # they changed.
-            include_ids=parse_matter_ids(expect_ids),
+            include_ids=expected_ids,
         )
         if report_dir:
             with open(report_dir / 'targets.json', 'w', encoding='utf-8') as f:
@@ -680,10 +725,27 @@ def scrape(*, scrape_all: bool = False, expect_ids: str = '',
             print('Scraping process completed successfully.')
             return 0
 
-        # 5. The matter pages themselves.
-        print(f'Fetching {len(links_to_fetch)} merger page(s)...')
-        errors = [e for e in pool.map(lambda link: fetch_matter_page(link, manifest),
-                                      links_to_fetch) if e]
+        # 5. The matter pages themselves (any not already queued alongside the listing).
+        remaining_links = [
+            link for link in links_to_fetch
+            if normalize_target(link) not in prefetched_keys
+        ]
+        if prefetched_keys:
+            print(f'Fetching {len(links_to_fetch)} merger page(s) '
+                  f'({len(prefetched_keys)} already queued with listing)...')
+        else:
+            print(f'Fetching {len(links_to_fetch)} merger page(s)...')
+        for link in remaining_links:
+            matter_futures.append(
+                pool.submit(
+                    fetch_matter_page,
+                    link,
+                    manifest,
+                    written_paths=written_paths,
+                    written_lock=written_lock,
+                )
+            )
+        errors = [err for future in matter_futures if (err := future.result())]
 
     print(f'Successfully fetched {len(links_to_fetch) - len(errors)} merger page(s)')
     if errors:
@@ -692,9 +754,9 @@ def scrape(*, scrape_all: bool = False, expect_ids: str = '',
             print(f'- {error}')
 
     # 6. A full pass when scraping everything, so files saved by earlier runs
-    #    are cleaned by the current rules too.
+    #    are cleaned by the current rules too (skipping files just written above).
     if scrape_all:
-        clean_all_html()
+        clean_all_html(skip=written_paths)
 
     print('Scraping process completed successfully.')
     return 0

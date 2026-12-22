@@ -42,10 +42,14 @@ def parse_iso_datetime(date_str: str) -> Optional[datetime]:
         # Handle ISO format with timezone suffix 'Z' (UTC)
         if 'T' in date_str:
             if date_str.endswith('Z'):
-                return datetime.fromisoformat(date_str.replace('Z', '+00:00'))
+                return datetime.fromisoformat(date_str[:-1] + '+00:00')
             return datetime.fromisoformat(date_str)
 
-        # Handle simple date format (YYYY-MM-DD)
+        # Fast path for canonical YYYY-MM-DD (avoids slow strptime regexes)
+        if len(date_str) == 10 and date_str[4] == '-' and date_str[7] == '-':
+            return datetime.fromisoformat(date_str)
+
+        # Handle non-padded simple date formats (e.g. YYYY-M-D)
         return datetime.strptime(date_str, '%Y-%m-%d')
 
     except (ValueError, TypeError, AttributeError):

@@ -201,8 +201,33 @@ def _tautological_upper_bound(group: list[dict], position: dict) -> date:
     Every position is at least its own ceiling, since nothing is filed before
     its ID exists.
     """
+    cached = position.get("_tautological_upper")
+    if cached is not None:
+        return cached
     witness = _issued_before(group, position["seq"], 0)
     return min(position["filed"], witness[0]) if witness else position["filed"]
+
+
+def _precompute_tautological_upper(group: list[dict]) -> None:
+    """Cache ``_tautological_upper`` on each position in ``group`` in one O(G log G) pass."""
+    ordered = sorted(group, key=lambda p: p["seq"])
+    # Walk from highest seq down; track min filed date strictly above current seq.
+    suffix_min: date | None = None
+    i = len(ordered) - 1
+    while i >= 0:
+        seq = ordered[i]["seq"]
+        j = i
+        while j >= 0 and ordered[j]["seq"] == seq:
+            j -= 1
+        # Positions (j+1)..i all share ``seq``, so "strictly above" uses suffix_min before this run.
+        run_min = suffix_min
+        for k in range(j + 1, i + 1):
+            p = ordered[k]
+            filed = p["filed"]
+            p["_tautological_upper"] = filed if (run_min is None or filed < run_min) else run_min
+            if suffix_min is None or filed < suffix_min:
+                suffix_min = filed
+        i = j
 
 
 def _issued_after(group: list[dict], seq: int, lag: int) -> tuple[date, str] | None:
@@ -219,15 +244,19 @@ def _issued_after(group: list[dict], seq: int, lag: int) -> tuple[date, str] | N
     clamping against that ceiling keeps this bound from ever landing after
     the upper bound computed for ``seq``, however large ``lag`` is pushed.
     """
-    below = [p for p in group if p["seq"] < seq and p["kind"] == "WA"]
-    if not below:
+    best_date: date | None = None
+    best_seq = -1
+    best_id = ""
+    for p in group:
+        if p["seq"] < seq and p["kind"] == "WA":
+            d = min(_issue_date(p, lag), _tautological_upper_bound(group, p))
+            if best_date is None or d > best_date or (d == best_date and p["seq"] > best_seq):
+                best_date = d
+                best_seq = p["seq"]
+                best_id = p["merger_id"]
+    if best_date is None:
         return None
-
-    def bounded(p: dict) -> date:
-        return min(_issue_date(p, lag), _tautological_upper_bound(group, p))
-
-    best = max(below, key=lambda p: (bounded(p), p["seq"]))
-    return bounded(best), best["merger_id"]
+    return best_date, best_id
 
 
 def _interpolate_issue_date(group: list[dict], seq: int, lag: int) -> date | None:
@@ -394,6 +423,8 @@ def attach_prenotification_estimates(
     groups: dict[str, list[dict]] = {}
     for position in positions:
         groups.setdefault(position["group"], []).append(position)
+    for group_positions in groups.values():
+        _precompute_tautological_upper(group_positions)
 
     attached: dict[str, list[tuple[dict, dict]]] = {}
     for position in positions:
