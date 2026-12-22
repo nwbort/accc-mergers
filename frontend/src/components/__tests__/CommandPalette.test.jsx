@@ -1,9 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import CommandPalette from '../CommandPalette';
 import { dataCache } from '../../utils/dataCache';
+import { prefetchRoute } from '../../routes';
+
+vi.mock('../../routes', () => ({ prefetchRoute: vi.fn() }));
 
 function ok(json) {
   return { ok: true, status: 200, json: () => Promise.resolve(json) };
@@ -168,6 +171,56 @@ describe('CommandPalette', () => {
     expect(await screen.findByRole('option', { name: 'Coles Group' })).toBeInTheDocument();
     expect(dataCache.get('parties-list')).toEqual(partiesFixture);
     fetchSpy.mockRestore();
+  });
+
+  it('joins a list request already in flight rather than sending another', async () => {
+    let respond;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((url) => (
+      url.includes('mergers/list.json')
+        ? new Promise((resolve) => { respond = () => resolve(ok({ mergers: mergerFixture })); })
+        : Promise.reject(new Error(`Unexpected fetch: ${url}`))
+    ));
+    dataCache.load('mergers-list', '/data/mergers/list.json');
+    const user = userEvent.setup();
+    renderPalette();
+    await user.type(screen.getByRole('combobox'), 'ampol');
+    respond();
+    expect(await screen.findByRole('option', { name: 'Ampol / Z Energy' })).toBeInTheDocument();
+    expect(fetchSpy.mock.calls.filter(([url]) => url.includes('mergers/list.json'))).toHaveLength(1);
+  });
+
+  it('prefetches the page of the highlighted result, but not on merely opening', async () => {
+    dataCache.set('mergers-list', { mergers: mergerFixture });
+    prefetchRoute.mockClear();
+    const user = userEvent.setup();
+    renderPalette();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(prefetchRoute).not.toHaveBeenCalled();
+    await user.type(screen.getByRole('combobox'), 'ampol');
+    await vi.waitFor(() => expect(prefetchRoute).toHaveBeenCalledWith('/mergers/MN-01019/ampol-z-energy'));
+  });
+
+  it('waits for a pause in typing before prefetching, but not for the arrow keys', () => {
+    vi.useFakeTimers();
+    try {
+      dataCache.set('mergers-list', { mergers: mergerFixture });
+      dataCache.set('parties-list', partiesFixture);
+      prefetchRoute.mockClear();
+      renderPalette();
+      const input = screen.getByRole('combobox');
+      for (const value of ['a', 'am', 'amp', 'ampo']) {
+        fireEvent.change(input, { target: { value } });
+        vi.advanceTimersByTime(200);
+      }
+      expect(prefetchRoute).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(50);
+      expect(prefetchRoute).toHaveBeenCalledExactlyOnceWith('/mergers/MN-01019/ampol-z-energy');
+      fireEvent.keyDown(input, { key: 'ArrowDown' });
+      vi.advanceTimersByTime(65);
+      expect(prefetchRoute).toHaveBeenLastCalledWith('/parties/ampol-limited/ampol-limited');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shares the result budget so few parties leave room for more mergers', async () => {

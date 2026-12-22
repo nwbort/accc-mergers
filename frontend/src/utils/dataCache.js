@@ -63,6 +63,16 @@ export const dataCache = {
     return pendingLoads.get(key);
   },
 
+  /**
+   * load() whichever of `pairs` ([key, url], as utils/pageData.js has them)
+   * aren't cached yet. Never rejects: whoever needs the data asks again.
+   */
+  preload(pairs) {
+    return Promise.allSettled(
+      pairs.filter(([key]) => !cache.has(key)).map(([key, url]) => this.load(key, url)),
+    );
+  },
+
   /** The in-flight load() for `key`, if there is one. */
   pending(key) {
     return pendingLoads.get(key);

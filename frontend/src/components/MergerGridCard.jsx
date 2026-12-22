@@ -5,6 +5,7 @@ import { getOutcomeCardTint } from '../constants/outcomeCard';
 import { NEW_ITEM_BORDER, TRIBUNAL_DECISION_FRAME } from '../constants/cardStyles';
 import { mergerPath } from '../utils/slug';
 import { MERGER_CARD_MOTION } from '../utils/classNames';
+import { routePrefetch } from '../utils/prefetch';
 
 /**
  * A merger in one of the CardCollapseGrid grids (the dashboard's recent
@@ -22,9 +23,11 @@ import { MERGER_CARD_MOTION } from '../utils/classNames';
  * rather than the ACCC's: framed in the appeal's indigo, a gavel for its glyph.
  */
 function MergerGridCard({ mergerId, mergerName, statusInput, flags, meta, isNew = false, tribunalDecision = false }) {
+  const path = mergerPath(mergerId, mergerName);
   return (
     <Link
-      to={mergerPath(mergerId, mergerName)}
+      to={path}
+      {...routePrefetch(path)}
       aria-label={`View merger details for ${mergerName}`}
       className={`group block h-full w-full rounded-2xl ${
         tribunalDecision ? TRIBUNAL_DECISION_FRAME : 'px-4 py-3.5 focus:outline-none'
