@@ -40,9 +40,13 @@ _DUP_CACHE_KEY = '_duplicate_questionnaire_shas'
 # extract_deadline, extract_lines_with_formatting, or the stored output fields)
 # can alter the result for an existing PDF. When the version stored under
 # ``_PARSER_VERSION_KEY`` is missing or differs, ``_build_caches_from_existing``
-# discards the positive cache so every questionnaire is re-parsed once while
-# keeping ``_not_questionnaire_shas`` intact (unless header detection itself
-# changed).
+# discards the positive cache so every questionnaire is re-parsed once (about a
+# minute for 400 PDFs, against the pipeline job's 15-minute timeout).
+#
+# ``_not_questionnaire_shas`` survives a bump. If ``_has_questionnaire_header``
+# changes so that it could accept a PDF it used to reject, also delete that key
+# from ``questionnaire_data.json`` by hand, or those PDFs are never looked at
+# again.
 _PARSER_VERSION = 1
 _PARSER_VERSION_KEY = '_parser_version'
 
@@ -858,9 +862,9 @@ def process_all_questionnaires(
                 continue
 
             cached = cache.get(sha)
-            # A cached parse that found no deadline is redone: the parse is
-            # cheap for the handful affected, and it is how a fix to
-            # extract_deadline reaches PDFs parsed before it.
+            # A cached parse that found no deadline is redone every run: the
+            # parse is cheap for the handful affected, and a fix that finds a
+            # missing deadline then needs no _PARSER_VERSION bump to reach them.
             if cached is not None and not cached.get('deadline'):
                 cached = None
             if cached is not None:

@@ -310,3 +310,39 @@ def test_static_data_loader_strips_parser_version(tmp_path, monkeypatch):
     monkeypatch.setattr(loaders, "QUESTIONNAIRE_JSON", path)
     loaded = loaders.load_questionnaire_data()
     assert list(loaded.keys()) == ["MN-1"]
+
+
+def test_extract_mergers_reparses_an_unversioned_file_once(tmp_path, monkeypatch):
+    """The pipeline's own write path stores the version its next run reads."""
+    from scripts import extract_mergers as em
+
+    # Another test module may have imported extract_mergers against a mocked
+    # parse_questionnaire, so bind the real functions.
+    monkeypatch.setattr(em, "process_all_questionnaires", pq.process_all_questionnaires)
+    monkeypatch.setattr(em, "_build_q_caches", pq._build_caches_from_existing)
+    monkeypatch.setattr(em, "_build_q_cache_payload", pq.build_cache_payload)
+
+    matters = _matter(tmp_path, {"Q - questionnaire.pdf": b"q1"})
+    sha = pq._file_sha256(matters / "MN-1" / "Q - questionnaire.pdf")
+    path = tmp_path / "data" / "processed" / "questionnaire_data.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({
+        "MN-1": {"_sha256": sha, "deadline": "1 May 2026",
+                 "deadline_iso": "2026-05-01", "questions": ["stale"]},
+        pq._NEG_CACHE_KEY: ["non-q-sha"],
+    }))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(em, "MATTERS_DIR", str(matters))
+    monkeypatch.setattr(em, "_Q_CACHE_PATH", path)
+    parsed = _fake_parse(monkeypatch)
+
+    em.enrich_with_questionnaire_data([{"merger_id": "MN-1"}])
+    written = json.loads(path.read_text())
+    assert len(parsed) == 1
+    assert written["MN-1"]["questions"] != ["stale"]
+    assert written[pq._PARSER_VERSION_KEY] == pq._PARSER_VERSION
+    assert written[pq._NEG_CACHE_KEY] == ["non-q-sha"]
+
+    em.enrich_with_questionnaire_data([{"merger_id": "MN-1"}])
+    assert len(parsed) == 1
+    assert json.loads(path.read_text()) == written
