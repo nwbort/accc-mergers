@@ -234,7 +234,8 @@ def download_orders(
                     print(f"    Warning: could not download {url}: {e}", file=sys.stderr)
                     missing.append(url)
                     continue
-                filename = order_filename(url, headers, body)
+                # The portal names the file whether or not it sent one.
+                filename = order_filename(url, headers, body) if body else None
                 if filename is None:
                     print(f"    Warning: {url} is not a document", file=sys.stderr)
                     missing.append(url)

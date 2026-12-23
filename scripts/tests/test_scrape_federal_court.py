@@ -251,6 +251,12 @@ class TestDownloadOrders:
         missing = fc.download_orders(FakeSession({ORDER_A: b'%PDF-a'}), 'MN-01068', data, None)
         assert missing == [ORDER_B]
 
+    def test_an_empty_response_is_not_saved(self, matters_dir):
+        data = _fetch()
+        session = FakeSession({ORDER_A: b'', ORDER_B: b'%PDF-b'})
+        assert fc.download_orders(session, 'MN-01068', data, None) == [ORDER_A]
+        assert [p.name for p in matters_dir.rglob('*.pdf')] == ['P_NSD1310_2026_2829036.pdf']
+
     def test_off_portal_link_is_not_fetched(self, matters_dir):
         data = _fetch()
         data['applications'][0]['events'][2]['orders'][0]['url'] = 'https://example.com/x.pdf'
