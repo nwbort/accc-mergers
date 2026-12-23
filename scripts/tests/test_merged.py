@@ -902,3 +902,52 @@ def test_a_frozen_deck_does_not_learn_of_a_later_decision(register, questionnair
     war = card(payload, "long-war")
     assert war["body"] == ["Tribunal decision forthcoming."]
     assert card(payload, "appeals")["heading"].endswith("None has been decided.")
+
+
+def test_public_benefit_applications_are_scoped_to_the_year():
+    register = [
+        {"merger_id": f"MN-{year}", "merger_name": f"{year} Deal",
+         "public_benefit_application_date": f"{year}-10-12T12:00:00Z"}
+        for year in (2026, 2027)
+    ]
+    for year in (2026, 2027):
+        pb = merged._public_benefit(register, year)
+        assert pb["applications"] == 1
+        assert [e["merger_id"] for e in pb["live"]] == [f"MN-{year}"]
+
+
+def _refile(number, *, declined, refiled, decided, **notification):
+    """A declined waiver and the notification it came back as, linked."""
+    waiver = _matter(f"WA-{number}", f"Refile {number}", filed="2026-01-05", decided=declined,
+                     determination=merger_status.NOT_APPROVED, waiver=True,
+                     related_merger={"merger_id": f"MN-{number}", "relationship": "refiled_as"})
+    return [waiver, _matter(f"MN-{number}", f"Refile {number}", filed=refiled, decided=decided,
+                            determination=merger_status.APPROVED,
+                            **{"phase_1_determination": merger_status.APPROVED, **notification})]
+
+
+def test_a_refile_counts_once_in_the_year_it_came_back():
+    register = [
+        *_refile("10001", declined="2026-03-02", refiled="2026-04-01", decided="2026-05-01"),
+        # Refused in one year, back in the next.
+        *_refile("10002", declined="2026-12-18", refiled="2027-01-20", decided="2027-02-20"),
+        *_refile("10003", declined="2027-02-01", refiled="2027-03-01", decided="2027-04-01"),
+    ]
+    this_year, next_year = (merged._refiles(register, year) for year in (2026, 2027))
+    assert (this_year["refiled"], next_year["refiled"]) == (1, 2)
+    assert this_year["first"]["notification_id"] == "MN-10001"
+    assert next_year["first"]["notification_id"] == "MN-10002"
+    assert merged._refiles(register, 2028)["first"] is None
+
+
+@pytest.mark.parametrize("phase_1, reads", [
+    (merger_status.APPROVED, "**2 were cleared at phase 1.**"),
+    (merger_status.REFERRED_TO_PHASE_2, "**2 were cleared**, 1 of them at phase 1."),
+])
+def test_the_comeback_card_says_which_phase_cleared_them(register, questionnaires, phase_1, reads):
+    register += _refile("10001", declined="2026-01-20", refiled="2026-02-02", decided="2026-03-02")
+    register += _refile("10002", declined="2026-01-21", refiled="2026-02-03", decided="2026-08-03",
+                        phase_1_determination=phase_1,
+                        phase_1_determination_date="2026-03-20T12:00:00Z")
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
+    assert card(payload, "comeback")["body"][0] == f"Of the 2 that have finished, {reads}"

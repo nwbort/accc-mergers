@@ -1,6 +1,11 @@
 import { renderNotFound, renderViewer } from '../../_lib/pdf-viewer.js';
 
-const BOT_UA_RE = /LinkedInBot|facebookexternalhit|Twitterbot|Slackbot|Discordbot|TelegramBot|WhatsApp|bingbot|Pinterestbot|Applebot|Iframely|rogerbot|embedly|outbrain|quora link preview|Slack|vkShare|W3C_Validator|redditbot|flipboard|tumblr|bitlybot|SkypeUriPreview|nuzzel|Disqus|Qwantify|pinterestbot|Baiduspider/i;
+// Link-preview and crawler User-Agents. Match the fetcher's own token, never a
+// bare app name: an app's in-app browser can carry that name in an ordinary
+// browser UA, and its reader would get the preview stub instead of the page.
+// So "Slackbot" / "Slack-ImgProxy", "FlipboardProxy" / "FlipboardRSS", and the
+// WhatsApp and Tumblr fetchers, whose UAs start with the app's name.
+const BOT_UA_RE = /LinkedInBot|facebookexternalhit|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|TelegramBot|^WhatsApp\/|bingbot|Pinterestbot|Applebot|Iframely|rogerbot|embedly|outbrain|quora link preview|vkShare|W3C_Validator|redditbot|FlipboardProxy|FlipboardRSS|^Tumblr\/|bitlybot|SkypeUriPreview|nuzzel|Disqus|Qwantify|Baiduspider/i;
 
 function isBotRequest(request) {
   const ua = request.headers.get('User-Agent') || '';
@@ -122,7 +127,7 @@ ${publishDate ? `<meta property="article:published_time" content="${escapeHtml(p
 <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 </head>
 <body>
-<script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+<p><a href="${escapeHtml(canonicalUrl)}">${title}</a></p>
 </body>
 </html>`;
 }
@@ -148,7 +153,10 @@ async function serveOgPage(matterId, origin, env) {
   return new Response(buildOgHtml(merger, canonicalUrl), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600',
+      // UA-branched response: keep out of shared/edge caches so a bot stub is
+      // never served to a human visitor at the same URL.
+      'Cache-Control': 'private, max-age=3600',
+      Vary: 'User-Agent',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
     },
@@ -261,12 +269,16 @@ const VIEWER_CSP = [
   "upgrade-insecure-requests",
 ].join('; ');
 
-function viewerResponse(html, { status = 200, cacheControl = 'public, max-age=3600' } = {}) {
+function viewerResponse(
+  html,
+  { status = 200, cacheControl = 'private, max-age=3600', varyUserAgent = true } = {},
+) {
   return new Response(html, {
     status,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': cacheControl,
+      ...(varyUserAgent ? { Vary: 'User-Agent' } : {}),
       'Content-Security-Policy': VIEWER_CSP,
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
@@ -286,7 +298,7 @@ function notFoundResponse(matterId, displayName, merger) {
     mergerPageUrl: merger ? mergerPath(matterId, merger.merger_name) : '/mergers',
     backLabel: merger ? 'Back to merger' : 'Browse all mergers',
   });
-  return viewerResponse(html, { status: 404, cacheControl: 'public, max-age=300' });
+  return viewerResponse(html, { status: 404, cacheControl: 'public, max-age=300', varyUserAgent: false });
 }
 
 const SLUG_PATH_RE = /^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/;
@@ -441,21 +453,37 @@ export async function onRequest(context) {
 
   // If ?raw param is present, serve the actual PDF from static assets
   // (used by the embedded viewer and direct download links).
-  // Mobile browsers (Android, iPhone, iPod) don't support inline PDF rendering
-  // via <object> tags — serve the raw PDF directly instead of the viewer wrapper
-  const ua = request.headers.get('User-Agent') || '';
-  if (url.searchParams.has('raw') || /Android|iPhone|iPod/i.test(ua)) {
+  if (url.searchParams.has('raw')) {
     return located.asset;
   }
 
-  // The viewer only needed to know the file exists; the <object> below fetches
-  // it again with ?raw=1.
+  // The viewer (or the redirect past it) only needed to know the file exists;
+  // the PDF itself is fetched again with ?raw=1.
   await located.asset.body?.cancel();
+  const rawPdfUrl = `${canonicalPath}?raw=1`;
+
+  // Mobile browsers (Android, iPhone, iPod) don't support inline PDF rendering
+  // via <object> tags, so send them to the raw PDF instead of the viewer.
+  // A redirect rather than the bytes: this URL's response depends on the UA, so
+  // it has to stay out of the edge cache, and that cache is what answers range
+  // and If-None-Match requests. At ?raw=1 every reader gets the same PDF, so it
+  // can be cached there.
+  const ua = request.headers.get('User-Agent') || '';
+  if (/Android|iPhone|iPod/i.test(ua)) {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: new URL(rawPdfUrl, url.origin).toString(),
+        'Cache-Control': 'private, max-age=3600',
+        Vary: 'User-Agent',
+      },
+    });
+  }
 
   const html = renderViewer({
     matterId,
     displayName,
-    rawPdfUrl: `${canonicalPath}?raw=1`,
+    rawPdfUrl,
     mergerPageUrl: `/mergers/${matterId}`,
   });
 

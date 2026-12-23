@@ -54,7 +54,7 @@ export const NAV_PAGES = [
   { label: 'Australia Merged', path: '/merged', shortcut: 'y', inNavbar: false, inPalette: true, paletteOrder: 12 },
   // How the site works, rather than what the register says, so it is in the
   // palette and the footer and nowhere near the navbar.
-  { label: 'Questions', path: '/faq', inNavbar: false, inPalette: true, paletteOrder: 13 },
+  { label: 'FAQ', aliases: ['Frequently asked questions'], path: '/faq', inNavbar: false, inPalette: true, paletteOrder: 13 },
 ];
 
 /**

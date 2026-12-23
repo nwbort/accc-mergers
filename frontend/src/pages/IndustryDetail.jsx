@@ -7,13 +7,12 @@ import IndustryMergerGroups from '../components/IndustryMergerGroups';
 import PhaseDurationComparison from '../components/PhaseDurationComparison';
 import SearchInput from '../components/SearchInput';
 import SEO from '../components/SEO';
-import TrackButton from '../components/TrackButton';
+import IndustryTrackButton from '../components/IndustryTrackButton';
 import Breadcrumb from '../components/Breadcrumb';
 import DetailStatGrid from '../components/DetailStatGrid';
 import { API_ENDPOINTS } from '../config';
 import { useFetchData } from '../hooks/useFetchData';
 import { useDecodedParam } from '../hooks/useDecodedParam';
-import { useTracking } from '../context/TrackingContext';
 import { industryPath } from '../utils/slug';
 import { readIndustryNode } from '../utils/industryNode';
 import { industryMeta } from '../utils/pageMeta';
@@ -59,7 +58,6 @@ function IndustryDetail() {
     data ? { cacheKey: DASHBOARD_STATS_KEY } : {}
   );
 
-  const { isIndustryTracked, toggleIndustryTracking } = useTracking();
 
   // Local free-text filter for the merger list on this page; reset when
   // navigating to another industry.
@@ -109,7 +107,6 @@ function IndustryDetail() {
   const meta = industryMeta(data, decodedCode, indexName);
   const industryName = meta.name;
 
-  const following = isIndustryTracked(decodedCode);
 
   const levelLabel = meta.levelLabel;
   const ancestors = data.ancestors || [];
@@ -195,17 +192,9 @@ function IndustryDetail() {
                 ANZSIC {levelLabel ? `${levelLabel.toLowerCase()} ` : 'code: '}{decodedCode} · {mergers.length} merger{mergers.length !== 1 ? 's' : ''}
               </p>
             </div>
-            <TrackButton
-              active={following}
-              onClick={() => toggleIndustryTracking(decodedCode, industryName)}
-              activeLabel="Following"
-              inactiveLabel="Follow"
-              activeAriaLabel="Stop following this industry"
-              inactiveAriaLabel="Follow this industry for new filings and determinations"
-              title="Get notified when a new merger is filed or a determination is published in this industry"
-            />
+            <IndustryTrackButton code={decodedCode} name={industryName} />
           </div>
-          {/* Below the heading row rather than beside the Follow button, so it
+          {/* Below the heading row rather than beside the Track button, so it
               spans the card. Same text and classes as prerender.js's
               industryBody (DETAIL_SUMMARY). */}
           {meta.summary && (

@@ -236,13 +236,13 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
             for listing in review.get('listings') or []:
                 if not listing.get('hearing'):
                     continue
-                parsed = parse_iso_datetime(listing.get('date'))
-                if parsed is None or parsed.replace(tzinfo=None) < now:
+                day = _calendar_day(listing.get('date'))
+                if day is None or day < sydney_today:
                     continue
                 events.append({
                     "type": "federal_court_hearing",
                     "event_type_display": "Federal Court hearing",
-                    "date": parsed.strftime('%Y-%m-%dT12:00:00Z'),
+                    "date": f"{day.isoformat()}T12:00:00Z",
                     "merger_id": m['merger_id'],
                     "merger_name": m['merger_name'],
                     "status": m.get('status'),

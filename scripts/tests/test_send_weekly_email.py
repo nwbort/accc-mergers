@@ -9,6 +9,7 @@ as an unconditional one in both the lede and the tables.
 import json
 import re
 import sys
+import time
 import unittest.mock
 
 import pytest
@@ -19,6 +20,7 @@ sys.modules.setdefault('markdownify', unittest.mock.MagicMock())
 sys.modules.setdefault('requests', unittest.mock.MagicMock())
 
 from scripts import send_weekly_email as swe
+from scripts.constants import merger_status
 
 
 def _cleared(merger_id, name, has_conditions=False, **overrides):
@@ -189,7 +191,8 @@ class TestDecisionRows:
 
 class TestDecisionOrder:
     """Tribunal, then public benefit, phase 2, phase 1, waiver; within each
-    group declines and referrals to phase 2, then ceased, then clearances."""
+    group declines and referrals to phase 2, then public benefit applications
+    and ceased assessments, then clearances."""
 
     def _order(self, **buckets):
         digest = _digest()
@@ -240,6 +243,17 @@ class TestDecisionOrder:
             }],
         )
         assert order == ['P2-NO', 'P2-CEASED', 'P2-OK']
+
+    def test_public_benefit_application_sits_between_that_phases_outcomes(self):
+        order = self._order(
+            deals_cleared=[_cleared('PB-OK', 'PB ok', public_benefits_determination='Approved')],
+            deals_declined=[
+                _cleared('PB-NO', 'PB no', public_benefits_determination='Not approved'),
+                _cleared('P2-NO', 'Phase 2 no', phase_2_determination='Not approved'),
+            ],
+            deals_to_public_benefit=[{'merger_id': 'PB-NEW', 'merger_name': 'Applied'}],
+        )
+        assert order == ['PB-NO', 'PB-NEW', 'PB-OK', 'P2-NO']
 
     def test_tribunal_row_states_the_outcome(self):
         digest = _digest()
@@ -680,3 +694,76 @@ def test_the_tribunal_chip_says_what_stands(outcome, stands, conditions, chip, p
 def test_the_text_email_opens_with_the_tribunal_decision():
     lines = swe.build_text_email(_catch_up(_tribunal_decided())).splitlines()
     assert 'Competition Tribunal affirms ACCC decision not to clear Coles – Kalgoorlie.' in lines[:6]
+
+
+def test_deals_to_public_benefit_appear_in_html_and_text_bodies():
+    pb_deal = {
+        "merger_id": "MN-65005",
+        "merger_name": "IAG – RAC Insurance",
+        "stage": merger_status.PUBLIC_BENEFIT_STAGE,
+        "public_benefit_application_date": "2026-10-12T12:00:00Z",
+    }
+    digest = {
+        "period_start": "2026-10-12T00:00:00+11:00",
+        "period_end": "2026-10-18T23:59:59+11:00",
+        "new_deals_notified": [],
+        "deals_cleared": [],
+        "deals_referred_to_phase_2": [],
+        "deals_to_public_benefit": [pb_deal],
+        "deals_declined": [],
+        "ongoing_phase_1": [],
+        "ongoing_phase_2": [],
+    }
+    # The Decisions section alone: the scoreboard also says "To public benefit".
+    decisions = swe.build_decisions(digest)
+    assert "IAG – RAC Insurance" in decisions
+    assert "To public benefit" in decisions
+    assert "Public benefit application &middot; 12 Oct 2026" in decisions
+    assert decisions in swe.build_html_email(digest)
+
+    text = swe.build_text_email(digest)
+    assert "TO PUBLIC BENEFIT PHASE" in text
+    assert "IAG – RAC Insurance" in text
+    assert "12 Oct 2026" in text
+
+
+@pytest.mark.parametrize("bucket, heading, determination", [
+    ("deals_cleared", "MERGERS APPROVED", "Approved"),
+    ("deals_declined", "MERGERS DECLINED", "Not approved"),
+])
+def test_text_email_falls_back_to_phase_2_determination_date(bucket, heading, determination):
+    digest = _digest()
+    digest[bucket] = [{
+        "merger_id": "MN-65005",
+        "merger_name": "IAG – RAC Insurance",
+        "stage": merger_status.PUBLIC_BENEFIT_STAGE,
+        # The application clears the headline determination and its date.
+        "determination_publication_date": None,
+        "phase_2_determination_date": "2026-03-04T12:00:00Z",
+        "phase_2_determination": determination,
+    }]
+    text = swe.build_text_email(digest)
+    row = next(
+        line for line in text.split(heading)[1].splitlines()
+        if line.startswith("IAG – RAC Insurance")
+    )
+    assert row.split("|")[1].strip() == "4 Mar 2026"
+
+
+@pytest.fixture
+def auckland_host():
+    """Run on a host east of Sydney, then put the process's zone back."""
+    if not hasattr(time, "tzset"):
+        pytest.skip("needs time.tzset")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("TZ", "Pacific/Auckland")
+        time.tzset()
+        yield
+    time.tzset()
+
+
+def test_format_date_keeps_a_bare_calendar_day_on_a_host_east_of_sydney(auckland_host):
+    assert swe.format_date("2026-12-22") == "22 Dec 2026"
+    assert swe.format_date("2026-07-15") == "15 Jul 2026"
+    # One that does carry a zone is still converted: 14:00Z is the next day.
+    assert swe.format_date("2026-12-22T14:00:00Z") == "23 Dec 2026"

@@ -2,6 +2,7 @@ import { useState, Fragment } from 'react';
 import { useSearchParams } from 'react-router';
 import LoadingSpinner, { Spinner } from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
+import IndustryTrackButton from '../components/IndustryTrackButton';
 import IndustryMergerGroups from '../components/IndustryMergerGroups';
 import Treemap from '../components/Treemap';
 import SearchInput from '../components/SearchInput';
@@ -228,11 +229,14 @@ function Industries() {
           </caption>
           <thead>
             <tr className="bg-surface-container-low">
-              <th className={`px-6 py-3.5 text-left ${SECTION_HEADING}`}>
+              <th className={`px-4 sm:px-6 py-3.5 text-left ${SECTION_HEADING}`}>
                 Industry name
               </th>
-              <th className={`px-6 py-3.5 text-left ${SECTION_HEADING}`}>
-                Mergers &amp; share of all {typeConfig.noun}
+              <th className={`px-2 sm:px-6 py-3.5 text-left ${SECTION_HEADING}`}>
+                Mergers<span className="hidden sm:inline"> &amp; share of all {typeConfig.noun}</span>
+              </th>
+              <th className="py-3.5 pr-4 sm:pr-6">
+                <span className="sr-only">Track</span>
               </th>
             </tr>
           </thead>
@@ -251,29 +255,26 @@ function Industries() {
               return (
                 <Fragment key={industry.code}>
                   <tr
-                    className="hover:bg-gray-900/[0.04] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    // The whole row is a pointer shortcut; the name is the
+                    // button a keyboard or screen reader uses, so the Track
+                    // button isn't nested inside another one.
+                    className="hover:bg-gray-900/[0.04] cursor-pointer transition-colors"
                     onClick={() => toggleIndustry(industry.code, industry.name)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleIndustry(industry.code, industry.name);
-                      }
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    aria-expanded={isExpanded}
-                    aria-controls={`industry-details-${industry.code}`}
                   >
-                    <td className="px-6 py-4 text-sm text-gray-900">
-                      <div className="flex items-center">
+                    <td className="px-4 sm:px-6 py-4 text-sm text-gray-900">
+                      <button
+                        type="button"
+                        className="flex items-center text-left rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-expanded={isExpanded}
+                        aria-controls={isExpanded ? `industry-details-${industry.code}` : undefined}
+                      >
                         <svg
-                          className={`w-4 h-4 mr-2.5 text-gray-500 transition-transform duration-200 ${
+                          className={`w-4 h-4 mr-2.5 shrink-0 text-gray-500 transition-transform duration-200 ${
                             isExpanded ? 'transform rotate-90' : ''
                           }`}
                           fill="currentColor"
                           viewBox="0 0 20 20"
-                          role="img"
-                          aria-label={isExpanded ? 'Collapse industry details' : 'Expand industry details'}
+                          aria-hidden="true"
                         >
                           <path
                             fillRule="evenodd"
@@ -281,16 +282,16 @@ function Industries() {
                             clipRule="evenodd"
                           />
                         </svg>
-                        <span className="font-medium">{industry.name}</span>
-                      </div>
+                        <span className="font-medium [overflow-wrap:anywhere]">{industry.name}</span>
+                      </button>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-500 w-2/3">
+                    <td className="px-2 sm:px-6 py-4 text-sm text-gray-500 sm:w-3/5">
                       <div className="flex items-center gap-3">
                         <span className="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-lg text-xs font-semibold bg-primary/10 text-primary tabular-nums">
                           {industry.merger_count}
                         </span>
                         <div
-                          className="flex-1 bg-gray-100 rounded-full h-1.5 overflow-hidden"
+                          className="hidden sm:block flex-1 bg-gray-100 rounded-full h-1.5 overflow-hidden"
                           role="progressbar"
                           aria-valuenow={parseFloat(percentage)}
                           aria-valuemin={0}
@@ -302,15 +303,18 @@ function Industries() {
                             style={{ width: `${maxShareCount > 0 ? (industry.merger_count / maxShareCount) * 100 : 0}%` }}
                           />
                         </div>
-                        <span className="text-xs tabular-nums font-medium text-gray-600 w-12 text-right">{percentage}%</span>
+                        <span className="hidden sm:inline text-xs tabular-nums font-medium text-gray-600 w-12 text-right">{percentage}%</span>
                       </div>
+                    </td>
+                    <td className="py-4 pr-4 sm:pr-6 text-right" onClick={(e) => e.stopPropagation()}>
+                      <IndustryTrackButton code={industry.code} name={industry.name} compact />
                     </td>
                   </tr>
                   {isExpanded && (
                     <tr id={`industry-details-${industry.code}`}>
                       {/* max-w-0 lets the long, non-wrapping merger titles truncate
                           instead of stretching the table past the viewport on mobile. */}
-                      <td colSpan="2" className="px-6 py-5 bg-surface-container-low max-w-0">
+                      <td colSpan="3" className="px-6 py-5 bg-surface-container-low max-w-0">
                         <div className="space-y-2">
                           <p className={`${SECTION_HEADING} mb-3`}>
                             Mergers in this industry

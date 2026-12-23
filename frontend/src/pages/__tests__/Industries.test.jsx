@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import Industries from '../Industries';
+import { TrackingProvider } from '../../context/TrackingContext';
 import { dataCache } from '../../utils/dataCache';
 
 // The treemap needs ResizeObserver, which jsdom lacks, and isn't under test.
@@ -23,9 +24,11 @@ const fixture = {
 function renderPage(path = '/industries') {
   return render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={[path]}>
-        <Industries />
-      </MemoryRouter>
+      <TrackingProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <Industries />
+        </MemoryRouter>
+      </TrackingProvider>
     </HelmetProvider>
   );
 }
@@ -37,6 +40,7 @@ function rowNames() {
 describe('Industries matter-type toggle', () => {
   beforeEach(() => {
     dataCache.clear();
+    localStorage.clear();
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(fixture) })
     );
@@ -64,5 +68,20 @@ describe('Industries matter-type toggle', () => {
     renderPage('/industries?type=notifications');
     expect(await screen.findByRole('button', { name: 'Notifications', pressed: true })).toBeInTheDocument();
     expect(screen.getByText('notifications').previousSibling).toHaveTextContent('5');
+  });
+
+  it('tracks an industry from its row without unfolding it', async () => {
+    renderPage();
+    await userEvent.click(await screen.findByRole('button', { name: /^Track Coal Mining/ }));
+    expect(screen.getByRole('button', { name: 'Stop tracking Coal Mining' })).toBeInTheDocument();
+    expect(rowNames()).toHaveLength(2);
+  });
+
+  it('unfolds a row from the keyboard', async () => {
+    renderPage();
+    const row = await screen.findByRole('button', { name: 'Coal Mining' });
+    row.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(row).toHaveAttribute('aria-expanded', 'true');
   });
 });

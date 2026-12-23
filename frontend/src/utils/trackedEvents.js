@@ -140,7 +140,7 @@ export function upcomingEventsFromMerger(merger, now = new Date()) {
       appeal.hearing_end_date && appeal.hearing_end_date > appeal.hearing_date
         ? appeal.hearing_end_date
         : null;
-    if (!isDatePast(endDate || appeal.hearing_date)) {
+    if (!isDatePast(endDate || appeal.hearing_date, now)) {
       events.push({
         ...labelled('tribunal_hearing', 'Tribunal hearing', appeal.hearing_date),
         ...(endDate && { end_date: endDate }),
@@ -153,7 +153,7 @@ export function upcomingEventsFromMerger(merger, now = new Date()) {
   if (merger.under_appeal && appeal) {
     (appeal.listings || []).forEach((listing) => {
       if (!listing.date || listing.date === appeal.hearing_date) return;
-      if (isDatePast(listing.date)) return;
+      if (isDatePast(listing.date, now)) return;
       events.push({
         ...labelled('tribunal_hearing', 'Tribunal hearing', listing.date),
         tribunal_number: appeal.tribunal_number,
@@ -163,7 +163,7 @@ export function upcomingEventsFromMerger(merger, now = new Date()) {
     });
     // The last day the Tribunal has to decide. An extension moves it, and so
     // makes it news again, as with the ACCC's own deadlines.
-    if (appeal.decision_due_date && !isDatePast(appeal.decision_due_date)) {
+    if (appeal.decision_due_date && !isDatePast(appeal.decision_due_date, now)) {
       events.push({
         ...labelled('tribunal_decision_due', 'Tribunal decision due', appeal.decision_due_date),
         tribunal_number: appeal.tribunal_number,
@@ -180,7 +180,7 @@ export function upcomingEventsFromMerger(merger, now = new Date()) {
       if (review.status === JUDICIAL_REVIEW_STATUS.CONCLUDED) return;
       (review.listings || []).forEach((listing) => {
         if (!listing.hearing || !listing.date) return;
-        if (new Date(listing.date) <= now) return;
+        if (isDatePast(listing.date, now)) return;
         events.push({
           ...labelled('federal_court_hearing', 'Federal Court hearing', listing.date),
           case_number: review.case_number,
@@ -201,7 +201,7 @@ export function upcomingEventsFromMerger(merger, now = new Date()) {
   if (merger.status === MERGER_STATUS.ASSESSMENT_SUSPENDED) return events;
   if (merger.status === MERGER_STATUS.ASSESSMENT_CEASED) return events;
 
-  const future = (date) => date && new Date(date) > now;
+  const future = (date) => date && !isDatePast(date, now);
 
   if (future(merger.end_of_determination_period)) {
     const label = merger.public_benefit_in_progress

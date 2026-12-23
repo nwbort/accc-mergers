@@ -986,6 +986,6 @@ export const STATIC_PAGE_META = {
   },
   '/faq': {
     title: 'Frequently Asked Questions',
-    description: 'How to follow a merger or an industry on mergers.fyi.',
+    description: 'How to track a merger or an industry on mergers.fyi.',
   },
 };

@@ -16,8 +16,8 @@
  *   GITHUB_REPO      — "owner/repo" to dispatch to
  *   ALLOWED_SENDERS  — comma-separated allowlist of sender addresses/domains
  *                      for the ACCC mailing list (blank/unset = reject all
- *                      senders, logging a warning), checked against both the
- *                      envelope sender and the From: header
+ *                      senders, logging a warning), checked against the
+ *                      DMARC-authenticated From: address
  */
 
 import PostalMime from "postal-mime";
@@ -30,11 +30,103 @@ const DISPATCH_EVENT_TYPE = "new_merger_detected";
 // since the register has used other two-letter prefixes historically.
 const MATTER_ID_RE = /\b[A-Z]{2}-\d{5}\b/g;
 
-// Pulls the bare address out of either a plain "user@domain" string or a
-// display-name form like "ACCC <user@domain>".
-function extractAddress(value) {
-  const match = (value || "").match(/<([^>]+)>/);
-  return (match ? match[1] : value || "").trim().toLowerCase();
+// The authserv-id Email Routing puts on the Authentication-Results it adds.
+const AUTHSERV_ID = "mx.cloudflare.net";
+
+// Drops RFC 5322 quoted strings and (nested) comments in a single left-to-right
+// pass so quotes inside comments, parens inside quotes, and backslash escapes
+// inside either can't desynchronise the parser. Returns "" (fail closed) on
+// unbalanced quotes or parentheses.
+function stripQuotedAndComments(value) {
+  const input = String(value || "");
+  let out = "";
+  let inQuotes = false;
+  let commentDepth = 0;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (inQuotes) {
+      if (ch === "\\") {
+        if (i + 1 >= input.length) return "";
+        i += 1;
+      } else if (ch === '"') {
+        inQuotes = false;
+        out += " ";
+      }
+      continue;
+    }
+    if (commentDepth > 0) {
+      if (ch === "\\") {
+        if (i + 1 >= input.length) return "";
+        i += 1;
+      } else if (ch === "(") {
+        commentDepth += 1;
+      } else if (ch === ")") {
+        commentDepth -= 1;
+        if (commentDepth === 0) out += " ";
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === "(") {
+      commentDepth = 1;
+    } else if (ch === ")") {
+      return "";
+    } else {
+      out += ch;
+    }
+  }
+
+  if (inQuotes || commentDepth !== 0) return "";
+  return out.trim();
+}
+
+// Pulls the address out of a From: value, either a bare "user@domain" or a
+// display-name form like "ACCC <user@domain>". Anything else (several
+// addresses, a second <...>, trailing text) returns "" rather than a guess.
+export function extractAddress(value) {
+  const match = stripQuotedAndComments(value).match(
+    /^(?:[^<>,;:()"]*<([^\s<>@,;:()"]+@[^\s<>@,;:()"]+)>|([^\s<>@,;:()"]+@[^\s<>@,;:()"]+))$/
+  );
+  return match ? (match[1] || match[2]).toLowerCase() : "";
+}
+
+// The From: address of a parsed email if Email Routing's DMARC check passed
+// for it, else "". `headers` is postal-mime's ordered [{ key, value }] list.
+//
+// Only the first Authentication-Results field counts: Email Routing prepends
+// its own, and any later one came with the message, so the sender may have
+// written it. message.headers.get() can't be used for this, since it joins the
+// repeated fields into one string. See
+// https://developers.cloudflare.com/email-service/api/route-emails/email-handler/#authentication-results
+//
+// DMARC is the only result used because it is the only one tied to the From:
+// address: an SPF or DKIM pass can be for the sender's own, unrelated domain.
+export function authenticatedFrom(headers) {
+  const fromHeaders = headers.filter((h) => h.key === "from");
+  if (fromHeaders.length !== 1) return "";
+  const address = extractAddress(fromHeaders[0].value);
+  if (!address) return "";
+
+  const results = headers.find((h) => h.key === "authentication-results");
+  const [authservId, ...methods] = stripQuotedAndComments(results?.value)
+    .toLowerCase()
+    .split(";")
+    .map((part) => part.trim());
+  if (authservId.split(/\s+/)[0] !== AUTHSERV_ID) return "";
+
+  const dmarc = methods.filter((method) => /^dmarc\s*=/.test(method));
+  if (dmarc.length !== 1 || !/^dmarc\s*=\s*pass(?:\s|$)/.test(dmarc[0])) return "";
+
+  // Where the result names the domain it checked, it must match the From:
+  // domain. Fail closed if header.from= is duplicated or had a quoted/empty
+  // value stripped away.
+  const headerFromProps = [...dmarc[0].matchAll(/(?:^|\s)header\.from\s*=\s*([^\s;]*)/g)];
+  if (headerFromProps.length > 1) return "";
+  if (headerFromProps.length === 1 && headerFromProps[0][1] !== address.split("@")[1]) return "";
+
+  return address;
 }
 
 // Extracts the distinct matter IDs mentioned in the email body, in the order
@@ -44,7 +136,7 @@ export function extractMatterIds(text) {
   return [...new Set((text || "").match(MATTER_ID_RE) || [])];
 }
 
-export function isAllowedSender(candidates, allowedSendersVar) {
+export function isAllowedSender(address, allowedSendersVar) {
   const allowed = (allowedSendersVar || "")
     .split(",")
     .map((s) => s.trim().toLowerCase())
@@ -54,43 +146,42 @@ export function isAllowedSender(candidates, allowedSendersVar) {
   // ALLOWED_SENDERS can't silently let spoofed mail trigger pipeline runs.
   if (allowed.length === 0) return false;
 
-  return candidates.some((candidate) =>
-    allowed.some((entry) =>
-      entry.startsWith("@") ? candidate.endsWith(entry) : candidate === entry
-    )
+  return allowed.some((entry) =>
+    entry.startsWith("@") ? address.endsWith(entry) : address === entry
   );
 }
 
 export default {
   async email(message, env, ctx) {
-    // The envelope sender (message.from) and the From: header can differ for
-    // bulk mail senders — check both against the allowlist.
-    const envelopeFrom = extractAddress(message.from);
-    const headerFrom = extractAddress(message.headers.get("from"));
+    const from = message.headers.get("from") || message.from;
     const subject = message.headers.get("subject") || "(no subject)";
 
-    if (!isAllowedSender([envelopeFrom, headerFrom], env.ALLOWED_SENDERS)) {
+    // message.raw is the full raw MIME stream - parse it for the ordered header
+    // fields the sender check needs and the body the matter IDs come from.
+    let email;
+    try {
+      email = await PostalMime.parse(message.raw);
+    } catch (err) {
+      console.warn(`Ignoring email — could not parse it to verify the sender: ${err}`);
+      return;
+    }
+
+    // The envelope sender (message.from) is never checked: it is as forgeable
+    // as the From: header, and DMARC doesn't vouch for it.
+    const sender = authenticatedFrom(email.headers);
+    if (!isAllowedSender(sender, env.ALLOWED_SENDERS)) {
+      const authResults = email.headers.find((h) => h.key === "authentication-results");
       const reason = env.ALLOWED_SENDERS
-        ? `unrecognised sender (envelope: ${envelopeFrom}, header: ${headerFrom})`
+        ? `unrecognised or unauthenticated sender (envelope: ${message.from}, header: ${from}, ` +
+          `authentication-results: ${authResults?.value || "none"})`
         : "ALLOWED_SENDERS is not configured";
       console.warn(`Ignoring email — ${reason}`);
       return;
     }
 
-    const from = message.headers.get("from") || message.from;
-
     console.log(`ACCC register update email received from ${from}: ${subject}`);
 
-    // message.raw is the full raw MIME stream (headers not pre-parsed into a
-    // body) - parse it to get the plain-text body so we can pull out which
-    // matter(s) the email is actually about.
-    let matterIds = [];
-    try {
-      const email = await PostalMime.parse(message.raw);
-      matterIds = extractMatterIds(email.text || email.html || "");
-    } catch (err) {
-      console.warn(`Failed to parse email body for matter IDs: ${err}`);
-    }
+    const matterIds = extractMatterIds(email.text || email.html || "");
 
     const resp = await fetch(
       `https://api.github.com/repos/${env.GITHUB_REPO}/dispatches`,

@@ -355,6 +355,48 @@ describe('MergerTimeline', () => {
       expect(parseFloat(band.style.left)).toBeCloseTo((14 / 44) * 100, 1);
     });
 
+    it('starts the held band after the gap beyond the today handle, at any hour', () => {
+      // 9am and 11pm on 1 June in Sydney.
+      for (const now of ['2026-05-31T23:00:00Z', '2026-06-01T13:00:00Z']) {
+        vi.setSystemTime(new Date(now));
+        const { unmount } = render(
+          <MergerTimeline
+            merger={{
+              ...running,
+              phase_1_estimate: { expected_business_days: 18, range_business_days: [5, 20] },
+            }}
+          />
+        );
+        const band = screen.getByLabelText(/Expected determination/);
+        expect(band.style.left).toBe(screen.getByLabelText('Today').style.left);
+        expect(band.style.clipPath).toContain('6px');
+        unmount();
+      }
+    });
+
+    it('still shows a sliver of the band on the last day of its window', () => {
+      // 10 business days from 18 May is 2 June: all the width is behind today.
+      vi.setSystemTime(new Date('2026-06-02T00:00:00Z'));
+      render(
+        <MergerTimeline
+          merger={{
+            ...running,
+            phase_1_estimate: { expected_business_days: 8, range_business_days: [5, 10] },
+          }}
+        />
+      );
+      const band = screen.getByLabelText(/Expected determination/);
+      expect(parseFloat(band.style.width)).toBe(0);
+      // More than the 6px its clip path takes off the front.
+      expect(parseFloat(band.style.minWidth)).toBe(10);
+    });
+
+    it('marks today at the very start on the day of notification', () => {
+      vi.setSystemTime(new Date('2026-05-18T00:00:00Z'));
+      render(<MergerTimeline merger={running} />);
+      expect(screen.getByLabelText('Today').style.left).toBe('0%');
+    });
+
     it('falls back to the point estimate when the range has no width', () => {
       render(
         <MergerTimeline

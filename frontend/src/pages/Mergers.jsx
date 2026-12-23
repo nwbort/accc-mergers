@@ -7,6 +7,7 @@ import ErrorMessage from '../components/ErrorMessage';
 import MergerListCard from '../components/MergerListCard';
 import MergerListTable from '../components/MergerListTable';
 import DateRangeFilter from '../components/DateRangeFilter';
+import IndustryMatches from '../components/IndustryMatches';
 import SEO from '../components/SEO';
 import { useFetchData } from '../hooks/useFetchData';
 import { useTracking } from '../context/TrackingContext';
@@ -532,6 +533,8 @@ function Mergers() {
             </div>
           )}
         </div>
+
+        <IndustryMatches key={`${urlSearch}|${industryFilter}`} query={urlSearch} division={industryFilter} />
 
         {/* Results count, view & sort */}
         {/* One line at every width: on phones the count drops to "50 of

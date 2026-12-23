@@ -35,7 +35,7 @@ _MATTERS_HEADING_NORM = 'matters the accc intends to investigate in phase 2'
 
 # U+F0B7 / U+F0A7 are Wingdings-style bullets some older Word-exported
 # notices use in place of a real bullet glyph.
-_BULLET_CHARS = ('•', '▪', '◦', chr(0xF0B7), chr(0xF0A7))
+_BULLET_CHARS = ('•', '▪', chr(0xF0B7), chr(0xF0A7))
 
 # Word's second-level bullet is a Courier "o" (or a real "◦"), which pdfplumber
 # extracts as a literal letter, usually on a line of its own because the glyph
@@ -76,6 +76,8 @@ class _MattersBoxBuilder:
         self.in_box = False
         self._items: List[str] = []
         self._item_buffer: Optional[str] = None
+        # The open item is a sub-bullet that had no bullet above it.
+        self._item_is_orphan = False
         self._sub_items: List[str] = []
         self._sub_buffer: Optional[str] = None
         self._box_heading: Optional[str] = None
@@ -97,6 +99,7 @@ class _MattersBoxBuilder:
             elif text:
                 self._items.append(text)
         self._item_buffer = None
+        self._item_is_orphan = False
         self._sub_items = []
 
     def _flush_box(self):
@@ -126,9 +129,12 @@ class _MattersBoxBuilder:
                 self._item_buffer = (item_text if item_text is not None else text).strip()
                 return
             if ctype == 'sub_bullet':
-                if self._item_buffer is None:
-                    # A sub-bullet with no bullet above it: treat it as one.
+                if self._item_buffer is None or self._item_is_orphan:
+                    # A sub-bullet with no bullet above it: treat it as one,
+                    # and those after it as its siblings, not its children.
+                    self._flush_item()
                     self._item_buffer = (item_text or '').strip()
+                    self._item_is_orphan = True
                     return
                 self._flush_sub_item()
                 self._sub_buffer = (item_text or '').strip()

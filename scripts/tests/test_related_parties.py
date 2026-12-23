@@ -748,3 +748,18 @@ def test_rejected_cluster_is_not_suggested_again_until_it_grows():
 
     mergers.append(_merger("MN-3", targets=[{"name": "Eurazeo Holdings", "identifier": "692 030 992"}]))
     assert len(drp.find_candidates(mergers, [], rejected=rejected)) == 1
+
+
+def test_squash_name_folds_accents_and_preserves_non_latin_scripts():
+    assert drp._squash_name("L'Oréal Australia") == drp._squash_name("L'Oreal Australia")
+    assert drp._squash_name("東京株式会社 Ltd") != drp._squash_name("大阪株式会社 Ltd")
+
+
+def test_squash_name_only_folds_accents_on_latin_letters():
+    # Combining marks outside Latin are spelling, not accents.
+    assert drp._squash_name("ガス Ltd") != drp._squash_name("カス Ltd")
+    assert drp._squash_name("हिन्दी") != drp._squash_name("हन्द")
+    # Composed and decomposed forms of one name still match.
+    assert drp._squash_name("Vie\u0302\u0323t") == drp._squash_name("Việt") == "viet"
+    # A trademark sign is punctuation, not the letters "tm".
+    assert drp._squash_name("Foo™ Ltd") == drp._squash_name("Foo Ltd")

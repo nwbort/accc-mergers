@@ -114,6 +114,41 @@ function renderPage(entry = '/mergers') {
   );
 }
 
+describe('industries above the merger list', () => {
+  const INDUSTRIES = {
+    industries: [
+      { code: '4000', name: 'Fuel Retailing', merger_count: 20 },
+      { code: '4123', name: 'Liquor Retailing', merger_count: 12 },
+      { code: '3911', name: 'Car Retailing', merger_count: 8 },
+    ],
+    broader: [{ code: 'G', name: 'Retail Trade', level: 'division', merger_count: 40 }],
+  };
+
+  beforeEach(() => dataCache.set('industries-list', INDUSTRIES));
+
+  it('shows the first few matches and unfolds the rest', async () => {
+    renderPage('/mergers?q=retail');
+    const section = await screen.findByRole('region', { name: 'Industries matching “retail”' });
+    expect(within(section).getAllByRole('link').map((a) => a.textContent))
+      .toEqual(['Retail Trade', 'Fuel Retailing', 'Liquor Retailing']);
+    await userEvent.click(within(section).getByRole('button', { name: 'Show all 4' }));
+    expect(within(section).getAllByRole('link')).toHaveLength(4);
+    expect(screen.getByText(shown('Showing 20 of 20 mergers'))).toBeInTheDocument();
+  });
+
+  it('tracks an industry in place', async () => {
+    renderPage('/mergers?industry=G');
+    await userEvent.click(await screen.findByRole('button', { name: /^Track Retail Trade/ }));
+    expect(screen.getByRole('button', { name: 'Stop tracking Retail Trade' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('stays out of the way when no industry matches', async () => {
+    renderPage('/mergers?q=deal');
+    await screen.findByText(shown(/^Showing/));
+    expect(screen.queryByRole('region')).not.toBeInTheDocument();
+  });
+});
+
 describe('Mergers', () => {
   it('loads the whole list in one request', async () => {
     renderPage();

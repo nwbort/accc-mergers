@@ -242,7 +242,11 @@ def subtract_business_days(end_date: datetime, n: int) -> datetime:
 
 
 def calculate_calendar_days(start_date_str: str, end_date_str: str) -> int | None:
-    """Calculate calendar days between two ISO date strings."""
+    """Calendar days between the days two ISO date strings name.
+
+    Counts dates, not 24-hour periods, so the times of day (and whether either
+    string carries a timezone) make no difference.
+    """
     if not start_date_str or not end_date_str:
         return None
 
@@ -251,6 +255,6 @@ def calculate_calendar_days(start_date_str: str, end_date_str: str) -> int | Non
         end = parse_iso_datetime(end_date_str)
         if start is None or end is None:
             return None
-        return (end - start).days
+        return end.toordinal() - start.toordinal()
     except (ValueError, AttributeError):
         return None

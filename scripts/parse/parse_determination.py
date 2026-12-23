@@ -110,10 +110,10 @@ def extract_table_content(pdf_path: str) -> List[Dict[str, str]]:
                         continue
 
                     # Check if this is a continuation of the previous row.
-                    # Handles: empty item, lowercase/whitespace start, or bullet "•"
+                    # Handles: empty item, lowercase start, or bullet "•"
                     # (bullet markers appear when a spanning row has sub-points in the
                     # item column, e.g. the "Explanation for determination" continuation rows)
-                    if table_data and (not item or item == '•' or (item and item[0].islower()) or (item and item.startswith(' '))):
+                    if table_data and (not item or item == '•' or item[0].islower()):
                         # Append to the previous row's details
                         continuation_text = (item.strip() + ' ' + details.strip()) if item else details.strip()
                         table_data[-1]['details'] += '\n' + continuation_text

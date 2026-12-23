@@ -602,7 +602,11 @@ def upload_milestone_card(client, milestone: Milestone, fallback: dict | None) -
         return fallback
 
 
-def already_posted(milestone: Milestone, recent: list[dict]) -> str | None:
+def already_posted(
+    milestone: Milestone,
+    recent: list[dict],
+    claimed: set[str] | frozenset[str] = frozenset(),
+) -> str | None:
     """The at:// URI of a recent post that already announced ``milestone``.
 
     A post is matched on its card's link (the matter) and the headline its
@@ -610,9 +614,16 @@ def already_posted(milestone: Milestone, recent: list[dict]) -> str | None:
     up to the ``: `` before the title, since one headline can be a prefix of
     another ("Cleared by the ACCC" and "... on public benefit grounds"). A
     refile also matches a post announcing it as plainly notified.
+
+    ``claimed`` holds the URIs already recorded against other milestones. Those
+    posts are spoken for: a matter's remedy offers share a card link and a
+    headline, so the first offer's post would otherwise pass for the second's.
     """
     headlines = (milestone.headline, *_HEADLINE_ALIASES.get(milestone.headline, ()))
     for post in recent:
+        uri = post.get("uri", "")
+        if uri in claimed:
+            continue
         value = post.get("value") or {}
         card = ((value.get("embed") or {}).get("external") or {}).get("uri")
         first_line = (value.get("text") or "").split("\n", 1)[0]
@@ -620,7 +631,7 @@ def already_posted(milestone: Milestone, recent: list[dict]) -> str | None:
             first_line == headline or first_line.startswith(f"{headline}: ")
             for headline in headlines
         ):
-            return post.get("uri", "")
+            return uri
     return None
 
 
@@ -730,13 +741,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Could not read back recent posts ({exc}); posting nothing.", file=sys.stderr)
         return 1
 
+    # Seeded entries have no post, so no URI.
+    claimed = {entry["uri"] for entry in state["posted"].values() if entry.get("uri")}
     fresh = []
     for milestone in due:
-        uri = already_posted(milestone, recent)
+        uri = already_posted(milestone, recent, claimed)
         if uri is None:
             fresh.append(milestone)
             continue
         state["posted"][milestone.key] = {"uri": uri, "recovered": True}
+        claimed.add(uri)
         print(f"  already posted  {milestone.key}")
     if len(fresh) < len(due):
         save_state(state)

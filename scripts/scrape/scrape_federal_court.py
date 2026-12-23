@@ -113,14 +113,20 @@ def file_ref(record: dict) -> dict | None:
 
 
 def unmirrored_urls(record: dict) -> list[str]:
-    """Every order or judgment on file that has no local copy yet."""
+    """Every order or judgment on file that has no local copy yet.
+
+    An order linked off the portal is never downloaded (see
+    :func:`download_orders`), so it doesn't count. Judgment links need no such
+    check: ``comcourts_portal.judgment_link`` builds them itself."""
     return [
         item["url"]
         for app in (record.get("portal") or {}).get("applications") or []
         for event in app.get("events") or []
         for kind in ("orders", "judgments")
         for item in event.get(kind) or []
-        if item.get("url") and not item.get("url_gh")
+        if item.get("url")
+        and not item.get("url_gh")
+        and (kind != "orders" or is_portal_url(item["url"]))
     ]
 
 
@@ -228,15 +234,15 @@ def download_orders(
                     print(f"    Warning: could not download {url}: {e}", file=sys.stderr)
                     missing.append(url)
                     continue
-                filename = order_filename(url, headers, body)
+                # The portal names the file whether or not it sent one.
+                filename = order_filename(url, headers, body) if body else None
                 if filename is None:
                     print(f"    Warning: {url} is not a document", file=sys.stderr)
                     missing.append(url)
                     continue
                 local_path = MATTERS_DIR / merger_id / filename
                 if not local_path.exists():
-                    local_path.parent.mkdir(parents=True, exist_ok=True)
-                    local_path.write_bytes(body)
+                    tribunal.save_file(local_path, [body])
                     print(f"    Downloaded {filename} ({len(body)} bytes)", flush=True)
                 order["url_gh"] = f"/mergers/{merger_id}/{tribunal.get_serve_filename(filename)}"
     return missing

@@ -97,7 +97,7 @@ const TOKEN_PATTERN = /"([^"]+)"|(\S+)/g;
  * @param {string} searchTerm - Raw search term
  * @returns {string[]} Non-empty, lowercased tokens
  */
-function tokenize(searchTerm) {
+export function tokenize(searchTerm) {
   const tokens = [];
   let match;
   while ((match = TOKEN_PATTERN.exec(searchTerm)) !== null) {
