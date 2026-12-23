@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import NotificationPanel from '../NotificationPanel';
@@ -19,10 +19,22 @@ const hearing = {
   merger_name: 'Coles – Kalgoorlie',
 };
 
+const panel = (isOpen = true) => (
+  <MemoryRouter>
+    <NotificationPanel isOpen={isOpen} onClose={() => {}} />
+  </MemoryRouter>
+);
+
 const renderPanel = (events, trackedMergerIds = ['MN-01068']) => {
   mockTracking = {
     trackedEvents: events,
     trackedMergerIds,
+    untrackMerger: vi.fn((id) => {
+      mockTracking = {
+        ...mockTracking,
+        trackedMergerIds: mockTracking.trackedMergerIds.filter((tracked) => tracked !== id),
+      };
+    }),
     trackedIndustries: [],
     trackedIndustryEvents: [],
     markEventsAsSeen: () => {},
@@ -30,11 +42,7 @@ const renderPanel = (events, trackedMergerIds = ['MN-01068']) => {
     getEventKey: (e) => `${e.merger_id}_${e.date}_${e.title}`,
     loading: false,
   };
-  render(
-    <MemoryRouter>
-      <NotificationPanel isOpen onClose={() => {}} />
-    </MemoryRouter>
-  );
+  return render(panel());
 };
 
 describe('NotificationPanel multi-day hearings', () => {
@@ -74,5 +82,71 @@ describe('NotificationPanel with nothing tracked', () => {
   it('links to the industries page from the prompt', () => {
     renderPanel([], []);
     expect(screen.getByRole('link', { name: 'industry' })).toHaveAttribute('href', '/industries');
+  });
+});
+
+describe('NotificationPanel untracking a merger', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-11-06T01:00:00Z'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const pressUntrack = () =>
+    fireEvent.click(screen.getByRole('button', { name: 'Untrack Coles – Kalgoorlie' }));
+  const undoButton = () => screen.queryByRole('button', { name: 'Undo untracking Coles – Kalgoorlie' });
+  const wait = (ms) => act(() => vi.advanceTimersByTime(ms));
+
+  it('untracks only once the time to undo has passed', () => {
+    renderPanel([hearing]);
+    pressUntrack();
+    expect(undoButton()).toHaveFocus();
+    expect(screen.queryByText('Tribunal hearing')).not.toBeInTheDocument();
+    wait(5000);
+    expect(mockTracking.untrackMerger).not.toHaveBeenCalled();
+    wait(1000);
+    expect(mockTracking.untrackMerger).toHaveBeenCalledExactlyOnceWith('MN-01068');
+    expect(screen.getByRole('dialog')).toHaveFocus();
+  });
+
+  it('keeps the merger tracked when undone', () => {
+    renderPanel([hearing]);
+    pressUntrack();
+    fireEvent.click(undoButton());
+    expect(screen.getByText('Tribunal hearing')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Untrack Coles – Kalgoorlie' })).toHaveFocus();
+    wait(10000);
+    expect(mockTracking.untrackMerger).not.toHaveBeenCalled();
+  });
+
+  it('can still be undone, and still goes through, after the panel is closed', () => {
+    const { rerender } = renderPanel([hearing]);
+    pressUntrack();
+    rerender(panel(false));
+    wait(3000);
+    rerender(panel(true));
+    expect(undoButton()).toBeInTheDocument();
+    rerender(panel(false));
+    wait(3000);
+    expect(mockTracking.untrackMerger).toHaveBeenCalledExactlyOnceWith('MN-01068');
+  });
+
+  it('leaves alone a merger untracked and tracked again elsewhere meanwhile', () => {
+    const { rerender } = renderPanel([hearing]);
+    pressUntrack();
+    mockTracking = { ...mockTracking, trackedMergerIds: [] };
+    rerender(panel(false));
+    mockTracking = { ...mockTracking, trackedMergerIds: ['MN-01068'] };
+    rerender(panel(false));
+    wait(10000);
+    expect(mockTracking.untrackMerger).not.toHaveBeenCalled();
+  });
+
+  it('drops an untracked merger at once, though its events are still being cleared', () => {
+    renderPanel([hearing], ['MN-99999']);
+    expect(screen.queryByText('Coles – Kalgoorlie')).not.toBeInTheDocument();
   });
 });
