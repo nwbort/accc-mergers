@@ -13,6 +13,7 @@ import {
   pushPermission,
   pushSupported,
   pushToken,
+  rotatePushToken,
   syncTopics,
 } from '../push/webPush';
 
@@ -103,13 +104,36 @@ export function PushProvider({ children }) {
     [trackedMergerIds, trackedIndustryCodes, autoTrackPhase2],
   );
 
+  const hasRotatedRef = useRef(false);
+
   useEffect(() => {
     if (status !== 'on' || !token) return;
+    let cancelled = false;
     const timer = setTimeout(() => {
       syncTopics(token, topicsKey ? topicsKey.split(',') : [])
-        .catch((err) => console.error('Failed to update notification topics:', err));
+        .then(() => {
+          hasRotatedRef.current = false;
+        })
+        .catch(async (err) => {
+          if (err?.status === 410 && !hasRotatedRef.current) {
+            hasRotatedRef.current = true;
+            try {
+              const fresh = await rotatePushToken();
+              if (!cancelled && fresh && fresh !== token) {
+                setToken(fresh);
+              }
+            } catch (rotateErr) {
+              console.error('Failed to rotate the stale notification token:', rotateErr);
+            }
+            return;
+          }
+          console.error('Failed to update notification topics:', err);
+        });
     }, 1000);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [status, token, topicsKey]);
 
   // The service worker's copy of the follow state. Not while the panel is

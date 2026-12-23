@@ -462,7 +462,7 @@ export function TrackingProvider({ children }) {
 
     const run = async () => {
       try {
-        const res = await fetch(API_ENDPOINTS.phase2);
+        const res = await fetch(API_ENDPOINTS.phase2, { cache: 'no-cache' });
         if (!res.ok || cancelled) return;
         const data = await res.json();
         if (cancelled) return;

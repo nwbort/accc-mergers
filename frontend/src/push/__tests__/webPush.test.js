@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { pushConfigured, syncTopics, topicChanges } from '../webPush';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { pushConfigured, syncTopics, topicChanges, workerRegistration } from '../webPush';
 
 describe('pushConfigured', () => {
   it('needs the web app config and a VAPID key', () => {
@@ -20,6 +20,76 @@ describe('topicChanges', () => {
 
   it('starts over for a new token', () => {
     expect(topicChanges({ token: 'old', topics: ['all'] }, 'new', ['all'])).toEqual({ add: ['all'], remove: [] });
+  });
+});
+
+describe('workerRegistration', () => {
+  const originalSW = navigator.serviceWorker;
+
+  afterEach(() => {
+    Object.defineProperty(navigator, 'serviceWorker', {
+      value: originalSW,
+      configurable: true,
+    });
+  });
+
+  const makeWorker = (initialState) => {
+    const listeners = new Set();
+    return {
+      state: initialState,
+      addEventListener: vi.fn((event, fn) => {
+        if (event === 'statechange') listeners.add(fn);
+      }),
+      removeEventListener: vi.fn((event, fn) => {
+        if (event === 'statechange') listeners.delete(fn);
+      }),
+      transition(nextState) {
+        this.state = nextState;
+        for (const fn of [...listeners]) fn();
+      },
+    };
+  };
+
+  const mockRegister = (registration) => {
+    Object.defineProperty(navigator, 'serviceWorker', {
+      value: { register: vi.fn(async () => registration) },
+      configurable: true,
+    });
+  };
+
+  it('resolves immediately when the installing worker is already activated', async () => {
+    const worker = makeWorker('activated');
+    const reg = { active: null, installing: worker, waiting: null };
+    mockRegister(reg);
+    await expect(workerRegistration()).resolves.toBe(reg);
+    expect(worker.addEventListener).not.toHaveBeenCalled();
+  });
+
+  it('rejects immediately when the installing worker is already redundant', async () => {
+    const worker = makeWorker('redundant');
+    mockRegister({ active: null, installing: worker, waiting: null });
+    await expect(workerRegistration()).rejects.toThrow(/redundant/i);
+  });
+
+  it('rejects and cleans up listener if the worker transitions to redundant', async () => {
+    const worker = makeWorker('installing');
+    mockRegister({ active: null, installing: worker, waiting: null });
+    const promise = workerRegistration();
+    await Promise.resolve();
+    worker.transition('redundant');
+    await expect(promise).rejects.toThrow(/redundant/i);
+    expect(worker.removeEventListener).toHaveBeenCalledTimes(1);
+  });
+
+  it('resolves and cleans up listener when the worker activates', async () => {
+    const worker = makeWorker('installing');
+    const reg = { active: null, installing: worker, waiting: null };
+    mockRegister(reg);
+    const promise = workerRegistration();
+    await Promise.resolve();
+    worker.transition('activated');
+    await expect(promise).resolves.toBe(reg);
+    expect(worker.removeEventListener).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -53,5 +123,47 @@ describe('syncTopics', () => {
     const retry = ok();
     await syncTopics('t', topics, { post: retry });
     expect(JSON.parse(retry.mock.calls[0][1].body).add).toHaveLength(10);
+  });
+
+  it('clears synced state and attaches status 410 when the Worker rejects an unknown token', async () => {
+    await syncTopics('stale', ['all'], { post: ok() });
+    expect(localStorage.getItem('merger_tracker_push_topics')).toContain('stale');
+
+    const gone = vi.fn(async () => ({ ok: false, status: 410 }));
+    await expect(syncTopics('stale', ['all', 'merger-MN-1'], { post: gone })).rejects.toMatchObject({
+      status: 410,
+    });
+    expect(localStorage.getItem('merger_tracker_push_topics')).toBeNull();
+  });
+
+  it('serialises overlapping calls so an earlier multi-batch sync cannot clobber a newer one', async () => {
+    let releaseFirstBatch;
+    let callNum = 0;
+    const post = vi.fn(async () => {
+      callNum += 1;
+      if (callNum === 1) {
+        await new Promise((resolve) => {
+          releaseFirstBatch = resolve;
+        });
+      }
+      return { ok: true };
+    });
+
+    const firstTopics = Array.from({ length: 50 }, (_, i) => `merger-MN-${String(i).padStart(5, '0')}`);
+    const first = syncTopics('t', firstTopics, { post });
+    const second = syncTopics('t', ['merger-MN-00000'], { post });
+
+    // Only the first batch of the first call should be in flight so far.
+    await Promise.resolve();
+    expect(post).toHaveBeenCalledTimes(1);
+
+    releaseFirstBatch();
+    await Promise.all([first, second]);
+
+    // Final stored topic list must reflect the second (latest) sync, not the first.
+    expect(JSON.parse(localStorage.getItem('merger_tracker_push_topics'))).toEqual({
+      token: 't',
+      topics: ['merger-MN-00000'],
+    });
   });
 });

@@ -64,12 +64,24 @@ export function needsHomeScreen() {
 export const pushPermission = () => (pushSupported() ? Notification.permission : 'default');
 export const pushEnabled = () => read(ENABLED_KEY) === 'true';
 
-async function workerRegistration() {
+export async function workerRegistration() {
   const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
   const worker = registration.installing || registration.waiting;
-  if (!registration.active && worker) {
-    await new Promise((resolve) => {
-      worker.addEventListener('statechange', () => worker.state === 'activated' && resolve());
+  if (!registration.active && worker && worker.state !== 'activated') {
+    if (worker.state === 'redundant') {
+      throw new Error('Service worker installation became redundant');
+    }
+    await new Promise((resolve, reject) => {
+      const onStateChange = () => {
+        if (worker.state === 'activated') {
+          worker.removeEventListener('statechange', onStateChange);
+          resolve();
+        } else if (worker.state === 'redundant') {
+          worker.removeEventListener('statechange', onStateChange);
+          reject(new Error('Service worker installation became redundant'));
+        }
+      };
+      worker.addEventListener('statechange', onStateChange);
     });
   }
   return registration;
@@ -89,6 +101,21 @@ export async function pushToken() {
   const registration = await workerRegistration();
   const { sdk, messaging } = await firebase();
   return sdk.getToken(messaging, { vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: registration });
+}
+
+/**
+ * Drop the cached FCM token and request a fresh one (used when the Worker
+ * reports HTTP 410 because Google no longer recognises the old token).
+ */
+export async function rotatePushToken() {
+  write(SYNCED_KEY, null);
+  try {
+    const { sdk, messaging } = await firebase();
+    await sdk.deleteToken(messaging);
+  } catch (err) {
+    console.error('Failed to delete the stale notification token:', err);
+  }
+  return pushToken();
 }
 
 /**
@@ -129,8 +156,11 @@ export function topicChanges(synced, token, wanted) {
   };
 }
 
-/** Subscribe *token* to exactly the topics in *wanted*, through the Worker. */
-export async function syncTopics(token, wanted, { post = fetch } = {}) {
+// Serialise overlapping syncTopics calls so a slower multi-batch sync cannot
+// overwrite SYNCED_KEY after a newer follow/unfollow finishes.
+let syncQueue = Promise.resolve();
+
+async function runSyncTopics(token, wanted, { post = fetch } = {}) {
   let synced = null;
   try {
     synced = JSON.parse(read(SYNCED_KEY) || 'null');
@@ -152,7 +182,14 @@ export async function syncTopics(token, wanted, { post = fetch } = {}) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
-    if (!response.ok) throw new Error(`Topic sync failed: HTTP ${response.status}`);
+    if (!response.ok) {
+      if (response.status === 410) {
+        write(SYNCED_KEY, null);
+      }
+      const err = new Error(`Topic sync failed: HTTP ${response.status}`);
+      err.status = response.status;
+      throw err;
+    }
     // Recorded batch by batch, so a failure part way only redoes the rest.
     body.add.forEach((t) => done.add(t));
     body.remove.forEach((t) => done.delete(t));
@@ -161,4 +198,11 @@ export async function syncTopics(token, wanted, { post = fetch } = {}) {
   if (!changes.length && (!synced || synced.token !== token)) {
     write(SYNCED_KEY, JSON.stringify({ token, topics: [] }));
   }
+}
+
+/** Subscribe *token* to exactly the topics in *wanted*, through the Worker. */
+export function syncTopics(token, wanted, options = {}) {
+  const run = syncQueue.then(() => runSyncTopics(token, wanted, options));
+  syncQueue = run.catch(() => {});
+  return run;
 }
