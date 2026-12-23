@@ -160,7 +160,9 @@ export async function enablePush() {
 export async function disablePush() {
   write(ENABLED_KEY, null);
   write(SYNCED_KEY, null);
-  const registration = await navigator.serviceWorker.getRegistration('/');
+  // A failed lookup mustn't cost the rest: the flags above are already gone, so
+  // nothing would come back to delete the token on a later visit.
+  const registration = await navigator.serviceWorker.getRegistration('/').catch(() => undefined);
   try {
     const { sdk, messaging } = await firebase();
     // deleteToken() takes no serviceWorkerRegistration option; on a fresh page

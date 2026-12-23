@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -51,5 +51,28 @@ describe('Firebase direct subpackages', () => {
     // @firebase/app, component registration would land in the other copy's map.
     expect(appSdk._components.has('messaging')).toBe(true);
     expect(appSdk._components.has('installations')).toBe(true);
+  });
+
+  // disablePush() sets messaging.swRegistration, an undocumented SDK field, to
+  // stop deleteToken() registering a worker this site doesn't have. Run against
+  // the real SDK, so an upgrade that renames the field fails here. There is no
+  // IndexedDB in this environment, so both calls reject further on.
+  it('deleteToken() registers its own worker only when messaging.swRegistration is unset', async () => {
+    const { deleteToken } = await import('@firebase/messaging');
+    const register = vi.fn(async () => {
+      throw new Error('404');
+    });
+    vi.stubGlobal('navigator', { serviceWorker: { register } });
+    try {
+      await expect(deleteToken({ firebaseDependencies: {} })).rejects.toThrow(/failed-service-worker-registration/);
+      expect(register).toHaveBeenCalledTimes(1);
+      expect(register.mock.calls[0][0]).toBe('/firebase-messaging-sw.js');
+
+      register.mockClear();
+      await deleteToken({ firebaseDependencies: {}, swRegistration: {} }).catch(() => {});
+      expect(register).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

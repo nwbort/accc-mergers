@@ -287,4 +287,15 @@ describe('disablePush', () => {
     expect(stub).toBeDefined();
     await expect(stub.pushManager.getSubscription()).resolves.toBeNull();
   });
+
+  it('still deletes the token when looking up the registration fails', async () => {
+    Object.defineProperty(navigator, 'serviceWorker', {
+      value: { getRegistration: vi.fn(async () => { throw new Error('lookup failed'); }) },
+      configurable: true,
+    });
+
+    await disablePush();
+
+    expect(deleteToken).toHaveBeenCalledTimes(1);
+  });
 });
