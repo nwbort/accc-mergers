@@ -319,6 +319,11 @@ class TestNoccBulletListsAndAppealConditions:
                 "Bonney Energy operates 45 retail fuel sites.",
                 "Refuel Australia operates in Western Australia.",
             ]
+            # accc-mergers-cli renders only `text`, so the bullets are there too.
+            assert block["text"] == (
+                "• Bonney Energy operates 45 retail fuel sites.\n"
+                "• Refuel Australia operates in Western Australia."
+            )
             hits = conn.execute(
                 "SELECT merger_id FROM nocc_content WHERE nocc_content MATCH 'Bonney'"
             ).fetchall()
@@ -356,3 +361,63 @@ class TestNoccBulletListsAndAppealConditions:
         rows = _rows(tmp_path, bundle, "determination, has_conditions")
         assert rows["MN-1"] == ("Approved with conditions", 1)
         assert rows["MN-2"] == ("Approved", 0)
+
+    def test_lettered_list_items_written_out(self, tmp_path):
+        items = [
+            {"letter": "a", "text": "wholesale supply"},
+            {"letter": "b", "text": "retail supply"},
+        ]
+        section = {"number": "2", "blocks": [{"type": "lettered_list", "items": items}]}
+        db_path = tmp_path / "cli.sqlite"
+        build_database(db_path, {"noccs": {"MN-1": {"sections": [section]}}})
+        conn = sqlite3.connect(db_path)
+        try:
+            raw = json.loads(conn.execute("SELECT raw_json FROM noccs").fetchone()[0])
+            indexed = conn.execute("SELECT block_text FROM nocc_content").fetchall()
+        finally:
+            conn.close()
+        block = raw["sections"][0]["blocks"][0]
+        assert block["items"] == items
+        assert block["text"] == "(a) wholesale supply\n(b) retail supply"
+        assert indexed == [(block["text"],)]
+
+    @pytest.mark.parametrize(
+        "accc, accc_conditions, appeal, expected",
+        [
+            # A conditional clearance overturned: its conditions go with it.
+            (
+                "Approved", True,
+                {"outcome": "set_aside", "effective_determination": "Not approved"},
+                ("Not approved", 0),
+            ),
+            # Affirmed without a word on conditions: the ACCC's stand.
+            (
+                "Approved", True,
+                {
+                    "outcome": "affirmed",
+                    "effective_determination": "Approved",
+                    "effective_has_conditions": None,
+                },
+                ("Approved with conditions", 1),
+            ),
+            # Withdrawn, with nothing recorded as standing: likewise.
+            ("Approved", True, {"outcome": "withdrawn"}, ("Approved with conditions", 1)),
+            # A stale flag on a refusal doesn't carry over to the clearance.
+            (
+                "Not approved", True,
+                {"outcome": "set_aside", "effective_determination": "Approved"},
+                ("Approved", 0),
+            ),
+        ],
+    )
+    def test_conditions_after_concluded_appeal(
+        self, tmp_path, accc, accc_conditions, appeal, expected
+    ):
+        merger = _merger(
+            "MN-1",
+            accc_determination=accc,
+            has_conditions=accc_conditions,
+            appeal={"status": "concluded", **appeal},
+        )
+        rows = _rows(tmp_path, {"mergers": [merger]}, "determination, has_conditions")
+        assert rows["MN-1"] == expected

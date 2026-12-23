@@ -151,18 +151,24 @@ def _join_names(items: Any, key: str = "name") -> str:
 def _effective_has_conditions(m: dict[str, Any]) -> bool:
     """Whether the standing determination carries conditions.
 
-    A concluded Competition Tribunal appeal with an explicit boolean
-    ``effective_has_conditions`` overrides ``m['has_conditions']`` (matching
-    ``frontend/src/utils/mergerOutcome.js``).
+    Mirrors ``isConditionalOutcome`` in frontend/src/utils/mergerOutcome.js.
+    Once a Tribunal appeal has concluded, conditions only survive on a
+    determination that is still "Approved"; the appeal's own boolean
+    ``effective_has_conditions`` then speaks for them, and without one the
+    ACCC's flag does, on its own clearance.
     """
+    has_conditions = bool(m.get("has_conditions"))
     appeal = m.get("appeal")
-    if (
-        isinstance(appeal, dict)
-        and appeal.get("status") == APPEAL_STATUS_CONCLUDED
-        and isinstance(appeal.get("effective_has_conditions"), bool)
-    ):
+    if not isinstance(appeal, dict) or appeal.get("status") != APPEAL_STATUS_CONCLUDED:
+        return has_conditions
+    stands = appeal.get("effective_determination")
+    if stands and stands != APPROVED:
+        return False
+    if isinstance(appeal.get("effective_has_conditions"), bool):
         return appeal["effective_has_conditions"]
-    return bool(m.get("has_conditions"))
+    if stands and m.get("accc_determination") != APPROVED:
+        return False
+    return has_conditions
 
 
 def _compute_determination(m: dict[str, Any]) -> str | None:
@@ -374,29 +380,30 @@ def _insert_questionnaire(
         )
 
 
-def _block_text(block: dict[str, Any]) -> str:
-    """Extract searchable text from a NOCC block (paragraph or bullet_list)."""
-    text = block.get("text")
-    if isinstance(text, str) and text.strip():
-        return text
-    items = block.get("items")
-    if not isinstance(items, list):
-        return ""
-    parts: list[str] = []
-    for item in items:
-        if isinstance(item, str) and item.strip():
-            parts.append(item.strip())
-        elif isinstance(item, dict):
-            if isinstance(item.get("text"), str) and item["text"].strip():
-                parts.append(item["text"].strip())
-            for sub in item.get("sub_items") or []:
-                if isinstance(sub, str) and sub.strip():
-                    parts.append(sub.strip())
-    return "\n".join(parts)
+def _block_text(block: dict[str, Any]) -> str | None:
+    """A NOCC block's text, with a list's ``items`` written out one per line.
+
+    List blocks from scripts/parse/parse_nocc.py have no ``text``: a
+    ``bullet_list`` holds strings, a ``lettered_list`` ``{letter, text}``.
+    """
+    if block.get("text") or not block.get("items"):
+        return block.get("text")
+    lines = []
+    for item in block["items"]:
+        if isinstance(item, dict):
+            marker, text = f"({item.get('letter')})", item.get("text")
+        else:
+            marker, text = "•", item
+        if text:
+            lines.append(f"{marker} {text}")
+    return "\n".join(lines)
 
 
-def _insert_nocc(conn: sqlite3.Connection, merger_id: str, n: dict[str, Any]) -> None:
+def _insert_nocc(
+    conn: sqlite3.Connection, merger_id: str, n: dict[str, Any]
+) -> None:
     sections = n.get("sections") or []
+
     normalised_sections = []
     for s in sections:
         if not isinstance(s, dict):
@@ -407,7 +414,9 @@ def _insert_nocc(conn: sqlite3.Connection, merger_id: str, n: dict[str, Any]) ->
                 continue
             entry: dict[str, Any] = {
                 "number": b.get("number"),
-                "text": b.get("text"),
+                # The CLI renders ``text`` and ignores ``items``, so a list needs
+                # both: the text to be shown at all, the items for structure.
+                "text": _block_text(b),
                 "type": b.get("type"),
             }
             if "items" in b:
@@ -440,7 +449,7 @@ def _insert_nocc(conn: sqlite3.Connection, merger_id: str, n: dict[str, Any]) ->
         section_number = str(section["number"] or "")
         section_title = section["title"] or ""
         for block in section["blocks"]:
-            text = _block_text(block)
+            text = block.get("text") or ""
             if not text.strip():
                 continue
             conn.execute(
