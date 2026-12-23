@@ -60,6 +60,49 @@ def _industry_stats(unique_mergers: list) -> dict:
     }
 
 
+def _broader_industries(mergers: list) -> list[dict]:
+    """The divisions, subdivisions and groups with mergers under them.
+
+    The ACCC tags matters almost only at the class level, so ``industries``
+    holds "Liquor Retailing" but not "Retail Trade". These are the levels
+    above, counted over their whole subtree as their own pages count them, so
+    the merger list's search can offer them too.
+
+    ANZSIC often repeats one name down several levels ("Fuel Retailing" is a
+    subdivision, a group and a class). Where the narrower node covers the very
+    same mergers the broader one is left out, so a search lists it once.
+    """
+    subtree: dict[str, set] = defaultdict(set)  # code -> {merger_id}
+    for m in mergers:
+        for tag in m.get('anzsic_codes') or []:
+            node = anzsic.get(tag.get('code', ''))
+            if node is None:
+                continue
+            for n in (node, *anzsic.ancestors(node.code)):
+                subtree[n.code].add(m['merger_id'])
+
+    hierarchy = anzsic.hierarchy()
+
+    def repeated_below(node) -> bool:
+        """Does a descendant carry the same name and the same mergers?"""
+        stack = list(node.child_codes)
+        while stack:
+            child = hierarchy[stack.pop()]
+            if child.name == node.name and subtree.get(child.code) == subtree[node.code]:
+                return True
+            stack.extend(child.child_codes)
+        return False
+
+    broader = [
+        {"code": code, "name": node.name, "level": node.level, "merger_count": len(subtree[code])}
+        for code, node in hierarchy.items()
+        if node.level != 'class' and code in subtree and not repeated_below(node)
+    ]
+    # Stable, so equal counts stay in tree order: broadest first.
+    broader.sort(key=lambda x: -x['merger_count'])
+    return broader
+
+
 def generate_index(mergers: list) -> dict:
     """Return the industries.json payload (codes + merger counts)."""
     # Group unique mergers by (code, name). Dedupe by merger_id so a merger
@@ -93,6 +136,8 @@ def generate_index(mergers: list) -> dict:
 
     return {
         "industries": industries,
+        # The levels above, for the merger list's industry search.
+        "broader": _broader_industries(mergers),
         # Number of distinct mergers tagged to at least one industry. Used as
         # the denominator for each industry's "share" so it reflects the share
         # of all mergers (shares may sum to >100% since mergers span industries).
