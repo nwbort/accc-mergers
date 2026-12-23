@@ -360,6 +360,9 @@ class TestNormalizeDetermination:
             ("APPROVED", "Approved"),
             ("DECLINED", "Declined"),
             ("Not Opposed", "Not opposed"),
+            ("Not\xa0approved", "Not approved"),
+            ("Not  approved", "Not approved"),
+            ("Not\napproved", "Not approved"),
         ],
     )
     def test_mixed_and_upper_case_determinations(self, raw, expected):
@@ -393,6 +396,16 @@ class TestExtractionEdgeCases:
         _add_synthetic_events(merger)
         assert merger["events"][0]["is_determination_event"] is True
         assert merger["events"][0]["display_title"] == "Phase 1 determination: Decision made"
+
+    @pytest.mark.parametrize("stage_html", ["", '<div class="field--name-field-acquisition-stage"></div>'])
+    def test_stage_is_kept_when_the_page_loses_it(self, stage_html):
+        from bs4 import BeautifulSoup
+        from scripts.extract_mergers import _extract_dates_and_status
+
+        soup = BeautifulSoup(f"<html><body>{stage_html}</body></html>", "lxml")
+        stored = {"merger_id": "MN-12345", "stage": "Phase 2 - detailed assessment"}
+        assert _extract_dates_and_status(soup, "MN-12345", stored)["stage"] == stored["stage"]
+        assert not _extract_dates_and_status(soup, "MN-12345", None)["stage"]
 
     def test_stageless_waiver_determination_is_not_titled_phase_1(self):
         from scripts.extract_mergers import _add_synthetic_events

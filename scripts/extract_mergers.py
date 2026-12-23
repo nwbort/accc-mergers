@@ -497,6 +497,10 @@ def _extract_dates_and_status(soup, merger_id, existing_merger_data):
 
     stage_tag = soup.find('div', class_='field--name-field-acquisition-stage')
     data['stage'] = stage_tag.get_text(strip=True, separator=' ',).replace('Stage ', '') if stage_tag else None
+    if not data['stage'] and existing_merger_data:
+        # Keep the last known stage if the tag disappears, like the deadline
+        # below: a Phase 2 determination would otherwise be filed as Phase 1.
+        data['stage'] = existing_merger_data.get('stage')
 
     end_date_tag = soup.find('div', class_='field--name-field-acccgov-end-determination')
     if end_date_tag and end_date_tag.find('time'):

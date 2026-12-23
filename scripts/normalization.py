@@ -77,6 +77,9 @@ def normalize_determination(determination: str) -> str | None:
 
     # Remove 'ACCC Determination' prefix (with or without space)
     determination = determination.replace('ACCC Determination', '').strip()
+    # A non-breaking or doubled space in "Not approved" would otherwise miss the
+    # refusal check below and match "approved", turning a refusal into a clearance
+    determination = ' '.join(determination.split())
 
     # Normalize common patterns (case-insensitive)
     # IMPORTANT: Check for "not approved" BEFORE "approved" to avoid substring match
