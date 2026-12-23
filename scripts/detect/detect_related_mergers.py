@@ -58,16 +58,30 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
 from scripts.constants import merger_status
 from scripts.constants.site import REPO as _REPO, mergers_fyi_url
-from scripts.date_utils import parse_iso_datetime as parse_date
+from scripts.date_utils import parse_iso_datetime
 from scripts.merger_filters import load_mergers
 from scripts.detect.party_matching import normalise_name
 from scripts.paths import REPO_ROOT
+
+
+def parse_date(value: str | None) -> date | None:
+    """Parse an ISO date or datetime down to its calendar date.
+
+    A filing date is only ever a day: the register gives no time, and the
+    pipeline stores it as midday UTC. Comparing days rather than instants means
+    a bare ``YYYY-MM-DD`` (naive) and a ``...T12:00:00Z`` (aware) compare
+    without a TypeError, and as equal when they are the same day. Read as
+    midnight, the bare one would sort half a day before the other.
+    """
+    dt = parse_iso_datetime(value)
+    return dt.date() if dt else None
+
 
 DEFAULT_MERGERS = REPO_ROOT / "data" / "processed" / "mergers.json"
 DEFAULT_RELATED = REPO_ROOT / "data" / "processed" / "related_mergers.json"
@@ -813,7 +827,6 @@ def main() -> int:
 
     today = None
     if args.pr_markdown or args.issue_markdown:
-        from datetime import timezone
         today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     if args.pr_markdown and candidates:

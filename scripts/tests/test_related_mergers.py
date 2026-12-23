@@ -589,3 +589,36 @@ def test_apply_suggestions_keeps_existing_labels(tmp_path):
     pairs = json.loads(path.read_text())["pairs"]
     assert pairs[0] == labelled
     assert pairs[1] == {"from": "WA-35048", "to": "WA-10054", "type": "resubmitted"}
+
+
+def test_mixed_naive_and_aware_dates_do_not_crash():
+    mergers = [
+        {
+            "merger_id": "WA-10001",
+            "merger_name": "Alpha – Beta",
+            "status": "Determined",
+            "accc_determination": "Not approved",
+            "effective_notification_datetime": "2026-01-10",
+            "acquirers": [{"name": "Alpha Pty Ltd", "identifier": "111111111"}],
+            "targets": [{"name": "Beta Pty Ltd", "identifier": "222222222"}],
+        },
+        {
+            "merger_id": "MN-10002",
+            "merger_name": "Alpha – Beta",
+            "status": "Under assessment",
+            "effective_notification_datetime": "2026-02-15T12:00:00Z",
+            "acquirers": [{"name": "Alpha Pty Ltd", "identifier": "111111111"}],
+            "targets": [{"name": "Beta Pty Ltd", "identifier": "222222222"}],
+        },
+    ]
+    candidates = drm.find_waiver_candidates(mergers, known_pairs=set(), threshold=0.70)
+    assert len(candidates) == 1
+    assert candidates[0]["source"] == "WA-10001"
+    assert candidates[0]["target"] == "MN-10002"
+
+
+def test_parse_date_reads_a_bare_date_as_the_same_day_as_midday_utc():
+    # A bare date read as midnight would sort *before* the same day's midday
+    # form, and a waiver re-filed that day would look filed after its refile.
+    assert drm.parse_date("2026-01-10") == drm.parse_date("2026-01-10T12:00:00Z")
+    assert drm.parse_date(None) is None

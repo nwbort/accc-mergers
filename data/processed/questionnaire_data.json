@@ -2340,11 +2340,7 @@
       },
       {
         "number": 2,
-        "text": "Please list any other hospitals, including day surgeries, that compete with the Calvary-operated hospitals and the Target Hospitals in the relevant geographic regions identified in response to question"
-      },
-      {
-        "number": 1,
-        "text": "Please explain your"
+        "text": "Please list any other hospitals, including day surgeries, that compete with the Calvary-operated hospitals and the Target Hospitals in the relevant geographic regions identified in response to question 1. Please explain your response and identify any services or specialities these hospitals and day surgeries compete closely on."
       },
       {
         "number": 3,
@@ -2355,7 +2351,7 @@
         "text": "Provide a brief description of your business or organisation, including any commercial relationships with Calvary and/or Healthscope."
       }
     ],
-    "questions_count": 5
+    "questions_count": 4
   },
   "MN-10042": {
     "_sha256": "76c987ef0546a92e424892a2562b951b13f9c47064730319e13af6a337218a49",
@@ -4083,11 +4079,7 @@
       },
       {
         "number": 2,
-        "text": "Please list any other hospitals, including day surgeries, that compete with the Healthe Care-operated hospitals and the Target Hospitals in the relevant geographic regions identified in response to question"
-      },
-      {
-        "number": 1,
-        "text": "Please explain your"
+        "text": "Please list any other hospitals, including day surgeries, that compete with the Healthe Care-operated hospitals and the Target Hospitals in the relevant geographic regions identified in response to question 1. Please explain your response and identify any services or specialities these hospitals and day surgeries compete closely on."
       },
       {
         "number": 3,
@@ -4098,7 +4090,7 @@
         "text": "Provide a brief description of your business or organisation, including any commercial relationships with Healthe Care and/or Healthscope."
       }
     ],
-    "questions_count": 5
+    "questions_count": 4
   },
   "MN-25062": {
     "_sha256": "001f740cf8ef0bc2d38ac5a685732f99103f562254e4adb4e8a2e077e85d6dc3",
@@ -6279,9 +6271,117 @@
             "number": 1,
             "section": "Questions for all respondents",
             "text": "Provide a brief description of your business or organisation, including any quarries (fine or coarse aggregates), RMX plants, asphalt plants or waste disposal and recycling facilities you operate, the type of products you supply and/or purchase, the area(s) you service, and any commercial relationships you have with HMA or MAAS."
+          },
+          {
+            "number": 2,
+            "section": "Questions for suppliers and customers of RMX, coarse aggregates and fine aggregates",
+            "subpoints": [
+              {
+                "letter": "a",
+                "text": "Geographic location of the relevant plants and/or quarries"
+              },
+              {
+                "letter": "b",
+                "text": "Quality and characteristics of the products supplied, such as grades of RMX, coarse aggregates and/or fine aggregates"
+              },
+              {
+                "letter": "c",
+                "text": "Other factors such as price, service quality, reliability and/or capacity"
+              }
+            ],
+            "text": "How closely do the Parties currently compete in the supply of RMX, coarse aggregates and/or fine aggregates in each of the regions they overlap in which are relevant to your business, taking into account factors such as:"
+          },
+          {
+            "number": 3,
+            "section": "RMX Coarse/fine aggregates",
+            "text": "Identify and describe the main competitors to the Parties in the supply of RMX, coarse aggregates and/or fine aggregates in each of the regions they overlap in which are relevant to your business. As part of your response, explain which competitors are the strongest and which are less strong, including reasons why with reference to the factors identified in question 2 above."
+          },
+          {
+            "number": 4,
+            "section": "RMX Coarse/fine aggregates",
+            "text": "How easy or difficult is it for a customer of HMA or MAAS to switch to a competing supplier of RMX, coarse aggregates and/or fine aggregates in the areas the Parties overlap in which are relevant to your business. Please explain any supplier capacity or availability constraints, costs (including transport costs), time delays and/or technical barriers associated with making such a switch."
+          },
+          {
+            "number": 5,
+            "section": "RMX Coarse/fine aggregates Questions for suppliers of RMX, asphalt, coarse aggregates and fine aggregates",
+            "text": "If you purchase coarse aggregates or fine aggregates from either of the Parties: Are there alternative suppliers of these products that could meet your requirements if you could no longer purchase from the Parties? Please identify the location(s) you acquire these products in, and explain the reasons why or why not."
+          },
+          {
+            "bullets": [
+              "RMX in Greater Melbourne and Geelong, Central Queensland (Rockhampton and Blackwater), NSW (Tamworth, Dubbo, Illawarra and Shoalhaven)",
+              "Coarse aggregates in Greater Melbourne, Central Queensland (Biloela), South East Queensland, NSW (Dubbo, Illawarra and Shoalhaven)",
+              "Fine aggregates in Greater Melbourne"
+            ],
+            "number": 6,
+            "section": "RMX Coarse/fine aggregates Questions for suppliers of RMX, asphalt, coarse aggregates and fine aggregates",
+            "text": "If you supply coarse aggregates or fine aggregates to either of the Parties:"
+          },
+          {
+            "number": 7,
+            "section": "RMX Coarse/fine aggregates Questions for suppliers of RMX, asphalt, coarse aggregates and fine aggregates",
+            "subpoints": [
+              {
+                "letter": "a",
+                "text": "How prices are offered to customers (e.g. list prices, tender prices, formula-based prices)"
+              },
+              {
+                "letter": "b",
+                "text": "What factors influence the prices offered to customers (e.g. input costs, transport costs, type of customer, presence of competitors)"
+              },
+              {
+                "letter": "c",
+                "text": "At what level of your business pricing decisions are typically made, including the extent of pricing variation across locations/regions"
+              }
+            ],
+            "text": "Describe how prices for RMX, coarse aggregates and/or fine aggregates are typically determined in each of the regions the Parties overlap in which are relevant to your business. In your response, please address:"
+          },
+          {
+            "number": 8,
+            "section": "RMX Coarse/fine aggregates",
+            "text": "Describe barriers a business may face in commencing or increasing supply of RMX, coarse aggregates and/or fine aggregates in each of the regions the Parties overlap in which are relevant to your business (for example, investment costs, regulatory barriers and/or access to suitable sites)."
+          },
+          {
+            "number": 9,
+            "section": "RMX Coarse/fine aggregates Questions for suppliers and customers of asphalt and/or waste disposal and recycling services",
+            "text": "The Parties also overlap in the supply of asphalt in Greater Melbourne and South East Queensland, and in the supply of waste disposal and recycling services in Greater Melbourne. Explain how closely the Parties compete in the supply of each product and/or service and identify and describe their main competitors."
+          },
+          {
+            "number": 10,
+            "section": "Asphalt Waste disposal and recycling Questions for all respondents",
+            "text": "Outline any concerns regarding the impact of the Acquisition on competition."
+          },
+          {
+            "number": 11,
+            "section": "Asphalt Waste disposal and recycling Questions for all respondents",
+            "text": "Provide any additional information or comments that you consider relevant to the ACCC\u2019s assessment of the Acquisition."
+          },
+          {
+            "number": 12,
+            "section": "Questions about the proposed divestitures",
+            "text": "Describe the extent to which HMA\u2019s proposed divestitures would address any concerns you have in relation to the Acquisition."
+          },
+          {
+            "number": 13,
+            "section": "Questions about the proposed divestitures",
+            "text": "Provide your views whether HMA\u2019s proposed divestitures are likely to attract a suitable purchaser, and the qualities a suitable purchaser should possess."
+          },
+          {
+            "number": 14,
+            "section": "Questions about the proposed divestitures",
+            "text": "Provide your views on whether Corbet\u2019s Group is a suitable purchaser of the proposed divestitures."
+          },
+          {
+            "number": 15,
+            "section": "Questions about the proposed divestitures",
+            "text": "Provide your views on any factors that may impact effective implementation of the proposed divestitures e.g., any third-party consents (including regulatory) required."
+          },
+          {
+            "number": 16,
+            "section": "Questions about the proposed divestitures",
+            "text": "Provide any additional information or comments you consider relevant to the ACCC's consideration of the proposed divestitures."
           }
         ],
-        "questions_count": 1
+        "questions_count": 16
       }
     ],
     "deadline": "7 July 2026",
@@ -10606,6 +10706,144 @@
   },
   "MN-85006": {
     "_sha256": "ca558bf981bf0009d803a413ed8396586f806b898d13dfa0476ba7d6a38dbb75",
+    "all_questionnaires": [
+      {
+        "_sha256": "ca558bf981bf0009d803a413ed8396586f806b898d13dfa0476ba7d6a38dbb75",
+        "deadline": "7 April 2026",
+        "deadline_iso": "2026-04-07",
+        "file_name": "Apollo - Molycop.pdf",
+        "file_path": "matters/MN-85006/Apollo - Molycop.pdf",
+        "questions": [
+          {
+            "number": 1,
+            "section": "Questions for all stakeholders",
+            "text": "Outline any concerns regarding the impact of the Acquisition on competition."
+          },
+          {
+            "number": 2,
+            "section": "Questions for all stakeholders",
+            "text": "Provide a brief description of your business or organisation, including any commercial relationships with Tega and/or Molycop."
+          },
+          {
+            "number": 3,
+            "section": "Questions for all stakeholders",
+            "text": "Identify alternative suppliers of grinding media in Australia and explain how their offering compares to Molycop\u2019s."
+          },
+          {
+            "number": 4,
+            "section": "Questions for all stakeholders",
+            "text": "Discuss the extent to which imported grinding media and mill liners are suitable alternatives to domestically manufactured products."
+          },
+          {
+            "number": 5,
+            "section": "Questions for all stakeholders",
+            "text": "Do customers procure grinding media and mill liners at the same time, or separately from one another? Explain whether it would be practical to procure the products together."
+          },
+          {
+            "number": 6,
+            "section": "Questions for all stakeholders",
+            "text": "Provide any additional information or comments that you consider relevant to the ACCC\u2019s assessment of the Acquisition."
+          },
+          {
+            "number": 7,
+            "section": "Questions for customers",
+            "subpoints": [
+              {
+                "letter": "a",
+                "text": "type/s of grinding media you procure (e.g. forged steel balls (Small/Medium/SAG), high chrome balls, and any other grinding media)"
+              },
+              {
+                "letter": "b",
+                "text": "your current supplier/s"
+              },
+              {
+                "letter": "c",
+                "text": "other potential suppliers"
+              },
+              {
+                "letter": "d",
+                "text": "key factors that determine your choice of supplier"
+              }
+            ],
+            "text": "Outline your supply arrangements for grinding media, including:"
+          },
+          {
+            "number": 8,
+            "section": "Questions for customers",
+            "text": "Outline your supply arrangements for grinding mill liners (for SAG mills and ball mills), including a. type/s of mill liners you procure b. your current supplier/s c. other potential suppliers, and d. key factors that determine your choice of supplier."
+          }
+        ],
+        "questions_count": 8
+      },
+      {
+        "_sha256": "82c1ecc1050138b35c18a172c148457ba18fd85bdc9ce694e192c7ec593b7455",
+        "deadline": "7 April 2026",
+        "deadline_iso": "2026-04-07",
+        "file_name": "Apollo - Molycop_0_0.pdf",
+        "file_path": "matters/MN-85006/Apollo - Molycop_0_0.pdf",
+        "questions": [
+          {
+            "number": 1,
+            "section": "Questions for all stakeholders",
+            "text": "Outline any concerns regarding the impact of the Acquisition on competition."
+          },
+          {
+            "number": 2,
+            "section": "Questions for all stakeholders",
+            "text": "Provide a brief description of your business or organisation, including any commercial relationships with Tega and/or Molycop."
+          },
+          {
+            "number": 3,
+            "section": "Questions for all stakeholders",
+            "text": "Identify alternative suppliers of grinding media in Australia and explain how their offering compares to Molycop\u2019s."
+          },
+          {
+            "number": 4,
+            "section": "Questions for all stakeholders",
+            "text": "Discuss the extent to which imported grinding media and mill liners are suitable alternatives to domestically manufactured products."
+          },
+          {
+            "number": 5,
+            "section": "Questions for all stakeholders",
+            "text": "Do customers procure grinding media and mill liners at the same time, or separately from one another? Explain whether it would be practical to procure the products together."
+          },
+          {
+            "number": 6,
+            "section": "Questions for all stakeholders",
+            "text": "Provide any additional information or comments that you consider relevant to the ACCC\u2019s assessment of the Acquisition."
+          },
+          {
+            "number": 7,
+            "section": "Questions for customers",
+            "subpoints": [
+              {
+                "letter": "a",
+                "text": "type/s of grinding media you procure (e.g. forged steel balls (Small/Medium/SAG), high chrome balls, and any other grinding media)"
+              },
+              {
+                "letter": "b",
+                "text": "your current supplier/s"
+              },
+              {
+                "letter": "c",
+                "text": "other potential suppliers"
+              },
+              {
+                "letter": "d",
+                "text": "key factors that determine your choice of supplier"
+              }
+            ],
+            "text": "Outline your supply arrangements for grinding media, including:"
+          },
+          {
+            "number": 8,
+            "section": "Questions for customers",
+            "text": "Outline your supply arrangements for grinding mill liners (for SAG mills and ball mills), including a. type/s of mill liners you procure b. your current supplier/s c. other potential suppliers, and d. key factors that determine your choice of supplier."
+          }
+        ],
+        "questions_count": 8
+      }
+    ],
     "deadline": "7 April 2026",
     "deadline_iso": "2026-04-07",
     "file_name": "Apollo - Molycop.pdf",
@@ -11570,7 +11808,7 @@
       },
       {
         "bullets": [
-          "Camden Valley Motors Dealership site, reconfigured to include the Kia, Mitsubishi, Isuzu Ute, RAM and Suzuki dealerships, and 4",
+          "Camden Valley Motors Dealership site, reconfigured to include the Kia, Mitsubishi, Isuzu Ute, RAM and Suzuki dealerships",
           "Campbelltown Mill Road Dealership site, reconfigured to include the Volkswagen, Isuzu Ute and GMSV dealerships. Provide your view on whether the two sites and eight dealerships that Peter Warren is proposing to divest are likely to attract a suitable purchaser, and the qualities a suitable purchaser would possess"
         ],
         "number": 11,
@@ -12520,6 +12758,7 @@
     "8bb29d388f89005edd4ecf7c2bd7fc022100774456fca6ff491b77edc8b65d6d",
     "8bbb1d5d8fe7b784a349098fd02aa16b93a5aefafb260334af57fecda50966cc",
     "8bc963345e0d6c5d65702b178a1e11a3b9620b4d7897620d83a26da1eb22bee9",
+    "8ca3c49714b1e0eec984df3763462cc8d5f45d90f7ed0cff823d680947845919",
     "8ce2be56fc501b50be5934e3e434d89dfe6f0123a234db39a7caabf4b50658f4",
     "8d72603c635f697067a015881032c4e8bd6b3acdce7745f4b22a77dfc380c200",
     "8d72ad08ab4d2ace90af7da7b4223d730949bbd393cbe1e12ace3e27f600810a",
@@ -12570,6 +12809,7 @@
     "a013e800a4bbbeefa7ecbf9f18b2570d5231e2635f9fc0ab5bb2a826f6e01d82",
     "a0741564141b4ccb0f753c67a93368dc420af50079dfd4d5fc30fddb51591eb7",
     "a0d20e5c776901a77c2040ac21a8ee1ba96c20a69fa866f5fcf4443a920e5cf8",
+    "a0f293d20fe94d3bbf5b45d6b2e4a83e023329b2e9d83410d6c2bfb5f5f86c74",
     "a0f66d5e1872dc49da9f7cc0bb6ca6631e77af6eec5a36e82c7fa9c2134f4c3d",
     "a18fc583c8687692c0625817135f6d030967b35ef050f338a5cbf53f0ca98e1d",
     "a19918cf3f8fb921a982859dedd59290946fb7289d903d9699687ade5f80cb33",
@@ -12584,6 +12824,7 @@
     "a56da28646bf6a4dbf5afe06360ea0e0a3af6df8b329c5f6d10f344610f2f9b3",
     "a59105f4cd78ae0805bdf1ed702410725ecd742223211a283061c4ec17c25692",
     "a5c61f72bdaff4398e89298e08673767ef86fa861032a42fb731eed3f6f1cca4",
+    "a6ddbb3495b66f1af2c020e4a8f0a901660bb8dbc1c5a3af4142b9a54e37a301",
     "a7259003299151576826ddee09961e05338662e38df9c31ca04a90fe7a336e0b",
     "a72822125396d39424291907bfba4ccdd6181d77f81828a8bd76755a996a4bf9",
     "a72ade2247534deb5db92b24432f04824d76f92660b197b4b4084a4a143c20e5",
@@ -12803,6 +13044,7 @@
     "f7da41b1183d4ecfa3e63eed47de691033e5eeffae2f7e7e4a11828a2e2c02de",
     "f8105d708330348491281e6e6f72872103d5fc528180dd4a689b541cd0325c3e",
     "f8461473789a92d416b7a164c18b35acf45c10a3b8e8c43de07c87e137a69334",
+    "f9a020efeba2aa8b1eb4b92812c552d6c73a8afe3f1f6ff2d773bea3626fc1f6",
     "fa70a3f473437ecaefb9da902b7b8023f05d2d771625cccf27eb82bae333ea88",
     "fa8e34b1a06466e2637a7210763f8b3d32496b1051e019731f30993872599d0a",
     "faa0df4522401178be1e9bee1bf10d2dad20ea4e7c08e351a5770656ff78cd47",

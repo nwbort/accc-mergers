@@ -127,3 +127,52 @@ def test_register_deadline_fills_a_lone_questionnaire_only():
     assert q["MN-2"]["deadline_iso"] is None
     assert q["MN-3"]["deadline_iso"] == "2026-05-01"
     assert "deadline_source" not in q["MN-3"]
+
+
+def test_content_fallback_checks_all_pdfs_in_matter_dir(tmp_path, monkeypatch):
+    matters = _matter(tmp_path, {
+        "Apollo - Phase 1 consultation.pdf": b"phase 1",
+        "Apollo - Phase 2 consultation.pdf": b"phase 2",
+    })
+    monkeypatch.setattr(pq, "_has_questionnaire_header", lambda p: True)
+    seen = []
+
+    def fake_parse(path):
+        seen.append(path.rsplit("/", 1)[1])
+        iso = "2026-05-01" if "Phase 1" in path else "2026-07-01"
+        return {"deadline": iso, "deadline_iso": iso, "questions": []}
+
+    monkeypatch.setattr(pq, "parse_questionnaire_pdf", fake_parse)
+    results = pq.process_all_questionnaires(str(matters), cache={}, neg_cache=set())
+    assert sorted(seen) == ["Apollo - Phase 1 consultation.pdf", "Apollo - Phase 2 consultation.pdf"]
+    assert results["MN-1"]["deadline_iso"] == "2026-07-01"
+
+
+def test_inline_question_preserves_wrapped_continuation_lines():
+    lines = [
+        {"text": "Questions", "is_bold": True},
+        {"text": "1. First question? 2. Second question starts here", "is_bold": False},
+        {"text": "and finishes on the next line.", "is_bold": False},
+    ]
+    questions = pq.extract_questions(lines)
+    assert len(questions) == 2
+    assert questions[0]["text"] == "First question?"
+    assert questions[1]["text"] == "Second question starts here and finishes on the next line."
+
+
+def test_reference_to_an_earlier_question_does_not_start_one():
+    # MN-10040 and MN-25058: "question 1. Please" is a cross-reference.
+    lines = [{"text": t, "is_bold": False} for t in (
+        "Questions",
+        "1. First question.",
+        "2. List any other hospitals in the regions",
+        "identified in response to question 1. Please explain your",
+        "response.",
+        "3. Third question.",
+    )]
+    assert [(q["number"], q["text"]) for q in pq.extract_questions(lines)] == [
+        (1, "First question."),
+        (2, "List any other hospitals in the regions identified in response "
+            "to question 1. Please explain your response."),
+        (3, "Third question."),
+    ]
