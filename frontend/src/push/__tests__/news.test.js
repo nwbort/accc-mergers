@@ -166,7 +166,7 @@ describe('describeNews', () => {
       item('D', '4'),
       item('E', '5'),
     ]);
-    expect(many.title).toBe('5 updates on what you follow');
+    expect(many.title).toBe('5 updates on what you track');
     expect(many.body).toBe('A: 1\nB: 2\nC: 3\nD: 4\nand 1 more');
     expect(many.url).toBe('/');
   });

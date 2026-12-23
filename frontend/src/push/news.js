@@ -142,6 +142,6 @@ export function describeNews(news) {
   const oneName = names.size === 1;
   const lines = news.slice(0, MAX_LINES).map((item) => (oneName ? item.line : `${item.name}: ${item.line}`));
   if (news.length > MAX_LINES) lines.push(`and ${news.length - MAX_LINES} more`);
-  const title = oneName ? news[0].name : `${news.length} updates on what you follow`;
+  const title = oneName ? news[0].name : `${news.length} updates on what you track`;
   return { title, body: lines.join('\n'), url };
 }

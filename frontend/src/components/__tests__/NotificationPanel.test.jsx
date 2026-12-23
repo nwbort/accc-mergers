@@ -19,10 +19,10 @@ const hearing = {
   merger_name: 'Coles – Kalgoorlie',
 };
 
-const renderPanel = (events) => {
+const renderPanel = (events, trackedMergerIds = ['MN-01068']) => {
   mockTracking = {
     trackedEvents: events,
-    trackedMergerIds: ['MN-01068'],
+    trackedMergerIds,
     trackedIndustries: [],
     trackedIndustryEvents: [],
     markEventsAsSeen: () => {},
@@ -67,5 +67,12 @@ describe('NotificationPanel multi-day hearings', () => {
     vi.setSystemTime(new Date('2026-11-20T01:00:00Z'));
     renderPanel([hearing]);
     expect(screen.getByText('Show 1 past event')).toBeInTheDocument();
+  });
+});
+
+describe('NotificationPanel with nothing tracked', () => {
+  it('links to the industries page from the prompt', () => {
+    renderPanel([], []);
+    expect(screen.getByRole('link', { name: 'industry' })).toHaveAttribute('href', '/industries');
   });
 });

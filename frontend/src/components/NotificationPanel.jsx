@@ -485,7 +485,15 @@ function NotificationPanel({ isOpen, onClose }) {
             iconColor="text-gray-300"
             Icon={NotificationsFilledIcon}
             title="Nothing tracked yet"
-            subtitle="Track a merger, or follow an industry to hear about new filings and determinations"
+            subtitle={
+              <>
+                Track a merger, or an{' '}
+                <Link to="/industries" onClick={onClose} className="font-medium text-primary underline hover:text-primary-dark">
+                  industry
+                </Link>{' '}
+                to hear about new filings and determinations in it
+              </>
+            }
           />
         ) : loading ? (
           <div className="px-5 py-10 text-center">
@@ -526,7 +534,7 @@ function NotificationPanel({ isOpen, onClose }) {
               <>
                 <div className="px-5 pt-3 pb-2">
                   <h3 className="text-xs font-semibold tracking-wide text-gray-500">
-                    Followed industries
+                    Tracked industries
                   </h3>
                 </div>
                 <div className="px-3 space-y-2">

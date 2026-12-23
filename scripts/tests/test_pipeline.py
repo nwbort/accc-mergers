@@ -3117,6 +3117,33 @@ class TestGenerateIndustriesJson:
         result = generate_industries_json(mergers)
         assert len(result['industries']) == 2
 
+    def test_broader_levels_count_their_whole_subtree_once(self):
+        mergers = [
+            # Liquor Retailing and Car Retailing: one merger in both, one in each.
+            {'merger_id': 'MN-001', 'anzsic_codes': [{'code': '4123', 'name': 'a'}, {'code': '3911', 'name': 'b'}]},
+            {'merger_id': 'MN-002', 'anzsic_codes': [{'code': '4123', 'name': 'a'}]},
+            {'merger_id': 'MN-003', 'anzsic_codes': [{'code': '3911', 'name': 'b'}]},
+        ]
+        broader = generate_industries_json(mergers)['broader']
+        assert broader[0] == {
+            'code': 'G', 'name': 'Retail Trade', 'level': 'division', 'merger_count': 3,
+        }
+        assert all(b['level'] != 'class' for b in broader)
+
+    def test_broader_leaves_out_a_name_repeated_by_a_narrower_level(self):
+        # Fuel Retailing is subdivision 40, group 400 and class 4000.
+        mergers = [{'merger_id': 'MN-001', 'anzsic_codes': [{'code': '4000', 'name': 'Fuel Retailing'}]}]
+        broader = generate_industries_json(mergers)['broader']
+        assert [b['code'] for b in broader] == ['G']
+
+    def test_broader_keeps_a_repeated_name_that_covers_more(self):
+        mergers = [
+            {'merger_id': 'MN-001', 'anzsic_codes': [{'code': '4000', 'name': 'Fuel Retailing'}]},
+            {'merger_id': 'MN-002', 'anzsic_codes': [{'code': '40', 'name': 'Fuel Retailing'}]},
+        ]
+        broader = generate_industries_json(mergers)['broader']
+        assert {b['code'] for b in broader} == {'G', '40'}
+
 
 # ---------------------------------------------------------------------------
 # generate_static_data: generate_commentary_json
