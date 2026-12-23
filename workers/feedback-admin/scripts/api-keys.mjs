@@ -11,7 +11,7 @@
 //   npm run api-usage -- --days 90
 //
 // Add --local to any of them to work against `wrangler dev`'s local D1 instead
-// of the real database.
+// of the real database, after the `--`: npm run api-key:list -- --local
 //
 // The `--` matters: without it npm takes the options as its own and drops them
 // before this script starts, leaving nothing to detect. That is why revoke has
@@ -159,7 +159,7 @@ export function parseArgs(argv) {
   return { command, label, local, all, key: flags['--key'], days: flags['--days'] };
 }
 
-export function targetDatabase(local) {
+function targetDatabase(local) {
   return local ? 'local database' : 'production database';
 }
 
@@ -176,6 +176,10 @@ export function run(
       const key = makeKey();
       execD1(createSql(label, key), { local });
       log(`\nAPI key for ${label}, created in the ${target} (shown once; only its hash is stored):\n\n  ${key}\n`);
+      if (local) {
+        log('For local testing only: it will not work on mergers.fyi.\n');
+        return true;
+      }
       log('Send it to the client over a secure channel. They use it as:');
       log(`  curl -H "Authorization: Bearer ${key}" https://mergers.fyi/data/api/v1/mergers\n`);
       return true;

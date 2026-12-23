@@ -138,12 +138,20 @@ test('create states whether the key was created in production or local', () => {
   const prod = runWithFakeD1(['create', 'smith-legal']);
   assert.equal(prod.ok, true);
   assert.equal(prod.calls[0].local, false);
-  assert.match(prod.logs.join('\n'), /API key for smith-legal, created in the production database/);
+  const prodOutput = prod.logs.join('\n');
+  assert.match(prodOutput, /API key for smith-legal, created in the production database/);
+  assert.match(prodOutput, /^ {2}mfyi_live_1234560{34}$/m);
+  assert.match(prodOutput, /https:\/\/mergers\.fyi\/data\/api\/v1\/mergers/);
 
   const local = runWithFakeD1(['create', 'smith-legal', '--local']);
   assert.equal(local.ok, true);
   assert.equal(local.calls[0].local, true);
-  assert.match(local.logs.join('\n'), /API key for smith-legal, created in the local database/);
+  const localOutput = local.logs.join('\n');
+  assert.match(localOutput, /API key for smith-legal, created in the local database/);
+  assert.match(localOutput, /^ {2}mfyi_live_1234560{34}$/m);
+  // The live site can't see a local key, so nothing should say to send it out.
+  assert.match(localOutput, /will not work on mergers\.fyi/);
+  assert.doesNotMatch(localOutput, /Send it to the client|curl/);
 });
 
 test('revoke states which database was updated, whether keys matched or not', () => {

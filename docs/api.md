@@ -128,7 +128,9 @@ and `scripts/tests/test_api_output.py` fails if the site's list changes it.
 
 Everything runs from `workers/feedback-admin/` with the same Cloudflare login
 used to deploy it. Add `--local` to any command to try it against `wrangler
-dev`'s local database.
+dev`'s local database, always after a `--` (`npm run api-key:list -- --local`):
+without the `--`, npm drops the option and the command runs against production.
+Each command's output says which database it used.
 
 ```bash
 cd workers/feedback-admin
