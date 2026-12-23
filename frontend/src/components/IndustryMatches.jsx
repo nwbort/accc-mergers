@@ -12,8 +12,6 @@ import { CARD, CARD_TITLE, STAT_TILE } from '../utils/classNames';
 // the reader searched for are still in sight below.
 const INITIAL = 3;
 
-const LEVEL_LABELS = { division: 'Whole sector', subdivision: 'Broad industry', group: 'Industry group' };
-
 /**
  * The industries a merger-list search (or its industry filter) names, above
  * the mergers themselves, each linking to its page with its own Track button.
@@ -52,7 +50,7 @@ function IndustryMatches({ query, division }) {
         )}
       </div>
       <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map(({ code, name, level, merger_count: count }) => {
+        {shown.map(({ code, name, merger_count: count }) => {
           const path = industryPath(code, name);
           return (
             <li key={code} className={`${STAT_TILE} flex items-center justify-between gap-3 px-4 py-3`}>
@@ -65,11 +63,10 @@ function IndustryMatches({ query, division }) {
                   {name}
                 </Link>
                 <p className="text-xs text-gray-600 mt-0.5 tabular-nums">
-                  {LEVEL_LABELS[level] && `${LEVEL_LABELS[level]} · `}
                   {count} merger{count === 1 ? '' : 's'}
                 </p>
               </div>
-              <IndustryTrackButton code={code} name={name} tone="tint" />
+              <IndustryTrackButton code={code} name={name} iconOnly />
             </li>
           );
         })}
