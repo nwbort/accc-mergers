@@ -2,7 +2,9 @@
 // run against the Worker's own fetch handler with Resend, Turnstile and KV faked.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker, { signConfirmation, verifyConfirmation, CONFIRM_DAILY_CAP } from "../src/index.js";
+import * as entry from "../src/index.js";
+import worker, { signConfirmation, verifyConfirmation } from "../src/index.js";
+import { CONFIRM_DAILY_CAP } from "../src/limits.js";
 
 const ENV_BASE = { RESEND_API_KEY: "re_test", RESEND_AUDIENCE_ID: "aud_1", ENVIRONMENT: "production" };
 
@@ -180,4 +182,18 @@ test("the website's route still requires Turnstile", async () => {
   });
   assert.equal(resp.status, 400);
   assert.match((await resp.json()).error, /CAPTCHA/);
+});
+
+test("worker entry module only exports handlers and functions for workerd", () => {
+  for (const [name, value] of Object.entries(entry)) {
+    if (name === "default") {
+      assert.equal(typeof value.fetch, "function");
+    } else {
+      assert.equal(
+        typeof value,
+        "function",
+        `named export ${name} must be a function so wrangler dev / workerd can load src/index.js`,
+      );
+    }
+  }
 });
