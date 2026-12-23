@@ -79,13 +79,14 @@ Cloudflare Email Routing rules aren't expressible in `wrangler.toml`.
 
 6. `ALLOWED_SENDERS` in `wrangler.toml` is already set to the mailing
    list's real sender, `do-not-reply@accc.gov.au` — redeploy after any
-   changes to it. It's checked against both the envelope sender and the
-   `From:` header, so it stays effective even if the list sends through a
-   third-party bulk mailer with a different envelope address. **Leaving it
-   blank/unset rejects all senders** (logging a warning) rather than
-   accepting any — if the list starts sending from a different bulk-mail
-   address, add it here (or use a domain entry like `@accc.gov.au`) rather
-   than clearing the var.
+   changes to it. It's checked against the `From:` address, and only once
+   Cloudflare's own DMARC check has passed for that address (the first
+   `Authentication-Results` header, which Email Routing adds). The envelope
+   sender is ignored: the list goes out through Mailchimp, so it is never an
+   ACCC address, and anyone can forge it. **Leaving the var blank/unset
+   rejects all senders** (logging a warning) rather than accepting any — if
+   the list starts sending from a different `From:` address, add it here (or
+   use a domain entry like `@accc.gov.au`) rather than clearing the var.
 
 ## Verify
 
@@ -95,12 +96,13 @@ npx wrangler tail
 
 Send (or wait for) an email to the configured address, then check the
 "Merger Pipeline" workflow's Actions tab for a new run triggered by
-`repository_dispatch`.
+`repository_dispatch`. An email that is ignored logs why, including the
+`Authentication-Results` it was judged on.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `src/index.js` | Worker `email()` handler — sender allowlist check, matter-ID extraction, dispatches to GitHub. |
-| `src/index.test.js` | `node --test` suite (`npm test`) for the exported helpers. |
+| `src/index.js` | Worker `email()` handler — sender authentication and allowlist check, matter-ID extraction, dispatches to GitHub. |
+| `src/index.test.js` | `node --test` suite (`npm test`) for the helpers and the `email()` handler. |
 | `wrangler.toml` | Worker config: target repo, sender allowlist, secret documentation. |
