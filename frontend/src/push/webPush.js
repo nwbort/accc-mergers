@@ -87,10 +87,14 @@ export async function workerRegistration() {
   return registration;
 }
 
+// Direct @firebase/* subpackages instead of the `firebase` umbrella (~180 MB
+// of unused products). Bump @firebase/app and @firebase/messaging together to
+// versions pinned by a single `firebase` release so they share one copy of
+// @firebase/app, @firebase/component and @firebase/util.
 async function firebase() {
   const [{ getApps, initializeApp }, messagingSdk] = await Promise.all([
-    import('firebase/app'),
-    import('firebase/messaging'),
+    import('@firebase/app'),
+    import('@firebase/messaging'),
   ]);
   const app = getApps()[0] || initializeApp(FIREBASE_WEB_CONFIG);
   return { sdk: messagingSdk, messaging: messagingSdk.getMessaging(app) };
@@ -156,14 +160,22 @@ export async function enablePush() {
 export async function disablePush() {
   write(ENABLED_KEY, null);
   write(SYNCED_KEY, null);
+  const registration = await navigator.serviceWorker.getRegistration('/');
   try {
     const { sdk, messaging } = await firebase();
+    // deleteToken() takes no serviceWorkerRegistration option; on a fresh page
+    // load after the user blocks notifications, messaging.swRegistration is
+    // unset and the SDK tries to register /firebase-messaging-sw.js (which
+    // doesn't exist here) and throws before revoking the token. Hand it our
+    // existing /sw.js registration (or a no-op stub if already gone).
+    if (!messaging.swRegistration) {
+      messaging.swRegistration = registration || { pushManager: { getSubscription: async () => null } };
+    }
     await sdk.deleteToken(messaging);
   } catch (err) {
     console.error('Failed to delete the notification token:', err);
   }
   await clearPushState().catch(() => {});
-  const registration = await navigator.serviceWorker.getRegistration('/');
   if (registration) await registration.unregister();
 }
 

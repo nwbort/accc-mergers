@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  disablePush,
   pushConfigured,
   pushToken,
   rotatePushToken,
@@ -8,9 +9,9 @@ import {
   workerRegistration,
 } from '../webPush';
 
-const { getToken } = vi.hoisted(() => ({ getToken: vi.fn() }));
-vi.mock('firebase/app', () => ({ getApps: () => [], initializeApp: () => ({}) }));
-vi.mock('firebase/messaging', () => ({ getMessaging: () => ({}), getToken }));
+const { getToken, deleteToken } = vi.hoisted(() => ({ getToken: vi.fn(), deleteToken: vi.fn() }));
+vi.mock('@firebase/app', () => ({ getApps: () => [], initializeApp: () => ({}) }));
+vi.mock('@firebase/messaging', () => ({ getMessaging: () => ({}), getToken, deleteToken }));
 
 describe('pushConfigured', () => {
   it('needs the web app config and a VAPID key', () => {
@@ -240,5 +241,50 @@ describe('syncTopics', () => {
       token: 't',
       topics: ['merger-MN-00000'],
     });
+  });
+});
+
+describe('disablePush', () => {
+  const originalSW = navigator.serviceWorker;
+
+  beforeEach(() => {
+    localStorage.clear();
+    deleteToken.mockReset().mockResolvedValue(true);
+  });
+
+  afterEach(() => {
+    Object.defineProperty(navigator, 'serviceWorker', { value: originalSW, configurable: true });
+  });
+
+  it('attaches the /sw.js registration before deleting the token, clears state, and unregisters', async () => {
+    localStorage.setItem('merger_tracker_push', 'true');
+    localStorage.setItem('merger_tracker_push_topics', JSON.stringify({ token: 't', topics: ['all'] }));
+    const registration = { unregister: vi.fn(async () => true) };
+    Object.defineProperty(navigator, 'serviceWorker', {
+      value: { getRegistration: vi.fn(async () => registration) },
+      configurable: true,
+    });
+
+    await disablePush();
+
+    expect(localStorage.getItem('merger_tracker_push')).toBeNull();
+    expect(localStorage.getItem('merger_tracker_push_topics')).toBeNull();
+    expect(deleteToken).toHaveBeenCalledTimes(1);
+    expect(deleteToken.mock.calls[0][0].swRegistration).toBe(registration);
+    expect(registration.unregister).toHaveBeenCalledTimes(1);
+  });
+
+  it('still supplies a swRegistration stub to deleteToken when /sw.js is already unregistered', async () => {
+    Object.defineProperty(navigator, 'serviceWorker', {
+      value: { getRegistration: vi.fn(async () => undefined) },
+      configurable: true,
+    });
+
+    await disablePush();
+
+    expect(deleteToken).toHaveBeenCalledTimes(1);
+    const stub = deleteToken.mock.calls[0][0].swRegistration;
+    expect(stub).toBeDefined();
+    await expect(stub.pushManager.getSubscription()).resolves.toBeNull();
   });
 });
