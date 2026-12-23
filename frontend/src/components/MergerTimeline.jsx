@@ -927,7 +927,9 @@ function MergerTimeline({ merger }) {
                   clipPath: expectedLeftPct === todayPct
                     ? `inset(0 0 0 ${cutPx}px round ${TRACK_PX / 2}px)`
                     : undefined,
-                  minWidth: `${MIN_BAND_PX}px`,
+                  // The minimum is of what shows, so it allows for that cut: on
+                  // the window's last day there is no other width left.
+                  minWidth: `${MIN_BAND_PX + (expectedLeftPct === todayPct ? cutPx : 0)}px`,
                   height: `${TRACK_PX}px`,
                 }}
                 title={expectedTitle}

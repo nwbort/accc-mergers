@@ -1,10 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ABOVE_LINE, BELOW_LINE, clampedLabelStyle, percentAlong } from '../timelineAxis';
 
 const START = '2026-01-01';
 const END = '2026-01-11'; // 10 calendar days later
 
 describe('percentAlong', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it('places a date proportionally along the span', () => {
     expect(percentAlong('2026-01-06', START, END)).toBe(50);
     expect(percentAlong(START, START, END)).toBe(0);
@@ -40,6 +42,9 @@ describe('percentAlong', () => {
   });
 
   it('compares YYYY-MM-DD and noon-UTC register timestamps on the same calendar footing', () => {
+    // Noon UTC is already the next day in New Zealand; elsewhere the two
+    // agree however they are parsed. vi.stubEnv sets process.env.TZ.
+    vi.stubEnv('TZ', 'Pacific/Auckland');
     expect(percentAlong('2026-01-06', '2026-01-01T12:00:00Z', '2026-01-11T12:00:00Z')).toBe(50);
   });
 });
