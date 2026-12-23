@@ -13,6 +13,7 @@ import {
   pushPermission,
   pushSupported,
   pushToken,
+  rotatePushToken,
   syncTopics,
 } from '../push/webPush';
 
@@ -103,11 +104,33 @@ export function PushProvider({ children }) {
     [trackedMergerIds, trackedIndustryCodes, autoTrackPhase2],
   );
 
+  // Set while a replaced token hasn't yet synced, so a run of 410s replaces it
+  // once rather than round and round.
+  const hasRotatedRef = useRef(false);
+
   useEffect(() => {
     if (status !== 'on' || !token) return;
     const timer = setTimeout(() => {
       syncTopics(token, topicsKey ? topicsKey.split(',') : [])
-        .catch((err) => console.error('Failed to update notification topics:', err));
+        .then(() => {
+          hasRotatedRef.current = false;
+        })
+        .catch(async (err) => {
+          if (err?.status === 410 && !hasRotatedRef.current) {
+            hasRotatedRef.current = true;
+            try {
+              const fresh = await rotatePushToken(token);
+              // Kept even if the follow list has changed meanwhile: the old
+              // token is dead either way. The new one re-runs this effect.
+              setToken((current) => (current === token ? fresh : current));
+            } catch (rotateErr) {
+              hasRotatedRef.current = false;
+              console.error('Failed to rotate the stale notification token:', rotateErr);
+            }
+            return;
+          }
+          console.error('Failed to update notification topics:', err);
+        });
     }, 1000);
     return () => clearTimeout(timer);
   }, [status, token, topicsKey]);

@@ -52,7 +52,9 @@ the panel work exactly as they always have.
   step as the follow list changes (`context/PushContext.jsx`). FCM's web SDK
   can't subscribe a token to a topic itself, so the signup Worker's
   `POST /push/topics` does it, passing each change to Google and keeping
-  nothing (`workers/mergers-digest-signup/src/push.js`).
+  nothing (`workers/mergers-digest-signup/src/push.js`). When Google no longer
+  knows the token the Worker answers 410, and the page replaces it by renewing
+  the browser's push subscription and subscribes the new one from scratch.
 - **The check runs in a service worker.** `/sw.js` (`frontend/src/push/sw.js`,
   built on its own by `vite.config.js`) wakes on the message and runs the follow
   check (`push/news.js`) with the same event keys as the notification panel

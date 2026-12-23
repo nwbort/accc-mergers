@@ -64,12 +64,24 @@ export function needsHomeScreen() {
 export const pushPermission = () => (pushSupported() ? Notification.permission : 'default');
 export const pushEnabled = () => read(ENABLED_KEY) === 'true';
 
-async function workerRegistration() {
+export async function workerRegistration() {
   const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
   const worker = registration.installing || registration.waiting;
-  if (!registration.active && worker) {
-    await new Promise((resolve) => {
-      worker.addEventListener('statechange', () => worker.state === 'activated' && resolve());
+  if (!registration.active && worker && worker.state !== 'activated') {
+    if (worker.state === 'redundant') {
+      throw new Error('Service worker installation became redundant');
+    }
+    await new Promise((resolve, reject) => {
+      const onStateChange = () => {
+        if (worker.state === 'activated') {
+          worker.removeEventListener('statechange', onStateChange);
+          resolve();
+        } else if (worker.state === 'redundant') {
+          worker.removeEventListener('statechange', onStateChange);
+          reject(new Error('Service worker installation became redundant'));
+        }
+      };
+      worker.addEventListener('statechange', onStateChange);
     });
   }
   return registration;
@@ -84,11 +96,48 @@ async function firebase() {
   return { sdk: messagingSdk, messaging: messagingSdk.getMessaging(app) };
 }
 
+// A new push subscription is the one thing that reliably makes the SDK mint a
+// new token: getToken() compares the subscription with the one its cached token
+// was made for, and replaces the token when they differ. Its deleteToken()
+// won't do for a token Google has forgotten: it asks Google to delete the token
+// first, and keeps the cached copy when that is refused.
+async function dropSubscription(registration) {
+  const subscription = await registration.pushManager.getSubscription();
+  if (subscription) await subscription.unsubscribe();
+}
+
+// Whether getToken()'s weekly refresh was refused by Google, rather than the
+// request not getting through, when the SDK reports the exception's own text.
+const refreshRefused = (err) =>
+  err?.code === 'messaging/token-update-failed' && !/^\w*Error\b/.test(err.customData?.errorInfo || '');
+
 /** This browser's FCM token: registers the service worker, and renews the token when due. */
 export async function pushToken() {
   const registration = await workerRegistration();
   const { sdk, messaging } = await firebase();
-  return sdk.getToken(messaging, { vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: registration });
+  const getToken = () =>
+    sdk.getToken(messaging, { vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: registration });
+  try {
+    return await getToken();
+  } catch (err) {
+    // A token that lapsed while the reader was away can't be refreshed, and
+    // the SDK would go on trying to on every visit.
+    if (!refreshRefused(err)) throw err;
+    await dropSubscription(registration);
+    return getToken();
+  }
+}
+
+/**
+ * A token to use in place of *stale*, which the Worker answered with HTTP 410:
+ * Google no longer recognises it. Another tab may have replaced it already, in
+ * which case that one is used, since replacing it again would end it.
+ */
+export async function rotatePushToken(stale) {
+  const current = await pushToken();
+  if (current !== stale) return current;
+  await dropSubscription(await workerRegistration());
+  return pushToken();
 }
 
 /**
@@ -129,14 +178,20 @@ export function topicChanges(synced, token, wanted) {
   };
 }
 
-/** Subscribe *token* to exactly the topics in *wanted*, through the Worker. */
-export async function syncTopics(token, wanted, { post = fetch } = {}) {
-  let synced = null;
+// Serialise overlapping syncTopics calls so a slower multi-batch sync cannot
+// overwrite SYNCED_KEY after a newer follow/unfollow finishes.
+let syncQueue = Promise.resolve();
+
+const readSynced = () => {
   try {
-    synced = JSON.parse(read(SYNCED_KEY) || 'null');
+    return JSON.parse(read(SYNCED_KEY) || 'null');
   } catch {
-    synced = null;
+    return null;
   }
+};
+
+async function runSyncTopics(token, wanted, { post = fetch } = {}) {
+  const synced = readSynced();
   const { add, remove } = topicChanges(synced, token, wanted);
   const changes = [...add.map((t) => ['add', t]), ...remove.map((t) => ['remove', t])];
   const done = new Set(synced && synced.token === token ? synced.topics : []);
@@ -152,7 +207,14 @@ export async function syncTopics(token, wanted, { post = fetch } = {}) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
-    if (!response.ok) throw new Error(`Topic sync failed: HTTP ${response.status}`);
+    if (!response.ok) {
+      // Forgotten, so the next visit syncs again and finds out if the token is
+      // still refused. Read afresh: another tab may have synced a newer token.
+      if (response.status === 410 && readSynced()?.token === token) write(SYNCED_KEY, null);
+      const err = new Error(`Topic sync failed: HTTP ${response.status}`);
+      err.status = response.status;
+      throw err;
+    }
     // Recorded batch by batch, so a failure part way only redoes the rest.
     body.add.forEach((t) => done.add(t));
     body.remove.forEach((t) => done.delete(t));
@@ -161,4 +223,11 @@ export async function syncTopics(token, wanted, { post = fetch } = {}) {
   if (!changes.length && (!synced || synced.token !== token)) {
     write(SYNCED_KEY, JSON.stringify({ token, topics: [] }));
   }
+}
+
+/** Subscribe *token* to exactly the topics in *wanted*, through the Worker. */
+export function syncTopics(token, wanted, options = {}) {
+  const run = syncQueue.then(() => runSyncTopics(token, wanted, options));
+  syncQueue = run.catch(() => {});
+  return run;
 }

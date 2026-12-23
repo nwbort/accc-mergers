@@ -862,6 +862,23 @@ describe('TrackingContext reads followed files through dataCache', () => {
     expect(globalThis.fetch).toHaveBeenCalledWith('/data/mergers/MN-1.json', { cache: 'no-cache' });
   });
 
+  it('revalidates phase2.json with cache: no-cache when autoTrackPhase2 refreshes', async () => {
+    localStorage.setItem('merger_tracker_auto_track_phase2', 'true');
+    mockFetchFromPhase2({ current: [{ merger_id: 'MN-10' }], completed: [] });
+
+    const { result } = renderHook(() => useTracking(), { wrapper });
+    await waitFor(() => expect(result.current.trackedMergerIds).toContain('MN-10'));
+    expect(globalThis.fetch).toHaveBeenCalledWith('/data/phase2.json', { cache: 'no-cache' });
+
+    mockFetchFromPhase2({ current: [{ merger_id: 'MN-10' }, { merger_id: 'MN-11' }], completed: [] });
+    act(() => {
+      result.current.refreshEvents();
+    });
+
+    await waitFor(() => expect(result.current.trackedMergerIds).toContain('MN-11'));
+    expect(globalThis.fetch).toHaveBeenCalledWith('/data/phase2.json', { cache: 'no-cache' });
+  });
+
   it('registers followed files for background refresh and picks up a change', async () => {
     localStorage.setItem('merger_tracker_tracked', JSON.stringify(['MN-1']));
     localStorage.setItem(
