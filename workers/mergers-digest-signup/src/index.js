@@ -144,25 +144,27 @@ function jsonResponse(body, status, origin = "", env = {}) {
 // Rate limiting: fixed-window counter in KV, keyed by IP + route
 // ---------------------------------------------------------------------------
 
-// Returns true if the request is within the limit, false if it should be
-// rejected with 429. KV is eventually consistent, so under concurrent bursts
-// the effective limit may be exceeded slightly — acceptable for abuse
-// prevention (this isn't a billing-critical limit).
 // KV rejects an expirationTtl under this many seconds.
 const KV_MIN_TTL_SECONDS = 60;
 
+// Returns true if [key] has already used up its limit. Only reads, so it can
+// be asked before doing something that counts only once it has succeeded
+// (checkRateLimit then records it). Fails open, as checkRateLimit does.
 async function isRateLimited(env, key, limit) {
   try {
-    const now = Date.now();
     const raw = await env.RATE_LIMIT_KV.get(key);
     const entry = raw ? JSON.parse(raw) : null;
-    return Boolean(entry && typeof entry.count === "number" && entry.resetAt > now && entry.count >= limit);
+    return Boolean(entry && entry.resetAt > Date.now() && entry.count >= limit);
   } catch (err) {
     console.error("Rate limit read failed, allowing request:", err);
     return false;
   }
 }
 
+// Counts the request. Returns true if it is within the limit, false if it should be
+// rejected with 429. KV is eventually consistent, so under concurrent bursts
+// the effective limit may be exceeded slightly — acceptable for abuse
+// prevention (this isn't a billing-critical limit).
 async function checkRateLimit(env, key, limit, windowSeconds) {
   try {
     const now = Date.now();
@@ -459,7 +461,22 @@ async function sendConfirmationEmail(email, env) {
   return resp.ok;
 }
 
-async function handleAppSignup(request, env, origin) {
+/** Send the confirmation and, only if it went, count it. True if it was sent. */
+async function sendAndCount(email, env, perAddress, dailyKey) {
+  try {
+    if (!(await sendConfirmationEmail(email, env))) return false;
+  } catch (err) {
+    console.error("Network error sending confirmation:", err);
+    return false;
+  }
+  await Promise.all([
+    checkRateLimit(env, perAddress, 1, CONFIRM_RESEND_SECONDS),
+    checkRateLimit(env, dailyKey, CONFIRM_DAILY_CAP, 86400),
+  ]);
+  return true;
+}
+
+async function handleAppSignup(request, env, ctx, origin) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (!(await checkRateLimit(env, `app-signup:${ip}`, 5, 600))) {
     return jsonResponse({ error: "Too many attempts. Please try again in a few minutes." }, 429, origin, env);
@@ -474,9 +491,10 @@ async function handleAppSignup(request, env, origin) {
   }
 
   const sent = { success: true, message: "Check your inbox: we’ve sent a link to confirm." };
-  // Asked again within the hour after a successful send: say the same, send nothing more.
-  // Check without incrementing first so a failed send (503) or daily-cap refusal
-  // doesn't poison the per-address key and cause retries to falsely return 200 OK.
+  // Both limits count emails sent, not requests, so they're only read here and
+  // recorded after the send: counted up front, a failed send would have its
+  // retry answered "check your inbox" with nothing sent.
+  // Asked again within the hour of one sent: say the same, send nothing more.
   const perAddress = `confirm-sent:${await sha256Hex(email)}`;
   if (await isRateLimited(env, perAddress, 1)) {
     return jsonResponse(sent, 200, origin, env);
@@ -486,17 +504,14 @@ async function handleAppSignup(request, env, origin) {
     return jsonResponse({ error: "Sign-ups are busy right now. Please try again tomorrow." }, 503, origin, env);
   }
 
-  let ok;
-  try {
-    ok = await sendConfirmationEmail(email, env);
-  } catch (err) {
-    console.error("Network error sending confirmation:", err);
-    ok = false;
+  const sending = sendAndCount(email, env, perAddress, dailyKey);
+  // A caller who hangs up has the rest of the request cancelled. Without this,
+  // hanging up once the email has gone would leave it uncounted, and both
+  // limits could be walked past.
+  ctx.waitUntil(sending);
+  if (!(await sending)) {
+    return jsonResponse({ error: "Couldn’t send the email. Please try again." }, 503, origin, env);
   }
-  if (!ok) return jsonResponse({ error: "Couldn’t send the email. Please try again." }, 503, origin, env);
-
-  await checkRateLimit(env, perAddress, 1, CONFIRM_RESEND_SECONDS);
-  await checkRateLimit(env, dailyKey, CONFIRM_DAILY_CAP, 86400);
   return jsonResponse(sent, 200, origin, env);
 }
 
@@ -723,7 +738,7 @@ async function handlePushTopics(request, env, origin) {
 // ---------------------------------------------------------------------------
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
     const path = new URL(request.url).pathname;
 
@@ -745,7 +760,7 @@ export default {
     }
 
     if (path === "/app-signup") {
-      return handleAppSignup(request, env, origin);
+      return handleAppSignup(request, env, ctx, origin);
     }
 
     if (path === "/feedback") {

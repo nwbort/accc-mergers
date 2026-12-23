@@ -12,12 +12,14 @@ function kv() {
 }
 
 let env;
+let background;
 let calls;
 let resendStatus;
 
 beforeEach(() => {
   env = { ...ENV_BASE, RATE_LIMIT_KV: kv() };
   calls = [];
+  background = [];
   resendStatus = 200;
   globalThis.fetch = async (url, init = {}) => {
     calls.push({ url: String(url), body: init.body ? JSON.parse(init.body) : null });
@@ -26,7 +28,9 @@ beforeEach(() => {
 });
 
 const call = (path, init = {}) =>
-  worker.fetch(new Request(`https://signup.mergers.fyi${path}`, init), env);
+  worker.fetch(new Request(`https://signup.mergers.fyi${path}`, init), env, {
+    waitUntil: (promise) => void background.push(promise),
+  });
 
 const appSignup = (email, ip = "1.2.3.4") =>
   call("/app-signup", {
@@ -76,6 +80,8 @@ test("no more than the daily cap of confirmation emails across everyone", async 
     assert.equal((await appSignup(`d${i}@example.com`, `10.0.0.${Math.floor(i / 5)}`)).status, 200);
   }
   assert.equal((await appSignup("over@example.com", "10.0.1.1")).status, 503);
+  // Asked again, it's refused again, not told an email is on its way.
+  assert.equal((await appSignup("over@example.com", "10.0.1.1")).status, 503);
   assert.equal(calls.length, CONFIRM_DAILY_CAP);
 });
 
@@ -95,6 +101,25 @@ test("a failed send is reported, not claimed as sent, and a retry actually sends
   const again = await appSignup("b@example.com");
   assert.equal(again.status, 200);
   assert.equal(calls.length, 2);
+});
+
+test("an email is counted even if the caller hangs up during the send", async () => {
+  let finishSend;
+  const resend = globalThis.fetch;
+  globalThis.fetch = async (...args) => {
+    await new Promise((resolve) => (finishSend = resolve));
+    return resend(...args);
+  };
+  const response = appSignup("g@example.com");
+  while (!finishSend) await new Promise((resolve) => setImmediate(resolve));
+  // Only what was handed to waitUntil outlives the request.
+  assert.equal(background.length, 1);
+  const countersNow = () => [...env.RATE_LIMIT_KV.store.keys()].filter((k) => k.startsWith("confirm-"));
+  assert.deepEqual(countersNow(), []);
+  finishSend();
+  await background[0];
+  assert.equal(countersNow().length, 2);
+  await response;
 });
 
 test("failed sends do not consume the daily confirmation cap", async () => {
