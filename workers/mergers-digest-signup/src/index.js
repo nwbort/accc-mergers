@@ -31,6 +31,7 @@
  *   SELECT * FROM feedback ORDER BY created_at DESC;
  */
 
+import { CONFIRM_DAILY_CAP } from "./limits.js";
 import { applyTopicChanges, parseTopicChanges, serviceAccount } from "./push.js";
 
 const RESEND_API_BASE = "https://api.resend.com";
@@ -371,10 +372,6 @@ const CONFIRM_TTL_DAYS = 7;
 // One confirmation email per address per hour, however often it's asked for,
 // so the route can't be used to flood someone's inbox.
 const CONFIRM_RESEND_SECONDS = 3600;
-// A ceiling on confirmation emails a day across everyone, against a spread-out
-// flood. Kept well under Resend's free-plan limit of 100 transactional emails a
-// day, so a flood can't spend the whole allowance.
-const CONFIRM_DAILY_CAP = 50;
 
 const encoder = new TextEncoder();
 
@@ -779,5 +776,7 @@ export default {
   },
 };
 
-// For the tests.
-export { signConfirmation, verifyConfirmation, CONFIRM_DAILY_CAP };
+// For the tests. Constants can't be exported from here: workerd takes every
+// named export of the entry module for a handler, and `wrangler dev` won't start
+// on a number or a string. They go in a module of their own, like limits.js.
+export { signConfirmation, verifyConfirmation };

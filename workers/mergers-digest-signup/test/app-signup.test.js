@@ -2,7 +2,9 @@
 // run against the Worker's own fetch handler with Resend, Turnstile and KV faked.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker, { signConfirmation, verifyConfirmation, CONFIRM_DAILY_CAP } from "../src/index.js";
+import * as entry from "../src/index.js";
+import worker, { signConfirmation, verifyConfirmation } from "../src/index.js";
+import { CONFIRM_DAILY_CAP } from "../src/limits.js";
 
 const ENV_BASE = { RESEND_API_KEY: "re_test", RESEND_AUDIENCE_ID: "aud_1", ENVIRONMENT: "production" };
 
@@ -180,4 +182,15 @@ test("the website's route still requires Turnstile", async () => {
   });
   assert.equal(resp.status, 400);
   assert.match((await resp.json()).error, /CAPTCHA/);
+});
+
+// Neither these tests nor deploy:dry start the Workers runtime, which refuses to
+// load an entry module that exports a constant. It would also take a handler
+// object, but this Worker has no named ones, so the test asks for functions.
+test("the entry module exports no constants, so wrangler dev can start", () => {
+  const { default: handler, ...named } = entry;
+  assert.equal(typeof handler.fetch, "function");
+  for (const [name, value] of Object.entries(named)) {
+    assert.equal(typeof value, "function", `${name} is exported from src/index.js but isn't a function`);
+  }
 });

@@ -149,5 +149,7 @@ dashboard (see comments in `wrangler.toml`).
 | File | Purpose |
 | --- | --- |
 | `src/index.js` | Worker entry point — signup, feedback and event handlers, CORS, Turnstile verification. |
+| `src/limits.js` | The daily cap on confirmation emails, apart from `index.js` because the tests import it and an entry module can't export a constant. |
+| `src/push.js` | Browser notification topics (`POST /push/topics`). |
 | `schema.sql` | D1 schema for the `feedback` and `feature_events` tables. |
 | `wrangler.toml` | Worker config, D1 binding, env vars. |
