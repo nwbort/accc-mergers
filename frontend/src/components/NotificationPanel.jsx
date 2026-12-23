@@ -1,12 +1,17 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
+import { flushSync } from 'react-dom';
 import { Link } from 'react-router';
 import { mergerPath, industryPath } from '../utils/slug';
-import { CheckCircleIcon, NotificationsFilledIcon } from '../icons';
+import { CheckCircleIcon, CloseIcon, NotificationsFilledIcon } from '../icons';
 import { useTracking } from '../context/TrackingContext';
 import { Spinner } from './LoadingSpinner';
 import PushToggle from './PushToggle';
 import { formatDate, getCalendarDaysUntil, isEventPast, isEventOngoing } from '../utils/dates';
 import { eventAnchorId, ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor';
+
+// How long a card offers Undo after its × is pressed, before the merger or
+// industry is actually untracked.
+const UNDO_MS = 6000;
 
 // Event types synthesised from a followed matter's upcoming deadlines (see
 // TrackingContext), as opposed to things that have already happened.
@@ -68,6 +73,57 @@ function eventDateLabel(event) {
     : formatDate(event.date);
 }
 
+// A tracked merger's or industry's card: *children* with an × at the top right
+// or, once that is pressed, a line offering Undo.
+function UntrackableCard({ name, isUntracking, onUntrack, onUndo, children }) {
+  // × and Undo replace each other, so focus follows from one to the other
+  // rather than dropping to the page.
+  const untrackRef = useRef(null);
+  const undoRef = useRef(null);
+  const wasUntrackingRef = useRef(isUntracking);
+  useEffect(() => {
+    if (wasUntrackingRef.current === isUntracking) return;
+    wasUntrackingRef.current = isUntracking;
+    (isUntracking ? undoRef : untrackRef).current?.focus({ preventScroll: true });
+  }, [isUntracking]);
+
+  if (isUntracking) {
+    return (
+      <div className="flex items-center gap-3 py-2 pl-4 pr-2 bg-white rounded-2xl">
+        <p className="flex-1 min-w-0 text-xs text-gray-600">
+          Untracked
+          <span className="block truncate text-sm font-medium text-gray-900">{name}</span>
+        </p>
+        <button
+          ref={undoRef}
+          type="button"
+          onClick={onUndo}
+          aria-label={`Undo untracking ${name}`}
+          className="press-morph flex-shrink-0 rounded-full bg-secondary-container px-4 py-2 text-xs font-semibold text-on-secondary-container hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Undo
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative p-4 bg-white rounded-2xl">
+      {children}
+      <button
+        ref={untrackRef}
+        type="button"
+        onClick={onUntrack}
+        aria-label={`Untrack ${name}`}
+        title="Untrack"
+        className="absolute right-1.5 top-1.5 flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-900/[0.08] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <CloseIcon className="w-3 h-3" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
   const [showPastEvents, setShowPastEvents] = useState(false);
 
@@ -87,11 +143,12 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
   seenPastEvents.sort((a, b) => new Date(b.date) - new Date(a.date));
 
   return (
-    <div className="p-4 bg-white rounded-2xl">
+    <>
+      {/* pr-12 keeps the name clear of the × */}
       <Link
         to={mergerPath(group.merger_id, group.merger_name)}
         onClick={onClose}
-        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-2xl transition-colors"
+        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 pl-4 pr-12 pt-4 pb-2 rounded-t-2xl transition-colors"
       >
         <h3 className="text-sm font-medium text-gray-900 hover:text-primary transition-colors line-clamp-2">
           {group.merger_name}
@@ -212,7 +269,7 @@ function MergerEventGroup({ group, onClose, wasUnseenOnOpen }) {
           </>
         )}
       </ul>
-    </div>
+    </>
   );
 }
 
@@ -259,11 +316,12 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
   );
 
   return (
-    <div className="p-4 bg-white rounded-2xl">
+    <>
+      {/* pr-12 keeps the name clear of the × */}
       <Link
         to={industryPath(group.industry_code, group.industry_name)}
         onClick={onClose}
-        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 px-4 pt-4 pb-2 rounded-t-2xl transition-colors"
+        className="block hover:bg-gray-900/[0.04] -mx-4 -mt-4 pl-4 pr-12 pt-4 pb-2 rounded-t-2xl transition-colors"
       >
         <h3 className="text-sm font-medium text-gray-900 hover:text-primary transition-colors line-clamp-2">
           {group.industry_name}
@@ -288,7 +346,7 @@ function IndustryEventGroup({ group, onClose, wasUnseenOnOpen }) {
           </>
         )}
       </ul>
-    </div>
+    </>
   );
 }
 
@@ -298,7 +356,9 @@ function NotificationPanel({ isOpen, onClose }) {
   const {
     trackedEvents,
     trackedMergerIds,
+    untrackMerger,
     trackedIndustries,
+    untrackIndustry,
     trackedIndustryEvents,
     markEventsAsSeen,
     isEventSeen,
@@ -313,6 +373,77 @@ function NotificationPanel({ isOpen, onClose }) {
     (event) => unseenOnOpen.has(getEventKey(event)),
     [unseenOnOpen, getEventKey]
   );
+
+  // What has had its × pressed and can still be undone, keyed `merger:{id}` or
+  // `industry:{code}`. The panel stays mounted while closed (LazyOverlay), so
+  // closing it neither cuts the time short nor cancels the untracking.
+  const [untrackingKeys, setUntrackingKeys] = useState(() => new Set());
+  const pendingRef = useRef(new Map()); // key → { timer, untrack }
+
+  const cancelUntrack = useCallback((key) => {
+    clearTimeout(pendingRef.current.get(key)?.timer);
+    pendingRef.current.delete(key);
+    setUntrackingKeys((prev) => {
+      const next = new Set(prev);
+      next.delete(key);
+      return next;
+    });
+  }, []);
+
+  const startUntrack = (key, untrack) => {
+    clearTimeout(pendingRef.current.get(key)?.timer);
+    const timer = setTimeout(() => {
+      // The focused Undo is about to go: keep focus in the panel.
+      const card = panelRef.current?.querySelector(`[data-tracked="${key}"]`);
+      if (card?.contains(document.activeElement)) panelRef.current.focus({ preventScroll: true });
+      untrack();
+      cancelUntrack(key);
+    }, UNDO_MS);
+    pendingRef.current.set(key, { timer, untrack });
+    setUntrackingKeys((prev) => new Set(prev).add(key));
+  };
+
+  // Reloading, closing or leaving the page takes Undo with it, so untrack
+  // straight away. Going hidden counts too: a phone can end a background tab
+  // without another event. flushSync because there may be no later render:
+  // it has TrackingContext save to localStorage before the page goes.
+  useEffect(() => {
+    const commitAll = () => {
+      if (pendingRef.current.size === 0) return;
+      flushSync(() => {
+        [...pendingRef.current].forEach(([key, { untrack }]) => {
+          untrack();
+          cancelUntrack(key);
+        });
+      });
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') commitAll();
+    };
+    window.addEventListener('pagehide', commitAll);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('pagehide', commitAll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [cancelUntrack]);
+
+  // Untracked from its own page in the meantime: drop the timer, or tracking it
+  // again there would be undone when the timer ran out.
+  useEffect(() => {
+    const tracked = new Set([
+      ...trackedMergerIds.map((id) => `merger:${id}`),
+      ...trackedIndustries.map((ind) => `industry:${ind.code}`),
+    ]);
+    untrackingKeys.forEach((key) => {
+      if (!tracked.has(key)) cancelUntrack(key);
+    });
+  }, [trackedMergerIds, trackedIndustries, untrackingKeys, cancelUntrack]);
+
+  useEffect(() => {
+    const pending = pendingRef.current;
+    return () => pending.forEach(({ timer }) => clearTimeout(timer));
+  }, []);
 
   // Restore focus to the trigger element when the panel closes
   useEffect(() => {
@@ -381,7 +512,10 @@ function NotificationPanel({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   // Group events by merger for better display
-  const eventsByMerger = trackedEvents.reduce((acc, event) => {
+  // trackedEvents is derived a moment after the follow list changes, so a merger
+  // just untracked is left out here rather than flashing back.
+  const mergerEvents = trackedEvents.filter((e) => trackedMergerIds.includes(e.merger_id));
+  const eventsByMerger = mergerEvents.reduce((acc, event) => {
     if (!acc[event.merger_id]) {
       acc[event.merger_id] = {
         merger_id: event.merger_id,
@@ -461,12 +595,26 @@ function NotificationPanel({ isOpen, onClose }) {
     });
 
   const nothingTracked = trackedMergerIds.length === 0 && trackedIndustries.length === 0;
-  const noRecentActivity = trackedEvents.length === 0 && trackedIndustryEvents.length === 0;
+  const noRecentActivity = mergerEvents.length === 0 && trackedIndustryEvents.length === 0;
+
+  const renderCard = (key, name, untrack, content) => (
+    <div key={key} data-tracked={key}>
+      <UntrackableCard
+        name={name}
+        isUntracking={untrackingKeys.has(key)}
+        onUntrack={() => startUntrack(key, untrack)}
+        onUndo={() => cancelUntrack(key)}
+      >
+        {content}
+      </UntrackableCard>
+    </div>
+  );
 
   return (
     <div
       ref={panelRef}
-      className="fixed inset-x-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-surface-container-low rounded-3xl shadow-elevated z-50 animate-pop-in origin-top-right max-h-[70vh] sm:max-h-[80vh] overflow-hidden flex flex-col"
+      className="fixed inset-x-2 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-surface-container-low rounded-3xl shadow-elevated z-50 animate-pop-in origin-top-right max-h-[70vh] sm:max-h-[80vh] overflow-hidden flex flex-col focus:outline-none"
+      tabIndex={-1}
       role="dialog"
       aria-label="Notifications panel"
     >
@@ -518,13 +666,11 @@ function NotificationPanel({ isOpen, onClose }) {
                   </h3>
                 </div>
                 <div className="px-3 space-y-2">
-                  {mergerGroups.map((group) => (
-                    <MergerEventGroup
-                      key={group.merger_id}
-                      group={group}
-                      onClose={onClose}
-                      wasUnseenOnOpen={wasUnseenOnOpen}
-                    />
+                  {mergerGroups.map((group) => renderCard(
+                    `merger:${group.merger_id}`,
+                    group.merger_name,
+                    () => untrackMerger(group.merger_id),
+                    <MergerEventGroup group={group} onClose={onClose} wasUnseenOnOpen={wasUnseenOnOpen} />
                   ))}
                 </div>
               </>
@@ -538,13 +684,11 @@ function NotificationPanel({ isOpen, onClose }) {
                   </h3>
                 </div>
                 <div className="px-3 space-y-2">
-                  {industryGroups.map((group) => (
-                    <IndustryEventGroup
-                      key={group.industry_code}
-                      group={group}
-                      onClose={onClose}
-                      wasUnseenOnOpen={wasUnseenOnOpen}
-                    />
+                  {industryGroups.map((group) => renderCard(
+                    `industry:${group.industry_code}`,
+                    group.industry_name,
+                    () => untrackIndustry(group.industry_code),
+                    <IndustryEventGroup group={group} onClose={onClose} wasUnseenOnOpen={wasUnseenOnOpen} />
                   ))}
                 </div>
               </>
