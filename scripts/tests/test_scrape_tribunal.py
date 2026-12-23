@@ -1272,3 +1272,148 @@ class TestFollowRedirects:
 
     def test_a_loop_terminates(self):
         assert scrape_tribunal.follow_redirects('a', {'a': 'b', 'b': 'a'}) == 'b'
+
+
+class TestOffDomainSettlement:
+    def test_off_domain_link_does_not_block_settlement(self):
+        from datetime import date
+
+        record = {
+            'status': 'concluded',
+            'concluded_date': '2026-01-01',
+            'documents': [
+                {
+                    'url': 'https://www.fedcourt.gov.au/file-store/Competition-Tribunal/bundle.pdf',
+                    'description': 'Joint document bundle of authorities',
+                },
+            ],
+        }
+        assert scrape_tribunal.unmirrored_documents(record) == []
+        assert scrape_tribunal.is_settled(record, today=date(2026, 6, 1)) is True
+
+    def test_mirrorable_tribunal_and_judgment_links_still_block_settlement(self):
+        record = {
+            'status': 'concluded',
+            'concluded_date': '2026-01-01',
+            'documents': [
+                {'url': 'https://www.competitiontribunal.gov.au/__data/assets/pdf_file/0001/1/doc.pdf'},
+                {'url': DECISION_URL},
+            ],
+        }
+        assert len(scrape_tribunal.unmirrored_documents(record)) == 2
+
+
+
+class TestAtomicDownload:
+    """Whatever goes wrong, nothing is left where the next run would take it
+    for a finished download."""
+
+    URL = 'https://www.competitiontribunal.gov.au/__data/assets/pdf_file/0001/1/doc.pdf'
+
+    class DroppedConnection(Exception):
+        pass
+
+    def _serve(self, monkeypatch, tmp_path, chunks):
+        """Have requests.get answer with ``chunks``; an exception is raised."""
+        def _iter_content(chunk_size):
+            for chunk in chunks:
+                if isinstance(chunk, Exception):
+                    raise chunk
+                yield chunk
+
+        response = types.SimpleNamespace(
+            raise_for_status=lambda: None, iter_content=_iter_content,
+        )
+        monkeypatch.setattr(scrape_tribunal, 'MATTERS_DIR', tmp_path)
+        # The whole module, not just its get(): other suites leave a MagicMock
+        # in sys.modules['requests'], whose RequestException can't be caught.
+        monkeypatch.setattr(scrape_tribunal, 'requests', types.SimpleNamespace(
+            get=lambda *args, **kwargs: response,
+            RequestException=self.DroppedConnection,
+        ))
+
+    def _files(self, tmp_path):
+        return [p.name for p in tmp_path.rglob('*') if p.is_file()]
+
+    def test_a_complete_download_is_saved_whole(self, tmp_path, monkeypatch):
+        self._serve(monkeypatch, tmp_path, [b'%PDF-1.7 ', b'body'])
+        assert scrape_tribunal.download_document('MN-0001', self.URL) == '/mergers/MN-0001/doc.pdf'
+        assert (tmp_path / 'MN-0001' / 'doc.pdf').read_bytes() == b'%PDF-1.7 body'
+        assert self._files(tmp_path) == ['doc.pdf']
+
+    def test_a_connection_dropped_mid_stream_leaves_nothing(self, tmp_path, monkeypatch):
+        self._serve(monkeypatch, tmp_path, [b'%PDF-1.7 ', self.DroppedConnection()])
+        assert scrape_tribunal.download_document('MN-0001', self.URL) is None
+        assert self._files(tmp_path) == []
+
+    def test_an_empty_response_is_not_saved(self, tmp_path, monkeypatch):
+        self._serve(monkeypatch, tmp_path, [])
+        assert scrape_tribunal.download_document('MN-0001', self.URL) is None
+        assert self._files(tmp_path) == []
+
+    def test_the_longest_filename_allowed_is_saved(self, tmp_path, monkeypatch):
+        name = 'a' * 251 + '.pdf'
+        assert scrape_tribunal.is_safe_filename(name)
+        self._serve(monkeypatch, tmp_path, [b'%PDF-1.7'])
+        url = f'https://www.competitiontribunal.gov.au/x/{name}'
+        assert scrape_tribunal.download_document('MN-0001', url) == f'/mergers/MN-0001/{name}'
+
+    def test_a_browser_download_that_cannot_be_written_leaves_nothing(self, tmp_path, monkeypatch):
+        async def _fetch(tab, url):
+            return b'%PDF-1.7'
+
+        def _disk_full(self, target):
+            raise OSError('No space left on device')
+
+        monkeypatch.setattr(scrape_tribunal, 'MATTERS_DIR', tmp_path)
+        monkeypatch.setattr(scrape_tribunal, '_browser_fetch_with_retries', _fetch)
+        monkeypatch.setattr(type(tmp_path), 'replace', _disk_full)
+        assert asyncio.run(
+            scrape_tribunal.download_document_via_browser(None, 'MN-0001', self.URL)
+        ) is None
+        assert self._files(tmp_path) == []
+
+
+def test_clearing_a_challenge_refreshes_the_fallback_cookies(monkeypatch):
+    """Each matter's requests fallback uses the cookies of its own clearance,
+    not those read for an earlier matter."""
+    monkeypatch.setattr(scrape_tribunal, 'fresh_page_url', lambda url: url)
+    monkeypatch.setattr(scrape_tribunal, 'uc', types.SimpleNamespace(
+        start=lambda **kwargs: _async_value(FakeBrowser()),
+    ))
+    monkeypatch.setattr(scrape_tribunal, 'find_chrome', lambda: '/usr/bin/chrome')
+    monkeypatch.setattr(scrape_tribunal, 'free_port', lambda: 9999)
+    monkeypatch.setattr(scrape_tribunal, 'launch_chrome', lambda *a, **k: FakeProc())
+    monkeypatch.setattr(scrape_tribunal, 'wait_for_devtools', lambda port: True)
+    monkeypatch.setattr(scrape_tribunal, 'gha_warning', lambda message: None)
+
+    async def _fetch_page(browser, url):
+        return FakeTab(), TestScrapeMattersChallengeRecovery.MATTER_HTML
+
+    clearances = []
+
+    async def _clear(browser, doc_url, matter_url):
+        clearances.append(matter_url)
+        return FakeTab()
+
+    async def _headers(browser, tab):
+        return {'Cookie': f'cf_clearance={len(clearances)}'}
+
+    sent = []
+    monkeypatch.setattr(scrape_tribunal, 'fetch_page', _fetch_page)
+    monkeypatch.setattr(scrape_tribunal, 'clear_challenge_by_visiting', _clear)
+    monkeypatch.setattr(scrape_tribunal, 'browser_session_headers', _headers)
+    monkeypatch.setattr(
+        scrape_tribunal, 'download_document_via_browser',
+        lambda tab, mid, url: _async_value(None),
+    )
+    monkeypatch.setattr(
+        scrape_tribunal, 'download_document',
+        lambda mid, url, headers: sent.append(headers['Cookie']),
+    )
+
+    base = 'https://www.competitiontribunal.gov.au/m/'
+    targets = [('MN-0001', {'tribunal_url': base + '1'}), ('MN-0002', {'tribunal_url': base + '2'})]
+    asyncio.run(scrape_tribunal.scrape_matters(targets, do_download=True))
+
+    assert sent == ['cf_clearance=1', 'cf_clearance=2']
