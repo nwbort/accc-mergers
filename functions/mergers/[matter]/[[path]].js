@@ -1,10 +1,11 @@
 import { renderNotFound, renderViewer } from '../../_lib/pdf-viewer.js';
 
-// Link-preview and crawler User-Agents. Avoid matching bare "Slack" or
-// "WhatsApp" inside a browser UA (e.g. Slack/WhatsApp in-app mobile browsers):
-// Slack's unfurler identifies as "Slackbot" / "Slack-ImgProxy" and WhatsApp's
-// link preview fetcher starts with "WhatsApp/".
-const BOT_UA_RE = /LinkedInBot|facebookexternalhit|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|TelegramBot|^WhatsApp\/|bingbot|Pinterestbot|Applebot|Iframely|rogerbot|embedly|outbrain|quora link preview|vkShare|W3C_Validator|redditbot|flipboard|tumblr|bitlybot|SkypeUriPreview|nuzzel|Disqus|Qwantify|Baiduspider/i;
+// Link-preview and crawler User-Agents. Match the fetcher's own token, never a
+// bare app name: an app's in-app browser can carry that name in an ordinary
+// browser UA, and its reader would get the preview stub instead of the page.
+// So "Slackbot" / "Slack-ImgProxy", "FlipboardProxy" / "FlipboardRSS", and the
+// WhatsApp and Tumblr fetchers, whose UAs start with the app's name.
+const BOT_UA_RE = /LinkedInBot|facebookexternalhit|Twitterbot|Slackbot|Slack-ImgProxy|Discordbot|TelegramBot|^WhatsApp\/|bingbot|Pinterestbot|Applebot|Iframely|rogerbot|embedly|outbrain|quora link preview|vkShare|W3C_Validator|redditbot|FlipboardProxy|FlipboardRSS|^Tumblr\/|bitlybot|SkypeUriPreview|nuzzel|Disqus|Qwantify|Baiduspider/i;
 
 function isBotRequest(request) {
   const ua = request.headers.get('User-Agent') || '';
@@ -456,30 +457,33 @@ export async function onRequest(context) {
     return located.asset;
   }
 
+  // The viewer (or the redirect past it) only needed to know the file exists;
+  // the PDF itself is fetched again with ?raw=1.
+  await located.asset.body?.cancel();
+  const rawPdfUrl = `${canonicalPath}?raw=1`;
+
   // Mobile browsers (Android, iPhone, iPod) don't support inline PDF rendering
-  // via <object> tags — serve the raw PDF directly instead of the viewer wrapper.
-  // Because this shares a URL with the desktop HTML wrapper, mark it private
-  // with Vary: User-Agent so edge/shared caches never cross-serve the two.
+  // via <object> tags, so send them to the raw PDF instead of the viewer.
+  // A redirect rather than the bytes: this URL's response depends on the UA, so
+  // it has to stay out of the edge cache, and that cache is what answers range
+  // and If-None-Match requests. At ?raw=1 every reader gets the same PDF, so it
+  // can be cached there.
   const ua = request.headers.get('User-Agent') || '';
   if (/Android|iPhone|iPod/i.test(ua)) {
-    const headers = new Headers(located.asset.headers);
-    headers.set('Cache-Control', 'private, max-age=3600');
-    headers.set('Vary', 'User-Agent');
-    return new Response(located.asset.body, {
-      status: located.asset.status,
-      statusText: located.asset.statusText,
-      headers,
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: new URL(rawPdfUrl, url.origin).toString(),
+        'Cache-Control': 'private, max-age=3600',
+        Vary: 'User-Agent',
+      },
     });
   }
-
-  // The viewer only needed to know the file exists; the <object> below fetches
-  // it again with ?raw=1.
-  await located.asset.body?.cancel();
 
   const html = renderViewer({
     matterId,
     displayName,
-    rawPdfUrl: `${canonicalPath}?raw=1`,
+    rawPdfUrl,
     mergerPageUrl: `/mergers/${matterId}`,
   });
 

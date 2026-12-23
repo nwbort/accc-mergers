@@ -140,7 +140,30 @@ describe('PDF asset serving', () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get('Content-Type')).toContain('text/html');
+    // The same URL redirects a phone, so a shared cache must not keep it.
+    expect(response.headers.get('Cache-Control')).toBe('private, max-age=3600');
+    expect(response.headers.get('Vary')).toBe('User-Agent');
     await expect(response.text()).resolves.toContain('?raw=1');
+  });
+
+  it('sends a phone to the raw PDF, which has a URL of its own to cache', async () => {
+    const userAgent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)';
+    const env = makeEnv({ [PDF_PATH]: pdfResponse() });
+    const response = await onRequest(
+      makeContext({ url: `https://mergers.fyi${encodeURI(PDF_PATH)}`, env, userAgent }),
+    );
+
+    expect(response.status).toBe(302);
+    expect(response.headers.get('Location')).toBe(rawUrl);
+    expect(response.headers.get('Cache-Control')).toBe('private, max-age=3600');
+    expect(response.headers.get('Vary')).toBe('User-Agent');
+
+    // The redirect ends there: ?raw=1 is the asset, untouched, for a phone too.
+    const asset = pdfResponse();
+    const raw = await onRequest(
+      makeContext({ url: rawUrl, env: makeEnv({ [PDF_PATH]: asset }), userAgent }),
+    );
+    expect(raw).toBe(asset);
   });
 });
 
@@ -386,50 +409,31 @@ describe('link-preview page for bots', () => {
     expect(html).not.toContain('window.location.replace');
   });
 
-  it('passes Slack and WhatsApp in-app mobile browsers through instead of serving bot HTML', async () => {
+  it('passes in-app mobile browsers through instead of serving bot HTML', async () => {
     const env = makeEnv({ [dataPath]: jsonResponse(MERGER_JSON) });
     for (const ua of [
       'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Slack/24.08.10',
       'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Mobile Safari/537.36 WhatsApp/2.24.1',
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Flipboard/4.2',
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Tumblr/30.0',
     ]) {
       const response = await onRequest(makeContext({ url: detailUrl, env, userAgent: ua }));
       expect(response.status).toBe(599);
     }
   });
 
-  it('still serves link-preview HTML to Slackbot and WhatsApp unfurlers', async () => {
+  it("still serves link-preview HTML to those apps' own preview fetchers", async () => {
     for (const ua of [
       'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)',
       'WhatsApp/2.23.20.0 A',
+      'Tumblr/14.0.835.186',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.11; rv:49.0) Gecko/20100101 Firefox/49.0 (FlipboardProxy/1.2; +http://flipboard.com/browserproxy)',
     ]) {
       const env = makeEnv({ [dataPath]: jsonResponse(MERGER_JSON) });
       const response = await onRequest(makeContext({ url: detailUrl, env, userAgent: ua }));
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('og:title');
     }
-  });
-
-  it('marks UA-branched PDF viewer and mobile PDF responses private with Vary: User-Agent', async () => {
-    const env = makeEnv({ [PDF_PATH]: pdfResponse() });
-    const desktop = await onRequest(
-      makeContext({ url: `https://mergers.fyi${encodeURI(PDF_PATH)}`, env }),
-    );
-    expect(desktop.status).toBe(200);
-    expect(desktop.headers.get('Cache-Control')).toBe('private, max-age=3600');
-    expect(desktop.headers.get('Vary')).toBe('User-Agent');
-
-    const env2 = makeEnv({ [PDF_PATH]: pdfResponse() });
-    const mobile = await onRequest(
-      makeContext({
-        url: `https://mergers.fyi${encodeURI(PDF_PATH)}`,
-        env: env2,
-        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)',
-      }),
-    );
-    expect(mobile.status).toBe(200);
-    expect(mobile.headers.get('Content-Type')).toBe('application/pdf');
-    expect(mobile.headers.get('Cache-Control')).toBe('private, max-age=3600');
-    expect(mobile.headers.get('Vary')).toBe('User-Agent');
   });
 });
 
