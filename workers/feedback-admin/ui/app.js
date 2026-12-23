@@ -23,7 +23,8 @@ function fmt(raw) {
 
 function issueUrl(row) {
   const title = truncate(row.message);
-  const body = ['**From:** ' + row.email, '**Submitted:** ' + row.created_at, '**Feedback ID:** ' + row.id, '', '---', '', row.message].join('\n');
+  const from = row.email || '(none provided)';
+  const body = ['**From:** ' + from, '**Submitted:** ' + row.created_at, '**Feedback ID:** ' + row.id, '', '---', '', row.message].join('\n');
   return 'https://github.com/' + REPO + '/issues/new?' + new URLSearchParams({ title, body, labels: 'feedback' });
 }
 
@@ -65,7 +66,7 @@ async function load() {
           <tr>
             <td class="muted mono">${escapeHtml(r.id)}</td>
             <td>${escapeHtml(r.message)}</td>
-            <td class="muted">${escapeHtml(r.email)}</td>
+            <td class="muted">${r.email ? escapeHtml(r.email) : '—'}</td>
             <td class="muted mono">${escapeHtml(fmt(r.created_at))}</td>
             <td style="text-align:right"><a class="issue" href="${escapeHtml(issueUrl(r))}" target="_blank">New issue ↗</a></td>
           </tr>`).join('')}
