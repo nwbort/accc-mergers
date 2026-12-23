@@ -344,3 +344,18 @@ def test_white_bullet_nests_as_sub_bullet():
         'text': 'Parent matter:',
         'sub_items': ['Nested sub-matter one.', 'Nested sub-matter two.'],
     }]
+
+
+def test_white_bullets_with_no_parent_stay_flat():
+    boxes = _extract_matters_boxes([
+        _line('Matters the ACCC intends to investigate in Phase 2'),
+        _line('◦ First matter.'),
+        _line('◦ Second matter.'),
+        _line('• Parent matter:'),
+        _line('◦ Nested matter.'),
+    ])
+    assert boxes[0]['items'] == [
+        'First matter.',
+        'Second matter.',
+        {'text': 'Parent matter:', 'sub_items': ['Nested matter.']},
+    ]

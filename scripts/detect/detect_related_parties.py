@@ -61,11 +61,10 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
-
-import unicodedata
 
 from scripts.constants.site import REPO as _REPO, mergers_fyi_url
 from scripts.merger_filters import load_mergers
@@ -210,21 +209,31 @@ def _significant_tokens(norm_name: str) -> set[str]:
     }
 
 
+# Combining marks directly on a Latin letter, in decomposed (NFD) text.
+_LATIN_ACCENTS = re.compile(r"(?<=[a-z])[\u0300-\u036f]+")
+
+
 def _squash_name(name: str) -> str:
-    """Reduce a name to just its lower-cased alphanumerics.
+    """Reduce a name to its lower-cased, accent-folded alphanumerics.
 
     Two names with the same squash are identical apart from punctuation,
     spacing and case — ``Francisco Partners Management, L.P`` and ``... LP``
     both squash to ``franciscopartnersmanagementlp`` — so they are one entity
     written two ways, not merely similar. Sibling vehicles that differ by any
     real token (``... No. 1`` / ``... No. 2``) never collide here.
+
+    Only accents on Latin letters are folded (``L'Oréal`` / ``L'Oreal``).
+    Elsewhere a combining mark is part of the spelling: dropping it would make
+    ``ガス`` and ``カス``, or two Hindi words differing by a vowel, one name.
     """
     lowered = (name or "").lower().translate(_NON_DECOMPOSING)
-    folded = "".join(
-        ch for ch in unicodedata.normalize("NFKD", lowered)
-        if unicodedata.category(ch) != "Mn"
+    folded = _LATIN_ACCENTS.sub("", unicodedata.normalize("NFD", lowered))
+    # Letters, numbers and combining marks, by category because ``\w`` leaves
+    # the marks out.
+    return "".join(
+        ch for ch in unicodedata.normalize("NFC", folded)
+        if unicodedata.category(ch)[0] in "LNM"
     )
-    return re.sub(r"[^\w]|_", "", folded)
 
 
 def _is_distinguishing_token(tok: str) -> bool:

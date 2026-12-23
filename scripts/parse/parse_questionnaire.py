@@ -383,6 +383,25 @@ def _looks_like_unbolded_section_header(
     return True
 
 
+def _split_inline_questions(text: str, number: int) -> List[tuple]:
+    """Split one line of question ``number`` where later questions start on it.
+
+    Returns ``[(number, text), ...]``, the first being what belongs to the
+    question already open. Only the next number in sequence starts a question:
+    MN-10040's "... in response to question 1. Please explain your response"
+    refers back to question 1 from inside question 2.
+    """
+    parts = [(number, '')]
+    for piece in re.split(r'\s+(?=\d+\.\s*[A-Z])', text):
+        match = re.match(r'^(\d+)\.\s*(.*)$', piece)
+        last_number, last_text = parts[-1]
+        if match and int(match.group(1)) == last_number + 1:
+            parts.append((last_number + 1, match.group(2)))
+        else:
+            parts[-1] = (last_number, f'{last_text} {piece}'.strip())
+    return parts
+
+
 def extract_questions(lines: List[Dict]) -> List[Dict[str, str]]:
     """
     Extract the numbered questions from annotated lines.
@@ -559,41 +578,23 @@ def extract_questions(lines: List[Dict]) -> List[Dict[str, str]]:
             current_question_num = int(question_start_match.group(1))
             remaining_text = question_start_match.group(2)
 
-            # Check if there are inline questions in the remaining text
-            inline_questions = re.split(r'\s+(?=\d+\.\s*[A-Z])', remaining_text)
-
-            if len(inline_questions) > 1:
-                current_question_text = [inline_questions[0]]
-                save_current_question()
-                current_question_num = None
-                current_question_text = []
-
-                for inline_q in inline_questions[1:]:
-                    inline_match = re.match(r'^(\d+)\.\s*(.*)$', inline_q)
-                    if inline_match:
-                        save_current_question()
-                        current_question_num = int(inline_match.group(1))
-                        current_question_text = [inline_match.group(2)]
-            else:
-                current_question_text = [remaining_text] if remaining_text else []
+            current_question_text = [remaining_text] if remaining_text else []
         elif current_question_num is not None:
             # Continuation of current question
-            inline_split = re.split(r'\s+(?=\d+\.\s*[A-Z])', text)
+            current_question_text.append(text)
+        else:
+            continue
 
-            if len(inline_split) > 1:
-                current_question_text.append(inline_split[0])
+        # Further questions can start partway along the line. The last one
+        # stays open, since its text may wrap onto the lines below.
+        if current_question_text:
+            first, *inline = _split_inline_questions(
+                current_question_text[-1], current_question_num)
+            current_question_text[-1] = first[1]
+            for number, question_text in inline:
                 save_current_question()
-                current_question_num = None
-                current_question_text = []
-
-                for inline_q in inline_split[1:]:
-                    inline_match = re.match(r'^(\d+)\.\s*(.*)$', inline_q)
-                    if inline_match:
-                        save_current_question()
-                        current_question_num = int(inline_match.group(1))
-                        current_question_text = [inline_match.group(2)]
-            else:
-                current_question_text.append(text)
+                current_question_num = number
+                current_question_text = [question_text]
 
     # Don't forget the last question
     save_current_question()

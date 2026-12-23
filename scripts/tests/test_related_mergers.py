@@ -615,3 +615,10 @@ def test_mixed_naive_and_aware_dates_do_not_crash():
     assert len(candidates) == 1
     assert candidates[0]["source"] == "WA-10001"
     assert candidates[0]["target"] == "MN-10002"
+
+
+def test_parse_date_reads_a_bare_date_as_the_same_day_as_midday_utc():
+    # A bare date read as midnight would sort *before* the same day's midday
+    # form, and a waiver re-filed that day would look filed after its refile.
+    assert drm.parse_date("2026-01-10") == drm.parse_date("2026-01-10T12:00:00Z")
+    assert drm.parse_date(None) is None

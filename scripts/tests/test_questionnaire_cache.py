@@ -158,3 +158,21 @@ def test_inline_question_preserves_wrapped_continuation_lines():
     assert len(questions) == 2
     assert questions[0]["text"] == "First question?"
     assert questions[1]["text"] == "Second question starts here and finishes on the next line."
+
+
+def test_reference_to_an_earlier_question_does_not_start_one():
+    # MN-10040 and MN-25058: "question 1. Please" is a cross-reference.
+    lines = [{"text": t, "is_bold": False} for t in (
+        "Questions",
+        "1. First question.",
+        "2. List any other hospitals in the regions",
+        "identified in response to question 1. Please explain your",
+        "response.",
+        "3. Third question.",
+    )]
+    assert [(q["number"], q["text"]) for q in pq.extract_questions(lines)] == [
+        (1, "First question."),
+        (2, "List any other hospitals in the regions identified in response "
+            "to question 1. Please explain your response."),
+        (3, "Third question."),
+    ]
