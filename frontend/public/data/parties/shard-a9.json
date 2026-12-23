@@ -467,6 +467,65 @@
       "phase_duration": null,
       "waiver_duration": null
     },
+    "royal-automobile-club-of-queensland-limited": {
+      "id": "royal-automobile-club-of-queensland-limited",
+      "canonical_name": "Royal Automobile Club of Queensland Limited",
+      "members": [
+        {
+          "name": "Royal Automobile Club of Queensland Limited",
+          "identifier": "72 009 660 575",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "THE ROYAL AUTOMOBILE CLUB OF QUEENSLAND LIMITED",
+          "identifier": "72 009 660 575",
+          "identifier_type": "ABN"
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [],
+        "other": [
+          {
+            "merger_id": "WA-70059",
+            "merger_name": "RACQ Operations \u2013 remaining shares in GEM Energy",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-12-07T12:00:00Z",
+            "determination_date": "2026-12-23T12:00:00Z"
+          },
+          {
+            "merger_id": "WA-70015",
+            "merger_name": "Bendigo and Adelaide Bank \u2013 RACQ Bank",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-03-28T12:00:00Z",
+            "determination_date": "2026-04-28T12:00:00Z"
+          }
+        ]
+      },
+      "merger_count": 2,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 2,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 23.5,
+        "median_days": 23.5,
+        "average_business_days": 15.0,
+        "median_business_days": 15.0,
+        "completed_count": 2
+      }
+    },
     "stahl-group-s-a": {
       "id": "stahl-group-s-a",
       "canonical_name": "Stahl Group S.A.",

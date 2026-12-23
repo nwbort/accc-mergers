@@ -309,6 +309,13 @@
       "waiver_count": 8
     },
     {
+      "code": "4610",
+      "name": "Road Freight Transport",
+      "merger_count": 14,
+      "notification_count": 5,
+      "waiver_count": 9
+    },
+    {
       "code": "6940",
       "name": "Advertising Services",
       "merger_count": 14,
@@ -318,13 +325,6 @@
     {
       "code": "6961",
       "name": "Corporate Head Office Management Services",
-      "merger_count": 13,
-      "notification_count": 5,
-      "waiver_count": 8
-    },
-    {
-      "code": "4610",
-      "name": "Road Freight Transport",
       "merger_count": 13,
       "notification_count": 5,
       "waiver_count": 8
@@ -918,6 +918,13 @@
       "waiver_count": 3
     },
     {
+      "code": "2449",
+      "name": "Other Domestic Appliance Manufacturing",
+      "merger_count": 5,
+      "notification_count": 2,
+      "waiver_count": 3
+    },
+    {
       "code": "6619",
       "name": "Other Motor Vehicle and Transport Equipment Rental and Hiring",
       "merger_count": 5,
@@ -1119,13 +1126,6 @@
       "merger_count": 4,
       "notification_count": 4,
       "waiver_count": 0
-    },
-    {
-      "code": "2449",
-      "name": "Other Domestic Appliance Manufacturing",
-      "merger_count": 4,
-      "notification_count": 2,
-      "waiver_count": 2
     },
     {
       "code": "2599",
@@ -2038,6 +2038,13 @@
       "waiver_count": 2
     },
     {
+      "code": "4229",
+      "name": "Other Electrical and Electronic Goods Retailing",
+      "merger_count": 2,
+      "notification_count": 0,
+      "waiver_count": 2
+    },
+    {
       "code": "9559",
       "name": "Other Interest Group Services n.e.c.",
       "merger_count": 2,
@@ -2514,13 +2521,6 @@
       "waiver_count": 1
     },
     {
-      "code": "4229",
-      "name": "Other Electrical and Electronic Goods Retailing",
-      "merger_count": 1,
-      "notification_count": 0,
-      "waiver_count": 1
-    },
-    {
       "code": "8023",
       "name": "Combined Primary and Secondary Education",
       "merger_count": 1,
@@ -2629,7 +2629,7 @@
       "code": "C",
       "name": "Manufacturing",
       "level": "division",
-      "merger_count": 255
+      "merger_count": 256
     },
     {
       "code": "M",
@@ -2647,7 +2647,7 @@
       "code": "G",
       "name": "Retail Trade",
       "level": "division",
-      "merger_count": 153
+      "merger_count": 154
     },
     {
       "code": "64",
@@ -2695,7 +2695,7 @@
       "code": "24",
       "name": "Machinery and Equipment Manufacturing",
       "level": "subdivision",
-      "merger_count": 93
+      "merger_count": 94
     },
     {
       "code": "671",
@@ -2734,28 +2734,28 @@
       "merger_count": 64
     },
     {
+      "code": "I",
+      "name": "Transport, Postal and Warehousing",
+      "level": "division",
+      "merger_count": 61
+    },
+    {
       "code": "D",
       "name": "Electricity, Gas, Water and Waste Services",
       "level": "division",
       "merger_count": 60
     },
     {
-      "code": "I",
-      "name": "Transport, Postal and Warehousing",
-      "level": "division",
-      "merger_count": 60
+      "code": "42",
+      "name": "Other Store-Based Retailing",
+      "level": "subdivision",
+      "merger_count": 59
     },
     {
       "code": "54",
       "name": "Publishing (except Internet and Music Publishing)",
       "level": "subdivision",
       "merger_count": 59
-    },
-    {
-      "code": "42",
-      "name": "Other Store-Based Retailing",
-      "level": "subdivision",
-      "merger_count": 58
     },
     {
       "code": "S",
@@ -3013,7 +3013,7 @@
       "code": "46",
       "name": "Road Transport",
       "level": "subdivision",
-      "merger_count": 20
+      "merger_count": 21
     },
     {
       "code": "66",
@@ -3382,6 +3382,12 @@
       "merger_count": 8
     },
     {
+      "code": "422",
+      "name": "Electrical and Electronic Goods Retailing",
+      "level": "group",
+      "merger_count": 8
+    },
+    {
       "code": "47",
       "name": "Rail Transport",
       "level": "subdivision",
@@ -3426,12 +3432,6 @@
     {
       "code": "421",
       "name": "Furniture, Floor Coverings, Houseware and Textile Goods Retailing",
-      "level": "group",
-      "merger_count": 7
-    },
-    {
-      "code": "422",
-      "name": "Electrical and Electronic Goods Retailing",
       "level": "group",
       "merger_count": 7
     },
@@ -3526,6 +3526,12 @@
       "merger_count": 5
     },
     {
+      "code": "244",
+      "name": "Domestic Appliance Manufacturing",
+      "level": "group",
+      "merger_count": 5
+    },
+    {
       "code": "259",
       "name": "Other Manufacturing",
       "level": "group",
@@ -3576,12 +3582,6 @@
     {
       "code": "152",
       "name": "Converted Paper Product Manufacturing",
-      "level": "group",
-      "merger_count": 4
-    },
-    {
-      "code": "244",
-      "name": "Domestic Appliance Manufacturing",
       "level": "group",
       "merger_count": 4
     },
@@ -3838,8 +3838,8 @@
       "merger_count": 1
     }
   ],
-  "total_mergers": 1024,
+  "total_mergers": 1025,
   "total_notifications": 376,
-  "total_waivers": 648,
+  "total_waivers": 649,
   "total_industries": 373
 }

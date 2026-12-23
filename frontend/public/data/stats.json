@@ -1,6 +1,6 @@
 {
   "total_mergers": 376,
-  "total_waivers": 648,
+  "total_waivers": 649,
   "total_conditional_approvals": 6,
   "by_status": {
     "Assessment completed": 333,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 617,
+    "Approved": 618,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,10 +49,10 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.15432098765432,
-    "median_days": 22.0,
-    "average_business_days": 14.601851851851851,
-    "median_business_days": 15.0
+    "average_days": 21.146379044684128,
+    "median_days": 22,
+    "average_business_days": 14.596302003081664,
+    "median_business_days": 15
   },
   "top_industries": [
     {
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-70059",
+      "merger_name": "RACQ Operations \u2013 remaining shares in GEM Energy",
+      "determination": "Approved",
+      "determination_date": "2026-12-23T12:00:00Z",
+      "page_modified_datetime": "2026-12-23T19:21:31+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-10056",
       "merger_name": "Marsh McLennan \u2013 Wilshire Advisors",
       "determination": "Approved",
@@ -341,17 +352,6 @@
       "determination": "Approved",
       "determination_date": "2026-12-22T12:00:00Z",
       "page_modified_datetime": "2026-12-22T16:40:48+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-25074",
-      "merger_name": "Anthropic \u2013 Leasehold interest in AirTrunk data centre",
-      "determination": "Approved",
-      "determination_date": "2026-12-22T12:00:00Z",
-      "page_modified_datetime": "2026-12-22T16:29:58+11:00",
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
