@@ -205,8 +205,9 @@ function Navbar({ onOpenSearch }) {
       }
     };
     const handleKeyUp = (e) => {
-      if (showShortcutHints && e.key !== 'g') {
-        setShowShortcutHints(false);
+      if (e.key !== 'g') {
+        clearTimeout(timer);
+        setShowShortcutHints((prev) => (prev ? false : prev));
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -216,7 +217,7 @@ function Navbar({ onOpenSearch }) {
       window.removeEventListener('keyup', handleKeyUp);
       clearTimeout(timer);
     };
-  }, [showShortcutHints]);
+  }, []);
 
   // The last offset is a plain variable, not state, so scrolling only
   // re-renders the bar when it hides, shows or changes tone.

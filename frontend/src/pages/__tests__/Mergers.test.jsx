@@ -370,4 +370,16 @@ describe('Mergers', () => {
       expect(screen.getByText('From 01 Sep 2026')).toBeInTheDocument();
     });
   });
+
+  it('does not crash when sessionStorage.setItem throws', async () => {
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Blocked', 'SecurityError');
+    });
+    try {
+      renderPage('/mergers?status=Under+assessment');
+      expect(await screen.findByText(shown(/^Showing \d+ of \d+ mergers$/))).toBeInTheDocument();
+    } finally {
+      setItemSpy.mockRestore();
+    }
+  });
 });

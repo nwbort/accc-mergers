@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import Merged from '../Merged';
 import { TrackingProvider } from '../../context/TrackingContext';
@@ -763,5 +763,64 @@ describe('Australia Merged', () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.reject(new Error('offline')));
     renderMerged();
     expect(await screen.findByText(/offline/i)).toBeInTheDocument();
+  });
+
+  it('ignores arrow keys fired inside text inputs or dialogs', async () => {
+    render(
+      <HelmetProvider>
+        <MemoryRouter>
+          <TrackingProvider>
+            <input aria-label="Search box" />
+            <div role="dialog">
+              <div tabIndex={0} data-testid="dialog-item">Result</div>
+            </div>
+            <Merged />
+          </TrackingProvider>
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+    await screen.findByText('Australia Merged');
+    Element.prototype.scrollIntoView.mockClear();
+
+    const input = screen.getByLabelText('Search box');
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+
+    const dialogItem = screen.getByTestId('dialog-item');
+    dialogItem.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('still updates the URL on scroll when opened with an out-of-range card number', async () => {
+    let observerCallback;
+    window.IntersectionObserver = class {
+      constructor(cb) { observerCallback = cb; }
+      observe() {}
+      disconnect() {}
+    };
+    const replaceSpy = vi.spyOn(window.history, 'replaceState').mockImplementation(() => {});
+    window.history.pushState({}, '', '/merged/99');
+
+    render(
+      <HelmetProvider>
+        <MemoryRouter initialEntries={['/merged/99']}>
+          <TrackingProvider>
+            <Routes>
+              <Route path="/merged/:card" element={<Merged />} />
+            </Routes>
+          </TrackingProvider>
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+    await screen.findByText('Australia Merged');
+    replaceSpy.mockClear();
+
+    const cards = document.querySelectorAll('[data-card]');
+    act(() => {
+      observerCallback([{ target: cards[1], isIntersecting: true, intersectionRatio: 0.9 }]);
+    });
+
+    expect(replaceSpy).toHaveBeenCalledWith({}, '', '/merged/2');
+    window.history.pushState({}, '', '/');
   });
 });

@@ -358,25 +358,29 @@ function NotificationPanel({ isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
-  // Mark all events as seen when panel is opened
-  // Only mark when transitioning to open, not on every trackedEvents change
+  // Mark all events as seen once per open session — waiting until loading
+  // finishes if the user opened the panel before followed events arrived.
+  const markedThisOpenRef = useRef(false);
   useEffect(() => {
-    if (isOpen) {
-      const allEvents = [...trackedEvents, ...trackedIndustryEvents];
-      if (allEvents.length > 0) {
-        // Snapshot unseen keys before marking them as seen so we can keep
-        // highlighting them for the duration of this panel view.
-        const snapshot = new Set(
-          allEvents.filter((e) => !isEventSeen(e)).map(getEventKey)
-        );
-        setUnseenOnOpen(snapshot);
-        markEventsAsSeen(allEvents);
-      }
-    } else {
+    if (!isOpen) {
+      markedThisOpenRef.current = false;
       setUnseenOnOpen(new Set());
+      return;
+    }
+    if (loading || markedThisOpenRef.current) return;
+    markedThisOpenRef.current = true;
+    const allEvents = [...trackedEvents, ...trackedIndustryEvents];
+    if (allEvents.length > 0) {
+      // Snapshot unseen keys before marking them as seen so we can keep
+      // highlighting them for the duration of this panel view.
+      const snapshot = new Set(
+        allEvents.filter((e) => !isEventSeen(e)).map(getEventKey)
+      );
+      setUnseenOnOpen(snapshot);
+      markEventsAsSeen(allEvents);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen]); // Only depend on isOpen to mark events when panel first opens
+  }, [isOpen, loading]);
 
   if (!isOpen) return null;
 
