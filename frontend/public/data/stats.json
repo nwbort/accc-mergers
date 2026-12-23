@@ -1,6 +1,6 @@
 {
   "total_mergers": 376,
-  "total_waivers": 647,
+  "total_waivers": 648,
   "total_conditional_approvals": 6,
   "by_status": {
     "Assessment completed": 333,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 616,
+    "Approved": 617,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,19 +49,19 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.163833075734157,
-    "median_days": 22,
-    "average_business_days": 14.608964451313756,
-    "median_business_days": 15
+    "average_days": 21.15432098765432,
+    "median_days": 22.0,
+    "average_business_days": 14.601851851851851,
+    "median_business_days": 15.0
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 296
+      "count": 297
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
-      "count": 135
+      "count": 136
     },
     {
       "name": "Computer System Design and Related Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-10056",
+      "merger_name": "Marsh McLennan \u2013 Wilshire Advisors",
+      "determination": "Approved",
+      "determination_date": "2026-12-23T12:00:00Z",
+      "page_modified_datetime": "2026-12-23T18:31:02+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "WA-90051",
       "merger_name": "Five V Capital - BOA Hydraulics",
       "determination": "Approved",
@@ -344,17 +355,6 @@
       "determination_type": "final",
       "is_waiver": true,
       "stage": "Waiver application",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "MN-85068",
-      "merger_name": "Galderma - ZO Skin Health",
-      "determination": "Approved",
-      "determination_date": "2026-12-22T12:00:00Z",
-      "page_modified_datetime": "2026-12-22T16:25:47+11:00",
-      "determination_type": "final",
-      "is_waiver": false,
-      "stage": "Phase 1 - initial assessment",
       "has_conditions": false
     }
   ]

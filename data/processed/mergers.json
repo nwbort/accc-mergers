@@ -59382,6 +59382,72 @@
     "is_waiver": true
   },
   {
+    "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/marsh-mclennan-%E2%80%93-wilshire-advisors",
+    "merger_name": "Marsh McLennan \u2013 Wilshire Advisors",
+    "status": "Assessment completed",
+    "merger_id": "WA-10056",
+    "quick_code": "182656",
+    "effective_notification_datetime": "2026-12-08T12:00:00Z",
+    "original_notification_datetime": "2026-12-08T12:00:00Z",
+    "stage": "Waiver application",
+    "determination_publication_date": "2026-12-23T12:00:00Z",
+    "accc_determination": "Approved",
+    "accc_determination_raw": "ACCC determinationApproved",
+    "page_modified_datetime": "2026-12-23T18:31:02+11:00",
+    "acquirers": [
+      {
+        "name": "Marsh (Mercer) (US) LLC",
+        "identifier_type": null,
+        "identifier": "File number  814204"
+      }
+    ],
+    "targets": [
+      {
+        "name": "Monica Guarantor, LP",
+        "identifier_type": null,
+        "identifier": "Delaware state file number  3996163"
+      }
+    ],
+    "other_parties": [
+      {
+        "name": "Marsh & McLennan Companies, Inc.",
+        "identifier_type": null,
+        "identifier": "File number  706226"
+      },
+      {
+        "name": "Wilshire Advisors LLC",
+        "identifier_type": null,
+        "identifier": ""
+      }
+    ],
+    "anzsic_codes": [
+      {
+        "code": "6240",
+        "name": "Financial Asset Investing"
+      },
+      {
+        "code": "6419",
+        "name": "Other Auxiliary Finance and Investment Services"
+      }
+    ],
+    "merger_description": "Marsh (Mercer) (US) LLC (**Mercer**), a subsidiary of Marsh & McLennan Companies, Inc. (**Marsh McLennan**), proposes to acquire 100% of the limited partnership interests in Monica Guarantor, LP, which indirectly owns Wilshire Advisors LLC (**Wilshire**) (the **Acquisition**).\n\nMercer forms part of the Marsh McLennan group, a global group of professional services companies offering advice and solutions in the areas of risk, strategy and human capital.\u00a0In Australia, Mercer provides investment consulting and investment management services, as well as retirement and superannuation services (including a superannuation fund offering).\n\nWilshire is a US-based investment adviser that provides institutional investment advisory and consulting services to funds, accounts, investors, institutions, and financial intermediaries, including outsourced chief investment officer (**OCIO**) services, manager research and private markets investment solutions.\u00a0In Australia, Wilshire\u2019s activities are limited to sub-investment management services provided from the United States. As part of its Australian activities, Wilshire provides investment manager selection services, including the selection of external investment managers. Wilshire does not provide OCIO services in Australia.",
+    "events": [
+      {
+        "date": "2026-12-23T12:00:00Z",
+        "title": "Notification waiver determination published",
+        "display_title": "Waiver application determination: Approved",
+        "is_determination_event": true,
+        "phase": "Waiver"
+      },
+      {
+        "date": "2026-12-08T12:00:00Z",
+        "title": "Merger notified to ACCC",
+        "display_title": "Merger notified to ACCC"
+      }
+    ],
+    "is_waiver": true
+  },
+  {
     "url": "https://www.accc.gov.au/public-registers/acquisitions-and-mergers-registers/acquisitions-register/coforge-encora",
     "merger_name": "Coforge - Encora",
     "status": "Assessment completed",
