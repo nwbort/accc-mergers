@@ -3,9 +3,9 @@
     {
       "code": "6240",
       "name": "Financial Asset Investing",
-      "merger_count": 295,
+      "merger_count": 296,
       "notification_count": 74,
-      "waiver_count": 221
+      "waiver_count": 222
     },
     {
       "code": "6419",
@@ -463,6 +463,13 @@
       "waiver_count": 8
     },
     {
+      "code": "9429",
+      "name": "Other Machinery and Equipment Repair and Maintenance",
+      "merger_count": 11,
+      "notification_count": 5,
+      "waiver_count": 6
+    },
+    {
       "code": "1199",
       "name": "Other Food Product Manufacturing n.e.c.",
       "merger_count": 11,
@@ -517,13 +524,6 @@
       "merger_count": 10,
       "notification_count": 2,
       "waiver_count": 8
-    },
-    {
-      "code": "9429",
-      "name": "Other Machinery and Equipment Repair and Maintenance",
-      "merger_count": 10,
-      "notification_count": 5,
-      "waiver_count": 5
     },
     {
       "code": "7220",
@@ -736,6 +736,13 @@
       "waiver_count": 5
     },
     {
+      "code": "3419",
+      "name": "Other Specialised Industrial Machinery and Equipment Wholesaling",
+      "merger_count": 7,
+      "notification_count": 1,
+      "waiver_count": 6
+    },
+    {
       "code": "1012",
       "name": "Mineral Exploration",
       "merger_count": 7,
@@ -871,13 +878,6 @@
     {
       "code": "7520",
       "name": "State Government Administration",
-      "merger_count": 6,
-      "notification_count": 1,
-      "waiver_count": 5
-    },
-    {
-      "code": "3419",
-      "name": "Other Specialised Industrial Machinery and Equipment Wholesaling",
       "merger_count": 6,
       "notification_count": 1,
       "waiver_count": 5
@@ -2617,13 +2617,13 @@
       "code": "K",
       "name": "Financial and Insurance Services",
       "level": "division",
-      "merger_count": 396
+      "merger_count": 397
     },
     {
       "code": "62",
       "name": "Finance",
       "level": "subdivision",
-      "merger_count": 309
+      "merger_count": 310
     },
     {
       "code": "C",
@@ -2659,7 +2659,7 @@
       "code": "F",
       "name": "Wholesale Trade",
       "level": "division",
-      "merger_count": 136
+      "merger_count": 137
     },
     {
       "code": "641",
@@ -2758,22 +2758,22 @@
       "merger_count": 58
     },
     {
+      "code": "S",
+      "name": "Other Services",
+      "level": "division",
+      "merger_count": 56
+    },
+    {
       "code": "32",
       "name": "Construction Services",
       "level": "subdivision",
       "merger_count": 55
     },
     {
-      "code": "S",
-      "name": "Other Services",
-      "level": "division",
-      "merger_count": 55
-    },
-    {
       "code": "34",
       "name": "Machinery and Equipment Wholesaling",
       "level": "subdivision",
-      "merger_count": 53
+      "merger_count": 54
     },
     {
       "code": "412",
@@ -2839,7 +2839,7 @@
       "code": "94",
       "name": "Repair and Maintenance",
       "level": "subdivision",
-      "merger_count": 36
+      "merger_count": 37
     },
     {
       "code": "63",
@@ -3100,6 +3100,12 @@
       "merger_count": 16
     },
     {
+      "code": "942",
+      "name": "Machinery and Equipment Repair and Maintenance",
+      "level": "group",
+      "merger_count": 16
+    },
+    {
       "code": "953",
       "name": "Other Personal Services",
       "level": "group",
@@ -3133,12 +3139,6 @@
       "code": "R",
       "name": "Arts and Recreation Services",
       "level": "division",
-      "merger_count": 15
-    },
-    {
-      "code": "942",
-      "name": "Machinery and Equipment Repair and Maintenance",
-      "level": "group",
       "merger_count": 15
     },
     {
@@ -3232,6 +3232,12 @@
       "merger_count": 11
     },
     {
+      "code": "341",
+      "name": "Specialised Industrial Machinery and Equipment Wholesaling",
+      "level": "group",
+      "merger_count": 11
+    },
+    {
       "code": "663",
       "name": "Other Goods and Equipment Rental and Hiring",
       "level": "group",
@@ -3258,12 +3264,6 @@
     {
       "code": "239",
       "name": "Other Transport Equipment Manufacturing",
-      "level": "group",
-      "merger_count": 10
-    },
-    {
-      "code": "341",
-      "name": "Specialised Industrial Machinery and Equipment Wholesaling",
       "level": "group",
       "merger_count": 10
     },
@@ -3838,8 +3838,8 @@
       "merger_count": 1
     }
   ],
-  "total_mergers": 1022,
+  "total_mergers": 1023,
   "total_notifications": 376,
-  "total_waivers": 646,
+  "total_waivers": 647,
   "total_industries": 373
 }

@@ -1,6 +1,6 @@
 {
   "total_mergers": 376,
-  "total_waivers": 646,
+  "total_waivers": 647,
   "total_conditional_approvals": 6,
   "by_status": {
     "Assessment completed": 333,
@@ -19,7 +19,7 @@
     "Assessment ceased": 3
   },
   "by_waiver_determination": {
-    "Approved": 615,
+    "Approved": 616,
     "Not approved": 31
   },
   "clearance_rate": {
@@ -49,15 +49,15 @@
     }
   },
   "waiver_duration": {
-    "average_days": 21.176470588235293,
-    "median_days": 22.0,
-    "average_business_days": 14.619195046439629,
-    "median_business_days": 15.0
+    "average_days": 21.163833075734157,
+    "median_days": 22,
+    "average_business_days": 14.608964451313756,
+    "median_business_days": 15
   },
   "top_industries": [
     {
       "name": "Financial Asset Investing",
-      "count": 295
+      "count": 296
     },
     {
       "name": "Other Auxiliary Finance and Investment Services",
@@ -220,6 +220,17 @@
   ],
   "recent_determinations": [
     {
+      "merger_id": "WA-90051",
+      "merger_name": "Five V Capital - BOA Hydraulics",
+      "determination": "Approved",
+      "determination_date": "2026-12-23T12:00:00Z",
+      "page_modified_datetime": "2026-12-23T17:18:39+11:00",
+      "determination_type": "final",
+      "is_waiver": true,
+      "stage": "Waiver application",
+      "has_conditions": false
+    },
+    {
       "merger_id": "MN-75031",
       "merger_name": "VetPartners \u2013 VetLove",
       "determination": "Approved",
@@ -344,17 +355,6 @@
       "determination_type": "final",
       "is_waiver": false,
       "stage": "Phase 1 - initial assessment",
-      "has_conditions": false
-    },
-    {
-      "merger_id": "WA-45046",
-      "merger_name": "Anthropic \u2013 Leasehold interest in Zerra DC data centre",
-      "determination": "Approved",
-      "determination_date": "2026-12-22T12:00:00Z",
-      "page_modified_datetime": "2026-12-22T16:25:19+11:00",
-      "determination_type": "final",
-      "is_waiver": true,
-      "stage": "Waiver application",
       "has_conditions": false
     }
   ]
