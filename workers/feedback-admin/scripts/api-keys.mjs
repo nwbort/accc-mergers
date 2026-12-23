@@ -11,11 +11,12 @@
 //   npm run api-usage -- --days 90
 //
 // Add --local to any of them to work against `wrangler dev`'s local D1 instead
-// of the real database.
+// of the real database, after the `--`: npm run api-key:list -- --local
 //
 // The `--` matters: without it npm takes the options as its own and drops them
 // before this script starts, leaving nothing to detect. That is why revoke has
-// to be told --all rather than falling back to every key when --key is absent.
+// to be told --all rather than falling back to every key when --key is absent,
+// and why every command states whether it used the local or production database.
 //
 // Only the key's SHA-256 is stored (plus its first few characters, to tell a
 // client's keys apart), so a key is shown once at creation and can't be looked
@@ -158,50 +159,72 @@ export function parseArgs(argv) {
   return { command, label, local, all, key: flags['--key'], days: flags['--days'] };
 }
 
-function main(argv) {
+function targetDatabase(local) {
+  return local ? 'local database' : 'production database';
+}
+
+export function run(
+  argv,
+  { execD1 = d1, log = console.log, table = console.table, error = console.error, makeKey = generateKey } = {},
+) {
   const { command, label, local, key: hint, days } = parseArgs(argv);
+  const target = targetDatabase(local);
 
   switch (command) {
     case 'create': {
       checkLabel(label);
-      const key = generateKey();
-      d1(createSql(label, key), { local });
-      console.log(`\nAPI key for ${label} (shown once; only its hash is stored):\n\n  ${key}\n`);
-      console.log('Send it to the client over a secure channel. They use it as:');
-      console.log(`  curl -H "Authorization: Bearer ${key}" https://mergers.fyi/data/api/v1/mergers\n`);
-      return;
+      const key = makeKey();
+      execD1(createSql(label, key), { local });
+      log(`\nAPI key for ${label}, created in the ${target} (shown once; only its hash is stored):\n\n  ${key}\n`);
+      if (local) {
+        log('For local testing only: it will not work on mergers.fyi.\n');
+        return true;
+      }
+      log('Send it to the client over a secure channel. They use it as:');
+      log(`  curl -H "Authorization: Bearer ${key}" https://mergers.fyi/data/api/v1/mergers\n`);
+      return true;
     }
     case 'revoke': {
       // RETURNING rather than meta.changes, which local D1 doesn't report.
-      const { results } = d1(revokeSql(label, hint), { local });
-      console.log(
+      const { results } = execD1(revokeSql(label, hint), { local });
+      log(
         results.length
-          ? `Revoked ${results.map((r) => r.key_hint).join(', ')} for ${label}.`
-          : `No active key for ${label}${hint ? ` matching ${hint}` : ''}.`,
+          ? `Revoked ${results.map((r) => r.key_hint).join(', ')} for ${label} in the ${target}.`
+          : `No active key for ${label}${hint ? ` matching ${hint}` : ''} in the ${target}.`,
       );
-      return;
+      return true;
     }
     case 'list': {
-      const { results } = d1(LIST_SQL, { local });
-      if (!results.length) return console.log('No API keys yet.');
-      console.table(results);
-      return;
+      const { results } = execD1(LIST_SQL, { local });
+      if (!results.length) {
+        log(`No API keys yet in the ${target}.`);
+        return true;
+      }
+      log(`API keys in the ${target}:`);
+      table(results);
+      return true;
     }
     case 'usage': {
-      const { results } = d1(usageSql(days ?? 30), { local });
-      if (!results.length) return console.log('No API requests in that period.');
-      console.table(results);
-      return;
+      const windowDays = days ?? 30;
+      const { results } = execD1(usageSql(windowDays), { local });
+      if (!results.length) {
+        log(`No API requests in that period in the ${target}.`);
+        return true;
+      }
+      const unit = Number(windowDays) === 1 ? 'day' : 'days';
+      log(`API usage for the last ${windowDays} ${unit} in the ${target}:`);
+      table(results);
+      return true;
     }
     default:
-      console.error('Usage: api-keys.mjs create <label> | revoke <label> (--key <hint> | --all) | list | usage [--days N]  [--local]');
-      process.exitCode = 1;
+      error('Usage: api-keys.mjs create <label> | revoke <label> (--key <hint> | --all) | list | usage [--days N]  [--local]');
+      return false;
   }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    main(process.argv.slice(2));
+    if (!run(process.argv.slice(2))) process.exitCode = 1;
   } catch (err) {
     console.error(err.message);
     process.exitCode = 1;

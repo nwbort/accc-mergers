@@ -11,6 +11,7 @@ import {
   keyHint,
   parseArgs,
   revokeSql,
+  run,
   usageSql,
 } from '../scripts/api-keys.mjs';
 
@@ -113,4 +114,80 @@ test('stray arguments and repeated flags are refused, not ignored', () => {
     /more than once/,
   );
   assert.equal(parseArgs([]).command, undefined);
+});
+
+function runWithFakeD1(argv, results = []) {
+  const logs = [];
+  const tables = [];
+  const errors = [];
+  const calls = [];
+  const ok = run(argv, {
+    execD1: (sql, opts) => {
+      calls.push({ sql, ...opts });
+      return { results };
+    },
+    log: (msg) => logs.push(msg),
+    table: (rows) => tables.push(rows),
+    error: (msg) => errors.push(msg),
+    makeKey: () => 'mfyi_live_123456' + '0'.repeat(34),
+  });
+  return { ok, logs, tables, errors, calls };
+}
+
+test('create states whether the key was created in production or local', () => {
+  const prod = runWithFakeD1(['create', 'smith-legal']);
+  assert.equal(prod.ok, true);
+  assert.equal(prod.calls[0].local, false);
+  const prodOutput = prod.logs.join('\n');
+  assert.match(prodOutput, /API key for smith-legal, created in the production database/);
+  assert.match(prodOutput, /^ {2}mfyi_live_1234560{34}$/m);
+  assert.match(prodOutput, /https:\/\/mergers\.fyi\/data\/api\/v1\/mergers/);
+
+  const local = runWithFakeD1(['create', 'smith-legal', '--local']);
+  assert.equal(local.ok, true);
+  assert.equal(local.calls[0].local, true);
+  const localOutput = local.logs.join('\n');
+  assert.match(localOutput, /API key for smith-legal, created in the local database/);
+  assert.match(localOutput, /^ {2}mfyi_live_1234560{34}$/m);
+  // The live site can't see a local key, so nothing should say to send it out.
+  assert.match(localOutput, /will not work on mergers\.fyi/);
+  assert.doesNotMatch(localOutput, /Send it to the client|curl/);
+});
+
+test('revoke states which database was updated, whether keys matched or not', () => {
+  const revokedProd = runWithFakeD1(['revoke', 'smith-legal', '--key', 'mfyi_live_3f9a1c'], [
+    { key_hint: 'mfyi_live_3f9a1c' },
+  ]);
+  assert.equal(revokedProd.calls[0].local, false);
+  assert.match(revokedProd.logs[0], /Revoked mfyi_live_3f9a1c for smith-legal in the production database\./);
+
+  const missedLocal = runWithFakeD1(['revoke', 'smith-legal', '--all', '--local'], []);
+  assert.equal(missedLocal.calls[0].local, true);
+  assert.match(missedLocal.logs[0], /No active key for smith-legal in the local database\./);
+});
+
+test('list and usage state which database they read, whether empty or populated', () => {
+  const emptyListProd = runWithFakeD1(['list'], []);
+  assert.match(emptyListProd.logs[0], /No API keys yet in the production database\./);
+  assert.equal(emptyListProd.tables.length, 0);
+
+  const rows = [{ label: 'smith-legal', key_hint: 'mfyi_live_3f9a1c' }];
+  const listLocal = runWithFakeD1(['list', '--local'], rows);
+  assert.match(listLocal.logs[0], /API keys in the local database:/);
+  assert.deepEqual(listLocal.tables, [rows]);
+
+  const emptyUsageLocal = runWithFakeD1(['usage', '--local'], []);
+  assert.match(emptyUsageLocal.logs[0], /No API requests in that period in the local database\./);
+
+  const usageRows = [{ label: 'smith-legal', day: '2026-12-22', count: 5 }];
+  const usageProd = runWithFakeD1(['usage', '--days', '1'], usageRows);
+  assert.match(usageProd.logs[0], /API usage for the last 1 day in the production database:/);
+  assert.deepEqual(usageProd.tables, [usageRows]);
+});
+
+test('unknown command prints usage and signals failure without calling D1', () => {
+  const res = runWithFakeD1([]);
+  assert.equal(res.ok, false);
+  assert.equal(res.calls.length, 0);
+  assert.match(res.errors[0], /^Usage: api-keys\.mjs/);
 });

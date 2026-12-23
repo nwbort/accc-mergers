@@ -41,8 +41,13 @@ npm run api-key:revoke -- smith-legal --key mfyi_live_3f9a1c   # or --all
 npm run api-usage [-- --days 90]
 ```
 
-Keep the `--`: without it npm swallows the options, so `revoke` refuses to run
-without an explicit `--key` or `--all`.
+Add `--local` to use `wrangler dev`'s local database instead of production:
+`npm run api-key:create -- smith-legal --local`.
 
-`npm test` covers its key generation, hashing, argument parsing and SQL validation. See
-[`docs/api.md`](../../docs/api.md).
+Keep the `--`: without it npm swallows the options before the script sees them.
+A lost `--local` means the command runs against **production**, so every command
+says which database it used. `revoke` also refuses to run without an explicit
+`--key` or `--all`.
+
+`npm test` covers its key generation, hashing, argument parsing, output and SQL
+validation. See [`docs/api.md`](../../docs/api.md).
