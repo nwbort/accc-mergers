@@ -184,16 +184,13 @@ test("the website's route still requires Turnstile", async () => {
   assert.match((await resp.json()).error, /CAPTCHA/);
 });
 
-test("worker entry module only exports handlers and functions for workerd", () => {
-  for (const [name, value] of Object.entries(entry)) {
-    if (name === "default") {
-      assert.equal(typeof value.fetch, "function");
-    } else {
-      assert.equal(
-        typeof value,
-        "function",
-        `named export ${name} must be a function so wrangler dev / workerd can load src/index.js`,
-      );
-    }
+// Neither these tests nor deploy:dry start the Workers runtime, which refuses to
+// load an entry module that exports a constant. It would also take a handler
+// object, but this Worker has no named ones, so the test asks for functions.
+test("the entry module exports no constants, so wrangler dev can start", () => {
+  const { default: handler, ...named } = entry;
+  assert.equal(typeof handler.fetch, "function");
+  for (const [name, value] of Object.entries(named)) {
+    assert.equal(typeof value, "function", `${name} is exported from src/index.js but isn't a function`);
   }
 });

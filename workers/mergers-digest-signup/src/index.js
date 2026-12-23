@@ -776,6 +776,7 @@ export default {
   },
 };
 
-// For the tests. Only functions may be named-exported from a Worker entry
-// module (workerd rejects primitive values like numbers when starting dev).
+// For the tests. Constants can't be exported from here: workerd takes every
+// named export of the entry module for a handler, and `wrangler dev` won't start
+// on a number or a string. They go in a module of their own, like limits.js.
 export { signConfirmation, verifyConfirmation };
