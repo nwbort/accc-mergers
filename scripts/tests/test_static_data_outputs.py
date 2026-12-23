@@ -15,6 +15,8 @@ sys.modules.setdefault('pdfplumber', unittest.mock.MagicMock())
 sys.modules.setdefault('markdownify', unittest.mock.MagicMock())
 sys.modules.setdefault('requests', unittest.mock.MagicMock())
 
+import pytest
+
 from scripts.constants import merger_status
 from scripts import industry_division
 from scripts.shard import SHARD_COUNT, party_shard, party_shard_name
@@ -3487,3 +3489,72 @@ def test_ceased_phase_1_assessments_are_excluded_from_division_stats():
         'events': [{'title': 'Consideration of Notification ceased', 'date': '2025-06-20T09:00:00Z', 'url': 'e1'}],
     }]
     assert analysis.generate([enrich_merger(m) for m in raw])['by_commission_division'] == []
+
+
+def test_commission_division_falls_back_past_corrupted_text():
+    from scripts.generate.static_data.outputs.analysis import _commission_division_for
+
+    merger = {
+        'events': [
+            {'determination_commission_division': 'x' * 500},
+            {'phase2_notice_commission_division': (
+                'Determination made by a division of the Commission constituted by a '
+                'direction issued pursuant to section 19 of the Act'
+            )},
+        ]
+    }
+    assert _commission_division_for(merger) == 'A division of the Commission (s19 direction)'
+
+
+def test_phase_1_decision_maker_passes_over_a_corrupted_phase_2_notice():
+    from scripts.generate.static_data.outputs.analysis import _phase_1_decision_maker
+
+    merger = {
+        'stage': 'Phase 2 - detailed assessment',
+        'phase_1_determination': 'Referred to phase 2',
+        'events': [
+            {'phase2_notice_commission_division': 'x' * 500},
+            {'phase2_notice_commission_division': 'Decision made by the Commission'},
+        ],
+    }
+    assert _phase_1_decision_maker(merger) == 'The Commission'
+
+
+def test_calculate_calendar_days_handles_mixed_naive_aware_and_time_of_day():
+    from scripts.generate.static_data.business_days import calculate_calendar_days
+
+    assert calculate_calendar_days('2026-07-01', '2026-07-10T12:00:00Z') == 9
+    assert calculate_calendar_days('2026-07-01T12:00:00Z', '2026-07-02T00:00:00Z') == 1
+
+
+@pytest.mark.parametrize('utc_now, upcoming', [
+    ((2026, 7, 21, 4, 0), True),     # 2pm in Sydney on the day
+    ((2026, 7, 21, 13, 59), True),   # a minute to midnight
+    ((2026, 7, 21, 14, 0), False),   # midnight: the day is over in Sydney, not in UTC
+])
+def test_federal_court_hearing_stays_upcoming_all_day_in_sydney(monkeypatch, utc_now, upcoming):
+    from datetime import datetime, timezone
+    from scripts.generate.static_data.outputs import upcoming_events
+
+    class FakeDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            utc = datetime(*utc_now, tzinfo=timezone.utc)
+            return utc.astimezone(tz) if tz else utc.replace(tzinfo=None)
+
+    monkeypatch.setattr(upcoming_events, 'datetime', FakeDateTime)
+    merger = {
+        'merger_id': 'MN-01068',
+        'merger_name': 'Woolworths – Coles Kalgoorlie',
+        'status': 'Determined',
+        'stage': 'Phase 2 - detailed assessment',
+        'is_waiver': False,
+        'under_judicial_review': True,
+        'judicial_reviews': [{
+            'case_number': 'NSD1310/2026',
+            'status': 'current',
+            'listings': [{'date': '2026-07-21', 'hearing': True, 'reason': 'Hearing'}],
+        }],
+    }
+    dates = [e['date'] for e in upcoming_events.generate([merger])['events']]
+    assert dates == (['2026-07-21T12:00:00Z'] if upcoming else [])
