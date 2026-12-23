@@ -109,6 +109,8 @@ describe('normaliseSort', () => {
     expect(normaliseSort('modified')).toBe(DEFAULT_SORT);
     expect(normaliseSort('notification')).toBe(DEFAULT_SORT);
     expect(normaliseSort('determination')).toBe(DEFAULT_SORT);
+    // A name every object inherits is not a field.
+    expect(normaliseSort('constructor-asc')).toBe(DEFAULT_SORT);
     expect(normaliseSort('')).toBe(DEFAULT_SORT);
     expect(normaliseSort(null)).toBe(DEFAULT_SORT);
   });

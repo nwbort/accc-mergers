@@ -791,6 +791,31 @@ describe('Australia Merged', () => {
     expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
   });
 
+  it('moves on arrow keys, but not behind a modal or on a browser shortcut', async () => {
+    renderMerged();
+    await screen.findByText('Australia Merged');
+    Element.prototype.scrollIntoView.mockClear();
+    const press = (init) => {
+      const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init });
+      act(() => { document.body.dispatchEvent(event); });
+      return event;
+    };
+
+    // Alt+Left is the browser's Back.
+    expect(press({ key: 'ArrowLeft', altKey: true }).defaultPrevented).toBe(false);
+
+    // The palette is open, but a press on its text left focus on the body.
+    const modal = document.createElement('div');
+    modal.setAttribute('aria-modal', 'true');
+    document.body.append(modal);
+    press({ key: 'ArrowDown' });
+    modal.remove();
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+
+    expect(press({ key: 'ArrowDown' }).defaultPrevented).toBe(true);
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
   it('still updates the URL on scroll when opened with an out-of-range card number', async () => {
     let observerCallback;
     window.IntersectionObserver = class {

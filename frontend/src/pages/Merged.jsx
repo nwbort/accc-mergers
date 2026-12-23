@@ -461,6 +461,8 @@ export default function Merged() {
 
   useEffect(() => {
     function onKey(event) {
+      // Alt+Left is the browser's Back, Cmd+Down its end of page.
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target;
       if (
         target instanceof HTMLButtonElement
@@ -469,6 +471,8 @@ export default function Merged() {
         || target instanceof HTMLSelectElement
         || target?.isContentEditable
         || target?.closest?.('[role="dialog"]')
+        // A press on a modal's plain text leaves focus on the body.
+        || document.querySelector('[aria-modal="true"]')
       ) return;
       const forward = ['ArrowRight', 'ArrowDown', 'PageDown'];
       const back = ['ArrowLeft', 'ArrowUp', 'PageUp'];

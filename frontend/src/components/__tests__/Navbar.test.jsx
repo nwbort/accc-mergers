@@ -18,6 +18,7 @@ describe('Navbar on scroll', () => {
   });
   afterEach(() => {
     window.scrollY = 0;
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -47,7 +48,7 @@ describe('Navbar on scroll', () => {
 
   it('shows shortcut hint badges on "g" and hides them automatically after 2 seconds', () => {
     vi.useFakeTimers();
-    window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
     const { container } = render(
       <TrackingProvider>
         <MemoryRouter>
@@ -67,6 +68,5 @@ describe('Navbar on scroll', () => {
       vi.advanceTimersByTime(2000);
     });
     expect(container.querySelector('.animate-pop-in')).toBeNull();
-    vi.useRealTimers();
   });
 });

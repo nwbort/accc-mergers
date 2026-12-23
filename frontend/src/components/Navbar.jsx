@@ -207,7 +207,7 @@ function Navbar({ onOpenSearch }) {
     const handleKeyUp = (e) => {
       if (e.key !== 'g') {
         clearTimeout(timer);
-        setShowShortcutHints((prev) => (prev ? false : prev));
+        setShowShortcutHints(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);

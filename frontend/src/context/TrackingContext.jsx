@@ -105,7 +105,11 @@ export function TrackingProvider({ children }) {
   // Timeline events for tracked mergers
   const [timelineEvents, setTimelineEvents] = useState([]);
   const [upcomingEvents, setUpcomingEvents] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Each until its first read of the followed files is in, and again while one
+  // not yet cached downloads. Consumers get the two as one `loading`.
+  const [mergersLoading, setMergersLoading] = useState(true);
+  const [industriesLoading, setIndustriesLoading] = useState(true);
+  const loading = mergersLoading || industriesLoading;
   // Bumped by refreshEvents() to check every followed file again: the browser
   // notification service worker asks for that when a push arrives while the
   // site is open, rather than showing a notification over it. Each fetch
@@ -230,14 +234,14 @@ export function TrackingProvider({ children }) {
       if (trackedMergerIds.length === 0) {
         setTimelineEvents([]);
         setUpcomingEvents([]);
-        setLoading(false);
+        setMergersLoading(false);
         return;
       }
 
       // Only a download is worth a loading state: deriving from cached
       // copies, or revalidating them, keeps the panel's list in place.
       if (trackedMergerIds.some((id) => !dataCache.has(mergerDetailFetch(id)[0]))) {
-        setLoading(true);
+        setMergersLoading(true);
       }
       try {
         const mergers = await Promise.all(trackedMergerIds.map(readMerger));
@@ -342,7 +346,7 @@ export function TrackingProvider({ children }) {
       } catch (err) {
         console.error('Failed to fetch events:', err);
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setMergersLoading(false);
       }
     };
 
@@ -374,7 +378,13 @@ export function TrackingProvider({ children }) {
     const fetchIndustryEvents = async () => {
       if (trackedIndustryCodes.length === 0) {
         setIndustryEvents([]);
+        setIndustriesLoading(false);
         return;
+      }
+
+      // As for the mergers above: only a download is worth a loading state.
+      if (trackedIndustryCodes.some((code) => !dataCache.has(industryDivisionFetch(code)[0]))) {
+        setIndustriesLoading(true);
       }
 
       try {
@@ -430,6 +440,8 @@ export function TrackingProvider({ children }) {
         }
       } catch (err) {
         console.error('Failed to fetch industry events:', err);
+      } finally {
+        if (!cancelled) setIndustriesLoading(false);
       }
     };
 
