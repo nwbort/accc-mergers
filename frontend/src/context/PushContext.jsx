@@ -104,11 +104,12 @@ export function PushProvider({ children }) {
     [trackedMergerIds, trackedIndustryCodes, autoTrackPhase2],
   );
 
+  // Set while a replaced token hasn't yet synced, so a run of 410s replaces it
+  // once rather than round and round.
   const hasRotatedRef = useRef(false);
 
   useEffect(() => {
     if (status !== 'on' || !token) return;
-    let cancelled = false;
     const timer = setTimeout(() => {
       syncTopics(token, topicsKey ? topicsKey.split(',') : [])
         .then(() => {
@@ -118,11 +119,12 @@ export function PushProvider({ children }) {
           if (err?.status === 410 && !hasRotatedRef.current) {
             hasRotatedRef.current = true;
             try {
-              const fresh = await rotatePushToken();
-              if (!cancelled && fresh && fresh !== token) {
-                setToken(fresh);
-              }
+              const fresh = await rotatePushToken(token);
+              // Kept even if the follow list has changed meanwhile: the old
+              // token is dead either way. The new one re-runs this effect.
+              setToken((current) => (current === token ? fresh : current));
             } catch (rotateErr) {
+              hasRotatedRef.current = false;
               console.error('Failed to rotate the stale notification token:', rotateErr);
             }
             return;
@@ -130,10 +132,7 @@ export function PushProvider({ children }) {
           console.error('Failed to update notification topics:', err);
         });
     }, 1000);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, [status, token, topicsKey]);
 
   // The service worker's copy of the follow state. Not while the panel is

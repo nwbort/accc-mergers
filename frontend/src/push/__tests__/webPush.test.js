@@ -1,5 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pushConfigured, syncTopics, topicChanges, workerRegistration } from '../webPush';
+import {
+  pushConfigured,
+  pushToken,
+  rotatePushToken,
+  syncTopics,
+  topicChanges,
+  workerRegistration,
+} from '../webPush';
+
+const { getToken } = vi.hoisted(() => ({ getToken: vi.fn() }));
+vi.mock('firebase/app', () => ({ getApps: () => [], initializeApp: () => ({}) }));
+vi.mock('firebase/messaging', () => ({ getMessaging: () => ({}), getToken }));
 
 describe('pushConfigured', () => {
   it('needs the web app config and a VAPID key', () => {
@@ -93,6 +104,63 @@ describe('workerRegistration', () => {
   });
 });
 
+describe('replacing a token Google has dropped', () => {
+  const originalSW = navigator.serviceWorker;
+  let subscription;
+  let minted;
+
+  // The SDK's getToken(): the cached token for as long as the push subscription
+  // it was made for is still there, whatever Google thinks of it.
+  const sdkGetToken = async () => {
+    if (!subscription) {
+      minted += 1;
+      subscription = { unsubscribe: vi.fn(async () => { subscription = null; return true; }) };
+    }
+    return `token-${minted}`;
+  };
+  const refusal = (errorInfo) =>
+    Object.assign(new Error('refresh failed'), { code: 'messaging/token-update-failed', customData: { errorInfo } });
+
+  beforeEach(() => {
+    subscription = null;
+    minted = 0;
+    getToken.mockReset().mockImplementation(sdkGetToken);
+    const registration = { active: {}, pushManager: { getSubscription: async () => subscription } };
+    Object.defineProperty(navigator, 'serviceWorker', {
+      value: { register: async () => registration },
+      configurable: true,
+    });
+  });
+
+  afterEach(() => {
+    Object.defineProperty(navigator, 'serviceWorker', { value: originalSW, configurable: true });
+  });
+
+  it('gets a new token by renewing the push subscription', async () => {
+    const stale = await pushToken();
+    await expect(rotatePushToken(stale)).resolves.toBe('token-2');
+  });
+
+  it('uses the token another tab has already put in its place', async () => {
+    const stale = await pushToken();
+    await rotatePushToken(stale);
+    await expect(rotatePushToken(stale)).resolves.toBe('token-2');
+  });
+
+  it('starts over when Google refuses the weekly refresh', async () => {
+    await pushToken();
+    getToken.mockRejectedValueOnce(refusal('Requested entity was not found.'));
+    await expect(pushToken()).resolves.toBe('token-2');
+  });
+
+  it('keeps the subscription when the refresh only failed to get through', async () => {
+    await pushToken();
+    getToken.mockRejectedValueOnce(refusal('TypeError: Failed to fetch'));
+    await expect(pushToken()).rejects.toThrow('refresh failed');
+    expect(subscription.unsubscribe).not.toHaveBeenCalled();
+  });
+});
+
 describe('syncTopics', () => {
   beforeEach(() => localStorage.clear());
 
@@ -134,6 +202,13 @@ describe('syncTopics', () => {
       status: 410,
     });
     expect(localStorage.getItem('merger_tracker_push_topics')).toBeNull();
+  });
+
+  it('leaves the record of a newer token alone when an older one is refused', async () => {
+    await syncTopics('fresh', ['all'], { post: ok() });
+    const gone = vi.fn(async () => ({ ok: false, status: 410 }));
+    await expect(syncTopics('stale', ['all'], { post: gone })).rejects.toMatchObject({ status: 410 });
+    expect(JSON.parse(localStorage.getItem('merger_tracker_push_topics')).token).toBe('fresh');
   });
 
   it('serialises overlapping calls so an earlier multi-batch sync cannot clobber a newer one', async () => {

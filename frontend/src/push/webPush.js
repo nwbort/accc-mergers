@@ -96,25 +96,47 @@ async function firebase() {
   return { sdk: messagingSdk, messaging: messagingSdk.getMessaging(app) };
 }
 
+// A new push subscription is the one thing that reliably makes the SDK mint a
+// new token: getToken() compares the subscription with the one its cached token
+// was made for, and replaces the token when they differ. Its deleteToken()
+// won't do for a token Google has forgotten: it asks Google to delete the token
+// first, and keeps the cached copy when that is refused.
+async function dropSubscription(registration) {
+  const subscription = await registration.pushManager.getSubscription();
+  if (subscription) await subscription.unsubscribe();
+}
+
+// Whether getToken()'s weekly refresh was refused by Google, rather than the
+// request not getting through, when the SDK reports the exception's own text.
+const refreshRefused = (err) =>
+  err?.code === 'messaging/token-update-failed' && !/^\w*Error\b/.test(err.customData?.errorInfo || '');
+
 /** This browser's FCM token: registers the service worker, and renews the token when due. */
 export async function pushToken() {
   const registration = await workerRegistration();
   const { sdk, messaging } = await firebase();
-  return sdk.getToken(messaging, { vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: registration });
+  const getToken = () =>
+    sdk.getToken(messaging, { vapidKey: FIREBASE_VAPID_KEY, serviceWorkerRegistration: registration });
+  try {
+    return await getToken();
+  } catch (err) {
+    // A token that lapsed while the reader was away can't be refreshed, and
+    // the SDK would go on trying to on every visit.
+    if (!refreshRefused(err)) throw err;
+    await dropSubscription(registration);
+    return getToken();
+  }
 }
 
 /**
- * Drop the cached FCM token and request a fresh one (used when the Worker
- * reports HTTP 410 because Google no longer recognises the old token).
+ * A token to use in place of *stale*, which the Worker answered with HTTP 410:
+ * Google no longer recognises it. Another tab may have replaced it already, in
+ * which case that one is used, since replacing it again would end it.
  */
-export async function rotatePushToken() {
-  write(SYNCED_KEY, null);
-  try {
-    const { sdk, messaging } = await firebase();
-    await sdk.deleteToken(messaging);
-  } catch (err) {
-    console.error('Failed to delete the stale notification token:', err);
-  }
+export async function rotatePushToken(stale) {
+  const current = await pushToken();
+  if (current !== stale) return current;
+  await dropSubscription(await workerRegistration());
   return pushToken();
 }
 
@@ -160,13 +182,16 @@ export function topicChanges(synced, token, wanted) {
 // overwrite SYNCED_KEY after a newer follow/unfollow finishes.
 let syncQueue = Promise.resolve();
 
-async function runSyncTopics(token, wanted, { post = fetch } = {}) {
-  let synced = null;
+const readSynced = () => {
   try {
-    synced = JSON.parse(read(SYNCED_KEY) || 'null');
+    return JSON.parse(read(SYNCED_KEY) || 'null');
   } catch {
-    synced = null;
+    return null;
   }
+};
+
+async function runSyncTopics(token, wanted, { post = fetch } = {}) {
+  const synced = readSynced();
   const { add, remove } = topicChanges(synced, token, wanted);
   const changes = [...add.map((t) => ['add', t]), ...remove.map((t) => ['remove', t])];
   const done = new Set(synced && synced.token === token ? synced.topics : []);
@@ -183,9 +208,9 @@ async function runSyncTopics(token, wanted, { post = fetch } = {}) {
       body: JSON.stringify(body),
     });
     if (!response.ok) {
-      if (response.status === 410) {
-        write(SYNCED_KEY, null);
-      }
+      // Forgotten, so the next visit syncs again and finds out if the token is
+      // still refused. Read afresh: another tab may have synced a newer token.
+      if (response.status === 410 && readSynced()?.token === token) write(SYNCED_KEY, null);
       const err = new Error(`Topic sync failed: HTTP ${response.status}`);
       err.status = response.status;
       throw err;
