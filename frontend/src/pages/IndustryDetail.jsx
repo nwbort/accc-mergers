@@ -59,8 +59,14 @@ function IndustryDetail() {
   );
 
 
-  // Local free-text filter for the merger list on this page.
+  // Local free-text filter for the merger list on this page; reset when
+  // navigating to another industry.
   const [mergerSearch, setMergerSearch] = useState('');
+  const [prevCode, setPrevCode] = useState(decodedCode);
+  if (prevCode !== decodedCode) {
+    setPrevCode(decodedCode);
+    if (mergerSearch) setMergerSearch('');
+  }
 
   const trimmedSearch = mergerSearch.trim().toLowerCase();
   const filteredMergers = useMemo(() => {

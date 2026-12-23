@@ -102,9 +102,15 @@ describe('normaliseSort', () => {
     });
   });
 
-  it('folds an unknown or empty ?sort= back to the default', () => {
+  it('folds an unknown, bare, or empty ?sort= back to the default', () => {
     expect(normaliseSort('bogus-asc')).toBe(DEFAULT_SORT);
     expect(normaliseSort('name-sideways')).toBe(DEFAULT_SORT);
+    expect(normaliseSort('name')).toBe(DEFAULT_SORT);
+    expect(normaliseSort('modified')).toBe(DEFAULT_SORT);
+    expect(normaliseSort('notification')).toBe(DEFAULT_SORT);
+    expect(normaliseSort('determination')).toBe(DEFAULT_SORT);
+    // A name every object inherits is not a field.
+    expect(normaliseSort('constructor-asc')).toBe(DEFAULT_SORT);
     expect(normaliseSort('')).toBe(DEFAULT_SORT);
     expect(normaliseSort(null)).toBe(DEFAULT_SORT);
   });

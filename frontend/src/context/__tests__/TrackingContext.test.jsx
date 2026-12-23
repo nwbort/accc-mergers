@@ -907,3 +907,47 @@ describe('TrackingContext reads followed files through dataCache', () => {
     expect(dataCache.activeEntries()).toEqual([]);
   });
 });
+
+describe('TrackingContext loading with only industries followed', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  it('stays loading until the industry events are in', async () => {
+    localStorage.setItem(
+      'merger_tracker_tracked_industries',
+      JSON.stringify([{ code: 'C', name: 'Manufacturing' }])
+    );
+    let respond;
+    globalThis.fetch = vi.fn(() => new Promise((resolve) => { respond = resolve; }));
+
+    const { result } = renderHook(() => useTracking(), { wrapper });
+    // Let the merger side, which has nothing to fetch, settle.
+    await act(async () => {});
+    expect(result.current.loading).toBe(true);
+
+    await act(async () => {
+      respond(okResponse({
+        division: 'C',
+        nodes: { C: { name: 'Manufacturing', level: 'division', mergers: ['MN-2'], count: 1 } },
+        mergers: { 'MN-2': { merger_id: 'MN-2', merger_name: 'Two', notification_date: '2026-11-02' } },
+      }));
+    });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.trackedIndustryEvents).toHaveLength(1);
+  });
+
+  it('is not left loading when the industry file fails', async () => {
+    localStorage.setItem(
+      'merger_tracker_tracked_industries',
+      JSON.stringify([{ code: 'C', name: 'Manufacturing' }])
+    );
+    mockFetchFromMergers({});
+    const { result } = renderHook(() => useTracking(), { wrapper });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+  });
+});

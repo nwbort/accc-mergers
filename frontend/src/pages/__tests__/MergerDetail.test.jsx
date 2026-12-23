@@ -383,4 +383,28 @@ describe('MergerDetail first render', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Insurance Australia Group/ })).toBeInTheDocument();
     expect(fetchSpy.mock.calls.map(([url]) => String(url))).not.toContain('/data/mergers/MN-65005.json');
   });
+
+  it('still renders and falls back to /mergers when sessionStorage throws', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('Blocked', 'SecurityError');
+    });
+    const { routeData } = await import('../../routes');
+    const path = '/mergers/mn-65005/insurance-australia-group-rac-insurance';
+    const [[cacheKey]] = routeData(path);
+    dataCache.set(cacheKey, merger([matter('ACT 3 of 2026', 'IAG', '2026-10-01', 'https://example.test/iag.pdf')]));
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+
+    render(
+      <HelmetProvider>
+        <TrackingProvider>
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>
+              <Route path="/mergers/:id/:slug" element={<MergerDetail />} />
+            </Routes>
+          </MemoryRouter>
+        </TrackingProvider>
+      </HelmetProvider>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /Insurance Australia Group/ })).toBeInTheDocument();
+  });
 });

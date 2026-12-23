@@ -99,7 +99,7 @@ export function FaqPage({ items, loading = false, error = null }) {
       </header>
 
       {loading && <LoadingSpinner />}
-      {error && <ErrorMessage message={error} />}
+      {error && <ErrorMessage error={error} />}
       {items && <FaqList items={items} />}
 
       <p className="mt-8 text-gray-700">

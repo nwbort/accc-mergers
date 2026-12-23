@@ -253,7 +253,12 @@ function MergerDetail() {
 
   const { isTracked, toggleTracking } = useTracking();
   const tracked = isTracked(normalizedId);
-  const savedParams = sessionStorage.getItem('mergers_filter_params');
+  let savedParams = null;
+  try {
+    savedParams = sessionStorage.getItem('mergers_filter_params');
+  } catch {
+    // Restricted storage (e.g. strict privacy mode): fall back to the unfiltered list.
+  }
   const backToMergers = savedParams ? `/mergers?${savedParams}` : '/mergers';
 
   // Fetch the related matter ahead of the click, so moving between the pair

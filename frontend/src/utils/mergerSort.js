@@ -21,12 +21,12 @@ export const SORT_FIELDS = [
 
 export const SORT_FIELDS_BY_VALUE = Object.fromEntries(SORT_FIELDS.map((f) => [f.value, f]));
 
+const SORT_VALUES = new Set(SORT_FIELDS.flatMap((f) => [`${f.value}-asc`, `${f.value}-desc`]));
+
 const sortFieldOf = (sortBy) => sortBy.replace(/-(?:asc|desc)$/, '');
 
-/** Fold a `?sort=` value that names no field we have back to the default. */
-export const normaliseSort = (sortBy) => (
-  SORT_FIELDS_BY_VALUE[sortFieldOf(sortBy || '')] ? sortBy : DEFAULT_SORT
-);
+/** Fold a `?sort=` value that isn't a known field with a direction back to the default. */
+export const normaliseSort = (sortBy) => (SORT_VALUES.has(sortBy) ? sortBy : DEFAULT_SORT);
 
 /** Split a (normalised) sort value into its field and direction. */
 export const splitSort = (sortBy) => ({

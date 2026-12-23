@@ -18,6 +18,7 @@ describe('Navbar on scroll', () => {
   });
   afterEach(() => {
     window.scrollY = 0;
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -43,5 +44,29 @@ describe('Navbar on scroll', () => {
     scrollTo(0);
     expect(nav).toHaveClass('bg-white');
     expect(listen.mock.calls.filter(([type]) => type === 'scroll')).toHaveLength(1);
+  });
+
+  it('shows shortcut hint badges on "g" and hides them automatically after 2 seconds', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    const { container } = render(
+      <TrackingProvider>
+        <MemoryRouter>
+          <Navbar onOpenSearch={() => {}} />
+        </MemoryRouter>
+      </TrackingProvider>
+    );
+
+    expect(container.querySelector('.animate-pop-in')).toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'g' }));
+    });
+    expect(container.querySelector('.animate-pop-in')).not.toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(container.querySelector('.animate-pop-in')).toBeNull();
   });
 });

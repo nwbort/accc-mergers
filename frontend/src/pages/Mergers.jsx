@@ -173,7 +173,11 @@ function Mergers() {
   }
 
   useEffect(() => {
-    sessionStorage.setItem('mergers_filter_params', paramString);
+    try {
+      sessionStorage.setItem('mergers_filter_params', paramString);
+    } catch {
+      // Restricted storage: filter state still lives in the URL.
+    }
   }, [paramString]);
 
   // Every change to the URL goes through here and carries what is in the

@@ -84,6 +84,56 @@ describe('NotificationPanel multi-day hearings', () => {
   });
 });
 
+describe('NotificationPanel mark-seen when opened during loading', () => {
+  it('marks events seen once loading finishes if the panel opened while loading', () => {
+    const markEventsAsSeen = vi.fn();
+    mockTracking = {
+      trackedEvents: [],
+      trackedMergerIds: ['MN-01068'],
+      trackedIndustries: [],
+      trackedIndustryEvents: [],
+      markEventsAsSeen,
+      isEventSeen: () => false,
+      getEventKey: (e) => `${e.merger_id}_${e.date}_${e.title}`,
+      loading: true,
+    };
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <NotificationPanel isOpen onClose={() => {}} />
+      </MemoryRouter>
+    );
+    expect(markEventsAsSeen).not.toHaveBeenCalled();
+
+    mockTracking = {
+      ...mockTracking,
+      trackedEvents: [hearing],
+      loading: false,
+    };
+    rerender(
+      <MemoryRouter>
+        <NotificationPanel isOpen onClose={() => {}} />
+      </MemoryRouter>
+    );
+    expect(markEventsAsSeen).toHaveBeenCalledTimes(1);
+    expect(markEventsAsSeen).toHaveBeenCalledWith([hearing]);
+
+    // Subsequent event updates while the panel remains open do not auto-mark again.
+    const secondEvent = { ...hearing, title: 'Determination', display_title: 'Determination' };
+    mockTracking = {
+      ...mockTracking,
+      trackedEvents: [hearing, secondEvent],
+      loading: false,
+    };
+    rerender(
+      <MemoryRouter>
+        <NotificationPanel isOpen onClose={() => {}} />
+      </MemoryRouter>
+    );
+    expect(markEventsAsSeen).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('NotificationPanel with nothing tracked', () => {
   it('links to the industries page from the prompt', () => {
     renderPanel([], []);

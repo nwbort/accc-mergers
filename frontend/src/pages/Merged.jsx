@@ -81,7 +81,10 @@ function useCurrentCard(count) {
   useEffect(() => {
     if (landed.current || !count) return undefined;
     const section = deck.current?.querySelectorAll('[data-card]')[opened];
-    if (!section) return undefined;
+    if (!section) {
+      landed.current = true;
+      return undefined;
+    }
     section.scrollIntoView();
     // The smooth scroll is still running; believe the observer again once it
     // has arrived.
@@ -458,7 +461,19 @@ export default function Merged() {
 
   useEffect(() => {
     function onKey(event) {
-      if (event.target instanceof HTMLButtonElement) return;
+      // Alt+Left is the browser's Back, Cmd+Down its end of page.
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLButtonElement
+        || target instanceof HTMLInputElement
+        || target instanceof HTMLTextAreaElement
+        || target instanceof HTMLSelectElement
+        || target?.isContentEditable
+        || target?.closest?.('[role="dialog"]')
+        // A press on a modal's plain text leaves focus on the body.
+        || document.querySelector('[aria-modal="true"]')
+      ) return;
       const forward = ['ArrowRight', 'ArrowDown', 'PageDown'];
       const back = ['ArrowLeft', 'ArrowUp', 'PageUp'];
       if (forward.includes(event.key)) {

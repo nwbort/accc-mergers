@@ -26,16 +26,32 @@ const THANKS_MS = 4_000;
 const CHOICE = 'press-morph rounded-full px-3 h-10 text-sm font-semibold';
 const TONAL = 'bg-secondary-container text-on-secondary-container hover:bg-[#d3d7db]'; // on-secondary-container #4d5256 at 8% over secondary-container #dfe3e7
 
-function FeedbackPopup() {
+const readDismissed = () => {
+  try {
+    return Boolean(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return false;
+  }
+};
+
+const markDismissed = () => {
+  try {
+    localStorage.setItem(STORAGE_KEY, '1');
+  } catch {
+    // Restricted storage (e.g. strict privacy mode): dismissal just won't survive a reload.
+  }
+};
+
+function FeedbackPopup({ enabled = ENABLED } = {}) {
   const [isVisible, setIsVisible] = useState(false);
   const [voted, setVoted] = useState(false);
 
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
-    if (!ENABLED || (!SHOW_ON_MOBILE && isMobile) || localStorage.getItem(STORAGE_KEY)) return;
+    if (!enabled || (!SHOW_ON_MOBILE && isMobile) || readDismissed()) return;
     const timer = setTimeout(() => setIsVisible(true), SHOW_DELAY_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [enabled]);
 
   useEffect(() => {
     if (!voted) return;
@@ -44,7 +60,7 @@ function FeedbackPopup() {
   }, [voted]);
 
   const hide = useCallback(() => {
-    localStorage.setItem(STORAGE_KEY, '1');
+    markDismissed();
     setIsVisible(false);
   }, []);
 
@@ -56,7 +72,7 @@ function FeedbackPopup() {
   // A vote is a bare count (POST /event), so it needs no form or Turnstile.
   const vote = useCallback((event) => {
     pingFeatureEvent(event);
-    localStorage.setItem(STORAGE_KEY, '1');
+    markDismissed();
     setVoted(true);
   }, []);
 
