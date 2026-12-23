@@ -384,6 +384,8 @@ frontend/src/
 │                         #     StatusGlyph resolve the outcome through the same
 │                         #     utils/statusDisplay.js. /commentary wears the
 │                         #     same card, with its notes on a white panel inside.
+│                         #     An expanded industry on /industries wears it `compact`:
+│                         #     smaller, the name on one line, no meta line.
 │                         #   - Tracking/notifications: TrackButton, NotificationPanel,
 │                         #     BellIcon
 │                         #   - Global UI: CommandPalette, KeyboardShortcutsHelp,

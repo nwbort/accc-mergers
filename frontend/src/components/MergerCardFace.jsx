@@ -24,18 +24,20 @@ import { getOutcomeCardStyleFor } from '../constants/outcomeCard';
  * grid whose cards should stay one height); the full name is on the detail page.
  * `tribunalDecision` (MergerGridCard) puts the gavel in the outcome's shape and
  * sets how the appeal ended as boldly as the outcome.
+ * `compact` is the same face drawn smaller, its name on one line, for the
+ * expanded rows on /industries; the caller leaves out `meta` and pads less.
  */
-function MergerCardFace({ status, determination, hasConditions, appeal, flags = {}, name, Heading = 'h2', meta = [], trailing = null, deep = false, clampName = false, tribunalDecision = false }) {
+function MergerCardFace({ status, determination, hasConditions, appeal, flags = {}, name, Heading = 'h2', meta = [], trailing = null, deep = false, clampName = false, tribunalDecision = false, compact = false }) {
   const statusInput = { status, determination, hasConditions, appeal };
   const style = getOutcomeCardStyleFor(statusInput, { deep });
   const { displayText, showConditions, appealSuffix } = resolveStatusDisplay(statusInput);
   const parts = meta.filter(Boolean);
   return (
     <>
-      <div className="flex items-center gap-2.5">
-        <StatusGlyph {...statusInput} decorative deep={deep} gavel={tribunalDecision} />
+      <div className={`flex items-center ${compact ? 'gap-2' : 'gap-2.5'}`}>
+        <StatusGlyph {...statusInput} decorative deep={deep} gavel={tribunalDecision} compact={compact} />
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
-          <span className={`text-sm font-bold ${style.word}`}>
+          <span className={`${compact ? 'text-xs' : 'text-sm'} font-bold ${style.word}`}>
             {displayText}
             {showConditions && <span className="font-medium"> · with conditions</span>}
             {appealSuffix && <span className={tribunalDecision ? '' : 'font-medium'}> · {appealSuffix}</span>}
@@ -50,7 +52,7 @@ function MergerCardFace({ status, determination, hasConditions, appeal, flags = 
         {trailing}
       </div>
       <Heading
-        className={`mt-2.5 text-base font-semibold leading-snug tracking-tight ${style.name} ${clampName ? 'line-clamp-2' : ''}`}
+        className={`${compact ? 'mt-1 truncate text-sm' : 'mt-2.5 text-base'} font-semibold leading-snug tracking-tight ${style.name} ${clampName ? 'line-clamp-2' : ''}`}
       >
         {name}
       </Heading>
