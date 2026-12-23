@@ -25,7 +25,7 @@ const panel = (isOpen = true) => (
   </MemoryRouter>
 );
 
-const renderPanel = (events, trackedMergerIds = ['MN-01068']) => {
+const renderPanel = (events, trackedMergerIds = ['MN-01068'], trackedIndustries = []) => {
   mockTracking = {
     trackedEvents: events,
     trackedMergerIds,
@@ -35,7 +35,13 @@ const renderPanel = (events, trackedMergerIds = ['MN-01068']) => {
         trackedMergerIds: mockTracking.trackedMergerIds.filter((tracked) => tracked !== id),
       };
     }),
-    trackedIndustries: [],
+    trackedIndustries,
+    untrackIndustry: vi.fn((code) => {
+      mockTracking = {
+        ...mockTracking,
+        trackedIndustries: mockTracking.trackedIndustries.filter((ind) => ind.code !== code),
+      };
+    }),
     trackedIndustryEvents: [],
     markEventsAsSeen: () => {},
     isEventSeen: () => true,
@@ -148,5 +154,35 @@ describe('NotificationPanel untracking a merger', () => {
   it('drops an untracked merger at once, though its events are still being cleared', () => {
     renderPanel([hearing], ['MN-99999']);
     expect(screen.queryByText('Coles – Kalgoorlie')).not.toBeInTheDocument();
+  });
+
+  it('untracks at once when the page is reloaded, closed or hidden', () => {
+    renderPanel([hearing]);
+    pressUntrack();
+    fireEvent(window, new Event('pagehide'));
+    expect(mockTracking.untrackMerger).toHaveBeenCalledExactlyOnceWith('MN-01068');
+    wait(10000);
+    expect(mockTracking.untrackMerger).toHaveBeenCalledTimes(1);
+  });
+
+  it('does nothing on leaving the page once undone', () => {
+    renderPanel([hearing]);
+    pressUntrack();
+    fireEvent.click(undoButton());
+    fireEvent(window, new Event('pagehide'));
+    expect(mockTracking.untrackMerger).not.toHaveBeenCalled();
+  });
+
+  it('untracks an industry the same way', () => {
+    renderPanel([hearing], ['MN-01068'], [{ code: '4110', name: 'Supermarkets' }]);
+    const untrack = () => fireEvent.click(screen.getByRole('button', { name: 'Untrack Supermarkets' }));
+    untrack();
+    fireEvent.click(screen.getByRole('button', { name: 'Undo untracking Supermarkets' }));
+    wait(10000);
+    expect(mockTracking.untrackIndustry).not.toHaveBeenCalled();
+    untrack();
+    wait(6000);
+    expect(mockTracking.untrackIndustry).toHaveBeenCalledExactlyOnceWith('4110');
+    expect(mockTracking.untrackMerger).not.toHaveBeenCalled();
   });
 });
