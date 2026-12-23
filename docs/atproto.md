@@ -334,8 +334,10 @@ people rather than to files:
   workflow's commit does, and a run that loses its commit to a rebase conflict
   has already posted — a fresh run posted WA-10035's waiver a second time
   before this check existed. A refile matches a post that announced it as
-  plainly notified, too. If the posts can't be read back, the
-  run posts nothing and the next one tries again.
+  plainly notified, too. A post already recorded against another milestone is
+  never matched, since a matter's remedy offers share a link and a headline.
+  If the posts can't be read back, the run posts nothing and the next one
+  tries again.
 
 `--max-posts` (default 10) caps a single run, so a re-scrape that rediscovers a
 batch of matters cannot flood a feed; the overflow goes out next run, oldest

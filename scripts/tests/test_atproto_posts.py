@@ -65,9 +65,13 @@ class FakeClient:
     def list_records(self, collection, limit=100):
         if self.list_fails:
             raise XrpcError("listRecords failed (500 error): boom", status=500)
-        # Newest first, as the PDS returns them.
-        return list(reversed(self.listed + [{"uri": f"at://p/{i}", "value": p}
-                                            for i, p in enumerate(self.posts)]))[:limit]
+        # Newest first, as the PDS returns them, under the URI create_record gave.
+        return list(reversed(self.listed + [{"uri": self._uri(collection, n), "value": p}
+                                            for n, p in enumerate(self.posts, start=1)]))[:limit]
+
+    @staticmethod
+    def _uri(collection, n):
+        return f"at://did:plc:example/{collection}/{n}"
 
     def upload_blob(self, data, mime_type):
         if self.upload_fails:
@@ -77,7 +81,7 @@ class FakeClient:
 
     def create_record(self, collection, record, validate=None):
         self.posts.append(record)
-        return {"uri": f"at://did:plc:example/{collection}/{len(self.posts)}", "cid": "c"}
+        return {"uri": self._uri(collection, len(self.posts)), "cid": "c"}
 
 
 @pytest.fixture
@@ -784,6 +788,60 @@ def test_a_redated_remedy_offer_is_not_posted_again():
     assert not [k for k in due if ":remedy-offer-" in k]
 
 
+OFFER_1 = "MN-01016:remedy-offer-1:2026-10-01"
+OFFER_2 = "MN-01016:remedy-offer-2:2026-11-20"
+
+
+@pytest.fixture
+def first_offer_posted(monkeypatch, state_file, fake_client):
+    """A matter whose first remedy offer was posted by an ordinary run, and
+    which has since had a second one."""
+    monkeypatch.setenv("ATPROTO_POST_ENABLED", "true")
+    use_matters(monkeypatch, [matter()])
+    main([])  # seeds
+    use_matters(monkeypatch, [matter(events=[remedy("2026-10-01")])])
+    main([])
+    assert len(fake_client.posts) == 1
+    use_matters(monkeypatch, [matter(events=[
+        remedy("2026-10-01"), remedy("2026-11-20", "Remedy offer - revised - Asahi"),
+    ])])
+    return fake_client
+
+
+def forget(*keys):
+    """Drop milestones from the state, as a run whose commit was lost does."""
+    state = load_state()
+    for key in keys:
+        del state["posted"][key]
+    save_state(state)
+
+
+def test_a_second_remedy_offer_is_posted_while_the_first_is_still_recent(first_offer_posted):
+    assert main([]) == 0
+    assert len(first_offer_posted.posts) == 2
+    assert "20 Nov 2026" in first_offer_posted.posts[1]["text"]
+    assert "recovered" not in load_state()["posted"][OFFER_2]
+
+
+def test_a_second_remedy_offer_whose_state_was_lost_is_not_posted_again(first_offer_posted):
+    main([])
+    forget(OFFER_2)
+    assert main([]) == 0
+    assert len(first_offer_posted.posts) == 2
+    entry = load_state()["posted"][OFFER_2]
+    assert entry["recovered"] is True and entry["uri"].endswith("/2")
+
+
+def test_one_post_is_not_recovered_for_two_offers_in_the_same_run(first_offer_posted):
+    # The first offer's state was lost, and the second has never been posted.
+    forget(OFFER_1)
+    assert main([]) == 0
+    assert len(first_offer_posted.posts) == 2
+    posted = load_state()["posted"]
+    assert posted[OFFER_1]["recovered"] is True
+    assert "recovered" not in posted[OFFER_2]
+
+
 # --- The Competition Tribunal's decision --------------------------------------
 
 def refused(**appeal):
@@ -857,44 +915,3 @@ def test_every_decision_headline_is_its_own_prefix_for_recognising_a_post():
     for headline in TRIBUNAL_DECISION_HEADLINES:
         others = [h for h in TRIBUNAL_DECISION_HEADLINES if h != headline]
         assert not any(f"{headline}: ".startswith(f"{o}: ") for o in others)
-
-
-def test_second_remedy_offer_is_not_swallowed_by_first_remedy_offer_post():
-    from scripts.atproto.post_bluesky import Milestone, already_posted
-
-    url = "https://mergers.fyi/mergers/MN-75031"
-    m2 = Milestone(
-        key="MN-75031:remedy-offer-2",
-        date="2026-12-20",
-        headline="Remedy offered to the ACCC",
-        title="Acme - Target",
-        detail="MN-75031 · 20 Dec 2026",
-        url=url,
-        summary="Remedy offered",
-    )
-    recent = [
-        {
-            "uri": "at://did:plc:abc/app.bsky.feed.post/first",
-            "value": {
-                "text": "Remedy offered to the ACCC: Acme - Target\n\nMN-75031 · 1 Dec 2026",
-                "embed": {"external": {"uri": url}},
-            },
-        },
-    ]
-    # Without claimed_uris, the earlier post matches; with remedy-offer-1's URI
-    # claimed, remedy-offer-2 is recognised as unposted.
-    assert already_posted(m2, recent, claimed_uris={"at://did:plc:abc/app.bsky.feed.post/first"}) is None
-
-    # If remedy-offer-2 itself was posted under a second URI (lost state save),
-    # that second URI is still recovered.
-    recent.insert(0, {
-        "uri": "at://did:plc:abc/app.bsky.feed.post/second",
-        "value": {
-            "text": "Remedy offered to the ACCC: Acme - Target\n\nMN-75031 · 20 Dec 2026",
-            "embed": {"external": {"uri": url}},
-        },
-    })
-    assert (
-        already_posted(m2, recent, claimed_uris={"at://did:plc:abc/app.bsky.feed.post/first"})
-        == "at://did:plc:abc/app.bsky.feed.post/second"
-    )
