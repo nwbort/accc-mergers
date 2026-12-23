@@ -6,6 +6,7 @@ from scripts import document_versions
 from scripts.document_versions import (
     backfill,
     document_files,
+    previous_dates,
     prune_superseded,
     record_superseded,
     retired_url_gh,
@@ -91,6 +92,36 @@ class TestRecordSuperseded:
             f"/mergers/{MID}/Q_2.pdf",
             f"/mergers/{MID}/Q_3.pdf",
         ]
+
+    def test_a_document_moved_back_to_a_backfilled_filename_drops_that_entry(self):
+        old = _event("Q_4.pdf")
+        old["previous_versions"] = [
+            {"url_gh": f"/mergers/{MID}/Q_2.pdf", "retired": True},
+            {"url_gh": f"/mergers/{MID}/Q_3.pdf", "retired": True},
+        ]
+        back = _event("Q_3.pdf")
+        record_superseded(old, back)
+        assert [v["url_gh"] for v in back["previous_versions"]] == [
+            f"/mergers/{MID}/Q_2.pdf", f"/mergers/{MID}/Q_4.pdf"]
+
+    def test_a_document_moved_directory_under_the_same_name_keeps_its_history(self):
+        # The url_gh doesn't change, but the old date must be kept or a
+        # follower is told about the document again.
+        old = _event("Q.pdf", date="2026-02-10T12:00:00Z")
+        new = _event("Q.pdf")
+        new["url"] = new["url"].replace("public-merger-register/documents", "moderated_files")
+        assert new["url"] != old["url"]
+        merged = _merge_events([new], {"events": [old]}, MID, set())
+        assert [v["url"] for v in merged[0]["previous_versions"]] == [old["url"]]
+        assert previous_dates(merged[0]) == ["2026-02-10T12:00:00Z"]
+
+    def test_the_current_path_is_never_published_as_retired(self):
+        event = _event("Q_3.pdf")
+        event["previous_versions"] = [
+            {"url": BASE + "old/Q_3.pdf", "url_gh": event["url_gh"], "retired": True},
+            {"url_gh": f"/mergers/{MID}/Q_2.pdf", "retired": True},
+        ]
+        assert retired_url_gh(event) == [f"/mergers/{MID}/Q_2.pdf"]
 
 
 class TestPruneSuperseded:

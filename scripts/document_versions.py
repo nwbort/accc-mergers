@@ -89,19 +89,14 @@ def document_files(record: dict) -> tuple[str | None, str | None]:
     return served, served
 
 
-def _version_identity(version: dict) -> tuple[str, str] | None:
-    """Stable identity key for a previous_versions entry.
+def _version_identity(record: dict) -> str | None:
+    """What tells one version of a document from another.
 
-    Live-recorded entries have ``url``; backfilled entries (created from
-    on-disk files by :func:`backfill`) only have ``url_gh``. Keying solely on
-    ``v.get('url')`` collapsed every backfilled entry onto ``None`` and dropped
-    all but the first.
+    The ACCC URL, or the served path for an entry :func:`backfill` recorded
+    from a file on disk, which has no ``url``. A URL and a served path
+    can't be mistaken for each other.
     """
-    if version.get('url'):
-        return ('url', version['url'])
-    if version.get('url_gh'):
-        return ('url_gh', version['url_gh'])
-    return None
+    return record.get('url') or record.get('url_gh')
 
 
 def record_superseded(old_event: dict, new_event: dict, today: str | None = None) -> None:
@@ -114,16 +109,13 @@ def record_superseded(old_event: dict, new_event: dict, today: str | None = None
     """
     old_url = old_event.get('url')
     new_url = new_event.get('url')
-    new_url_gh = new_event.get('url_gh')
     history = [dict(v) for v in new_event.get(FIELD) or []]
-    seen = {k for v in history if (k := _version_identity(v)) is not None}
+    seen = {_version_identity(v) for v in history}
     for version in old_event.get(FIELD) or []:
-        key = _version_identity(version)
-        if key is None or key not in seen:
+        if _version_identity(version) not in seen:
             history.append(dict(version))
-            if key is not None:
-                seen.add(key)
-    if old_url and old_url != new_url and ('url', old_url) not in seen:
+            seen.add(_version_identity(version))
+    if old_url and old_url != new_url and old_url not in seen:
         entry = {
             'url': old_url,
             'url_gh': old_event.get('url_gh'),
@@ -132,12 +124,12 @@ def record_superseded(old_event: dict, new_event: dict, today: str | None = None
             'superseded_on': today or date.today().isoformat(),
         }
         history.append({k: v for k, v in entry.items() if v is not None})
-    # The ACCC can move a document back to a URL or filename it used before.
-    history = [
-        v for v in history
-        if (not new_url or v.get('url') != new_url)
-        and (not new_url_gh or v.get('url_gh') != new_url_gh)
-    ]
+    # The ACCC can move a document back to a URL it used before. Only a
+    # backfilled entry is matched on its served path: a document moved to
+    # another directory keeps its filename, so its url_gh is the same while its
+    # old title and date still need keeping (see previous_dates).
+    current = {new_url, new_event.get('url_gh')} - {None}
+    history = [v for v in history if _version_identity(v) not in current]
     if history:
         new_event[FIELD] = history
 
@@ -219,9 +211,14 @@ def prune_superseded(merger_id: str, events: list[dict],
 
 
 def retired_url_gh(event: dict) -> list[str]:
-    """Served paths of an event's retired copies, for the redirect."""
+    """Served paths of an event's retired copies, for the redirect.
+
+    Never the event's own path, which a document moved back to a retired
+    filename in another directory would otherwise redirect to itself.
+    """
     return [v['url_gh'] for v in event.get(FIELD) or []
-            if v.get('retired') and v.get('url_gh')]
+            if v.get('retired') and v.get('url_gh')
+            and v['url_gh'] != event.get('url_gh')]
 
 
 def previous_dates(event: dict) -> list[str]:
