@@ -498,6 +498,8 @@ def _public_benefit(all_matters: list, year: int) -> dict:
     days to apply for a public benefit determination. The register then reads
     the matter as live again, which is why its refusal has no headline date
     (see `_outcomes`). The clock is 50 business days from the application.
+
+    Scoped to applications made in the year, as `_appeals` is to reviews lodged.
     """
     live, decided = [], []
     for m in all_matters:
@@ -735,26 +737,28 @@ def _appeals(mergers: list, year: int, as_at: dt.date) -> dict:
 
 
 def _refiles(mergers: list, year: int) -> dict:
-    """Waivers declined, then filed again as full notifications."""
+    """Waivers declined, then filed again as full notifications.
+
+    Scoped to the year the matter came back, so one refused in December and
+    filed again in January is counted once, in the second year.
+    """
     from scripts.generate.static_data.outputs import refiled as refiled_out
 
     payload = refiled_out.generate(mergers)
-    def _refile_in_year(r: dict) -> bool:
-        return _in_year(r.get("waiver_declined_date"), year) or _in_year(
-            r.get("notification_filed_date"), year
-        )
-    completed = [r for r in (payload.get("completed") or []) if _refile_in_year(r)]
-    current = [r for r in (payload.get("current") or []) if _refile_in_year(r)]
+    completed, current = (
+        [r for r in payload[group] if _in_year(r.get("notification_filed_date"), year)]
+        for group in ("completed", "current")
+    )
     cleared = [
         r for r in completed
         if r.get("notification_determination") in merger_status.CLEARED_DETERMINATIONS
     ]
     cleared_phase_1 = [
         r for r in cleared
-        if r.get("notification_phase_1_determination") != merger_status.REFERRED_TO_PHASE_2
+        if r.get("notification_phase_1_determination") in merger_status.CLEARED_DETERMINATIONS
     ]
     first = min(
-        (r for r in completed + current if _in_year(r.get("waiver_declined_date"), year)),
+        completed + current,
         key=lambda r: r.get("waiver_declined_date") or "",
         default=None,
     )
@@ -1378,6 +1382,14 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
         })
 
     if first_refile:
+        # One cleared only after phase 2 can't be counted as cleared at phase 1.
+        if refiles["cleared_phase_1"] == refiles["cleared"]:
+            cleared_line = f"**{refiles['cleared']} were cleared at phase 1.**"
+        else:
+            cleared_line = (
+                f"**{refiles['cleared']} were cleared**, "
+                f"{refiles['cleared_phase_1']} of them at phase 1."
+            )
         cards.append({
             "id": "comeback",
             "kind": "stat",
@@ -1390,12 +1402,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "stat": refiles["refiled"],
             "heading": "deals were refused a waiver and came back as a full notification",
             "body": [
-                f"Of the {refiles['completed']} that have finished, "
-                + (
-                    f"**{refiles['cleared']} were cleared at phase 1.**"
-                    if refiles.get("cleared_phase_1", refiles["cleared"]) == refiles["cleared"]
-                    else f"**{refiles['cleared']} were cleared.**"
-                ),
+                f"Of the {refiles['completed']} that have finished, {cleared_line}",
                 f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
                 f"the first knocked back, {first_refile['waiver_business_days']} business "
                 f"days after filing, only to come back stronger "

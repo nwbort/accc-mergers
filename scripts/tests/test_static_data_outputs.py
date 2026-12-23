@@ -15,6 +15,8 @@ sys.modules.setdefault('pdfplumber', unittest.mock.MagicMock())
 sys.modules.setdefault('markdownify', unittest.mock.MagicMock())
 sys.modules.setdefault('requests', unittest.mock.MagicMock())
 
+import pytest
+
 from scripts.constants import merger_status
 from scripts import industry_division
 from scripts.shard import SHARD_COUNT, party_shard, party_shard_name
@@ -3504,6 +3506,20 @@ def test_commission_division_falls_back_past_corrupted_text():
     assert _commission_division_for(merger) == 'A division of the Commission (s19 direction)'
 
 
+def test_phase_1_decision_maker_passes_over_a_corrupted_phase_2_notice():
+    from scripts.generate.static_data.outputs.analysis import _phase_1_decision_maker
+
+    merger = {
+        'stage': 'Phase 2 - detailed assessment',
+        'phase_1_determination': 'Referred to phase 2',
+        'events': [
+            {'phase2_notice_commission_division': 'x' * 500},
+            {'phase2_notice_commission_division': 'Decision made by the Commission'},
+        ],
+    }
+    assert _phase_1_decision_maker(merger) == 'The Commission'
+
+
 def test_calculate_calendar_days_handles_mixed_naive_aware_and_time_of_day():
     from scripts.generate.static_data.business_days import calculate_calendar_days
 
@@ -3511,15 +3527,19 @@ def test_calculate_calendar_days_handles_mixed_naive_aware_and_time_of_day():
     assert calculate_calendar_days('2026-07-01T12:00:00Z', '2026-07-02T00:00:00Z') == 1
 
 
-def test_federal_court_hearing_stays_upcoming_all_day_in_sydney(monkeypatch):
+@pytest.mark.parametrize('utc_now, upcoming', [
+    ((2026, 7, 21, 4, 0), True),     # 2pm in Sydney on the day
+    ((2026, 7, 21, 13, 59), True),   # a minute to midnight
+    ((2026, 7, 21, 14, 0), False),   # midnight: the day is over in Sydney, not in UTC
+])
+def test_federal_court_hearing_stays_upcoming_all_day_in_sydney(monkeypatch, utc_now, upcoming):
     from datetime import datetime, timezone
     from scripts.generate.static_data.outputs import upcoming_events
 
     class FakeDateTime(datetime):
         @classmethod
         def now(cls, tz=None):
-            # 2026-07-21 04:00 UTC == 2026-07-21 14:00 AEST (afternoon on hearing day)
-            utc = datetime(2026, 7, 21, 4, 0, 0, tzinfo=timezone.utc)
+            utc = datetime(*utc_now, tzinfo=timezone.utc)
             return utc.astimezone(tz) if tz else utc.replace(tzinfo=None)
 
     monkeypatch.setattr(upcoming_events, 'datetime', FakeDateTime)
@@ -3536,5 +3556,5 @@ def test_federal_court_hearing_stays_upcoming_all_day_in_sydney(monkeypatch):
             'listings': [{'date': '2026-07-21', 'hearing': True, 'reason': 'Hearing'}],
         }],
     }
-    payload = upcoming_events.generate([merger])
-    assert any(e['type'] == 'federal_court_hearing' for e in payload['events'])
+    dates = [e['date'] for e in upcoming_events.generate([merger])['events']]
+    assert dates == (['2026-07-21T12:00:00Z'] if upcoming else [])

@@ -189,6 +189,15 @@ def _normalise_division(raw: str | None) -> str | None:
     return label
 
 
+def _first_division(merger: dict, key: str) -> str | None:
+    """The first usable division label under ``key`` on ``merger``'s events.
+
+    Corrupted text is passed over, so it can't hide a good value further on.
+    """
+    labels = (_normalise_division(e.get(key)) for e in merger.get('events') or [])
+    return next((label for label in labels if label), None)
+
+
 def _commission_division_for(merger: dict) -> str | None:
     """The normalised commission-division label for ``merger``.
 
@@ -196,26 +205,13 @@ def _commission_division_for(merger: dict) -> str | None:
     event carries the determination PDF, at most one event per merger — over
     ``phase2_notice_commission_division``, used as a fallback only when no
     determination was ever reached (e.g. assessment ceased after a Phase 2
-    referral), since the final determination's attribution should win when
-    both exist.
+    referral) or its division text is corrupted, since the final
+    determination's attribution should win when both exist.
     """
-    events = merger.get('events') or []
-
-    for event in events:
-        raw = event.get('determination_commission_division')
-        if raw is not None:
-            normalised = _normalise_division(raw)
-            if normalised is not None:
-                return normalised
-
-    for event in events:
-        raw = event.get('phase2_notice_commission_division')
-        if raw is not None:
-            normalised = _normalise_division(raw)
-            if normalised is not None:
-                return normalised
-
-    return None
+    return (
+        _first_division(merger, 'determination_commission_division')
+        or _first_division(merger, 'phase2_notice_commission_division')
+    )
 
 
 # Statuses that mean a merger hasn't reached (and may never reach, if
@@ -234,13 +230,7 @@ def _phase_1_decision_maker(merger: dict) -> str | None:
     """
     if not reached_phase_2(merger):
         return _commission_division_for(merger)
-    for event in merger.get('events') or []:
-        raw = event.get('phase2_notice_commission_division')
-        if raw is not None:
-            normalised = _normalise_division(raw)
-            if normalised is not None:
-                return normalised
-    return None
+    return _first_division(merger, 'phase2_notice_commission_division')
 
 
 def _phase_1_outcome(merger: dict) -> str:
