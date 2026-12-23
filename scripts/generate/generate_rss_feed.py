@@ -89,6 +89,15 @@ def collect_feed_entries(mergers: list) -> list:
             matter_number = event.get('tribunal_number') or event.get('case_number')
             if entry_id in seen_ids and matter_number:
                 entry_id = f"{entry_id}-{matter_number}"
+            # The number isn't always enough: three interveners can file
+            # identically titled submissions in one matter on one day, and
+            # an FOI release has no matter number. Atom ids must be unique
+            # (a reader drops the second of a pair), so count the rest.
+            if entry_id in seen_ids:
+                n = 2
+                while f"{entry_id}-{n}" in seen_ids:
+                    n += 1
+                entry_id = f"{entry_id}-{n}"
             seen_ids.add(entry_id)
             entries.append({
                 "title": f"{merger_name}: {title}",
