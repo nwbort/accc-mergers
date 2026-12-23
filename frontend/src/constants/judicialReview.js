@@ -8,6 +8,7 @@
  */
 
 import { APPEAL_STATUS } from './appeal';
+import { isDatePast } from '../utils/dates';
 
 // The same two lifecycle values as a tribunal appeal: current / concluded.
 export const JUDICIAL_REVIEW_STATUS = APPEAL_STATUS;
@@ -48,15 +49,13 @@ export function judicialReviewState(review) {
 
 /**
  * The review's next hearing someone attends, or null. Listings are newest
- * first, so the next one is the last of those still to come. A date with no
- * time sorts as the start of the day, so a hearing listed today still shows.
+ * first, so the next one is the last of those still to come. Judged on the
+ * Australian calendar day, so a hearing listed today still shows, for as long
+ * as "Coming up" shows it (utils/trackedEvents.js).
  */
 export function nextJudicialReviewHearing(review, now = new Date()) {
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const upcoming = (review?.listings || []).filter((listing) => {
-    if (!listing.hearing || !listing.date) return false;
-    const [y, m, d] = listing.date.split('-').map(Number);
-    return new Date(y, m - 1, d) >= today;
-  });
+  const upcoming = (review?.listings || []).filter(
+    (listing) => listing.hearing && listing.date && !isDatePast(listing.date, now),
+  );
   return upcoming.length ? upcoming[upcoming.length - 1] : null;
 }

@@ -10,7 +10,7 @@ import SEO from '../components/SEO';
 import ShowMoreDivider from '../components/ShowMoreDivider';
 import { useFetchData } from '../hooks/useFetchData';
 import { mergerPath } from '../utils/slug';
-import { formatDateMedium, calculateDuration, getCalendarDaysUntil } from '../utils/dates';
+import { australianToday, formatDateMedium, calculateDuration, getCalendarDaysUntil, toDateString } from '../utils/dates';
 import { MERGER_STATUS } from '../constants/mergerStatus';
 import { CARD } from '../utils/classNames';
 import { STATIC_PAGE_META } from '../utils/pageMeta';
@@ -74,16 +74,17 @@ function RefiledCard({ pair, showOutcome }) {
     ? pair.notification_end_of_determination_period
     : null;
 
+  const todayStr = toDateString(australianToday());
   const start = pair.waiver_filed_date;
   const end = showOutcome
     ? pair.notification_determination_date
-    : phase2Deadline || new Date().toISOString();
+    : phase2Deadline || todayStr;
   const declinedPercent = percentAlong(pair.waiver_declined_date, start, end);
   const filedPercent = percentAlong(pair.notification_filed_date, start, end);
   const referralPercent = percentAlong(referralDate, start, end);
   // Only worth marking while the track extends past today, i.e. out to a
   // pending Phase 2 deadline.
-  const todayPercent = phase2Deadline ? percentAlong(new Date().toISOString(), start, end) : null;
+  const todayPercent = phase2Deadline ? percentAlong(todayStr, start, end) : null;
   const daysToRefile = calculateDuration(pair.waiver_declined_date, pair.notification_filed_date);
   const gapPercent = declinedPercent !== null && filedPercent !== null
     ? (declinedPercent + filedPercent) / 2

@@ -453,15 +453,14 @@ function MergerTimeline({ merger }) {
   let overdue = false;
   let dueToday = false;
   if (!isComplete) {
-    const now = new Date();
     const today = australianToday();
     if (today > end) {
       overdue = true;
     } else if (today.getTime() === end.getTime()) {
       dueToday = true;
-      todayPct = axisPct(now, start, end);
-    } else if (now > start) {
-      todayPct = axisPct(now, start, end);
+      todayPct = axisPct(today, start, end);
+    } else if (today >= start) {
+      todayPct = axisPct(today, start, end);
     }
   }
 
@@ -928,7 +927,9 @@ function MergerTimeline({ merger }) {
                   clipPath: expectedLeftPct === todayPct
                     ? `inset(0 0 0 ${cutPx}px round ${TRACK_PX / 2}px)`
                     : undefined,
-                  minWidth: `${MIN_BAND_PX}px`,
+                  // The minimum is of what shows, so it allows for that cut: on
+                  // the window's last day there is no other width left.
+                  minWidth: `${MIN_BAND_PX + (expectedLeftPct === todayPct ? cutPx : 0)}px`,
                   height: `${TRACK_PX}px`,
                 }}
                 title={expectedTitle}

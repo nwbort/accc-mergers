@@ -30,6 +30,7 @@ describe('Phase2Timeline', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllEnvs();
   });
 
   it('renders an empty state when there are no current matters', () => {
@@ -45,6 +46,18 @@ describe('Phase2Timeline', () => {
     expect(screen.getByText('NOCC issued 10 Feb 2026')).toBeInTheDocument();
     expect(screen.getByText('Determination')).toBeInTheDocument();
     expect(screen.getByText('01 Jun 2026')).toBeInTheDocument();
+  });
+
+  it('marks today by the Australian calendar, wherever it is read', () => {
+    // 9am on 2 March in Sydney, while it is still 1 March in UTC and the US.
+    vi.setSystemTime(new Date('2026-03-01T22:00:00Z'));
+    for (const tz of ['UTC', 'America/Los_Angeles', 'Pacific/Auckland']) {
+      vi.stubEnv('TZ', tz);
+      const { unmount } = renderTimeline([makeMatter()]);
+      // 60 of the 151 days from 1 January to 1 June.
+      expect(parseFloat(screen.getByTitle('Today').style.left)).toBeCloseTo((60 / 151) * 100, 3);
+      unmount();
+    }
   });
 
   it('labels a not-yet-issued NOCC as due, not issued', () => {

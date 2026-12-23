@@ -71,9 +71,10 @@ const australianDayFormat = new Intl.DateTimeFormat('en-CA', {
 /**
  * The current date in the ACCC's timezone, as a Date anchored at local midnight
  * so it compares cleanly against parseDateOnly values.
+ * @param {Date} [now] - The instant to read the day of; the current one if omitted
  * @returns {Date} Today's Australian calendar day
  */
-export const australianToday = () => parseDateOnly(australianDayFormat.format(new Date()));
+export const australianToday = (now = new Date()) => parseDateOnly(australianDayFormat.format(now));
 
 /**
  * Check if a date falls in the Christmas/New Year period (23 Dec - 10 Jan)
@@ -339,15 +340,16 @@ export const getCalendarDaysUntil = (endDate) => {
 };
 
 /**
- * Check if a date is in the past (before the start of today)
+ * Check if a date is in the past (before the start of today in Australia)
  * @param {string} dateString - Date in ISO format
+ * @param {Date} [now] - The instant to judge against; the current one if omitted
  * @returns {boolean} True if the date is before today
  */
-export const isDatePast = (dateString) => {
+export const isDatePast = (dateString, now = new Date()) => {
   if (!dateString) return false;
   try {
     const date = parseDateOnly(dateString);
-    return date < australianToday();
+    return date < australianToday(now);
   } catch {
     return false;
   }
