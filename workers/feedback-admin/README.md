@@ -42,7 +42,8 @@ npm run api-usage [-- --days 90]
 ```
 
 Keep the `--`: without it npm swallows the options, so `revoke` refuses to run
-without an explicit `--key` or `--all`.
+without an explicit `--key` or `--all`, and every command reports whether it
+used the local or production database.
 
-`npm test` covers its key generation, hashing, argument parsing and SQL validation. See
+`npm test` covers its key generation, hashing, argument parsing, output and SQL validation. See
 [`docs/api.md`](../../docs/api.md).
