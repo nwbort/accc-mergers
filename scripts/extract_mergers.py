@@ -19,10 +19,9 @@ from scripts.parse.parse_nocc import (
 )
 from scripts.parse.parse_questionnaire import (
     process_all_questionnaires,
+    build_cache_payload as _build_q_cache_payload,
     _build_caches_from_existing as _build_q_caches,
     _DEFAULT_CACHE_PATH as _Q_CACHE_PATH,
-    _NEG_CACHE_KEY as _Q_NEG_CACHE_KEY,
-    _DUP_CACHE_KEY as _Q_DUP_CACHE_KEY,
 )
 from scripts.normalization import clean_merger_name, normalize_determination, normalize_dashes
 from scripts.constants.site import REPO, mergers_fyi_url
@@ -1773,14 +1772,14 @@ def enrich_with_questionnaire_data(mergers_data):
         print(f"Found {len(questionnaire_data)} questionnaires", file=sys.stderr)
 
         # Write questionnaire data to JSON file for reference.
-        # The negative cache is serialised alongside under a reserved
-        # underscore key, sorted for deterministic diffs. Downstream loaders
-        # strip underscore keys before iterating.
-        payload = dict(questionnaire_data)
-        if q_neg_cache:
-            payload[_Q_NEG_CACHE_KEY] = sorted(q_neg_cache)
-        if q_dup_shas:
-            payload[_Q_DUP_CACHE_KEY] = q_dup_shas
+        # Parser version, negative cache, and duplicate aliases are serialised
+        # alongside under reserved underscore keys. Downstream loaders strip
+        # underscore keys before iterating.
+        payload = _build_q_cache_payload(
+            questionnaire_data,
+            neg_cache=q_neg_cache,
+            dup_shas=q_dup_shas,
+        )
         with open('data/processed/questionnaire_data.json', 'w', encoding='utf-8') as f:
             json.dump(payload, f, indent=2, sort_keys=True)
         print("Wrote data/processed/questionnaire_data.json", file=sys.stderr)

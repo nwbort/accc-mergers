@@ -642,7 +642,9 @@ scripts/                  # A Python package — entry points run as `python -m 
 │                         #   clicks through the portal's pre-maintenance notice page
 ├── parse/
 │   ├── parse_determination.py   # Extract text from determination PDFs
-│   ├── parse_questionnaire.py   # Process questionnaire documents
+│   ├── parse_questionnaire.py   # Process questionnaire documents. Parses are cached by PDF hash in
+│                         #   questionnaire_data.json: bump _PARSER_VERSION with any change that
+│                         #   can alter one, or it never reaches the PDFs already parsed
 │   ├── parse_nocc.py     # Parse Notice of Competition Concerns summary PDFs
 │   ├── parse_phase2_notice.py # Parse "decision to proceed to Phase 2" notice PDFs
 │   └── determination_text.py # Clean PDF-extracted determination text for the CLI bundle
