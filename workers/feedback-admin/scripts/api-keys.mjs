@@ -2,15 +2,20 @@
 // Issue, revoke and inspect keys for the key-gated API (docs/api.md).
 //
 //   npm run api-key:create -- smith-legal     prints a new key ONCE
-//   npm run api-key:revoke -- smith-legal     revokes all of the client's keys
 //   npm run api-key:revoke -- smith-legal --key mfyi_live_3f9a1c
 //                                             revokes just that key (rotation)
+//   npm run api-key:revoke -- smith-legal --all
+//                                             revokes all of the client's keys
 //   npm run api-key:list                      every key, with its usage
 //   npm run api-usage                         per-day counts, last 30 days
 //   npm run api-usage -- --days 90
 //
 // Add --local to any of them to work against `wrangler dev`'s local D1 instead
 // of the real database.
+//
+// The `--` matters: without it npm takes the options as its own and drops them
+// before this script starts, leaving nothing to detect. That is why revoke has
+// to be told --all rather than falling back to every key when --key is absent.
 //
 // Only the key's SHA-256 is stored (plus its first few characters, to tell a
 // client's keys apart), so a key is shown once at creation and can't be looked
@@ -64,7 +69,7 @@ export function createSql(label, key) {
 }
 
 export function revokeSql(label, hint) {
-  const which = hint ? ` AND key_hint = '${checkHint(hint)}'` : '';
+  const which = hint !== undefined ? ` AND key_hint = '${checkHint(hint)}'` : '';
   return `UPDATE api_keys SET revoked_at = datetime('now') WHERE label = '${checkLabel(label)}' AND revoked_at IS NULL${which} RETURNING key_hint`;
 }
 
@@ -90,14 +95,14 @@ function d1(sql, { local }) {
 }
 
 export function parseArgs(argv) {
-  let local = false;
+  const switches = { '--local': false, '--all': false };
   const flags = {};
   const positionals = [];
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === '--local') {
-      local = true;
+    if (Object.hasOwn(switches, arg)) {
+      switches[arg] = true;
       continue;
     }
     if (arg.startsWith('--')) {
@@ -118,13 +123,19 @@ export function parseArgs(argv) {
       if (!value || value.startsWith('--')) {
         throw new Error(`${name} requires a value`);
       }
+      if (flags[name] !== undefined) {
+        throw new Error(`${name} given more than once`);
+      }
       flags[name] = value;
       continue;
     }
     positionals.push(arg);
   }
 
-  const [command, label, ...extra] = positionals;
+  const [command, ...operands] = positionals;
+  const takesLabel = command === 'create' || command === 'revoke';
+  const label = takesLabel ? operands[0] : undefined;
+  const extra = operands.slice(takesLabel ? 1 : 0);
   if (extra.length) {
     throw new Error(`Unexpected argument(s): ${extra.join(' ')}`);
   }
@@ -134,7 +145,17 @@ export function parseArgs(argv) {
   if (flags['--days'] !== undefined && command !== 'usage') {
     throw new Error('--days is only valid with the usage command');
   }
-  return { command, label, local, key: flags['--key'], days: flags['--days'] };
+  const local = switches['--local'];
+  const all = switches['--all'];
+  if (all && command !== 'revoke') {
+    throw new Error('--all is only valid with the revoke command');
+  }
+  if (command === 'revoke' && all === (flags['--key'] !== undefined)) {
+    throw new Error(
+      'revoke takes either --key <hint> (one key) or --all (every key the client has). With npm run, put -- before the label',
+    );
+  }
+  return { command, label, local, all, key: flags['--key'], days: flags['--days'] };
 }
 
 function main(argv) {
@@ -173,7 +194,7 @@ function main(argv) {
       return;
     }
     default:
-      console.error('Usage: api-keys.mjs create <label> | revoke <label> [--key <hint>] | list | usage [--days N]  [--local]');
+      console.error('Usage: api-keys.mjs create <label> | revoke <label> (--key <hint> | --all) | list | usage [--days N]  [--local]');
       process.exitCode = 1;
   }
 }

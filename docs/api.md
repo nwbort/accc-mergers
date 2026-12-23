@@ -134,7 +134,7 @@ dev`'s local database.
 cd workers/feedback-admin
 npm run api-key:create -- smith-legal      # prints a new key once
 npm run api-key:list                        # every key, created/revoked, usage
-npm run api-key:revoke -- smith-legal       # revoke all the client's keys
+npm run api-key:revoke -- smith-legal --all # revoke all the client's keys
 npm run api-usage                           # per-day counts, last 30 days
 npm run api-usage -- --days 90
 ```

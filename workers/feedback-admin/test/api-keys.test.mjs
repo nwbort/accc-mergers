@@ -51,6 +51,7 @@ test('revoke targets one key only with a well-formed hint', () => {
   assert.match(revokeSql('smith-legal'), /label = 'smith-legal' AND revoked_at IS NULL RETURNING key_hint$/);
   assert.match(revokeSql('smith-legal', 'mfyi_live_3f9a1c'), /key_hint = 'mfyi_live_3f9a1c' RETURNING key_hint$/);
   assert.throws(() => revokeSql('smith-legal', "mfyi_live_3f9a1c' OR 1=1 --"));
+  assert.throws(() => revokeSql('smith-legal', ''));
 });
 
 test('usage takes only a sane number of days', () => {
@@ -64,6 +65,7 @@ test('parseArgs accepts both --flag value and --flag=value and rejects malformed
     command: 'revoke',
     label: 'smith-legal',
     local: false,
+    all: false,
     key: 'mfyi_live_3f9a1c',
     days: undefined,
   });
@@ -71,6 +73,7 @@ test('parseArgs accepts both --flag value and --flag=value and rejects malformed
     command: 'revoke',
     label: 'smith-legal',
     local: true,
+    all: false,
     key: 'mfyi_live_3f9a1c',
     days: undefined,
   });
@@ -78,6 +81,7 @@ test('parseArgs accepts both --flag value and --flag=value and rejects malformed
     command: 'usage',
     label: undefined,
     local: false,
+    all: false,
     key: undefined,
     days: '90',
   });
@@ -89,4 +93,24 @@ test('parseArgs accepts both --flag value and --flag=value and rejects malformed
   assert.throws(() => parseArgs(['revoke', 'smith-legal', '--keys', 'mfyi_live_3f9a1c']));
   assert.throws(() => parseArgs(['usage', '--days']));
   assert.throws(() => parseArgs(['list', '--key', 'mfyi_live_3f9a1c']));
+});
+
+test('revoking every key has to be asked for', () => {
+  // What the script receives when npm swallows `--key <hint>` for want of a `--`.
+  assert.throws(() => parseArgs(['revoke', 'smith-legal']), /--key <hint>.*--all/);
+  assert.throws(() => parseArgs(['revoke', 'smith-legal', '--all', '--key', 'mfyi_live_3f9a1c']));
+  assert.throws(() => parseArgs(['list', '--all']));
+  const { label, all, key } = parseArgs(['revoke', 'smith-legal', '--all']);
+  assert.deepEqual({ label, all, key }, { label: 'smith-legal', all: true, key: undefined });
+});
+
+test('stray arguments and repeated flags are refused, not ignored', () => {
+  assert.throws(() => parseArgs(['usage', '90']), /Unexpected argument/);
+  assert.throws(() => parseArgs(['list', 'smith-legal']), /Unexpected argument/);
+  assert.throws(() => parseArgs(['create', 'smith', 'legal']), /Unexpected argument/);
+  assert.throws(
+    () => parseArgs(['revoke', 'smith-legal', '--key', 'mfyi_live_3f9a1c', '--key', 'mfyi_live_aaaaaa']),
+    /more than once/,
+  );
+  assert.equal(parseArgs([]).command, undefined);
 });

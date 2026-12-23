@@ -37,9 +37,12 @@ and prints its usage, via `wrangler d1 execute` against the same database:
 ```bash
 npm run api-key:create -- smith-legal   # prints the key once
 npm run api-key:list
-npm run api-key:revoke -- smith-legal [--key mfyi_live_3f9a1c]
+npm run api-key:revoke -- smith-legal --key mfyi_live_3f9a1c   # or --all
 npm run api-usage [-- --days 90]
 ```
 
-`npm test` covers its key generation, hashing and SQL validation. See
+Keep the `--`: without it npm swallows the options, so `revoke` refuses to run
+without an explicit `--key` or `--all`.
+
+`npm test` covers its key generation, hashing, argument parsing and SQL validation. See
 [`docs/api.md`](../../docs/api.md).
