@@ -2685,7 +2685,7 @@ class TestDetectMissingQuestionnaires:
         assert result['resolved'] == ['MN-60025']
 
     def test_waivers_are_ignored(self, tmp_path, monkeypatch):
-        mergers = [{'merger_id': 'WA-1', 'is_waiver': True, 'events': []}]
+        mergers = [{'merger_id': 'WA-1', 'events': []}]
         assert self._run(mergers, tmp_path, monkeypatch) is None
 
     def test_removes_stale_file_when_no_notifications(self, tmp_path, monkeypatch):

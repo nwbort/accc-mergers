@@ -50,8 +50,8 @@ def parse_matter_ids(raw) -> list:
 
 def is_waiver_merger(merger: dict) -> bool:
     """Check if a merger is a waiver application."""
-    merger_id = merger.get('merger_id', '')
-    stage = merger.get('stage', '')
+    merger_id = merger.get('merger_id') or ''
+    stage = merger.get('stage') or ''
     return merger_id.startswith('WA-') or merger_status.WAIVER in stage
 
 

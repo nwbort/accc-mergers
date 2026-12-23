@@ -501,10 +501,12 @@ def enrich_merger(
     # Each phase's determination comes from the per-phase record rather than
     # from the current stage alone: once a matter moves on to the public
     # benefit phase, its Phase 2 determination is no longer the one the stage
-    # names (see scripts/stage_determinations.py). A record-less merger whose
-    # stage key is missing altogether is read as Phase 1, as it always was.
+    # names (see scripts/stage_determinations.py). A merger with no stage (the
+    # key missing, or None when the page had no stage tag) is read as Phase 1,
+    # or as a waiver if its ID says it is one.
+    default_stage = merger_status.WAIVER if m['is_waiver'] else merger_status.PHASE_1
     records = stage_determinations.resolve(
-        m if 'stage' in m else {**m, 'stage': merger_status.PHASE_1}
+        m if m.get('stage') else {**m, 'stage': default_stage}
     )
     if merger_status.PHASE_1 in records:
         phase_1_det = records[merger_status.PHASE_1]['determination']

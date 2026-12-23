@@ -827,15 +827,16 @@ jobs:
             --jq '.[].title' > "$OPEN_TITLES"
 
           for i in $(seq 0 $((COUNT - 1))); do
-            MERGER_ID=$(jq -r ".issues[$i].merger_id" data/processed/missing_event_dates.json)
+            TITLE=$(jq -r ".issues[$i].title" data/processed/missing_event_dates.json)
 
-            # Skip if an open issue already exists for this merger (idempotent guard)
-            if grep -qF -- "$MERGER_ID" "$OPEN_TITLES"; then
-              echo "Issue already open for $MERGER_ID — skipping"
+            # Skip if this issue is already open (idempotent guard). Matched on
+            # the whole title, not the merger ID: a second event fixed on the
+            # same merger is a new date to confirm, and its title says so.
+            if grep -qxF -- "$TITLE" "$OPEN_TITLES"; then
+              echo "Issue already open: $TITLE — skipping"
               continue
             fi
 
-            TITLE=$(jq -r ".issues[$i].title" data/processed/missing_event_dates.json)
             jq -n \
               --argjson idx "$i" \
               --slurpfile data data/processed/missing_event_dates.json \
