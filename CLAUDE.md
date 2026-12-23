@@ -384,8 +384,6 @@ frontend/src/
 │                         #     StatusGlyph resolve the outcome through the same
 │                         #     utils/statusDisplay.js. /commentary wears the
 │                         #     same card, with its notes on a white panel inside.
-│                         #     The compact industry rows keep the edge rail
-│                         #     (constants/outcomeRail.js).
 │                         #   - Tracking/notifications: TrackButton, NotificationPanel,
 │                         #     BellIcon
 │                         #   - Global UI: CommandPalette, KeyboardShortcutsHelp,
@@ -424,7 +422,7 @@ frontend/src/
 │                         #   mergerStatus.js, appeal.js, judicialReview.js (mirrors
 │                         #   scripts/constants/judicial_review.py), regime.js, cardStyles.js,
 │                         #   chartColors.js, outcomeDotColors.js, outcomeHeader.js,
-│                         #   outcomeIcons.js, outcomeRail.js, statutoryDeadlines.js,
+│                         #   outcomeIcons.js, statutoryDeadlines.js,
 │                         #   headerButton.js (the Track/Share header pill variants),
 │                         #   promo.js (the dashboard's promo banners, in priority order),
 │                         #   recentEventTypes.js (label/icon/colour per recent-events.json

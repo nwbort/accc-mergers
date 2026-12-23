@@ -312,8 +312,8 @@ function Industries() {
                   </tr>
                   {isExpanded && (
                     <tr id={`industry-details-${industry.code}`}>
-                      {/* max-w-0 lets the long, non-wrapping merger titles truncate
-                          instead of stretching the table past the viewport on mobile. */}
+                      {/* max-w-0 keeps the cards from stretching the table past the
+                          viewport on mobile. */}
                       <td colSpan="3" className="px-6 py-5 bg-surface-container-low max-w-0">
                         <div className="space-y-2">
                           <p className={`${SECTION_HEADING} mb-3`}>
@@ -327,8 +327,8 @@ function Industries() {
                           ) : industryMergers.length === 0 ? (
                             <p className="text-sm text-gray-500 py-4">No mergers found for this industry</p>
                           ) : (
-                            <div className={industryMergers.length > SCROLL_THRESHOLD ? 'max-h-[400px] overflow-y-auto pr-2' : ''}>
-                              <IndustryMergerGroups mergers={industryMergers} variant="compact" />
+                            <div className={industryMergers.length > SCROLL_THRESHOLD ? '-mx-2 max-h-[400px] overflow-y-auto px-2 pb-2' : ''}>
+                              <IndustryMergerGroups mergers={industryMergers} stickyHeaders />
                             </div>
                           )}
                         </div>
