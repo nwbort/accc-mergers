@@ -33,16 +33,53 @@ const MATTER_ID_RE = /\b[A-Z]{2}-\d{5}\b/g;
 // The authserv-id Email Routing puts on the Authentication-Results it adds.
 const AUTHSERV_ID = "mx.cloudflare.net";
 
-// Drops RFC 5322 quoted strings and (nested) comments, whose contents are free
-// text a sender can fill with anything address- or result-shaped.
+// Drops RFC 5322 quoted strings and (nested) comments in a single left-to-right
+// pass so quotes inside comments, parens inside quotes, and backslash escapes
+// inside either can't desynchronise the parser. Returns "" (fail closed) on
+// unbalanced quotes or parentheses.
 function stripQuotedAndComments(value) {
-  let stripped = String(value || "").replace(/"(?:\\.|[^"\\])*"/g, " ");
-  let previous;
-  do {
-    previous = stripped;
-    stripped = stripped.replace(/\([^()]*\)/g, " ");
-  } while (stripped !== previous);
-  return stripped.trim();
+  const input = String(value || "");
+  let out = "";
+  let inQuotes = false;
+  let commentDepth = 0;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (inQuotes) {
+      if (ch === "\\") {
+        if (i + 1 >= input.length) return "";
+        i += 1;
+      } else if (ch === '"') {
+        inQuotes = false;
+        out += " ";
+      }
+      continue;
+    }
+    if (commentDepth > 0) {
+      if (ch === "\\") {
+        if (i + 1 >= input.length) return "";
+        i += 1;
+      } else if (ch === "(") {
+        commentDepth += 1;
+      } else if (ch === ")") {
+        commentDepth -= 1;
+        if (commentDepth === 0) out += " ";
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === "(") {
+      commentDepth = 1;
+    } else if (ch === ")") {
+      return "";
+    } else {
+      out += ch;
+    }
+  }
+
+  if (inQuotes || commentDepth !== 0) return "";
+  return out.trim();
 }
 
 // Pulls the address out of a From: value, either a bare "user@domain" or a
@@ -82,9 +119,12 @@ export function authenticatedFrom(headers) {
   const dmarc = methods.filter((method) => /^dmarc\s*=/.test(method));
   if (dmarc.length !== 1 || !/^dmarc\s*=\s*pass(?:\s|$)/.test(dmarc[0])) return "";
 
-  // Where the result names the domain it checked, it must be the one we read.
-  const checked = dmarc[0].match(/\sheader\.from=(\S+)/);
-  if (checked && checked[1] !== address.split("@")[1]) return "";
+  // Where the result names the domain it checked, it must match the From:
+  // domain. Fail closed if header.from= is duplicated or had a quoted/empty
+  // value stripped away.
+  const headerFromProps = [...dmarc[0].matchAll(/(?:^|\s)header\.from\s*=\s*([^\s;]*)/g)];
+  if (headerFromProps.length > 1) return "";
+  if (headerFromProps.length === 1 && headerFromProps[0][1] !== address.split("@")[1]) return "";
 
   return address;
 }
