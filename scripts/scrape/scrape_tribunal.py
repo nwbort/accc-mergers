@@ -129,6 +129,7 @@ import argparse
 import asyncio
 import base64
 import binascii
+import itertools
 import json
 import os
 import re
@@ -139,6 +140,7 @@ import tempfile
 import time
 import unicodedata
 import urllib.request
+from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from shutil import which
@@ -371,6 +373,25 @@ def _document_local_path(merger_id: str, url: str) -> tuple[Path, str] | None:
     return matter_dir / filename, f"/mergers/{merger_id}/{get_serve_filename(filename)}"
 
 
+def save_file(local_path: Path, chunks: Iterable[bytes]) -> None:
+    """Write ``chunks`` to ``local_path``, all of it or nothing.
+
+    A file already on disk is taken as mirrored and never fetched again, so one
+    cut off part-way must not be left under the final name. The temporary name
+    is fixed rather than derived from ``local_path``, whose name can already be
+    as long as the filesystem allows.
+    """
+    local_path.parent.mkdir(parents=True, exist_ok=True)
+    part_path = local_path.with_name(".download.part")
+    try:
+        with open(part_path, "wb") as f:
+            for chunk in chunks:
+                f.write(chunk)
+        part_path.replace(local_path)
+    finally:
+        part_path.unlink(missing_ok=True)
+
+
 def _is_challenge_payload(data: bytes) -> bool:
     """True if downloaded bytes are a Cloudflare interstitial, not the file.
 
@@ -533,8 +554,7 @@ async def download_document_via_browser(tab, merger_id: str, url: str) -> str | 
         return None
 
     try:
-        local_path.parent.mkdir(parents=True, exist_ok=True)
-        local_path.write_bytes(data)
+        save_file(local_path, [data])
     except OSError as e:
         print(f"    Warning: failed to save {local_path}: {e}", file=sys.stderr)
         return None
@@ -572,9 +592,7 @@ def download_document(
     if extra_headers:
         headers.update(extra_headers)
 
-    part_path = local_path.with_name(f".{local_path.name}.part")
     try:
-        local_path.parent.mkdir(parents=True, exist_ok=True)
         resp = requests.get(
             url, headers=headers, stream=True, timeout=REQUEST_TIMEOUT
         )
@@ -583,24 +601,20 @@ def download_document(
         # for — peek at the first chunk and don't save it under a .pdf name.
         chunks = resp.iter_content(chunk_size=8192)
         first = next(chunks, b"")
+        if not first:
+            print(f"    Warning: {url} returned no bytes, not saving", file=sys.stderr)
+            return None
         if _is_challenge_payload(first):
             print(
                 f"    Warning: {url} returned a Cloudflare challenge, not saving",
                 file=sys.stderr,
             )
             return None
-        with open(part_path, "wb") as f:
-            if first:
-                f.write(first)
-            for chunk in chunks:
-                f.write(chunk)
-        part_path.replace(local_path)
+        save_file(local_path, itertools.chain([first], chunks))
     except requests.RequestException as e:
-        part_path.unlink(missing_ok=True)
         print(f"    Warning: failed to download {url}: {e}", file=sys.stderr)
         return None
     except OSError as e:
-        part_path.unlink(missing_ok=True)
         print(f"    Warning: failed to save {local_path}: {e}", file=sys.stderr)
         return None
 
@@ -1398,8 +1412,7 @@ async def download_judgment_page(browser, merger_id: str, page_url: str) -> str 
             return None
         local_path = MATTERS_DIR / merger_id / filename
         if not local_path.exists():
-            local_path.parent.mkdir(parents=True, exist_ok=True)
-            local_path.write_bytes(data)
+            save_file(local_path, [data])
             print(f"    Downloaded {filename}")
         return f"/mergers/{merger_id}/{get_serve_filename(filename)}"
     except Exception as e:
@@ -1614,7 +1627,7 @@ def is_settled(record: dict, today: date | None = None) -> bool:
     skips: ``status`` is ``concluded`` (set by hand; see
     :func:`scripts.constants.tribunal.is_current_appeal`), more than
     :data:`CONCLUDED_GRACE_DAYS` have passed since its ``concluded_date``
-    (when it has one), every document on file is mirrored, and the decision
+    (when it has one), every document we mirror has been, and the decision
     isn't still only a summary (:func:`awaiting_full_decision`)."""
     if (
         is_current_appeal(record)
@@ -1796,7 +1809,8 @@ async def scrape_matters(
                             )
                             or tab
                         )
-                        # Refresh cookies if we fall back to requests below.
+                        # The visit may have earned new clearance cookies, so
+                        # the ones read for an earlier matter are out of date.
                         session_headers = None
                         url_gh = await download_document_via_browser(
                             tab, mid, doc["url"]

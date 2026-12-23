@@ -113,7 +113,11 @@ def file_ref(record: dict) -> dict | None:
 
 
 def unmirrored_urls(record: dict) -> list[str]:
-    """Every mirrorable order or judgment on file that has no local copy yet."""
+    """Every order or judgment on file that has no local copy yet.
+
+    An order linked off the portal is never downloaded (see
+    :func:`download_orders`), so it doesn't count. Judgment links need no such
+    check: ``comcourts_portal.judgment_link`` builds them itself."""
     return [
         item["url"]
         for app in (record.get("portal") or {}).get("applications") or []
@@ -237,8 +241,7 @@ def download_orders(
                     continue
                 local_path = MATTERS_DIR / merger_id / filename
                 if not local_path.exists():
-                    local_path.parent.mkdir(parents=True, exist_ok=True)
-                    local_path.write_bytes(body)
+                    tribunal.save_file(local_path, [body])
                     print(f"    Downloaded {filename} ({len(body)} bytes)", flush=True)
                 order["url_gh"] = f"/mergers/{merger_id}/{tribunal.get_serve_filename(filename)}"
     return missing
