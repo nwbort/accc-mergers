@@ -101,6 +101,8 @@ describe('CommandPalette', () => {
     ['analysis', 'Statistics'],
     ['stats', 'Statistics'],
     ['catch me', 'Digest'],
+    ['frequently asked', 'FAQ'],
+    ['questions', 'FAQ'],
   ])('finds a page by its navbar label or an alias (%s)', async (query, page) => {
     dataCache.set('mergers-list', { mergers: [] });
     const user = userEvent.setup();
