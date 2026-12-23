@@ -36,6 +36,31 @@ _NEG_CACHE_KEY = '_not_questionnaire_shas'
 # the kept copy's parse, which is all the dedup ever reads of it.
 _DUP_CACHE_KEY = '_duplicate_questionnaire_shas'
 
+# Bump this integer whenever a change to questionnaire parsing (extract_questions,
+# extract_deadline, extract_lines_with_formatting, or the stored output fields)
+# can alter the result for an existing PDF. When the version stored under
+# ``_PARSER_VERSION_KEY`` is missing or differs, ``_build_caches_from_existing``
+# discards the positive cache so every questionnaire is re-parsed once while
+# keeping ``_not_questionnaire_shas`` intact (unless header detection itself
+# changed).
+_PARSER_VERSION = 1
+_PARSER_VERSION_KEY = '_parser_version'
+
+
+def build_cache_payload(
+    results: Dict[str, Dict],
+    neg_cache: Optional[set] = None,
+    dup_shas: Optional[Dict[str, str]] = None,
+) -> Dict:
+    """Build the JSON payload persisted to ``questionnaire_data.json``."""
+    payload: Dict = dict(results)
+    payload[_PARSER_VERSION_KEY] = _PARSER_VERSION
+    if neg_cache:
+        payload[_NEG_CACHE_KEY] = sorted(neg_cache)
+    if dup_shas:
+        payload[_DUP_CACHE_KEY] = dup_shas
+    return payload
+
 
 def _build_caches_from_existing(json_path: Path):
     """Return (positive_cache, negative_cache) from a previously written JSON file.
@@ -48,6 +73,10 @@ def _build_caches_from_existing(json_path: Path):
 
     Duplicates recorded under ``_DUP_CACHE_KEY`` are folded into
     ``positive_cache`` as aliases of the copy that was kept.
+
+    If ``_PARSER_VERSION_KEY`` is missing or differs from ``_PARSER_VERSION``,
+    ``positive_cache`` is returned empty so every questionnaire is re-parsed
+    once, while ``negative_cache`` is still preserved.
     """
     cache: Dict[str, Dict] = {}
     neg_cache: set = set()
@@ -59,10 +88,18 @@ def _build_caches_from_existing(json_path: Path):
     except (json.JSONDecodeError, IOError):
         return cache, neg_cache
 
+    if not isinstance(data, dict):
+        return cache, neg_cache
+
+    raw_neg = data.get(_NEG_CACHE_KEY)
+    if isinstance(raw_neg, list):
+        neg_cache.update(raw_neg)
+
+    stored_version = data.get(_PARSER_VERSION_KEY)
+    if type(stored_version) is not int or stored_version != _PARSER_VERSION:
+        return cache, neg_cache
+
     for key, entry in data.items():
-        if key == _NEG_CACHE_KEY and isinstance(entry, list):
-            neg_cache.update(entry)
-            continue
         if not isinstance(entry, dict) or key.startswith('_'):
             continue
         candidates = [entry] + list(entry.get('all_questionnaires', []))
@@ -946,7 +983,13 @@ if __name__ == "__main__":
         print()
 
         try:
-            results = process_all_questionnaires()
+            q_cache, q_neg_cache = _build_caches_from_existing(_DEFAULT_CACHE_PATH)
+            q_dup_shas: Dict[str, str] = {}
+            results = process_all_questionnaires(
+                cache=q_cache,
+                neg_cache=q_neg_cache,
+                dup_shas=q_dup_shas,
+            )
 
             for matter_id, data in sorted(results.items()):
                 print("=" * 80)
@@ -967,9 +1010,12 @@ if __name__ == "__main__":
 
                 print()
 
-            output_file = "data/processed/questionnaire_data.json"
-            with open(output_file, 'w') as f:
-                json.dump(results, f, indent=2, sort_keys=True)
+            output_file = str(_DEFAULT_CACHE_PATH)
+            payload = build_cache_payload(
+                results, neg_cache=q_neg_cache, dup_shas=q_dup_shas
+            )
+            with open(output_file, 'w', encoding='utf-8') as f:
+                json.dump(payload, f, indent=2, sort_keys=True)
 
             print("=" * 80)
             print(f"Results saved to {output_file}")

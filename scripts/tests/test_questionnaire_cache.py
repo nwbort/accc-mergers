@@ -26,12 +26,10 @@ def _fake_parse(monkeypatch):
     return parsed
 
 
-def _persist(tmp_path, results, dup_shas):
+def _persist(tmp_path, results, dup_shas, neg_cache=None):
     """Write results as extract_mergers does, and read the caches back."""
     path = tmp_path / "questionnaire_data.json"
-    payload = dict(results)
-    if dup_shas:
-        payload[pq._DUP_CACHE_KEY] = dup_shas
+    payload = pq.build_cache_payload(results, neg_cache=neg_cache, dup_shas=dup_shas)
     path.write_text(json.dumps(payload))
     return pq._build_caches_from_existing(path)
 
@@ -79,7 +77,10 @@ def test_without_alias_map_the_dropped_copy_is_reparsed(tmp_path, monkeypatch):
 
 def test_alias_to_a_sha_no_longer_cached_is_ignored(tmp_path):
     path = tmp_path / "questionnaire_data.json"
-    path.write_text(json.dumps({pq._DUP_CACHE_KEY: {"dropped": "gone"}}))
+    path.write_text(json.dumps({
+        pq._PARSER_VERSION_KEY: pq._PARSER_VERSION,
+        pq._DUP_CACHE_KEY: {"dropped": "gone"},
+    }))
 
     cache, neg = pq._build_caches_from_existing(path)
 
@@ -176,3 +177,136 @@ def test_reference_to_an_earlier_question_does_not_start_one():
             "to question 1. Please explain your response."),
         (3, "Third question."),
     ]
+
+
+def test_unchanged_parser_version_reuses_cache(tmp_path, monkeypatch):
+    matters = _matter(tmp_path, {"Q - questionnaire.pdf": b"q1"})
+    other = matters / "MN-2"
+    other.mkdir()
+    (other / "determination.pdf").write_bytes(b"not a questionnaire")
+
+    parsed = _fake_parse(monkeypatch)
+    header_checks = []
+    monkeypatch.setattr(
+        pq, "_has_questionnaire_header",
+        lambda p: (header_checks.append(p.name), False)[1],
+    )
+
+    neg_cache = set()
+    first = pq.process_all_questionnaires(str(matters), cache={}, neg_cache=neg_cache)
+    assert len(parsed) == 1
+    assert header_checks == ["determination.pdf"]
+
+    cache, neg = _persist(tmp_path, first, {}, neg_cache=neg_cache)
+    parsed.clear()
+    header_checks.clear()
+
+    second = pq.process_all_questionnaires(str(matters), cache=cache, neg_cache=neg)
+    assert parsed == []
+    assert header_checks == []
+    assert second == first
+
+
+def test_parser_version_mismatch_reparses_once_then_caches_again(tmp_path, monkeypatch):
+    matters = _matter(tmp_path, {"Q - questionnaire.pdf": b"q1"})
+    other = matters / "MN-2"
+    other.mkdir()
+    non_q = other / "determination.pdf"
+    non_q.write_bytes(b"not a questionnaire")
+    non_q_sha = pq._file_sha256(non_q)
+
+    parsed = []
+    version_tag = ["v1"]
+
+    def fake_parse(path):
+        parsed.append(path)
+        return {
+            "deadline": "1 May 2026",
+            "deadline_iso": "2026-05-01",
+            "questions": [{"number": 1, "text": f"parsed under {version_tag[0]}"}],
+        }
+
+    header_checks = []
+    monkeypatch.setattr(pq, "parse_questionnaire_pdf", fake_parse)
+    monkeypatch.setattr(
+        pq, "_has_questionnaire_header",
+        lambda p: (header_checks.append(p.name), False)[1],
+    )
+
+    # Initial run at current version.
+    neg_cache = set()
+    first = pq.process_all_questionnaires(str(matters), cache={}, neg_cache=neg_cache)
+    assert len(parsed) == 1
+    assert header_checks == ["determination.pdf"]
+    cache_path = tmp_path / "questionnaire_data.json"
+    cache_path.write_text(json.dumps(pq.build_cache_payload(first, neg_cache=neg_cache)))
+
+    # Bump parser version: positive cache is discarded, negative cache is kept.
+    monkeypatch.setattr(pq, "_PARSER_VERSION", pq._PARSER_VERSION + 1)
+    version_tag[0] = "v2"
+    parsed.clear()
+    header_checks.clear()
+
+    cache, neg = pq._build_caches_from_existing(cache_path)
+    assert cache == {}
+    assert neg == {non_q_sha}
+
+    second = pq.process_all_questionnaires(str(matters), cache=cache, neg_cache=neg)
+    assert len(parsed) == 1
+    assert header_checks == []
+    assert second["MN-1"]["questions"][0]["text"] == "parsed under v2"
+
+    # Persist with the new version: next run uses the cache again.
+    cache_path.write_text(json.dumps(pq.build_cache_payload(second, neg_cache=neg)))
+    parsed.clear()
+    header_checks.clear()
+
+    cache_v2, neg_v2 = pq._build_caches_from_existing(cache_path)
+    third = pq.process_all_questionnaires(str(matters), cache=cache_v2, neg_cache=neg_v2)
+    assert parsed == []
+    assert header_checks == []
+    assert third == second
+
+
+def test_missing_or_invalid_parser_version_discards_positive_cache_only(tmp_path):
+    path = tmp_path / "questionnaire_data.json"
+    base_payload = {
+        "MN-1": {
+            "_sha256": "abc",
+            "deadline": "1 May 2026",
+            "deadline_iso": "2026-05-01",
+            "questions": [],
+        },
+        pq._NEG_CACHE_KEY: ["non-q-sha"],
+        pq._DUP_CACHE_KEY: {"dup-sha": "abc"},
+    }
+
+    # Missing _parser_version (legacy questionnaire_data.json on disk).
+    path.write_text(json.dumps(base_payload))
+    cache, neg = pq._build_caches_from_existing(path)
+    assert cache == {}
+    assert neg == {"non-q-sha"}
+
+    # Boolean True must not match integer 1.
+    for bad_version in (True, "1", None, 0):
+        path.write_text(json.dumps({**base_payload, pq._PARSER_VERSION_KEY: bad_version}))
+        cache, neg = pq._build_caches_from_existing(path)
+        assert cache == {}
+        assert neg == {"non-q-sha"}
+
+
+def test_static_data_loader_strips_parser_version(tmp_path, monkeypatch):
+    from scripts.generate.static_data import loaders
+
+    path = tmp_path / "questionnaire_data.json"
+    payload = pq.build_cache_payload(
+        {"MN-1": {"deadline": "1 May 2026", "questions": []}},
+        neg_cache={"non-q-sha"},
+        dup_shas={"dup": "kept"},
+    )
+    assert payload[pq._PARSER_VERSION_KEY] == pq._PARSER_VERSION
+    path.write_text(json.dumps(payload))
+
+    monkeypatch.setattr(loaders, "QUESTIONNAIRE_JSON", path)
+    loaded = loaders.load_questionnaire_data()
+    assert list(loaded.keys()) == ["MN-1"]
