@@ -1493,7 +1493,11 @@ def _add_synthetic_events(merger_data, records=None):
     # as each re-scrape happened to carry them forward.
     flagged_phases = set()
     if merger_data.get('determination_publication_date'):
-        phase = merger_data.get('stage') or 'Phase 1'
+        # The stage is None when the page carries no stage tag.
+        phase = merger_data.get('stage') or (
+            merger_status.WAIVER_STAGE if is_waiver_merger(merger_data)
+            else merger_status.PHASE_1
+        )
         if records:
             owner = stage_determinations.headline_phase(merger_data, records)
             if owner and owner != merger_status.stage_phase(phase) and records.get(owner, {}).get('stage'):
@@ -1809,6 +1813,9 @@ def enrich_with_questionnaire_data(mergers_data):
 
 MISSING_EVENT_DATES_PATH = 'data/processed/missing_event_dates.json'
 
+# GitHub refuses an issue whose title is longer than this.
+GITHUB_TITLE_LIMIT = 256
+
 # Event title keywords that trigger the missing-date catch.
 _CATCHABLE_EVENT_KEYWORDS = ('questionnaire', 'remedy')
 
@@ -1823,11 +1830,13 @@ def auto_fix_missing_event_dates(all_mergers_data, frozen_events_mergers):
 
     Catchable event types: questionnaire, remedy offer (see _CATCHABLE_EVENT_KEYWORDS).
 
-    For each merger not already frozen that has a catchable event with no date:
+    For each merger that has a catchable event with no date, unless the whole
+    merger or that event is already frozen:
       1. Tries to extract the date from the event title; falls back to today at noon UTC.
       2. Adds a selective freeze to frozen_events_mergers.json listing only those
          specific events (``freeze_events: [title, ...]``) so future scrapes preserve
          the auto-set date(s) while every other event still updates from the page.
+         An existing entry keeps its field overrides, comment and frozen titles.
       3. Writes issue content to MISSING_EVENT_DATES_PATH for the pipeline to create
          GitHub issues asking the user to confirm the auto-set date is correct.
 
@@ -1915,13 +1924,17 @@ def auto_fix_missing_event_dates(all_mergers_data, frozen_events_mergers):
             *prior_titles,
             *(fe['event_title'] for fe in item['fixed_events']),
         ]))
-        entry['_comment'] = (
+        comment = (
             f"Event date(s) missing from ACCC page ({event_summaries}); "
             "freezing these specific events to preserve the automatically set "
             "date(s) while other events still update from the page."
         )
+        # Added to any comment already there, which may be the only record of why
+        # a field was overridden by hand.
+        entry['_comment'] = ' '.join(filter(None, [entry.get('_comment'), comment]))
         entry['freeze_events'] = frozen_titles
         frozen_data[mid] = entry
+        item['extends_freeze'] = bool(prior_titles)
 
     with open(FROZEN_EVENTS_MERGERS_PATH, 'w', encoding='utf-8') as f:
         json.dump(frozen_data, f, indent=2)
@@ -1962,10 +1975,16 @@ def auto_fix_missing_event_dates(all_mergers_data, frozen_events_mergers):
             f"`data/processed/mergers.json` with the correct value.\n\n"
             f"[View on mergers.fyi]({fyi_url})"
         )
+        # The pipeline skips an issue whose title is already open. A later fix on
+        # the same matter names its events, so an unanswered issue about the
+        # first one can't hide it.
+        title = f"Auto-fix: missing event date(s) for {name} ({mid})"
+        if item['extends_freeze']:
+            title += ': ' + ', '.join(fe['event_title'] for fe in fixed_events)
         issues.append({
             'merger_id': mid,
             'merger_name': name,
-            'title': f"Auto-fix: missing event date(s) for {name} ({mid})",
+            'title': title[:GITHUB_TITLE_LIMIT].rstrip(),
             'body': body,
         })
 
@@ -2211,7 +2230,7 @@ def detect_missing_questionnaires(all_mergers_data, probe=None):
 
     for merger in all_mergers_data:
         merger_id = merger.get('merger_id')
-        if not merger_id or merger.get('is_waiver') or is_waiver_merger(merger):
+        if not merger_id or is_waiver_merger(merger):
             continue
         if _has_questionnaire_event(merger):
             resolved.append(merger_id)

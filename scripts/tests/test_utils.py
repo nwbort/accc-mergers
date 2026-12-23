@@ -394,6 +394,55 @@ class TestExtractionEdgeCases:
         assert merger["events"][0]["is_determination_event"] is True
         assert merger["events"][0]["display_title"] == "Phase 1 determination: Decision made"
 
+    def test_stageless_waiver_determination_is_not_titled_phase_1(self):
+        from scripts.extract_mergers import _add_synthetic_events
+        from scripts.generate.static_data.enrichment import enrich_merger
+
+        merger = {
+            "merger_id": "WA-12345",
+            "stage": None,
+            "accc_determination": "Approved",
+            "determination_publication_date": "2026-07-01T12:00:00Z",
+            "events": [{
+                "title": "Notification waiver determination",
+                "date": "2026-07-01T12:00:00Z",
+                "url": "https://www.accc.gov.au/det.pdf",
+            }],
+        }
+        _add_synthetic_events(merger)
+        event = merger["events"][0]
+        assert event["display_title"] == "Waiver application determination: Approved"
+        assert event["phase"] == "Waiver"
+        assert enrich_merger(merger)["phase_1_determination"] is None
+
+    def test_stageless_notification_keeps_its_phase_1_determination(self):
+        from scripts.generate.static_data.enrichment import enrich_merger
+
+        merger = {
+            "merger_id": "MN-12345",
+            "stage": None,
+            "accc_determination": "Approved",
+            "determination_publication_date": "2026-07-01T12:00:00Z",
+            "events": [],
+        }
+        assert enrich_merger(merger)["phase_1_determination"] == "Approved"
+
+    def test_fully_frozen_merger_is_left_alone(self, tmp_path, monkeypatch):
+        import json
+        from scripts import extract_mergers as em
+
+        frozen_path = tmp_path / "frozen_events_mergers.json"
+        frozen_path.write_text(json.dumps({"MN-1": {}, "MN-2": {"freeze_events": True}}))
+        before = frozen_path.read_text()
+        monkeypatch.setattr(em, "FROZEN_EVENTS_MERGERS_PATH", str(frozen_path))
+        monkeypatch.setattr(em, "MISSING_EVENT_DATES_PATH", str(tmp_path / "missing.json"))
+        specs, _ = em._load_frozen_events_mergers()
+        mergers = [{"merger_id": mid, "events": [{"title": "Questionnaire", "date": ""}]}
+                   for mid in ("MN-1", "MN-2")]
+        assert em.auto_fix_missing_event_dates(mergers, specs) == set()
+        assert frozen_path.read_text() == before
+        assert all(m["events"][0]["date"] == "" for m in mergers)
+
     def test_detect_missing_questionnaires_ignores_waiver_without_is_waiver_flag(self, tmp_path, monkeypatch):
         from scripts import extract_mergers as em
 
@@ -452,6 +501,14 @@ class TestExtractionEdgeCases:
         assert newly == {"MN-10001", "MN-10002"}
 
         saved = json.loads(frozen_path.read_text(encoding="utf-8"))
+        # The earlier comment is kept, and the new one added to it
+        assert saved["MN-10002"]["_comment"].startswith("Prior freeze Event date(s) missing")
+        # A first fix has the plain title; a later one names its events, so the
+        # pipeline's open-title guard doesn't take it for the first
+        titles = {i["merger_id"]: i["title"]
+                  for i in json.loads(missing_path.read_text(encoding="utf-8"))["issues"]}
+        assert titles["MN-10001"].endswith("(MN-10001)")
+        assert titles["MN-10002"].endswith("(MN-10002): Remedy offer - 10 May 2026")
         # Manual field overrides preserved on both matters
         assert saved["MN-10001"]["merger_name"] == "Manual Override Name"
         assert saved["MN-10001"]["freeze_events"] == ["Questionnaire - 5 May 2026"]

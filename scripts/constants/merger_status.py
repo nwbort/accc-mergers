@@ -55,6 +55,7 @@ PHASES = [PHASE_1, PHASE_2, PUBLIC_BENEFITS, WAIVER]
 # The register's full stage labels, where code needs to write one.
 PHASE_2_STAGE = 'Phase 2 - detailed assessment'
 PUBLIC_BENEFIT_STAGE = 'Public benefit phase'
+WAIVER_STAGE = 'Waiver application'
 
 # Statutory length of each phase, in business days (before extensions). A
 # public benefit application is made within 21 calendar days of a Phase 2
