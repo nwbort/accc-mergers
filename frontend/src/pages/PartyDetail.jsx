@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorCard from '../components/ErrorCard';
 import IndustryMergerGroups from '../components/IndustryMergerGroups';
@@ -39,21 +40,21 @@ function PartyDetail() {
     data ? { cacheKey: DASHBOARD_STATS_KEY } : {}
   );
 
-  // Two ways a party can be missing now: its bucket doesn't exist (nothing has
-  // ever hashed there), or the bucket loaded fine but holds no such id. Both
-  // mean the same thing to the reader, so they get the same card.
+  // Two ways a party can be missing: its bucket doesn't exist (nothing hashes
+  // there), or the bucket loaded fine but holds no such id. Usually its page
+  // went when it was grouped with related parties, so the reader goes to the
+  // list, where the group can be found.
   const isNotFound = error === 'HTTP 404' || (!loading && !error && !!shard && !data);
 
   if (loading) return <LoadingSpinner />;
 
-  if (error || isNotFound) {
+  if (isNotFound) return <Navigate to="/parties" replace />;
+
+  if (error) {
     return (
       <ErrorCard
-        title={isNotFound ? 'Party not found' : 'Error loading party'}
-        message={isNotFound
-          ? `We couldn't find a party with id "${decodedId}".`
-          : error
-        }
+        title="Error loading party"
+        message={error}
         backTo="/parties"
         backLabel="Back to parties"
       />

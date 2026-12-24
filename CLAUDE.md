@@ -227,7 +227,9 @@ frontend/src/
 │                         #   palette and the `g i` shortcut)
 │   ├── IndustryDetail.jsx # /industries/:code and /industries/:code/:slug
 │   ├── Parties.jsx       # /parties (not in the navbar; reachable from the command palette)
-│   ├── PartyDetail.jsx   # /parties/:id and /parties/:id/:slug
+│   ├── PartyDetail.jsx   # /parties/:id and /parties/:id/:slug. An id with no party (its page
+│                         #   went when it was grouped) goes to /parties; there are no
+│                         #   per-party rules in public/_redirects
 │   ├── Commentary.jsx    # /commentary
 │   ├── Digest.jsx        # /digest
 │   ├── Statistics.jsx    # /stats ("Stats" in the navbar; /analysis 301s here)
