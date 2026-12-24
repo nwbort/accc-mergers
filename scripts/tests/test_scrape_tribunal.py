@@ -990,15 +990,24 @@ class TestConcludedMatters:
     def test_no_concluded_date_has_no_grace(self):
         assert scrape_tribunal.is_settled(self._record(concluded_date=None), today=self.TODAY)
 
-    def test_only_a_summary_is_never_settled(self):
+    def test_awaiting_the_full_reasons_is_never_settled(self):
         record = self._record(concluded_date='2026-01-10')
         ruling = {'date': '2025-12-01', 'filed_by': '-', 'description': 'Determination'}
         summary = {'date': '2026-01-10', 'filed_by': '-', 'description': 'Summary of Determination'}
         party = {'date': '2026-01-20', 'filed_by': 'Coles', 'description': 'Submissions on reasons'}
-        record['documents'] = [party, summary, ruling]
-        assert not scrape_tribunal.is_settled(record, today=self.TODAY)
+        orders = {'date': '2026-01-10', 'filed_by': '-', 'description': 'Determination'}
+        reasons_summary = {'date': '2026-01-10', 'filed_by': '-', 'description': 'Summary of reasons'}
+        for published in ([summary], [orders], [orders, summary], [reasons_summary]):
+            record['documents'] = [party, *published, ruling]
+            assert not scrape_tribunal.is_settled(record, today=self.TODAY)
         record['documents'].append(
             {'date': '2026-03-01', 'filed_by': None, 'description': 'Reasons for Determination'})
+        assert scrape_tribunal.is_settled(record, today=self.TODAY)
+
+    def test_withdrawn_matter_awaits_no_reasons(self):
+        record = self._record(concluded_date='2026-01-10', outcome='withdrawn')
+        record['documents'] = [
+            {'date': '2026-01-10', 'filed_by': '-', 'description': 'Determination'}]
         assert scrape_tribunal.is_settled(record, today=self.TODAY)
 
     def test_unmirrored_document_is_not_settled(self):
