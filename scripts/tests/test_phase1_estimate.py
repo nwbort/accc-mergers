@@ -3,7 +3,7 @@
 Cover the question-count bucketing, the questionnaire pooling and its global
 fallback, the forward-chaining cutoff, waiver/undated/no-history exclusion, and
 the freeze semantics (an existing current-version entry is never recomputed;
-a stale-version one is).
+a stale-version one is, and so is one whose question count was wrong).
 """
 
 import sys
@@ -21,6 +21,7 @@ from scripts.generate.static_data.phase1_estimate import (
     attach_phase_1_estimates,
     build_completed_pool,
     compute_estimate,
+    filing_question_count,
     question_bucket,
     question_counts_from,
 )
@@ -43,8 +44,16 @@ def _completed(merger_id, notif, det):
     })
 
 
-def _questionnaire(count):
-    return {'questions': [{'number': i + 1, 'text': f'q{i}'} for i in range(count)]}
+def _questionnaire(count, due='2025-06-10'):
+    return {
+        'questions': [{'number': i + 1, 'text': f'q{i}'} for i in range(count)],
+        'deadline_iso': due,
+    }
+
+
+def _versions(*questionnaires):
+    """A matter's record holding several questionnaires, given latest first."""
+    return {**questionnaires[0], 'all_questionnaires': list(questionnaires)}
 
 
 # Peers all notified 2025-01-06 and determined 2025-02-05; the target is filed
@@ -82,10 +91,41 @@ class TestBucketing:
         counts = question_counts_from({
             '_not_questionnaire_shas': ['abc'],
             'MN-1': _questionnaire(4),
-            'MN-2': {'questions': []},
-            'MN-3': {'deadline': '2025-01-01'},
-        })
+            'MN-2': {'questions': [], 'deadline_iso': '2025-06-10'},
+            'MN-3': {'error': 'unreadable'},
+        }, [_completed(f'MN-{i}', TARGET_NOTIF, TARGET_DET) for i in range(1, 5)])
         assert counts == {'MN-1': 4}
+
+
+class TestFilingQuestionCount:
+    """questionnaire_data.json leads with a matter's latest questionnaire."""
+
+    def test_takes_the_filing_questionnaire_not_a_later_one(self):
+        # MN-65005: a remedy offer, then a public benefit application.
+        record = _versions(
+            _questionnaire(10, '2026-10-21'),
+            _questionnaire(5, '2026-07-22'),
+            _questionnaire(12, '2026-03-12'),
+        )
+        assert filing_question_count(record, '2026-03-03') == 12
+
+    def test_a_lone_later_questionnaire_is_not_the_filing_one(self):
+        # Its filing questionnaire was never published, or failed to parse.
+        # Due 24 business days in, the earliest of any on the register (MN-50011).
+        assert filing_question_count(_questionnaire(5, '2026-08-04'), '2026-07-01') is None
+
+    def test_a_reissued_questionnaire_does_not_displace_the_first(self):
+        # MN-55046: re-issued when the assessment recommenced.
+        record = _versions(_questionnaire(9, '2026-11-12'), _questionnaire(7, '2026-11-03'))
+        assert filing_question_count(record, '2026-11-05') == 7
+
+    def test_summer_shutdown_does_not_count_towards_the_window(self):
+        # MN-75080: due 33 calendar days, but 10 business days, after filing.
+        assert filing_question_count(_questionnaire(3, '2027-01-20'), '2026-12-18') == 3
+
+    def test_undated_questionnaire_cannot_be_placed(self):
+        assert filing_question_count(_questionnaire(5, None), '2026-07-01') is None
+        assert filing_question_count(_questionnaire(5), None) is None
 
 
 # ---------------------------------------------------------------------------
@@ -259,7 +299,7 @@ class TestAttachAndFreeze:
         assert 'phase_1_estimate' not in mergers[-1]
 
     def _questionnaires_for_peers_and_live(self):
-        data = {f'MN-P{i}': _questionnaire(3) for i in range(MIN_SUPPORT)}
+        data = {f'MN-P{i}': _questionnaire(3, '2025-01-14') for i in range(MIN_SUPPORT)}
         data['MN-LIVE'] = _questionnaire(3)
         return data
 
@@ -284,6 +324,45 @@ class TestAttachAndFreeze:
         assert redone['estimated_at'] == '2025-06-05'
         assert redone['as_of'] == '2025-06-02'  # still the filing-time cutoff
         assert mergers[-1]['phase_1_estimate'] == redone
+
+    def _store_frozen_at(self, count, as_of='2025-06-02'):
+        return {'MN-LIVE': {
+            'expected_business_days': 999, 'range_business_days': [999, 999],
+            'basis': 'questionnaire', 'question_bucket': question_bucket(count),
+            'question_count': count, 'sample_size': 8, 'as_of': as_of,
+            'estimated_at': as_of, 'method_version': METHOD_VERSION,
+        }}
+
+    def test_corrected_question_count_redoes_the_estimate_as_of_the_same_date(self):
+        # The notification date has moved since the estimate was frozen.
+        mergers = self._mergers_with_live()
+        store = self._store_frozen_at(4, as_of='2025-05-30')
+        attach_phase_1_estimates(
+            mergers, self._questionnaires_for_peers_and_live(),
+            store=store, estimated_at='2025-06-20',
+        )
+        redone = store['MN-LIVE']
+        assert redone['question_count'] == 3
+        assert redone['question_bucket'] == '3 or fewer'
+        assert redone['expected_business_days'] != 999
+        assert redone['as_of'] == '2025-05-30'
+        assert redone['estimated_at'] == '2025-06-20'
+
+        # And settles: the next run leaves it alone.
+        attach_phase_1_estimates(
+            mergers, self._questionnaires_for_peers_and_live(),
+            store=store, estimated_at='2025-06-21',
+        )
+        assert store['MN-LIVE'] == redone
+
+    def test_later_questionnaire_leaves_the_frozen_estimate_alone(self):
+        mergers = self._mergers_with_live()
+        data = self._questionnaires_for_peers_and_live()
+        data['MN-LIVE'] = _versions(_questionnaire(12, '2025-09-01'), _questionnaire(3))
+        store = self._store_frozen_at(3)
+        frozen = dict(store['MN-LIVE'])
+        attach_phase_1_estimates(mergers, data, store=store, estimated_at='2025-09-01')
+        assert store['MN-LIVE'] == frozen
 
     def test_estimate_without_questionnaire_stays_frozen_while_none_exists(self):
         mergers = self._mergers_with_live()

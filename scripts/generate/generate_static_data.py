@@ -242,7 +242,8 @@ def main(argv: list[str] | None = None):
     # mergers get an estimate computed from the review history that had already
     # concluded by their filing date, frozen into
     # data/processed/phase1_estimates.json; existing entries are reused so each
-    # estimate stays a filing-time snapshot rather than drifting.
+    # estimate stays a filing-time snapshot rather than drifting, unless the
+    # question count they were made from has been corrected.
     new_estimates, attached_estimates = attach_phase_1_estimates(
         enriched, questionnaire_data
     )
