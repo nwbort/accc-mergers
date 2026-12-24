@@ -734,6 +734,33 @@ def test_deals_to_public_benefit_appear_in_html_and_text_bodies():
     assert "12 Oct 2026" in text
 
 
+@pytest.mark.parametrize("determinations, detail, cell", [
+    # A refusal is spelled out, though a chip would leave it unsaid elsewhere.
+    ({"phase_1_determination": "Referred to phase 2", "phase_2_determination": "Not approved"},
+     "Phase 2 determination: Not approved", "Not approved"),
+    # A conditional Phase 1 clearance can be challenged too.
+    ({"phase_1_determination": "Approved", "phase_2_determination": None},
+     "Phase 1 determination: Approved", "Approved"),
+    ({}, "", "N/A"),
+])
+def test_public_benefit_application_shows_the_challenged_determination(determinations, detail, cell):
+    digest = _digest()
+    digest["deals_to_public_benefit"] = [{
+        "merger_id": "MN-65005",
+        "merger_name": "IAG – RAC Insurance",
+        "stage": merger_status.PUBLIC_BENEFIT_STAGE,
+        "public_benefit_application_date": "2026-10-12T12:00:00Z",
+        **determinations,
+    }]
+    [entry] = swe._decision_entries(digest)
+    assert entry["detail"] == detail
+    assert detail in swe.build_decisions(digest)
+
+    section = swe.build_text_email(digest).split("TO PUBLIC BENEFIT PHASE")[1]
+    row = next(line for line in section.splitlines() if line.startswith("IAG – RAC Insurance"))
+    assert [c.strip() for c in row.split("|")] == ["IAG – RAC Insurance", "12 Oct 2026", cell]
+
+
 @pytest.mark.parametrize("bucket, heading, determination", [
     ("deals_cleared", "MERGERS APPROVED", "Approved"),
     ("deals_declined", "MERGERS DECLINED", "Not approved"),

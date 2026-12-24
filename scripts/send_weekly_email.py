@@ -504,10 +504,16 @@ def build_text_email(
 
     if to_public_benefit:
         pb_rows = [
-            [m.get("merger_name", m["merger_id"]), format_date(m.get("public_benefit_application_date"))]
+            [
+                m.get("merger_name", m["merger_id"]),
+                format_date(m.get("public_benefit_application_date")),
+                _challenged_determination(m)[1] or "N/A",
+            ]
             for m in to_public_benefit
         ]
-        lines.append(_text_section("TO PUBLIC BENEFIT PHASE", ["Merger", "Application date"], pb_rows, ""))
+        lines.append(_text_section(
+            "TO PUBLIC BENEFIT PHASE", ["Merger", "Application date", "Determination"], pb_rows, "",
+        ))
         lines.append("")
         lines.append("")
 
@@ -1051,6 +1057,16 @@ def _headline_determination(m: dict) -> str:
     )
 
 
+def _challenged_determination(m: dict) -> tuple[str, str]:
+    """The (stage label, determination) a public benefit application seeks to
+    overturn: the Phase 2 outcome, or a conditional Phase 1 clearance. Both
+    blank if neither is recorded. /digest shows the same one."""
+    for group in (PHASE_2, PHASE_1):
+        if det := m.get(f"{group}_determination"):
+            return _DECISION_GROUP_LABELS[group], det
+    return "", ""
+
+
 def _tribunal_entry(m: dict) -> dict:
     appeal = m.get("appeal") or {}
     effective = appeal.get("effective_determination") or ""
@@ -1136,13 +1152,17 @@ def _decision_entries(digest: dict) -> list[dict]:
             "rank": _ADVERSE,
         })
     for m in digest.get("deals_to_public_benefit") or []:
+        # Labelled with its stage, and not passed through _specific(): the chip
+        # doesn't state this outcome, and a bare "Not approved" would read as
+        # the fate of the application itself.
+        stage, challenged = _challenged_determination(m)
         entries.append({
             "merger": m,
             "chip_label": "TO PUBLIC BENEFIT",
             "color": COLORS["phase_2"],
             "context": "Public benefit application",
             "date": m.get("public_benefit_application_date"),
-            "detail": "",
+            "detail": f"{stage} determination: {challenged}" if challenged else "",
             "group": PUBLIC_BENEFIT,
             "rank": _OTHER,
         })
