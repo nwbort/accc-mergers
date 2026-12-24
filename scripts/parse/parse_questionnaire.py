@@ -42,6 +42,8 @@ _DUP_CACHE_KEY = '_duplicate_questionnaire_shas'
 # ``_PARSER_VERSION_KEY`` is missing or differs, ``_build_caches_from_existing``
 # discards the positive cache so every questionnaire is re-parsed once (about a
 # minute for 400 PDFs, against the pipeline job's 15-minute timeout).
+# ``--check-stored`` (run by test_questionnaire_cache.py) fails when a change
+# needs a bump and hasn't had one.
 #
 # ``_not_questionnaire_shas`` survives a bump. If ``_has_questionnaire_header``
 # changes so that it could accept a PDF it used to reject, also delete that key
@@ -727,6 +729,45 @@ def parse_questionnaire_pdf(pdf_path: str) -> Dict[str, any]:
     return result
 
 
+def _check_stored_parse(item: tuple) -> Optional[tuple]:
+    """Re-parse one stored entry's PDF: ``(file_path, fields that differ)``.
+
+    ``None`` when there is nothing to compare, because the PDF has gone or been
+    replaced since (the next pipeline run re-parses it anyway).
+    """
+    entry, raw_dir = item
+    pdf_path = Path(raw_dir) / entry['file_path']
+    if not pdf_path.exists() or _file_sha256(pdf_path) != entry['_sha256']:
+        return None
+    fresh = parse_questionnaire_pdf(str(pdf_path))
+    if fresh['deadline_iso'] is None:
+        # The stored date can come from the matter rather than the PDF.
+        del fresh['deadline_iso']
+    return entry['file_path'], [
+        field for field, value in fresh.items()
+        if field not in entry or entry[field] != value
+    ]
+
+
+def check_stored_parses(data: Dict, raw_dir: str = 'data/raw', map_fn=map) -> Dict[str, List[str]]:
+    """Re-parse every questionnaire in ``data`` and report what each one changed.
+
+    ``data`` is the content of ``questionnaire_data.json``. Returns
+    ``{file_path: [differing fields]}`` for every PDF compared, so an unchanged
+    one maps to an empty list. Empty when ``data`` was written under another
+    ``_PARSER_VERSION``: the next pipeline run re-parses all of it.
+    """
+    if data.get(_PARSER_VERSION_KEY) != _PARSER_VERSION:
+        return {}
+    items = [
+        (version, raw_dir)
+        for key, entry in data.items() if not key.startswith('_')
+        for version in entry.get('all_questionnaires') or [entry]
+        if version.get('_sha256')
+    ]
+    return dict(result for result in map_fn(_check_stored_parse, items) if result)
+
+
 def _has_questionnaire_header(pdf_path: Path) -> bool:
     """Return True if the PDF's first page starts with 'Questionnaire:'."""
     try:
@@ -946,6 +987,26 @@ if __name__ == "__main__":
             table = 'TABLE' if line.get('is_table_content') else '     '
             print(f"{i:3d} [{bold}][{table}] {line['text']}")
         sys.exit(0)
+
+    if len(sys.argv) > 1 and sys.argv[1] == '--check-stored':
+        # Does the parser still produce what questionnaire_data.json holds?
+        from concurrent.futures import ProcessPoolExecutor
+
+        stored = json.loads(_DEFAULT_CACHE_PATH.read_text(encoding='utf-8'))
+        if stored.get(_PARSER_VERSION_KEY) != _PARSER_VERSION:
+            print("Stored under another _PARSER_VERSION; the next pipeline run "
+                  "re-parses every questionnaire.")
+            sys.exit(0)
+        with ProcessPoolExecutor() as executor:
+            compared = check_stored_parses(stored, map_fn=executor.map)
+        changed = {path: fields for path, fields in compared.items() if fields}
+        for path, fields in sorted(changed.items()):
+            print(f"{path}: {', '.join(fields)}")
+        print(f"{len(changed)} of {len(compared)} stored questionnaires parse differently.")
+        if changed:
+            print("Bump _PARSER_VERSION in scripts/parse/parse_questionnaire.py, or "
+                  "PDFs already parsed keep their old result.")
+        sys.exit(1 if changed or not compared else 0)
 
     if len(sys.argv) > 1:
         # Process a single PDF file

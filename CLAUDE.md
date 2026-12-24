@@ -644,6 +644,8 @@ scripts/                  # A Python package — entry points run as `python -m 
 │   ├── parse_questionnaire.py   # Process questionnaire documents. Parses are cached by PDF hash in
 │                         #   questionnaire_data.json: bump _PARSER_VERSION with any change that
 │                         #   can alter one, or it never reaches the PDFs already parsed
+│                         #   (--check-stored, run by the tests, re-parses every stored PDF
+│                         #   and fails if a bump is missing)
 │   ├── parse_nocc.py     # Parse Notice of Competition Concerns summary PDFs
 │   ├── parse_phase2_notice.py # Parse "decision to proceed to Phase 2" notice PDFs
 │   └── determination_text.py # Clean PDF-extracted determination text for the CLI bundle
@@ -811,9 +813,11 @@ data/
 │                         #   a method migration recomputes history without hindsight. The
 │                         #   earliest matters have too little history and get no estimate
 │                         #   (invisible on the site — the forecast renders only while a
-│                         #   matter is open). A matter frozen before its questionnaire was
-│                         #   published (no question_count) is recomputed once the
-│                         #   questionnaire appears, still forward-chained to the same as_of. Attached to each notification merger as
+│                         #   matter is open). A matter whose question_count no longer matches
+│                         #   the questionnaire it was filed with (published late, or its
+│                         #   parse corrected) is recomputed, still forward-chained to the
+│                         #   same as_of. The count is never a remedy, Phase 2 or public
+│                         #   benefit questionnaire's (filing_question_count). Attached to each notification merger as
 │                         #   phase_1_estimate (see mergers/{id}.json). Backend-only.
 │   processed/atproto_records.json # Digest of each fyi.mergers.matter record as last
 │                         #   published, so a run rewrites only what moved. Written by

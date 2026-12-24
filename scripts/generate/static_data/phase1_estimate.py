@@ -22,6 +22,11 @@ Matters are therefore pooled by **question count** into four buckets (see
 target's bucket, with a whole-of-market median as the fallback when a bucket is
 thin. The band is the pool's p25-p75.
 
+Only the questionnaire a matter was filed with counts. The ACCC consults again
+on a remedy offer, in Phase 2 and on a public benefit application, and
+``questionnaire_data.json`` leads with the latest of them, so
+:func:`filing_question_count` picks out the first.
+
 Why not ANZSIC (the v1 method)
 ------------------------------
 v1 pooled on industry, with hierarchical backoff through the ANZSIC tree. A
@@ -97,6 +102,11 @@ MIN_SUPPORT = 8
 # leaking hindsight into the history.
 METHOD_VERSION = 2
 
+# The latest a filing questionnaire's responses fall due, in business days after
+# notification. On the register every one was due by business day 10, and the
+# earliest later consultation (a Phase 1 remedy offer) on business day 24.
+FILING_QUESTIONNAIRE_MAX_BUSINESS_DAYS = 15
+
 ESTIMATES_STORE_PATH = REPO_ROOT / "data" / "processed" / "phase1_estimates.json"
 
 _STORE_COMMENT = (
@@ -117,20 +127,47 @@ def question_bucket(count: int | None) -> str | None:
     return OVERFLOW_BUCKET
 
 
-def question_counts_from(questionnaire_data: dict | None) -> dict[str, int]:
-    """Map merger_id -> number of questions in its consultation questionnaire.
+def filing_question_count(record: dict, notified: str | None) -> int | None:
+    """Number of questions in the questionnaire a matter was filed with.
 
-    Mergers whose questionnaire has no parsed questions are omitted rather than
-    recorded as zero: an unparsed questionnaire is missing data, not a matter
-    the ACCC asked nothing about.
+    ``record`` is the matter's ``questionnaire_data.json`` entry, whose own
+    fields are its *latest* questionnaire. This takes the earliest due instead,
+    ignoring any due too long after ``notified`` (an ISO date) to be the filing
+    one. The earliest, so that a questionnaire re-issued with a new deadline
+    doesn't displace the one the estimate was made from.
+
+    ``None`` when no questionnaire can be placed: none was parsed, or the only
+    ones known are undated or from a later stage. That is missing data, not a
+    matter the ACCC asked nothing about.
     """
-    counts: dict[str, int] = {}
-    for merger_id, record in (questionnaire_data or {}).items():
-        if merger_id.startswith("_") or not isinstance(record, dict):
+    if not notified:
+        return None
+    candidates = []
+    for version in record.get("all_questionnaires") or [record]:
+        questions, due = version.get("questions"), version.get("deadline_iso")
+        if not (questions and due):
             continue
-        questions = record.get("questions")
-        if questions:
-            counts[merger_id] = len(questions)
+        elapsed = calculate_business_days(notified, due)
+        if elapsed is not None and elapsed <= FILING_QUESTIONNAIRE_MAX_BUSINESS_DAYS:
+            candidates.append((due, len(questions)))
+    return min(candidates)[1] if candidates else None
+
+
+def question_counts_from(questionnaire_data: dict | None, mergers: list) -> dict[str, int]:
+    """Map merger_id -> number of questions in its filing questionnaire.
+
+    Mergers without one (see :func:`filing_question_count`) are omitted.
+    """
+    questionnaire_data = questionnaire_data or {}
+    counts: dict[str, int] = {}
+    for merger in mergers:
+        merger_id = merger.get("merger_id")
+        record = questionnaire_data.get(merger_id)
+        if not record:
+            continue
+        count = filing_question_count(record, _notification_date(merger))
+        if count is not None:
+            counts[merger_id] = count
     return counts
 
 
@@ -191,18 +228,21 @@ def compute_estimate(
     pool: list[dict],
     estimated_at: str,
     question_counts: dict | None = None,
+    as_of: str | None = None,
 ) -> dict | None:
     """Compute the frozen phase-1 estimate for ``merger`` from ``pool``.
 
     Only pool rows whose phase 1 concluded strictly before ``merger`` was filed
     are eligible, so the estimate uses nothing that was unknowable at filing.
+    ``as_of`` overrides that cutoff, for redoing an estimate already frozen at
+    one: the notification date can move after filing.
 
     Returns ``None`` for waivers, mergers without a notification date, and
     mergers filed before ``MIN_SUPPORT`` reviews had concluded.
     """
     if is_waiver_merger(merger):
         return None
-    as_of = _notification_date(merger)
+    as_of = as_of or _notification_date(merger)
     if not as_of:
         return None
 
@@ -261,16 +301,16 @@ def save_store(store: dict) -> None:
         json.dump(payload, f, indent=2)
 
 
-def _questionnaire_arrived(estimate: dict, count: int | None) -> bool:
-    """Whether a frozen estimate was made without a questionnaire that now exists.
+def _question_count_changed(estimate: dict, count: int | None) -> bool:
+    """Whether a frozen estimate rests on a question count now known to be wrong.
 
-    Occasionally a matter reaches the register before its questionnaire, so the
-    estimate froze on the whole-of-market median with no question count. Once
-    the questionnaire lands the bucketed estimate is the better one, and the
-    recompute stays honest because it is still forward-chained to the same
-    filing date (``as_of``); only ``estimated_at`` moves.
+    Either the matter reached the register before its questionnaire, so the
+    estimate froze on the whole-of-market median with no count, or the count
+    has since been corrected by a parser fix. The recompute stays honest because
+    it keeps the original cutoff (``as_of``); ``estimated_at`` records that it
+    was redone. An unknown ``count`` never displaces a recorded one.
     """
-    return count is not None and estimate.get("question_count") is None
+    return count is not None and estimate.get("question_count") != count
 
 
 def attach_phase_1_estimates(
@@ -286,10 +326,11 @@ def attach_phase_1_estimates(
     frozen into the store. Mergers already in the store keep their frozen value
     so it reflects the filing-time prediction rather than drifting as data
     grows — unless that value predates ``METHOD_VERSION`` (recomputed under the
-    current method) or was frozen before the matter's questionnaire had been
-    published (recomputed once it has, see :func:`_questionnaire_arrived`). The recompute is safe precisely
-    because :func:`compute_estimate` is forward-chained: it rebuilds what the
-    current method *would* have said at filing, not what hindsight knows.
+    current method) or its question count no longer matches the matter's filing
+    questionnaire (recomputed as of the same date, see
+    :func:`_question_count_changed`). The recompute is safe precisely because
+    :func:`compute_estimate` is forward-chained: it rebuilds what the current
+    method *would* have said at filing, not what hindsight knows.
 
     Loads and saves ``data/processed/phase1_estimates.json`` when ``store`` is
     not supplied (the production path). Returns ``(newly_computed, attached)``.
@@ -299,7 +340,7 @@ def attach_phase_1_estimates(
         store = load_store()
     estimated_at = estimated_at or date.today().isoformat()
 
-    question_counts = question_counts_from(questionnaire_data)
+    question_counts = question_counts_from(questionnaire_data, enriched)
     pool = build_completed_pool(enriched, question_counts)
 
     newly_computed = 0
@@ -309,12 +350,12 @@ def attach_phase_1_estimates(
         if not merger_id:
             continue
         estimate = store.get(merger_id)
-        if (
-            estimate is None
-            or estimate.get("method_version") != METHOD_VERSION
-            or _questionnaire_arrived(estimate, question_counts.get(merger_id))
-        ):
-            estimate = compute_estimate(merger, pool, estimated_at, question_counts)
+        outdated = estimate is None or estimate.get("method_version") != METHOD_VERSION
+        if outdated or _question_count_changed(estimate, question_counts.get(merger_id)):
+            estimate = compute_estimate(
+                merger, pool, estimated_at, question_counts,
+                as_of=None if outdated else estimate.get("as_of"),
+            )
             if estimate is None:
                 # Waiver, undated, or filed before there was history to learn
                 # from. Drop any superseded entry rather than leave a stale one.

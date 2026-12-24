@@ -1,8 +1,11 @@
 """The questionnaire parse cache, and the re-downloads the dedup step drops."""
 
 import json
+import subprocess
+import sys
 
 from scripts.parse import parse_questionnaire as pq
+from scripts.paths import REPO_ROOT
 
 
 def _matter(tmp_path, files):
@@ -346,3 +349,43 @@ def test_extract_mergers_reparses_an_unversioned_file_once(tmp_path, monkeypatch
     em.enrich_with_questionnaire_data([{"merger_id": "MN-1"}])
     assert len(parsed) == 1
     assert json.loads(path.read_text()) == written
+
+
+def test_parser_still_produces_every_stored_parse():
+    """Fails when a parser change alters a stored parse without a version bump.
+
+    Every stored PDF rather than a sample, since a fix usually changes only the
+    one or two it was written for. In a process of its own because other test
+    modules replace pdfplumber with a mock.
+    """
+    run = subprocess.run(
+        [sys.executable, "-m", "scripts.parse.parse_questionnaire", "--check-stored"],
+        cwd=REPO_ROOT, capture_output=True, text=True,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_check_stored_parses_reports_what_changed(tmp_path, monkeypatch):
+    matters = _matter(tmp_path, {"Q - questionnaire.pdf": b"q", "Q2 - questionnaire.pdf": b"q2"})
+    parses = {
+        "Q - questionnaire.pdf": {"deadline": "4 December", "deadline_iso": None, "questions": [1]},
+        "Q2 - questionnaire.pdf": {"deadline": "1 May 2026", "deadline_iso": "2026-05-01",
+                                   "questions": [1]},
+    }
+    monkeypatch.setattr(pq, "parse_questionnaire_pdf",
+                        lambda path: dict(parses[path.rsplit("/", 1)[1]]))
+    stored = pq.build_cache_payload(pq.process_all_questionnaires(
+        str(matters), cache={}, neg_cache=set(), reference_dates={"MN-1": "2026-11-26"}))
+    first, second = (f"matters/MN-1/{name}" for name in parses)
+
+    # A date supplied from the matter is not a difference.
+    assert pq.check_stored_parses(stored, str(tmp_path)) == {first: [], second: []}
+
+    parses["Q2 - questionnaire.pdf"]["questions"] = [1, 2]
+    assert pq.check_stored_parses(stored, str(tmp_path)) == {first: [], second: ["questions"]}
+
+    # A replaced PDF has nothing to compare, nor has anything after a bump.
+    (matters / "MN-1" / "Q2 - questionnaire.pdf").write_bytes(b"replaced")
+    assert pq.check_stored_parses(stored, str(tmp_path)) == {first: []}
+    monkeypatch.setattr(pq, "_PARSER_VERSION", pq._PARSER_VERSION + 1)
+    assert pq.check_stored_parses(stored, str(tmp_path)) == {}

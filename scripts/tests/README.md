@@ -37,7 +37,7 @@ tests run without network or PDF tooling installed.
 | `test_scrape_federal_court.py` | `scrape/scrape_federal_court.py` and the Commonwealth Courts Portal parser in `scrape/comcourts_portal.py`, against the real portal pages saved in `scripts/tests/fixtures/comcourts/`. |
 | `test_parse_phase2_notice.py` | `parse/parse_phase2_notice.py` — the referral details read off a Phase 2 Notice. |
 | `test_determination_text.py` | `parse/determination_text.py`'s cleaning heuristics. |
-| `test_questionnaire_cache.py` | The questionnaire parse cache, and the re-downloads the dedup step drops. |
+| `test_questionnaire_cache.py` | The questionnaire parse cache, the re-downloads the dedup step drops, and that the parser still produces every stored parse (else `_PARSER_VERSION` needs a bump). |
 | `test_questionnaire_probe.py` | `questionnaire_probe.py` — the guessed-questionnaire-URL probe and its use by the detector. |
 | `test_detect_duplicates.py` | Event-level duplicate detection in `detect/detect_duplicates.py`. |
 | `test_related_mergers.py` | Related-merger (waiver → notification) detection and linking. |
