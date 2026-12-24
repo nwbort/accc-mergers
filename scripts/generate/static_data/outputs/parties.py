@@ -157,6 +157,21 @@ def build_party_pages(mergers: list, party_groups: list) -> list:
     return groups
 
 
+def attach_descriptions(groups: list, descriptions: dict) -> list[str]:
+    """Set ``description`` on each group with a hand-written one, in place.
+
+    Returns the ids in ``descriptions`` that match no party, sorted. The caller
+    warns rather than fails: an id can stop matching because the register
+    changed (or two parties were grouped), which must not stop the pipeline.
+    """
+    remaining = {pid: (text or '').strip() for pid, text in descriptions.items()}
+    for g in groups:
+        text = remaining.pop(g['id'], None)
+        if text:
+            g['description'] = text
+    return sorted(remaining)
+
+
 def generate_index(groups: list) -> dict:
     """Return the parties.json payload (ids, names, merger counts)."""
     parties = []
@@ -230,6 +245,8 @@ def _party_payload(g: dict) -> dict:
     return {
         'id': g['id'],
         'canonical_name': g['canonical_name'],
+        # Hand-written, so only the major parties carry one.
+        **({'description': g['description']} if g.get('description') else {}),
         'members': g['members'],
         'mergers': mergers_payload,
         'merger_count': len(merger_map),

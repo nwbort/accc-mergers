@@ -13,6 +13,7 @@ FAQ_JSON = REPO_ROOT / "data" / "processed" / "faq.json"
 QUESTIONNAIRE_JSON = REPO_ROOT / "data" / "processed" / "questionnaire_data.json"
 NOCC_JSON = REPO_ROOT / "data" / "processed" / "nocc_data.json"
 RELATED_MERGERS_JSON = REPO_ROOT / "data" / "processed" / "related_mergers.json"
+PARTY_DESCRIPTIONS_JSON = REPO_ROOT / "data" / "processed" / "party_descriptions.json"
 RELATED_PARTIES_JSON = REPO_ROOT / "data" / "processed" / "related_parties.json"
 SIMILAR_MERGERS_JSON = REPO_ROOT / "data" / "processed" / "similar_mergers.json"
 TRIBUNAL_APPEALS_JSON = REPO_ROOT / "data" / "processed" / "tribunal_appeals.json"
@@ -128,6 +129,21 @@ def load_related_parties() -> list:
     except (json.JSONDecodeError, IOError) as e:
         print(f"Warning: Could not load related_parties.json: {e}")
         return []
+
+
+def load_party_descriptions() -> dict:
+    """Load the hand-written party descriptions as ``{party id: text}``.
+
+    A missing or unreadable file is no descriptions, not a failed run.
+    """
+    if not PARTY_DESCRIPTIONS_JSON.exists():
+        return {}
+    try:
+        with open(PARTY_DESCRIPTIONS_JSON, 'r', encoding='utf-8') as f:
+            return json.load(f).get('descriptions', {})
+    except (json.JSONDecodeError, IOError) as e:
+        print(f"Warning: Could not load party_descriptions.json: {e}")
+        return {}
 
 
 def load_similar_mergers() -> dict:

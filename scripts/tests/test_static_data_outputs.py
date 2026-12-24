@@ -3049,6 +3049,14 @@ class TestBuildPartyPages:
         assert member_names == {'COLES GROUP LIMITED', 'COLES SUPERMARKETS AUSTRALIA PTY LTD'}
         assert set(coles['mergers_by_role']['acquirer'].keys()) == {'MN-1001', 'MN-1002'}
 
+    def test_description_reaches_the_record_and_unknown_ids_are_reported(self):
+        groups = parties.build_party_pages(_party_mergers_fixture(), [_COLES_GROUP])
+        unknown = parties.attach_descriptions(groups, {'coles': ' A retailer. ', 'gone': 'Nobody.'})
+        assert unknown == ['gone']
+        records = {pid: r for b in parties.build_shards(groups).values() for pid, r in b.items()}
+        assert records['coles']['description'] == 'A retailer.'
+        assert all('description' not in r for pid, r in records.items() if pid != 'coles')
+
     def test_party_listed_in_two_roles_on_same_merger_only_counted_once(self):
         # ACCC's own register sometimes lists the same entity as both an
         # applicant and an "other party" on one matter. The party page

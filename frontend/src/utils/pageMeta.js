@@ -347,6 +347,9 @@ export function partyMeta(party, id) {
   const mergerCount = party.merger_count ?? 0;
   const mergers = partyMergers(party);
 
+  // Hand-written (data/processed/party_descriptions.json), major parties only.
+  const about = party.description || null;
+
   const title = `${partyTitleName(name)} – ACCC Merger Reviews`;
   const description = partyDescription(party, name, mergers);
 
@@ -358,13 +361,14 @@ export function partyMeta(party, id) {
     url: absolute(path),
     inLanguage: 'en-AU',
     isPartOf: { '@type': 'WebSite', name: SITE_TITLE, url: SITE_URL },
-    about: { '@type': 'Organization', name },
+    about: { '@type': 'Organization', name, ...(about && { description: about }) },
     mainEntity: mergerItemList(mergers),
   };
 
   return {
     title,
     description,
+    about,
     summary: partySummary(party, name),
     path,
     type: 'website',

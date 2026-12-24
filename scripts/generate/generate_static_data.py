@@ -91,6 +91,7 @@ from scripts.generate.static_data.loaders import (
     load_questionnaire_data,
     load_related_mergers,
     load_judicial_reviews,
+    load_party_descriptions,
     load_related_parties,
     load_similar_mergers,
     load_tribunal_appeals,
@@ -256,6 +257,8 @@ def main(argv: list[str] | None = None):
 
     party_groups = parties.build_party_pages(enriched, related_parties)
     print(f"✓ Built {len(party_groups)} party page group(s)")
+    for party_id in parties.attach_descriptions(party_groups, load_party_descriptions()):
+        print(f"::warning::party_descriptions.json: no party has the id {party_id!r}")
     # Other matters between the same acquirer and target (successive funding
     # rounds, several assets from one seller): reads the party_page ids just
     # attached, so it runs after build_party_pages.

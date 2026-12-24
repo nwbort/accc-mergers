@@ -746,6 +746,13 @@ data/
 │                         #   The id is the page's anchor (/faq#follow-a-merger), so
 │                         #   outputs/faq.py fails the build on a duplicate or
 │                         #   malformed one. Edit and push; the pipeline regenerates.
+│                         #   party_descriptions.json is a hand-written paragraph about
+│                         #   each major party's business, keyed by party id
+│                         #   ({descriptions: {coles: "…"}}, plain text), published as
+│                         #   `description` in the party's shard record and shown on its
+│                         #   page above the automated summary. An id matching no party
+│                         #   (say, after grouping two) only warns. Edit and push; the
+│                         #   pipeline regenerates.
 │                         #   quarterly_commentary.json is hand-written commentary
 │                         #   for the quarterly report, keyed by quarter as the page
 │                         #   URL names it (26Q3): a list of markdown points, each

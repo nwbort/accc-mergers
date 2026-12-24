@@ -57,6 +57,8 @@ const MAX_BODY_LINKS = 100;
 // The summary paragraph in an industry or party page's header card.
 // IndustryDetail.jsx and PartyDetail.jsx carry the same classes, so the card
 // is the same height before and after hydration.
+// A party's hand-written description, above that summary (PartyDetail.jsx).
+export const DETAIL_DESCRIPTION = 'text-base text-gray-800 mt-4 leading-relaxed';
 export const DETAIL_SUMMARY = 'text-sm text-gray-600 mt-3 leading-relaxed';
 
 function escapeHtml(str) {
@@ -330,7 +332,8 @@ export function partyBody(party, meta) {
       headerCard(
         meta.name,
         `${meta.mergerCount} merger${meta.mergerCount !== 1 ? 's' : ''}`,
-        (meta.summary ? `<p class="${DETAIL_SUMMARY}">${escapeHtml(meta.summary)}</p>` : '') +
+        (meta.about ? `<p class="${DETAIL_DESCRIPTION}">${escapeHtml(meta.about)}</p>` : '') +
+          (meta.summary ? `<p class="${DETAIL_SUMMARY}">${escapeHtml(meta.summary)}</p>` : '') +
           relatedEntities,
       ) +
       statGrid(stats) +
