@@ -259,10 +259,11 @@ demand (`workflow_dispatch`).
 
 Runs on pull requests touching `workers/**`, and on demand
 (`workflow_dispatch`). For every directory under `workers/`, runs
-`npm ci`, then `npm test --if-present` (only `accc-register-watcher` has a
-test suite today), then `npm run deploy:dry` to bundle the Worker and
-validate its `wrangler.toml` without deploying. Discovers Workers by
-globbing `workers/*/package.json`, so a new Worker is covered automatically.
+`npm ci`, then `npm test --if-present`, then `npm run deploy:dry` to bundle
+the Worker and validate its `wrangler.toml` without deploying, then
+`workers/check-starts.sh` to start it locally and check that it answers.
+Discovers Workers by globbing `workers/*/package.json`, so a new Worker is
+covered automatically.
 
 ### `deploy-workers.yml` — Cloudflare Worker deploys
 
