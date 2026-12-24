@@ -53,9 +53,9 @@ function jsonResponse(body) {
   });
 }
 
-function makeContext({ url, env, userAgent = 'Mozilla/5.0 (Macintosh)' }) {
+function makeContext({ url, env, userAgent = 'Mozilla/5.0 (Macintosh)', headers = {} }) {
   return {
-    request: new Request(url, { headers: { 'User-Agent': userAgent } }),
+    request: new Request(url, { headers: { 'User-Agent': userAgent, ...headers } }),
     env,
     next: async () => new Response('passed through', { status: 599 }),
   };
@@ -71,6 +71,32 @@ describe('PDF asset serving', () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get('Content-Type')).toBe('application/pdf');
+  });
+
+  describe('when the caller already holds a copy', () => {
+    const ETAG = '"abc"';
+    const headers = { 'If-None-Match': ETAG };
+    // Answers as the deployment does: a 304 to the file's own ETag.
+    const deployed = () => {
+      const env = makeEnv({});
+      env.ASSETS.fetch = vi.fn(async (request) => (
+        request.headers.get('If-None-Match') === ETAG ? new Response(null, { status: 304 }) : pdfResponse()
+      ));
+      return env;
+    };
+
+    it('answers a raw request with a 304', async () => {
+      const response = await onRequest(makeContext({ url: rawUrl, env: deployed(), headers }));
+      expect(response.status).toBe(304);
+    });
+
+    it('still renders the viewer, whose own address the ETag is not for', async () => {
+      const response = await onRequest(
+        makeContext({ url: rawUrl.replace('?raw=1', ''), env: deployed(), headers }),
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Content-Type')).toContain('text/html');
+    });
   });
 
   it('redirects to the source URL when the PDF is too big to deploy', async () => {
@@ -537,14 +563,12 @@ describe('skipping the data fetch for a current slug', () => {
 
   it('still serves bots the link-preview page', async () => {
     const page = new Response(prerendered(MERGER_JSON.merger_name), { headers: html });
-    const env = makeEnv({});
-    env.ASSETS.fetch = async () => jsonResponse(MERGER_JSON);
-    const context = makeContext({ url: `https://mergers.fyi${currentPath}`, env, userAgent: 'LinkedInBot/1.0' });
-    context.next = vi.fn(async () => page);
-    const response = await onRequest(context);
+    const { response, dataFetch, next } = await request(currentPath, page, 'LinkedInBot/1.0');
 
     expect(response.status).toBe(200);
     expect(await response.text()).toContain('og:title');
-    expect(context.next).not.toHaveBeenCalled();
+    expect(next).not.toHaveBeenCalled();
+    // One read of the data both checks the slug and fills the page.
+    expect(dataFetch).toHaveBeenCalledTimes(1);
   });
 });
