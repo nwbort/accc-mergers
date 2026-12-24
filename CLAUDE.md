@@ -538,9 +538,10 @@ frontend/src/
 │                         #   The detail page's header and clock hold one height across
 │                         #   matters so the swap doesn't jump)
 ├── prerender/            # renderStatic.jsx: pages rendered from their real components into the
-│                         #   build-time prerendered HTML (frontend/prerender.js loads it through a
-│                         #   throwaway Vite SSR server, since that plain Node module can't import
-│                         #   JSX). Only pages fully known at build time: /nick-twort, /privacy,
+│                         #   build-time prerendered HTML (frontend/buildWorker.js loads it through a
+│                         #   throwaway Vite SSR server, since a plain Node module can't import
+│                         #   JSX, on its own thread while the bundle builds; the service worker
+│                         #   is built the same way). Only pages fully known at build time: /nick-twort, /privacy,
 │                         #   /copyright, and /commentary from commentary.json. The hub pages
 │                         #   (/mergers, /industries, /parties) get link-list bodies from their JSON
 │                         #   in prerender.js instead. Also renderFooter (the real Footer, in every
