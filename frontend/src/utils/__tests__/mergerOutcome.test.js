@@ -200,17 +200,22 @@ describe('getTribunalDecisionDocUrl', () => {
     status: 'concluded', outcome: 'set_aside', concluded_date: '2026-12-22', documents, ...extra,
   });
 
-  it('links the summary until the full document is published', () => {
+  it('links the summary until the full reasons are published', () => {
     expect(getTribunalDecisionDocUrl(decided([summary, ...early]))).toBe('/summary.pdf');
   });
 
   it.each([
-    ['Determination', '2026-12-22'],
     ['Reasons for Determination', '2027-01-15'],
     ['Reasons for Judgment', '2027-01-15'],
   ])('then links the full one (%s, %s)', (description, date) => {
     expect(getTribunalDecisionDocUrl(decided([summary, doc(date, description, '/full.pdf'), ...early])))
       .toBe('/full.pdf');
+  });
+
+  it('prefers the summary to the bare determination, which is only the orders', () => {
+    const orders = doc('2026-12-22', 'Determination', '/orders.pdf');
+    expect(getTribunalDecisionDocUrl(decided([orders, summary, ...early]))).toBe('/summary.pdf');
+    expect(getTribunalDecisionDocUrl(decided([orders, ...early]))).toBe('/orders.pdf');
   });
 
   it('prefers the reasons to the bare determination, and the first to a later ruling', () => {

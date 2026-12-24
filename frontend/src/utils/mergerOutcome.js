@@ -264,13 +264,13 @@ export function getPhase2DeterminationDocUrl(merger) {
 }
 
 // How well a Tribunal document answers "what did it decide, and why?": its
-// full reasons, then the determination itself, then the summary it hands down
-// while the full document is being cleared for publication. 0 is not a
-// decision at all.
+// full reasons, then the summary it hands down while those are being cleared
+// for publication, then the bare determination, which is only the orders
+// (MN-01068's is two pages). 0 is not a decision at all.
 function decisionDocumentRank(description = '') {
   if (!/\b(determination|decision|reasons|judgment)\b/i.test(description)) return 0;
-  if (/\bsummary\b/i.test(description)) return 1;
-  return /\breasons\b/i.test(description) ? 3 : 2;
+  if (/\bsummary\b/i.test(description)) return 2;
+  return /\breasons\b/i.test(description) ? 3 : 1;
 }
 
 // The Tribunal's own documents have no filer, or a placeholder dash.
@@ -278,8 +278,8 @@ const isTribunalIssued = (doc) => /^[\s\-–—]*$|tribunal/i.test(doc.filed_by 
 
 /**
  * The Tribunal's decision on one of its matters (an entry of `appeals`), or
- * null while there isn't one. Links the summary until the full document is
- * published, then that.
+ * null while there isn't one. Links the summary until the full reasons are
+ * published, then those.
  *
  * Only documents from the day the matter concluded count: the Tribunal titles
  * its rulings along the way "Determination" too (MN-01068 has two).
