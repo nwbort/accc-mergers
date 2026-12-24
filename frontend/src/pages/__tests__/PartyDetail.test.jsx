@@ -53,6 +53,7 @@ function renderParty(id, respond) {
     <HelmetProvider>
       <MemoryRouter initialEntries={[`/parties/${id}`]}>
         <Routes>
+          <Route path="/parties" element={<p>Parties list</p>} />
           <Route path="/parties/:id" element={<PartyDetail />} />
         </Routes>
       </MemoryRouter>
@@ -109,24 +110,23 @@ describe('PartyDetail', () => {
     expect(screen.queryByRole('heading', { name: 'First Party' })).not.toBeInTheDocument();
   });
 
-  it('shows "not found" when the bucket loads but holds no such party', async () => {
+  it('goes to the parties list when the bucket loads but holds no such party', async () => {
     // The case that only exists because of sharding: the file is there and
     // parses fine, but this id was never packed into it.
     renderParty('ghost-party', (url) =>
       url.includes('/data/parties/') ? ok(bucket(party('someone-else', 'Someone Else'))) : ok({})
     );
 
-    expect(await screen.findByText('Party not found')).toBeInTheDocument();
-    expect(screen.getByText(/ghost-party/)).toBeInTheDocument();
+    expect(await screen.findByText('Parties list')).toBeInTheDocument();
   });
 
-  it('shows "not found" when the bucket itself is missing', async () => {
+  it('goes to the parties list when the bucket itself is missing', async () => {
     renderParty('ghost-party', () => notFound());
 
-    expect(await screen.findByText('Party not found')).toBeInTheDocument();
+    expect(await screen.findByText('Parties list')).toBeInTheDocument();
   });
 
-  it('shows a load error rather than "not found" when the fetch fails outright', async () => {
+  it('shows a load error, and stays put, when the fetch fails outright', async () => {
     renderParty('coles', () => ({
       ok: false,
       status: 500,

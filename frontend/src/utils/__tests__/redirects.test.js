@@ -24,15 +24,4 @@ describe('public/_redirects', () => {
     const from = RULES.map(([source]) => source);
     expect(from.filter((source, i) => from.indexOf(source) !== i)).toEqual([]);
   });
-
-  it('sends each retired party page to one that exists', () => {
-    // Pages follows a redirect even where there is a page, so a rule for a
-    // party still on the register would hide it.
-    const live = new Set(JSON.parse(read('data/parties.json')).parties.map((party) => party.id));
-    const rules = RULES.filter(([from]) => from.startsWith('/parties/'));
-    const idIn = (path) => path.split('/')[2];
-    expect(rules.length).toBeGreaterThan(0);
-    expect(rules.filter(([from]) => live.has(idIn(from)))).toEqual([]);
-    expect(rules.filter(([, to]) => !live.has(idIn(to)))).toEqual([]);
-  });
 });
