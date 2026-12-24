@@ -55,8 +55,33 @@ def load_enriched_mergers() -> list:
     return enriched
 
 
+def _foi_release_entry(
+    events: list, reference: str, merger_id: str, merger_name: str, merger_url: str, link: str
+) -> dict:
+    """One feed entry for all the documents of one FOI release on one matter.
+
+    The id is the release's reference, not its documents, so naming or adding
+    a document later updates the entry rather than publishing a new one.
+    """
+    count = len(events)
+    title = f"FOI release: {count} {'document' if count == 1 else 'documents'}"
+    documents = '; '.join(event.get('title') or event['display_title'] for event in events)
+    return {
+        "title": f"{merger_name}: {title}",
+        "link": link,
+        "id": f"{merger_url}#foi-{reference}",
+        "updated": max(event['date'] for event in events),
+        "summary": f"Merger: {merger_name} ({merger_id}). Event: {title} ({documents}).",
+    }
+
+
 def collect_feed_entries(mergers: list) -> list:
-    """Collect all events from mergers and return as feed entries."""
+    """Collect all events from mergers and return as feed entries.
+
+    Each event is an entry of its own, except that the documents of an FOI
+    release share one: a large release would otherwise push much of the
+    merger news out of the feed's ``MAX_ITEMS``.
+    """
     entries = []
 
     seen_ids: set[str] = set()
@@ -70,10 +95,15 @@ def collect_feed_entries(mergers: list) -> list:
         merger_url = f"{SITE_URL}/mergers/{merger_id}"
         canonical_url = f"{SITE_URL}{merger_path(merger_id, merger_name)}"
 
+        foi_releases: dict[str, list] = {}
         for event in m.get('events', []):
             date = event.get('date')
             title = event.get('display_title') or event.get('title', '')
             if not date or not title:
+                continue
+
+            if event.get('is_foi'):
+                foi_releases.setdefault(event.get('foi_reference') or date, []).append(event)
                 continue
 
             # A tribunal document's hand-added comment changes its title but
@@ -90,9 +120,9 @@ def collect_feed_entries(mergers: list) -> list:
             if entry_id in seen_ids and matter_number:
                 entry_id = f"{entry_id}-{matter_number}"
             # The number isn't always enough: three interveners can file
-            # identically titled submissions in one matter on one day, and
-            # an FOI release has no matter number. Atom ids must be unique
-            # (a reader drops the second of a pair), so count the rest.
+            # identically titled submissions in one matter on one day. Atom
+            # ids must be unique (a reader drops the second of a pair), so
+            # count the rest.
             if entry_id in seen_ids:
                 n = 2
                 while f"{entry_id}-{n}" in seen_ids:
@@ -106,6 +136,11 @@ def collect_feed_entries(mergers: list) -> list:
                 "updated": date,
                 "summary": f"Merger: {merger_name} ({merger_id}). Event: {title}.",
             })
+
+        entries.extend(
+            _foi_release_entry(events, reference, merger_id, merger_name, merger_url, canonical_url)
+            for reference, events in foi_releases.items()
+        )
 
     # Sort by date descending, take the most recent
     entries.sort(key=lambda e: e['updated'], reverse=True)
