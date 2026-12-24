@@ -31,3 +31,22 @@
 # Rest's trustee company, likewise, before it was grouped with the fund
 /parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees    /parties/the-trustee-for-retail-employees-superannuation-trust  301
 /parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees/*  /parties/the-trustee-for-retail-employees-superannuation-trust  301
+
+# The other party pages that stood for more than one matter (so were in the
+# sitemap) when they were folded into a group's page in December 2026
+/parties/aip-llc    /parties/american-industrial-partners/american-industrial-partners  301
+/parties/aip-llc/*  /parties/american-industrial-partners/american-industrial-partners  301
+/parties/aipcf-viii-global-corp-holding-l-p    /parties/american-industrial-partners/american-industrial-partners  301
+/parties/aipcf-viii-global-corp-holding-l-p/*  /parties/american-industrial-partners/american-industrial-partners  301
+/parties/perpetual-corporate-trust-limited    /parties/perpetual/perpetual  301
+/parties/perpetual-corporate-trust-limited/*  /parties/perpetual/perpetual  301
+/parties/the-trust-company-australia-limited    /parties/perpetual/perpetual  301
+/parties/the-trust-company-australia-limited/*  /parties/perpetual/perpetual  301
+/parties/the-trust-company-limited    /parties/perpetual/perpetual  301
+/parties/the-trust-company-limited/*  /parties/perpetual/perpetual  301
+/parties/scentre-alliances-pty-limited    /parties/scentre-group/scentre-group  301
+/parties/scentre-alliances-pty-limited/*  /parties/scentre-group/scentre-group  301
+/parties/scentre-group-limited    /parties/scentre-group/scentre-group  301
+/parties/scentre-group-limited/*  /parties/scentre-group/scentre-group  301
+/parties/tasmea-limited    /parties/tasmea/tasmea  301
+/parties/tasmea-limited/*  /parties/tasmea/tasmea  301
