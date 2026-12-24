@@ -3580,3 +3580,41 @@ def test_federal_court_hearing_stays_upcoming_all_day_in_sydney(monkeypatch, utc
     }
     dates = [e['date'] for e in upcoming_events.generate([merger])['events']]
     assert dates == (['2026-07-21T12:00:00Z'] if upcoming else [])
+
+
+@pytest.mark.parametrize('utc_now, upcoming', [
+    ((2026, 12, 8, 11, 59), True),
+    ((2026, 12, 8, 12, 30), True),   # 11:30pm AEDT: still the day it is due
+    ((2026, 12, 8, 13, 0), False),   # midnight in Sydney
+])
+def test_accc_deadlines_stay_upcoming_all_day_in_sydney(monkeypatch, utc_now, upcoming):
+    """Every ACCC deadline, like the hearings above: stored as midday UTC, but a day."""
+    from datetime import datetime, timezone
+    from scripts.generate.static_data.business_days import add_business_days, subtract_business_days
+
+    class FakeDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            utc = datetime(*utc_now, tzinfo=timezone.utc)
+            return utc.astimezone(tz) if tz else utc.replace(tzinfo=None)
+
+    monkeypatch.setattr(upcoming_events, 'datetime', FakeDateTime)
+    due = '2026-12-08T12:00:00Z'
+    matter = {'merger_name': 'Acme – Widgets', 'status': 'Under assessment', 'is_waiver': False}
+    # The notice is due on business day 25 of the 90.
+    phase_2_end = add_business_days(subtract_business_days(datetime(2026, 12, 8, 12), 25), 90)
+    mergers = [
+        {**matter, 'merger_id': 'MN-1', 'stage': 'Phase 1 - initial assessment',
+         'consultation_response_due_date': due, 'end_of_determination_period': due},
+        {**matter, 'merger_id': 'MN-2', 'stage': 'Public benefit phase',
+         'public_benefit_assessment_date': due, 'public_benefit_response_date': due},
+        # Phase 2, with its notice of competition concerns due on the day.
+        {**matter, 'merger_id': 'MN-3', 'stage': 'Phase 2 - detailed assessment',
+         'end_of_determination_period': phase_2_end.strftime('%Y-%m-%dT12:00:00Z')},
+    ]
+    types = {e['type'] for e in upcoming_events.generate(mergers)['events']
+             if e['date'] == due}
+    assert types == ({
+        'consultation_due', 'determination_due', 'public_benefit_assessment',
+        'public_benefit_response_due', 'notice_of_competition_concerns',
+    } if upcoming else set())

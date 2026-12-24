@@ -5,7 +5,7 @@ determination period ends within ``days_ahead`` days. Excludes waivers and
 suspended mergers using :func:`static_data.filters.exclude_for_public_output`.
 """
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from scripts.constants import judicial_review, merger_status  # noqa: F401  (merger_status kept for parity)
@@ -14,8 +14,11 @@ from ..business_days import add_business_days, subtract_business_days
 from ..filters import exclude_for_public_output
 from scripts.date_utils import parse_iso_datetime
 
-# The Tribunal sits in Australia, so whether a hearing day has passed is
-# judged on the Sydney calendar, not UTC's.
+# Deadlines and hearings are Australian days, so whether one has passed is
+# judged on the Sydney calendar, not UTC's. The stored midday-UTC timestamp is
+# only a way of writing the day: compared as an instant, it drops an event at
+# 11pm (10pm in winter) on the day it falls. utils/trackedEvents.js counts the
+# same way, so the dashboard and a reader's follow alerts agree.
 _SYDNEY = ZoneInfo('Australia/Sydney')
 
 
@@ -31,8 +34,12 @@ def _calendar_day(value) -> date | None:
 
 def generate(mergers: list, days_ahead: int = 60) -> dict:
     """Return the upcoming-events.json payload."""
-    now = datetime.now(timezone.utc).replace(tzinfo=None)
-    future = now + timedelta(days=days_ahead)
+    sydney_today = datetime.now(_SYDNEY).date()
+    last_day = sydney_today + timedelta(days=days_ahead)
+
+    def in_window(value) -> bool:
+        day = _calendar_day(value)
+        return day is not None and sydney_today <= day <= last_day
 
     events = []
 
@@ -56,25 +63,17 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
 
         # Consultation response due
         consultation_due = m.get('consultation_response_due_date')
-        if consultation_due:
-            try:
-                due_date = parse_iso_datetime(consultation_due)
-                if due_date is None:
-                    raise ValueError("unparseable date")
-                due_date = due_date.replace(tzinfo=None)
-                if now <= due_date <= future:
-                    events.append({
-                        "type": "consultation_due",
-                        "event_type_display": "Consultation responses due",
-                        "date": consultation_due,
-                        "merger_id": merger_id,
-                        "merger_name": merger_name,
-                        "status": status,
-                        "stage": stage,
-                        "effective_notification_datetime": notification_date,
-                    })
-            except (ValueError, AttributeError):
-                pass
+        if in_window(consultation_due):
+            events.append({
+                "type": "consultation_due",
+                "event_type_display": "Consultation responses due",
+                "date": consultation_due,
+                "merger_id": merger_id,
+                "merger_name": merger_name,
+                "status": status,
+                "stage": stage,
+                "effective_notification_datetime": notification_date,
+            })
 
         # Phase 2 - Notice of competition concerns (issued by business day 25 of Phase 2)
         # Phase 2 BD 1 is derived by subtracting 89 BDs from end_of_determination_period
@@ -94,7 +93,7 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
                     phase2_start_date = subtract_business_days(phase2_end_date, 90)  # BD 1 of Phase 2
                     notice_date = add_business_days(phase2_start_date, 25)
                     notice_date_str = notice_date.strftime('%Y-%m-%dT12:00:00Z')
-                    if now <= notice_date <= future:
+                    if in_window(notice_date_str):
                         events.append({
                             "type": "notice_of_competition_concerns",
                             "event_type_display": "Notice of competition concerns",
@@ -119,10 +118,7 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
              'Public benefit responses due'),
         ):
             milestone = m.get(field)
-            parsed = parse_iso_datetime(milestone) if milestone else None
-            if parsed is None:
-                continue
-            if now <= parsed.replace(tzinfo=None) <= future:
+            if in_window(milestone):
                 events.append({
                     "type": event_type,
                     "event_type_display": display,
@@ -136,28 +132,20 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
 
         # Determination period end
         determination_due = m.get('end_of_determination_period')
-        if determination_due:
-            try:
-                due_date = parse_iso_datetime(determination_due)
-                if due_date is None:
-                    raise ValueError("unparseable date")
-                due_date = due_date.replace(tzinfo=None)
-                if now <= due_date <= future:
-                    events.append({
-                        "type": "determination_due",
-                        "event_type_display": (
-                            "Public benefit determination due"
-                            if m.get('public_benefit_in_progress') else "Determination due"
-                        ),
-                        "date": determination_due,
-                        "merger_id": merger_id,
-                        "merger_name": merger_name,
-                        "status": status,
-                        "stage": stage,
-                        "effective_notification_datetime": notification_date,
-                    })
-            except (ValueError, AttributeError):
-                pass
+        if in_window(determination_due):
+            events.append({
+                "type": "determination_due",
+                "event_type_display": (
+                    "Public benefit determination due"
+                    if m.get('public_benefit_in_progress') else "Determination due"
+                ),
+                "date": determination_due,
+                "merger_id": merger_id,
+                "merger_name": merger_name,
+                "status": status,
+                "stage": stage,
+                "effective_notification_datetime": notification_date,
+            })
 
     # Tribunal hearings. A matter under a *current* Australian Competition
     # Tribunal appeal can have a scheduled hearing start date
@@ -174,7 +162,6 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
     # A further sitting listed after the hearing (appeal.listings, e.g. the
     # day a reserved decision is handed down) is an event of its own, on its
     # own day, until that day has passed.
-    sydney_today = datetime.now(_SYDNEY).date()
     for m in exclude_for_public_output(mergers):
         appeal = m.get('appeal')
         if not appeal or not m.get('under_appeal'):
@@ -213,7 +200,7 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
         # .decision_due_date). A statutory deadline like the ACCC's own
         # "Determination due", so it keeps to the same days_ahead window.
         due = _calendar_day(appeal.get('decision_due_date'))
-        if due is not None and sydney_today <= due <= sydney_today + timedelta(days=days_ahead):
+        if in_window(appeal.get('decision_due_date')):
             events.append({
                 **base,
                 "type": "tribunal_decision_due",
