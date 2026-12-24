@@ -7,6 +7,8 @@ from urllib.parse import unquote
 import unittest.mock
 from datetime import date, datetime
 
+import pytest
+
 # Mock heavy transitive imports before importing modules that need them
 sys.modules['pdfplumber'] = unittest.mock.MagicMock()
 sys.modules['markdownify'] = unittest.mock.MagicMock()
@@ -2105,7 +2107,7 @@ class TestInferDeterminationDateFromUnlinkedEvent:
 # Import after mocks are set up
 from scripts.generate.static_data.business_days import (
     is_christmas_new_year_period,
-    _count_weekdays_in_range,
+    _count_weekdays_ordinals,
     calculate_calendar_days,
     check_holiday_horizon,
     get_latest_holiday_year,
@@ -2153,42 +2155,42 @@ class TestIsChristmasNewYearPeriod:
 
 
 # ---------------------------------------------------------------------------
-# generate_static_data: _count_weekdays_in_range
+# generate_static_data: _count_weekdays_ordinals
 # ---------------------------------------------------------------------------
 
-class TestCountWeekdaysInRange:
+class TestCountWeekdaysOrdinals:
     def test_full_week(self):
         # Mon Jan 6 to Sun Jan 12, 2025 = 5 weekdays
         start = datetime(2025, 1, 6)
         end = datetime(2025, 1, 12)
-        assert _count_weekdays_in_range(start, end) == 5
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 5
 
     def test_single_weekday(self):
         # A Monday
         d = datetime(2025, 1, 6)
-        assert _count_weekdays_in_range(d, d) == 1
+        assert _count_weekdays_ordinals(d.toordinal(), d.toordinal()) == 1
 
     def test_single_weekend_day(self):
         # A Saturday
         d = datetime(2025, 1, 4)
-        assert _count_weekdays_in_range(d, d) == 0
+        assert _count_weekdays_ordinals(d.toordinal(), d.toordinal()) == 0
 
     def test_start_after_end(self):
         start = datetime(2025, 1, 10)
         end = datetime(2025, 1, 5)
-        assert _count_weekdays_in_range(start, end) == 0
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 0
 
     def test_two_weeks(self):
         # Mon Jan 6 to Sun Jan 19, 2025 = 10 weekdays
         start = datetime(2025, 1, 6)
         end = datetime(2025, 1, 19)
-        assert _count_weekdays_in_range(start, end) == 10
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 10
 
     def test_weekend_only(self):
         # Sat to Sun
         start = datetime(2025, 1, 4)
         end = datetime(2025, 1, 5)
-        assert _count_weekdays_in_range(start, end) == 0
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 0
 
 
 # ---------------------------------------------------------------------------
@@ -2906,6 +2908,50 @@ class TestLoadKnownNotificationDates:
             extract_mergers, "KNOWN_NOTIFICATION_DATES_PATH", str(tmp_path / "nope.json")
         )
         assert extract_mergers._load_known_notification_dates() == {}
+
+
+# ---------------------------------------------------------------------------
+# extract_mergers: a page that fails to parse
+# ---------------------------------------------------------------------------
+
+class TestParseFailureKeepsTheStoredRecord:
+    STORED = {'merger_id': 'MN-00001', 'merger_name': 'Acme – Widgets', 'events': []}
+
+    def test_keeps_the_stored_record_and_says_so(self, capsys):
+        parsed = {'merger_id': 'MN-00002'}
+        tasks = [
+            ('matters/a.html', self.STORED, set(), {}),
+            ('matters/b.html', {'merger_id': 'MN-00002', 'merger_name': 'Old'}, set(), {}),
+        ]
+        assert extract_mergers._collect_parsed(tasks, [None, parsed]) == [self.STORED, parsed]
+        out = capsys.readouterr().out
+        assert out.startswith('::warning::matters/a.html could not be parsed')
+        assert 'MN-00001' in out
+        assert 'b.html' not in out
+
+    def test_a_matter_never_stored_is_left_out_and_reported(self, capsys):
+        assert extract_mergers._collect_parsed([('matters/new.html', None, set(), {})], [None]) == []
+        assert 'the matter is missing' in capsys.readouterr().out
+
+    @pytest.mark.parametrize('page', [
+        b'\xff not UTF-8',                                # raises
+        b'<html><body>MN-00001, redesigned</body></html>',  # parses to nothing
+    ])
+    def test_main_does_not_drop_the_matter(self, tmp_path, monkeypatch, page):
+        matters = tmp_path / 'data' / 'raw' / 'matters'
+        matters.mkdir(parents=True)
+        (matters / 'acme.html').write_bytes(page)
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr(extract_mergers, 'MATTERS_DIR', str(matters))
+        monkeypatch.setattr(extract_mergers, 'get_merger_id_from_file', lambda path: 'MN-00001')
+        monkeypatch.setattr(extract_mergers, 'load_mergers', lambda *a, **k: [dict(self.STORED)])
+        monkeypatch.setattr(extract_mergers, '_load_frozen_events_mergers', lambda: (set(), {}))
+        # The real parser, in the real worker processes, on a page it can't read.
+        saved = []
+        monkeypatch.setattr(extract_mergers, 'save_mergers', saved.extend)
+        monkeypatch.setattr(sys, 'argv', ['extract_mergers', '--skip-pdf-enrich'])
+        extract_mergers.main()
+        assert [(m['merger_id'], m['merger_name']) for m in saved] == [('MN-00001', 'Acme – Widgets')]
 
 
 # ---------------------------------------------------------------------------

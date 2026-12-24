@@ -124,20 +124,6 @@ def is_business_day(date: datetime) -> bool:
     return True
 
 
-def _count_weekdays_in_range(start: datetime | date, end: datetime | date) -> int:
-    """Count weekdays (Mon-Fri) from start to end inclusive using arithmetic."""
-    if start > end:
-        return 0
-    total_days = (end - start).days + 1
-    full_weeks, remainder = divmod(total_days, 7)
-    weekdays = full_weeks * 5
-    start_weekday = start.weekday()  # 0=Mon, 6=Sun
-    for i in range(remainder):
-        if (start_weekday + i) % 7 < 5:
-            weekdays += 1
-    return weekdays
-
-
 def _count_weekdays_ordinals(start_ord: int, end_ord: int) -> int:
     """Count weekdays (Mon-Fri) between two date ordinals inclusive."""
     if start_ord > end_ord:

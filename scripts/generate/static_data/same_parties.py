@@ -87,15 +87,6 @@ def _page_ids(merger: dict, field: str) -> set[str]:
     }
 
 
-def _same_parties(a: dict, b: dict) -> bool:
-    """Do two matters share an acquirer and a target party page?"""
-    acq_a, acq_b = _page_ids(a, 'acquirers'), _page_ids(b, 'acquirers')
-    if not acq_a & acq_b:
-        return False
-    targets = (_page_ids(a, 'targets') & _page_ids(b, 'targets')) - acq_a - acq_b
-    return bool(targets)
-
-
 def _name_key(merger: dict) -> str:
     return normalise_name(merger.get('merger_name') or '')
 
@@ -107,9 +98,9 @@ def find_pairs(mergers: list, overrides: dict | None = None) -> set[frozenset]:
 
     # Index by normalised merger name and by (acquirer, target) party_page pairs
     # so we only pair mergers that actually share a key instead of scanning all
-    # O(N^2) combinations. Subtracting each merger's own acquirers from its
-    # targets is equivalent to `(tgt_a & tgt_b) - acq_a - acq_b` because
-    # `(A & B) - C - D == (A - C) & (B - D)`.
+    # O(N^2) combinations. A pair must share an acquirer page and a target page
+    # that is neither matter's acquirer, so each merger's own acquirers come off
+    # its targets first.
     by_name: dict[str, list[str]] = {}
     by_party_pair: dict[tuple[str, str], list[str]] = {}
     for mid, m in by_id.items():
