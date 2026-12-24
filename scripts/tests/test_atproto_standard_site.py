@@ -80,6 +80,7 @@ def test_commentary_markdown_becomes_plain_text():
         standard_site._plain("The **first** [appeal](https://x.y/a_b), _so far_, of WA_1.")
         == "The first appeal, so far, of WA_1."
     )
+    assert standard_site._plain("*Once* **re**filed, see a_b_c.") == "Once refiled, see a_b_c."
 
 
 def test_updated_only_when_it_moved():

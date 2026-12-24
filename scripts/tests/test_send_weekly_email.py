@@ -244,6 +244,13 @@ class TestDecisionOrder:
         )
         assert order == ['P2-NO', 'P2-CEASED', 'P2-OK']
 
+    def test_a_stage_read_off_the_register_is_escaped(self):
+        digest = _digest()
+        digest['deals_assessment_ceased'] = [{
+            'merger_id': 'P1-CEASED', 'merger_name': 'Ceased', 'stage': 'Phase 1 <b> review & more',
+        }]
+        assert 'Phase 1 &lt;b&gt; review &amp; more' in swe.build_decisions(digest)
+
     def test_public_benefit_application_sits_between_that_phases_outcomes(self):
         order = self._order(
             deals_cleared=[_cleared('PB-OK', 'PB ok', public_benefits_determination='Approved')],

@@ -618,9 +618,11 @@ def already_posted(
     ``claimed`` holds the URIs already recorded against other milestones. Those
     posts are spoken for: a matter's remedy offers share a card link and a
     headline, so the first offer's post would otherwise pass for the second's.
+    ``recent`` is newest first, as the PDS lists it, and is read from the oldest:
+    milestones are recovered oldest first, so each finds its own post.
     """
     headlines = (milestone.headline, *_HEADLINE_ALIASES.get(milestone.headline, ()))
-    for post in recent:
+    for post in reversed(recent):
         uri = post.get("uri", "")
         if uri in claimed:
             continue
