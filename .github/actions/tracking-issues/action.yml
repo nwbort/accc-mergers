@@ -2,7 +2,8 @@ name: Missing-document tracking issues
 description: >-
   Open one tracking issue per matter a detector lists as missing a document,
   push an ntfy notification for the new ones, and auto-close an issue once
-  the document appears.
+  the document appears. Also used for other per-matter problems, which can
+  reopen a closed issue when they recur.
 
 # The missing-questionnaire, missing-waiver-determination and
 # missing-determination checks in pipeline.yml share one lifecycle, so they
@@ -18,7 +19,11 @@ description: >-
 #   title the detector writes must end with it.
 # - An issue that exists in ANY state is never re-created, so closing one by
 #   hand is how the owner marks a matter's missing document as expected (a
-#   confidential assessment, say). The pipeline never reopens it.
+#   confidential assessment, say). The pipeline never reopens it, unless the
+#   caller sets `reopen-comment`, for a problem that can come back after it is
+#   fixed. Then an issue closed as completed (as this action closes them) is
+#   reopened when its matter is listed again, and "Close as not planned" is how
+#   the owner dismisses one for good.
 # - A matter in `resolved` has its open issue (if any) closed with a comment.
 # - No file means the detector had nothing to say: the action does nothing.
 
@@ -35,8 +40,14 @@ inputs:
   close-comment:
     description: Comment posted when closing an issue whose document has appeared.
     required: true
+  reopen-comment:
+    description: >-
+      Comment posted when reopening an issue that was closed as completed and
+      whose matter is listed again. Empty (the default) never reopens one.
+    required: false
+    default: ''
   notify-title:
-    description: ntfy notification title for newly opened issues.
+    description: ntfy notification title for newly opened (or reopened) issues.
     required: true
   ntfy-topic:
     description: ntfy topic (a secret, so the caller passes it). Empty skips the push.
@@ -56,14 +67,14 @@ inputs:
   issues-file:
     description: >-
       Optional path to a pre-fetched JSON array of issues for this label
-      (`[{"number", "title", "state"}, ...]`). When present, skips the
+      (`[{"number", "title", "state", "stateReason"}, ...]`). When present, skips the
       per-step `gh issue list` API call.
     required: false
     default: ''
 
 outputs:
   created:
-    description: Number of issues opened this run.
+    description: Number of issues opened or reopened this run.
     value: ${{ steps.issues.outputs.created }}
 
 runs:
@@ -78,6 +89,7 @@ runs:
         LABEL: ${{ inputs.label }}
         LABEL_DESCRIPTION: ${{ inputs.label-description }}
         CLOSE_COMMENT: ${{ inputs.close-comment }}
+        REOPEN_COMMENT: ${{ inputs.reopen-comment }}
         ISSUES_FILE: ${{ inputs.issues-file }}
       run: |
         echo "created=0" >> "$GITHUB_OUTPUT"
@@ -94,7 +106,7 @@ runs:
             --label "$LABEL" \
             --state all \
             --limit 500 \
-            --json number,title,state > "$ALL_ISSUES"
+            --json number,title,state,stateReason > "$ALL_ISSUES"
         fi
 
         ALL_TITLES="${RUNNER_TEMP}/${LABEL}-titles.txt"
@@ -110,9 +122,27 @@ runs:
           MERGER_ID=$(jq -r ".open[$i].merger_id" "$FILE")
 
           # Skip if an issue already exists in ANY state, so we never reopen
-          # one the owner deliberately closed.
+          # one the owner deliberately closed. With a reopen comment, that is
+          # one closed as anything but completed.
           if grep -qF -- "($MERGER_ID)" "$ALL_TITLES"; then
-            echo "Issue already exists for $MERGER_ID — skipping"
+            NUMBER=""
+            if [ -n "$REOPEN_COMMENT" ]; then
+              NUMBER=$(jq -r --arg id "$MERGER_ID" '
+                map(select(.title | contains("(" + $id + ")")))
+                | if all(.[]; (.state | ascii_upcase) == "CLOSED"
+                              and ((.stateReason // "") | ascii_upcase) == "COMPLETED")
+                  then .[0].number // empty else empty end
+              ' "$ALL_ISSUES")
+            fi
+            if [ -z "$NUMBER" ]; then
+              echo "Issue already exists for $MERGER_ID — skipping"
+              continue
+            fi
+            gh issue reopen "$NUMBER"
+            gh issue comment "$NUMBER" --body "$REOPEN_COMMENT"
+            echo "Reopened issue #$NUMBER for $MERGER_ID"
+            CREATED=$((CREATED + 1))
+            NAMES="${NAMES}$(jq -r ".open[$i].merger_name" "$FILE") (${MERGER_ID})"$'\n'
             continue
           fi
 

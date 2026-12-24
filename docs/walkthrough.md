@@ -144,7 +144,7 @@ The top-level `main()` function drives the flow in 11 numbered steps:
 3. Load frozen-events config and field overrides from `data/frozen_events_mergers.json`
 4. Enumerate all `.html` files in `data/raw/matters/`
 5. Dispatch `parse_merger_file()` for each file via `ProcessPoolExecutor`
-6. Collect results, keeping the record from the previous run for a page that failed to parse
+6. Collect results, keeping the record from the previous run for a page that failed to parse, and list those pages in `data/processed/unparsed_pages.json` for the pipeline to open issues about
 7. Re-append skipped mergers from the previous run (so they are not lost)
 8. Enrich with questionnaire data, NOCC summaries, and auto-fix missing dates — skipped under `--skip-pdf-enrich`, which the pipeline passes so it can convert DOCX attachments first and then run this pass separately via `scripts/enrich_pdfs.py`
 9. Mark each merger as a waiver or notification
@@ -152,7 +152,7 @@ The top-level `main()` function drives the flow in 11 numbered steps:
 11. Write to `data/processed/mergers.json` (through the shared `save_mergers` writer)
 
 ```bash
-sed -n '2733,2756p' scripts/extract_mergers.py
+sed -n '2844,2870p' scripts/extract_mergers.py
 ```
 
 ```output
@@ -160,6 +160,7 @@ sed -n '2733,2756p' scripts/extract_mergers.py
     with ProcessPoolExecutor() as executor:
         # Create a list of arguments for parse_merger_file
         tasks = []
+        unidentified = []
         for fp in filepaths:
             merger_id = _merger_id_for_page(fp)
             if merger_id:
@@ -169,6 +170,7 @@ sed -n '2733,2756p' scripts/extract_mergers.py
                 tasks.append((fp, existing_mergers.get(merger_id), frozen_events_mergers, field_overrides))
             else:
                 print(f"::warning::{fp} has no matter ID, on the page or in its name; skipped")
+                unidentified.append((fp, None))
 
         # Most tasks are now fast (cached determination data, no PDF re-parse),
         # so per-task IPC dominates with the default chunksize=1. Send tasks
@@ -179,7 +181,8 @@ sed -n '2733,2756p' scripts/extract_mergers.py
 
         # 6. Collect the results, falling back to the stored record where a
         #    page failed to parse
-        all_mergers_data = _collect_parsed(tasks, results)
+        all_mergers_data, parsed_ids, unparsed = _collect_parsed(tasks, results)
+    report_unparsed_pages(parsed_ids, unparsed + unidentified)
 ```
 
 The merger ID is pre-extracted with a regex (`get_merger_id_from_file`, or the page's filename if that finds none) before dispatching to the pool so the cutoff check can run in the main process without parsing the full HTML twice. The chunksize formula avoids the default of 1 task per IPC round-trip — batching tasks across workers amortises the overhead of pickling/unpickling each result, which matters when most files haven't changed and parse quickly.
