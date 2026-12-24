@@ -45,6 +45,10 @@ def clean_merger_name(name: str | None) -> str | None:
     return _DETERMINATION_SUFFIX.sub("", name)
 
 
+# Every spelling of a refusal contains "approved" too.
+_REFUSAL = re.compile(r'not[\s-]*approved|(?:un|dis)approved')
+
+
 def normalize_determination(determination: str) -> str | None:
     """
     Normalize determination strings to cleaner, standardized values.
@@ -84,7 +88,7 @@ def normalize_determination(determination: str) -> str | None:
     # Normalize common patterns (case-insensitive)
     # IMPORTANT: Check for "not approved" BEFORE "approved" to avoid substring match
     det_lower = determination.lower()
-    if merger_status.NOT_APPROVED.lower() in det_lower:
+    if _REFUSAL.search(det_lower):
         return merger_status.NOT_APPROVED
     elif merger_status.APPROVED.lower() in det_lower:
         return merger_status.APPROVED

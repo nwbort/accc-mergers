@@ -62,7 +62,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts.parse.determination_text import clean_explanation, clean_label
+from scripts.parse.determination_text import clean_merger
 from scripts.paths import REPO_ROOT
 
 BUNDLE_DIR = REPO_ROOT / "data" / "output" / "cli"
@@ -117,43 +117,6 @@ def _nocc_record(data: dict) -> dict:
     }
 
 
-def _clean_merger_copy(merger: dict) -> dict:
-    """Return ``merger`` with ``determination_table_content`` cleaned, without mutating input.
-
-    Only copies the ``events`` list and individual events/rows that actually
-    carry ``determination_table_content``, avoiding a full JSON round-trip
-    deep copy of every merger record.
-    """
-    events = merger.get("events")
-    if not events or not any(e.get("determination_table_content") for e in events):
-        return merger
-
-    new_events = []
-    for event in events:
-        rows = event.get("determination_table_content")
-        if not rows:
-            new_events.append(event)
-            continue
-        new_rows = []
-        for row in rows:
-            if not isinstance(row, dict):
-                new_rows.append(row)
-                continue
-            new_row = dict(row)
-            if "item" in new_row:
-                new_row["item"] = clean_label(new_row["item"])
-            if "details" in new_row:
-                new_row["details"] = clean_explanation(new_row["details"])
-            new_rows.append(new_row)
-        new_event = dict(event)
-        new_event["determination_table_content"] = new_rows
-        new_events.append(new_event)
-
-    cleaned = dict(merger)
-    cleaned["events"] = new_events
-    return cleaned
-
-
 def _sort_keys(value):
     """Return ``value`` with every dict's keys sorted recursively (deterministic JSON)."""
     if isinstance(value, dict):
@@ -172,7 +135,7 @@ def build_bundle(
 ) -> dict:
     """Assemble the bundle. ``mergers`` is left unmodified."""
     records = [
-        _clean_merger_copy(m)
+        clean_merger(m)
         for m in sorted(mergers, key=lambda m: m.get("merger_id") or "")
     ]
     return {

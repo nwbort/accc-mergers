@@ -58,6 +58,7 @@ Under **Settings → Build → Build watch paths**. Include paths:
 frontend/*
 functions/*
 data/raw/matters/*
+data/processed/atproto_standard_site.json
 atproto/identity.json
 scripts/build.sh
 scripts/generate/data_manifest.py
@@ -67,9 +68,11 @@ wrangler.toml
 Between them these cover everything that reaches the deployed output: the SPA
 and its committed JSON (`frontend/`), the Pages Function serving
 `/mergers/{matter}/*.pdf` and the link-preview page for bots (`functions/`), the PDFs `build.sh` copies into
-`dist/mergers/` (`data/raw/matters/`), the DID `build.sh` writes to
+`dist/mergers/` (`data/raw/matters/`), the record addresses `prerender.js` writes
+into `/.well-known/site.standard.publication` and the quarterly reports' `<link>`
+tags (`data/processed/atproto_standard_site.json`), the DID `build.sh` writes to
 `/.well-known/atproto-did` (`atproto/identity.json` — see
-[`atproto.md`](atproto.md)), the generator of the `data/manifest.json`
+[`atproto.md`](atproto.md) for both), the generator of the `data/manifest.json`
 `build.sh` writes for the Android app (`scripts/generate/data_manifest.py` — a
 change to it that deploys nothing leaves the live manifest in its old shape,
 and `android-push.yml` waiting on it), and the two files that decide how the
@@ -96,8 +99,9 @@ Configure your custom domain (e.g., `mergers.fyi`) in Cloudflare Pages settings.
 
 `frontend/public/_headers` is not the last word on `Cache-Control`. Two settings
 on the `mergers.fyi` **zone** (not the Pages project) also decide it, and
-nothing in the repo sets them. `mergers-fyi.pages.dev` is outside the zone, so
-compare the two hosts to see what the zone changes.
+nothing in the repo sets them. Both have been on since 24 December 2026.
+`mergers-fyi.pages.dev` is outside the zone, so compare the two hosts to see
+what the zone changes.
 
 **1. A Cache Response Rule for the hashed chunks.** Pages answers a missing
 chunk with `index.html` and a 200, so a `_headers` rule on `/static/*` would
@@ -128,6 +132,10 @@ curl -sI https://mergers.fyi/static/no-such-chunk.js | grep -i cache-control
 curl -sI https://mergers.fyi/static/<chunk>.js | grep -i cache-control
 ```
 
+The rule runs when Cloudflare fetches a file from Pages, so a copy it already
+holds keeps its old header until it is purged or dropped. Add `?x=1` to the
+chunk's URL to see a fresh fetch.
+
 ## Cloudflare Worker
 
 Standalone Workers all live under [`workers/`](../workers/), one directory
@@ -145,9 +153,6 @@ submissions in D1. It is deployed by
 cd workers/mergers-digest-signup
 npx wrangler deploy
 ```
-
-`workers/feedback-admin/` is the private read-only viewer over that same
-feedback database.
 
 ## Cloudflare Email Worker — ACCC register watcher
 

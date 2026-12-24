@@ -31,8 +31,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-_LETTER_LIST = re.compile(r"^[a-z]\.")
-_UPPERCASE = re.compile(r"^[A-Z]")
 _BULLET_CHARS = ("•", "▪")  # • and ▪
 
 
@@ -80,13 +78,37 @@ def clean_label(text: str) -> str:
 
 
 def clean_merger(merger: dict[str, Any]) -> dict[str, Any]:
-    """Clean ``determination_table_content`` on every event of ``merger`` in place."""
-    for event in merger.get("events") or []:
-        for row in event.get("determination_table_content") or []:
+    """Return ``merger`` with ``determination_table_content`` cleaned, without mutating input.
+
+    Only copies the ``events`` list and individual events/rows that actually
+    carry ``determination_table_content``, avoiding a full JSON round-trip
+    deep copy of every merger record.
+    """
+    events = merger.get("events")
+    if not events or not any(e.get("determination_table_content") for e in events):
+        return merger
+
+    new_events = []
+    for event in events:
+        rows = event.get("determination_table_content")
+        if not rows:
+            new_events.append(event)
+            continue
+        new_rows = []
+        for row in rows:
             if not isinstance(row, dict):
+                new_rows.append(row)
                 continue
-            if "item" in row:
-                row["item"] = clean_label(row["item"])
-            if "details" in row:
-                row["details"] = clean_explanation(row["details"])
-    return merger
+            new_row = dict(row)
+            if "item" in new_row:
+                new_row["item"] = clean_label(new_row["item"])
+            if "details" in new_row:
+                new_row["details"] = clean_explanation(new_row["details"])
+            new_rows.append(new_row)
+        new_event = dict(event)
+        new_event["determination_table_content"] = new_rows
+        new_events.append(new_event)
+
+    cleaned = dict(merger)
+    cleaned["events"] = new_events
+    return cleaned

@@ -7,6 +7,8 @@ from urllib.parse import unquote
 import unittest.mock
 from datetime import date, datetime
 
+import pytest
+
 # Mock heavy transitive imports before importing modules that need them
 sys.modules['pdfplumber'] = unittest.mock.MagicMock()
 sys.modules['markdownify'] = unittest.mock.MagicMock()
@@ -2105,7 +2107,7 @@ class TestInferDeterminationDateFromUnlinkedEvent:
 # Import after mocks are set up
 from scripts.generate.static_data.business_days import (
     is_christmas_new_year_period,
-    _count_weekdays_in_range,
+    _count_weekdays_ordinals,
     calculate_calendar_days,
     check_holiday_horizon,
     get_latest_holiday_year,
@@ -2153,42 +2155,42 @@ class TestIsChristmasNewYearPeriod:
 
 
 # ---------------------------------------------------------------------------
-# generate_static_data: _count_weekdays_in_range
+# generate_static_data: _count_weekdays_ordinals
 # ---------------------------------------------------------------------------
 
-class TestCountWeekdaysInRange:
+class TestCountWeekdaysOrdinals:
     def test_full_week(self):
         # Mon Jan 6 to Sun Jan 12, 2025 = 5 weekdays
         start = datetime(2025, 1, 6)
         end = datetime(2025, 1, 12)
-        assert _count_weekdays_in_range(start, end) == 5
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 5
 
     def test_single_weekday(self):
         # A Monday
         d = datetime(2025, 1, 6)
-        assert _count_weekdays_in_range(d, d) == 1
+        assert _count_weekdays_ordinals(d.toordinal(), d.toordinal()) == 1
 
     def test_single_weekend_day(self):
         # A Saturday
         d = datetime(2025, 1, 4)
-        assert _count_weekdays_in_range(d, d) == 0
+        assert _count_weekdays_ordinals(d.toordinal(), d.toordinal()) == 0
 
     def test_start_after_end(self):
         start = datetime(2025, 1, 10)
         end = datetime(2025, 1, 5)
-        assert _count_weekdays_in_range(start, end) == 0
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 0
 
     def test_two_weeks(self):
         # Mon Jan 6 to Sun Jan 19, 2025 = 10 weekdays
         start = datetime(2025, 1, 6)
         end = datetime(2025, 1, 19)
-        assert _count_weekdays_in_range(start, end) == 10
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 10
 
     def test_weekend_only(self):
         # Sat to Sun
         start = datetime(2025, 1, 4)
         end = datetime(2025, 1, 5)
-        assert _count_weekdays_in_range(start, end) == 0
+        assert _count_weekdays_ordinals(start.toordinal(), end.toordinal()) == 0
 
 
 # ---------------------------------------------------------------------------
@@ -2906,6 +2908,69 @@ class TestLoadKnownNotificationDates:
             extract_mergers, "KNOWN_NOTIFICATION_DATES_PATH", str(tmp_path / "nope.json")
         )
         assert extract_mergers._load_known_notification_dates() == {}
+
+
+# ---------------------------------------------------------------------------
+# extract_mergers: a page that fails to parse
+# ---------------------------------------------------------------------------
+
+class TestParseFailureKeepsTheStoredRecord:
+    STORED = {'merger_id': 'MN-00001', 'merger_name': 'Acme – Widgets', 'events': []}
+
+    def test_keeps_the_stored_record_and_says_so(self, capsys):
+        parsed = {'merger_id': 'MN-00002'}
+        tasks = [
+            ('matters/a.html', self.STORED, set(), {}),
+            ('matters/b.html', {'merger_id': 'MN-00002', 'merger_name': 'Old'}, set(), {}),
+        ]
+        assert extract_mergers._collect_parsed(tasks, [None, parsed]) == [self.STORED, parsed]
+        out = capsys.readouterr().out
+        assert out.startswith('::warning::matters/a.html could not be parsed')
+        assert 'MN-00001' in out
+        assert 'b.html' not in out
+
+    def test_a_matter_never_stored_is_left_out_and_reported(self, capsys):
+        assert extract_mergers._collect_parsed([('matters/new.html', None, set(), {})], [None]) == []
+        assert 'the matter is missing' in capsys.readouterr().out
+
+    def _extract(self, tmp_path, monkeypatch, filename, page):
+        """Run main() over one stored page: the real parser, in its real worker processes."""
+        matters = tmp_path / 'data' / 'raw' / 'matters'
+        matters.mkdir(parents=True)
+        (matters / filename).write_bytes(page)
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr(extract_mergers, 'MATTERS_DIR', str(matters))
+        monkeypatch.setattr(extract_mergers, 'load_mergers', lambda *a, **k: [dict(self.STORED)])
+        monkeypatch.setattr(extract_mergers, '_load_frozen_events_mergers', lambda: (set(), {}))
+        saved = []
+        monkeypatch.setattr(extract_mergers, 'save_mergers', saved.extend)
+        monkeypatch.setattr(sys, 'argv', ['extract_mergers', '--skip-pdf-enrich'])
+        extract_mergers.main()
+        return [(m['merger_id'], m['merger_name']) for m in saved]
+
+    @pytest.mark.parametrize('page', [
+        b'\xff not UTF-8',                                # can't be read
+        b'<html><body>MN-00001, redesigned</body></html>',  # no ID where one is expected
+        b'',
+    ])
+    def test_main_does_not_drop_the_matter(self, tmp_path, monkeypatch, capsys, page):
+        assert self._extract(tmp_path, monkeypatch, 'MN-00001.html', page) == [('MN-00001', 'Acme – Widgets')]
+        assert 'kept the stored record for MN-00001' in capsys.readouterr().out
+
+    def test_a_page_only_the_parser_can_read_is_still_parsed(self, tmp_path, monkeypatch):
+        # The quick regex wants the class attribute exactly; the parser doesn't.
+        page = (
+            '<h1 class="page-title">Acme – Widgets (renamed)</h1>'
+            '<div class="field--name-dynamic-token-fieldnode-acccgov-merger-id">'
+            '<div class="field__item even">MN-00001</div></div>'
+        ).encode()
+        assert self._extract(tmp_path, monkeypatch, 'MN-00001.html', page) == [
+            ('MN-00001', 'Acme – Widgets (renamed)')]
+
+    def test_a_page_with_no_matter_number_at_all_is_reported(self, tmp_path, monkeypatch, capsys):
+        # Named after its link by the scraper, which found no number either.
+        assert self._extract(tmp_path, monkeypatch, 'acme-widgets.html', b'<html></html>') == []
+        assert '::warning::' in capsys.readouterr().out
 
 
 # ---------------------------------------------------------------------------

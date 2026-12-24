@@ -1172,7 +1172,7 @@ def build_decisions(digest: dict) -> str:
         for i, e in enumerate(entries):
             m = e["merger"]
             meta_bits = [x for x in (
-                e["context"],
+                esc(e["context"]),
                 esc(format_date(e["date"])),
                 esc(m.get("merger_id", "")),
             ) if x]

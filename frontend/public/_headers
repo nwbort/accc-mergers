@@ -57,11 +57,9 @@
 #   that does have the chunk can never be loaded there again. That happened to
 #   the redesign deploy of 16 Dec 2026, twice.
 #   frontend/src/utils/__tests__/headers.test.js holds the line.
-#   Leaving it out gives Pages' default, max-age=0, but not on mergers.fyi
-#   itself: the zone's Browser Cache TTL raises any lower max-age on the file
-#   types Cloudflare caches (.js, .css, .woff2, not .json). That setting, and
-#   the rule that can cache chunks for longer without catching the fallback,
-#   are in docs/deployment.md ("Browser caching").
+#   Leaving it out gives Pages' default, max-age=0. On mergers.fyi itself a
+#   Cloudflare rule then caches real chunks for a year without catching the
+#   fallback: docs/deployment.md ("Browser caching").
 
 # - /data/ gets no Cache-Control either, on purpose. stale-while-revalidate
 #   would show the old data on the first load after a deploy, and the page

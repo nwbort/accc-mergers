@@ -182,7 +182,9 @@ def _quarter_text(quarter: dict) -> str:
 
 def _plain(markdown: str) -> str:
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", markdown)
-    return re.sub(r"(\*\*|__|\*|_)(\S(?:.*?\S)?)\1", r"\2", text)
+    text = re.sub(r"(\*\*|\*)(\S(?:.*?\S)?)\1", r"\2", text)
+    # Unlike asterisks, underscores inside a word are only underscores.
+    return re.sub(r"(?<!\w)(__|_)(\S(?:.*?\S)?)\1(?!\w)", r"\2", text)
 
 
 def _long_date(date: str) -> str:

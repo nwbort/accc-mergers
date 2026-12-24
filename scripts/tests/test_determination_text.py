@@ -4,6 +4,7 @@ These mirror the JS heuristics in
 frontend/src/components/DeterminationExplanationSection.jsx.
 """
 
+import copy
 
 from scripts.parse.determination_text import clean_explanation, clean_label, clean_merger
 
@@ -126,8 +127,7 @@ class TestCleanMerger:
                 }
             ],
         }
-        clean_merger(merger)
-        rows = merger["events"][0]["determination_table_content"]
+        rows = clean_merger(merger)["events"][0]["determination_table_content"]
         assert rows[0]["item"] == "Explanation for determination"
         assert rows[0]["details"] == "The ACCC has considered the application."
         assert rows[1]["item"] == "Date of determination"
@@ -136,19 +136,17 @@ class TestCleanMerger:
     def test_handles_missing_events(self):
         merger = {"merger_id": "MN-30009"}
         # Should not raise.
-        clean_merger(merger)
-        assert merger == {"merger_id": "MN-30009"}
+        assert clean_merger(merger) == {"merger_id": "MN-30009"}
 
     def test_handles_empty_table_content(self):
         merger = {"events": [{"determination_table_content": []}]}
-        clean_merger(merger)
-        assert merger["events"][0]["determination_table_content"] == []
+        assert clean_merger(merger) == {"events": [{"determination_table_content": []}]}
 
     def test_handles_non_dict_row(self):
         merger = {"events": [{"determination_table_content": ["not a dict"]}]}
         # Should not raise.
-        clean_merger(merger)
-        assert merger["events"][0]["determination_table_content"] == ["not a dict"]
+        cleaned = clean_merger(merger)
+        assert cleaned["events"][0]["determination_table_content"] == ["not a dict"]
 
     def test_leaves_other_fields_untouched(self):
         merger = {
@@ -163,6 +161,19 @@ class TestCleanMerger:
                 }
             ],
         }
-        clean_merger(merger)
-        assert merger["merger_name"] == "Daikin – AAMS"
-        assert merger["events"][0]["stage"] == "Phase 1"
+        cleaned = clean_merger(merger)
+        assert cleaned["merger_name"] == "Daikin – AAMS"
+        assert cleaned["events"][0]["stage"] == "Phase 1"
+
+    def test_leaves_the_record_it_was_given_alone(self):
+        # The CLI bundle is built from the same in-memory records the rest of
+        # generate_static_data goes on using.
+        merger = {
+            "events": [
+                {"title": "Notified"},
+                {"determination_table_content": [{"item": "Parties to the\nAcquisition", "details": "Daikin\nand AAMS"}]},
+            ],
+        }
+        before = copy.deepcopy(merger)
+        assert clean_merger(merger) != before
+        assert merger == before

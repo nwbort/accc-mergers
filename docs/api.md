@@ -16,8 +16,7 @@ Nothing new is deployed to serve it. The data is a static file the pipeline
 already commits, and one Pages Function (`functions/data/api/[[path]].js`)
 sits in front of it, checks the key (when one is required) and counts the
 request. Keys and counts
-live in the `mergers-feedback` D1 database the signup Worker and
-`feedback-admin` already share.
+live in the signup Worker's `mergers-feedback` D1 database.
 
 ## For clients
 
@@ -127,14 +126,14 @@ and `scripts/tests/test_api_output.py` fails if the site's list changes it.
 
 ## Administration
 
-Everything runs from `workers/feedback-admin/` with the same Cloudflare login
-used to deploy it. Add `--local` to any command to try it against `wrangler
+Everything runs from `workers/mergers-digest-signup/` with the same Cloudflare
+login used to deploy it. Add `--local` to any command to try it against `wrangler
 dev`'s local database, always after a `--` (`npm run api-key:list -- --local`):
 without the `--`, npm drops the option and the command runs against production.
 Each command's output says which database it used.
 
 ```bash
-cd workers/feedback-admin
+cd workers/mergers-digest-signup
 npm run api-key:create -- smith-legal      # prints a new key once
 npm run api-key:list                        # every key, created/revoked, usage
 npm run api-key:revoke -- smith-legal --all # revoke all the client's keys
@@ -151,8 +150,6 @@ npm run api-usage -- --days 90
 - **Rotating.** Create a second key under the same label, hand it over, then
   revoke the old one by its hint: `npm run api-key:revoke -- smith-legal --key
   mfyi_live_3f9a1c`. Usage is counted per label, so it carries across.
-- **Usage** is also on the `feedback-admin` UI (`ui/index.html`), under *API
-  usage*: each key, and per-client daily counts for the last 90 days.
 
 ## Requiring a key
 
@@ -197,9 +194,7 @@ abuse and revoking ends it; a Cloudflare rate-limiting rule on
    `wrangler.toml` on its next deploy. While the API is open it serves either
    way; once a key is required, it answers `503` until both steps are done —
    it fails closed and never serves the data ungated.
-3. Redeploy `feedback-admin` (`npm run deploy` in its directory) for the usage
-   view.
-4. `npm run api-key:create -- <client>`, then, when you want the gate, set
+3. `npm run api-key:create -- <client>`, then, when you want the gate, set
    `API_REQUIRE_KEY = "true"` (above).
 
 ## How it fits together

@@ -390,15 +390,17 @@ function NotificationPanel({ isOpen, onClose }) {
     });
   }, []);
 
+  const commitUntrack = useCallback((key, untrack) => {
+    // The focused Undo is about to go: keep focus in the panel.
+    const card = panelRef.current?.querySelector(`[data-tracked="${key}"]`);
+    if (card?.contains(document.activeElement)) panelRef.current.focus({ preventScroll: true });
+    untrack();
+    cancelUntrack(key);
+  }, [cancelUntrack]);
+
   const startUntrack = (key, untrack) => {
     clearTimeout(pendingRef.current.get(key)?.timer);
-    const timer = setTimeout(() => {
-      // The focused Undo is about to go: keep focus in the panel.
-      const card = panelRef.current?.querySelector(`[data-tracked="${key}"]`);
-      if (card?.contains(document.activeElement)) panelRef.current.focus({ preventScroll: true });
-      untrack();
-      cancelUntrack(key);
-    }, UNDO_MS);
+    const timer = setTimeout(() => commitUntrack(key, untrack), UNDO_MS);
     pendingRef.current.set(key, { timer, untrack });
     setUntrackingKeys((prev) => new Set(prev).add(key));
   };
@@ -411,10 +413,7 @@ function NotificationPanel({ isOpen, onClose }) {
     const commitAll = () => {
       if (pendingRef.current.size === 0) return;
       flushSync(() => {
-        [...pendingRef.current].forEach(([key, { untrack }]) => {
-          untrack();
-          cancelUntrack(key);
-        });
+        [...pendingRef.current].forEach(([key, { untrack }]) => commitUntrack(key, untrack));
       });
     };
     const onVisibilityChange = () => {
@@ -426,7 +425,7 @@ function NotificationPanel({ isOpen, onClose }) {
       window.removeEventListener('pagehide', commitAll);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [cancelUntrack]);
+  }, [commitUntrack]);
 
   // Untracked from its own page in the meantime: drop the timer, or tracking it
   // again there would be undone when the timer ran out.

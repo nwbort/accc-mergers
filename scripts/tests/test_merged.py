@@ -951,3 +951,17 @@ def test_the_comeback_card_says_which_phase_cleared_them(register, questionnaire
                         phase_1_determination_date="2026-03-20T12:00:00Z")
     payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
     assert card(payload, "comeback")["body"][0] == f"Of the 2 that have finished, {reads}"
+
+
+def test_the_comeback_card_before_any_of_them_is_decided(register, questionnaires):
+    # The register gave no date for one refusal, so it can't be called the first.
+    register += _refile("10001", declined=None, refiled="2026-02-02", decided=None)
+    register += _refile("10002", declined="2026-01-21", refiled="2026-02-03", decided=None)
+    for m in register[-4:]:
+        if m["merger_id"].startswith("MN-"):
+            m.update(status="Under assessment", accc_determination=None, phase_1_determination=None)
+    payload = merged.generate(register, questionnaires, year=YEAR, today=AS_AT, live=True)
+    comeback = card(payload, "comeback")
+    assert comeback["stat"] == 2
+    assert comeback["body"][0] == "None of them has been decided yet."
+    assert "Refile 10002" in comeback["body"][1]

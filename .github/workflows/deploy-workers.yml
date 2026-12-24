@@ -1,15 +1,11 @@
 name: Deploy Workers
 
-# Deploys the two Workers the live site depends on, accc-register-watcher and
-# mergers-digest-signup, with `wrangler deploy` — the same command as
-# `npm run deploy` in each directory, so a deploy from here and one from a
-# laptop are the same deploy.
+# Deploys both Workers, accc-register-watcher and mergers-digest-signup, with
+# `wrangler deploy` — the same command as `npm run deploy` in each directory, so
+# a deploy from here and one from a laptop are the same deploy.
 #
 # A push to main deploys only the Worker whose directory changed (both, if this
 # file did). A manual run deploys whichever one is picked, or both.
-#
-# feedback-admin is deliberately not here: it is a private tool, nothing on the
-# site breaks while it lags, and it is still deployed by hand.
 #
 # Wrangler leaves a Worker's secrets alone on deploy, so GITHUB_TOKEN,
 # RESEND_API_KEY and the rest stay as they were set with `wrangler secret put`.

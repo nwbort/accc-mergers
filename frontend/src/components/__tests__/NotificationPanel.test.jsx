@@ -215,6 +215,17 @@ describe('NotificationPanel untracking a merger', () => {
     expect(mockTracking.untrackMerger).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps focus in the panel for whoever comes back to a hidden tab', () => {
+    renderPanel([hearing]);
+    pressUntrack();
+    expect(undoButton()).toHaveFocus();
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    fireEvent(document, new Event('visibilitychange'));
+    visibility.mockRestore();
+    expect(mockTracking.untrackMerger).toHaveBeenCalledExactlyOnceWith('MN-01068');
+    expect(screen.getByRole('dialog')).toHaveFocus();
+  });
+
   it('does nothing on leaving the page once undone', () => {
     renderPanel([hearing]);
     pressUntrack();

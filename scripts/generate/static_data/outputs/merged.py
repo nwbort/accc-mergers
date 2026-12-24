@@ -758,8 +758,8 @@ def _refiles(mergers: list, year: int) -> dict:
         if r.get("notification_phase_1_determination") in merger_status.CLEARED_DETERMINATIONS
     ]
     first = min(
-        completed + current,
-        key=lambda r: r.get("waiver_declined_date") or "",
+        (r for r in completed + current if r.get("waiver_declined_date")),
+        key=lambda r: r["waiver_declined_date"],
         default=None,
     )
     first_detail = None
@@ -1390,6 +1390,11 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
                 f"**{refiles['cleared']} were cleared**, "
                 f"{refiles['cleared_phase_1']} of them at phase 1."
             )
+        # Early in a year, every one of them can still be under review.
+        finished_line = (
+            f"Of the {refiles['completed']} that have finished, {cleared_line}"
+            if refiles["completed"] else "None of them has been decided yet."
+        )
         cards.append({
             "id": "comeback",
             "kind": "stat",
@@ -1402,7 +1407,7 @@ def _cards(f: dict, mergers: list, filed_this_year: list, year: int, as_at: dt.d
             "stat": refiles["refiled"],
             "heading": "deals were refused a waiver and came back as a full notification",
             "body": [
-                f"Of the {refiles['completed']} that have finished, {cleared_line}",
+                finished_line,
                 f"**{_link(first_refile['notification_id'], first_refile['name'])}** was "
                 f"the first knocked back, {first_refile['waiver_business_days']} business "
                 f"days after filing, only to come back stronger "

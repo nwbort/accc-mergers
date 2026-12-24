@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS feature_events (
 
 -- Key-gated API (functions/data/api/[[path]].js, docs/api.md). The Pages
 -- project binds this same database as API_DB. Keys are issued and revoked with
--- workers/feedback-admin/scripts/api-keys.mjs, never by hand: only a key's
+-- scripts/api-keys.mjs, never by hand: only a key's
 -- SHA-256 is stored, so a lost key is reissued, not recovered.
 CREATE TABLE IF NOT EXISTS api_keys (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,

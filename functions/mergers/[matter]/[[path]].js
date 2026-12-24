@@ -144,9 +144,7 @@ async function loadMerger(matterId, origin, env) {
   }
 }
 
-async function serveOgPage(matterId, origin, env) {
-  const merger = await loadMerger(matterId, origin, env);
-  if (!merger) return null;
+function ogResponse(matterId, merger, origin) {
   // Canonical URL includes the readable slug derived from the merger name, so
   // it matches what the SPA renders and what the sitemap lists.
   const canonicalUrl = `${origin}${mergerPath(matterId, merger.merger_name)}`;
@@ -234,12 +232,16 @@ function retiredDocumentTarget(path, matterId, merger) {
 // for those the asset lookup misses and Pages answers with the SPA shell rather
 // than a 404. Treat "didn't come back as a PDF" as the miss, and fall back to
 // the document's source URL so the link still resolves for the reader.
-async function locatePdf(path, matterId, origin, env) {
+//
+// `ifNoneMatch` is the ETag of a copy the caller already holds; the asset is
+// then a 304 with no body if that copy is still current.
+async function locatePdf(path, matterId, origin, env, ifNoneMatch = null) {
   const assetUrl = new URL(path, origin);
-  const asset = await env.ASSETS.fetch(new Request(assetUrl.toString()));
+  const headers = ifNoneMatch ? { 'If-None-Match': ifNoneMatch } : {};
+  const asset = await env.ASSETS.fetch(new Request(assetUrl.toString(), { headers }));
 
   const contentType = asset.headers.get('Content-Type') || '';
-  if (asset.ok && contentType.toLowerCase().includes('application/pdf')) {
+  if (asset.status === 304 || (asset.ok && contentType.toLowerCase().includes('application/pdf'))) {
     return { asset };
   }
 
@@ -314,13 +316,10 @@ const SLUG_PATH_RE = /^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/;
 // The redirect is cached for a day rather than for good: a matter's name can
 // change again, even back, and a browser that kept an old 301 forever would
 // then loop between the two slugs.
-async function redirectStaleSlug(path, url, env) {
+function redirectStaleSlug(path, url, merger) {
   const match = path.match(SLUG_PATH_RE);
-  if (!match) return null;
-  const matterId = match[1];
-  const merger = await loadMerger(matterId, url.origin, env);
-  if (!merger?.merger_name) return null;
-  const canonicalPath = mergerPath(matterId, merger.merger_name);
+  if (!match || !merger?.merger_name) return null;
+  const canonicalPath = mergerPath(match[1], merger.merger_name);
   if (path === canonicalPath) return null;
   return new Response(null, {
     status: 301,
@@ -397,17 +396,16 @@ export async function onRequest(context) {
   // engines and old links settle on one address instead of the SPA rewriting
   // it client-side. Nearly every request has the right slug, so a reader's page
   // is fetched first and the matter's data only if that doesn't settle it. A
-  // bot's isn't: its preview page needs the data anyway.
-  if (SLUG_PATH_RE.test(path) && !isBotRequest(request)) {
+  // bot's isn't (below): its preview page needs the data anyway.
+  const slugMatch = path.match(SLUG_PATH_RE);
+  if (slugMatch && !isBotRequest(request)) {
     const page = await context.next();
     if (await isCurrentPage(page, path)) return page;
-    const redirect = await redirectStaleSlug(path, url, env);
+    const redirect = redirectStaleSlug(path, url, await loadMerger(slugMatch[1], url.origin, env));
     if (!redirect) return page;
     await page.body?.cancel();
     return redirect;
   }
-  const staleSlugRedirect = await redirectStaleSlug(path, url, env);
-  if (staleSlugRedirect) return staleSlugRedirect;
 
   // For social/crawler bots hitting a merger detail page, serve a minimal
   // HTML response with specific OG meta tags — bots don't run JS so they would
@@ -418,8 +416,8 @@ export async function onRequest(context) {
   const detailMatch = path.match(/^\/mergers\/((MN|WA)-\d+)(?:\/[^/]+)?\/?$/i);
   if (detailMatch && !path.toLowerCase().endsWith('.pdf') && isBotRequest(request)) {
     const matterId = detailMatch[1].toUpperCase();
-    const ogResponse = await serveOgPage(matterId, url.origin, env);
-    if (ogResponse) return ogResponse;
+    const merger = await loadMerger(matterId, url.origin, env);
+    if (merger) return redirectStaleSlug(path, url, merger) ?? ogResponse(matterId, merger, url.origin);
     // Fall through if the merger data couldn't be fetched
   }
 
@@ -438,7 +436,12 @@ export async function onRequest(context) {
   const canonicalPath = canonicalisePath(path);
   const displayName = safeDecode(path.split('/').pop()).replace(/\.pdf$/i, '');
 
-  const located = await locatePdf(path, matterId, url.origin, env);
+  // At ?raw=1 the answer is the PDF itself, which the edge cache keeps but
+  // checks with us on every request. Passing its ETag on lets that check end in
+  // a 304 instead of the whole file again.
+  const raw = url.searchParams.has('raw');
+  const ifNoneMatch = raw ? request.headers.get('If-None-Match') : null;
+  const located = await locatePdf(path, matterId, url.origin, env, ifNoneMatch);
   if (located.retiredTarget) {
     // Keeps ?raw, so the viewer, its embedded PDF and direct links all land
     // on the matching form of the surviving document.
@@ -453,7 +456,7 @@ export async function onRequest(context) {
 
   // If ?raw param is present, serve the actual PDF from static assets
   // (used by the embedded viewer and direct download links).
-  if (url.searchParams.has('raw')) {
+  if (raw) {
     return located.asset;
   }
 

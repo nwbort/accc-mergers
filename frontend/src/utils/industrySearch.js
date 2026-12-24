@@ -7,6 +7,10 @@ const breadth = (industry) => LEVELS.indexOf(industry.level ?? 'class');
 // Shorter than this, a word is still being typed and starts half the names.
 const MIN_TOKEN = 3;
 
+// Punctuation other than a space counts as a break, in the search as in the
+// name: "non-residential", "(except Internet".
+const breakPunctuation = (text) => text.replace(/[(),/-]/g, ' ');
+
 /**
  * The industries a merger-list search names, busiest first.
  *
@@ -24,10 +28,15 @@ const MIN_TOKEN = 3;
  */
 export function matchIndustries(data, query, division = '') {
   const byCode = new Map();
-  for (const i of data?.industries || []) byCode.set(i.code, i);
+  for (const i of data?.industries || []) {
+    // `broader` has every level above class worth offering. One tagged directly
+    // but missing from it only repeats a narrower code ("Gas Supply", 27 and 2700).
+    if (data.broader && i.code.length < 4) continue;
+    byCode.set(i.code, i);
+  }
   for (const b of data?.broader || []) byCode.set(b.code, b);
 
-  const tokens = tokenize(query || '');
+  const tokens = tokenize(breakPunctuation(query || ''));
   if (!tokens.length) {
     const chosen = division && byCode.get(division);
     return chosen ? [chosen] : [];
@@ -38,8 +47,7 @@ export function matchIndustries(data, query, division = '') {
     matches = (i) => i.code.startsWith(tokens[0]);
   } else if (tokens.some((t) => t.length >= MIN_TOKEN)) {
     matches = (i) => {
-      // Punctuation other than a space counts as a break: "(except Internet".
-      const name = ` ${i.name.toLowerCase().replace(/[(),/-]/g, ' ')}`;
+      const name = ` ${breakPunctuation(i.name.toLowerCase())}`;
       return tokens.every((t) => name.includes(` ${t}`));
     };
   } else {

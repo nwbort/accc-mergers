@@ -10,9 +10,8 @@ lives.
 
 | Directory | Trigger | What it does |
 | --- | --- | --- |
-| [`mergers-digest-signup/`](mergers-digest-signup/) | HTTP | Public API for the site: `POST /` (weekly-digest signup via Resend + Turnstile) and `POST /feedback` (writes to the `mergers-feedback` D1 database). |
+| [`mergers-digest-signup/`](mergers-digest-signup/) | HTTP | Public API for the site: `POST /` (weekly-digest signup via Resend + Turnstile) and `POST /feedback` (writes to the `mergers-feedback` D1 database). Also holds the key-admin script for the API ([`docs/api.md`](../docs/api.md)). |
 | [`accc-register-watcher/`](accc-register-watcher/) | Email | Bound to a Cloudflare Email Routing address subscribed to the ACCC register update mailing list. Fires a `repository_dispatch` (`new_merger_detected`) so [`pipeline.yml`](../.github/workflows/pipeline.yml) runs immediately. |
-| [`feedback-admin/`](feedback-admin/) | HTTP | Private read-only viewer over the same `mergers-feedback` D1 database, gated behind an `x-secret` header. Ships a standalone static UI in `ui/`, and the key-admin script for the API ([`docs/api.md`](../docs/api.md)). |
 
 ## Layout convention
 
@@ -47,9 +46,11 @@ Secrets are never committed. Each `wrangler.toml` lists the
 touching `workers/**`, plus manual `workflow_dispatch`) walks every directory here and runs `npm ci`,
 `npm test --if-present`, then `npm run deploy:dry`. It finds Workers by
 globbing `workers/*/package.json`, so a new Worker directory following the
-layout above is picked up with no change to the workflow. Only
-`accc-register-watcher` has a test suite today; the others are still
-covered by the `deploy:dry` bundle-and-validate step.
+layout above is picked up with no change to the workflow. Both
+Workers have a test suite today; one added without is still covered by the
+`deploy:dry` bundle-and-validate step. Neither step starts the Workers
+runtime, so a Worker that bundles but fails at startup gets through: run
+`npm run dev` once after changing what an entry module exports.
 
 ## Deploying from GitHub
 
@@ -61,8 +62,6 @@ covered by the `deploy:dry` bundle-and-validate step.
   `npm test`.
 - **By hand**: Actions → *Deploy Workers* → *Run workflow*, choosing one
   Worker or both.
-
-`feedback-admin` is not included and is still deployed by hand.
 
 It needs two repository secrets (Settings → Secrets and variables →
 Actions):
@@ -89,8 +88,8 @@ cannot be moved under `workers/`:
 
 ## Shared state
 
-`mergers-digest-signup` and `feedback-admin` both bind the **same**
-`mergers-feedback` D1 database (`database_id` is duplicated in both
-`wrangler.toml` files — change one, change the other). The schema lives in
-[`mergers-digest-signup/schema.sql`](mergers-digest-signup/schema.sql);
-that Worker writes, `feedback-admin` only reads.
+`mergers-digest-signup` and the Pages project (for the API) both bind the
+**same** `mergers-feedback` D1 database. `database_id` is duplicated in that
+Worker's `wrangler.toml` and the root one: change one, change the other. The
+schema lives in
+[`mergers-digest-signup/schema.sql`](mergers-digest-signup/schema.sql).

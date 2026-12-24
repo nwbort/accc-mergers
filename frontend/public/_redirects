@@ -1,3 +1,118 @@
+# Party pages that were in the sitemap (so stood for more than one matter, or
+# for a group) until they were folded into another group's page: old address to
+# new. Exact rules, and above every rule with a * in it, because of how
+# Cloudflare Pages counts them: it takes 2,000 exact rules but only 100 others,
+# an exact one below the first * counts among the 100, and everything past the
+# limit is dropped.
+/parties/adbri-pty-limited/adbri-pty-limited  /parties/adbri/adbri  301
+/parties/e-b-mawson-sons-proprietary-limited/e-b-mawson-sons-proprietary-limited  /parties/adbri/adbri  301
+/parties/akzo-nobel-pty-limited/akzo-nobel-pty-limited  /parties/akzo-nobel-n-v/akzo-nobel-n-v  301
+/parties/aip-llc/aip-llc  /parties/american-industrial-partners/american-industrial-partners  301
+/parties/aipcf-viii-global-corp-holding-l-p/aipcf-viii-global-corp-holding-l-p  /parties/american-industrial-partners/american-industrial-partners  301
+/parties/ai-infra-au-pty-ltd/ai-infra-au-pty-ltd  /parties/anthropic/anthropic  301
+/parties/anthropic-pbc/anthropic-pbc  /parties/anthropic/anthropic  301
+/parties/aah-veterinary-services-pty-ltd/aah-veterinary-services-pty-ltd  /parties/apiam/apiam  301
+/parties/apiam-animal-health-limited/apiam-animal-health-limited  /parties/apiam/apiam  301
+/parties/autosports-group-limited/autosports-group-limited  /parties/autosports-group/autosports-group  301
+/parties/associated-planners-financial-services-pty-limited/associated-planners-financial-services-pty-limited  /parties/az-nga/az-nga  301
+/parties/az-aust-holdings-pty-ltd/az-aust-holdings-pty-ltd  /parties/az-nga/az-nga  301
+/parties/az-next-generation-advisory-pty-ltd/az-next-generation-advisory-pty-ltd  /parties/az-nga/az-nga  301
+/parties/az-nga-holdings-pty-ltd/az-nga-holdings-pty-ltd  /parties/az-nga/az-nga  301
+/parties/bhp-group-limited/bhp-group-limited  /parties/bhp/bhp  301
+/parties/bhp-nickel-west-pty-ltd/bhp-nickel-west-pty-ltd  /parties/bhp/bhp  301
+/parties/blackrock-inc/blackrock-inc  /parties/blackrock/blackrock  301
+/parties/b-m-d-constructions-pty-limited/b-m-d-constructions-pty-limited  /parties/bmd-group/bmd-group  301
+/parties/bridgepoint-group-plc/bridgepoint-group-plc  /parties/bridgepoint/bridgepoint  301
+/parties/little-company-of-mary-health-care-limited/little-company-of-mary-health-care-limited  /parties/calvary/calvary  301
+/parties/crescent-capital-partners-management-pty-limited/crescent-capital-partners-management-pty-limited  /parties/crescent-capital-partners/crescent-capital-partners  301
+/parties/redirect-holdings-pty-limited/redirect-holdings-pty-limited  /parties/crossmuller-pty-limited/borg-group  301
+/parties/space-urban-pty-limited/space-urban-pty-limited  /parties/crossmuller-pty-limited/borg-group  301
+/parties/the-borg-group/the-borg-group  /parties/crossmuller-pty-limited/borg-group  301
+/parties/c-s-energy-limited/c-s-energy-limited  /parties/cs-energy/cs-energy  301
+/parties/beston-parks-land-co-pty-ltd-atf-beston-accommodation-parks-trust/beston-parks-land-co-pty-ltd-atf-beston-accommodation-parks-trust  /parties/discovery-holiday-parks/discovery-holiday-parks  301
+/parties/eagers-vic-pty-ltd/eagers-vic-pty-ltd  /parties/eagers-automotive/eagers-automotive  301
+/parties/endeavour-group-limited/endeavour-group-limited  /parties/endeavour/endeavour-group  301
+/parties/evergreen-services-group-topco-llc/evergreen-services-group-topco-llc  /parties/evergreen-services-group/evergreen-services-group  301
+/parties/pine-australia-holdings-pty-ltd/pine-australia-holdings-pty-ltd  /parties/evergreen-services-group/evergreen-services-group  301
+/parties/redwood-services-group-australia-pty-ltd/redwood-services-group-australia-pty-ltd  /parties/evergreen-services-group/evergreen-services-group  301
+/parties/first-sentier-investors-australia-re-ltd/first-sentier-investors-australia-re-ltd  /parties/first-sentier/first-sentier  301
+/parties/five-v-capital-pty-ltd/five-v-capital-pty-ltd  /parties/five-v-capital/five-v-capital  301
+/parties/foresight-kinetic-cv-scsp/foresight-kinetic-cv-scsp  /parties/foresight-kinetic-cv-uk-holdco-limited/foresight-group  301
+/parties/fvs-services-group-pty-ltd/fvs-services-group-pty-ltd  /parties/fvs-services-group/fvs-services-group  301
+/parties/vulcan-bidco-pty-ltd/vulcan-bidco-pty-ltd  /parties/fvs-services-group/fvs-services-group  301
+/parties/vulcan-holdco-pty-ltd/vulcan-holdco-pty-ltd  /parties/fvs-services-group/fvs-services-group  301
+/parties/gl1-holdco-no-3-pty-ltd/gl1-holdco-no-3-pty-ltd  /parties/global-lithium-resources/global-lithium-resources  301
+/parties/global-lithium-resources-limited/global-lithium-resources-limited  /parties/global-lithium-resources/global-lithium-resources  301
+/parties/agnew-gold-mining-company-pty-limited/agnew-gold-mining-company-pty-limited  /parties/gold-fields/gold-fields  301
+/parties/gold-road-gruyere-pty-ltd/gold-road-gruyere-pty-ltd  /parties/gold-fields/gold-fields  301
+/parties/gruyere-mining-company-pty-ltd/gruyere-mining-company-pty-ltd  /parties/gold-fields/gold-fields  301
+/parties/gsm-mining-company-pty-ltd/gsm-mining-company-pty-ltd  /parties/gold-fields/gold-fields  301
+/parties/st-ives-gold-mining-company-pty-limited/st-ives-gold-mining-company-pty-limited  /parties/gold-fields/gold-fields  301
+/parties/goldman-sachs-asset-management-l-p/goldman-sachs-asset-management-l-p  /parties/goldman-sachs/goldman-sachs  301
+/parties/the-goldman-sachs-group-inc/the-goldman-sachs-group-inc  /parties/goldman-sachs/goldman-sachs  301
+/parties/pacific-2021-midco-g-pty-limited/pacific-2021-midco-g-pty-limited  /parties/healthe-care-group/healthe-care-group  301
+/parties/pacific-2021-topco-g-pty-limited/pacific-2021-topco-g-pty-limited  /parties/healthe-care-group/healthe-care-group  301
+/parties/herron-todd-white-bidco-pty-ltd/herron-todd-white-bidco-pty-ltd  /parties/herron-todd-white/herron-todd-white  301
+/parties/herron-todd-white-holdings-pty-ltd/herron-todd-white-holdings-pty-ltd  /parties/herron-todd-white/herron-todd-white  301
+/parties/i-squared-capital-llc/i-squared-capital-llc  /parties/i-squared-capital/i-squared-capital  301
+/parties/infosys-technologies-limited/infosys-technologies-limited  /parties/infosys/infosys  301
+/parties/jamieson-health-products-australia-pty-ltd/jamieson-health-products-australia-pty-ltd  /parties/jamieson-wellness-inc/jamieson-wellness-inc  301
+/parties/sherwood-topco-ltd/sherwood-topco-ltd  /parties/johns-lyng-group/johns-lyng-group  301
+/parties/blackmores-limited/blackmores-limited  /parties/kirin/kirin  301
+/parties/kirin-health-science-international-pty-ltd/kirin-health-science-international-pty-ltd  /parties/kirin/kirin  301
+/parties/kirin-holdings-company-limited/kirin-holdings-company-limited  /parties/kirin/kirin  301
+/parties/kkr-co-inc-2/kkr-co-inc  /parties/kkr-co-inc/kkr-co-inc  301
+/parties/lighthouse-service-partners-bidco-pty-ltd/lighthouse-service-partners-bidco-pty-ltd  /parties/lighthouse-service-partners/lighthouse-service-partners  301
+/parties/lighthouse-service-partners-holdco-pty-ltd/lighthouse-service-partners-holdco-pty-ltd  /parties/lighthouse-service-partners/lighthouse-service-partners  301
+/parties/ma-asset-management-ltd/ma-asset-management-ltd  /parties/ma-financial-group/ma-financial-group  301
+/parties/ma-financial-group-limited/ma-financial-group-limited  /parties/ma-financial-group/ma-financial-group  301
+/parties/ma-investment-management-pty-ltd/ma-investment-management-pty-ltd  /parties/ma-financial-group/ma-financial-group  301
+/parties/action-supermarkets-pty-ltd/action-supermarkets-pty-ltd  /parties/metcash/metcash  301
+/parties/metcash-limited/metcash-limited  /parties/metcash/metcash  301
+/parties/houma-holdings-pty-ltd/houma-holdings-pty-ltd  /parties/new-england-motor-group/new-england-motor-group  301
+/parties/next-capital-pty-limited/next-capital-pty-limited  /parties/next-capital/next-capital  301
+/parties/sunliner-holdings-pty-ltd/sunliner-holdings-pty-ltd  /parties/night-owl-group/night-owl-group  301
+/parties/wintime-nominees-pty-ltd/wintime-nominees-pty-ltd  /parties/night-owl-group/night-owl-group  301
+/parties/pemba-capital-partners-pty-limited/pemba-capital-partners-pty-limited  /parties/pemba-capital-fund-iii-lp/pemba-capital  301
+/parties/perpetual-corporate-trust-limited/perpetual-corporate-trust-limited  /parties/perpetual/perpetual  301
+/parties/the-trust-company-australia-limited/the-trust-company-australia-limited  /parties/perpetual/perpetual  301
+/parties/the-trust-company-limited/the-trust-company-limited  /parties/perpetual/perpetual  301
+/parties/platinum-equity-advisors-llc-2/platinum-equity-advisors-llc  /parties/platinum-equity/platinum-equity  301
+/parties/platinum-equity-llc/platinum-equity-llc  /parties/platinum-equity/platinum-equity  301
+/parties/public-sector-pension-investment-board/public-sector-pension-investment-board  /parties/psp-investments/psp-investments  301
+/parties/qpe-no-7a-pty-limited/qpe-no-7a-pty-limited  /parties/quadrant-private-equity/quadrant-private-equity  301
+/parties/ma-redcape-hotel-fund-re-limited/ma-redcape-hotel-fund-re-limited  /parties/redcape-fund/redcape-fund  301
+/parties/redcape-hospitality-pty-ltd/redcape-hospitality-pty-ltd  /parties/redcape-fund/redcape-fund  301
+/parties/rio-tinto-limited/rio-tinto-limited  /parties/rio-tinto-aluminium-limited/rio-tinto  301
+/parties/russell-investment-group-pty-ltd/russell-investment-group-pty-ltd  /parties/russell-investments/russell-investments  301
+/parties/scentre-alliances-pty-limited/scentre-alliances-pty-limited  /parties/scentre-group/scentre-group  301
+/parties/scentre-group-limited/scentre-group-limited  /parties/scentre-group/scentre-group  301
+/parties/seidler-equity-australia-ii-lp/seidler-equity-australia-ii-lp  /parties/seidler-equity/seidler-equity  301
+/parties/sojitz-alumina-pty-ltd/sojitz-alumina-pty-ltd  /parties/sojitz/sojitz  301
+/parties/sojitz-development-pty-ltd/sojitz-development-pty-ltd  /parties/sojitz/sojitz  301
+/parties/south32-aluminium-raa-pty-ltd/south32-aluminium-raa-pty-ltd  /parties/south32/south32  301
+/parties/south32-aluminium-worsley-pty-ltd/south32-aluminium-worsley-pty-ltd  /parties/south32/south32  301
+/parties/south32-worsley-alumina-pty-ltd/south32-worsley-alumina-pty-ltd  /parties/south32/south32  301
+/parties/migaloo-qld-pty-ltd/migaloo-qld-pty-ltd  /parties/star-hotels-group/star-hotels-group  301
+/parties/schf-pty-ltd/schf-pty-ltd  /parties/star-hotels-group/star-hotels-group  301
+/parties/sgl-hotels-pty-ltd/sgl-hotels-pty-ltd  /parties/star-hotels-group/star-hotels-group  301
+/parties/star-consolidated-holdings-pty-ltd/star-consolidated-holdings-pty-ltd  /parties/star-hotels-group/star-hotels-group  301
+/parties/steadfast-group-ltd/steadfast-group-ltd  /parties/steadfast-group/steadfast-group  301
+/parties/stockland-corporation-ltd/stockland-corporation-ltd  /parties/stockland/stockland  301
+/parties/tasmea-limited/tasmea-limited  /parties/tasmea/tasmea  301
+/parties/tdr-capital-llp/tdr-capital-llp  /parties/tdr-capital/tdr-capital  301
+/parties/retail-employees-superannuation-trust/retail-employees-superannuation-trust  /parties/the-trustee-for-retail-employees-superannuation-trust/rest-retail-employees-superannuation-trust  301
+/parties/drovers-vet-hospital-pty-ltd/drovers-vet-hospital-pty-ltd  /parties/vets-central-holdings-pty-ltd/vets-central-holdings-pty-ltd  301
+/parties/ingwe-consulting-pty-ltd/ingwe-consulting-pty-ltd  /parties/vets-central-holdings-pty-ltd/vets-central-holdings-pty-ltd  301
+/parties/kings-road-veterinary-surgery-pty-ltd/kings-road-veterinary-surgery-pty-ltd  /parties/vets-central-holdings-pty-ltd/vets-central-holdings-pty-ltd  301
+/parties/mistycat-pty-ltd/mistycat-pty-ltd  /parties/vets-central-holdings-pty-ltd/vets-central-holdings-pty-ltd  301
+/parties/northern-beaches-veterinary-hospital-pty-ltd/northern-beaches-veterinary-hospital-pty-ltd  /parties/vets-central-holdings-pty-ltd/vets-central-holdings-pty-ltd  301
+/parties/vc-hamilton-wa-pty-ltd/vc-hamilton-wa-pty-ltd  /parties/vets-central-holdings-pty-ltd/vets-central-holdings-pty-ltd  301
+/parties/waymark-hotel-group-pty-ltd/waymark-hotel-group-pty-ltd  /parties/waymark-hotels-group/waymark-hotels-group  301
+/parties/fabcot-pty-ltd/fabcot-pty-ltd  /parties/woolworths-group/woolworths-group  301
+/parties/woolworths-group-limited/woolworths-group-limited  /parties/woolworths-group/woolworths-group  301
+/parties/zagame-automotive-group-pty-ltd/zagame-automotive-group-pty-ltd  /parties/zagame-automotive-group/zagame-automotive-group  301
+
 # Redirect old /matters/ document paths to /mergers/
 /matters/*  /mergers/:splat  301
 
@@ -29,5 +144,5 @@
 /parties/anz-hospitals-pty-ltd/*  /parties/healthscope/healthscope  301
 
 # Rest's trustee company, likewise, before it was grouped with the fund
-/parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees    /parties/the-trustee-for-retail-employees-superannuation-trust  301
-/parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees/*  /parties/the-trustee-for-retail-employees-superannuation-trust  301
+/parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees    /parties/the-trustee-for-retail-employees-superannuation-trust/rest-retail-employees-superannuation-trust  301
+/parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees/*  /parties/the-trustee-for-retail-employees-superannuation-trust/rest-retail-employees-superannuation-trust  301

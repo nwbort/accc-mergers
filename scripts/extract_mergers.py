@@ -26,7 +26,12 @@ from scripts.parse.parse_questionnaire import (
 from scripts.normalization import clean_merger_name, normalize_determination, normalize_dashes
 from scripts.constants.site import REPO, mergers_fyi_url
 # Aliased: main() keeps the result in a local of the bare name.
-from scripts.cutoff import is_waiver_merger, parse_matter_ids, skipped_merger_ids as cutoff_skipped_merger_ids
+from scripts.cutoff import (
+    CASE_NUMBER,
+    is_waiver_merger,
+    parse_matter_ids,
+    skipped_merger_ids as cutoff_skipped_merger_ids,
+)
 from scripts import document_versions
 from scripts.merger_filters import load_mergers, save_mergers
 from scripts.date_utils import parse_text_to_iso, parse_iso_datetime
@@ -1703,6 +1708,24 @@ def get_merger_id_from_file(filepath):
     return match.group(1) if match else None
 
 
+def _merger_id_for_page(filepath):
+    """Which matter a stored page is for, whether or not the page still says.
+
+    The scraper names a page ``{matter number}.html``, so one that can't be
+    read, or whose markup no longer matches ``get_merger_id_from_file``, is
+    still known by its filename. ``None`` for a page the scraper found no
+    matter number on, which it names after the page's link instead.
+    """
+    try:
+        merger_id = get_merger_id_from_file(filepath)
+    except (OSError, UnicodeDecodeError):
+        merger_id = None
+    if merger_id:
+        return merger_id
+    stem = os.path.splitext(os.path.basename(filepath))[0]
+    return stem if CASE_NUMBER.match(stem) else None
+
+
 def _questionnaire_reference_dates(mergers_by_id):
     """``{merger_id: YYYY-MM-DD}`` of each matter's earliest notification date.
 
@@ -2556,6 +2579,29 @@ def run_parse_merger_file(task):
     return parse_merger_file(*task)
 
 
+def _collect_parsed(tasks, results):
+    """The parsed record for each task, or the stored one where parsing failed.
+
+    ``parse_merger_file`` returns ``None`` on any exception, and a record with
+    no ``merger_id`` for a page whose markup it doesn't recognise. Dropping the
+    matter then would take it out of ``mergers.json``, and so off the site,
+    until someone noticed; keeping what the last run stored only leaves it out
+    of date. Either way the page needs looking at, hence the annotation.
+    """
+    collected = []
+    for (filepath, stored, *_), parsed in zip(tasks, results):
+        if parsed and parsed.get('merger_id'):
+            collected.append(parsed)
+        elif stored is not None:
+            collected.append(stored)
+            print(f"::warning::{filepath} could not be parsed; kept the stored record for "
+                  f"{stored['merger_id']}")
+        else:
+            print(f"::warning::{filepath} could not be parsed, and there is no stored "
+                  "record to fall back on; the matter is missing")
+    return collected
+
+
 def run_pdf_enrichment(all_mergers_data, frozen_events_mergers):
     """Run the PDF-parsing enrichment pass over ``all_mergers_data`` in place.
 
@@ -2684,23 +2730,19 @@ def main():
         if filename.endswith(".html")
     ]
 
-    all_mergers_data = []
-    processed_merger_ids = set()
-
     # 5. Use a ProcessPoolExecutor to run parsing in parallel
     with ProcessPoolExecutor() as executor:
         # Create a list of arguments for parse_merger_file
         tasks = []
         for fp in filepaths:
-            merger_id = get_merger_id_from_file(fp)
+            merger_id = _merger_id_for_page(fp)
             if merger_id:
                 # Skip mergers past cutoff unless --all is specified
                 if merger_id in skipped_merger_ids:
                     continue
                 tasks.append((fp, existing_mergers.get(merger_id), frozen_events_mergers, field_overrides))
-                processed_merger_ids.add(merger_id)
             else:
-                print(f"Warning: Could not extract merger_id from {fp}", file=sys.stderr)
+                print(f"::warning::{fp} has no matter ID, on the page or in its name; skipped")
 
         # Most tasks are now fast (cached determination data, no PDF re-parse),
         # so per-task IPC dominates with the default chunksize=1. Send tasks
@@ -2709,8 +2751,9 @@ def main():
         chunksize = max(1, len(tasks) // (worker_count * 4))
         results = executor.map(run_parse_merger_file, tasks, chunksize=chunksize)
 
-        # 6. Collect valid results, filtering out any None values from failed parses
-        all_mergers_data = [data for data in results if data is not None]
+        # 6. Collect the results, falling back to the stored record where a
+        #    page failed to parse
+        all_mergers_data = _collect_parsed(tasks, results)
 
     # 7. Preserve skipped mergers from existing data (they remain in output unchanged)
     for merger_id in skipped_merger_ids:

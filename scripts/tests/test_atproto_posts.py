@@ -832,6 +832,17 @@ def test_a_second_remedy_offer_whose_state_was_lost_is_not_posted_again(first_of
     assert entry["recovered"] is True and entry["uri"].endswith("/2")
 
 
+def test_two_offers_whose_state_was_lost_each_recover_their_own_post(first_offer_posted):
+    main([])
+    posted = load_state()["posted"]
+    own = {key: posted[key]["uri"] for key in (OFFER_1, OFFER_2)}
+    forget(OFFER_1, OFFER_2)
+    assert main([]) == 0
+    assert len(first_offer_posted.posts) == 2
+    posted = load_state()["posted"]
+    assert {key: posted[key]["uri"] for key in own} == own
+
+
 def test_one_post_is_not_recovered_for_two_offers_in_the_same_run(first_offer_posted):
     # The first offer's state was lost, and the second has never been posted.
     forget(OFFER_1)

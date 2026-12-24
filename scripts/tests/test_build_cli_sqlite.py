@@ -246,9 +246,15 @@ class TestDetermination:
         assert rows["MN-1"] == (expected,)
 
     def test_has_conditions_column(self, tmp_path):
-        bundle = {"mergers": [_merger("MN-1", has_conditions=True), _merger("MN-2")]}
+        bundle = {"mergers": [
+            _merger("MN-1", has_conditions=True, accc_determination="Approved"),
+            _merger("MN-2", accc_determination="Approved"),
+            # A stale flag, which the site doesn't show either.
+            _merger("MN-3", has_conditions=True, accc_determination="Not approved"),
+            _merger("MN-4", has_conditions=True),
+        ]}
         rows = _rows(tmp_path, bundle, "has_conditions")
-        assert rows == {"MN-1": (1,), "MN-2": (0,)}
+        assert rows == {"MN-1": (1,), "MN-2": (0,), "MN-3": (0,), "MN-4": (0,)}
 
 
 class TestPreNotificationSummary:

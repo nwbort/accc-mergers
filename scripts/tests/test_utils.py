@@ -363,6 +363,10 @@ class TestNormalizeDetermination:
             ("Not\xa0approved", "Not approved"),
             ("Not  approved", "Not approved"),
             ("Not\napproved", "Not approved"),
+            ("Not-approved", "Not approved"),
+            ("ACCC DeterminationNot approved", "Not approved"),
+            ("Unapproved", "Not approved"),
+            ("Disapproved", "Not approved"),
         ],
     )
     def test_mixed_and_upper_case_determinations(self, raw, expected):
