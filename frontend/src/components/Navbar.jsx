@@ -164,6 +164,14 @@ function Navbar({ onOpenSearch }) {
     return () => root.style.removeProperty('--bottom-bar');
   }, [isHamburger]);
 
+  // How much of the top of the page the bar covers: nothing while it is slid
+  // away. What pins itself under the bar (IndustryMergerGroups) sits at this.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--top-bar', isVisible ? '4rem' : '0px');
+    return () => root.style.removeProperty('--top-bar');
+  }, [isVisible]);
+
   // The "More" sheet closes on Escape (focus back to its button) and on a
   // press anywhere outside it.
   useEffect(() => {
