@@ -472,6 +472,11 @@
       "canonical_name": "Royal Automobile Club of Queensland Limited",
       "members": [
         {
+          "name": "RACQ OPERATIONS PTY LTD",
+          "identifier": "80 009 663 414",
+          "identifier_type": "ABN"
+        },
+        {
           "name": "Royal Automobile Club of Queensland Limited",
           "identifier": "72 009 660 575",
           "identifier_type": "ABN"
@@ -483,9 +488,7 @@
         }
       ],
       "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
+        "acquirer": [
           {
             "merger_id": "WA-70059",
             "merger_name": "RACQ Operations \u2013 remaining shares in GEM Energy",
@@ -497,7 +500,10 @@
             "phase": "Waiver",
             "notification_date": "2026-12-07T12:00:00Z",
             "determination_date": "2026-12-23T12:00:00Z"
-          },
+          }
+        ],
+        "target": [],
+        "other": [
           {
             "merger_id": "WA-70015",
             "merger_name": "Bendigo and Adelaide Bank \u2013 RACQ Bank",

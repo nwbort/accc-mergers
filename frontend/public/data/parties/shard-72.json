@@ -2,6 +2,58 @@
   "shard": 114,
   "shard_count": 256,
   "parties": {
+    "boa-hydraulics": {
+      "id": "boa-hydraulics",
+      "canonical_name": "BOA Hydraulics",
+      "members": [
+        {
+          "name": "BOA HYDRAULICS PTY LTD",
+          "identifier": "55 652 812 676",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "HoseFast Limited",
+          "identifier": "NZ Company number 8963390",
+          "identifier_type": null
+        },
+        {
+          "name": "Silverline Group Limited",
+          "identifier": "NZ Company number 3753040",
+          "identifier_type": null
+        }
+      ],
+      "mergers": {
+        "acquirer": [],
+        "target": [
+          {
+            "merger_id": "WA-90051",
+            "merger_name": "Five V Capital - BOA Hydraulics",
+            "is_waiver": true,
+            "status": "Assessment completed",
+            "determination": "Approved",
+            "has_conditions": false,
+            "under_appeal": false,
+            "phase": "Waiver",
+            "notification_date": "2026-12-10T12:00:00Z",
+            "determination_date": "2026-12-23T12:00:00Z"
+          }
+        ],
+        "other": []
+      },
+      "merger_count": 1,
+      "phase_1_count": 0,
+      "phase_2_count": 0,
+      "waiver_count": 1,
+      "active_count": 0,
+      "phase_duration": null,
+      "waiver_duration": {
+        "average_days": 13.0,
+        "median_days": 13,
+        "average_business_days": 8.0,
+        "median_business_days": 8,
+        "completed_count": 1
+      }
+    },
     "egym-se": {
       "id": "egym-se",
       "canonical_name": "Egym Se",

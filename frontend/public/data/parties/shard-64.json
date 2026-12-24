@@ -224,48 +224,6 @@
       },
       "waiver_duration": null
     },
-    "madison-dearborn-partners-llc": {
-      "id": "madison-dearborn-partners-llc",
-      "canonical_name": "Madison Dearborn Partners, LLC",
-      "members": [
-        {
-          "name": "Madison Dearborn Partners, LLC",
-          "identifier": "File number  2980019",
-          "identifier_type": null
-        }
-      ],
-      "mergers": {
-        "acquirer": [],
-        "target": [],
-        "other": [
-          {
-            "merger_id": "WA-35066",
-            "merger_name": "Madison Dearborn Partners \u2013 Peli BioPharma",
-            "is_waiver": true,
-            "status": "Assessment completed",
-            "determination": "Approved",
-            "has_conditions": false,
-            "under_appeal": false,
-            "phase": "Waiver",
-            "notification_date": "2026-12-08T12:00:00Z",
-            "determination_date": "2026-12-23T12:00:00Z"
-          }
-        ]
-      },
-      "merger_count": 1,
-      "phase_1_count": 0,
-      "phase_2_count": 0,
-      "waiver_count": 1,
-      "active_count": 0,
-      "phase_duration": null,
-      "waiver_duration": {
-        "average_days": 15.0,
-        "median_days": 15,
-        "average_business_days": 10.0,
-        "median_business_days": 10,
-        "completed_count": 1
-      }
-    },
     "novartis-pharmaceuticals-australia-pty-limited": {
       "id": "novartis-pharmaceuticals-australia-pty-limited",
       "canonical_name": "Novartis Pharmaceuticals Australia Pty Limited",
