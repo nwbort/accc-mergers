@@ -759,7 +759,15 @@ export default function prerenderMergers() {
       setStaticFooter(componentPages?.footer);
       setStaticNavbars(componentPages?.navbars);
       const standardSiteFile = join(root, STANDARD_SITE_STATE);
-      setStandardSite(existsSync(standardSiteFile) ? readJson(standardSiteFile) : null);
+      let standardSiteData = null;
+      if (existsSync(standardSiteFile)) {
+        try {
+          standardSiteData = readJson(standardSiteFile);
+        } catch (err) {
+          this.warn(`prerender: skipping malformed ${STANDARD_SITE_STATE}: ${err.message}`);
+        }
+      }
+      setStandardSite(standardSiteData);
       if (standardSite) {
         // The other half of the publication's verification: its AT-URI as the
         // whole body, no trailing newline.

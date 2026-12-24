@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import BellIcon from './BellIcon';
 import TrackButton from './TrackButton';
 import { useTracking } from '../context/TrackingContext';
@@ -5,17 +6,19 @@ import { useTracking } from '../context/TrackingContext';
 const TITLE = 'Get notified when a new merger is filed or a determination is published in this industry';
 
 /**
- * Track / stop tracking one industry, wherever an industry is shown: its own
- * page, the /industries table and the merger list's industry matches.
- *
- * `compact` drops the word on phones, leaving the bell. `iconOnly` is the
- * bare bell a merger card carries (MergerListCard), on a white disc while
- * tracked, for the industry tiles above those cards.
+ * Pure presentation for tracking one industry, memoised so tables with hundreds
+ * of rows can pass a primitive `tracked` boolean instead of subscribing every
+ * row to TrackingContext.
  */
-function IndustryTrackButton({ code, name, compact = false, iconOnly = false }) {
-  const { isIndustryTracked, toggleIndustryTracking } = useTracking();
-  const tracked = isIndustryTracked(code);
-  const toggle = () => toggleIndustryTracking(code, name);
+export const IndustryTrackControl = memo(function IndustryTrackControl({
+  code,
+  name,
+  tracked,
+  onToggle,
+  compact = false,
+  iconOnly = false,
+}) {
+  const toggle = () => onToggle(code, name);
   const trackLabel = `Track ${name} for new filings and determinations`;
   const untrackLabel = `Stop tracking ${name}`;
 
@@ -48,6 +51,28 @@ function IndustryTrackButton({ code, name, compact = false, iconOnly = false }) 
       activeAriaLabel={untrackLabel}
       inactiveAriaLabel={trackLabel}
       title={TITLE}
+    />
+  );
+});
+
+/**
+ * Track / stop tracking one industry, wherever an industry is shown: its own
+ * page, the /industries table and the merger list's industry matches.
+ *
+ * `compact` drops the word on phones, leaving the bell. `iconOnly` is the
+ * bare bell a merger card carries (MergerListCard), on a white disc while
+ * tracked, for the industry tiles above those cards.
+ */
+function IndustryTrackButton({ code, name, compact = false, iconOnly = false }) {
+  const { isIndustryTracked, toggleIndustryTracking } = useTracking();
+  return (
+    <IndustryTrackControl
+      code={code}
+      name={name}
+      tracked={isIndustryTracked(code)}
+      onToggle={toggleIndustryTracking}
+      compact={compact}
+      iconOnly={iconOnly}
     />
   );
 }

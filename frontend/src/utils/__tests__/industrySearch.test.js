@@ -49,4 +49,30 @@ describe('matchIndustries', () => {
   it('copes with data generated before the broader levels were added', () => {
     expect(matchIndustries({ industries: DATA.industries }, 'liquor')).toHaveLength(1);
   });
+
+  it('treats hyphens and brackets as word breaks in both the query and the name', () => {
+    const data = {
+      industries: [
+        { code: '3020', name: 'Non-Residential Building Construction', merger_count: 3 },
+        { code: '5420', name: 'Software Publishing (except Internet)', merger_count: 1 },
+      ],
+    };
+    const c = (q) => matchIndustries(data, q).map((i) => i.code);
+    expect(c('non-residential')).toEqual(['3020']);
+    expect(c('residential')).toEqual(['3020']);
+    expect(c('except')).toEqual(['5420']);
+  });
+
+  it('does not show a directly tagged ancestor beside its broader entry twice', () => {
+    // Subdivision 27 tagged directly (count 1) while `broader` deliberately
+    // leaves it out in favour of the same-named class 2700.
+    const data = {
+      industries: [
+        { code: '27', name: 'Gas Supply', merger_count: 1 },
+        { code: '2700', name: 'Gas Supply', merger_count: 2 },
+      ],
+      broader: [{ code: 'D', name: 'Electricity, Gas, Water and Waste Services', level: 'division', merger_count: 30 }],
+    };
+    expect(matchIndustries(data, 'gas').map((i) => i.code)).toEqual(['D', '2700']);
+  });
 });

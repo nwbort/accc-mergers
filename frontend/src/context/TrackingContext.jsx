@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { createContext, useContext, useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import { API_ENDPOINTS } from '../config';
 import { pingFeatureEvent, trackIndustryEvent, trackMergerEvent } from '../utils/trackEvent';
 import { fetchIndustryNode } from '../utils/industryNode';
@@ -537,8 +537,10 @@ export function TrackingProvider({ children }) {
     }
   }, [autoTrackedPhase2Ids]);
 
-  // Persist tracked mergers to localStorage
-  useEffect(() => {
+  // Persist tracked mergers to localStorage. useLayoutEffect (not useEffect)
+  // so flushSync() during pagehide in NotificationPanel flushes the write
+  // synchronously before the browser tears down the page.
+  useLayoutEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.TRACKED_MERGERS, JSON.stringify(trackedMergerIds));
     } catch (e) {
@@ -546,8 +548,8 @@ export function TrackingProvider({ children }) {
     }
   }, [trackedMergerIds]);
 
-  // Persist tracked industries to localStorage
-  useEffect(() => {
+  // Persist tracked industries to localStorage (same flushSync rationale).
+  useLayoutEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.TRACKED_INDUSTRIES, JSON.stringify(trackedIndustries));
     } catch (e) {

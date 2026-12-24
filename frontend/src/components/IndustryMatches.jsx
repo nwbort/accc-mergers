@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import IndustryTrackButton from './IndustryTrackButton';
 import { useFetchData } from '../hooks/useFetchData';
@@ -16,8 +16,6 @@ const INITIAL = 3;
  * The industries a merger-list search (or its industry filter) names, above
  * the mergers themselves, each linking to its page with its own Track button.
  * Nothing at all when none match, as for most searches: a company or a deal.
- *
- * Give it a `key` of the search, so a new one starts folded again.
  */
 function IndustryMatches({ query, division }) {
   const [cacheKey, url] = industriesListFetch();
@@ -25,7 +23,13 @@ function IndustryMatches({ query, division }) {
   // in with the results instead of pushing them down a moment later. Without
   // the file the list simply has no industries.
   const { data } = useFetchData(url, { cacheKey });
+  const searchKey = `${query}|${division}`;
+  const [prevSearchKey, setPrevSearchKey] = useState(searchKey);
   const [expanded, setExpanded] = useState(false);
+  if (prevSearchKey !== searchKey) {
+    setPrevSearchKey(searchKey);
+    setExpanded(false);
+  }
   const matches = useMemo(() => matchIndustries(data, query, division), [data, query, division]);
 
   if (!matches.length) return null;
@@ -75,4 +79,4 @@ function IndustryMatches({ query, division }) {
   );
 }
 
-export default IndustryMatches;
+export default memo(IndustryMatches);

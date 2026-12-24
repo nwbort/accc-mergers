@@ -7,6 +7,10 @@ const breadth = (industry) => LEVELS.indexOf(industry.level ?? 'class');
 // Shorter than this, a word is still being typed and starts half the names.
 const MIN_TOKEN = 3;
 
+// Punctuation other than a space counts as a word break on both sides
+// ("Non-Residential" matches "non-residential", "(except Internet" matches "except").
+const PUNCT_RE = /[(),/-]/g;
+
 /**
  * The industries a merger-list search names, busiest first.
  *
@@ -23,11 +27,24 @@ const MIN_TOKEN = 3;
  *   the division itself is the match
  */
 export function matchIndustries(data, query, division = '') {
+  const rawQuery = (query || '').trim();
+  if (!rawQuery && !division) return [];
+
+  const tokens = tokenize(rawQuery.replace(PUNCT_RE, ' '));
+  const hasBroader = Array.isArray(data?.broader);
   const byCode = new Map();
-  for (const i of data?.industries || []) byCode.set(i.code, i);
+  for (const i of data?.industries || []) {
+    // When `broader` is present, it owns every non-class code that should
+    // appear in search (with full subtree counts and redundant same-name
+    // ancestors already removed). Skipping non-class entries here keeps a
+    // suppressed ancestor that happened to be tagged directly (e.g.
+    // subdivision 27 "Gas Supply" alongside class 2700) from leaking back in
+    // with its direct-only count.
+    if (hasBroader && i.code.length < 4) continue;
+    byCode.set(i.code, i);
+  }
   for (const b of data?.broader || []) byCode.set(b.code, b);
 
-  const tokens = tokenize(query || '');
   if (!tokens.length) {
     const chosen = division && byCode.get(division);
     return chosen ? [chosen] : [];
@@ -38,8 +55,7 @@ export function matchIndustries(data, query, division = '') {
     matches = (i) => i.code.startsWith(tokens[0]);
   } else if (tokens.some((t) => t.length >= MIN_TOKEN)) {
     matches = (i) => {
-      // Punctuation other than a space counts as a break: "(except Internet".
-      const name = ` ${i.name.toLowerCase().replace(/[(),/-]/g, ' ')}`;
+      const name = ` ${i.name.toLowerCase().replace(PUNCT_RE, ' ')}`;
       return tokens.every((t) => name.includes(` ${t}`));
     };
   } else {

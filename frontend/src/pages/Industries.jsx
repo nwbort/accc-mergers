@@ -2,12 +2,13 @@ import { useState, Fragment } from 'react';
 import { useSearchParams } from 'react-router';
 import LoadingSpinner, { Spinner } from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
-import IndustryTrackButton from '../components/IndustryTrackButton';
+import { IndustryTrackControl } from '../components/IndustryTrackButton';
 import IndustryMergerGroups from '../components/IndustryMergerGroups';
 import Treemap from '../components/Treemap';
 import SearchInput from '../components/SearchInput';
 import SegmentedToggle from '../components/SegmentedToggle';
 import SEO from '../components/SEO';
+import { useTracking } from '../context/TrackingContext';
 import { dataCache } from '../utils/dataCache';
 import { fetchIndustryNode } from '../utils/industryNode';
 import { useFetchData } from '../hooks/useFetchData';
@@ -41,6 +42,12 @@ function Industries() {
   const [industriesListKey, industriesListUrl] = industriesListFetch();
   const { data: industriesData, loading, error } = useFetchData(industriesListUrl, { cacheKey: industriesListKey });
   const [searchParams, setSearchParams] = useSearchParams();
+  // Read tracking state once here and hand each row's button a plain boolean,
+  // rather than having every button subscribe to TrackingContext itself (each
+  // subscription re-renders on *any* tracking change, merger or industry).
+  // IndustryTrackControl is memoised, so on a toggle only the button whose
+  // `tracked` flipped re-renders.
+  const { isIndustryTracked, toggleIndustryTracking } = useTracking();
   const matterType = MATTER_TYPES[searchParams.get('type')] ? searchParams.get('type') : 'all';
   const typeConfig = MATTER_TYPES[matterType];
   const setMatterType = (value) => {
@@ -307,7 +314,13 @@ function Industries() {
                       </div>
                     </td>
                     <td className="py-4 pr-4 sm:pr-6 text-right" onClick={(e) => e.stopPropagation()}>
-                      <IndustryTrackButton code={industry.code} name={industry.name} compact />
+                      <IndustryTrackControl
+                        code={industry.code}
+                        name={industry.name}
+                        tracked={isIndustryTracked(industry.code)}
+                        onToggle={toggleIndustryTracking}
+                        compact
+                      />
                     </td>
                   </tr>
                   {isExpanded && (

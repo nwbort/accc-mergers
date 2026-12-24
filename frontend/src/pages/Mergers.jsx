@@ -534,7 +534,7 @@ function Mergers() {
           )}
         </div>
 
-        <IndustryMatches key={`${urlSearch}|${industryFilter}`} query={urlSearch} division={industryFilter} />
+        <IndustryMatches query={urlSearch} division={industryFilter} />
 
         {/* Results count, view & sort */}
         {/* One line at every width: on phones the count drops to "50 of

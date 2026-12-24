@@ -390,11 +390,16 @@ function NotificationPanel({ isOpen, onClose }) {
     });
   }, []);
 
+  const findTrackedCard = (key) => (
+    [...(panelRef.current?.querySelectorAll('[data-tracked]') ?? [])]
+      .find((el) => el.dataset.tracked === key)
+  );
+
   const startUntrack = (key, untrack) => {
     clearTimeout(pendingRef.current.get(key)?.timer);
     const timer = setTimeout(() => {
       // The focused Undo is about to go: keep focus in the panel.
-      const card = panelRef.current?.querySelector(`[data-tracked="${key}"]`);
+      const card = findTrackedCard(key);
       if (card?.contains(document.activeElement)) panelRef.current.focus({ preventScroll: true });
       untrack();
       cancelUntrack(key);
@@ -405,11 +410,16 @@ function NotificationPanel({ isOpen, onClose }) {
 
   // Reloading, closing or leaving the page takes Undo with it, so untrack
   // straight away. Going hidden counts too: a phone can end a background tab
-  // without another event. flushSync because there may be no later render:
-  // it has TrackingContext save to localStorage before the page goes.
+  // without another event. flushSync runs TrackingContext's useLayoutEffect
+  // synchronously so localStorage is written before the page goes.
   useEffect(() => {
     const commitAll = () => {
       if (pendingRef.current.size === 0) return;
+      const pendingKeys = [...pendingRef.current.keys()];
+      const active = document.activeElement;
+      if (active && pendingKeys.some((key) => findTrackedCard(key)?.contains(active))) {
+        panelRef.current?.focus({ preventScroll: true });
+      }
       flushSync(() => {
         [...pendingRef.current].forEach(([key, { untrack }]) => {
           untrack();
@@ -431,6 +441,7 @@ function NotificationPanel({ isOpen, onClose }) {
   // Untracked from its own page in the meantime: drop the timer, or tracking it
   // again there would be undone when the timer ran out.
   useEffect(() => {
+    if (untrackingKeys.size === 0) return;
     const tracked = new Set([
       ...trackedMergerIds.map((id) => `merger:${id}`),
       ...trackedIndustries.map((ind) => `industry:${ind.code}`),
