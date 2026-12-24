@@ -65,6 +65,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          # The branch as it is now, not as it was when this run was triggered
+          # (the default). A run queued behind another in the concurrency group
+          # above would otherwise start from before that run's commit, and
+          # conflict with it when it came to push its own.
+          ref: ${{ github.ref }}
 
       # Before/after snapshot for the watchlist check below.
       - name: Snapshot merger data for watchlist diff
