@@ -137,15 +137,20 @@ async function loadMerger(matterId, origin, env) {
   try {
     const dataUrl = new URL(`/data/mergers/${matterId}.json`, origin);
     const resp = await env.ASSETS.fetch(new Request(dataUrl.toString()));
-    if (!resp.ok) return null;
+    if (!resp.ok) {
+      await resp.body?.cancel();
+      return null;
+    }
     return await resp.json();
   } catch {
     return null;
   }
 }
 
-async function serveOgPage(matterId, origin, env) {
-  const merger = await loadMerger(matterId, origin, env);
+async function serveOgPage(matterId, origin, env, prefetchedMerger = undefined) {
+  const merger = prefetchedMerger !== undefined
+    ? prefetchedMerger
+    : await loadMerger(matterId, origin, env);
   if (!merger) return null;
   // Canonical URL includes the readable slug derived from the merger name, so
   // it matches what the SPA renders and what the sitemap lists.
@@ -234,15 +239,35 @@ function retiredDocumentTarget(path, matterId, merger) {
 // for those the asset lookup misses and Pages answers with the SPA shell rather
 // than a 404. Treat "didn't come back as a PDF" as the miss, and fall back to
 // the document's source URL so the link still resolves for the reader.
-async function locatePdf(path, matterId, origin, env) {
+//
+// When `forwardRequest` is passed (the `?raw=1` path), forward HEAD and
+// Range / If-None-Match / If-Modified-Since to ASSETS so cold misses and
+// revalidations still answer 206 / 304 / HEAD cleanly.
+async function locatePdf(path, matterId, origin, env, forwardRequest = null) {
   const assetUrl = new URL(path, origin);
-  const asset = await env.ASSETS.fetch(new Request(assetUrl.toString()));
+  let assetReq;
+  if (forwardRequest) {
+    const assetHeaders = new Headers();
+    for (const header of ['Range', 'If-None-Match', 'If-Modified-Since']) {
+      const value = forwardRequest.headers.get(header);
+      if (value) assetHeaders.set(header, value);
+    }
+    const method = forwardRequest.method === 'HEAD' ? 'HEAD' : 'GET';
+    assetReq = new Request(assetUrl.toString(), { method, headers: assetHeaders });
+  } else {
+    assetReq = new Request(assetUrl.toString());
+  }
+  const asset = await env.ASSETS.fetch(assetReq);
 
   const contentType = asset.headers.get('Content-Type') || '';
-  if (asset.ok && contentType.toLowerCase().includes('application/pdf')) {
+  if (
+    (forwardRequest && asset.status === 304)
+    || (asset.ok && contentType.toLowerCase().includes('application/pdf'))
+  ) {
     return { asset };
   }
 
+  await asset.body?.cancel();
   const merger = await loadMerger(matterId, origin, env);
   const retiredTarget = merger && retiredDocumentTarget(path, matterId, merger);
   if (retiredTarget) return { retiredTarget };
@@ -303,32 +328,39 @@ function notFoundResponse(matterId, displayName, merger) {
 
 const SLUG_PATH_RE = /^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/;
 
-// The 301 for a detail URL carrying a slug that isn't the matter's current
-// one, or null. Only `/mergers/{id}/{slug}` is considered, with a segment
-// shaped like something slugify() makes (letters, digits, hyphens), so a
-// document path — which always has an extension — never costs a data fetch.
-// The bare `/mergers/{id}` form is left alone: it is a route of its own, and
-// the URL shared by links that predate slugs. A matter with no detail file
-// passes through, to the SPA's own not-found handling.
+// Check whether a `/mergers/{id}/{slug}` URL carries a stale slug, returning
+// `{ redirect, merger }`. Returning the already-loaded `merger` lets bot
+// requests reuse it for `serveOgPage` without fetching and parsing the same
+// JSON asset twice.
+//
+// Only `/mergers/{id}/{slug}` is considered, with a segment shaped like
+// something slugify() makes (letters, digits, hyphens), so a document path —
+// which always has an extension — never costs a data fetch. The bare
+// `/mergers/{id}` form is left alone: it is a route of its own, and the URL
+// shared by links that predate slugs. A matter with no detail file passes
+// through, to the SPA's own not-found handling.
 //
 // The redirect is cached for a day rather than for good: a matter's name can
 // change again, even back, and a browser that kept an old 301 forever would
 // then loop between the two slugs.
-async function redirectStaleSlug(path, url, env) {
+async function checkStaleSlug(path, url, env) {
   const match = path.match(SLUG_PATH_RE);
-  if (!match) return null;
+  if (!match) return { redirect: null, merger: undefined };
   const matterId = match[1];
   const merger = await loadMerger(matterId, url.origin, env);
-  if (!merger?.merger_name) return null;
+  if (!merger?.merger_name) return { redirect: null, merger };
   const canonicalPath = mergerPath(matterId, merger.merger_name);
-  if (path === canonicalPath) return null;
-  return new Response(null, {
-    status: 301,
-    headers: {
-      Location: new URL(canonicalPath + url.search, url.origin).toString(),
-      'Cache-Control': 'public, max-age=86400',
-    },
-  });
+  if (path === canonicalPath) return { redirect: null, merger };
+  return {
+    redirect: new Response(null, {
+      status: 301,
+      headers: {
+        Location: new URL(canonicalPath + url.search, url.origin).toString(),
+        'Cache-Control': 'public, max-age=86400',
+      },
+    }),
+    merger,
+  };
 }
 
 // Room to spare: the longest prerendered <head> is about 27,000 characters, its
@@ -401,12 +433,12 @@ export async function onRequest(context) {
   if (SLUG_PATH_RE.test(path) && !isBotRequest(request)) {
     const page = await context.next();
     if (await isCurrentPage(page, path)) return page;
-    const redirect = await redirectStaleSlug(path, url, env);
+    const { redirect } = await checkStaleSlug(path, url, env);
     if (!redirect) return page;
     await page.body?.cancel();
     return redirect;
   }
-  const staleSlugRedirect = await redirectStaleSlug(path, url, env);
+  const { redirect: staleSlugRedirect, merger: prefetchedMerger } = await checkStaleSlug(path, url, env);
   if (staleSlugRedirect) return staleSlugRedirect;
 
   // For social/crawler bots hitting a merger detail page, serve a minimal
@@ -418,7 +450,7 @@ export async function onRequest(context) {
   const detailMatch = path.match(/^\/mergers\/((MN|WA)-\d+)(?:\/[^/]+)?\/?$/i);
   if (detailMatch && !path.toLowerCase().endsWith('.pdf') && isBotRequest(request)) {
     const matterId = detailMatch[1].toUpperCase();
-    const ogResponse = await serveOgPage(matterId, url.origin, env);
+    const ogResponse = await serveOgPage(matterId, url.origin, env, prefetchedMerger);
     if (ogResponse) return ogResponse;
     // Fall through if the merger data couldn't be fetched
   }
@@ -437,8 +469,9 @@ export async function onRequest(context) {
   const matterId = match[1].toUpperCase();
   const canonicalPath = canonicalisePath(path);
   const displayName = safeDecode(path.split('/').pop()).replace(/\.pdf$/i, '');
+  const isRaw = url.searchParams.has('raw');
 
-  const located = await locatePdf(path, matterId, url.origin, env);
+  const located = await locatePdf(path, matterId, url.origin, env, isRaw ? request : null);
   if (located.retiredTarget) {
     // Keeps ?raw, so the viewer, its embedded PDF and direct links all land
     // on the matching form of the surviving document.
@@ -453,7 +486,7 @@ export async function onRequest(context) {
 
   // If ?raw param is present, serve the actual PDF from static assets
   // (used by the embedded viewer and direct download links).
-  if (url.searchParams.has('raw')) {
+  if (isRaw) {
     return located.asset;
   }
 

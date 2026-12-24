@@ -346,6 +346,8 @@ async function addContact(email, env) {
     const errName = typeof errData?.name === "string" ? errData.name : "unknown";
     console.error("Resend API error:", resendResp.status, errName);
     if (resendResp.status !== 409) return false;
+  } else {
+    await resendResp.body?.cancel();
   }
   return true;
 }
@@ -454,6 +456,11 @@ async function sendConfirmationEmail(email, env) {
   if (!resp.ok) {
     const errData = await resp.json().catch(() => ({}));
     console.error("Resend send error:", resp.status, typeof errData?.name === "string" ? errData.name : "unknown");
+  } else {
+    // The success body isn't needed; cancel it so the connection is released
+    // promptly (unread bodies otherwise trigger a workerd warning and hold the
+    // subrequest open until GC), as addContact does.
+    await resp.body?.cancel();
   }
   return resp.ok;
 }

@@ -47,9 +47,9 @@ Secrets are never committed. Each `wrangler.toml` lists the
 touching `workers/**`, plus manual `workflow_dispatch`) walks every directory here and runs `npm ci`,
 `npm test --if-present`, then `npm run deploy:dry`. It finds Workers by
 globbing `workers/*/package.json`, so a new Worker directory following the
-layout above is picked up with no change to the workflow. Only
-`accc-register-watcher` has a test suite today; the others are still
-covered by the `deploy:dry` bundle-and-validate step.
+layout above is picked up with no change to the workflow. All three Workers
+have test suites and are also covered by the `deploy:dry` bundle-and-validate
+step.
 
 ## Deploying from GitHub
 

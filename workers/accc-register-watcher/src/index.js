@@ -145,6 +145,9 @@ export function isAllowedSender(address, allowedSendersVar) {
   // No allowlist configured — reject rather than accept-any, so a blank
   // ALLOWED_SENDERS can't silently let spoofed mail trigger pipeline runs.
   if (allowed.length === 0) return false;
+  // No authenticated address (authenticatedFrom gives "" then): never a match,
+  // and a null/undefined address would otherwise throw on .endsWith.
+  if (!address) return false;
 
   return allowed.some((entry) =>
     entry.startsWith("@") ? address.endsWith(entry) : address === entry
@@ -155,6 +158,13 @@ export default {
   async email(message, env, ctx) {
     const from = message.headers.get("from") || message.from;
     const subject = message.headers.get("subject") || "(no subject)";
+
+    // With no allowlist every sender is rejected anyway (see isAllowedSender),
+    // so say so before buffering and parsing the whole MIME message.
+    if (!(env.ALLOWED_SENDERS || "").trim()) {
+      console.warn("Ignoring email — ALLOWED_SENDERS is not configured");
+      return;
+    }
 
     // message.raw is the full raw MIME stream - parse it for the ordered header
     // fields the sender check needs and the body the matter IDs come from.
