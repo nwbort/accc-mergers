@@ -745,6 +745,7 @@ export default function prerenderMergers() {
   let outDir;
   let publicDir;
   let root;
+  let failed = false;
 
   return {
     name: 'prerender-mergers',
@@ -755,7 +756,13 @@ export default function prerenderMergers() {
       root = config.root;
       publicDir = config.publicDir;
     },
+    buildEnd(error) {
+      failed = Boolean(error);
+    },
     async closeBundle() {
+      // Rollup closes a failed build too, and an error thrown here (there is no
+      // index.html to read) would be reported in place of the real one.
+      if (failed) return;
       const template = readFileSync(join(outDir, 'index.html'), 'utf8');
       // Loaded first: every page's chrome carries the rendered footer.
       const componentPages = await loadComponentRenderer(root, (msg) => this.warn(msg));
