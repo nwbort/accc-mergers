@@ -1,4 +1,4 @@
-import { act, cleanup, configure, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Link, MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
@@ -302,13 +302,19 @@ describe('Mergers', () => {
     }
 
     it('filters and updates the URL once, after the reader pauses', async () => {
-      const user = userEvent.setup();
       const box = await renderSearch();
-      await user.type(box, 'retail');
+      // In one go: on a busy machine userEvent can take longer than the
+      // debounce between two keys, which is a pause.
+      for (const typed of ['r', 're', 'ret', 'reta', 'retai', 'retail']) {
+        fireEvent.change(box, { target: { value: typed } });
+      }
       expect(box).toHaveValue('retail');
       expect(await screen.findByText(shown('Showing 20 of 20 mergers'))).toBeInTheDocument();
       expect(urls).toEqual(['', '?q=retail']);
-      expect(sessionStorage.getItem('mergers_filter_params')).toBe('q=retail');
+      // Saved in an effect, which can run just after the results are shown.
+      await waitFor(() => {
+        expect(sessionStorage.getItem('mergers_filter_params')).toBe('q=retail');
+      });
     });
 
     it('keeps a word still being typed when a filter is picked', async () => {
