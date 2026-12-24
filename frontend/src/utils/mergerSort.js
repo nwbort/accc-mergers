@@ -42,9 +42,20 @@ const nameCollator = new Intl.Collator(undefined, { sensitivity: 'base', numeric
 // all tie on date. The register page's own modified time (to the second, with a
 // +10:00/+11:00 offset, hence parsed rather than string-compared) is the real
 // sequence within that day. Missing values sort as oldest.
+//
+// A page last modified well before the latest event can't be where that event
+// came from: it is a Tribunal or Federal Court one, which never touches the
+// ACCC's page. Its time says nothing about the day, so the matter leads the day
+// rather than trailing it. The two-day margin (from the event's midday UTC)
+// leaves alone a page the ACCC published the evening before the event's date.
+// scripts/generate/static_data/outputs/api.py mirrors this: keep in step.
+const OFF_REGISTER_MARGIN_MS = 48 * 60 * 60 * 1000;
+
 const modifiedMs = (m) => {
   const t = Date.parse(m.page_modified_datetime);
-  return Number.isNaN(t) ? 0 : t;
+  if (Number.isNaN(t)) return 0;
+  const event = Date.parse(m.latest_event_date);
+  return t < event - OFF_REGISTER_MARGIN_MS ? Number.MAX_SAFE_INTEGER : t;
 };
 
 export const sortMergers = (list, sortBy = DEFAULT_SORT) => {

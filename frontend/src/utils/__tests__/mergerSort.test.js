@@ -182,6 +182,18 @@ describe('SORT_FIELDS', () => {
       expect(names(sortMergers(dst, 'modified-desc'))).toEqual(['Later', 'Earlier']);
     });
 
+    it('leads the day with a matter whose event never touched its register page', () => {
+      // A Tribunal decision: the ACCC's page was last modified months before.
+      const tribunal = merger('Tribunal', { latest_event_date: day, page_modified_datetime: '2026-07-03T16:56:44+10:00' });
+      expect(names(sortMergers([...list, tribunal], 'modified-desc'))[0]).toBe('Tribunal');
+      expect(names(sortMergers([tribunal, ...list], 'modified-asc'))[3]).toBe('Tribunal');
+    });
+
+    it('does not mistake a page published the evening before for one', () => {
+      const eve = merger('EveningBefore', { latest_event_date: day, page_modified_datetime: '2026-09-30T22:17:20+10:00' });
+      expect(names(sortMergers([eve, ...list], 'modified-desc'))[3]).toBe('EveningBefore');
+    });
+
     it('never lets page modified time outrank a later event date', () => {
       const old = merger('OldEventEditedLate', {
         latest_event_date: '2026-09-01T12:00:00Z',

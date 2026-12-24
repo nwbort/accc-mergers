@@ -107,6 +107,20 @@ def test_page_modified_time_never_outranks_a_newer_event():
     ) == ["MN-ACTIVE", "MN-REWRITTEN"]
 
 
+def test_event_from_off_the_register_leads_its_day():
+    # A Tribunal decision leaves the ACCC's page untouched for months; a page
+    # published the evening before its event's date is an ordinary one.
+    day = "2026-12-22T12:00:00Z"
+    assert _ordered(
+        {"merger_id": "MN-EVE", "latest_event_date": day,
+         "page_modified_datetime": "2026-12-21T22:17:20+11:00"},
+        {"merger_id": "MN-REGISTER", "latest_event_date": day,
+         "page_modified_datetime": "2026-12-23T08:46:22+11:00"},
+        {"merger_id": "MN-TRIBUNAL", "latest_event_date": day,
+         "page_modified_datetime": "2026-09-03T16:56:44+10:00"},
+    ) == ["MN-TRIBUNAL", "MN-REGISTER", "MN-EVE"]
+
+
 def test_matters_without_events_or_modified_times_sort_last():
     assert _ordered(
         {"merger_id": "MN-NONE"},

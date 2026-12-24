@@ -78,16 +78,31 @@ def _entry(merger: dict) -> dict:
     return entry
 
 
+# How long before the latest event a page must have been last modified for the
+# event to have come from elsewhere (mirrors OFF_REGISTER_MARGIN_MS in
+# frontend/src/utils/mergerSort.js).
+OFF_REGISTER_MARGIN_SECONDS = 48 * 60 * 60
+
+
 def _modified_ts(entry: dict) -> float:
     """The register page's modified time as a timestamp, 0 when missing or unparseable.
 
     Parsed rather than string-compared: it carries a +10:00/+11:00 offset that
     changes across daylight saving.
+
+    A page last modified well before the latest event isn't where that event
+    came from: it is a Tribunal or Federal Court one, which never touches the
+    ACCC's page. Such a matter leads its day (infinity) rather than trailing it.
     """
     try:
-        return datetime.fromisoformat(entry.get("page_modified_datetime") or "").timestamp()
+        modified = datetime.fromisoformat(entry.get("page_modified_datetime") or "").timestamp()
     except ValueError:
         return 0.0
+    try:
+        event = datetime.fromisoformat(entry.get("latest_event_date") or "").timestamp()
+    except ValueError:
+        return modified
+    return float("inf") if modified < event - OFF_REGISTER_MARGIN_SECONDS else modified
 
 
 def recency_key(entry: dict) -> tuple:
