@@ -2933,25 +2933,44 @@ class TestParseFailureKeepsTheStoredRecord:
         assert extract_mergers._collect_parsed([('matters/new.html', None, set(), {})], [None]) == []
         assert 'the matter is missing' in capsys.readouterr().out
 
-    @pytest.mark.parametrize('page', [
-        b'\xff not UTF-8',                                # raises
-        b'<html><body>MN-00001, redesigned</body></html>',  # parses to nothing
-    ])
-    def test_main_does_not_drop_the_matter(self, tmp_path, monkeypatch, page):
+    def _extract(self, tmp_path, monkeypatch, filename, page):
+        """Run main() over one stored page: the real parser, in its real worker processes."""
         matters = tmp_path / 'data' / 'raw' / 'matters'
         matters.mkdir(parents=True)
-        (matters / 'acme.html').write_bytes(page)
+        (matters / filename).write_bytes(page)
         monkeypatch.chdir(tmp_path)
         monkeypatch.setattr(extract_mergers, 'MATTERS_DIR', str(matters))
-        monkeypatch.setattr(extract_mergers, 'get_merger_id_from_file', lambda path: 'MN-00001')
         monkeypatch.setattr(extract_mergers, 'load_mergers', lambda *a, **k: [dict(self.STORED)])
         monkeypatch.setattr(extract_mergers, '_load_frozen_events_mergers', lambda: (set(), {}))
-        # The real parser, in the real worker processes, on a page it can't read.
         saved = []
         monkeypatch.setattr(extract_mergers, 'save_mergers', saved.extend)
         monkeypatch.setattr(sys, 'argv', ['extract_mergers', '--skip-pdf-enrich'])
         extract_mergers.main()
-        assert [(m['merger_id'], m['merger_name']) for m in saved] == [('MN-00001', 'Acme – Widgets')]
+        return [(m['merger_id'], m['merger_name']) for m in saved]
+
+    @pytest.mark.parametrize('page', [
+        b'\xff not UTF-8',                                # can't be read
+        b'<html><body>MN-00001, redesigned</body></html>',  # no ID where one is expected
+        b'',
+    ])
+    def test_main_does_not_drop_the_matter(self, tmp_path, monkeypatch, capsys, page):
+        assert self._extract(tmp_path, monkeypatch, 'MN-00001.html', page) == [('MN-00001', 'Acme – Widgets')]
+        assert 'kept the stored record for MN-00001' in capsys.readouterr().out
+
+    def test_a_page_only_the_parser_can_read_is_still_parsed(self, tmp_path, monkeypatch):
+        # The quick regex wants the class attribute exactly; the parser doesn't.
+        page = (
+            '<h1 class="page-title">Acme – Widgets (renamed)</h1>'
+            '<div class="field--name-dynamic-token-fieldnode-acccgov-merger-id">'
+            '<div class="field__item even">MN-00001</div></div>'
+        ).encode()
+        assert self._extract(tmp_path, monkeypatch, 'MN-00001.html', page) == [
+            ('MN-00001', 'Acme – Widgets (renamed)')]
+
+    def test_a_page_with_no_matter_number_at_all_is_reported(self, tmp_path, monkeypatch, capsys):
+        # Named after its link by the scraper, which found no number either.
+        assert self._extract(tmp_path, monkeypatch, 'acme-widgets.html', b'<html></html>') == []
+        assert '::warning::' in capsys.readouterr().out
 
 
 # ---------------------------------------------------------------------------

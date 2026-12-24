@@ -26,7 +26,12 @@ from scripts.parse.parse_questionnaire import (
 from scripts.normalization import clean_merger_name, normalize_determination, normalize_dashes
 from scripts.constants.site import REPO, mergers_fyi_url
 # Aliased: main() keeps the result in a local of the bare name.
-from scripts.cutoff import is_waiver_merger, parse_matter_ids, skipped_merger_ids as cutoff_skipped_merger_ids
+from scripts.cutoff import (
+    CASE_NUMBER,
+    is_waiver_merger,
+    parse_matter_ids,
+    skipped_merger_ids as cutoff_skipped_merger_ids,
+)
 from scripts import document_versions
 from scripts.merger_filters import load_mergers, save_mergers
 from scripts.date_utils import parse_text_to_iso, parse_iso_datetime
@@ -1703,6 +1708,24 @@ def get_merger_id_from_file(filepath):
     return match.group(1) if match else None
 
 
+def _merger_id_for_page(filepath):
+    """Which matter a stored page is for, whether or not the page still says.
+
+    The scraper names a page ``{matter number}.html``, so one that can't be
+    read, or whose markup no longer matches ``get_merger_id_from_file``, is
+    still known by its filename. ``None`` for a page the scraper found no
+    matter number on, which it names after the page's link instead.
+    """
+    try:
+        merger_id = get_merger_id_from_file(filepath)
+    except (OSError, UnicodeDecodeError):
+        merger_id = None
+    if merger_id:
+        return merger_id
+    stem = os.path.splitext(os.path.basename(filepath))[0]
+    return stem if CASE_NUMBER.match(stem) else None
+
+
 def _questionnaire_reference_dates(mergers_by_id):
     """``{merger_id: YYYY-MM-DD}`` of each matter's earliest notification date.
 
@@ -2712,14 +2735,14 @@ def main():
         # Create a list of arguments for parse_merger_file
         tasks = []
         for fp in filepaths:
-            merger_id = get_merger_id_from_file(fp)
+            merger_id = _merger_id_for_page(fp)
             if merger_id:
                 # Skip mergers past cutoff unless --all is specified
                 if merger_id in skipped_merger_ids:
                     continue
                 tasks.append((fp, existing_mergers.get(merger_id), frozen_events_mergers, field_overrides))
             else:
-                print(f"Warning: Could not extract merger_id from {fp}", file=sys.stderr)
+                print(f"::warning::{fp} has no matter ID, on the page or in its name; skipped")
 
         # Most tasks are now fast (cached determination data, no PDF re-parse),
         # so per-task IPC dominates with the default chunksize=1. Send tasks
