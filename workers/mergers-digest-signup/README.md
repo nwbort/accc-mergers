@@ -23,8 +23,29 @@ frontend:
   `*.mergers-fyi.pages.dev`), so notifications can be tried on a branch
   before it ships.
 
-The corresponding admin viewer lives in [`../feedback-admin/`](../feedback-admin/),
-which reads from the same `mergers-feedback` D1 database.
+## Reading feedback
+
+Nothing serves it. Query the `mergers-feedback` D1 database, either in the
+Cloudflare dashboard (**D1 → mergers-feedback → Console**) or from here:
+
+```bash
+npx wrangler d1 execute mergers-feedback --remote \
+  --command "SELECT * FROM feedback ORDER BY created_at DESC"
+```
+
+## API keys
+
+The same database holds the API's keys and request counts, so the script that
+issues, revokes and lists keys lives here too (`scripts/api-keys.mjs`):
+
+```bash
+npm run api-key:create -- smith-legal   # prints the key once
+npm run api-key:list
+npm run api-key:revoke -- smith-legal --key mfyi_live_3f9a1c   # or --all
+npm run api-usage [-- --days 90]
+```
+
+Keep the `--`. See [`docs/api.md`](../../docs/api.md#administration).
 
 ## The apps' signup (double opt-in)
 
@@ -80,8 +101,7 @@ feature's usage:
    add the name to `FEATURE_EVENTS` in that file.
 
 No schema change, new endpoint, or new Worker is needed — new event types
-just start appearing as new rows. View the counts via `feedback-admin`'s
-`/events` endpoint (or its UI), or query D1 directly:
+just start appearing as new rows. View the counts by querying D1:
 
 ```sql
 SELECT * FROM feature_events ORDER BY day DESC, event_type ASC;
@@ -151,5 +171,6 @@ dashboard (see comments in `wrangler.toml`).
 | `src/index.js` | Worker entry point — signup, feedback and event handlers, CORS, Turnstile verification. |
 | `src/limits.js` | The daily cap on confirmation emails, apart from `index.js` because the tests import it and an entry module can't export a constant. |
 | `src/push.js` | Browser notification topics (`POST /push/topics`). |
-| `schema.sql` | D1 schema for the `feedback` and `feature_events` tables. |
+| `scripts/api-keys.mjs` | Issues, revokes and lists API keys. Run by hand; not part of the Worker. |
+| `schema.sql` | D1 schema for the `feedback`, `feature_events`, `api_keys` and `api_usage` tables. |
 | `wrangler.toml` | Worker config, D1 binding, env vars. |

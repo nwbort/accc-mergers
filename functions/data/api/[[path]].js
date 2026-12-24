@@ -12,7 +12,7 @@
 // requires one, so the gate can't be dropped by accident. Keys are checked by
 // their SHA-256 against the api_keys table in the shared mergers-feedback D1
 // database (bound as API_DB), and issued and revoked with
-// workers/feedback-admin/scripts/api-keys.mjs.
+// workers/mergers-digest-signup/scripts/api-keys.mjs.
 //
 // A key is sent as "Authorization: Bearer <key>" or, for clients that can only
 // set a URL (a spreadsheet's web import, a browser address bar), as ?key=<key>.

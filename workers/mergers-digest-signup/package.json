@@ -8,7 +8,11 @@
     "test": "node --test test/*.test.js",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "deploy:dry": "wrangler deploy --dry-run"
+    "deploy:dry": "wrangler deploy --dry-run",
+    "api-key:create": "node scripts/api-keys.mjs create",
+    "api-key:revoke": "node scripts/api-keys.mjs revoke",
+    "api-key:list": "node scripts/api-keys.mjs list",
+    "api-usage": "node scripts/api-keys.mjs usage"
   },
   "devDependencies": {
     "wrangler": "^4.67.0"

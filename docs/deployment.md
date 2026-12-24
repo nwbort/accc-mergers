@@ -149,9 +149,6 @@ cd workers/mergers-digest-signup
 npx wrangler deploy
 ```
 
-`workers/feedback-admin/` is the private read-only viewer over that same
-feedback database.
-
 ## Cloudflare Email Worker — ACCC register watcher
 
 `workers/accc-register-watcher/` is a separate Email Worker
