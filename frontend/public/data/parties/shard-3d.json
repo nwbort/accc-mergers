@@ -266,11 +266,16 @@
     },
     "the-trustee-for-retail-employees-superannuation-trust": {
       "id": "the-trustee-for-retail-employees-superannuation-trust",
-      "canonical_name": "The Trustee for RETAIL EMPLOYEES SUPERANNUATION TRUST",
+      "canonical_name": "Rest (Retail Employees Superannuation Trust)",
       "members": [
         {
           "name": "Retail Employees Superannuation Pty Limited as the Trustee for RETAIL EMPLOYEES SUPERANNUATION TRUST",
           "identifier": "62 653 671 394",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "Retail Employees Superannuation Pty Limited as trustee for the Retail Employees Superannuation Trust",
+          "identifier": "39 001 987 739",
           "identifier_type": "ABN"
         },
         {

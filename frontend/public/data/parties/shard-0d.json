@@ -304,7 +304,18 @@
     "healthscope": {
       "id": "healthscope",
       "canonical_name": "Healthscope",
+      "description": "Healthscope was Australia's second-largest private hospital operator, with more than 30 hospitals, when it went into receivership in May 2025. The receivers first planned to move most of its hospitals into a single not-for-profit, but in September 2026 announced sales to several operators, including Calvary, Healthe Care and ACURIO Health.",
       "members": [
+        {
+          "name": "ANZ HOSPITALS PTY LTD",
+          "identifier": "14 631 014 938",
+          "identifier_type": "ABN"
+        },
+        {
+          "name": "ANZ Hospitals Pty Ltd (administrators appointed) (receivers and managers appointed)",
+          "identifier": "14 631 014 938",
+          "identifier_type": "ABN"
+        },
         {
           "name": "HEALTHSCOPE MANAGEMENT PTY LTD",
           "identifier": "80 146 342 814",
