@@ -45,14 +45,24 @@ def load_state(did: str, path: Path | None = None) -> dict:
     path = path or config.STANDARD_SITE_STATE_PATH
     if not path.exists():
         return empty_state(did)
-    state = json.loads(path.read_text(encoding="utf-8"))
-    if state.get("version") != STATE_VERSION or state.get("did") != did:
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        # A truncated or hand-mangled file shouldn't stop publishing; starting
+        # blank re-derives rkeys from each document's path and date, so the
+        # same records are rewritten rather than duplicated.
+        return empty_state(did)
+    if not isinstance(state, dict) or state.get("version") != STATE_VERSION or state.get("did") != did:
         return empty_state(did)
     return state
 
 
 def save_state(state: dict, path: Path | None = None) -> None:
     path = path or config.STANDARD_SITE_STATE_PATH
+    # The other atproto state writers create their directory; match them so a
+    # fresh checkout (or a moved STANDARD_SITE_STATE_PATH) doesn't crash after
+    # the records have already been written.
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(state, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -134,9 +144,11 @@ def main(argv: list[str] | None = None) -> int:
             continue
         # The key a document was published under is kept, whatever its date
         # says now.
+        # ``known`` can be a partial entry (e.g. a digest with no URI from an
+        # interrupted run); only reuse a key that was actually recorded.
         rkey = (
             known["uri"].rsplit("/", 1)[-1]
-            if known
+            if known.get("uri")
             else standard_site.mint_rkey(document.path, document.published)
         )
         writes.append((document, rkey, record))

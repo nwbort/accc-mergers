@@ -593,24 +593,29 @@ def download_document(
         headers.update(extra_headers)
 
     try:
-        resp = requests.get(
+        # ``with`` so the streamed connection goes back to the pool (or is
+        # closed) on every early return below, not just after a full read.
+        with requests.get(
             url, headers=headers, stream=True, timeout=REQUEST_TIMEOUT
-        )
-        resp.raise_for_status()
-        # A challenge page comes back as 200 text/html, not the PDF we asked
-        # for — peek at the first chunk and don't save it under a .pdf name.
-        chunks = resp.iter_content(chunk_size=8192)
-        first = next(chunks, b"")
-        if not first:
-            print(f"    Warning: {url} returned no bytes, not saving", file=sys.stderr)
-            return None
-        if _is_challenge_payload(first):
-            print(
-                f"    Warning: {url} returned a Cloudflare challenge, not saving",
-                file=sys.stderr,
-            )
-            return None
-        save_file(local_path, itertools.chain([first], chunks))
+        ) as resp:
+            resp.raise_for_status()
+            # A challenge page comes back as 200 text/html, not the PDF we asked
+            # for — peek at the first chunk and don't save it under a .pdf name.
+            chunks = resp.iter_content(chunk_size=8192)
+            # iter_content can yield empty keep-alive chunks; skip them so a
+            # real body isn't mistaken for "no bytes" and the challenge sniff
+            # sees actual content.
+            first = next((c for c in chunks if c), b"")
+            if not first:
+                print(f"    Warning: {url} returned no bytes, not saving", file=sys.stderr)
+                return None
+            if _is_challenge_payload(first):
+                print(
+                    f"    Warning: {url} returned a Cloudflare challenge, not saving",
+                    file=sys.stderr,
+                )
+                return None
+            save_file(local_path, itertools.chain([first], chunks))
     except requests.RequestException as e:
         print(f"    Warning: failed to download {url}: {e}", file=sys.stderr)
         return None

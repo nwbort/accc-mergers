@@ -1321,9 +1321,24 @@ class TestAtomicDownload:
                     raise chunk
                 yield chunk
 
-        response = types.SimpleNamespace(
-            raise_for_status=lambda: None, iter_content=_iter_content,
-        )
+        class _Response:
+            """Enough of requests.Response, including its context manager
+            (download_document closes the stream on every exit path)."""
+            closed = False
+
+            def raise_for_status(self):
+                pass
+
+            iter_content = staticmethod(_iter_content)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                self.closed = True
+
+        response = _Response()
+        self.response = response
         monkeypatch.setattr(scrape_tribunal, 'MATTERS_DIR', tmp_path)
         # The whole module, not just its get(): other suites leave a MagicMock
         # in sys.modules['requests'], whose RequestException can't be caught.
@@ -1340,6 +1355,12 @@ class TestAtomicDownload:
         assert scrape_tribunal.download_document('MN-0001', self.URL) == '/mergers/MN-0001/doc.pdf'
         assert (tmp_path / 'MN-0001' / 'doc.pdf').read_bytes() == b'%PDF-1.7 body'
         assert self._files(tmp_path) == ['doc.pdf']
+        assert self.response.closed
+
+    def test_empty_keepalive_chunks_before_the_body_are_skipped(self, tmp_path, monkeypatch):
+        self._serve(monkeypatch, tmp_path, [b'', b'%PDF-1.7 ', b'body'])
+        assert scrape_tribunal.download_document('MN-0001', self.URL) == '/mergers/MN-0001/doc.pdf'
+        assert (tmp_path / 'MN-0001' / 'doc.pdf').read_bytes() == b'%PDF-1.7 body'
 
     def test_a_connection_dropped_mid_stream_leaves_nothing(self, tmp_path, monkeypatch):
         self._serve(monkeypatch, tmp_path, [b'%PDF-1.7 ', self.DroppedConnection()])

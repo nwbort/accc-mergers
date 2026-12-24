@@ -5,7 +5,7 @@ determination period ends within ``days_ahead`` days. Excludes waivers and
 suspended mergers using :func:`static_data.filters.exclude_for_public_output`.
 """
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from scripts.constants import judicial_review, merger_status  # noqa: F401  (merger_status kept for parity)
@@ -29,10 +29,29 @@ def _calendar_day(value) -> date | None:
         return None
 
 
+def _sydney_day(value: datetime) -> date:
+    """The Sydney calendar day a parsed ACCC datetime falls on.
+
+    A naive value is taken as already being a local (Sydney) date/time, which
+    is how the ACCC's deadline fields are written.
+    """
+    if value.tzinfo is not None:
+        value = value.astimezone(_SYDNEY)
+    return value.date()
+
+
 def generate(mergers: list, days_ahead: int = 60) -> dict:
     """Return the upcoming-events.json payload."""
-    now = datetime.now(timezone.utc).replace(tzinfo=None)
-    future = now + timedelta(days=days_ahead)
+    # ACCC deadlines are judged on the Sydney calendar day, like the Tribunal
+    # and Federal Court entries below. Comparing a naive UTC "now" against the
+    # deadline instant dropped a deadline from the feed partway through its own
+    # day (a bare "2026-12-24" vanished at 11am Sydney on the 24th) while it
+    # was still open.
+    sydney_today = datetime.now(_SYDNEY).date()
+    sydney_last = sydney_today + timedelta(days=days_ahead)
+
+    def in_window(value: datetime) -> bool:
+        return sydney_today <= _sydney_day(value) <= sydney_last
 
     events = []
 
@@ -61,8 +80,7 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
                 due_date = parse_iso_datetime(consultation_due)
                 if due_date is None:
                     raise ValueError("unparseable date")
-                due_date = due_date.replace(tzinfo=None)
-                if now <= due_date <= future:
+                if in_window(due_date):
                     events.append({
                         "type": "consultation_due",
                         "event_type_display": "Consultation responses due",
@@ -94,7 +112,7 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
                     phase2_start_date = subtract_business_days(phase2_end_date, 90)  # BD 1 of Phase 2
                     notice_date = add_business_days(phase2_start_date, 25)
                     notice_date_str = notice_date.strftime('%Y-%m-%dT12:00:00Z')
-                    if now <= notice_date <= future:
+                    if in_window(notice_date):
                         events.append({
                             "type": "notice_of_competition_concerns",
                             "event_type_display": "Notice of competition concerns",
@@ -122,7 +140,7 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
             parsed = parse_iso_datetime(milestone) if milestone else None
             if parsed is None:
                 continue
-            if now <= parsed.replace(tzinfo=None) <= future:
+            if in_window(parsed):
                 events.append({
                     "type": event_type,
                     "event_type_display": display,
@@ -141,8 +159,7 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
                 due_date = parse_iso_datetime(determination_due)
                 if due_date is None:
                     raise ValueError("unparseable date")
-                due_date = due_date.replace(tzinfo=None)
-                if now <= due_date <= future:
+                if in_window(due_date):
                     events.append({
                         "type": "determination_due",
                         "event_type_display": (
@@ -174,7 +191,6 @@ def generate(mergers: list, days_ahead: int = 60) -> dict:
     # A further sitting listed after the hearing (appeal.listings, e.g. the
     # day a reserved decision is handed down) is an event of its own, on its
     # own day, until that day has passed.
-    sydney_today = datetime.now(_SYDNEY).date()
     for m in exclude_for_public_output(mergers):
         appeal = m.get('appeal')
         if not appeal or not m.get('under_appeal'):

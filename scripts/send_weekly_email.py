@@ -1172,7 +1172,9 @@ def build_decisions(digest: dict) -> str:
         for i, e in enumerate(entries):
             m = e["merger"]
             meta_bits = [x for x in (
-                e["context"],
+                # Escaped like its neighbours: for some entries this is the
+                # scraped ``stage`` string, not one of our own labels.
+                esc(e["context"]),
                 esc(format_date(e["date"])),
                 esc(m.get("merger_id", "")),
             ) if x]

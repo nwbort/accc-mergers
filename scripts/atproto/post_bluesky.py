@@ -620,7 +620,11 @@ def already_posted(
     headline, so the first offer's post would otherwise pass for the second's.
     """
     headlines = (milestone.headline, *_HEADLINE_ALIASES.get(milestone.headline, ()))
-    for post in recent:
+    # listRecords returns newest first, while due milestones are handled
+    # oldest first. Walking the posts oldest first pairs them in the same
+    # order, so when two remedy offers both lost their state the first offer
+    # recovers the first post rather than the two URIs being swapped.
+    for post in reversed(recent):
         uri = post.get("uri", "")
         if uri in claimed:
             continue

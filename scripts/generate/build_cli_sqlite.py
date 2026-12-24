@@ -157,7 +157,12 @@ def _effective_has_conditions(m: dict[str, Any]) -> bool:
     ``effective_has_conditions`` then speaks for them, and without one the
     ACCC's flag does, on its own clearance.
     """
-    has_conditions = bool(m.get("has_conditions"))
+    # As in isConditionalOutcome, the ACCC's flag only counts on its own
+    # clearance: a stale ``has_conditions`` left on a "Not approved" (or
+    # undetermined) matter must not put a 1 in the has_conditions column.
+    has_conditions = (
+        bool(m.get("has_conditions")) and m.get("accc_determination") == APPROVED
+    )
     appeal = m.get("appeal")
     if not isinstance(appeal, dict) or appeal.get("status") != APPEAL_STATUS_CONCLUDED:
         return has_conditions
@@ -166,8 +171,6 @@ def _effective_has_conditions(m: dict[str, Any]) -> bool:
         return False
     if isinstance(appeal.get("effective_has_conditions"), bool):
         return appeal["effective_has_conditions"]
-    if stands and m.get("accc_determination") != APPROVED:
-        return False
     return has_conditions
 
 

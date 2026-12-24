@@ -132,6 +132,11 @@ def record_superseded(old_event: dict, new_event: dict, today: str | None = None
     history = [v for v in history if _version_identity(v) not in current]
     if history:
         new_event[FIELD] = history
+    else:
+        # Every carried-over entry turned out to be the current document (the
+        # ACCC moved it back to a URL it used before). Drop the field rather
+        # than leave a stale history copied in from an earlier merge.
+        new_event.pop(FIELD, None)
 
 
 def _sha256(path: Path) -> str:

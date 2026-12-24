@@ -182,7 +182,12 @@ def _quarter_text(quarter: dict) -> str:
 
 def _plain(markdown: str) -> str:
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", markdown)
-    return re.sub(r"(\*\*|__|\*|_)(\S(?:.*?\S)?)\1", r"\2", text)
+    # Emphasis markers only count at word edges, as in CommonMark: without the
+    # lookarounds an identifier like ``foo_bar_baz`` lost its underscores
+    # ("foobarbaz") in the plain-text copy.
+    return re.sub(
+        r"(?<![\w*])(\*\*|__|\*|_)(\S(?:.*?\S)?)\1(?![\w*])", r"\2", text
+    )
 
 
 def _long_date(date: str) -> str:

@@ -242,7 +242,15 @@ def download_orders(
                     continue
                 local_path = MATTERS_DIR / merger_id / filename
                 if not local_path.exists():
-                    tribunal.save_file(local_path, [body])
+                    # A disk error on one order shouldn't abort the whole
+                    # matter (and every order after it); report it as missing
+                    # like a failed download so the next run retries it.
+                    try:
+                        tribunal.save_file(local_path, [body])
+                    except OSError as e:
+                        print(f"    Warning: failed to save {local_path}: {e}", file=sys.stderr)
+                        missing.append(url)
+                        continue
                     print(f"    Downloaded {filename} ({len(body)} bytes)", flush=True)
                 order["url_gh"] = f"/mergers/{merger_id}/{tribunal.get_serve_filename(filename)}"
     return missing
