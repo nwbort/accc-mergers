@@ -2556,6 +2556,29 @@ def run_parse_merger_file(task):
     return parse_merger_file(*task)
 
 
+def _collect_parsed(tasks, results):
+    """The parsed record for each task, or the stored one where parsing failed.
+
+    ``parse_merger_file`` returns ``None`` on any exception, and a record with
+    no ``merger_id`` for a page whose markup it doesn't recognise. Dropping the
+    matter then would take it out of ``mergers.json``, and so off the site,
+    until someone noticed; keeping what the last run stored only leaves it out
+    of date. Either way the page needs looking at, hence the annotation.
+    """
+    collected = []
+    for (filepath, stored, *_), parsed in zip(tasks, results):
+        if parsed and parsed.get('merger_id'):
+            collected.append(parsed)
+        elif stored is not None:
+            collected.append(stored)
+            print(f"::warning::{filepath} could not be parsed; kept the stored record for "
+                  f"{stored['merger_id']}")
+        else:
+            print(f"::warning::{filepath} could not be parsed, and there is no stored "
+                  "record to fall back on; the matter is missing")
+    return collected
+
+
 def run_pdf_enrichment(all_mergers_data, frozen_events_mergers):
     """Run the PDF-parsing enrichment pass over ``all_mergers_data`` in place.
 
@@ -2684,9 +2707,6 @@ def main():
         if filename.endswith(".html")
     ]
 
-    all_mergers_data = []
-    processed_merger_ids = set()
-
     # 5. Use a ProcessPoolExecutor to run parsing in parallel
     with ProcessPoolExecutor() as executor:
         # Create a list of arguments for parse_merger_file
@@ -2698,7 +2718,6 @@ def main():
                 if merger_id in skipped_merger_ids:
                     continue
                 tasks.append((fp, existing_mergers.get(merger_id), frozen_events_mergers, field_overrides))
-                processed_merger_ids.add(merger_id)
             else:
                 print(f"Warning: Could not extract merger_id from {fp}", file=sys.stderr)
 
@@ -2709,8 +2728,9 @@ def main():
         chunksize = max(1, len(tasks) // (worker_count * 4))
         results = executor.map(run_parse_merger_file, tasks, chunksize=chunksize)
 
-        # 6. Collect valid results, filtering out any None values from failed parses
-        all_mergers_data = [data for data in results if data is not None]
+        # 6. Collect the results, falling back to the stored record where a
+        #    page failed to parse
+        all_mergers_data = _collect_parsed(tasks, results)
 
     # 7. Preserve skipped mergers from existing data (they remain in output unchanged)
     for merger_id in skipped_merger_ids:
