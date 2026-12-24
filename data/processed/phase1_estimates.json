@@ -829,15 +829,15 @@
   "MN-10040": {
     "expected_business_days": 19,
     "range_business_days": [
-      17,
-      23
+      16,
+      21
     ],
     "basis": "questionnaire",
     "question_bucket": "4-5",
-    "question_count": 5,
-    "sample_size": 30,
+    "question_count": 4,
+    "sample_size": 27,
     "as_of": "2026-10-29",
-    "estimated_at": "2026-10-29",
+    "estimated_at": "2026-12-24",
     "method_version": 2
   },
   "MN-10042": {
@@ -1697,15 +1697,15 @@
   "MN-25058": {
     "expected_business_days": 19,
     "range_business_days": [
-      17,
-      23
+      16,
+      21
     ],
     "basis": "questionnaire",
     "question_bucket": "4-5",
-    "question_count": 5,
-    "sample_size": 32,
+    "question_count": 4,
+    "sample_size": 29,
     "as_of": "2026-11-02",
-    "estimated_at": "2026-11-02",
+    "estimated_at": "2026-12-24",
     "method_version": 2
   },
   "MN-25062": {
@@ -1772,10 +1772,10 @@
     ],
     "basis": "global",
     "question_bucket": null,
-    "question_count": 10,
+    "question_count": 7,
     "sample_size": 19,
     "as_of": "2026-02-20",
-    "estimated_at": "2026-09-08",
+    "estimated_at": "2026-12-24",
     "method_version": 2
   },
   "MN-30005": {
@@ -2605,31 +2605,31 @@
     "method_version": 2
   },
   "MN-50009": {
-    "expected_business_days": 18,
+    "expected_business_days": 26,
     "range_business_days": [
-      15,
-      24
+      18,
+      29
     ],
     "basis": "questionnaire",
-    "question_bucket": "4-5",
-    "question_count": 5,
-    "sample_size": 9,
+    "question_bucket": "10 or more",
+    "question_count": 16,
+    "sample_size": 8,
     "as_of": "2026-05-28",
-    "estimated_at": "2026-09-08",
+    "estimated_at": "2026-12-24",
     "method_version": 2
   },
   "MN-50011": {
-    "expected_business_days": 18,
+    "expected_business_days": 26,
     "range_business_days": [
-      15,
-      22
+      19,
+      30
     ],
     "basis": "questionnaire",
-    "question_bucket": "4-5",
-    "question_count": 5,
-    "sample_size": 10,
+    "question_bucket": "10 or more",
+    "question_count": 12,
+    "sample_size": 14,
     "as_of": "2026-07-01",
-    "estimated_at": "2026-09-08",
+    "estimated_at": "2026-12-24",
     "method_version": 2
   },
   "MN-50012": {
@@ -3312,10 +3312,10 @@
     ],
     "basis": "global",
     "question_bucket": null,
-    "question_count": 5,
+    "question_count": 12,
     "sample_size": 22,
     "as_of": "2026-03-03",
-    "estimated_at": "2026-09-08",
+    "estimated_at": "2026-12-24",
     "method_version": 2
   },
   "MN-65007": {
@@ -4691,17 +4691,17 @@
     "method_version": 2
   },
   "MN-90008": {
-    "expected_business_days": 18,
+    "expected_business_days": 26,
     "range_business_days": [
-      15,
-      24
+      18,
+      29
     ],
     "basis": "questionnaire",
-    "question_bucket": "4-5",
-    "question_count": 4,
-    "sample_size": 9,
+    "question_bucket": "10 or more",
+    "question_count": 12,
+    "sample_size": 8,
     "as_of": "2026-05-21",
-    "estimated_at": "2026-09-08",
+    "estimated_at": "2026-12-24",
     "method_version": 2
   },
   "MN-90009": {
