@@ -280,7 +280,7 @@ function IndustryDetail() {
           />
         )}
 
-        <IndustryMergerGroups mergers={filteredMergers} variant="full" />
+        <IndustryMergerGroups mergers={filteredMergers} />
 
         {mergers.length > 0 && filteredMergers.length === 0 && (
           <div className="text-center py-12">

@@ -149,7 +149,7 @@ function PartyDetail() {
             <h2 className={`${SECTION_HEADING} mb-3`}>
               {ROLE_LABELS[role]}
             </h2>
-            <IndustryMergerGroups mergers={mergersByRole[role]} variant="full" />
+            <IndustryMergerGroups mergers={mergersByRole[role]} />
           </div>
         ))}
 
