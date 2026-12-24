@@ -255,7 +255,12 @@ def _fit_baseline(rows: list[dict], beta: list[float], unknown_questions: float)
 
 
 def _learnable_day_counts(rows: list[dict]) -> list[tuple[int, float, float, bool, int]]:
-    """Aggregate learnable matter-days by ``(day, x0, x1, referred)`` once."""
+    """Aggregate learnable matter-days by ``(day, x0, x1, referred)`` once.
+
+    ``range(r['days'])`` leaves out the day of the decision itself. Counting it
+    was tried and left out (#1386): cross-validated log-loss went from 0.1771 to
+    0.1776, and the fit diverges when the late days hold only referred matters.
+    """
     counts: Counter = Counter()
     for r in rows:
         if r['question_count'] is None:
