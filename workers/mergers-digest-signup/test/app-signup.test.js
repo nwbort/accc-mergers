@@ -184,9 +184,10 @@ test("the website's route still requires Turnstile", async () => {
   assert.match((await resp.json()).error, /CAPTCHA/);
 });
 
-// Neither these tests nor deploy:dry start the Workers runtime, which refuses to
-// load an entry module that exports a constant. It would also take a handler
-// object, but this Worker has no named ones, so the test asks for functions.
+// These tests don't start the Workers runtime, which refuses to load an entry
+// module that exports a constant (CI does, in workers/check-starts.sh; this names the
+// export at fault). It would also take a handler object, but this Worker has no
+// named ones, so the test asks for functions.
 test("the entry module exports no constants, so wrangler dev can start", () => {
   const { default: handler, ...named } = entry;
   assert.equal(typeof handler.fetch, "function");

@@ -32,12 +32,12 @@ jobs:
           cache: 'npm'
           cache-dependency-path: workers/*/package-lock.json
 
-      - name: Install, test and build each Worker
+      - name: Install, test, build and start each Worker
         run: |
           # Note: no `set -e`. A subshell on the left of `||` runs with
           # errexit suppressed, so the steps below are chained with `&&`
           # instead — otherwise a failing `npm test` is swallowed and the
-          # subshell reports the exit status of `deploy:dry`.
+          # subshell reports the exit status of the last step.
           set -uo pipefail
           failed=()
           for manifest in workers/*/package.json; do
@@ -47,12 +47,14 @@ jobs:
             # deploy:dry bundles the Worker and validates wrangler.toml (entry
             # point, bindings) with no Cloudflare credentials required, which
             # catches a broken `main` path or a malformed config before a
-            # real deploy does.
+            # real deploy does. It never runs the bundle, so check-starts.sh
+            # then starts the Worker locally and waits for it to answer.
             (
               cd "$worker" \
                 && npm ci \
                 && npm test --if-present \
-                && npm run deploy:dry
+                && npm run deploy:dry \
+                && bash ../check-starts.sh .
             ) || failed+=("$worker")
             echo "::endgroup::"
           done

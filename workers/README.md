@@ -43,14 +43,18 @@ Secrets are never committed. Each `wrangler.toml` lists the
 ## CI
 
 [`workers-test.yml`](../.github/workflows/workers-test.yml) (pull requests
-touching `workers/**`, plus manual `workflow_dispatch`) walks every directory here and runs `npm ci`,
-`npm test --if-present`, then `npm run deploy:dry`. It finds Workers by
-globbing `workers/*/package.json`, so a new Worker directory following the
-layout above is picked up with no change to the workflow. Both
-Workers have a test suite today; one added without is still covered by the
-`deploy:dry` bundle-and-validate step. Neither step starts the Workers
-runtime, so a Worker that bundles but fails at startup gets through: run
-`npm run dev` once after changing what an entry module exports.
+touching `workers/**`, plus manual `workflow_dispatch`) walks every directory
+here and runs `npm ci`, `npm test --if-present`, `npm run deploy:dry`, then
+[`check-starts.sh`](check-starts.sh), which starts the Worker with
+`wrangler dev --local` and passes once it answers with any HTTP status. It
+finds Workers by globbing `workers/*/package.json`, so a new Worker directory
+following the layout above is picked up with no change to the workflow. Both
+Workers have a test suite today; one added without is still bundled,
+validated and started. To run the start check by hand, after `npm install`:
+
+```bash
+bash workers/check-starts.sh workers/<worker-name>   # from the repo root
+```
 
 ## Deploying from GitHub
 
