@@ -58,6 +58,7 @@ Under **Settings → Build → Build watch paths**. Include paths:
 frontend/*
 functions/*
 data/raw/matters/*
+data/processed/atproto_standard_site.json
 atproto/identity.json
 scripts/build.sh
 scripts/generate/data_manifest.py
@@ -67,7 +68,10 @@ wrangler.toml
 Between them these cover everything that reaches the deployed output: the SPA
 and its committed JSON (`frontend/`), the Pages Function serving
 `/mergers/{matter}/*.pdf` and the link-preview page for bots (`functions/`), the PDFs `build.sh` copies into
-`dist/mergers/` (`data/raw/matters/`), the DID `build.sh` writes to
+`dist/mergers/` (`data/raw/matters/`), the published Standard.site record state
+that `prerender.js` turns into `/.well-known/site.standard.publication` and
+`<link rel="site.standard.*">` verification tags (`data/processed/atproto_standard_site.json`),
+the DID `build.sh` writes to
 `/.well-known/atproto-did` (`atproto/identity.json` — see
 [`atproto.md`](atproto.md)), the generator of the `data/manifest.json`
 `build.sh` writes for the Android app (`scripts/generate/data_manifest.py` — a
