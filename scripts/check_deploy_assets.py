@@ -22,6 +22,8 @@ issue so it's visible.
 What counts as deployable is whatever ends up in dist/, which is exactly two
 source trees: the PDFs scripts/build.sh copies out of data/raw/matters, and
 Vite's publicDir, copied verbatim. Keep DEPLOY_SOURCES in step with those.
+Once wrangler.toml binds the PDFs' R2 bucket, build.sh copies none and only the
+second is left (``deploy_sources``): R2 takes files of any size and any number.
 (Vite's own build output — JS/CSS chunks — is orders of magnitude below the
 size limit and doesn't exist until build time, so it isn't weighed here. It
 does count toward the file budget below, where it is estimated rather than
@@ -59,12 +61,22 @@ import sys
 from pathlib import Path
 
 from scripts.compress_pdfs import PAGES_ASSET_LIMIT, TEMP_SUFFIX, format_size
+from scripts.r2_binding import bound_bucket
+
+_PDF_SOURCE = ("data/raw/matters", "*.pdf")
 
 # (directory, glob) pairs that feed the deployment. See the module docstring.
 DEPLOY_SOURCES = (
-    ("data/raw/matters", "*.pdf"),
+    _PDF_SOURCE,
     ("frontend/public", "*"),
 )
+
+
+def deploy_sources(root):
+    """The DEPLOY_SOURCES in use: all of them, less the PDFs if R2 serves those."""
+    if bound_bucket(Path(root)):
+        return tuple(source for source in DEPLOY_SOURCES if source != _PDF_SOURCE)
+    return DEPLOY_SOURCES
 
 ISSUE_LABEL = "oversized-asset"
 ISSUE_TITLE = "Files too large to deploy to Cloudflare Pages"
@@ -112,9 +124,11 @@ def _is_compression_temp(path):
     return path.name.endswith(TEMP_SUFFIX)
 
 
-def find_oversized(root=Path("."), limit=PAGES_ASSET_LIMIT, sources=DEPLOY_SOURCES):
+def find_oversized(root=Path("."), limit=PAGES_ASSET_LIMIT, sources=None):
     """Deployable files over ``limit``, as ``(relative_path, size)``, largest first."""
     root = Path(root)
+    if sources is None:
+        sources = deploy_sources(root)
     found = {}
     for directory, pattern in sources:
         base = root / directory
@@ -162,7 +176,8 @@ def count_deploy_files(root=Path("."), asset_limit=PAGES_ASSET_LIMIT):
     actually produces it:
 
     * ``pdfs`` — data/raw/matters, copied in by scripts/build.sh. Files over the
-      per-asset limit are excluded, because build.sh leaves them out too.
+      per-asset limit are excluded, because build.sh leaves them out too. None
+      at all once they are served from R2.
     * ``public`` — frontend/public, which Vite copies verbatim as publicDir.
     * ``prerendered`` — one HTML file per merger, party and industry, written by
       frontend/prerender.js. Derived from the same data the prerenderer reads
@@ -182,7 +197,7 @@ def count_deploy_files(root=Path("."), asset_limit=PAGES_ASSET_LIMIT):
         for path in (root / "data" / "raw" / "matters").rglob("*.pdf")
         if path.is_file() and not _is_compression_temp(path)
         and path.stat().st_size <= asset_limit
-    ) if (root / "data" / "raw" / "matters").exists() else 0
+    ) if _PDF_SOURCE in deploy_sources(root) and (root / "data" / "raw" / "matters").exists() else 0
 
     mergers = sum(
         1 for path in (data_dir / "mergers").glob("*.json")
