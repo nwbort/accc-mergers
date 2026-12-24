@@ -875,7 +875,7 @@ jobs:
                 --label "$label" \
                 --state all \
                 --limit 500 \
-                --json number,title,state > "${out}.tmp" 2>/dev/null \
+                --json number,title,state,stateReason > "${out}.tmp" 2>/dev/null \
                 && mv "${out}.tmp" "$out" || rm -f "${out}.tmp"
             fi
           }
@@ -886,6 +886,7 @@ jobs:
           prefetch_issues data/processed/missing_waiver_determinations.json "missing-waiver-determination" & pids+=($!)
           prefetch_issues data/processed/missing_determinations.json "missing-determination" & pids+=($!)
           prefetch_issues data/processed/missing_party_descriptions.json "missing-party-description" & pids+=($!)
+          prefetch_issues data/processed/unparsed_pages.json "unparsed-page" & pids+=($!)
 
           (
             gh pr list --state open --limit 100 --json number,headRefName \
@@ -1060,6 +1061,26 @@ jobs:
           close-comment: This party now has a description — closing automatically.
           notify-title: Party needs a description
           issues-file: ${{ runner.temp }}/issues-missing-party-description.json
+          ntfy-topic: ${{ secrets.NTFY_TOPIC }}
+          ntfy-token: ${{ secrets.NTFY_TOKEN }}
+          ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}
+          github-token: ${{ github.token }}
+
+      # Not a missing document either: a stored page extraction couldn't parse,
+      # so its matter has stopped updating (report_unparsed_pages in
+      # extract_mergers.py). Unlike a missing document this can happen again
+      # after it is fixed, so a closed issue is reopened, unless it was closed
+      # as not planned. Past a handful of pages there is one issue for the lot.
+      - name: Manage unparsed page issues
+        uses: ./.github/actions/tracking-issues
+        with:
+          file: data/processed/unparsed_pages.json
+          label: unparsed-page
+          label-description: Matter page the pipeline can't parse, so the matter has stopped updating
+          close-comment: The latest pipeline run no longer hits this — closing automatically.
+          reopen-comment: This can't be parsed again — reopening. The error is in the log of the latest pipeline run.
+          notify-title: Page can't be parsed
+          issues-file: ${{ runner.temp }}/issues-unparsed-page.json
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
           ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}

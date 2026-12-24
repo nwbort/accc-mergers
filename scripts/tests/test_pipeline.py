@@ -2923,20 +2923,23 @@ class TestParseFailureKeepsTheStoredRecord:
             ('matters/a.html', self.STORED, set(), {}),
             ('matters/b.html', {'merger_id': 'MN-00002', 'merger_name': 'Old'}, set(), {}),
         ]
-        assert extract_mergers._collect_parsed(tasks, [None, parsed]) == [self.STORED, parsed]
+        assert extract_mergers._collect_parsed(tasks, [None, parsed]) == (
+            [self.STORED, parsed], {'MN-00002', 'b'}, [('matters/a.html', self.STORED)])
         out = capsys.readouterr().out
         assert out.startswith('::warning::matters/a.html could not be parsed')
         assert 'MN-00001' in out
         assert 'b.html' not in out
 
     def test_a_matter_never_stored_is_left_out_and_reported(self, capsys):
-        assert extract_mergers._collect_parsed([('matters/new.html', None, set(), {})], [None]) == []
+        assert extract_mergers._collect_parsed([('matters/new.html', None, set(), {})], [None]) == (
+            [], set(), [('matters/new.html', None)])
         assert 'the matter is missing' in capsys.readouterr().out
 
     def _extract(self, tmp_path, monkeypatch, filename, page):
         """Run main() over one stored page: the real parser, in its real worker processes."""
         matters = tmp_path / 'data' / 'raw' / 'matters'
         matters.mkdir(parents=True)
+        (tmp_path / 'data' / 'processed').mkdir()
         (matters / filename).write_bytes(page)
         monkeypatch.chdir(tmp_path)
         monkeypatch.setattr(extract_mergers, 'MATTERS_DIR', str(matters))
@@ -2948,6 +2951,12 @@ class TestParseFailureKeepsTheStoredRecord:
         extract_mergers.main()
         return [(m['merger_id'], m['merger_name']) for m in saved]
 
+    @staticmethod
+    def _issues(tmp_path):
+        """(IDs to open, IDs to close) from the tracking-issues file main() wrote."""
+        data = json.loads((tmp_path / extract_mergers.UNPARSED_PAGES_PATH).read_text())
+        return [i['merger_id'] for i in data['open']], data['resolved']
+
     @pytest.mark.parametrize('page', [
         b'\xff not UTF-8',                                # can't be read
         b'<html><body>MN-00001, redesigned</body></html>',  # no ID where one is expected
@@ -2956,6 +2965,7 @@ class TestParseFailureKeepsTheStoredRecord:
     def test_main_does_not_drop_the_matter(self, tmp_path, monkeypatch, capsys, page):
         assert self._extract(tmp_path, monkeypatch, 'MN-00001.html', page) == [('MN-00001', 'Acme – Widgets')]
         assert 'kept the stored record for MN-00001' in capsys.readouterr().out
+        assert self._issues(tmp_path) == (['MN-00001'], ['multiple-pages'])
 
     def test_a_page_only_the_parser_can_read_is_still_parsed(self, tmp_path, monkeypatch):
         # The quick regex wants the class attribute exactly; the parser doesn't.
@@ -2966,11 +2976,64 @@ class TestParseFailureKeepsTheStoredRecord:
         ).encode()
         assert self._extract(tmp_path, monkeypatch, 'MN-00001.html', page) == [
             ('MN-00001', 'Acme – Widgets (renamed)')]
+        assert self._issues(tmp_path) == ([], ['MN-00001', 'multiple-pages'])
 
     def test_a_page_with_no_matter_number_at_all_is_reported(self, tmp_path, monkeypatch, capsys):
         # Named after its link by the scraper, which found no number either.
         assert self._extract(tmp_path, monkeypatch, 'acme-widgets.html', b'<html></html>') == []
         assert '::warning::' in capsys.readouterr().out
+        assert self._issues(tmp_path) == (['acme-widgets'], ['multiple-pages'])
+
+
+class TestReportUnparsedPages:
+    def _run(self, tmp_path, monkeypatch, parsed_ids, unparsed):
+        out = tmp_path / 'unparsed_pages.json'
+        monkeypatch.setattr(extract_mergers, 'UNPARSED_PAGES_PATH', str(out))
+        extract_mergers.report_unparsed_pages(parsed_ids, unparsed)
+        return json.loads(out.read_text())
+
+    @staticmethod
+    def _pages(count):
+        return [(f'missing/MN-{n:05d}.html', {'merger_id': f'MN-{n:05d}', 'merger_name': f'Deal {n}'})
+                for n in range(count)]
+
+    def test_title_ends_in_the_id_the_action_matches_on(self, tmp_path, monkeypatch):
+        stored = {'merger_id': 'MN-00001', 'merger_name': 'Acme – Widgets', 'url': 'https://accc.example/x'}
+        result = self._run(tmp_path, monkeypatch, set(), [
+            ('missing/MN-00001.html', stored), ('missing/MN-00002.html', None), ('missing/acme.html', None)])
+        assert [i['title'] for i in result['open']] == [
+            "Page can't be parsed: Acme – Widgets (MN-00001)",
+            "Page can't be parsed: new matter (MN-00002)",
+            "Page can't be parsed: page with no matter ID (acme)",
+        ]
+        kept, never_stored, unidentified = [i['body'] for i in result['open']]
+        assert 'https://accc.example/x' in kept and 'mergers.fyi/mergers/MN-00001' in kept
+        assert 'missing from the site' in never_stored and 'mergers.fyi' not in never_stored
+        assert 'no matter ID' in unidentified and 'mergers.fyi' not in unidentified
+
+    def test_a_handful_get_an_issue_each(self, tmp_path, monkeypatch):
+        count = extract_mergers.MAX_UNPARSED_PAGE_ISSUES
+        result = self._run(tmp_path, monkeypatch, {'MN-90000'}, self._pages(count))
+        assert len(result['open']) == count
+        assert result['resolved'] == ['MN-90000', 'multiple-pages']
+
+    def test_more_than_that_get_one_between_them(self, tmp_path, monkeypatch):
+        count = extract_mergers.MAX_UNPARSED_PAGE_ISSUES + 1
+        result = self._run(tmp_path, monkeypatch, {'MN-90000'}, self._pages(count))
+        [issue] = result['open']
+        assert issue['title'].endswith('(multiple-pages)')
+        assert '- `MN-00000` Deal 0' in issue['body']
+        # Nothing that still fails has its own issue closed.
+        assert result['resolved'] == ['MN-90000']
+
+    def test_the_whole_register_fits_in_one_issue(self, tmp_path, monkeypatch):
+        [issue] = self._run(tmp_path, monkeypatch, set(), self._pages(5000))['open']
+        assert 'and 4950 more' in issue['body']
+        assert len(issue['body']) < 65536
+
+    def test_an_id_that_failed_on_any_page_is_not_resolved(self, tmp_path, monkeypatch):
+        result = self._run(tmp_path, monkeypatch, {'MN-00000'}, self._pages(1))
+        assert result['resolved'] == ['multiple-pages']
 
 
 # ---------------------------------------------------------------------------

@@ -1708,6 +1708,11 @@ def get_merger_id_from_file(filepath):
     return match.group(1) if match else None
 
 
+def _page_stem(filepath):
+    """A stored page's filename without its extension."""
+    return os.path.splitext(os.path.basename(filepath))[0]
+
+
 def _merger_id_for_page(filepath):
     """Which matter a stored page is for, whether or not the page still says.
 
@@ -1722,7 +1727,7 @@ def _merger_id_for_page(filepath):
         merger_id = None
     if merger_id:
         return merger_id
-    stem = os.path.splitext(os.path.basename(filepath))[0]
+    stem = _page_stem(filepath)
     return stem if CASE_NUMBER.match(stem) else None
 
 
@@ -2587,19 +2592,125 @@ def _collect_parsed(tasks, results):
     matter then would take it out of ``mergers.json``, and so off the site,
     until someone noticed; keeping what the last run stored only leaves it out
     of date. Either way the page needs looking at, hence the annotation.
+
+    Returns ``(records, parsed_ids, unparsed)``, the last two being what
+    :func:`report_unparsed_pages` takes.
     """
     collected = []
+    parsed_ids = set()
+    unparsed = []
     for (filepath, stored, *_), parsed in zip(tasks, results):
         if parsed and parsed.get('merger_id'):
             collected.append(parsed)
-        elif stored is not None:
+            # Both, as a page stored under its link's name is reported by that
+            # name until it gives its matter ID.
+            parsed_ids.update((parsed['merger_id'], _page_stem(filepath)))
+            continue
+        unparsed.append((filepath, stored))
+        if stored is not None:
             collected.append(stored)
             print(f"::warning::{filepath} could not be parsed; kept the stored record for "
                   f"{stored['merger_id']}")
         else:
             print(f"::warning::{filepath} could not be parsed, and there is no stored "
                   "record to fall back on; the matter is missing")
-    return collected
+    return collected, parsed_ids, unparsed
+
+
+UNPARSED_PAGES_PATH = 'data/processed/unparsed_pages.json'
+# Past this many at once the ACCC has probably changed its pages, which is one
+# problem to fix, not one per matter.
+MAX_UNPARSED_PAGE_ISSUES = 5
+# Stands in for the matter ID in the title of the one issue opened for them all.
+MULTIPLE_PAGES_ID = 'multiple-pages'
+# How many pages that issue lists: --all covers every matter on the register,
+# and GitHub refuses a body over 65,536 characters.
+MAX_LISTED_PAGES = 50
+
+
+def _unparsed_page_issue(issue_id, name, summary, details):
+    """One tracking-issue entry for a page, or pages, that can't be parsed.
+
+    Not :func:`_tracking_issue`, whose text is about a missing document, and
+    promises that a closed issue stays closed. These reopen (see
+    ``reopen-comment`` in ``.github/actions/tracking-issues``).
+    """
+    return {
+        'merger_id': issue_id,
+        'merger_name': name,
+        'title': f"Page can't be parsed: {name} ({issue_id})",
+        'body': (
+            f"{summary}\n\n"
+            f"### Details\n\n{details}\n\n"
+            f"### What to do\n\n"
+            f"The error is in the log of the pipeline run that opened this issue, under "
+            f"**Run extraction (download phase)**. Usually the ACCC has changed the page, and "
+            f"[`extract_mergers.py`](https://github.com/{REPO}/blob/main/scripts/extract_mergers.py) "
+            f"needs to be taught the new form.\n\n"
+            f"- This issue will **close automatically** once this is fixed, and reopen if it "
+            f"happens again.\n"
+            f"- To stop hearing about it, close this issue **as not planned**. Closed as "
+            f"completed, it reopens on the next run that still can't parse it."
+        ),
+    }
+
+
+def report_unparsed_pages(parsed_ids, unparsed):
+    """Write tracking-issue content for the stored pages that couldn't be parsed.
+
+    The matter stays on the site as last stored, so nothing else shows that it
+    has stopped updating. ``unparsed`` is a list of ``(filepath, stored
+    record or None)``. One issue each, or a single one for the lot past
+    ``MAX_UNPARSED_PAGE_ISSUES``; issues already open for one of the lot are
+    left open until its page parses. ``parsed_ids`` are the matters whose issue,
+    if any, can close: a page skipped by the cutoff is in neither, as nothing
+    was learned about it.
+    """
+    pages = {}
+    for filepath, stored in unparsed:
+        page_id = _merger_id_for_page(filepath) or _page_stem(filepath)
+        pages[page_id] = (filepath, stored)
+
+    resolved = sorted(set(parsed_ids) - set(pages))
+    to_open = []
+    if len(pages) > MAX_UNPARSED_PAGE_ISSUES:
+        lines = [
+            f"- `{page_id}` {(stored or {}).get('merger_name', '')}".rstrip()
+            for page_id, (_, stored) in sorted(pages.items())
+        ]
+        if len(lines) > MAX_LISTED_PAGES:
+            lines[MAX_LISTED_PAGES:] = [
+                f"- and {len(lines) - MAX_LISTED_PAGES} more, each a warning on the run"]
+        to_open.append(_unparsed_page_issue(
+            MULTIPLE_PAGES_ID, 'several matters at once',
+            f"{len(pages)} matter pages couldn't be parsed in one run. The ACCC may have "
+            f"redesigned them. Until this is fixed these matters stay on the site as last "
+            f"stored, going out of date, and any never stored are missing.",
+            '\n'.join(lines),
+        ))
+    else:
+        resolved.append(MULTIPLE_PAGES_ID)
+        for page_id, (filepath, stored) in sorted(pages.items()):
+            details = f"- Stored page: `{os.path.relpath(filepath)}`"
+            if stored:
+                name = stored.get('merger_name') or page_id
+                summary = (f"The ACCC's page for **{name}** can't be parsed. The site still shows "
+                           f"the matter as last stored, so it is going out of date.")
+                details += (f"\n- [ACCC register]({stored.get('url', '')})"
+                            f"\n- [View on mergers.fyi]({mergers_fyi_url(page_id)})")
+            elif CASE_NUMBER.match(page_id):
+                name = 'new matter'
+                summary = (f"The ACCC's page for `{page_id}` can't be parsed. Nothing was stored "
+                           f"for it before, so the matter is **missing from the site**.")
+            else:
+                name = 'page with no matter ID'
+                summary = ("This page has no matter ID on it, and is stored under its link's name, "
+                           "so it was skipped. Its matter may be **missing from the site**.")
+                details += ("\n- If the matter has since been stored under its own ID, delete this "
+                            "file and close the issue.")
+            to_open.append(_unparsed_page_issue(page_id, name, summary, details))
+
+    _write_tracking_issues(UNPARSED_PAGES_PATH, to_open, resolved, 'Could not parse')
 
 
 def run_pdf_enrichment(all_mergers_data, frozen_events_mergers):
@@ -2734,6 +2845,7 @@ def main():
     with ProcessPoolExecutor() as executor:
         # Create a list of arguments for parse_merger_file
         tasks = []
+        unidentified = []
         for fp in filepaths:
             merger_id = _merger_id_for_page(fp)
             if merger_id:
@@ -2743,6 +2855,7 @@ def main():
                 tasks.append((fp, existing_mergers.get(merger_id), frozen_events_mergers, field_overrides))
             else:
                 print(f"::warning::{fp} has no matter ID, on the page or in its name; skipped")
+                unidentified.append((fp, None))
 
         # Most tasks are now fast (cached determination data, no PDF re-parse),
         # so per-task IPC dominates with the default chunksize=1. Send tasks
@@ -2753,7 +2866,8 @@ def main():
 
         # 6. Collect the results, falling back to the stored record where a
         #    page failed to parse
-        all_mergers_data = _collect_parsed(tasks, results)
+        all_mergers_data, parsed_ids, unparsed = _collect_parsed(tasks, results)
+    report_unparsed_pages(parsed_ids, unparsed + unidentified)
 
     # 7. Preserve skipped mergers from existing data (they remain in output unchanged)
     for merger_id in skipped_merger_ids:

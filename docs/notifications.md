@@ -49,6 +49,7 @@ be reached.
 | Missing notification dates PR opened, or updated with new candidates | default (3) | `pipeline.yml` |
 | A watchlisted merger changed | default (3) | `pipeline.yml` — see [Watchlist](#watchlist) below |
 | New `missing-questionnaire`, `missing-waiver-determination`, `missing-determination` or `missing-party-description` tracking issue(s) | default (3) | `pipeline.yml`, via `.github/actions/tracking-issues` — only for newly created issues |
+| New or reopened `unparsed-page` issue(s): a stored matter page the pipeline can't parse, so the matter has stopped updating | default (3) | `pipeline.yml`, via the same action. One issue for the lot past five pages. Unlike the others it reopens if the page breaks again; close it *as not planned* to dismiss it |
 | A milestone's LinkedIn share link, ready to post by hand | default (3) | `post-milestones.yml` — see [linkedin.md](linkedin.md) |
 | The pipeline's chained retries ran out (rebase conflict or failed push to `main` on the last retry, or the retry run could not be dispatched) | 4 (bypasses batching) | `pipeline.yml` — the intermediate retries stay silent; this run's data waits for the next scheduled run |
 
