@@ -1,0 +1,189 @@
+name: Deploy Site
+
+# Builds the site here and uploads it to Cloudflare Pages with `wrangler pages
+# deploy`, in place of the build Pages runs itself on every push. The build is
+# the same scripts/build.sh. What it saves is Cloudflare's queue (one build at a
+# time across the account) and its 500 builds a month on the free plan; Actions
+# is free for a public repository. See docs/deployment.md ("Who deploys the
+# site").
+#
+# Off until the repository variable PAGES_DEPLOY_FROM_ACTIONS is "true", and
+# then Pages' own production builds should be off too, or each push deploys
+# twice. Preview builds for other branches stay with Pages either way: the
+# weekly email's previews use them.
+#
+# A manual run with the target "preview" works whether or not that variable is
+# set, and never touches the live site: it is how to check the token and the
+# whole path first.
+#
+# The push trigger covers a person's push. The workflows here push with
+# GITHUB_TOKEN, which starts no workflow, so each one whose commit is deployed
+# dispatches this itself (test_deploy_site.py holds them to it).
+
+on:
+  push:
+    branches: [main]
+    # The build watch paths in the Pages dashboard, in GitHub's syntax. Keep the
+    # two in step: see docs/deployment.md.
+    paths:
+      - 'frontend/**'
+      - 'functions/**'
+      - 'data/raw/matters/**'
+      - 'data/processed/atproto_standard_site.json'
+      - 'atproto/identity.json'
+      - 'scripts/build.sh'
+      - 'scripts/generate/data_manifest.py'
+      - 'wrangler.toml'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'preview: a test copy at its own address. production: the live site, from main'
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+          - production
+
+permissions:
+  contents: read
+
+# One production deploy at a time, never cancelled halfway. A run that waited
+# deploys main as it is when it starts, and GitHub keeps only the newest of
+# those waiting, so a burst of pushes costs two deploys and an older one can't
+# land on top of a newer.
+concurrency:
+  group: deploy-site-${{ inputs.target || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: ${{ inputs.target || 'production' }}
+    if: inputs.target == 'preview' || vars.PAGES_DEPLOY_FROM_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The Pages project's name, which is not the repository's.
+      PROJECT: mergers-fyi
+      # wrangler comes from this Worker's lockfile, so the version is pinned and
+      # is the one deploy-workers.yml deploys with.
+      WRANGLER_DIR: workers/accc-register-watcher
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      # Without data/raw, which is most of the repository's size and of which the
+      # build uses only the PDFs. Production is always main as it is now, not as
+      # it was at the push that started this.
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.target == 'preview' && github.ref || 'main' }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/raw/
+
+      - name: Check credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must both be set to deploy. See docs/deployment.md."
+            exit 1
+          fi
+
+      - name: Fetch the PDFs, unless R2 serves them
+        id: pdfs
+        run: |
+          bucket=$(python3 -c 'from scripts.r2_binding import bound_bucket; print(bound_bucket() or "")')
+          if [ -n "$bucket" ]; then
+            echo "PDFs are served from the R2 bucket $bucket"
+            echo "in_r2=true" >> "$GITHUB_OUTPUT"
+          else
+            git sparse-checkout set --no-cone '/*' '!/data/raw/' '/data/raw/matters/*/*.pdf'
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: 'npm'
+          cache-dependency-path: |
+            frontend/package-lock.json
+            ${{ env.WRANGLER_DIR }}/package-lock.json
+
+      - name: Build
+        env:
+          IN_R2: ${{ steps.pdfs.outputs.in_r2 }}
+        run: |
+          (cd "$WRANGLER_DIR" && npm ci --no-audit --no-fund) > "$RUNNER_TEMP/wrangler-install.log" 2>&1 &
+          install=$!
+          bash scripts/build.sh
+          if ! wait "$install"; then
+            cat "$RUNNER_TEMP/wrangler-install.log"
+            exit 1
+          fi
+          # build.sh only warns if there are none to copy, and deploying that
+          # would take every document off the site.
+          pdfs=$(find frontend/dist/mergers -name '*.pdf' | wc -l)
+          if [ "$IN_R2" != "true" ] && [ "$pdfs" -eq 0 ]; then
+            echo "::error::The build has no PDFs in it and wrangler.toml doesn't say they are in R2. Not deploying."
+            exit 1
+          fi
+
+      # From the repository root, where wrangler finds functions/ and the
+      # bindings in wrangler.toml. --branch is what makes a deployment production
+      # (main, the project's production branch) or a preview (anything else).
+      - name: Deploy
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ inputs.target == 'preview' && 'actions-preview' || 'main' }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
+        run: |
+          deploy() {
+            "$WRANGLER_DIR/node_modules/.bin/wrangler" pages deploy frontend/dist \
+              --project-name="$PROJECT" --branch="$BRANCH" \
+              --commit-hash="$(git rev-parse HEAD)" \
+              --commit-message="$(git log -1 --format=%s)" \
+              --commit-dirty=true
+          }
+          # Once more after a pause, in case it was Cloudflare's API having a
+          # moment. Files already uploaded aren't uploaded again.
+          if ! deploy; then
+            echo "::warning::First attempt failed, trying once more"
+            sleep 15
+            if ! deploy; then
+              echo "::error::Not deployed. If that was an authentication error (10000), CLOUDFLARE_API_TOKEN needs the Cloudflare Pages: Edit permission. See docs/deployment.md."
+              exit 1
+            fi
+          fi
+          url=$(jq -r 'select(.type == "pages-deploy") | .url' "$WRANGLER_OUTPUT_FILE_PATH" | tail -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
+
+      # At the deployment's own address, so this is about what was just uploaded
+      # and not whatever is live.
+      - name: Check the deployment works
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: python3 -m scripts.check_deployment "$URL"
+
+      # Pages building the site itself failed on its dashboard, where nobody
+      # looks. Here the site would stop updating with only a red run to say so.
+      - name: Notify a failed production deploy
+        if: failure() && inputs.target != 'preview'
+        uses: ./.github/actions/ntfy
+        with:
+          topic: ${{ secrets.NTFY_TOPIC }}
+          token: ${{ secrets.NTFY_TOKEN }}
+          server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}
+          title: 'Site deploy failed'
+          message: >-
+            mergers.fyi was not deployed, or the deployment failed its checks.
+            The site may be showing old data until this is fixed.
+          tags: 'warning'
+          priority: '4'
+          click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

@@ -38,6 +38,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # to dispatch deploy-site.yml
 
 jobs:
   draw:
@@ -68,6 +69,7 @@ jobs:
       # The push is made with GITHUB_TOKEN, so it does not start the pipeline
       # (or this workflow) again.
       - name: Commit PDFs and cards
+        id: commit
         run: |
           git add -A frontend/public/data/reports frontend/public/og/quarterly
           if git diff --staged --quiet; then
@@ -80,8 +82,20 @@ jobs:
           # The pipeline may have pushed meanwhile. Its commits never touch
           # reports/ or og/quarterly/, so a rebase is always clean; retry the push if it races.
           for attempt in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            if git pull --rebase origin main && git push; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             sleep $((attempt * 10))
           done
           echo "::error::Could not push the quarterly report PDFs after 3 attempts"
           exit 1
+
+      # The push above starts no workflow, being made with GITHUB_TOKEN. Without
+      # the variable, Cloudflare Pages builds it (docs/deployment.md, "Who
+      # deploys the site").
+      - name: Deploy the site
+        if: steps.commit.outputs.pushed == 'true' && vars.PAGES_DEPLOY_FROM_ACTIONS == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-site.yml --ref main -f target=production

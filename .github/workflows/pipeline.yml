@@ -639,6 +639,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RETRY_COUNT: ${{ inputs.conflict_retry_count || '0' }}
+          DEPLOY_FROM_ACTIONS: ${{ vars.PAGES_DEPLOY_FROM_ACTIONS }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -730,6 +731,17 @@ jobs:
               attempt=$((attempt + 1))
               sync_with_main
             done
+            # Deploy what was just pushed. A GITHUB_TOKEN push doesn't trigger
+            # deploy-site.yml, but it can dispatch it. Straight after the push,
+            # ahead of everything else this job does: readers are waiting on
+            # this one. Without the variable, Cloudflare Pages builds the push
+            # itself (see docs/deployment.md, "Who deploys the site").
+            if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$DEPLOY_FROM_ACTIONS" = "true" ]; then
+              if ! gh workflow run deploy-site.yml --ref main -f target=production; then
+                echo "::error::Could not dispatch deploy-site.yml, so this data is committed but not live"
+                echo "deploy_failed=true" >> "$GITHUB_OUTPUT"
+              fi
+            fi
             # Flag downstream cli-sqlite publish if cli-manifest.json is in
             # the pushed commit. The manifest is the tracked stand-in for the
             # bundle, which is gitignored — cli_bundle.py only rewrites the
@@ -1353,4 +1365,10 @@ jobs:
         run: |
           echo "The PDF bucket is out of step with the repository; the next run tries again." >&2
           echo "The data was still committed; see the Sync PDFs to R2 step for what went wrong." >&2
+          exit 1
+
+      - name: Fail if the deploy could not be started
+        if: always() && steps.commit.outputs.deploy_failed == 'true'
+        run: |
+          echo "The data was committed but the site was not deployed. Run the Deploy Site workflow with the target production." >&2
           exit 1
