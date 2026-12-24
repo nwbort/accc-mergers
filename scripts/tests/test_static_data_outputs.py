@@ -3057,6 +3057,20 @@ class TestBuildPartyPages:
         assert records['coles']['description'] == 'A retailer.'
         assert all('description' not in r for pid, r in records.items() if pid != 'coles')
 
+    def test_busy_parties_without_a_description_are_flagged(self):
+        groups = parties.build_party_pages(_party_mergers_fixture(), [_COLES_GROUP])
+        flagged = parties.missing_descriptions(groups, threshold=2)
+        coles = next(i for i in flagged['open'] if i['merger_id'] == 'coles')
+        # The action matches issues on the "(id)" ending the title.
+        assert coles['title'] == 'Missing party description: Coles Group (coles)'
+        assert '/mergers/MN-1001' in coles['body']
+        assert all('WAREHOUSE' not in i['title'].upper() for i in flagged['open'])
+
+        parties.attach_descriptions(groups, {'coles': 'A retailer.'})
+        flagged = parties.missing_descriptions(groups, threshold=2)
+        assert flagged['resolved'] == ['coles']
+        assert 'coles' not in [i['merger_id'] for i in flagged['open']]
+
     def test_party_listed_in_two_roles_on_same_merger_only_counted_once(self):
         # ACCC's own register sometimes lists the same entity as both an
         # applicant and an "other party" on one matter. The party page

@@ -65,6 +65,9 @@ node_modules/
 # tracked (see scripts/tools/advisors_crypto.py).
 data/processed/advisors.json
 
+# Busy parties with no description, for pipeline.yml's tracking issues
+data/processed/missing_party_descriptions.json
+
 # The full enriched dataset (~11 MB), written by generate_static_data.py for
 # offline analysis only. Nothing in the pipeline reads it — the CLI bundle is
 # built from the same run's in-memory records — and committing it on every data

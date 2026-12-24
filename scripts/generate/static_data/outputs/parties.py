@@ -32,6 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 from scripts.constants import merger_status
+from scripts.constants.site import REPO, SITE_URL, mergers_fyi_url
 from scripts.detect.party_matching import build_group_lookups, match_party, normalise_identifier, normalise_name
 from scripts.shard import SHARD_COUNT, party_shard, shard_name
 from scripts.slug import slugify
@@ -41,6 +42,11 @@ from ..prune import prune_stale_files
 from .industries import classify_phase, is_active
 
 PARTY_ROLE_FIELDS = ("acquirers", "targets", "other_parties")
+#: A party on this many matters should have a hand-written description
+#: (``data/processed/party_descriptions.json``). One without gets a tracking
+#: issue: see :func:`missing_descriptions`.
+DESCRIPTION_THRESHOLD = 6
+
 ROLE_LABELS = {"acquirers": "acquirer", "targets": "target", "other_parties": "other"}
 
 
@@ -170,6 +176,50 @@ def attach_descriptions(groups: list, descriptions: dict) -> list[str]:
         if text:
             g['description'] = text
     return sorted(remaining)
+
+
+def missing_descriptions(groups: list, threshold: int = DESCRIPTION_THRESHOLD) -> dict:
+    """List the busy parties with no description, for the tracking-issues action.
+
+    Returns the ``{open, resolved}`` shape ``.github/actions/tracking-issues``
+    reads. It matches an issue to its subject by the "(id)" ending the title;
+    here that is the party id, in the field the action calls ``merger_id``.
+    Call after :func:`attach_descriptions`.
+    """
+    to_open, resolved = [], []
+    for g in groups:
+        if g.get('description'):
+            resolved.append(g['id'])
+            continue
+        matters = {mid: m for role in g['mergers_by_role'].values() for mid, m in role.items()}
+        if len(matters) < threshold:
+            continue
+        name = g['canonical_name']
+        url = f"{SITE_URL}/parties/{g['id']}"
+        links = '\n'.join(
+            f"- [{m.get('merger_name') or mid}]({mergers_fyi_url(mid)})"
+            for mid, m in sorted(matters.items())
+        )
+        body = (
+            f"[{name}]({url}) is now a party to {len(matters)} matters and has no "
+            f"description on its page. Parties on {threshold} or more should have one.\n\n"
+            f"### What to do\n\n"
+            f"Add 40 to 70 words about the business to "
+            f"[`party_descriptions.json`](https://github.com/{REPO}/edit/main/data/processed/party_descriptions.json), "
+            f"under `descriptions`:\n\n"
+            f"```json\n\"{g['id']}\": \"...\"\n```\n\n"
+            f"### Matters\n\n{links}\n\n"
+            f"- This issue will **close automatically** once the description is added.\n"
+            f"- If this party doesn't need one, close this issue manually. The pipeline "
+            f"never reopens or re-creates a closed issue."
+        )
+        to_open.append({
+            'merger_id': g['id'],
+            'merger_name': name,
+            'title': f"Missing party description: {name} ({g['id']})",
+            'body': body,
+        })
+    return {'open': to_open, 'resolved': resolved}
 
 
 def generate_index(groups: list) -> dict:

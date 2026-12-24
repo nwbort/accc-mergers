@@ -879,6 +879,7 @@ jobs:
           prefetch_issues data/processed/missing_questionnaires.json "missing-questionnaire" & pids+=($!)
           prefetch_issues data/processed/missing_waiver_determinations.json "missing-waiver-determination" & pids+=($!)
           prefetch_issues data/processed/missing_determinations.json "missing-determination" & pids+=($!)
+          prefetch_issues data/processed/missing_party_descriptions.json "missing-party-description" & pids+=($!)
 
           (
             gh pr list --state open --limit 100 --json number,headRefName \
@@ -1035,6 +1036,24 @@ jobs:
           close-comment: This merger's determination is now on the ACCC register and downloaded — closing automatically.
           notify-title: Missing determination
           issues-file: ${{ runner.temp }}/issues-missing-determination.json
+          ntfy-topic: ${{ secrets.NTFY_TOPIC }}
+          ntfy-token: ${{ secrets.NTFY_TOKEN }}
+          ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}
+          github-token: ${{ github.token }}
+
+      # Not a missing document, but the same lifecycle: a party on enough
+      # matters (DESCRIPTION_THRESHOLD in static_data/outputs/parties.py) with
+      # no paragraph in party_descriptions.json. Written by
+      # generate_static_data, and keyed by party id rather than merger ID.
+      - name: Manage missing party description issues
+        uses: ./.github/actions/tracking-issues
+        with:
+          file: data/processed/missing_party_descriptions.json
+          label: missing-party-description
+          label-description: Party on several mergers with no hand-written description on its page
+          close-comment: This party now has a description — closing automatically.
+          notify-title: Party needs a description
+          issues-file: ${{ runner.temp }}/issues-missing-party-description.json
           ntfy-topic: ${{ secrets.NTFY_TOPIC }}
           ntfy-token: ${{ secrets.NTFY_TOKEN }}
           ntfy-server: ${{ vars.NTFY_SERVER || 'https://ntfy.sh' }}

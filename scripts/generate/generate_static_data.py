@@ -125,6 +125,8 @@ from scripts.shard import SHARD_COUNT
 
 OUTPUT_DIR = REPO_ROOT / "frontend" / "public" / "data"
 DATA_OUTPUT_DIR = REPO_ROOT / "data" / "output"
+# Read by pipeline.yml to open tracking issues, never committed.
+MISSING_PARTY_DESCRIPTIONS_JSON = REPO_ROOT / "data" / "processed" / "missing_party_descriptions.json"
 
 
 def _read_json(path):
@@ -257,8 +259,16 @@ def main(argv: list[str] | None = None):
 
     party_groups = parties.build_party_pages(enriched, related_parties)
     print(f"✓ Built {len(party_groups)} party page group(s)")
-    for party_id in parties.attach_descriptions(party_groups, load_party_descriptions()):
+    party_descriptions = load_party_descriptions()
+    for party_id in parties.attach_descriptions(party_groups, party_descriptions):
         print(f"::warning::party_descriptions.json: no party has the id {party_id!r}")
+    if party_descriptions:
+        with open(MISSING_PARTY_DESCRIPTIONS_JSON, 'w', encoding='utf-8') as f:
+            json.dump(parties.missing_descriptions(party_groups), f, indent=2)
+    else:
+        # An unreadable file reads as no descriptions, which would open an
+        # issue for every busy party at once.
+        MISSING_PARTY_DESCRIPTIONS_JSON.unlink(missing_ok=True)
     # Other matters between the same acquirer and target (successive funding
     # rounds, several assets from one seller): reads the party_page ids just
     # attached, so it runs after build_party_pages.
