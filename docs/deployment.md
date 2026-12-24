@@ -99,8 +99,9 @@ Configure your custom domain (e.g., `mergers.fyi`) in Cloudflare Pages settings.
 
 `frontend/public/_headers` is not the last word on `Cache-Control`. Two settings
 on the `mergers.fyi` **zone** (not the Pages project) also decide it, and
-nothing in the repo sets them. `mergers-fyi.pages.dev` is outside the zone, so
-compare the two hosts to see what the zone changes.
+nothing in the repo sets them. Both have been on since 24 December 2026.
+`mergers-fyi.pages.dev` is outside the zone, so compare the two hosts to see
+what the zone changes.
 
 **1. A Cache Response Rule for the hashed chunks.** Pages answers a missing
 chunk with `index.html` and a 200, so a `_headers` rule on `/static/*` would
@@ -130,6 +131,10 @@ named in the page source) `max-age=31536000`:
 curl -sI https://mergers.fyi/static/no-such-chunk.js | grep -i cache-control
 curl -sI https://mergers.fyi/static/<chunk>.js | grep -i cache-control
 ```
+
+The rule runs when Cloudflare fetches a file from Pages, so a copy it already
+holds keeps its old header until it is purged or dropped. Add `?x=1` to the
+chunk's URL to see a fresh fetch.
 
 ## Cloudflare Worker
 
