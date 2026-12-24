@@ -65,6 +65,9 @@ Intermediate JSON written by the extraction pipeline (mainly
   plus, once a suggestion has been turned down, a `rejected` list the detector
   never re-suggests (edited via `scripts/tools/related_parties.py`;
   suggestions from `scripts/detect/detect_related_parties.py`)
+- `party_descriptions.json` — hand-written paragraph about each major party's
+  business, keyed by party id, shown on its party page above the automated
+  summary. An id that matches no party is a warning, not a failed run
 - `tribunal_appeals.json` — Australian Competition Tribunal appeals keyed by
   `merger_id`, one record per tribunal matter; hand-maintained apart from each
   record's `documents[]`, which `scripts/scrape/scrape_tribunal.py` fills in

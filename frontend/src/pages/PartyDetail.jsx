@@ -113,7 +113,12 @@ function PartyDetail() {
           <p className="text-sm text-gray-500 mt-1">
             {mergerCount} merger{mergerCount !== 1 ? 's' : ''}
           </p>
-          {/* Same text and classes as prerender.js's partyBody (DETAIL_SUMMARY). */}
+          {/* Same text and classes as prerender.js's partyBody (DETAIL_DESCRIPTION
+              and DETAIL_SUMMARY). The description is hand-written, so most
+              parties have none. */}
+          {meta.about && (
+            <p className="text-base text-gray-800 mt-4 leading-relaxed">{meta.about}</p>
+          )}
           {meta.summary && (
             <p className="text-sm text-gray-600 mt-3 leading-relaxed">{meta.summary}</p>
           )}

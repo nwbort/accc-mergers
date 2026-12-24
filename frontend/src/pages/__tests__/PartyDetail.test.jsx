@@ -85,6 +85,16 @@ describe('PartyDetail', () => {
     expect(partyUrls).toEqual([`/data/parties/${partyShardName('coles')}`]);
   });
 
+  it('shows the hand-written description when the party has one', async () => {
+    renderParty('coles', (url) =>
+      url.includes('/data/parties/')
+        ? ok(bucket(party('coles', 'Coles Group', { description: 'Sells groceries.' })))
+        : ok({})
+    );
+
+    expect(await screen.findByText('Sells groceries.')).toBeInTheDocument();
+  });
+
   it('picks the right record when the bucket holds several parties', async () => {
     // p-15 and p-60 genuinely collide into the same bucket, so this proves the
     // page keys into the bucket rather than taking whatever is first.

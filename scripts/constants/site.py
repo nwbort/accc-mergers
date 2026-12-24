@@ -7,8 +7,11 @@ bodies and reports (previously copy-pasted per script).
 #: GitHub repository slug, used to build links to blobs, branches and workflows.
 REPO = "nwbort/accc-mergers"
 
+#: The public site.
+SITE_URL = "https://mergers.fyi"
+
 #: Base URL for merger detail pages on the public site.
-MERGERS_FYI_BASE = "https://mergers.fyi/mergers"
+MERGERS_FYI_BASE = f"{SITE_URL}/mergers"
 
 
 def mergers_fyi_url(merger_id: str) -> str:

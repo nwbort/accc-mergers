@@ -746,6 +746,15 @@ data/
 │                         #   The id is the page's anchor (/faq#follow-a-merger), so
 │                         #   outputs/faq.py fails the build on a duplicate or
 │                         #   malformed one. Edit and push; the pipeline regenerates.
+│                         #   party_descriptions.json is a hand-written paragraph about
+│                         #   each major party's business, keyed by party id
+│                         #   ({descriptions: {coles: "…"}}, plain text), published as
+│                         #   `description` in the party's shard record and shown on its
+│                         #   page above the automated summary. An id matching no party
+│                         #   (say, after grouping two) only warns. Edit and push; the
+│                         #   pipeline regenerates. A party on DESCRIPTION_THRESHOLD (6)
+│                         #   or more matters without one gets a
+│                         #   `missing-party-description` issue, closed once it is added.
 │                         #   quarterly_commentary.json is hand-written commentary
 │                         #   for the quarterly report, keyed by quarter as the page
 │                         #   URL names it (26Q3): a list of markdown points, each
@@ -1199,7 +1208,9 @@ re-read two records that move perhaps once a year.
   document appears, and never re-create an issue that exists in any state. The
   detectors write its input through `_write_tracking_issues` /
   `_tracking_issue` in `extract_mergers.py`; another check is another call to
-  each, not another copy.
+  each, not another copy. `missing-party-description` uses it too, keyed by
+  party id, from the file `generate_static_data` writes
+  (`outputs/parties.missing_descriptions`).
 
 ### Push notifications
 

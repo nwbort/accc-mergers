@@ -22,3 +22,12 @@
 # Short links to the social profiles
 /bluesky   https://bsky.app/profile/mergers.fyi                301
 /linkedin  https://www.linkedin.com/company/mergers-fyi       301
+
+# ANZ Hospitals Pty Ltd is part of Healthscope, and had its own party page
+# until the two were grouped
+/parties/anz-hospitals-pty-ltd    /parties/healthscope/healthscope  301
+/parties/anz-hospitals-pty-ltd/*  /parties/healthscope/healthscope  301
+
+# Rest's trustee company, likewise, before it was grouped with the fund
+/parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees    /parties/the-trustee-for-retail-employees-superannuation-trust  301
+/parties/retail-employees-superannuation-pty-limited-as-trustee-for-the-retail-employees/*  /parties/the-trustee-for-retail-employees-superannuation-trust  301

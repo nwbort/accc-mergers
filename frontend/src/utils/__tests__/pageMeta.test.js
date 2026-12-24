@@ -623,6 +623,17 @@ describe('prerendered bodies are styled', () => {
     expect(bodies.industry).toMatch(/Phase 2 reviews<\/p><p[^>]*>0</);
   });
 
+  it('puts a party\'s hand-written description above the automated summary', () => {
+    const party = { ...PARTY, description: 'Sells groceries & liquor.' };
+    const meta = partyMeta(party, 'coles');
+    const body = partyBody(party, meta);
+    const at = body.indexOf('Sells groceries &amp; liquor.');
+    expect(at).toBeGreaterThan(-1);
+    expect(at).toBeLessThan(body.indexOf('text-sm text-gray-600 mt-3'));
+    expect(meta.structuredData[1].about.description).toBe('Sells groceries & liquor.');
+    expect(partyMeta(PARTY, 'coles').structuredData[1].about).not.toHaveProperty('description');
+  });
+
   it('shows the same member preview count as PartyDetail', () => {
     // PartyDetail previews 3 behind a "show more" toggle.
     expect(bodies.party).toContain('COLES GROUP LIMITED');

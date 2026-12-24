@@ -43,7 +43,7 @@
     },
     {
       "id": "the-trustee-for-australian-retirement-trust",
-      "canonical_name": "The Trustee For Australian Retirement Trust",
+      "canonical_name": "Australian Retirement Trust",
       "members": [
         {
           "name": "THE TRUSTEE FOR AUSTRALIAN RETIREMENT TRUST",
@@ -1686,6 +1686,14 @@
         {
           "name": "P.O.W. Hospital Pty Limited",
           "identifier": "28 106 723 871"
+        },
+        {
+          "name": "ANZ HOSPITALS PTY LTD",
+          "identifier": "14 631 014 938"
+        },
+        {
+          "name": "ANZ Hospitals Pty Ltd (administrators appointed) (receivers and managers appointed)",
+          "identifier": "14 631 014 938"
         }
       ]
     },
@@ -4079,7 +4087,7 @@
     },
     {
       "id": "the-trustee-for-retail-employees-superannuation-trust",
-      "canonical_name": "The Trustee for RETAIL EMPLOYEES SUPERANNUATION TRUST",
+      "canonical_name": "Rest (Retail Employees Superannuation Trust)",
       "members": [
         {
           "name": "The Trustee for RETAIL EMPLOYEES SUPERANNUATION TRUST",
@@ -4088,6 +4096,10 @@
         {
           "name": "Retail Employees Superannuation Pty Limited as the Trustee for RETAIL EMPLOYEES SUPERANNUATION TRUST",
           "identifier": "62 653 671 394"
+        },
+        {
+          "name": "Retail Employees Superannuation Pty Limited as trustee for the Retail Employees Superannuation Trust",
+          "identifier": "39 001 987 739"
         }
       ]
     },
@@ -5204,20 +5216,6 @@
         {
           "name": "Mitsubishi Electric US Holdings",
           "identifier": "Delaware File Number  3503188"
-        }
-      ]
-    },
-    {
-      "id": "anz-hospitals-pty-ltd",
-      "canonical_name": "Anz Hospitals Pty Ltd",
-      "members": [
-        {
-          "name": "ANZ HOSPITALS PTY LTD",
-          "identifier": "14 631 014 938"
-        },
-        {
-          "name": "ANZ Hospitals Pty Ltd (administrators appointed) (receivers and managers appointed)",
-          "identifier": "14 631 014 938"
         }
       ]
     },
