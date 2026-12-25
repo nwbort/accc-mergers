@@ -35,14 +35,18 @@ export function startJob(job, options) {
   // A failure before result() is called is reported by result(), not as an
   // unhandled rejection that takes the build down.
   done.catch(() => {});
-  // Unref once settled so a lingering handle inside the thread can never keep
-  // a finished build process alive after result() called worker.ref().
-  done.finally(() => worker.unref()).catch(() => {});
+  // Unref once settled, and don't ref again after that, so a handle left open
+  // inside the thread can't keep a finished build's process alive.
+  let settled = false;
+  done.finally(() => {
+    settled = true;
+    worker.unref();
+  }).catch(() => {});
   // Never the reason a failed build hangs around.
   worker.unref();
   return {
     result: () => {
-      worker.ref();
+      if (!settled) worker.ref();
       return done;
     },
     cancel: () => {

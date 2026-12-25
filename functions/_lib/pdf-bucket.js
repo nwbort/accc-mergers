@@ -37,9 +37,10 @@ export function pdfKey(path) {
  * the caller falls through to what it does for any other missing document: send
  * the reader to the ACCC's or Tribunal's own copy.
  *
- * Single-range requests are passed through to R2 so cold-cache and preview
- * requests (e.g. mobile Safari) still receive 206 Partial Content with
- * Content-Range, matching Pages' static asset responses.
+ * A single-range request is passed through to R2, for requests that reach here
+ * with one: a preview's, say, which has no edge cache in front of it. On
+ * mergers.fyi that cache answers ranges itself, from the whole file. (Pages'
+ * static assets ignore Range.)
  *
  * @param {R2Bucket} bucket
  * @param {string} path - the decoded document path
@@ -89,13 +90,16 @@ export async function pdfFromBucket(bucket, path, { bodyWanted, ifNoneMatch = nu
     await object.body?.cancel();
     return new Response(null, { status: 304, headers });
   }
+  // R2 reads the whole object for a Range it can't use (several ranges, or not a
+  // range at all), and `range` then describes that. Only part of it is a 206.
   if (
     bodyWanted &&
     rangeHeaders &&
     object.range &&
     typeof object.range.offset === 'number' &&
     typeof object.range.length === 'number' &&
-    object.range.length > 0
+    object.range.length > 0 &&
+    object.range.length < object.size
   ) {
     const { offset, length } = object.range;
     headers.set('Content-Range', `bytes ${offset}-${offset + length - 1}/${object.size}`);

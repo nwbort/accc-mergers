@@ -15,8 +15,9 @@ const ETAG = 'd41d8cd98f00b204e9800998ecf8427e';
 
 // As much of R2Bucket as the Function uses, with R2's own rules: a get whose
 // condition fails returns the object without a body, etagDoesNotMatch takes
-// the ETag without its quotes, and range slices a single byte range or throws
-// (10039) when out of bounds.
+// the ETag without its quotes, and range slices a single byte range, throws
+// (10039) when that is out of bounds, and reads the whole object for a header it
+// can't use. `range` on the result describes the bytes sent, whole object or not.
 function makeBucket(objects) {
   const meta = (body) => ({ etag: ETAG, httpEtag: `"${ETAG}"`, size: body.length });
   return {
@@ -43,7 +44,7 @@ function makeBucket(objects) {
           };
         }
       }
-      return { ...object, body: new Response(body).body };
+      return { ...object, range: { offset: 0, length: body.length }, body: new Response(body).body };
     }),
   };
 }
@@ -131,6 +132,19 @@ describe('PDFs served from the bucket', () => {
     expect(response.headers.get('Content-Length')).toBe('5');
     expect(await response.text()).toBe(BODY.slice(0, 5));
   });
+
+  it.each(['bytes=0-4,8-12', 'bytes=abc', 'pages=1-2', 'bytes=0-'])(
+    'answers 200, not 206, when %s gets the whole file',
+    async (range) => {
+      const response = await onRequest(
+        makeContext(RAW, makeBucket({ [KEY]: BODY }), { headers: { Range: range } }),
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Content-Range')).toBeNull();
+      expect(response.headers.get('Content-Length')).toBe(String(BODY.length));
+      expect(await response.text()).toBe(BODY);
+    },
+  );
 
   it('answers an unsatisfiable byte range with 416 and the object size', async () => {
     const response = await onRequest(
