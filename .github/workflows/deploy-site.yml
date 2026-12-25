@@ -101,7 +101,7 @@ jobs:
             echo "PDFs are served from the R2 bucket $bucket"
             echo "in_r2=true" >> "$GITHUB_OUTPUT"
           else
-            git sparse-checkout set --no-cone '/*' '!/data/raw/' '/data/raw/matters/*/*.pdf'
+            git sparse-checkout set --no-cone '/*' '!/data/raw/' '/data/raw/matters/**/*.pdf'
           fi
 
       - name: Set up Node.js
@@ -117,13 +117,10 @@ jobs:
         env:
           IN_R2: ${{ steps.pdfs.outputs.in_r2 }}
         run: |
-          (cd "$WRANGLER_DIR" && npm ci --no-audit --no-fund) > "$RUNNER_TEMP/wrangler-install.log" 2>&1 &
-          install=$!
           bash scripts/build.sh
-          if ! wait "$install"; then
-            cat "$RUNNER_TEMP/wrangler-install.log"
-            exit 1
-          fi
+          # Installed after build.sh rather than alongside it so the two npm ci
+          # runs don't contend on the shared ~/.npm cache.
+          (cd "$WRANGLER_DIR" && npm ci --no-audit --no-fund)
           # build.sh only warns if there are none to copy, and deploying that
           # would take every document off the site.
           pdfs=$(find frontend/dist/mergers -name '*.pdf' | wc -l)

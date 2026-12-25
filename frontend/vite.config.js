@@ -1,6 +1,6 @@
 /// <reference types="vitest" />
 import { writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { startJob } from './buildWorker.js'
@@ -19,7 +19,7 @@ function serviceWorker() {
     name: 'service-worker',
     apply: 'build',
     configResolved(config) {
-      outDir = config.build.outDir
+      outDir = resolve(config.root, config.build.outDir)
     },
     buildStart() {
       written = false

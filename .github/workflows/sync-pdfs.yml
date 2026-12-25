@@ -62,6 +62,6 @@ jobs:
             echo "::error::Set the repository variable R2_PDF_BUCKET to the bucket's name first. See docs/deployment.md."
             exit 1
           fi
-          args=(--max-prune "$MAX_PRUNE")
+          args=(--max-seconds 1000 --max-prune "$MAX_PRUNE")
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           python -m scripts.sync_pdfs_r2 "${args[@]}"

@@ -242,9 +242,9 @@ function retiredDocumentTarget(path, matterId, merger) {
 // `ifNoneMatch` is the ETag of a copy the caller already holds; the asset is
 // then a 304 with no body if that copy is still current. `bodyWanted` is false
 // for a HEAD request, or a caller that only needs to know the document exists.
-async function locatePdf(path, matterId, origin, env, { bodyWanted, ifNoneMatch = null }) {
+async function locatePdf(path, matterId, origin, env, { bodyWanted, ifNoneMatch = null, rangeHeaders = null }) {
   if (env.PDFS) {
-    const asset = await pdfFromBucket(env.PDFS, safeDecode(path), { bodyWanted, ifNoneMatch });
+    const asset = await pdfFromBucket(env.PDFS, safeDecode(path), { bodyWanted, ifNoneMatch, rangeHeaders });
     if (asset) return { asset };
   }
 
@@ -454,7 +454,10 @@ export async function onRequest(context) {
   const raw = url.searchParams.has('raw');
   const ifNoneMatch = raw ? request.headers.get('If-None-Match') : null;
   const bodyWanted = raw && request.method !== 'HEAD';
-  const located = await locatePdf(path, matterId, url.origin, env, { bodyWanted, ifNoneMatch });
+  const rangeHeaders = bodyWanted && request.headers.has('Range') && !request.headers.has('If-Range')
+    ? request.headers
+    : null;
+  const located = await locatePdf(path, matterId, url.origin, env, { bodyWanted, ifNoneMatch, rangeHeaders });
   if (located.retiredTarget) {
     // Keeps ?raw, so the viewer, its embedded PDF and direct links all land
     // on the matching form of the surviving document.

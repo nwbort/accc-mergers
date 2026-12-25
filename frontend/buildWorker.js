@@ -35,6 +35,9 @@ export function startJob(job, options) {
   // A failure before result() is called is reported by result(), not as an
   // unhandled rejection that takes the build down.
   done.catch(() => {});
+  // Unref once settled so a lingering handle inside the thread can never keep
+  // a finished build process alive after result() called worker.ref().
+  done.finally(() => worker.unref()).catch(() => {});
   // Never the reason a failed build hangs around.
   worker.unref();
   return {
@@ -87,14 +90,24 @@ async function renderComponents({ root, dataDir }) {
     const readData = (file) => JSON.parse(readFileSync(join(dataDir, file), 'utf8'));
     const pageData = (file) =>
       attempt(() => readData(file), null, (msg) => `${file} unreadable (${msg}), its page keeps its plain body`);
-    const props = {
-      '/commentary': () => ({ commentary: pageData('commentary.json') }),
-      '/faq': () => ({ faq: pageData('faq.json') }),
+    const dataFiles = {
+      '/commentary': ['commentary', 'commentary.json'],
+      '/faq': ['faq', 'faq.json'],
     };
     const pages = {};
     for (const path of mod.COMPONENT_ROUTES) {
+      let routeProps = {};
+      if (path in dataFiles) {
+        const [prop, file] = dataFiles[path];
+        const data = pageData(file);
+        if (!data) {
+          pages[path] = null;
+          continue;
+        }
+        routeProps = { [prop]: data };
+      }
       pages[path] = attempt(
-        () => mod.renderStaticRoute(path, props[path]?.() ?? {}),
+        () => mod.renderStaticRoute(path, routeProps),
         null,
         (msg) => `rendering ${path} from its component failed (${msg}), using plain body`,
       );

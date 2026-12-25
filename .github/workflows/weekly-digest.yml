@@ -59,7 +59,7 @@ jobs:
       # the variable, Cloudflare Pages builds it (docs/deployment.md, "Who
       # deploys the site").
       - name: Deploy the site
-        if: steps.commit.outputs.pushed == 'true' && vars.PAGES_DEPLOY_FROM_ACTIONS == 'true'
+        if: github.ref == 'refs/heads/main' && steps.commit.outputs.pushed == 'true' && vars.PAGES_DEPLOY_FROM_ACTIONS == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-site.yml --ref main -f target=production

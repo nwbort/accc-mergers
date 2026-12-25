@@ -20,7 +20,9 @@ from pathlib import Path
 from typing import Callable, NamedTuple, Optional
 from urllib.parse import quote
 
+from scripts.compress_pdfs import PAGES_ASSET_LIMIT, TEMP_SUFFIX
 from scripts.paths import REPO_ROOT
+from scripts.r2_binding import bound_bucket
 
 MANIFEST = Path("frontend/dist/data/manifest.json")
 
@@ -55,13 +57,32 @@ def fetch(url: str) -> Answer:
 
 def first_pdf(root: Path) -> Optional[str]:
     """The path a mirrored PDF is served at. From git's index, as the deploy
-    doesn't check the files themselves out when R2 serves them."""
-    listing = subprocess.run(
-        ["git", "ls-files", "-z", "--", "data/raw/matters/*.pdf"],
-        cwd=root, check=True, capture_output=True,
-    ).stdout.decode("utf-8")
-    name = listing.split("\0")[0]
-    return f"/mergers/{quote(name.removeprefix('data/raw/matters/'))}" if name else None
+    doesn't check the files themselves out when R2 serves them.
+
+    Without R2, build.sh leaves out files over Pages' 25 MiB asset limit, so
+    skip those here too rather than mistaking an expected redirect for a broken
+    deployment. With R2, skip the size lookup so a partial clone doesn't have
+    to fetch blob metadata over the network.
+    """
+    in_r2 = bool(bound_bucket(root))
+    cmd = ["git", "ls-files", "-z"]
+    if not in_r2:
+        cmd.append("--format=%(objectsize) %(path)")
+    cmd.extend(["--", "data/raw/matters/*.pdf"])
+    listing = subprocess.run(cmd, cwd=root, check=True, capture_output=True).stdout.decode("utf-8")
+    for entry in listing.split("\0"):
+        if not entry:
+            continue
+        if in_r2:
+            name = entry
+        else:
+            size_str, name = entry.split(" ", 1)
+            if int(size_str) > PAGES_ASSET_LIMIT:
+                continue
+        if name.endswith(TEMP_SUFFIX):
+            continue
+        return f"/mergers/{quote(name.removeprefix('data/raw/matters/'))}"
+    return None
 
 
 def problems(base: str, root: Path, get: Callable[[str], Answer] = fetch) -> list[str]:

@@ -91,6 +91,19 @@ class TestCheckDeployment:
         # What the workflow would pass if wrangler hadn't reported one.
         assert check_deployment.main([""], root=repo) == 1
 
+    def test_skips_oversized_pdf_when_r2_is_off(self, repo, monkeypatch):
+        # Sorts ahead of MN-1/Notice – final.pdf and exceeds the Pages asset cap.
+        big = repo / "data/raw/matters/MN-0/Big.pdf"
+        big.parent.mkdir(parents=True)
+        big.write_bytes(b"%PDF" + b"0" * 100)
+        subprocess.run(["git", "add", "data/raw/matters/MN-0/Big.pdf"], cwd=repo, check=True)
+        monkeypatch.setattr(check_deployment, "PAGES_ASSET_LIMIT", 50)
+        assert check_deployment.first_pdf(repo) == "/mergers/MN-1/Notice%20%E2%80%93%20final.pdf"
+
+        # With R2 bound, all sizes are served from the bucket.
+        (repo / "wrangler.toml").write_text('[[r2_buckets]]\nbinding = "PDFS"\nbucket_name = "b"\n')
+        assert check_deployment.first_pdf(repo) == "/mergers/MN-0/Big.pdf"
+
 
 def workflow(name):
     return (WORKFLOWS / name).read_text(encoding="utf-8")

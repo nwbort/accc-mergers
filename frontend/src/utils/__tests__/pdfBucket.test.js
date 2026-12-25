@@ -14,17 +14,36 @@ const BODY = '%PDF-1.7 ...';
 const ETAG = 'd41d8cd98f00b204e9800998ecf8427e';
 
 // As much of R2Bucket as the Function uses, with R2's own rules: a get whose
-// condition fails returns the object without a body, and etagDoesNotMatch takes
-// the ETag without its quotes.
+// condition fails returns the object without a body, etagDoesNotMatch takes
+// the ETag without its quotes, and range slices a single byte range or throws
+// (10039) when out of bounds.
 function makeBucket(objects) {
   const meta = (body) => ({ etag: ETAG, httpEtag: `"${ETAG}"`, size: body.length });
   return {
     head: vi.fn(async (key) => (key in objects ? meta(objects[key]) : null)),
-    get: vi.fn(async (key, { onlyIf } = {}) => {
+    get: vi.fn(async (key, { onlyIf, range } = {}) => {
       if (!(key in objects)) return null;
-      const object = meta(objects[key]);
+      const body = objects[key];
+      const object = meta(body);
       if (onlyIf?.etagDoesNotMatch === ETAG) return object;
-      return { ...object, body: new Response(objects[key]).body };
+      const rangeHeader = range instanceof Headers ? range.get('Range') : null;
+      if (rangeHeader) {
+        const match = rangeHeader.match(/^bytes=(\d+)-(\d*)$/);
+        if (match) {
+          const offset = Number(match[1]);
+          const end = match[2] === '' ? body.length - 1 : Math.min(Number(match[2]), body.length - 1);
+          if (offset >= body.length || end < offset) {
+            throw new Error('The requested range is not satisfiable (10039)');
+          }
+          const length = end - offset + 1;
+          return {
+            ...object,
+            range: { offset, length },
+            body: new Response(body.slice(offset, end + 1)).body,
+          };
+        }
+      }
+      return { ...object, body: new Response(body).body };
     }),
   };
 }
@@ -54,6 +73,7 @@ describe('PDFs served from the bucket', () => {
 
     expect(response.status).toBe(200);
     expect(await response.text()).toBe(BODY);
+    expect(response.headers.get('Accept-Ranges')).toBe('bytes');
     expect(response.headers.get('ETag')).toBe(`"${ETAG}"`);
     expect(response.headers.get('Content-Length')).toBe(String(BODY.length));
     expect(bucket.get.mock.calls[0][0]).toBe(KEY);
@@ -82,6 +102,18 @@ describe('PDFs served from the bucket', () => {
     expect(response.headers.get('ETag')).toBe(`"${ETAG}"`);
   });
 
+  it('answers 304 if R2 returns a bodiless object for a conditional get', async () => {
+    const bucket = {
+      head: vi.fn(),
+      get: vi.fn(async () => ({ etag: `"${ETAG}"`, httpEtag: `"${ETAG}"`, size: BODY.length })),
+    };
+    const response = await onRequest(
+      makeContext(RAW, bucket, { headers: { 'If-None-Match': `"${ETAG}"` } }),
+    );
+    expect(response.status).toBe(304);
+    expect(response.body).toBeNull();
+  });
+
   it.each(['"older"', '*', `"older", "${ETAG}"`])('sends the whole file for %s', async (tag) => {
     const response = await onRequest(
       makeContext(RAW, makeBucket({ [KEY]: BODY }), { headers: { 'If-None-Match': tag } }),
@@ -90,10 +122,29 @@ describe('PDFs served from the bucket', () => {
     expect(await response.text()).toBe(BODY);
   });
 
+  it('answers a byte-range request with 206 Partial Content and Content-Range', async () => {
+    const response = await onRequest(
+      makeContext(RAW, makeBucket({ [KEY]: BODY }), { headers: { Range: 'bytes=0-4' } }),
+    );
+    expect(response.status).toBe(206);
+    expect(response.headers.get('Content-Range')).toBe(`bytes 0-4/${BODY.length}`);
+    expect(response.headers.get('Content-Length')).toBe('5');
+    expect(await response.text()).toBe(BODY.slice(0, 5));
+  });
+
+  it('answers an unsatisfiable byte range with 416 and the object size', async () => {
+    const response = await onRequest(
+      makeContext(RAW, makeBucket({ [KEY]: BODY }), { headers: { Range: 'bytes=999-1000' } }),
+    );
+    expect(response.status).toBe(416);
+    expect(response.headers.get('Content-Range')).toBe(`bytes */${BODY.length}`);
+  });
+
   it('answers a HEAD request without opening the file', async () => {
     const bucket = makeBucket({ [KEY]: BODY });
     const response = await onRequest(makeContext(RAW, bucket, { method: 'HEAD' }));
     expect(response.status).toBe(200);
+    expect(response.headers.get('Accept-Ranges')).toBe('bytes');
     expect(response.headers.get('Content-Length')).toBe(String(BODY.length));
     expect(bucket.get).not.toHaveBeenCalled();
   });

@@ -124,7 +124,11 @@ def run(repo, monkeypatch, capsys):
     monkeypatch.setattr(sync_pdfs_r2.time, "sleep", slept.append)
 
     def go(r2, *args):
-        monkeypatch.setattr(sync_pdfs_r2.requests, "request", r2)
+        monkeypatch.setattr(
+            sync_pdfs_r2.requests.Session,
+            "request",
+            lambda _self, method, url, **kwargs: r2(method, url, **kwargs),
+        )
         code = sync_pdfs_r2.main(list(args), root=repo)
         return code, capsys.readouterr().out
 
@@ -258,6 +262,36 @@ class TestFailure:
 
         code, out = run(Forgetful())
         assert code == 1 and "didn't arrive" in out
+
+    def test_a_non_json_listing_fails_instead_of_looking_empty(self, run):
+        class HtmlListing(FakeR2):
+            def __call__(self, method, url, **kwargs):
+                response = requests.Response()
+                response.status_code = 200
+                response._content = b"<html>gateway error</html>"
+                return response
+
+        r2 = HtmlListing()
+        code, out = run(r2)
+        assert code == 1 and "expected JSON" in out
+        assert r2.made("PUT") == [] and r2.made("DELETE") == []
+
+    def test_a_429_holds_back_the_shared_pacer(self, monkeypatch):
+        slept = []
+        monkeypatch.setattr(sync_pdfs_r2, "REQUEST_INTERVAL", 0)
+        monkeypatch.setattr(sync_pdfs_r2.time, "sleep", slept.append)
+        r2 = FakeR2()
+        r2.fail["GET"] = [(429, {"Retry-After": "17"})]
+        monkeypatch.setattr(
+            sync_pdfs_r2.requests.Session,
+            "request",
+            lambda _self, method, url, **kwargs: r2(method, url, **kwargs),
+        )
+        bucket = sync_pdfs_r2.Bucket("pdf-bucket", "acct", "token")
+        before = sync_pdfs_r2.time.monotonic()
+        assert bucket.list() == {}
+        assert bucket._next_request >= before + 16
+        assert 17 in slept
 
 
 class TestConfiguration:

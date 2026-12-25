@@ -129,6 +129,14 @@ class Bucket:
         self._auth = {"Authorization": f"Bearer {token}"}
         self._pace = threading.Lock()
         self._next_request = 0.0
+        self._sessions = threading.local()
+
+    def _session(self) -> requests.Session:
+        session = getattr(self._sessions, "session", None)
+        if session is None:
+            session = requests.Session()
+            self._sessions.session = session
+        return session
 
     def _wait_turn(self) -> None:
         with self._pace:
@@ -138,12 +146,17 @@ class Bucket:
         if wait > 0:
             time.sleep(wait)
 
+    def _back_off(self, delay: float) -> None:
+        with self._pace:
+            self._next_request = max(self._next_request, time.monotonic() + delay)
+
     def _request(self, method: str, url: str, **kwargs) -> requests.Response:
         headers = {**self._auth, **kwargs.pop("headers", {})}
+        session = self._session()
         for attempt in range(1, ATTEMPTS + 1):
             self._wait_turn()
             try:
-                response = requests.request(method, url, headers=headers, timeout=120, **kwargs)
+                response = session.request(method, url, headers=headers, timeout=120, **kwargs)
             except requests.RequestException as err:
                 # Named by type: the message can quote the whole request.
                 problem, delay = type(err).__name__, 2 ** attempt
@@ -153,17 +166,24 @@ class Bucket:
                 problem = f"HTTP {response.status_code}"
                 retry_after = response.headers.get("Retry-After", "")
                 delay = min(int(retry_after), 300) if retry_after.isdigit() else 2 ** attempt
+                if response.status_code == 429:
+                    # Hold every upload thread back, not only this one.
+                    self._back_off(delay)
             if attempt < ATTEMPTS:
                 time.sleep(delay)
         raise SyncError(f"{method} failed {ATTEMPTS} times, last with {problem}")
 
-    def _check(self, response: requests.Response, doing: str) -> dict:
+    def _check(self, response: requests.Response, doing: str, *, expect_json: bool = False) -> dict:
         try:
             body = response.json()
+            is_json = isinstance(body, dict)
         except ValueError:
-            body = {}
-        if response.ok and body.get("success", True):
-            return body
+            body, is_json = {}, False
+        if response.ok and (body.get("success") is True if expect_json else body.get("success", True)):
+            if not expect_json or is_json:
+                return body
+        if response.ok and expect_json and not is_json:
+            raise SyncError(f"Could not {doing}: expected JSON from the API (HTTP {response.status_code})")
         detail = "; ".join(
             f"{e.get('message')} ({e.get('code')})" for e in body.get("errors") or []
         ) or f"HTTP {response.status_code}"
@@ -183,8 +203,13 @@ class Bucket:
         cursor = None
         while True:
             params = {"per_page": 1000, **({"cursor": cursor} if cursor else {})}
-            body = self._check(self._request("GET", self._url, params=params), f"list {self.name}")
-            for item in body.get("result") or []:
+            body = self._check(
+                self._request("GET", self._url, params=params), f"list {self.name}", expect_json=True,
+            )
+            items = body.get("result")
+            if not isinstance(items, list):
+                raise SyncError(f"Could not list {self.name}: unexpected listing shape")
+            for item in items:
                 objects[item["key"]] = RemoteObject(item["etag"].strip('"'), int(item["size"]))
             info = body.get("result_info") or {}
             if not info.get("is_truncated"):
