@@ -3,19 +3,32 @@ PDFs from in step with data/raw/matters, and for the switch it shares with
 scripts/build.sh and scripts/check_deploy_assets.py."""
 
 import hashlib
+import importlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
+from unittest import mock
 from urllib.parse import parse_qs, unquote, urlsplit
 
 import pytest
-import requests
 
-from scripts import sync_pdfs_r2
 from scripts.check_deploy_assets import count_deploy_files, deploy_sources, find_oversized
 from scripts.paths import REPO_ROOT
 from scripts.r2_binding import bound_bucket
+
+# As in test_push_fcm.py: test_pipeline.py leaves a MagicMock as requests for
+# the whole session, and these tests need its real responses and exceptions.
+_stand_in = sys.modules.get("requests")
+if isinstance(_stand_in, mock.Mock):
+    del sys.modules["requests"]
+requests = importlib.import_module("requests")
+sys.modules.pop("scripts.sync_pdfs_r2", None)
+from scripts import sync_pdfs_r2  # noqa: E402
+
+if isinstance(_stand_in, mock.Mock):
+    sys.modules["requests"] = _stand_in
 
 BOUND = '[[r2_buckets]]\nbinding = "PDFS"\nbucket_name = "pdf-bucket"\n'
 KEY = "MN-1/Questionnaire – Toll (glass).pdf"
