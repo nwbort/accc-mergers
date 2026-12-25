@@ -40,6 +40,7 @@ on:
       - 'data/raw/matters/**'
       - 'frontend/public/**'
       - 'scripts/check_deploy_assets.py'
+      - 'wrangler.toml'   # whether the PDFs are deployed at all
       - '.github/workflows/check-deploy-assets.yml'
   workflow_dispatch:
 

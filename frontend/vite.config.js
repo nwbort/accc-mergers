@@ -1,37 +1,40 @@
 /// <reference types="vitest" />
-import { build, defineConfig } from 'vite'
-import { fileURLToPath } from 'node:url'
+import { writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { startJob } from './buildWorker.js'
 import prerenderMergers from './prerender.js'
 
 // Builds the browser-notification service worker (src/push/sw.js) to
-// dist/sw.js once the site is built. On its own and as one classic script,
-// not as an entry of the main build: a service worker needs a fixed URL, and
-// Firefox can't load one that imports chunks.
+// dist/sw.js. On its own and as one classic script, not as an entry of the
+// main build: a service worker needs a fixed URL, and Firefox can't load one
+// that imports chunks. Built on its own thread alongside the site
+// (buildWorker.js) and written once the site is out, since Vite empties dist/.
 function serviceWorker() {
   let outDir
+  let written
+  let job
   return {
     name: 'service-worker',
     apply: 'build',
     configResolved(config) {
-      outDir = config.build.outDir
+      outDir = resolve(config.root, config.build.outDir)
+    },
+    buildStart() {
+      written = false
+      job = startJob('buildServiceWorker')
+    },
+    writeBundle() {
+      written = true
     },
     async closeBundle() {
-      await build({
-        configFile: false,
-        logLevel: 'warn',
-        publicDir: false,
-        build: {
-          outDir,
-          emptyOutDir: false,
-          lib: {
-            entry: fileURLToPath(new URL('./src/push/sw.js', import.meta.url)),
-            formats: ['iife'],
-            name: 'mergersFyiServiceWorker',
-            fileName: () => 'sw.js',
-          },
-        },
-      })
+      // As in prerender.js: a build that failed is closed too.
+      if (!written) {
+        job?.cancel()
+        return
+      }
+      writeFileSync(join(outDir, 'sw.js'), await job.result())
     },
   }
 }
