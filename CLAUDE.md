@@ -4,7 +4,7 @@ A public-facing web application for tracking Australian Competition and Consumer
 
 ## Architecture
 
-Fully static — no backend server. Cloudflare Pages serves the React SPA plus generated JSON data files (built by Pages from each push, or by `deploy-site.yml` once `PAGES_DEPLOY_FROM_ACTIONS` is set; the mirrored PDFs come with the deployment, or from R2 once the `PDFS` binding in `wrangler.toml` is on — see [`docs/deployment.md`](docs/deployment.md#who-deploys-the-site)). Data is refreshed by `pipeline.yml`, which scrapes, extracts, and regenerates the static JSON files several times a day (plus on-demand via an email-triggered `repository_dispatch`) and commits the result, triggering auto-deploy.
+Fully static — no backend server. Cloudflare Pages serves the React SPA plus generated JSON data files (built by Pages from each push, or by `deploy-site.yml` once `PAGES_DEPLOY_FROM_ACTIONS` is set; the mirrored PDFs come from R2 while the `PDFS` binding in `wrangler.toml` is on, else with the deployment — see [`docs/deployment.md`](docs/deployment.md#who-deploys-the-site)). Data is refreshed by `pipeline.yml`, which scrapes, extracts, and regenerates the static JSON files several times a day (plus on-demand via an email-triggered `repository_dispatch`) and commits the result, triggering auto-deploy.
 
 ### Frontend (`frontend/`)
 
