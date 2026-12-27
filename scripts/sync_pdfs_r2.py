@@ -288,6 +288,9 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
             bucket.put(key, local[key])
         except SyncError as err:
             problems.append(str(err))
+        else:
+            # The newline goes in the same write, or the threads' lines can mix.
+            print(f"  uploaded {key}\n", end="", flush=True)
 
     with ThreadPoolExecutor(UPLOAD_THREADS) as pool:
         list(pool.map(upload, uploads))

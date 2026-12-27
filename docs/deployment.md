@@ -155,14 +155,19 @@ failed.
 removing it from the repository leaves the edge's copy up for as long as eight
 days. Wait for the pipeline run that push starts to finish (or run **Actions →
 Sync PDFs to R2** directly if you pushed with `[skip ci]`), and confirm in its
-log that the object was deleted or replaced in the bucket — a purge before then
-only caches the old copy again, and for a matter still within cutoff
-`extract_mergers.py` will re-download a deleted file if the ACCC page still
-links to it. Then in the `mergers.fyi` zone go to **Caching → Configuration →
-Custom Purge**, choose **Prefix**, and enter the matter's folder, such as
+log that the object was deleted or replaced in the bucket (`deleted` or
+`uploaded`, with its name) — a purge before then only caches the old copy again.
+Then in the `mergers.fyi` zone go to **Caching → Configuration → Custom Purge**,
+choose **Prefix**, and enter the matter's folder, such as
 `mergers.fyi/mergers/MN-01016/`. A prefix takes in every query string; purging
 the one `?raw=1` URL would leave `?raw` or `?raw=true`. A browser that has
 already opened it keeps its copy for up to an hour.
+
+Two things bring a deleted PDF back. If there is a DOCX of the same name beside
+it, delete that too, or the pipeline converts it again. And for a matter still
+within cutoff, `extract_mergers.py` re-downloads the file if the ACCC page still
+links to it. After a `[skip ci]` push that happens on a later run, so the sync's
+log can say `deleted` and the document still return.
 
 **Cost:** nothing at this size. R2's
 [free tier](https://developers.cloudflare.com/r2/pricing/) is 10 GB stored, a

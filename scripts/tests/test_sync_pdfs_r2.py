@@ -154,8 +154,11 @@ class TestSync:
 
     def test_replaces_a_file_that_changed(self, repo, run):
         r2 = FakeR2({KEY: b"older"})  # the same length, so only the hash differs
-        assert run(r2)[0] == 0
+        code, out = run(r2)
+        assert code == 0
         assert r2.objects[KEY] == b"first"
+        # By name: the log is how to tell it is safe to purge the old copy.
+        assert f"  uploaded {KEY}\n" in out
 
     def test_reuses_local_digests_across_verification_pass(self, repo, run, monkeypatch):
         write(repo, "MN-1/new.pdf", b"second")
