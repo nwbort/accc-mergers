@@ -109,7 +109,12 @@ def committed_keys(root: Path) -> set[str]:
     return {name.removeprefix(prefix) for name in listing.split("\0") if name.endswith(".pdf")}
 
 
-def in_step(path: Path, remote: Optional[RemoteObject]) -> bool:
+def _md5(path: Path) -> str:
+    with path.open("rb") as fh:
+        return hashlib.file_digest(fh, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
+
+
+def in_step(path: Path, remote: Optional[RemoteObject], *, digests: Optional[dict[Path, str]] = None) -> bool:
     """Whether the bucket's copy of ``path`` is that file."""
     if remote is None or remote.size != path.stat().st_size:
         return False
@@ -117,7 +122,13 @@ def in_step(path: Path, remote: Optional[RemoteObject]) -> bool:
     # which can't be compared. The size, already checked, has to do.
     if "-" in remote.etag:
         return True
-    return remote.etag == hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()
+    if digests is not None:
+        digest = digests.get(path)
+        if digest is None:
+            digest = digests[path] = _md5(path)
+    else:
+        digest = _md5(path)
+    return remote.etag == digest
 
 
 class Bucket:
@@ -241,9 +252,10 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
     committed = committed_keys(root)
     remote = bucket.list()
 
+    digests: dict[Path, str] = {}
     # This run's new documents first, in case there isn't time for everything.
     uploads = sorted(
-        (key for key, path in local.items() if not in_step(path, remote.get(key))),
+        (key for key, path in local.items() if not in_step(path, remote.get(key), digests=digests)),
         key=lambda key: (key in committed, key),
     )
     # Only what this script could have put there: a PDF filed under something.
@@ -252,7 +264,7 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
         if key not in local and key not in committed and key.endswith(".pdf") and "/" in key
     )
     print(f"{bucket.name}: {len(local) - len(uploads):,} of {len(local):,} PDFs in step, "
-          f"{len(uploads):,} to upload, {len(gone):,} to delete")
+          f"{len(uploads):,} to upload, {len(gone):,} to delete", flush=True)
     if dry_run:
         for key in uploads:
             print(f"  would upload {key}")
@@ -290,15 +302,15 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
         for key in gone:
             try:
                 bucket.delete(key)
-                print(f"  deleted {key}")
+                print(f"  deleted {key}", flush=True)
             except SyncError as err:
                 problems.append(str(err))
 
     # Don't take the API's word for an upload: see what the bucket now holds.
     if uploads:
         remote = bucket.list()
-        missing = [key for key, path in local.items() if not in_step(path, remote.get(key))]
-        print(f"{bucket.name}: now holds {len(local) - len(missing):,} of {len(local):,} PDFs")
+        missing = [key for key, path in local.items() if not in_step(path, remote.get(key), digests=digests)]
+        print(f"{bucket.name}: now holds {len(local) - len(missing):,} of {len(local):,} PDFs", flush=True)
         if missing and not problems:
             problems.append(f"{len(missing):,} PDF(s) didn't arrive as uploaded, e.g. {missing[0]}")
     if problems:

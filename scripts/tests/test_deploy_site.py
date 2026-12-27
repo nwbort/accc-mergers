@@ -144,10 +144,17 @@ class TestCheckDeployment:
         assert str(NOT_THERE_YET) == "HTTP 404 text/html, cf-ray a7051177ddaa608d-ORD"
         assert str(Answer(302, "", b"")) == "HTTP 302"
 
-    @pytest.mark.parametrize("status", [200, 302, 404])
+    def test_a_partial_content_pdf_passes(self, repo):
+        get = site(**{PDF: Answer(206, "application/pdf", b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")})
+        assert check_deployment.problems(BASE, repo, get) == []
+
+    @pytest.mark.parametrize("status", [200, 206, 302, 404])
     def test_fetch_reads_any_answer(self, status):
+        seen_range = []
+
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
+                seen_range.append(self.headers.get("Range"))
                 self.send_response(status)
                 self.send_header("Content-Type", "text/html")
                 self.send_header("CF-RAY", "abc-SYD")
@@ -160,8 +167,10 @@ class TestCheckDeployment:
 
         with http.server.HTTPServer(("127.0.0.1", 0), Handler) as server:
             threading.Thread(target=server.handle_request, daemon=True).start()
-            answer = check_deployment.fetch(f"http://127.0.0.1:{server.server_port}/")
+            byte_range = "bytes=0-15" if status == 206 else None
+            answer = check_deployment.fetch(f"http://127.0.0.1:{server.server_port}/", byte_range=byte_range)
         assert answer == Answer(status, "text/html", b"body", "abc-SYD")
+        assert seen_range == [byte_range]
 
     def test_refuses_an_empty_address(self, repo):
         # What the workflow would pass if wrangler hadn't reported one.

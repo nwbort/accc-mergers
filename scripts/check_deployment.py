@@ -55,11 +55,14 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def fetch(url: str) -> Answer:
+def fetch(url: str, *, byte_range: Optional[str] = None) -> Answer:
     """GET ``url``, without following a redirect: here one is an answer in itself."""
     opener = urllib.request.build_opener(_NoRedirect)
     # Cloudflare turns away urllib's own User-Agent.
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (deployment check)"})
+    headers = {"User-Agent": "Mozilla/5.0 (deployment check)"}
+    if byte_range:
+        headers["Range"] = byte_range
+    request = urllib.request.Request(url, headers=headers)
     try:
         with opener.open(request, timeout=30) as response:
             return _answer(response.status, response)
@@ -123,8 +126,12 @@ def problems(base: str, root: Path, get: Callable[[str], Answer] = fetch) -> lis
 
     path = first_pdf(root)
     if path:
-        pdf = get(f"{base}{path}?raw=1")
-        if pdf.status != 200 or not pdf.body.startswith(b"%PDF"):
+        # Ask only for the header bytes: avoids pulling a multi-MB PDF on every
+        # retry and exercises R2's 206 byte-range path (Pages static assets
+        # ignore Range and answer 200, which also passes).
+        pdf_url = f"{base}{path}?raw=1"
+        pdf = get(pdf_url, byte_range="bytes=0-15") if get is fetch else get(pdf_url)
+        if pdf.status not in (200, 206) or not pdf.body.startswith(b"%PDF"):
             found.append(f"{path} is not served as a PDF ({pdf}): the PDFs are neither in the "
                          "deployment nor in the R2 bucket")
     return found

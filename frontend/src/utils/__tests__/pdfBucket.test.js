@@ -152,6 +152,32 @@ describe('PDFs served from the bucket', () => {
     );
     expect(response.status).toBe(416);
     expect(response.headers.get('Content-Range')).toBe(`bytes */${BODY.length}`);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+    expect(response.headers.get('CDN-Cache-Control')).toBeNull();
+    expect(response.headers.get('Content-Type')).toBeNull();
+  });
+
+  it('sets browser and edge caching headers without directives that disable SWR', async () => {
+    const response = await onRequest(makeContext(RAW, makeBucket({ [KEY]: BODY })));
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600');
+    const cdn = response.headers.get('CDN-Cache-Control');
+    expect(cdn).toBe('public, max-age=86400, stale-while-revalidate=604800');
+    expect(cdn).not.toMatch(/must-revalidate|s-maxage/i);
+  });
+
+  it('answers OPTIONS without touching R2 and refuses non-GET/HEAD methods', async () => {
+    const bucket = makeBucket({ [KEY]: BODY });
+    const options = await onRequest(makeContext(RAW, bucket, { method: 'OPTIONS' }));
+    expect(options.status).toBe(204);
+    expect(options.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(options.headers.get('Allow')).toBe('GET, HEAD, OPTIONS');
+
+    const post = await onRequest(makeContext(RAW, bucket, { method: 'POST', headers: { 'If-None-Match': `"${ETAG}"` } }));
+    expect(post.status).toBe(405);
+    expect(post.headers.get('Allow')).toBe('GET, HEAD, OPTIONS');
+
+    expect(bucket.get).not.toHaveBeenCalled();
+    expect(bucket.head).not.toHaveBeenCalled();
   });
 
   it('answers a HEAD request without opening the file', async () => {
@@ -192,29 +218,53 @@ describe('when the bucket cannot answer', () => {
     expect(response).toBe(asset);
   });
 
-  it("sends the reader to the document's source for a missing object", async () => {
+  it("sends the reader to the document's source for a missing object, with short cache TTL", async () => {
     const response = await onRequest(makeContext(RAW, makeBucket({}), { events }));
     expect(response.status).toBe(302);
     expect(response.headers.get('Location')).toBe(SOURCE_URL);
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
   });
 
-  it('does the same when R2 is failing, rather than an error page', async () => {
+  it('does the same when R2 is failing, without letting the edge cache the redirect', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const bucket = { get: async () => { throw new Error('internal error'); }, head: async () => { throw new Error('internal error'); } };
     for (const url of [RAW, RAW.replace('?raw=1', '')]) {
       const response = await onRequest(makeContext(url, bucket, { events }));
       expect(response.status).toBe(302);
       expect(response.headers.get('Location')).toBe(SOURCE_URL);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
     }
     expect(log).toHaveBeenCalledTimes(2);
   });
 
-  it('still redirects a retired duplicate to the copy that replaced it', async () => {
+  it('still redirects a retired duplicate to the copy that replaced it, with short cache TTL', async () => {
     const old = { url_gh: `/mergers/${KEY}`, retired_url_gh: ['/mergers/MN-01116/Old.pdf'] };
     const response = await onRequest(
       makeContext('https://mergers.fyi/mergers/MN-01116/Old.pdf?raw=1', makeBucket({ [KEY]: BODY }), { events: [old] }),
     );
     expect(response.status).toBe(302);
     expect(response.headers.get('Location')).toBe(RAW);
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
+  });
+
+  it('does not mistake a wildcard If-None-Match 304 on the SPA shell for a PDF and cancels missed bodies', async () => {
+    let cancelled = false;
+    const context = makeContext(RAW, makeBucket({}), { events, headers: { 'If-None-Match': '*' } });
+    context.env.ASSETS.fetch = vi.fn(async (request) => {
+      const path = decodeURIComponent(new URL(request.url).pathname);
+      if (path === '/data/mergers/MN-01116.json') return Response.json({ merger_name: 'Toll / Silk', events });
+      // Wildcard If-None-Match must not be forwarded to env.ASSETS.
+      expect(request.headers.get('If-None-Match')).toBeNull();
+      const stream = new ReadableStream({
+        start(controller) { controller.enqueue(new TextEncoder().encode('<!doctype html>')); },
+        cancel() { cancelled = true; },
+      });
+      return new Response(stream, { headers: { 'Content-Type': 'text/html' } });
+    });
+
+    const response = await onRequest(context);
+    expect(response.status).toBe(302);
+    expect(response.headers.get('Location')).toBe(SOURCE_URL);
+    expect(cancelled).toBe(true);
   });
 });

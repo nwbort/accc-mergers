@@ -136,8 +136,15 @@ in the bucket yet redirects to the ACCC's copy, and the next run tries again.
    (`now holds 1,544 of 1,544 PDFs`).
 6. Uncomment the last three lines of `wrangler.toml` and push to `main`.
 
-**To go back:** comment out the last three lines of `wrangler.toml` and push. The
-next deployment has its own copies again.
+**To go back:** comment out the last three lines of `wrangler.toml`, add
+`data/raw/matters/*` back to the build watch paths below and `deploy-site.yml`,
+and push. The next deployment has its own copies again.
+
+**Caching:** `?raw=1` responses from R2 set `Cache-Control: public, max-age=3600`
+and `CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800`,
+so Cloudflare's edge serves repeat reads as a cache `HIT` without invoking the
+Function or R2. If a document ever needs an urgent takedown, purge its `?raw=1`
+URL in Cloudflare's cache after removing it.
 
 **Cost:** nothing at this size. R2's
 [free tier](https://developers.cloudflare.com/r2/pricing/) is 10 GB stored, a
@@ -170,7 +177,6 @@ use them, and each would cost a build. Include paths:
 ```
 frontend/*
 functions/*
-data/raw/matters/*
 data/processed/atproto_standard_site.json
 atproto/identity.json
 scripts/build.sh
@@ -180,8 +186,8 @@ wrangler.toml
 
 Between them these cover everything that reaches the deployed output: the SPA
 and its committed JSON (`frontend/`), the Pages Function serving
-`/mergers/{matter}/*.pdf` and the link-preview page for bots (`functions/`), the PDFs `build.sh` copies into
-`dist/mergers/` (`data/raw/matters/`), the record addresses `prerender.js` writes
+`/mergers/{matter}/*.pdf` and the link-preview page for bots (`functions/`),
+the record addresses `prerender.js` writes
 into `/.well-known/site.standard.publication` and the quarterly reports' `<link>`
 tags (`data/processed/atproto_standard_site.json`), the DID `build.sh` writes to
 `/.well-known/atproto-did` (`atproto/identity.json` — see
@@ -189,14 +195,15 @@ tags (`data/processed/atproto_standard_site.json`), the DID `build.sh` writes to
 `build.sh` writes for the Android app (`scripts/generate/data_manifest.py` — a
 change to it that deploys nothing leaves the live manifest in its old shape,
 and `android-push.yml` waiting on it), and the two files that decide how the
-build itself runs.
+build itself runs. (`data/raw/matters/*` is intentionally omitted while PDFs
+are served from R2, since nothing under it enters the deployment.)
 
 Two things to know before editing this list:
 
 - A push matching none of the include paths **skips the build silently** —
   no failed deployment, no warning, just no deploy. A stale entry here
   therefore fails in the worst possible way, and data-pipeline commits keep
-  deploying via `data/raw/matters/*` while a purely frontend change quietly
+  deploying via `frontend/*` while a purely Function or config change quietly
   does not. Re-check this list whenever a top-level directory is renamed.
 - Cloudflare's wildcard is not an ordinary glob: `*` matches zero or more
   characters **including `/`**, so `frontend/*` already covers

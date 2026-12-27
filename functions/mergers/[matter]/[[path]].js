@@ -243,25 +243,38 @@ function retiredDocumentTarget(path, matterId, merger) {
 // then a 304 with no body if that copy is still current. `bodyWanted` is false
 // for a HEAD request, or a caller that only needs to know the document exists.
 async function locatePdf(path, matterId, origin, env, { bodyWanted, ifNoneMatch = null, rangeHeaders = null }) {
+  let bucketError = false;
   if (env.PDFS) {
-    const asset = await pdfFromBucket(env.PDFS, safeDecode(path), { bodyWanted, ifNoneMatch, rangeHeaders });
+    const asset = await pdfFromBucket(env.PDFS, safeDecode(path), {
+      bodyWanted,
+      ifNoneMatch,
+      rangeHeaders,
+      onError: () => { bucketError = true; },
+    });
     if (asset) return { asset };
   }
 
   const assetUrl = new URL(path, origin);
-  const headers = ifNoneMatch ? { 'If-None-Match': ifNoneMatch } : {};
-  const asset = await env.ASSETS.fetch(new Request(assetUrl.toString(), { headers }));
+  // Don't forward wildcard `If-None-Match: *` to env.ASSETS: for a missing PDF,
+  // Pages answers with the SPA's index.html, which would match `*` and return a
+  // 304 that looks like a valid PDF hit below.
+  const singleEtag = ifNoneMatch && /^(?:W\/)?"[^"]+"$/.test(ifNoneMatch.trim()) ? ifNoneMatch.trim() : null;
+  const headers = singleEtag ? { 'If-None-Match': singleEtag } : {};
+  const asset = await env.ASSETS.fetch(
+    new Request(assetUrl.toString(), { method: bodyWanted ? 'GET' : 'HEAD', headers }),
+  );
 
-  const contentType = asset.headers.get('Content-Type') || '';
-  if (asset.status === 304 || (asset.ok && contentType.toLowerCase().includes('application/pdf'))) {
+  const contentType = (asset.headers.get('Content-Type') || '').toLowerCase();
+  if ((asset.status === 304 && !contentType.includes('text/html')) || (asset.ok && contentType.includes('application/pdf'))) {
     return { asset };
   }
+  await asset.body?.cancel();
 
   const merger = await loadMerger(matterId, origin, env);
   const retiredTarget = merger && retiredDocumentTarget(path, matterId, merger);
-  if (retiredTarget) return { retiredTarget };
+  if (retiredTarget) return { retiredTarget, bucketError };
   const sourceUrl = merger && sourceUrlForDocument(path, merger);
-  return sourceUrl ? { sourceUrl } : { merger };
+  return sourceUrl ? { sourceUrl, bucketError } : { merger, bucketError };
 }
 
 // Security headers — Pages Functions override the top-level _headers file for
@@ -444,13 +457,33 @@ export async function onRequest(context) {
     return context.next();
   }
 
+  // Only GET and HEAD read from R2; OPTIONS answers CORS preflight without
+  // touching storage, and anything else is refused (RFC 9110 also forbids 304
+  // on non-GET/HEAD requests).
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        Allow: 'GET, HEAD, OPTIONS',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+        'Access-Control-Allow-Headers': 'Range, If-None-Match, If-Range',
+      },
+    });
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, {
+      status: 405,
+      headers: { Allow: 'GET, HEAD, OPTIONS' },
+    });
+  }
+
   const matterId = match[1].toUpperCase();
   const canonicalPath = canonicalisePath(path);
   const displayName = safeDecode(path.split('/').pop()).replace(/\.pdf$/i, '');
 
-  // At ?raw=1 the answer is the PDF itself, which the edge cache keeps but
-  // checks with us on every request. Passing its ETag on lets that check end in
-  // a 304 instead of the whole file again.
+  // At ?raw=1 the answer is the PDF itself. Passing the caller's ETag on lets
+  // conditional revalidation end in a 304 instead of re-reading the whole file.
   const raw = url.searchParams.has('raw');
   const ifNoneMatch = raw ? request.headers.get('If-None-Match') : null;
   const bodyWanted = raw && request.method !== 'HEAD';
@@ -460,11 +493,28 @@ export async function onRequest(context) {
   const located = await locatePdf(path, matterId, url.origin, env, { bodyWanted, ifNoneMatch, rangeHeaders });
   if (located.retiredTarget) {
     // Keeps ?raw, so the viewer, its embedded PDF and direct links all land
-    // on the matching form of the surviving document.
-    return Response.redirect(new URL(located.retiredTarget + url.search, url.origin).toString(), 302);
+    // on the matching form of the surviving document. Explicit Cache-Control
+    // caps edge caching (Cloudflare otherwise caches bare 302s on .pdf URLs
+    // for 20 minutes).
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: new URL(located.retiredTarget + url.search, url.origin).toString(),
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
   }
   if (located.sourceUrl) {
-    return Response.redirect(located.sourceUrl, 302);
+    // Never cache a fallback triggered by a transient R2 error; keep normal
+    // misses short (5 min, matching notFoundResponse) so a newly uploaded PDF
+    // isn't masked for Cloudflare's 20-minute default 302 TTL.
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: located.sourceUrl,
+        'Cache-Control': located.bucketError ? 'no-store' : 'public, max-age=300',
+      },
+    });
   }
   if (!located.asset) {
     return notFoundResponse(matterId, displayName, located.merger);

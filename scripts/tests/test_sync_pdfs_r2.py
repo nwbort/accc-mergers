@@ -157,6 +157,23 @@ class TestSync:
         assert run(r2)[0] == 0
         assert r2.objects[KEY] == b"first"
 
+    def test_reuses_local_digests_across_verification_pass(self, repo, run, monkeypatch):
+        write(repo, "MN-1/new.pdf", b"second")
+        hashed = []
+        real_md5 = sync_pdfs_r2._md5
+
+        def counted_md5(path):
+            hashed.append(path.name)
+            return real_md5(path)
+
+        monkeypatch.setattr(sync_pdfs_r2, "_md5", counted_md5)
+        r2 = FakeR2({KEY: b"first"})
+        assert run(r2)[0] == 0
+        # Existing file hashed once (pass 1) and reused in pass 2; new file
+        # had no remote object in pass 1 and is hashed once in pass 2.
+        assert hashed.count(Path(KEY).name) == 1
+        assert hashed.count("new.pdf") == 1
+
     def test_reads_every_page_of_the_listing(self, repo, run):
         for i in range(7):
             write(repo, f"MN-2/{i}.pdf", b"x")
