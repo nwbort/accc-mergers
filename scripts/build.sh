@@ -63,7 +63,15 @@ fi
 # 4. Copy PDF files from data/raw/matters into the build output
 # so they're served at /mergers/<matter-path>/<file>.pdf
 #
-# The PDFs are ~140 MB across ~790 files, so this is done as one batched
+# Unless wrangler.toml binds the R2 bucket they are otherwise served from (see
+# docs/deployment.md, "PDFs in R2"), when scripts/sync_pdfs_r2.py puts them there
+# and the deployment does without. Only a line that isn't commented out counts.
+# If the match ever wrongly fails, the PDFs are deployed as well, which costs
+# time and nothing else. Keep in step with scripts/r2_binding.py
+# (test_sync_pdfs_r2.py runs both over the same files).
+PDF_BINDING_RE='^[[:space:]]*binding[[:space:]]*=[[:space:]]*"PDFS"'
+
+# The PDFs are ~390 MB across ~1,550 files, so this is done as one batched
 # `cp --parents` rather than a mkdir+cp per file, and as hard links where the
 # filesystem allows it — dist/ and the data dir live in the same checkout, and
 # nothing mutates either tree between here and the asset upload, so a link is
@@ -90,8 +98,9 @@ MAX_ASSET_SIZE="25M"
 # document. Keep in step with TEMP_SUFFIX in scripts/compress_pdfs.py.
 TEMP_PDF_GLOB=".*.part.pdf"
 
-data_root="$(cd "../$DATA_DIR" 2>/dev/null && pwd -P)" || data_root=""
-if [ -n "$data_root" ]; then
+if grep -Eq "$PDF_BINDING_RE" ../wrangler.toml; then
+  echo "PDFs are served from R2 (wrangler.toml), so they are left out of the deployment"
+elif data_root="$(cd "../$DATA_DIR" 2>/dev/null && pwd -P)"; then
   dest="$PWD/dist/mergers"
   mkdir -p "$dest"
 

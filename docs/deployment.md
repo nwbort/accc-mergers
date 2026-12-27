@@ -23,9 +23,12 @@ Generates static data files:
   - data/output/cli/ (CLI bundle; only its manifest is committed)
   - frontend/public/feed.xml (RSS), frontend/public/sitemap.xml
     ↓
+New PDFs → R2 (once "PDFs in R2", below, is switched on)
+    ↓
 Commits to main branch
     ↓
-Cloudflare Pages auto-deploys
+Site deploys: Cloudflare Pages builds the push, or deploy-site.yml does
+(see "Who deploys the site")
 ```
 
 ## Cloudflare Pages configuration
@@ -35,12 +38,115 @@ Build configuration is codified in the repo:
 - **`wrangler.toml`** — Pages project settings (name, output directory, compatibility date)
 - **`scripts/build.sh`** — Build script that compiles the frontend and copies PDFs into the output
 
-The build script runs `npm ci --omit=dev && npm run build` (so everything the build needs, Vite and Tailwind included, is in `dependencies`; `devDependencies` holds only test, lint and code-generation packages), then writes the site's ATProto DID to `dist/.well-known/atproto-did` (only when one is configured — see [`atproto.md`](atproto.md)) and copies all PDFs from `data/raw/matters/` into `dist/mergers/`, preserving the folder structure (e.g., `dist/mergers/MN-40008/file.pdf`). PDFs over Pages' 25 MiB per-asset limit are left out of `dist/`; the Pages Function redirects those to the document's source URL. Documents are served at `mergers.fyi/mergers/{id}/file.pdf`.
+The build script runs `npm ci --omit=dev && npm run build` (so everything the build needs, Vite and Tailwind included, is in `dependencies`; `devDependencies` holds only test, lint and code-generation packages), then writes the site's ATProto DID to `dist/.well-known/atproto-did` (only when one is configured — see [`atproto.md`](atproto.md)) and copies all PDFs from `data/raw/matters/` into `dist/mergers/`, preserving the folder structure (e.g., `dist/mergers/MN-40008/file.pdf`), unless they are [served from R2](#pdfs-in-r2). PDFs over Pages' 25 MiB per-asset limit are left out of `dist/`; the Pages Function redirects those to the document's source URL. Documents are served at `mergers.fyi/mergers/{id}/file.pdf`.
+
+### Who deploys the site
+
+Either of two, both running the same `scripts/build.sh`:
+
+- **Cloudflare Pages**, through its Git integration, building each push itself.
+  The default. The free plan allows
+  [500 builds a month](https://developers.cloudflare.com/pages/platform/limits/)
+  and runs one at a time. November 2026 used 435, and December had used 474 by
+  the 24th.
+- **GitHub Actions**, with [`deploy-site.yml`](../.github/workflows/deploy-site.yml):
+  it builds on a runner and uploads with `wrangler pages deploy`. Actions
+  minutes are free for a public repository. After each upload it checks the
+  deployment serves the homepage, that build's data, the API and a PDF
+  (`scripts/check_deployment.py`), and sends an ntfy push if a production deploy
+  fails.
+
+The repository variable `PAGES_DEPLOY_FROM_ACTIONS` picks: `true` for Actions,
+anything else for Pages. It covers production only. Previews of other branches
+are always Pages' own, since `send-weekly-email.yml` uses their addresses.
+
+**To move to Actions:**
+
+1. Give the token in the `CLOUDFLARE_API_TOKEN` secret one more permission,
+   **Account → Cloudflare Pages → Edit** (Cloudflare dashboard → My Profile →
+   API Tokens → Edit). The *Edit Cloudflare Workers* template doesn't include
+   it. The token's value stays the same, so the secret does too.
+2. Run Actions → **Deploy Site** with the target `preview`. It publishes a test
+   copy at an address of its own, linked from the run's summary, and leaves the
+   live site alone. It should finish green.
+3. Add a repository variable (Settings → Secrets and variables → Actions →
+   Variables) `PAGES_DEPLOY_FROM_ACTIONS` = `true`.
+4. Run **Deploy Site** again with the target `production`, and check
+   mergers.fyi.
+5. In the Pages project: Settings → Build → Branch control, turn off **Enable
+   automatic production branch deployments**. Leave previews on. In between, a
+   push deploys twice, which is harmless.
+
+**To go back:** turn that setting on again and delete the variable. The next
+push deploys the old way. To undo a bad deployment, use *Rollback* on the
+project's Deployments page, whichever of the two made it.
+
+How a push reaches `deploy-site.yml`: a person's triggers it, by the same paths
+as the build watch paths below. The workflows push with `GITHUB_TOKEN`, which
+starts no workflow, so each one whose commit is deployed (`pipeline.yml`,
+`quarterly-report.yml`, `weekly-digest.yml`) dispatches it afterwards.
+`scripts/tests/test_deploy_site.py` fails if a new workflow pushes to `main` and
+does neither that nor say why not. Unlike Pages, a `[skip ci]` in the message
+only stops a person's push. Runs are one at a time and each deploys `main` as it
+stands, so overlapping pushes share a deploy.
+
+Every deploy builds everything. Reusing the last JavaScript bundle for pushes
+that only change data was considered and left out: `vite build` is about four
+seconds of it, the bundle comes out identical anyway (so nothing is uploaded or
+re-downloaded), and a stale cache would ship old code with new data.
+
+### PDFs in R2
+
+The mirrored documents (about 1,550 PDFs and 390 MB in December 2026, growing by
+some 50 MB a month) are most of the size of a deployment and hardly change. They
+can be served from an R2 bucket instead of being copied into every one. Nothing
+a reader sees changes: the same URLs, viewer, redirects and headers.
+
+One thing switches it: the `PDFS` binding in the root
+[`wrangler.toml`](../wrangler.toml), which is there commented out. With it on,
+
+- the Pages Function reads a document from the bucket
+  ([`functions/_lib/pdf-bucket.js`](../functions/_lib/pdf-bucket.js)), then
+  falls back to one in the deployment, then to the document's source URL;
+- `build.sh` stops copying the PDFs, `deploy-site.yml` stops checking them out,
+  and `check_deploy_assets.py` stops counting them.
+
+`pipeline.yml` keeps the bucket in step
+([`scripts/sync_pdfs_r2.py`](../scripts/sync_pdfs_r2.py)), uploading new PDFs
+*before* it commits the data that links to them. The PDFs stay in git, which is
+what the pipeline parses and what the bucket can be rebuilt from. If a sync
+fails the run ends red, but its data is still committed; a document that isn't
+in the bucket yet redirects to the ACCC's copy, and the next run tries again.
+
+**To switch it on:**
+
+1. In the Cloudflare dashboard, open **R2** and enable it. It asks for a payment
+   method even for the free tier.
+2. Create a bucket named `mergers-fyi-pdfs`. Leave public access off: only the
+   site reads it.
+3. Check the token in `CLOUDFLARE_API_TOKEN` has **Account → Workers R2 Storage →
+   Edit**. The *Edit Cloudflare Workers* template includes it.
+4. Add a repository variable `R2_PDF_BUCKET` = `mergers-fyi-pdfs`.
+5. Run Actions → **Sync PDFs to R2**. The first run takes about eight minutes.
+   It should finish green, with the log saying it holds all of them
+   (`now holds 1,544 of 1,544 PDFs`).
+6. Uncomment the last three lines of `wrangler.toml` and push to `main`.
+
+**To go back:** comment them out again and push. The next deployment has its own
+copies again.
+
+**Cost:** nothing at this size. R2's
+[free tier](https://developers.cloudflare.com/r2/pricing/) is 10 GB stored, a
+million writes and ten million reads a month, with no charge for downloads. The
+PDFs are 4% of the storage; a pipeline run is a few operations and each document
+opened is one or two. At the present rate it would take well over a decade to
+fill.
 
 ### Dashboard settings
 
 These settings live only in the Cloudflare Pages dashboard — nothing in the
-repo sets them:
+repo sets them. They are for the builds Pages runs itself: production ones,
+unless [Actions deploys the site](#who-deploys-the-site), and all previews.
 
 - **Framework preset**: None
 - **Build command**: `bash scripts/build.sh`
@@ -52,7 +158,9 @@ dashboard shows that field read-only. Change it in the repo, not the dashboard.
 
 #### Build watch paths
 
-Under **Settings → Build → Build watch paths**. Include paths:
+Under **Settings → Build → Build watch paths**. The `paths` in `deploy-site.yml`
+are the same list, so change both (`test_deploy_site.py` compares that file with
+this one). Include paths:
 
 ```
 frontend/*
@@ -168,7 +276,8 @@ secret).
 
 ## GitHub workflows
 
-The main ones are below. `quarterly-report.yml`, `post-milestones.yml`,
+The main ones are below; [`deploy-site.yml`](#who-deploys-the-site) and
+[`sync-pdfs.yml`](#pdfs-in-r2) are described above. `quarterly-report.yml`, `post-milestones.yml`,
 `publish-lexicons.yml`, `check-deploy-assets.yml`, `revert-auto-merge.yml` and
 `publish-cli-sqlite.yml` are covered in the root
 [`CLAUDE.md`](../CLAUDE.md#github-actions-workflows).
@@ -182,7 +291,7 @@ The primary automated workflow. Runs end-to-end on a schedule and on every push 
 3. **Convert** — detects unconverted DOCX attachments, installs LibreOffice, converts to PDF
 4. **Enrich and generate** — runs `enrich_pdfs.py`, `generate_similar_mergers.py`, `generate_static_data.py` (which also builds the CLI bundle), `generate_rss_feed.py`, `generate_sitemap.py`, then compresses oversized PDFs
 5. **Publish** — publishes matters to the ATmosphere (see [`atproto.md`](atproto.md)); `continue-on-error`, and skips without its credentials. Bluesky and LinkedIn posts go out afterwards from `post-milestones.yml`, once the related-mergers review below has had its say on any new matter (see [`linkedin.md`](linkedin.md))
-6. **Commit** — commits all staged changes in a single commit, rebases, and pushes
+6. **Commit** — puts new PDFs in R2 ([if that is on](#pdfs-in-r2)), then commits all staged changes in a single commit, rebases, pushes, and starts the deploy ([if Actions does that](#who-deploys-the-site))
 7. **Detect** — runs all four detectors, each opening, refreshing or auto-closing its own review PR (see below)
 
 Also accepts a `workflow_dispatch` with an `all_mergers` boolean input to force full re-extraction, and a `repository_dispatch` event (`new_merger_detected`) fired by the `accc-register-watcher` Cloudflare Email Worker when the ACCC's register update mailing list sends an email.
@@ -247,7 +356,8 @@ Sends the weekly digest email via the Cloudflare Worker using `send_weekly_email
 ### `test.yml` — Python test suite
 
 Runs `pytest scripts/tests/` on pull requests touching `scripts/**`,
-`atproto/**` or `fixtures/*.json`, and on demand (`workflow_dispatch`).
+`atproto/**`, `fixtures/*.json`, `wrangler.toml` or the workflows, and on demand
+(`workflow_dispatch`).
 
 ### `frontend-test.yml` — Frontend tests
 
@@ -402,7 +512,7 @@ The static data includes raw dates; the frontend calculates business days at ren
 ## Monitoring
 
 1. **GitHub Actions**: Check workflow runs for pipeline success
-2. **Cloudflare Pages**: Check deployment status in dashboard
+2. **Cloudflare Pages**: Check deployment status in dashboard, or the Deploy Site runs if [Actions deploys the site](#who-deploys-the-site)
 3. **Data freshness**: Compare `mergers.json` timestamps with ACCC website
 
 ## Troubleshooting
@@ -412,7 +522,8 @@ The static data includes raw dates; the frontend calculates business days at ren
 1. Check `pipeline.yml` workflow completed successfully
 2. Verify `data/processed/mergers.json` was updated (check git history)
 3. Verify static data files were regenerated in `frontend/public/data/`
-4. Check Cloudflare Pages deployment succeeded
+4. Check the deployment succeeded: the Pages dashboard, or the Deploy Site workflow
+5. If Pages stopped building altogether, check the month's [build count](#who-deploys-the-site)
 
 ### Build failures
 

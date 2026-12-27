@@ -27,6 +27,7 @@
 
 import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
+import { startJob } from './buildWorker.js';
 import {
   SITE_URL,
   STATIC_PAGE_META,
@@ -689,55 +690,26 @@ function readJson(path) {
 // page is stamped from, and the SPA fallback for every URL without a file of
 // its own. The stamped homepage goes to HOME_PAGE_PATH instead, which
 // public/_redirects rewrites `/` to.
+// Synchronous on purpose: writing these ~4,900 pages with batches of
+// fs.promises.writeFile measured slower (about 350ms against 220ms).
 function writePage(outDir, path, html) {
   const outFile = join(outDir, `${path.replace(/^\//, '')}.html`);
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
 }
 
-// Loads src/prerender/renderStatic.jsx through a throwaway Vite SSR server,
-// since this Node module can't import JSX itself. Returns null (and the pages
-// keep their plain bodies) if that fails, so a rendering problem degrades the
-// raw HTML rather than failing the deploy.
-async function loadComponentRenderer(root, warn) {
-  let server;
+// Waits for the pages drawn from their real components, which buildWorker.js
+// has been rendering since the build started. Returns null (and the pages keep
+// their plain bodies) if that fails, so a rendering problem degrades the raw
+// HTML rather than failing the deploy.
+async function componentRenderings(job, warn) {
   try {
-    const [{ createServer }, { default: react }] = await Promise.all([
-      import('vite'),
-      import('@vitejs/plugin-react'),
-    ]);
-    server = await createServer({
-      root,
-      configFile: false,
-      logLevel: 'error',
-      appType: 'custom',
-      plugins: [react()],
-      server: { middlewareMode: true, hmr: false, ws: false },
-      optimizeDeps: { noDiscovery: true, include: [] },
-      // CommonJS, so Node's own loader can't give the pages its named
-      // exports (Helmet, HelmetProvider); let Vite transform it instead.
-      ssr: { noExternal: ['react-helmet-async'] },
-    });
-    const mod = await server.ssrLoadModule('/src/prerender/renderStatic.jsx');
-    // Separately, so a footer that fails to render costs only the footer.
-    let footer = '';
-    try {
-      footer = mod.renderFooter();
-    } catch (err) {
-      warn(`prerender: could not render the footer (${err.message}); pages go without it`);
-    }
-    let navbars = null;
-    try {
-      navbars = mod.renderNavbars();
-    } catch (err) {
-      warn(`prerender: could not render the navbar (${err.message}); pages carry only its brand`);
-    }
-    return { routes: mod.COMPONENT_ROUTES, render: mod.renderStaticRoute, home: mod.renderHome, footer, navbars };
+    const rendered = await job.result();
+    for (const warning of rendered.warnings) warn(`prerender: ${warning}`);
+    return rendered;
   } catch (err) {
     warn(`prerender: could not load component renderer (${err.message}); those pages keep plain bodies`);
     return null;
-  } finally {
-    await server?.close();
   }
 }
 
@@ -746,6 +718,7 @@ export default function prerenderMergers() {
   let publicDir;
   let root;
   let written;
+  let components;
 
   return {
     name: 'prerender-mergers',
@@ -758,6 +731,7 @@ export default function prerenderMergers() {
     },
     buildStart() {
       written = false;
+      components = startJob('renderComponents', { root, dataDir: join(publicDir, 'data') });
     },
     writeBundle() {
       written = true;
@@ -767,10 +741,13 @@ export default function prerenderMergers() {
       // error thrown here (there is no index.html to read) would be reported in
       // place of the real one. Not every such failure reaches buildEnd or
       // renderError, so go by whether there is a site to prerender.
-      if (!written) return;
+      if (!written) {
+        components?.cancel();
+        return;
+      }
       const template = readFileSync(join(outDir, 'index.html'), 'utf8');
       // Loaded first: every page's chrome carries the rendered footer.
-      const componentPages = await loadComponentRenderer(root, (msg) => this.warn(msg));
+      const componentPages = await componentRenderings(components, (msg) => this.warn(msg));
       setStaticFooter(componentPages?.footer);
       setStaticNavbars(componentPages?.navbars);
       const standardSiteFile = join(root, STANDARD_SITE_STATE);
@@ -995,18 +972,8 @@ export default function prerenderMergers() {
         }
       }
       const staticBodyFor = (path, meta) => {
-        if (componentPages?.routes.includes(path)) {
-          const data =
-            path === '/commentary' ? { commentary: hubData('commentary.json') }
-              : path === '/faq' ? { faq: hubData('faq.json') }
-                : {};
-          try {
-            const html = componentPages.render(path, data);
-            if (html) return componentBody(html, path);
-          } catch (err) {
-            this.warn(`prerender: rendering ${path} from its component failed (${err.message}), using plain body`);
-          }
-        }
+        const component = componentPages?.pages[path];
+        if (component) return componentBody(component, path);
         if (path === '/mergers') {
           const list = hubData('mergers/list.json', 'mergers');
           if (list) return mergersHubBody(list, meta);
@@ -1024,12 +991,7 @@ export default function prerenderMergers() {
 
       for (const [path, base] of Object.entries(STATIC_PAGE_META)) {
         if (path === '/') {
-          let top = '';
-          try {
-            if (componentPages?.home) top = componentPages.home(readJson(join(dataDir, 'stats.json')));
-          } catch (err) {
-            this.warn(`prerender: homepage dashboard not rendered (${err.message}); it keeps only its links`);
-          }
+          const top = componentPages?.home ?? '';
           const campaigns = [...top.matchAll(/data-promo-campaign="([^"]+)"/g)].map((m) => m[1]);
           const meta = { ...base, path, headHtml: promoHideScript(campaigns) };
           const homeTemplate = inlineStylesheet(template, (file) => readFileSync(join(outDir, file), 'utf8'));

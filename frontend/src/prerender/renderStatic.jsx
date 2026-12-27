@@ -1,7 +1,7 @@
 // Build-time rendering of real page components to static HTML.
 //
-// prerender.js is a plain Node module and can't import JSX, so it loads this
-// file through Vite's SSR module loader (see renderComponentPages there) and
+// prerender.js is a plain Node module and can't import JSX, so buildWorker.js
+// loads this file through Vite's SSR module loader, on a thread of its own, and
 // calls renderStaticRoute for each route below. The markup is exactly what
 // the page renders once React mounts, so the raw HTML crawlers read is the
 // page itself rather than a hand-written approximation that can drift.

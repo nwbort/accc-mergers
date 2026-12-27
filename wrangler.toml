@@ -7,7 +7,7 @@
 # Workers live one directory each under workers/ — see workers/README.md.
 #
 # Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
-name = "merger-tracker"
+name = "mergers-fyi"
 pages_build_output_dir = "frontend/dist"
 compatibility_date = "2024-09-23"
 # Build system version 3 (latest)
@@ -29,3 +29,17 @@ database_id = "e3eac500-d498-4be3-b0da-d80f0fa173cd"
 # open it. See docs/api.md.
 [vars]
 API_REQUIRE_KEY = "true"
+
+# Where the mirrored PDFs are served from. Uncommented, this is the switch: the
+# PDF Function reads them from this R2 bucket (as env.PDFS), scripts/build.sh
+# stops copying them into the deployment, and scripts/check_deploy_assets.py
+# stops counting them. Commented out, they are deployed with the site.
+#
+# Uncomment only once the bucket exists and sync-pdfs.yml has filled it (its log
+# says how many it holds): a deployment bound to a bucket
+# that isn't there is refused, and an empty one would send every reader to the
+# ACCC's copy. To go back, comment it out again. See docs/deployment.md ("PDFs
+# in R2").
+#[[r2_buckets]]
+#binding = "PDFS"
+#bucket_name = "mergers-fyi-pdfs"

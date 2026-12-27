@@ -1,3 +1,4 @@
+import { pdfFromBucket } from '../../_lib/pdf-bucket.js';
 import { renderNotFound, renderViewer } from '../../_lib/pdf-viewer.js';
 
 // Link-preview and crawler User-Agents. Match the fetcher's own token, never a
@@ -222,10 +223,15 @@ function retiredDocumentTarget(path, matterId, merger) {
 }
 
 // Find the PDF behind a document path, as one of:
-//   { asset }         the deployed file
+//   { asset }         the file, from the PDF bucket or the deployment
 //   { retiredTarget } a deleted duplicate; the path of the copy that replaced it
-//   { sourceUrl }     not deployed, but we know where it was scraped from
+//   { sourceUrl }     not held here, but we know where it was scraped from
 //   { merger }        none of these — merger is the matter's detail file, or null
+//
+// With an R2 bucket bound as PDFS, the documents live there and the deployment
+// carries none; without it they are all files in the deployment. The deployment
+// is checked second either way, so a document missing from the bucket is still
+// served by a deployment that has it.
 //
 // Documents over Cloudflare Pages' 25 MiB per-asset limit are left out of the
 // deployment by scripts/build.sh (the whole deploy is rejected otherwise), so
@@ -234,8 +240,14 @@ function retiredDocumentTarget(path, matterId, merger) {
 // the document's source URL so the link still resolves for the reader.
 //
 // `ifNoneMatch` is the ETag of a copy the caller already holds; the asset is
-// then a 304 with no body if that copy is still current.
-async function locatePdf(path, matterId, origin, env, ifNoneMatch = null) {
+// then a 304 with no body if that copy is still current. `bodyWanted` is false
+// for a HEAD request, or a caller that only needs to know the document exists.
+async function locatePdf(path, matterId, origin, env, { bodyWanted, ifNoneMatch = null, rangeHeaders = null }) {
+  if (env.PDFS) {
+    const asset = await pdfFromBucket(env.PDFS, safeDecode(path), { bodyWanted, ifNoneMatch, rangeHeaders });
+    if (asset) return { asset };
+  }
+
   const assetUrl = new URL(path, origin);
   const headers = ifNoneMatch ? { 'If-None-Match': ifNoneMatch } : {};
   const asset = await env.ASSETS.fetch(new Request(assetUrl.toString(), { headers }));
@@ -441,7 +453,11 @@ export async function onRequest(context) {
   // a 304 instead of the whole file again.
   const raw = url.searchParams.has('raw');
   const ifNoneMatch = raw ? request.headers.get('If-None-Match') : null;
-  const located = await locatePdf(path, matterId, url.origin, env, ifNoneMatch);
+  const bodyWanted = raw && request.method !== 'HEAD';
+  const rangeHeaders = bodyWanted && request.headers.has('Range') && !request.headers.has('If-Range')
+    ? request.headers
+    : null;
+  const located = await locatePdf(path, matterId, url.origin, env, { bodyWanted, ifNoneMatch, rangeHeaders });
   if (located.retiredTarget) {
     // Keeps ?raw, so the viewer, its embedded PDF and direct links all land
     // on the matching form of the surviving document.
@@ -454,8 +470,8 @@ export async function onRequest(context) {
     return notFoundResponse(matterId, displayName, located.merger);
   }
 
-  // If ?raw param is present, serve the actual PDF from static assets
-  // (used by the embedded viewer and direct download links).
+  // If ?raw param is present, serve the actual PDF (used by the embedded
+  // viewer and direct download links).
   if (raw) {
     return located.asset;
   }

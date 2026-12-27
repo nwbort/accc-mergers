@@ -10,6 +10,14 @@
   implementation item; apply Option C's partial-clone guidance immediately;
   defer Option B (Cloudflare R2) unless Pages platform limits start to bite.
 
+- **Update (Dec 2026, #1318):** the serving half of Option B is built, switched
+  on by the `PDFS` binding in `wrangler.toml`: the site reads PDFs from R2 and
+  deployments stop carrying them. The files *stay in git*, so what this ADR
+  says about the repository's growth still stands. What changed the answer was
+  the deployments: 1,544 PDFs were 392 MB of each 569 MB build, and the largest
+  was 22.5 MB against the 25 MiB limit. See
+  [`deployment.md`](deployment.md#pdfs-in-r2).
+
 This ADR is investigation only — nothing in the repo's behaviour changes with
 this document. Implementation is a separate follow-up item.
 

@@ -72,7 +72,7 @@ Actions):
 
 | Secret | Value |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token from the **Edit Cloudflare Workers** template, scoped to this account. |
+| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token from the **Edit Cloudflare Workers** template, scoped to this account. Deploying the site from Actions needs **Cloudflare Pages: Edit** added to it, and syncing PDFs to R2 uses the template's **Workers R2 Storage: Edit** (see [`docs/deployment.md`](../docs/deployment.md#who-deploys-the-site)). |
 | `CLOUDFLARE_ACCOUNT_ID` | The account ID (dashboard → Workers & Pages, right-hand sidebar). |
 
 Without them a push run skips with a notice and a manual run fails. A deploy
@@ -84,7 +84,7 @@ replaces each Worker's code and `[vars]` from `wrangler.toml` but leaves its
 Two pieces of Cloudflare config have to stay at the repository root and
 cannot be moved under `workers/`:
 
-- **`/wrangler.toml`** — the **Pages** project config (`merger-tracker`),
+- **`/wrangler.toml`** — the **Pages** project config (`mergers-fyi`),
   not a Worker. Wrangler reads it from the project root.
 - **`/functions/`** — [Pages Functions](https://developers.cloudflare.com/pages/functions/),
   which run on the Pages project alongside the SPA. Pages requires the

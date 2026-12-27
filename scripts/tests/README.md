@@ -69,6 +69,8 @@ tests run without network or PDF tooling installed.
 | `test_industry_division.py` | `industry_division.py`, pinned to `fixtures/industry-division-cases.json` and checked against the real ANZSIC tree. |
 | `test_extension_titles.py` | The timeline-extension title rules, pinned to `fixtures/extension-title-cases.json`. |
 | `test_check_deploy_assets.py` | `check_deploy_assets.py` — both Cloudflare Pages limits. |
+| `test_deploy_site.py` | `check_deployment.py`, and that whatever pushes deployed files to `main` also starts `deploy-site.yml`. |
+| `test_sync_pdfs_r2.py` | `sync_pdfs_r2.py` against a stand-in R2 API, and that `build.sh` and Python read `wrangler.toml`'s switch alike. |
 | `test_compress_pdfs.py` | `compress_pdfs.py`'s preset-selection policy. |
 | `test_check_watchlist.py` | The watchlist diff in `check_watchlist.py`. |
 | `test_commit_message_hook.py` | `.claude/hooks/check_commit_message.py` — which commit messages the Claude Code hook blocks. |

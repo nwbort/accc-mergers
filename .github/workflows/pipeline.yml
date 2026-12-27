@@ -583,6 +583,36 @@ jobs:
             git add frontend/public/altstore.json
           fi
 
+      # --- PDFs in R2 --- (see docs/deployment.md, "PDFs in R2")
+      # Puts any new or changed PDF in the bucket the site serves them from.
+      # Before the commit, so a document is there before the data linking to it
+      # deploys. Every run, not only one that extracted something: it compares
+      # the two, so this is also how a run that failed here is made good.
+      # Nothing without the variable.
+      #
+      # Held to a few minutes, so that Cloudflare being slow can't use up this
+      # job's timeout and cost the run its scrape. That is time for some 400
+      # PDFs, where a run usually has a handful; sync-pdfs.yml does the first
+      # 1,500.
+      #
+      # Only on main: a run on another branch would put that branch's PDFs in
+      # front of readers.
+      #
+      # A failure waits for the end of the job, like the compression above:
+      # until the next run puts it right, a document that isn't in the bucket
+      # redirects to its source URL, and that is no reason to lose the scrape.
+      - name: Sync PDFs to R2
+        id: r2
+        if: github.ref == 'refs/heads/main'
+        env:
+          R2_PDF_BUCKET: ${{ vars.R2_PDF_BUCKET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if ! timeout 240 python -m scripts.sync_pdfs_r2 --max-seconds 120; then
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Stage extracted data
         if: steps.enrich-gate.outputs.run == 'true'
         run: |
@@ -609,6 +639,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RETRY_COUNT: ${{ inputs.conflict_retry_count || '0' }}
+          DEPLOY_FROM_ACTIONS: ${{ vars.PAGES_DEPLOY_FROM_ACTIONS }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -700,6 +731,17 @@ jobs:
               attempt=$((attempt + 1))
               sync_with_main
             done
+            # Deploy what was just pushed. A GITHUB_TOKEN push doesn't trigger
+            # deploy-site.yml, but it can dispatch it. Straight after the push,
+            # ahead of everything else this job does: readers are waiting on
+            # this one. Without the variable, Cloudflare Pages builds the push
+            # itself (see docs/deployment.md, "Who deploys the site").
+            if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$DEPLOY_FROM_ACTIONS" = "true" ]; then
+              if ! gh workflow run deploy-site.yml --ref main -f target=production; then
+                echo "::error::Could not dispatch deploy-site.yml, so this data is committed but not live"
+                echo "deploy_failed=true" >> "$GITHUB_OUTPUT"
+              fi
+            fi
             # Flag downstream cli-sqlite publish if cli-manifest.json is in
             # the pushed commit. The manifest is the tracked stand-in for the
             # bundle, which is gitignored — cli_bundle.py only rewrites the
@@ -1316,4 +1358,17 @@ jobs:
         run: |
           echo "Ghostscript produced no output for at least one oversized PDF." >&2
           echo "The data was still committed; see the Compress oversized PDFs step for the ghostscript error." >&2
+          exit 1
+
+      - name: Fail if the PDFs could not be synced
+        if: always() && steps.r2.outputs.failed == 'true'
+        run: |
+          echo "The PDF bucket is out of step with the repository; the next run tries again." >&2
+          echo "The data was still committed; see the Sync PDFs to R2 step for what went wrong." >&2
+          exit 1
+
+      - name: Fail if the deploy could not be started
+        if: always() && steps.commit.outputs.deploy_failed == 'true'
+        run: |
+          echo "The data was committed but the site was not deployed. Run the Deploy Site workflow with the target production." >&2
           exit 1

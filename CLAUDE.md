@@ -4,7 +4,7 @@ A public-facing web application for tracking Australian Competition and Consumer
 
 ## Architecture
 
-Fully static — no backend server. Cloudflare Pages serves the React SPA plus generated JSON data files. Data is refreshed by `pipeline.yml`, which scrapes, extracts, and regenerates the static JSON files several times a day (plus on-demand via an email-triggered `repository_dispatch`) and commits the result, triggering auto-deploy.
+Fully static — no backend server. Cloudflare Pages serves the React SPA plus generated JSON data files (built by Pages from each push, or by `deploy-site.yml` once `PAGES_DEPLOY_FROM_ACTIONS` is set; the mirrored PDFs come with the deployment, or from R2 once the `PDFS` binding in `wrangler.toml` is on — see [`docs/deployment.md`](docs/deployment.md#who-deploys-the-site)). Data is refreshed by `pipeline.yml`, which scrapes, extracts, and regenerates the static JSON files several times a day (plus on-demand via an email-triggered `repository_dispatch`) and commits the result, triggering auto-deploy.
 
 ### Frontend (`frontend/`)
 
@@ -121,7 +121,7 @@ site serves that run's data, because LinkedIn caches whatever it scrapes first. 
 
 ### Cloudflare Pages Functions (`functions/`)
 
-Run on the Pages project alongside the SPA, not as standalone Workers. Pages requires this directory at the build root, so it stays out of `workers/`. Currently the PDF viewer wrapper for `/mergers/{matter}/*.pdf` (which also redirects a retired duplicate's old path to the copy that replaced it; see `scripts/document_versions.py`), the Open Graph page served to link-preview bots on merger detail URLs, and the Function serving the API.
+Run on the Pages project alongside the SPA, not as standalone Workers. Pages requires this directory at the build root, so it stays out of `workers/`. Currently the PDF viewer wrapper for `/mergers/{matter}/*.pdf` (which reads the file from the R2 bucket bound as `PDFS` if there is one, else from the deployment, and also redirects a retired duplicate's old path to the copy that replaced it; see `scripts/document_versions.py`), the Open Graph page served to link-preview bots on merger detail URLs, and the Function serving the API.
 
 ### API (`functions/data/api/`)
 
@@ -538,9 +538,10 @@ frontend/src/
 │                         #   The detail page's header and clock hold one height across
 │                         #   matters so the swap doesn't jump)
 ├── prerender/            # renderStatic.jsx: pages rendered from their real components into the
-│                         #   build-time prerendered HTML (frontend/prerender.js loads it through a
-│                         #   throwaway Vite SSR server, since that plain Node module can't import
-│                         #   JSX). Only pages fully known at build time: /nick-twort, /privacy,
+│                         #   build-time prerendered HTML (frontend/buildWorker.js loads it through a
+│                         #   throwaway Vite SSR server, since a plain Node module can't import
+│                         #   JSX, on its own thread while the bundle builds; the service worker
+│                         #   is built the same way). Only pages fully known at build time: /nick-twort, /privacy,
 │                         #   /copyright, and /commentary from commentary.json. The hub pages
 │                         #   (/mergers, /industries, /parties) get link-list bodies from their JSON
 │                         #   in prerender.js instead. Also renderFooter (the real Footer, in every
@@ -590,6 +591,14 @@ scripts/                  # A Python package — entry points run as `python -m 
 │                         #   PDF Pages Function 301s to the surviving copy. `python -m
 │                         #   scripts.document_versions [--apply]` backfills leftovers on disk
 ├── check_deploy_assets.py # CI check: no deploy asset exceeds Cloudflare Pages' 25 MiB limit
+├── check_deployment.py   # Asks a fresh deployment for the homepage, its data, the API and a PDF
+│                         #   (deploy-site.yml, after each upload)
+├── sync_pdfs_r2.py       # Mirror data/raw/matters' PDFs into the R2 bucket named by R2_PDF_BUCKET,
+│                         #   before the pipeline's commit. Compares the two (MD5 = ETag), so a
+│                         #   failed run is made good by the next; nothing without the variable
+├── r2_binding.py         # Whether wrangler.toml binds the PDFS bucket: the one switch, which
+│                         #   build.sh (its own grep), check_deploy_assets and the sync all follow.
+│                         #   Stdlib only, for workflows that install nothing
 ├── check_watchlist.py    # CI check: has a watchlisted merger changed this run? (see docs/notifications.md)
 ├── unfreeze_mergers.py   # Unfreeze entries in data/frozen_events_mergers.json (whole merger or single events)
 ├── normalization.py      # Data cleaning utilities
@@ -604,8 +613,9 @@ scripts/                  # A Python package — entry points run as `python -m 
 ├── accc_http.py          # HTTP requests to accc.gov.au (curl_cffi, impersonating Chrome)
 ├── stage_determinations.py # Which phase each of a matter's determinations belongs to
 │                         #   (see *Public benefit phase* below)
-├── build.sh              # Cloudflare Pages build entry point (`bash scripts/build.sh`):
-│                         #   builds the frontend, then copies data/raw/matters PDFs into dist/
+├── build.sh              # Site build (`bash scripts/build.sh`), run by Cloudflare Pages and
+│                         #   deploy-site.yml alike: builds the frontend, then copies
+│                         #   data/raw/matters PDFs into dist/ (unless R2 serves them)
 ├── scrape/
 │   ├── scrape.py         # Scrape the ACCC register into data/raw/ (curl_cffi via
 │                         #   accc_http, a session per thread, lxml, 24 threads), clean each page's
@@ -902,7 +912,10 @@ npm run tail         # stream live logs
 1. `pipeline.yml` scrapes the ACCC website → raw HTML in `data/raw/`
 2. It extracts new/changed matters → `data/processed/mergers.json`
 3. `generate_static_data.py` produces frontend JSON files in `frontend/public/data/`
-4. Cloudflare Pages auto-deploys on push to main — but only for pushes
+4. The site deploys. With `PAGES_DEPLOY_FROM_ACTIONS` set, `deploy-site.yml`
+   does it: a workflow that pushes deployed files to `main` must dispatch it,
+   since a `GITHUB_TOKEN` push triggers nothing (`test_deploy_site.py` checks).
+   Without it, Cloudflare Pages auto-deploys on push to main — but only for pushes
    matching the dashboard's **build watch paths**, which name top-level
    directories and are not set from this repo. Renaming one silently stops
    deploys; see [`docs/deployment.md`](docs/deployment.md#dashboard-settings).
@@ -1165,10 +1178,12 @@ exists rather than 404ing into the SPA's `index.html`.
 | `scrape-tribunal.yml` | Hourly at :23 from 8am-7pm Sydney time, weekdays only (`23 8-19 * * 1-5` with `timezone: Australia/Sydney`), manual | Scrape Australian Competition Tribunal matter pages into `tribunal_appeals.json`, then Federal Court files from the Commonwealth Courts Portal into `judicial_reviews.json`, and commit. Drives a real Chrome via nodriver (headful under Xvfb) to get past the tribunal site's Cloudflare challenge (and the Federal Court judgments site's), so it runs in CI; the portal itself is plain HTTP. Deps: `scripts/requirements-tribunal.txt` |
 | `weekly-digest.yml` | Weekly (Sunday, Sydney time), manual | Generate `digest.json`: the latest week, or since the last digest sent (`data/digest-archive/sent.json`) when weeks went unsent |
 | `send-weekly-email.yml` | Manual (schedule currently disabled) | Send the weekly digest email via the Cloudflare Worker, log a production send in `data/digest-archive/sent.json` on `main`, then, on a production send only, post it to LinkedIn through the Make.com webhook (`scripts/linkedin/digest.py`) |
-| `test.yml` | Pull requests touching `scripts/**`, `atproto/**` or `fixtures/*.json`, manual | Run the Python test suite |
+| `test.yml` | Pull requests touching `scripts/**`, `atproto/**`, `fixtures/*.json`, `wrangler.toml` or `.github/workflows/**`, manual | Run the Python test suite |
 | `frontend-test.yml` | Pull requests touching `frontend/**`, `functions/**`, `fixtures/*.json` or `scripts/build.sh`, manual | Run the frontend test suite, and build the site from `dependencies` alone, as the deploy does |
 | `check-deploy-assets.yml` | Push touching `data/raw/matters/**`, `frontend/public/**` or the check itself, manual | Guards both Cloudflare Pages limits that fail silently: opens a tracking issue for any asset over the 25 MiB per-file limit, and for the deployment approaching the 20,000-**file** cap (reports at 80%, fails the run once over). See `scripts/check_deploy_assets.py` |
 | `revert-auto-merge.yml` | `/revert` comment on an open `needs-verification` issue (owner/member/collaborator only) | Undo an auto-merged related-parties batch: move its groups into `related_parties.json`'s `rejected` list (so the detector never re-suggests them), push to `main`, dispatch `pipeline.yml`, close the issue. See `.github/actions/auto-merge-detection` |
+| `deploy-site.yml` | Push to `main` touching deployed files (the build watch paths), dispatched by `pipeline.yml`, `quarterly-report.yml` and `weekly-digest.yml` after their own pushes, manual (`preview` or `production`) | Build the site and `wrangler pages deploy` it to the `mergers-fyi` project, then check the deployment works (`scripts/check_deployment.py`); a failed production deploy sends an ntfy push. Production runs are inert unless the repository variable `PAGES_DEPLOY_FROM_ACTIONS` is `true`; `preview` always works. One at a time, always deploying `main` as it stands. See [`docs/deployment.md`](docs/deployment.md#who-deploys-the-site) |
+| `sync-pdfs.yml` | Manual | Fill or repair the R2 bucket of PDFs (`scripts/sync_pdfs_r2.py`), which `pipeline.yml` keeps in step from then on. In the pipeline's concurrency group. See [`docs/deployment.md`](docs/deployment.md#pdfs-in-r2) |
 | `deploy-workers.yml` | Push to `main` touching `workers/accc-register-watcher/**`, `workers/mergers-digest-signup/**` or the workflow, manual (pick one Worker or both) | `npm test` then `wrangler deploy` for each changed Worker (both when the workflow changes). Needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them a push skips, a manual run fails. See [`workers/README.md`](workers/README.md#deploying-from-github) |
 | `workers-test.yml` | Pull requests touching `workers/**`, manual | For each directory under `workers/`: `npm ci`, `npm test --if-present`, `npm run deploy:dry` to bundle the Worker and validate its `wrangler.toml`, then `workers/check-starts.sh` to start it with `wrangler dev --local` and check it answers any HTTP status. Discovers Workers by glob, so a new one is covered automatically |
 

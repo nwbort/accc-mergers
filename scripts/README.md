@@ -93,12 +93,15 @@ scrape/scrape.py ──► extract_mergers.py ──► generate/generate_static
 | `paths.py` | `REPO_ROOT` / `SCRIPTS_DIR` anchors, so no module has to know how deep it sits. |
 | `compress_pdfs.py` | Shrinks oversized PDFs so Cloudflare Pages will deploy them. |
 | `check_deploy_assets.py` | Safety net: reports files still over the Pages asset limit. |
+| `check_deployment.py` | Asks a deployment for the homepage, its data, the API and a PDF; run by `deploy-site.yml` after each upload. |
+| `sync_pdfs_r2.py` | Mirrors `data/raw/matters`' PDFs into the R2 bucket the site can serve them from (see [`docs/deployment.md`](../docs/deployment.md#pdfs-in-r2)). |
+| `r2_binding.py` | Whether `wrangler.toml` has the site reading PDFs from R2. |
 | `check_phase2_notice_ocr_needed.py` | Tells `pipeline.yml` whether it needs to install Tesseract. |
 | `check_watchlist.py` | Reports which merger IDs in `WATCHLIST_MATTER_IDS` changed this pipeline run, for a private ntfy push. |
 | `fix_missing_notification_dates.py` | Suggests default notification dates for records missing one. |
 | `unfreeze_mergers.py` | Removes a merger (or some of its event titles) from `data/frozen_events_mergers.json`, so its events are re-scraped. |
 | `send_weekly_email.py` | Renders and sends the weekly digest via Resend. |
-| `build.sh` | Cloudflare Pages build entry point (`bash scripts/build.sh`). |
+| `build.sh` | Builds the site (`bash scripts/build.sh`), for Cloudflare Pages and `deploy-site.yml` alike. |
 
 ## Subdirectories
 
