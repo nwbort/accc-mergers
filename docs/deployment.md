@@ -102,12 +102,12 @@ re-downloaded), and a stale cache would ship old code with new data.
 ### PDFs in R2
 
 The mirrored documents (about 1,550 PDFs and 390 MB in December 2026, growing by
-some 50 MB a month) are most of the size of a deployment and hardly change. They
-can be served from an R2 bucket instead of being copied into every one. Nothing
-a reader sees changes: the same URLs, viewer, redirects and headers.
+some 50 MB a month) would be most of the size of a deployment and hardly change.
+So they are served from an R2 bucket instead of being copied into every one. A
+reader sees no difference: the same URLs, viewer, redirects and headers.
 
 One thing switches it: the `PDFS` binding in the root
-[`wrangler.toml`](../wrangler.toml), which is there commented out. With it on,
+[`wrangler.toml`](../wrangler.toml), on since December 2026. With it on,
 
 - the Pages Function reads a document from the bucket
   ([`functions/_lib/pdf-bucket.js`](../functions/_lib/pdf-bucket.js)), then
@@ -136,8 +136,8 @@ in the bucket yet redirects to the ACCC's copy, and the next run tries again.
    (`now holds 1,544 of 1,544 PDFs`).
 6. Uncomment the last three lines of `wrangler.toml` and push to `main`.
 
-**To go back:** comment them out again and push. The next deployment has its own
-copies again.
+**To go back:** comment out the last three lines of `wrangler.toml` and push. The
+next deployment has its own copies again.
 
 **Cost:** nothing at this size. R2's
 [free tier](https://developers.cloudflare.com/r2/pricing/) is 10 GB stored, a
