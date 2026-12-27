@@ -24,7 +24,9 @@ A PDF that has gone from the repository is deleted from the bucket, or taking a
 document down here would leave it up on the site. Not at once: only when the
 last commit doesn't have it either, since the live site links to what that
 commit had. And never many at a time (``--max-prune``), nor any at all when there
-are no local PDFs, in case the checkout is what's wrong.
+are no local PDFs, in case the checkout is what's wrong. Cloudflare's cache can
+go on serving it for days after that, unless it is purged: see "Caching" in
+docs/deployment.md.
 
 Needs R2_PDF_BUCKET, CLOUDFLARE_API_TOKEN (with Workers R2 Storage: Edit) and
 CLOUDFLARE_ACCOUNT_ID. Without a bucket name it does nothing, unless
@@ -109,15 +111,25 @@ def committed_keys(root: Path) -> set[str]:
     return {name.removeprefix(prefix) for name in listing.split("\0") if name.endswith(".pdf")}
 
 
-def in_step(path: Path, remote: Optional[RemoteObject]) -> bool:
-    """Whether the bucket's copy of ``path`` is that file."""
+def _md5(path: Path) -> str:
+    with path.open("rb") as fh:
+        return hashlib.file_digest(fh, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
+
+
+def in_step(path: Path, remote: Optional[RemoteObject], digests: dict[Path, str]) -> bool:
+    """Whether the bucket's copy of ``path`` is that file.
+
+    ``digests`` holds the MD5s already worked out, and gains any this needs.
+    """
     if remote is None or remote.size != path.stat().st_size:
         return False
     # An object somebody uploaded in parts has "{hash}-{parts}" for an ETag,
     # which can't be compared. The size, already checked, has to do.
     if "-" in remote.etag:
         return True
-    return remote.etag == hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()
+    if path not in digests:
+        digests[path] = _md5(path)
+    return remote.etag == digests[path]
 
 
 class Bucket:
@@ -241,9 +253,10 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
     committed = committed_keys(root)
     remote = bucket.list()
 
+    digests: dict[Path, str] = {}
     # This run's new documents first, in case there isn't time for everything.
     uploads = sorted(
-        (key for key, path in local.items() if not in_step(path, remote.get(key))),
+        (key for key, path in local.items() if not in_step(path, remote.get(key), digests)),
         key=lambda key: (key in committed, key),
     )
     # Only what this script could have put there: a PDF filed under something.
@@ -252,7 +265,7 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
         if key not in local and key not in committed and key.endswith(".pdf") and "/" in key
     )
     print(f"{bucket.name}: {len(local) - len(uploads):,} of {len(local):,} PDFs in step, "
-          f"{len(uploads):,} to upload, {len(gone):,} to delete")
+          f"{len(uploads):,} to upload, {len(gone):,} to delete", flush=True)
     if dry_run:
         for key in uploads:
             print(f"  would upload {key}")
@@ -275,6 +288,9 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
             bucket.put(key, local[key])
         except SyncError as err:
             problems.append(str(err))
+        else:
+            # The newline goes in the same write, or the threads' lines can mix.
+            print(f"  uploaded {key}\n", end="", flush=True)
 
     with ThreadPoolExecutor(UPLOAD_THREADS) as pool:
         list(pool.map(upload, uploads))
@@ -290,15 +306,15 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
         for key in gone:
             try:
                 bucket.delete(key)
-                print(f"  deleted {key}")
+                print(f"  deleted {key}", flush=True)
             except SyncError as err:
                 problems.append(str(err))
 
     # Don't take the API's word for an upload: see what the bucket now holds.
     if uploads:
         remote = bucket.list()
-        missing = [key for key, path in local.items() if not in_step(path, remote.get(key))]
-        print(f"{bucket.name}: now holds {len(local) - len(missing):,} of {len(local):,} PDFs")
+        missing = [key for key, path in local.items() if not in_step(path, remote.get(key), digests)]
+        print(f"{bucket.name}: now holds {len(local) - len(missing):,} of {len(local):,} PDFs", flush=True)
         if missing and not problems:
             problems.append(f"{len(missing):,} PDF(s) didn't arrive as uploaded, e.g. {missing[0]}")
     if problems:

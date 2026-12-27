@@ -28,7 +28,6 @@ on:
       # the two in step: see docs/deployment.md.
       - 'frontend/**'
       - 'functions/**'
-      - 'data/raw/matters/**'
       - 'data/processed/atproto_standard_site.json'
       - 'atproto/identity.json'
       - 'scripts/build.sh'
@@ -128,10 +127,12 @@ jobs:
           (cd "$WRANGLER_DIR" && npm ci --no-audit --no-fund)
           # build.sh only warns if there are none to copy, and deploying that
           # would take every document off the site.
-          pdfs=$(find frontend/dist/mergers -name '*.pdf' | wc -l)
-          if [ "$IN_R2" != "true" ] && [ "$pdfs" -eq 0 ]; then
-            echo "::error::The build has no PDFs in it and wrangler.toml doesn't say they are in R2. Not deploying."
-            exit 1
+          if [ "$IN_R2" != "true" ]; then
+            pdfs=$(find frontend/dist/mergers -name '*.pdf' 2>/dev/null | wc -l)
+            if [ "$pdfs" -eq 0 ]; then
+              echo "::error::The build has no PDFs in it and wrangler.toml doesn't say they are in R2. Not deploying."
+              exit 1
+            fi
           fi
 
       # From the repository root, where wrangler finds functions/ and the

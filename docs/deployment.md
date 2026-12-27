@@ -104,7 +104,7 @@ re-downloaded), and a stale cache would ship old code with new data.
 The mirrored documents (about 1,550 PDFs and 390 MB in December 2026, growing by
 some 50 MB a month) would be most of the size of a deployment and hardly change.
 So they are served from an R2 bucket instead of being copied into every one. A
-reader sees no difference: the same URLs, viewer, redirects and headers.
+reader sees no difference: the same URLs, viewer and redirects.
 
 One thing switches it: the `PDFS` binding in the root
 [`wrangler.toml`](../wrangler.toml), on since December 2026. With it on,
@@ -136,15 +136,45 @@ in the bucket yet redirects to the ACCC's copy, and the next run tries again.
    (`now holds 1,544 of 1,544 PDFs`).
 6. Uncomment the last three lines of `wrangler.toml` and push to `main`.
 
-**To go back:** comment out the last three lines of `wrangler.toml` and push. The
-next deployment has its own copies again.
+**To go back:** comment out the last three lines of `wrangler.toml`, add
+`data/raw/matters/*` back to the build watch paths below (in the dashboard and
+in this file) and `data/raw/matters/**` to the `paths` in `deploy-site.yml`, and
+push. The next deployment has its own copies again. `test_deploy_site.py` fails
+if the binding and the paths disagree.
+
+**Caching:** a PDF from R2 (`?raw=1`) is kept by the browser for an hour
+(`Cache-Control: public, max-age=3600`) and by Cloudflare's edge for a day
+(`CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800`).
+Until then the edge answers without the Function or R2 (`cf-cache-status: HIT`).
+For the week after, the next reader still gets the old copy while the edge
+fetches the current one behind it. Any other answer at a document's address, a
+redirect or the not-found page, is kept for five minutes, or not at all if R2
+failed.
+
+**To take a document down at once,** or to replace one under the same name:
+removing it from the repository leaves the edge's copy up for as long as eight
+days. Wait for the pipeline run that push starts to finish (or run **Actions →
+Sync PDFs to R2** directly if you pushed with `[skip ci]`), and confirm in its
+log that the object was deleted or replaced in the bucket (`deleted` or
+`uploaded`, with its name) — a purge before then only caches the old copy again.
+Then in the `mergers.fyi` zone go to **Caching → Configuration → Custom Purge**,
+choose **Prefix**, and enter the matter's folder, such as
+`mergers.fyi/mergers/MN-01016/`. A prefix takes in every query string; purging
+the one `?raw=1` URL would leave `?raw` or `?raw=true`. A browser that has
+already opened it keeps its copy for up to an hour.
+
+Two things bring a deleted PDF back. If there is a DOCX of the same name beside
+it, delete that too, or the pipeline converts it again. And for a matter still
+within cutoff, `extract_mergers.py` re-downloads the file if the ACCC page still
+links to it. After a `[skip ci]` push that happens on a later run, so the sync's
+log can say `deleted` and the document still return.
 
 **Cost:** nothing at this size. R2's
 [free tier](https://developers.cloudflare.com/r2/pricing/) is 10 GB stored, a
 million writes and ten million reads a month, with no charge for downloads. The
 PDFs are 4% of the storage; a pipeline run is a few operations and each document
-opened is one or two. At the present rate it would take well over a decade to
-fill.
+opened is one or two at most. At the present rate it would take well over a
+decade to fill.
 
 ### Dashboard settings
 
@@ -170,7 +200,6 @@ use them, and each would cost a build. Include paths:
 ```
 frontend/*
 functions/*
-data/raw/matters/*
 data/processed/atproto_standard_site.json
 atproto/identity.json
 scripts/build.sh
@@ -180,8 +209,8 @@ wrangler.toml
 
 Between them these cover everything that reaches the deployed output: the SPA
 and its committed JSON (`frontend/`), the Pages Function serving
-`/mergers/{matter}/*.pdf` and the link-preview page for bots (`functions/`), the PDFs `build.sh` copies into
-`dist/mergers/` (`data/raw/matters/`), the record addresses `prerender.js` writes
+`/mergers/{matter}/*.pdf` and the link-preview page for bots (`functions/`),
+the record addresses `prerender.js` writes
 into `/.well-known/site.standard.publication` and the quarterly reports' `<link>`
 tags (`data/processed/atproto_standard_site.json`), the DID `build.sh` writes to
 `/.well-known/atproto-did` (`atproto/identity.json` — see
@@ -189,14 +218,15 @@ tags (`data/processed/atproto_standard_site.json`), the DID `build.sh` writes to
 `build.sh` writes for the Android app (`scripts/generate/data_manifest.py` — a
 change to it that deploys nothing leaves the live manifest in its old shape,
 and `android-push.yml` waiting on it), and the two files that decide how the
-build itself runs.
+build itself runs. (`data/raw/matters/*` is intentionally omitted while PDFs
+are served from R2, since nothing under it enters the deployment.)
 
 Two things to know before editing this list:
 
 - A push matching none of the include paths **skips the build silently** —
   no failed deployment, no warning, just no deploy. A stale entry here
   therefore fails in the worst possible way, and data-pipeline commits keep
-  deploying via `data/raw/matters/*` while a purely frontend change quietly
+  deploying via `frontend/*` while a purely Function or config change quietly
   does not. Re-check this list whenever a top-level directory is renamed.
 - Cloudflare's wildcard is not an ordinary glob: `*` matches zero or more
   characters **including `/`**, so `frontend/*` already covers

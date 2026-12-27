@@ -608,6 +608,8 @@ jobs:
           R2_PDF_BUCKET: ${{ vars.R2_PDF_BUCKET }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # So progress reaches the log immediately and isn't lost if `timeout` kills it.
+          PYTHONUNBUFFERED: '1'
         run: |
           if ! timeout 240 python -m scripts.sync_pdfs_r2 --max-seconds 120; then
             echo "failed=true" >> "$GITHUB_OUTPUT"

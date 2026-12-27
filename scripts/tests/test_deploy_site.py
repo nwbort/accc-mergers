@@ -14,6 +14,7 @@ import pytest
 from scripts import check_deployment
 from scripts.check_deployment import Answer
 from scripts.paths import REPO_ROOT
+from scripts.r2_binding import bound_bucket
 
 BASE = "https://1a2b3c4d.mergers-fyi.pages.dev"
 PDF = "/mergers/MN-1/Notice%20%E2%80%93%20final.pdf?raw=1"
@@ -44,7 +45,14 @@ def site(**changes):
         PDF: Answer(200, "application/pdf", b"%PDF-1.7"),
         **changes,
     }
-    return lambda url: answers[url.removeprefix(BASE)]
+
+    def get(url, *, byte_range=None):
+        path = url.removeprefix(BASE)
+        # The PDF may be a large one, so only its start is asked for.
+        assert byte_range == ("bytes=0-15" if path == PDF else None)
+        return answers[path]
+
+    return get
 
 
 # What Cloudflare itself answers for a deployment it doesn't know about yet.
@@ -144,10 +152,17 @@ class TestCheckDeployment:
         assert str(NOT_THERE_YET) == "HTTP 404 text/html, cf-ray a7051177ddaa608d-ORD"
         assert str(Answer(302, "", b"")) == "HTTP 302"
 
-    @pytest.mark.parametrize("status", [200, 302, 404])
+    def test_a_partial_content_pdf_passes(self, repo):
+        get = site(**{PDF: Answer(206, "application/pdf", b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")})
+        assert check_deployment.problems(BASE, repo, get) == []
+
+    @pytest.mark.parametrize("status", [200, 206, 302, 404])
     def test_fetch_reads_any_answer(self, status):
+        seen_range = []
+
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
+                seen_range.append(self.headers.get("Range"))
                 self.send_response(status)
                 self.send_header("Content-Type", "text/html")
                 self.send_header("CF-RAY", "abc-SYD")
@@ -160,8 +175,10 @@ class TestCheckDeployment:
 
         with http.server.HTTPServer(("127.0.0.1", 0), Handler) as server:
             threading.Thread(target=server.handle_request, daemon=True).start()
-            answer = check_deployment.fetch(f"http://127.0.0.1:{server.server_port}/")
+            byte_range = "bytes=0-15" if status == 206 else None
+            answer = check_deployment.fetch(f"http://127.0.0.1:{server.server_port}/", byte_range=byte_range)
         assert answer == Answer(status, "text/html", b"body", "abc-SYD")
+        assert seen_range == [byte_range]
 
     def test_refuses_an_empty_address(self, repo):
         # What the workflow would pass if wrangler hadn't reported one.
@@ -245,4 +262,10 @@ class TestWhoDeploys:
         assert [path for path in own if not (REPO_ROOT / path).is_file()] == []
 
         block = re.search(r"^    paths:\n((?:      .*\n)+)", triggers, re.M).group(1)
-        assert set(re.findall(r"- '(.+)'", block)) == watched | own
+        paths = set(re.findall(r"- '(.+)'", block))
+        assert paths == watched | own
+
+        # The mirrored PDFs are in the deployment only while R2 doesn't serve
+        # them. Listed when it does, each new one costs a deploy for nothing;
+        # missing when it doesn't, a person's push of one never goes live.
+        assert ("data/raw/matters/**" in paths) == (bound_bucket() is None)

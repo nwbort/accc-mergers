@@ -152,6 +152,32 @@ describe('PDFs served from the bucket', () => {
     );
     expect(response.status).toBe(416);
     expect(response.headers.get('Content-Range')).toBe(`bytes */${BODY.length}`);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+    expect(response.headers.get('CDN-Cache-Control')).toBeNull();
+    expect(response.headers.get('Content-Type')).toBeNull();
+  });
+
+  it('sets browser and edge caching headers without directives that disable SWR', async () => {
+    const response = await onRequest(makeContext(RAW, makeBucket({ [KEY]: BODY })));
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600');
+    const cdn = response.headers.get('CDN-Cache-Control');
+    expect(cdn).toBe('public, max-age=86400, stale-while-revalidate=604800');
+    expect(cdn).not.toMatch(/must-revalidate|s-maxage/i);
+  });
+
+  it('answers OPTIONS without touching R2 and refuses non-GET/HEAD methods', async () => {
+    const bucket = makeBucket({ [KEY]: BODY });
+    const options = await onRequest(makeContext(RAW, bucket, { method: 'OPTIONS' }));
+    expect(options.status).toBe(204);
+    expect(options.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(options.headers.get('Allow')).toBe('GET, HEAD, OPTIONS');
+
+    const post = await onRequest(makeContext(RAW, bucket, { method: 'POST', headers: { 'If-None-Match': `"${ETAG}"` } }));
+    expect(post.status).toBe(405);
+    expect(post.headers.get('Allow')).toBe('GET, HEAD, OPTIONS');
+
+    expect(bucket.get).not.toHaveBeenCalled();
+    expect(bucket.head).not.toHaveBeenCalled();
   });
 
   it('answers a HEAD request without opening the file', async () => {
@@ -192,29 +218,69 @@ describe('when the bucket cannot answer', () => {
     expect(response).toBe(asset);
   });
 
-  it("sends the reader to the document's source for a missing object", async () => {
+  it("sends the reader to the document's source for a missing object, with short cache TTL", async () => {
     const response = await onRequest(makeContext(RAW, makeBucket({}), { events }));
     expect(response.status).toBe(302);
     expect(response.headers.get('Location')).toBe(SOURCE_URL);
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
   });
 
-  it('does the same when R2 is failing, rather than an error page', async () => {
+  it('does the same when R2 is failing, without letting the edge cache the redirect', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const bucket = { get: async () => { throw new Error('internal error'); }, head: async () => { throw new Error('internal error'); } };
     for (const url of [RAW, RAW.replace('?raw=1', '')]) {
       const response = await onRequest(makeContext(url, bucket, { events }));
       expect(response.status).toBe(302);
       expect(response.headers.get('Location')).toBe(SOURCE_URL);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
     }
     expect(log).toHaveBeenCalledTimes(2);
   });
 
-  it('still redirects a retired duplicate to the copy that replaced it', async () => {
+  it('still redirects a retired duplicate to the copy that replaced it, with short cache TTL', async () => {
     const old = { url_gh: `/mergers/${KEY}`, retired_url_gh: ['/mergers/MN-01116/Old.pdf'] };
     const response = await onRequest(
       makeContext('https://mergers.fyi/mergers/MN-01116/Old.pdf?raw=1', makeBucket({ [KEY]: BODY }), { events: [old] }),
     );
     expect(response.status).toBe(302);
     expect(response.headers.get('Location')).toBe(RAW);
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
+  });
+
+  it('caches no answer that an R2 failure may have made wrong', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const fail = async () => { throw new Error('internal error'); };
+    const retired = [{ url_gh: '/mergers/MN-01116/New.pdf', retired_url_gh: [`/mergers/${KEY}`] }];
+    // The retired document's redirect, and the not-found page.
+    for (const [data, status] of [[retired, 302], [[], 404]]) {
+      const response = await onRequest(makeContext(RAW, { get: fail, head: fail }, { events: data }));
+      expect(response.status).toBe(status);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+    }
+    const missing = await onRequest(makeContext(RAW, makeBucket({})));
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get('Cache-Control')).toBe('public, max-age=300');
+  });
+
+  it("does not take a 304 to the SPA shell's ETag for the document", async () => {
+    // Pages answers a path it has no file for with index.html, and that page's
+    // ETag with a bare 304: no Content-Type, nothing to say it isn't the PDF.
+    const SHELL_ETAG = '"4af67f1a5713660706807e70601af37f"';
+    const context = makeContext(RAW, makeBucket({}), { events, headers: { 'If-None-Match': SHELL_ETAG } });
+    const { fetch } = context.env.ASSETS;
+    context.env.ASSETS.fetch = async (request) => (
+      request.headers.get('If-None-Match') === SHELL_ETAG ? new Response(null, { status: 304 }) : fetch(request)
+    );
+    const response = await onRequest(context);
+    expect(response.status).toBe(302);
+    expect(response.headers.get('Location')).toBe(SOURCE_URL);
+  });
+
+  it('closes the SPA shell it was sent in place of the document', async () => {
+    const cancel = vi.fn();
+    const shell = new Response(new ReadableStream({ cancel }), { headers: { 'Content-Type': 'text/html' } });
+    const context = makeContext(RAW, makeBucket({}), { events, assets: { [`/mergers/${KEY}`]: shell } });
+    expect((await onRequest(context)).status).toBe(302);
+    expect(cancel).toHaveBeenCalledOnce();
   });
 });

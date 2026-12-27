@@ -2,14 +2,22 @@
 // PDFS (wrangler.toml). Without the binding they are ordinary files in the
 // deployment and nothing here runs. See docs/deployment.md ("PDFs in R2").
 
-// What a PDF deployed as a static asset is served with: Pages' own defaults,
-// then every header public/_headers puts on `/*`, which Pages doesn't apply to
-// a response a Function builds. pdfBucket.test.js holds the second half to that
-// file.
+// Headers for PDFs served from R2: Pages' own defaults (with a real TTL, since
+// mirrored PDFs rarely change at the same URL), then every header
+// public/_headers puts on `/*`, which Pages doesn't apply to a response a
+// Function builds. pdfBucket.test.js holds the second half to that file.
+//
+// Cache-Control gives browsers an hour; CDN-Cache-Control lets Cloudflare's
+// edge serve HIT for a day and then refresh asynchronously in the background
+// for a week without blocking readers (no must-revalidate or s-maxage, both of
+// which disable stale-while-revalidate). So a document that is withdrawn or
+// replaced can be served for days yet: docs/deployment.md ("Caching") says how
+// to purge it.
 export const PDF_HEADERS = {
   'Content-Type': 'application/pdf',
   'Accept-Ranges': 'bytes',
-  'Cache-Control': 'public, max-age=0, must-revalidate',
+  'Cache-Control': 'public, max-age=3600',
+  'CDN-Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
   'Access-Control-Allow-Origin': '*',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
@@ -33,7 +41,8 @@ export function pdfKey(path) {
 
 /**
  * A document from the bucket, as the Response its static asset would have been,
- * or null if the bucket doesn't have it. An R2 error also reads as a miss, so
+ * or null if the bucket doesn't have it. An R2 error also reads as a miss (and
+ * calls `onError`, so the caller knows not to let its answer be cached), so
  * the caller falls through to what it does for any other missing document: send
  * the reader to the ACCC's or Tribunal's own copy.
  *
@@ -44,12 +53,12 @@ export function pdfKey(path) {
  *
  * @param {R2Bucket} bucket
  * @param {string} path - the decoded document path
- * @param {{ bodyWanted: boolean, ifNoneMatch?: string|null, rangeHeaders?: Headers|null }} options -
+ * @param {{ bodyWanted: boolean, ifNoneMatch?: string|null, rangeHeaders?: Headers|null, onError?: () => void }} options -
  *   `bodyWanted: false` leaves the body out, for a HEAD request or a caller
  *   that only needs to know the document exists.
  * @returns {Promise<Response|null>}
  */
-export async function pdfFromBucket(bucket, path, { bodyWanted, ifNoneMatch = null, rangeHeaders = null }) {
+export async function pdfFromBucket(bucket, path, { bodyWanted, ifNoneMatch = null, rangeHeaders = null, onError = null }) {
   const key = pdfKey(path);
   // A single ETag, weak or strong, is all a browser or the edge cache sends for
   // one URL. Anything else goes unconditioned, which costs a full response and
@@ -69,15 +78,20 @@ export async function pdfFromBucket(bucket, path, { bodyWanted, ifNoneMatch = nu
         const head = await bucket.head(key);
         if (!head) return null;
         const headers = new Headers(PDF_HEADERS);
+        headers.delete('Content-Type');
+        headers.delete('CDN-Cache-Control');
+        headers.set('Cache-Control', 'no-store');
         headers.set('ETag', head.httpEtag);
         headers.set('Content-Range', `bytes */${head.size}`);
         return new Response(null, { status: 416, headers });
       } catch (headErr) {
         console.error(`R2 head failed for ${key}: ${headErr.message}`);
+        onError?.();
         return null;
       }
     }
     console.error(`R2 read failed for ${key}: ${err.message}`);
+    onError?.();
     return null;
   }
   if (!object) return null;
