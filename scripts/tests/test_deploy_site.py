@@ -2,8 +2,12 @@
 it runs on each deployment, and that nothing pushes deployed files to main
 without starting it."""
 
+import http.client
+import http.server
 import re
 import subprocess
+import threading
+from types import SimpleNamespace
 
 import pytest
 
@@ -43,6 +47,25 @@ def site(**changes):
     return lambda url: answers[url.removeprefix(BASE)]
 
 
+# What Cloudflare itself answers for a deployment it doesn't know about yet.
+NOT_THERE_YET = Answer(404, "text/html", b"<!DOCTYPE html>", "a7051177ddaa608d-ORD")
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    """A clock that only moves when the check sleeps, or a test moves it."""
+    fake = SimpleNamespace(now=1000.0, waits=[])
+    fake.monotonic = lambda: fake.now
+
+    def sleep(seconds):
+        fake.waits.append(seconds)
+        fake.now += seconds
+
+    fake.sleep = sleep
+    monkeypatch.setattr(check_deployment, "time", fake)
+    return fake
+
+
 class TestCheckDeployment:
     def test_a_working_deployment_passes(self, repo):
         assert check_deployment.problems(BASE, repo, site()) == []
@@ -66,26 +89,79 @@ class TestCheckDeployment:
         assert len(found) == 1
         assert complaint in found[0]
 
-    def test_waits_for_a_deployment_that_is_not_answering_yet(self, repo, monkeypatch, capsys):
-        waits = []
-        tries = iter([OSError("no route"), OSError("no route"), []])
+    # A response cut short is an HTTPException, which isn't an OSError.
+    @pytest.mark.parametrize("error", [OSError("no route"), http.client.IncompleteRead(b"")])
+    def test_waits_for_a_deployment_that_is_not_answering_yet(self, repo, monkeypatch, clock, error):
+        tries = iter([error, error, []])
 
         def problems(base, root):
             outcome = next(tries)
-            if isinstance(outcome, OSError):
+            if isinstance(outcome, Exception):
                 raise outcome
             return outcome
 
         monkeypatch.setattr(check_deployment, "problems", problems)
-        monkeypatch.setattr(check_deployment.time, "sleep", waits.append)
         assert check_deployment.main([BASE], root=repo) == 0
-        assert len(waits) == 2
+        assert len(clock.waits) == 2
 
-    def test_gives_up_and_fails(self, repo, monkeypatch, capsys):
+    @pytest.mark.parametrize("ready_after", [30, 170])
+    def test_waits_for_an_api_that_is_slow_to_start(self, repo, monkeypatch, clock, capsys, ready_after):
+        # The first production deploy: everything else was there, and the API
+        # wasn't for more than 27 seconds.
+        ready = clock.now + ready_after
+        real = check_deployment.problems
+        monkeypatch.setattr(check_deployment, "problems", lambda base, root: real(
+            base, root, site() if clock.now >= ready else site(**{"/data/api/v1/mergers": NOT_THERE_YET})))
+        assert check_deployment.main([BASE], root=repo) == 0
+        out = capsys.readouterr().out
+        assert f"after {ready_after}s)" in out
+        # Each try says what it got and from where, without failing the run.
+        assert "Try 1, after 0s: The API answered a request without a key with HTTP 404 text/html, " \
+               "cf-ray a7051177ddaa608d-ORD" in out
+        assert "::error" not in out
+
+    def test_gives_up_on_one_that_never_works(self, repo, monkeypatch, clock, capsys):
         monkeypatch.setattr(check_deployment, "problems", lambda base, root: ["it is broken"])
-        monkeypatch.setattr(check_deployment.time, "sleep", lambda s: None)
         assert check_deployment.main([BASE], root=repo) == 1
-        assert "it is broken" in capsys.readouterr().out
+        assert sum(clock.waits) == check_deployment.PATIENCE_SECONDS
+        out = capsys.readouterr().out
+        assert out.count("::error") == 1
+        assert "::error title=Deployment check failed::it is broken" in out
+        assert "a failed check undoes nothing" in out
+
+    def test_slow_answers_count_towards_the_wait(self, repo, monkeypatch, clock):
+        # Four requests can each take their whole 30 seconds, and the job has 15
+        # minutes: it is the clock that ends this, not a number of tries.
+        def problems(base, root):
+            clock.now += 120
+            return ["it is broken"]
+
+        monkeypatch.setattr(check_deployment, "problems", problems)
+        assert check_deployment.main([BASE], root=repo) == 1
+        assert len(clock.waits) == 1
+
+    def test_reports_the_status_type_and_ray_of_an_answer(self):
+        assert str(NOT_THERE_YET) == "HTTP 404 text/html, cf-ray a7051177ddaa608d-ORD"
+        assert str(Answer(302, "", b"")) == "HTTP 302"
+
+    @pytest.mark.parametrize("status", [200, 302, 404])
+    def test_fetch_reads_any_answer(self, status):
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(status)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("CF-RAY", "abc-SYD")
+                self.send_header("Location", "/elsewhere")
+                self.end_headers()
+                self.wfile.write(b"body")
+
+            def log_message(self, *args):
+                pass
+
+        with http.server.HTTPServer(("127.0.0.1", 0), Handler) as server:
+            threading.Thread(target=server.handle_request, daemon=True).start()
+            answer = check_deployment.fetch(f"http://127.0.0.1:{server.server_port}/")
+        assert answer == Answer(status, "text/html", b"body", "abc-SYD")
 
     def test_refuses_an_empty_address(self, repo):
         # What the workflow would pass if wrangler hadn't reported one.

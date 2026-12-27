@@ -11,6 +11,7 @@ Usage (from the repository root, after scripts/build.sh):
 """
 
 import argparse
+import http.client
 import subprocess
 import sys
 import time
@@ -26,8 +27,10 @@ from scripts.r2_binding import bound_bucket
 
 MANIFEST = Path("frontend/dist/data/manifest.json")
 
-# A new deployment can take a few seconds to answer everywhere.
-ATTEMPTS = 6
+# A new deployment doesn't answer everywhere at once. The first one to production
+# was live and complete, and 27 seconds in its API was still a "404 text/html",
+# which nothing here sends but Cloudflare does for an address it doesn't know.
+PATIENCE_SECONDS = 180
 WAIT_SECONDS = 5
 
 
@@ -35,6 +38,16 @@ class Answer(NamedTuple):
     status: int
     content_type: str
     body: bytes
+    ray: str = ""
+
+    def __str__(self) -> str:
+        # The ray ID ends in the Cloudflare location that answered.
+        return f"HTTP {self.status} {self.content_type}".rstrip() + (f", cf-ray {self.ray}" if self.ray else "")
+
+
+def _answer(status: int, response) -> Answer:
+    headers = response.headers
+    return Answer(status, headers.get("Content-Type", ""), response.read(), headers.get("CF-RAY", ""))
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -49,10 +62,10 @@ def fetch(url: str) -> Answer:
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (deployment check)"})
     try:
         with opener.open(request, timeout=30) as response:
-            return Answer(response.status, response.headers.get("Content-Type", ""), response.read())
+            return _answer(response.status, response)
     except urllib.error.HTTPError as err:
         with err:
-            return Answer(err.code, err.headers.get("Content-Type", ""), err.read())
+            return _answer(err.code, err)
 
 
 def first_pdf(root: Path) -> Optional[str]:
@@ -91,25 +104,28 @@ def problems(base: str, root: Path, get: Callable[[str], Answer] = fetch) -> lis
 
     home = get(f"{base}/")
     if home.status != 200 or b'data-prerendered="page"' not in home.body:
-        found.append(f"/ is not the prerendered homepage (HTTP {home.status})")
+        found.append(f"/ is not the prerendered homepage ({home})")
 
     manifest = root / MANIFEST
-    if manifest.exists() and get(f"{base}/data/manifest.json").body != manifest.read_bytes():
-        found.append("/data/manifest.json is not the one just built: this is some other deployment's data")
+    if manifest.exists():
+        served = get(f"{base}/data/manifest.json")
+        if served.body != manifest.read_bytes():
+            found.append(f"/data/manifest.json is not the one just built ({served}): this is some other "
+                         "deployment's data")
 
     # A 401 takes the Function and its D1 binding; without the binding it is a
     # 503, and without the Function the SPA's index.html. (With API_REQUIRE_KEY
     # off, it is the data.)
     api = get(f"{base}/data/api/v1/mergers")
     if api.status != 401 and not (api.status == 200 and "json" in api.content_type):
-        found.append(f"The API answered a request without a key with HTTP {api.status} "
-                     f"{api.content_type}: functions/ or the API_DB binding didn't deploy")
+        found.append(f"The API answered a request without a key with {api}: functions/ or the API_DB "
+                     "binding didn't deploy")
 
     path = first_pdf(root)
     if path:
         pdf = get(f"{base}{path}?raw=1")
         if pdf.status != 200 or not pdf.body.startswith(b"%PDF"):
-            found.append(f"{path} is not served as a PDF (HTTP {pdf.status}): the PDFs are neither in the "
+            found.append(f"{path} is not served as a PDF ({pdf}): the PDFs are neither in the "
                          "deployment nor in the R2 bucket")
     return found
 
@@ -123,18 +139,26 @@ def main(argv: Optional[list[str]] = None, root: Path = REPO_ROOT) -> int:
         print(f"::error::Not a deployment address: {args.url!r}")
         return 1
 
-    for attempt in range(1, ATTEMPTS + 1):
+    started = time.monotonic()
+    tries = 0
+    while True:
+        tries += 1
         try:
             found = problems(base, root)
-        except OSError as err:
-            found = [f"Could not reach it: {err}"]
+        except (OSError, http.client.HTTPException) as err:
+            found = [f"Could not reach it: {err!r}"]
+        waited = time.monotonic() - started
         if not found:
-            print(f"{base} works: homepage, data, API and PDFs")
+            print(f"{base} works: homepage, data, API and PDFs (try {tries}, after {waited:.0f}s)")
             return 0
-        if attempt < ATTEMPTS:
-            time.sleep(WAIT_SECONDS)
+        for problem in found:
+            print(f"Try {tries}, after {waited:.0f}s: {problem}", flush=True)
+        if waited + WAIT_SECONDS > PATIENCE_SECONDS:
+            break
+        time.sleep(WAIT_SECONDS)
     for problem in found:
         print(f"::error title=Deployment check failed::{problem}")
+    print(f"Still wrong after {waited:.0f}s. It was deployed all the same: a failed check undoes nothing.")
     return 1
 
 

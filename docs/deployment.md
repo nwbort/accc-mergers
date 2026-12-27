@@ -54,7 +54,9 @@ Either of two, both running the same `scripts/build.sh`:
   minutes are free for a public repository. After each upload it checks the
   deployment serves the homepage, that build's data, the API and a PDF
   (`scripts/check_deployment.py`), and sends an ntfy push if a production deploy
-  fails.
+  fails. A new deployment can take a while to answer everywhere, so the check
+  keeps trying for three minutes and logs what was wrong each time. It runs after
+  the upload: a red check doesn't mean the site wasn't deployed, nor undo it.
 
 The repository variable `PAGES_DEPLOY_FROM_ACTIONS` picks: `true` for Actions,
 anything else for Pages. It covers production only. Previews of other branches
