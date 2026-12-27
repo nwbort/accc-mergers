@@ -24,7 +24,9 @@ A PDF that has gone from the repository is deleted from the bucket, or taking a
 document down here would leave it up on the site. Not at once: only when the
 last commit doesn't have it either, since the live site links to what that
 commit had. And never many at a time (``--max-prune``), nor any at all when there
-are no local PDFs, in case the checkout is what's wrong.
+are no local PDFs, in case the checkout is what's wrong. Cloudflare's cache can
+go on serving it for days after that, unless it is purged: see "Caching" in
+docs/deployment.md.
 
 Needs R2_PDF_BUCKET, CLOUDFLARE_API_TOKEN (with Workers R2 Storage: Edit) and
 CLOUDFLARE_ACCOUNT_ID. Without a bucket name it does nothing, unless
@@ -114,21 +116,20 @@ def _md5(path: Path) -> str:
         return hashlib.file_digest(fh, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
 
 
-def in_step(path: Path, remote: Optional[RemoteObject], *, digests: Optional[dict[Path, str]] = None) -> bool:
-    """Whether the bucket's copy of ``path`` is that file."""
+def in_step(path: Path, remote: Optional[RemoteObject], digests: dict[Path, str]) -> bool:
+    """Whether the bucket's copy of ``path`` is that file.
+
+    ``digests`` holds the MD5s already worked out, and gains any this needs.
+    """
     if remote is None or remote.size != path.stat().st_size:
         return False
     # An object somebody uploaded in parts has "{hash}-{parts}" for an ETag,
     # which can't be compared. The size, already checked, has to do.
     if "-" in remote.etag:
         return True
-    if digests is not None:
-        digest = digests.get(path)
-        if digest is None:
-            digest = digests[path] = _md5(path)
-    else:
-        digest = _md5(path)
-    return remote.etag == digest
+    if path not in digests:
+        digests[path] = _md5(path)
+    return remote.etag == digests[path]
 
 
 class Bucket:
@@ -255,7 +256,7 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
     digests: dict[Path, str] = {}
     # This run's new documents first, in case there isn't time for everything.
     uploads = sorted(
-        (key for key, path in local.items() if not in_step(path, remote.get(key), digests=digests)),
+        (key for key, path in local.items() if not in_step(path, remote.get(key), digests)),
         key=lambda key: (key in committed, key),
     )
     # Only what this script could have put there: a PDF filed under something.
@@ -309,7 +310,7 @@ def sync(root: Path, bucket: Bucket, *, dry_run: bool, max_seconds: float, max_p
     # Don't take the API's word for an upload: see what the bucket now holds.
     if uploads:
         remote = bucket.list()
-        missing = [key for key, path in local.items() if not in_step(path, remote.get(key), digests=digests)]
+        missing = [key for key, path in local.items() if not in_step(path, remote.get(key), digests)]
         print(f"{bucket.name}: now holds {len(local) - len(missing):,} of {len(local):,} PDFs", flush=True)
         if missing and not problems:
             problems.append(f"{len(missing):,} PDF(s) didn't arrive as uploaded, e.g. {missing[0]}")

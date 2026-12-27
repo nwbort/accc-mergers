@@ -104,7 +104,7 @@ re-downloaded), and a stale cache would ship old code with new data.
 The mirrored documents (about 1,550 PDFs and 390 MB in December 2026, growing by
 some 50 MB a month) would be most of the size of a deployment and hardly change.
 So they are served from an R2 bucket instead of being copied into every one. A
-reader sees no difference: the same URLs, viewer, redirects and headers.
+reader sees no difference: the same URLs, viewer and redirects.
 
 One thing switches it: the `PDFS` binding in the root
 [`wrangler.toml`](../wrangler.toml), on since December 2026. With it on,
@@ -137,21 +137,36 @@ in the bucket yet redirects to the ACCC's copy, and the next run tries again.
 6. Uncomment the last three lines of `wrangler.toml` and push to `main`.
 
 **To go back:** comment out the last three lines of `wrangler.toml`, add
-`data/raw/matters/*` back to the build watch paths below and `deploy-site.yml`,
-and push. The next deployment has its own copies again.
+`data/raw/matters/*` back to the build watch paths below (in the dashboard and
+in this file) and `data/raw/matters/**` to the `paths` in `deploy-site.yml`, and
+push. The next deployment has its own copies again. `test_deploy_site.py` fails
+if the binding and the paths disagree.
 
-**Caching:** `?raw=1` responses from R2 set `Cache-Control: public, max-age=3600`
-and `CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800`,
-so Cloudflare's edge serves repeat reads as a cache `HIT` without invoking the
-Function or R2. If a document ever needs an urgent takedown, purge its `?raw=1`
-URL in Cloudflare's cache after removing it.
+**Caching:** a PDF from R2 (`?raw=1`) is kept by the browser for an hour
+(`Cache-Control: public, max-age=3600`) and by Cloudflare's edge for a day
+(`CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800`).
+Until then the edge answers without the Function or R2 (`cf-cache-status: HIT`).
+For the week after, the next reader still gets the old copy while the edge
+fetches the current one behind it. Any other answer at a document's address, a
+redirect or the not-found page, is kept for five minutes, or not at all if R2
+failed.
+
+**To take a document down at once,** or to replace one under the same name:
+removing it from the repository leaves the edge's copy up for as long as eight
+days. Wait for the pipeline run that push starts to finish, since that is what
+deletes it from the bucket and a purge before then only caches it again. Then in
+the `mergers.fyi` zone go to **Caching → Configuration → Custom Purge**, choose
+**Prefix**, and enter the matter's folder, such as `mergers.fyi/mergers/MN-01016/`.
+A prefix takes in every query string; purging the one `?raw=1` URL would leave
+`?raw` or `?raw=true`. A browser that has already opened it keeps its copy for up
+to an hour.
 
 **Cost:** nothing at this size. R2's
 [free tier](https://developers.cloudflare.com/r2/pricing/) is 10 GB stored, a
 million writes and ten million reads a month, with no charge for downloads. The
 PDFs are 4% of the storage; a pipeline run is a few operations and each document
-opened is one or two. At the present rate it would take well over a decade to
-fill.
+opened is one or two at most. At the present rate it would take well over a
+decade to fill.
 
 ### Dashboard settings
 

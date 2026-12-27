@@ -14,6 +14,7 @@ import pytest
 from scripts import check_deployment
 from scripts.check_deployment import Answer
 from scripts.paths import REPO_ROOT
+from scripts.r2_binding import bound_bucket
 
 BASE = "https://1a2b3c4d.mergers-fyi.pages.dev"
 PDF = "/mergers/MN-1/Notice%20%E2%80%93%20final.pdf?raw=1"
@@ -44,7 +45,14 @@ def site(**changes):
         PDF: Answer(200, "application/pdf", b"%PDF-1.7"),
         **changes,
     }
-    return lambda url: answers[url.removeprefix(BASE)]
+
+    def get(url, *, byte_range=None):
+        path = url.removeprefix(BASE)
+        # The PDF may be a large one, so only its start is asked for.
+        assert byte_range == ("bytes=0-15" if path == PDF else None)
+        return answers[path]
+
+    return get
 
 
 # What Cloudflare itself answers for a deployment it doesn't know about yet.
@@ -254,4 +262,10 @@ class TestWhoDeploys:
         assert [path for path in own if not (REPO_ROOT / path).is_file()] == []
 
         block = re.search(r"^    paths:\n((?:      .*\n)+)", triggers, re.M).group(1)
-        assert set(re.findall(r"- '(.+)'", block)) == watched | own
+        paths = set(re.findall(r"- '(.+)'", block))
+        assert paths == watched | own
+
+        # The mirrored PDFs are in the deployment only while R2 doesn't serve
+        # them. Listed when it does, each new one costs a deploy for nothing;
+        # missing when it doesn't, a person's push of one never goes live.
+        assert ("data/raw/matters/**" in paths) == (bound_bucket() is None)

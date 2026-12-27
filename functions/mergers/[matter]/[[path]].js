@@ -228,6 +228,9 @@ function retiredDocumentTarget(path, matterId, merger) {
 //   { sourceUrl }     not held here, but we know where it was scraped from
 //   { merger }        none of these — merger is the matter's detail file, or null
 //
+// All but the first carry `bucketError`: true if R2 failed rather than said it
+// doesn't have the file, so the answer may be wrong a moment later.
+//
 // With an R2 bucket bound as PDFS, the documents live there and the deployment
 // carries none; without it they are all files in the deployment. The deployment
 // is checked second either way, so a document missing from the bucket is still
@@ -255,17 +258,16 @@ async function locatePdf(path, matterId, origin, env, { bodyWanted, ifNoneMatch 
   }
 
   const assetUrl = new URL(path, origin);
-  // Don't forward wildcard `If-None-Match: *` to env.ASSETS: for a missing PDF,
-  // Pages answers with the SPA's index.html, which would match `*` and return a
-  // 304 that looks like a valid PDF hit below.
-  const singleEtag = ifNoneMatch && /^(?:W\/)?"[^"]+"$/.test(ifNoneMatch.trim()) ? ifNoneMatch.trim() : null;
-  const headers = singleEtag ? { 'If-None-Match': singleEtag } : {};
+  // The ETag goes along only if the deployment is what holds the PDFs. For one
+  // it doesn't have, Pages would send the SPA's index.html, and answers that
+  // page's ETag with a 304 that says nothing about what it is a copy of.
+  const headers = ifNoneMatch && !env.PDFS ? { 'If-None-Match': ifNoneMatch } : {};
   const asset = await env.ASSETS.fetch(
     new Request(assetUrl.toString(), { method: bodyWanted ? 'GET' : 'HEAD', headers }),
   );
 
   const contentType = (asset.headers.get('Content-Type') || '').toLowerCase();
-  if ((asset.status === 304 && !contentType.includes('text/html')) || (asset.ok && contentType.includes('application/pdf'))) {
+  if (asset.status === 304 || (asset.ok && contentType.includes('application/pdf'))) {
     return { asset };
   }
   await asset.body?.cancel();
@@ -316,16 +318,15 @@ function viewerResponse(
 
 // A document path that resolves to nothing. Served as a real 404 in the
 // viewer's chrome, rather than letting the SPA shell turn the filename into a
-// slug and drop the reader on the matter page without saying why. Cached
-// briefly, since the pipeline may publish the document soon after.
-function notFoundResponse(matterId, displayName, merger) {
+// slug and drop the reader on the matter page without saying why.
+function notFoundResponse(matterId, displayName, merger, cacheControl) {
   const html = renderNotFound({
     matterId,
     displayName,
     mergerPageUrl: merger ? mergerPath(matterId, merger.merger_name) : '/mergers',
     backLabel: merger ? 'Back to merger' : 'Browse all mergers',
   });
-  return viewerResponse(html, { status: 404, cacheControl: 'public, max-age=300', varyUserAgent: false });
+  return viewerResponse(html, { status: 404, cacheControl, varyUserAgent: false });
 }
 
 const SLUG_PATH_RE = /^\/mergers\/((?:MN|WA)-\d+)\/([A-Za-z0-9-]+)\/?$/;
@@ -491,33 +492,29 @@ export async function onRequest(context) {
     ? request.headers
     : null;
   const located = await locatePdf(path, matterId, url.origin, env, { bodyWanted, ifNoneMatch, rangeHeaders });
+  // For every answer other than the document: kept briefly, since the pipeline
+  // may publish it soon after, and not at all if R2 failed. Said even on a
+  // redirect, rather than leaving it to Cloudflare's default for a .pdf URL.
+  const missCacheControl = located.bucketError ? 'no-store' : 'public, max-age=300';
   if (located.retiredTarget) {
     // Keeps ?raw, so the viewer, its embedded PDF and direct links all land
-    // on the matching form of the surviving document. Explicit Cache-Control
-    // caps edge caching (Cloudflare otherwise caches bare 302s on .pdf URLs
-    // for 20 minutes).
+    // on the matching form of the surviving document.
     return new Response(null, {
       status: 302,
       headers: {
         Location: new URL(located.retiredTarget + url.search, url.origin).toString(),
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': missCacheControl,
       },
     });
   }
   if (located.sourceUrl) {
-    // Never cache a fallback triggered by a transient R2 error; keep normal
-    // misses short (5 min, matching notFoundResponse) so a newly uploaded PDF
-    // isn't masked for Cloudflare's 20-minute default 302 TTL.
     return new Response(null, {
       status: 302,
-      headers: {
-        Location: located.sourceUrl,
-        'Cache-Control': located.bucketError ? 'no-store' : 'public, max-age=300',
-      },
+      headers: { Location: located.sourceUrl, 'Cache-Control': missCacheControl },
     });
   }
   if (!located.asset) {
-    return notFoundResponse(matterId, displayName, located.merger);
+    return notFoundResponse(matterId, displayName, located.merger, missCacheControl);
   }
 
   // If ?raw param is present, serve the actual PDF (used by the embedded

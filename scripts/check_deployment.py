@@ -101,7 +101,7 @@ def first_pdf(root: Path) -> Optional[str]:
     return None
 
 
-def problems(base: str, root: Path, get: Callable[[str], Answer] = fetch) -> list[str]:
+def problems(base: str, root: Path, get: Callable[..., Answer] = fetch) -> list[str]:
     """Everything wrong with the deployment at ``base``, in words."""
     found = []
 
@@ -126,11 +126,10 @@ def problems(base: str, root: Path, get: Callable[[str], Answer] = fetch) -> lis
 
     path = first_pdf(root)
     if path:
-        # Ask only for the header bytes: avoids pulling a multi-MB PDF on every
-        # retry and exercises R2's 206 byte-range path (Pages static assets
-        # ignore Range and answer 200, which also passes).
-        pdf_url = f"{base}{path}?raw=1"
-        pdf = get(pdf_url, byte_range="bytes=0-15") if get is fetch else get(pdf_url)
+        # The first few bytes will do, rather than all of what may be a large file
+        # on every try. A 206 from R2; Pages ignores Range and sends a deployed
+        # PDF whole, with a 200.
+        pdf = get(f"{base}{path}?raw=1", byte_range="bytes=0-15")
         if pdf.status not in (200, 206) or not pdf.body.startswith(b"%PDF"):
             found.append(f"{path} is not served as a PDF ({pdf}): the PDFs are neither in the "
                          "deployment nor in the R2 bucket")

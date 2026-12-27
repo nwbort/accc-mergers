@@ -38,8 +38,9 @@ API_REQUIRE_KEY = "true"
 # To go back, comment out these three lines. Uncomment them only while the bucket
 # exists and sync-pdfs.yml has filled it (its log says how many it holds): a
 # deployment bound to a bucket that isn't there is refused, and an empty one
-# would send every reader to the ACCC's copy. See docs/deployment.md ("PDFs in
-# R2").
+# would send every reader to the ACCC's copy. Going back also means putting
+# data/raw/matters back on the list of paths a push deploys for. See
+# docs/deployment.md ("PDFs in R2").
 [[r2_buckets]]
 binding = "PDFS"
 bucket_name = "mergers-fyi-pdfs"

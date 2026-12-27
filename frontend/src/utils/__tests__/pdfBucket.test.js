@@ -247,24 +247,40 @@ describe('when the bucket cannot answer', () => {
     expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
   });
 
-  it('does not mistake a wildcard If-None-Match 304 on the SPA shell for a PDF and cancels missed bodies', async () => {
-    let cancelled = false;
-    const context = makeContext(RAW, makeBucket({}), { events, headers: { 'If-None-Match': '*' } });
-    context.env.ASSETS.fetch = vi.fn(async (request) => {
-      const path = decodeURIComponent(new URL(request.url).pathname);
-      if (path === '/data/mergers/MN-01116.json') return Response.json({ merger_name: 'Toll / Silk', events });
-      // Wildcard If-None-Match must not be forwarded to env.ASSETS.
-      expect(request.headers.get('If-None-Match')).toBeNull();
-      const stream = new ReadableStream({
-        start(controller) { controller.enqueue(new TextEncoder().encode('<!doctype html>')); },
-        cancel() { cancelled = true; },
-      });
-      return new Response(stream, { headers: { 'Content-Type': 'text/html' } });
-    });
+  it('caches no answer that an R2 failure may have made wrong', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const fail = async () => { throw new Error('internal error'); };
+    const retired = [{ url_gh: '/mergers/MN-01116/New.pdf', retired_url_gh: [`/mergers/${KEY}`] }];
+    // The retired document's redirect, and the not-found page.
+    for (const [data, status] of [[retired, 302], [[], 404]]) {
+      const response = await onRequest(makeContext(RAW, { get: fail, head: fail }, { events: data }));
+      expect(response.status).toBe(status);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+    }
+    const missing = await onRequest(makeContext(RAW, makeBucket({})));
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get('Cache-Control')).toBe('public, max-age=300');
+  });
 
+  it("does not take a 304 to the SPA shell's ETag for the document", async () => {
+    // Pages answers a path it has no file for with index.html, and that page's
+    // ETag with a bare 304: no Content-Type, nothing to say it isn't the PDF.
+    const SHELL_ETAG = '"4af67f1a5713660706807e70601af37f"';
+    const context = makeContext(RAW, makeBucket({}), { events, headers: { 'If-None-Match': SHELL_ETAG } });
+    const { fetch } = context.env.ASSETS;
+    context.env.ASSETS.fetch = async (request) => (
+      request.headers.get('If-None-Match') === SHELL_ETAG ? new Response(null, { status: 304 }) : fetch(request)
+    );
     const response = await onRequest(context);
     expect(response.status).toBe(302);
     expect(response.headers.get('Location')).toBe(SOURCE_URL);
-    expect(cancelled).toBe(true);
+  });
+
+  it('closes the SPA shell it was sent in place of the document', async () => {
+    const cancel = vi.fn();
+    const shell = new Response(new ReadableStream({ cancel }), { headers: { 'Content-Type': 'text/html' } });
+    const context = makeContext(RAW, makeBucket({}), { events, assets: { [`/mergers/${KEY}`]: shell } });
+    expect((await onRequest(context)).status).toBe(302);
+    expect(cancel).toHaveBeenCalledOnce();
   });
 });

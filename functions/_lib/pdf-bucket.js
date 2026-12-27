@@ -10,8 +10,9 @@
 // Cache-Control gives browsers an hour; CDN-Cache-Control lets Cloudflare's
 // edge serve HIT for a day and then refresh asynchronously in the background
 // for a week without blocking readers (no must-revalidate or s-maxage, both of
-// which disable stale-while-revalidate). If a document ever needs an urgent
-// takedown, purge its `?raw=1` URL in Cloudflare's cache after removing it.
+// which disable stale-while-revalidate). So a document that is withdrawn or
+// replaced can be served for days yet: docs/deployment.md ("Caching") says how
+// to purge it.
 export const PDF_HEADERS = {
   'Content-Type': 'application/pdf',
   'Accept-Ranges': 'bytes',
@@ -41,7 +42,7 @@ export function pdfKey(path) {
 /**
  * A document from the bucket, as the Response its static asset would have been,
  * or null if the bucket doesn't have it. An R2 error also reads as a miss (and
- * invokes `onError` so the caller can avoid caching the fallback redirect), so
+ * calls `onError`, so the caller knows not to let its answer be cached), so
  * the caller falls through to what it does for any other missing document: send
  * the reader to the ACCC's or Tribunal's own copy.
  *
