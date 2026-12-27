@@ -227,11 +227,22 @@ class TestWhoDeploys:
         assert "PROJECT: mergers-fyi\n" in workflow("deploy-site.yml")
         assert 'name = "mergers-fyi"\n' in (REPO_ROOT / "wrangler.toml").read_text(encoding="utf-8")
 
-    def test_push_paths_match_the_documented_watch_paths(self):
+    def test_push_paths_are_the_watch_paths_and_the_deploys_own_files(self):
         # docs/deployment.md records the dashboard's build watch paths, whose
         # `*` crosses directories where GitHub's needs `**`.
         docs = (REPO_ROOT / "docs/deployment.md").read_text(encoding="utf-8")
         listed = re.search(r"#### Build watch paths.*?```\n(.*?)```", docs, re.S).group(1).split()
-        block = re.search(r"    paths:\n((?:      - .*\n)+)", workflow("deploy-site.yml")).group(1)
-        paths = set(re.findall(r"- '(.+)'", block)) - {".github/workflows/deploy-site.yml"}
-        assert paths == {re.sub(r"/\*$", "/**", path) for path in listed}
+        watched = {re.sub(r"/\*$", "/**", path) for path in listed}
+
+        # A change to what the workflow runs is only tried out by a deploy, so
+        # read what that is off the workflow: another script it starts using
+        # fails here until it is listed.
+        triggers, jobs = code(workflow("deploy-site.yml")).split("\njobs:\n")
+        own = {f"scripts/{name}.py" for name in re.findall(r"\bscripts\.(\w+)", jobs)}
+        own.add(re.search(r"WRANGLER_DIR: (\S+)", jobs).group(1) + "/package-lock.json")
+        own.add(".github/workflows/deploy-site.yml")
+        # A path that matches nothing is no error to GitHub: it just never fires.
+        assert [path for path in own if not (REPO_ROOT / path).is_file()] == []
+
+        block = re.search(r"^    paths:\n((?:      .*\n)+)", triggers, re.M).group(1)
+        assert set(re.findall(r"- '(.+)'", block)) == watched | own

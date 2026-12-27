@@ -84,7 +84,9 @@ push deploys the old way. To undo a bad deployment, use *Rollback* on the
 project's Deployments page, whichever of the two made it.
 
 How a push reaches `deploy-site.yml`: a person's triggers it, by the same paths
-as the build watch paths below. The workflows push with `GITHUB_TOKEN`, which
+as the build watch paths below, plus the files the deploy itself runs on (the
+workflow, `check_deployment.py`, `r2_binding.py` and the lockfile that sets
+wrangler's version), so that a change to one is tried out at once. The workflows push with `GITHUB_TOKEN`, which
 starts no workflow, so each one whose commit is deployed (`pipeline.yml`,
 `quarterly-report.yml`, `weekly-digest.yml`) dispatches it afterwards.
 `scripts/tests/test_deploy_site.py` fails if a new workflow pushes to `main` and
@@ -161,8 +163,9 @@ dashboard shows that field read-only. Change it in the repo, not the dashboard.
 #### Build watch paths
 
 Under **Settings → Build → Build watch paths**. The `paths` in `deploy-site.yml`
-are the same list, so change both (`test_deploy_site.py` compares that file with
-this one). Include paths:
+hold the same list, so change both (`test_deploy_site.py` compares that file with
+this one). The deploy's own files listed there don't belong here: Pages doesn't
+use them, and each would cost a build. Include paths:
 
 ```
 frontend/*

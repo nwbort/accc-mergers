@@ -23,9 +23,9 @@ name: Deploy Site
 on:
   push:
     branches: [main]
-    # The build watch paths in the Pages dashboard, in GitHub's syntax. Keep the
-    # two in step: see docs/deployment.md.
     paths:
+      # The build watch paths in the Pages dashboard, in GitHub's syntax. Keep
+      # the two in step: see docs/deployment.md.
       - 'frontend/**'
       - 'functions/**'
       - 'data/raw/matters/**'
@@ -34,7 +34,12 @@ on:
       - 'scripts/build.sh'
       - 'scripts/generate/data_manifest.py'
       - 'wrangler.toml'
+      # What this workflow itself runs, and the wrangler it uploads with. None of
+      # it changes the site, but a deploy is what shows a change to it works.
       - '.github/workflows/deploy-site.yml'
+      - 'scripts/check_deployment.py'
+      - 'scripts/r2_binding.py'
+      - 'workers/accc-register-watcher/package-lock.json'
   workflow_dispatch:
     inputs:
       target:
