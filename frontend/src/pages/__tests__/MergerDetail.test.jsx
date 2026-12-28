@@ -356,6 +356,47 @@ describe('MergerDetail related-merger link', () => {
 
 // main.jsx preloads a prerendered page's data into dataCache before mounting
 // (routes.js); that only helps if the page reads the very entry it fills.
+describe('MergerDetail pre-notification on the timeline', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    dataCache.clear();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const estimated = (summary) => ({
+    ...merger([matter('ACT 1 of 2026', 'IAG', '2026-10-01', 'https://example.com/a.pdf')]),
+    pre_notification_summary: summary,
+  });
+
+  const timeline = async () =>
+    within((await screen.findByRole('heading', { name: 'Timeline' })).closest('section'));
+
+  it.each([
+    ['around', 'Around 07 Jan 2026'],
+    ['after', 'After 07 Jan 2026'],
+    ['before', 'Before 07 Jan 2026'],
+  ])('closes with an "%s" estimate, said to be one', async (kind, label) => {
+    renderMerger(estimated({ kind, start_date: '2026-01-07', confidence: 'medium' }));
+
+    const last = (await timeline()).getAllByRole('listitem').at(-1);
+    expect(last).toHaveTextContent('Entered pre-notification');
+    expect(last).toHaveTextContent(label);
+    expect(last).toHaveTextContent('Our estimate, medium confidence');
+  });
+
+  it.each([
+    ['there was little or none', { kind: 'none', start_date: null, confidence: 'high' }],
+    ['there is no estimate', undefined],
+  ])('has no such row when %s', async (_, summary) => {
+    renderMerger(estimated(summary));
+
+    expect((await timeline()).queryByText('Entered pre-notification')).not.toBeInTheDocument();
+  });
+});
+
 describe('MergerDetail first render', () => {
   afterEach(() => {
     vi.restoreAllMocks();

@@ -142,7 +142,8 @@ pins its fields, so a new `list.json` field fails a test until someone decides
 whether the API should carry it. The condensed estimate has one implementation,
 `pre_notification_summary` in `scripts/generate/static_data/prenotification.py`:
 generation attaches it to each notification as `pre_notification_summary`, and
-the API, the detail page (`PreNotificationEstimate`) and the CLI bundle all read
+the API, the detail page (`PreNotificationEstimate`, and the last row of its event
+timeline) and the CLI bundle all read
 that field rather than computing it. See [`docs/api.md`](docs/api.md).
 
 ## Project Structure

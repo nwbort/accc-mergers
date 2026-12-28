@@ -11,6 +11,8 @@
  * to read its `start_date`, and its `confidence` how much weight it carries.
  */
 
+import { formatDateMedium } from './dates';
+
 /** No pre-notification period is detectable — the case number was issued the day the notification landed. */
 export const PRE_NOTIFICATION_NONE = 'none';
 /** The start is bracketed, so it can be given as a date. */
@@ -26,3 +28,21 @@ export const PRE_NOTIFICATION_CONFIDENCE = {
   MEDIUM: 'medium',
   HIGH: 'high',
 };
+
+const START_WORDS = {
+  [PRE_NOTIFICATION_AROUND]: 'Around',
+  [PRE_NOTIFICATION_AFTER]: 'After',
+  [PRE_NOTIFICATION_BEFORE]: 'Before',
+};
+
+/**
+ * When pre-notification began, as the event timeline dates it ("Around 07 May
+ * 2026"), or null when the summary has no date to give: no estimate, or little
+ * or no pre-notification. The Android app words it the same way.
+ */
+export function preNotificationStart(summary) {
+  const word = START_WORDS[summary?.kind];
+  if (!word || !summary.start_date) return null;
+  // In a narrow column it wraps after the word, not in the middle of the date.
+  return `${word} ${formatDateMedium(summary.start_date).replaceAll(' ', '\u00a0')}`;
+}
