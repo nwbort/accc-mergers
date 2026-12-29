@@ -382,9 +382,9 @@ describe('MergerDetail pre-notification on the timeline', () => {
     renderMerger(estimated({ kind, start_date: '2026-01-07', confidence: 'medium' }));
 
     const last = (await timeline()).getAllByRole('listitem').at(-1);
-    expect(last).toHaveTextContent('Entered pre-notification');
+    expect(within(last).getByText('Pre-notification')).toBeInTheDocument();
     expect(last).toHaveTextContent(label);
-    expect(last).toHaveTextContent('Our estimate, medium confidence');
+    expect(within(last).getByRole('button', { name: 'Estimated, medium confidence' })).toHaveTextContent('Estimated');
   });
 
   it.each([
@@ -393,7 +393,7 @@ describe('MergerDetail pre-notification on the timeline', () => {
   ])('has no such row when %s', async (_, summary) => {
     renderMerger(estimated(summary));
 
-    expect((await timeline()).queryByText('Entered pre-notification')).not.toBeInTheDocument();
+    expect((await timeline()).queryByText('Pre-notification')).not.toBeInTheDocument();
   });
 });
 

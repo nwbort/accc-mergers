@@ -9,7 +9,7 @@ import ErrorCard from '../components/ErrorCard';
 import TrackButton from '../components/TrackButton';
 import ShareButton from '../components/ShareButton';
 import BusinessDayProgress from '../components/BusinessDayProgress';
-import PreNotificationEstimate from '../components/PreNotificationEstimate';
+import PreNotificationEstimate, { ConfidenceMark } from '../components/PreNotificationEstimate';
 import { getBusinessDayProgress } from '../utils/businessDayProgress';
 import SEO from '../components/SEO';
 import ExternalLinkIcon from '../components/ExternalLinkIcon';
@@ -838,10 +838,13 @@ function MergerDetail() {
                                 {preNotification}
                               </p>
                               <p className="text-sm leading-6 text-gray-900 font-medium">
-                                Entered pre-notification
+                                Pre-notification
                               </p>
                               <p className="text-xs text-gray-600 mt-0.5">
-                                Our estimate, {merger.pre_notification_summary.confidence} confidence
+                                {/* Marked as the callout's date is, rating and all. */}
+                                <ConfidenceMark confidence={merger.pre_notification_summary.confidence}>
+                                  Estimated
+                                </ConfidenceMark>
                               </p>
                             </div>
                           </div>
