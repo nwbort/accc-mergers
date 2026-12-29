@@ -9,7 +9,7 @@ import ErrorCard from '../components/ErrorCard';
 import TrackButton from '../components/TrackButton';
 import ShareButton from '../components/ShareButton';
 import BusinessDayProgress from '../components/BusinessDayProgress';
-import PreNotificationEstimate from '../components/PreNotificationEstimate';
+import PreNotificationEstimate, { ConfidenceMark } from '../components/PreNotificationEstimate';
 import { getBusinessDayProgress } from '../utils/businessDayProgress';
 import SEO from '../components/SEO';
 import ExternalLinkIcon from '../components/ExternalLinkIcon';
@@ -30,6 +30,7 @@ import { formatDateMedium, formatDateLong } from '../utils/dates';
 import { sortEventsNewestFirst } from '../utils/eventOrder';
 import { eventAnchorId, ASSESSMENT_TIMELINE_ANCHOR } from '../utils/eventAnchor';
 import { PROSE_MARKDOWN, CARD, CARD_TITLE, SECTION_HEADING, CALLOUT_CARD_LINK } from '../utils/classNames';
+import { preNotificationStart } from '../utils/preNotification';
 import { slugify, mergerPath, industryPath, partyPath } from '../utils/slug';
 import { mergerMeta } from '../utils/pageMeta';
 import { getDecidedOutcome, getHeaderStatus, getPhaseStatus, getDeterminationDocUrl, getTribunalDecisionDocUrl, getMergerTribunalDecisionDocUrl, determinationForEvent } from '../utils/mergerOutcome';
@@ -393,6 +394,10 @@ function MergerDetail() {
       });
     }
   }
+  // The estimated start of pre-notification comes before anything on the
+  // register, so it is always the last row.
+  const preNotification = preNotificationStart(merger.pre_notification_summary);
+  if (preNotification) timelineRows.push({ type: 'pre-notification' });
 
   // The event marking referral to Phase 2 — the same point the header timeline
   // flags with an amber marker (both keyed off phase_1_determination_date). It
@@ -809,6 +814,38 @@ function MergerDetail() {
                                   ? `Show fewer ${row.documentsLabel}`
                                   : `Show ${row.runLength - 1} more ${row.documentsLabel}`}
                               </button>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  }
+
+                  // Inferred rather than on the register, so its dot is hollow.
+                  if (row.type === 'pre-notification') {
+                    return (
+                      <li key="pre-notification">
+                        <div className="relative pb-6">
+                          <div className="relative flex gap-4">
+                            <p className="hidden sm:block w-24 flex-shrink-0 text-right text-xs font-semibold text-gray-600 tabular-nums leading-6">
+                              {preNotification}
+                            </p>
+                            <span className="h-6 w-6 flex-shrink-0 rounded-full flex items-center justify-center ring-4 ring-white bg-white">
+                              <span className="h-2.5 w-2.5 rounded-full border-2 border-gray-500" />
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p className="sm:hidden text-xs font-medium text-gray-600 tabular-nums leading-6">
+                                {preNotification}
+                              </p>
+                              <p className="text-sm leading-6 text-gray-900 font-medium">
+                                Pre-notification
+                              </p>
+                              <p className="text-xs text-gray-600 mt-0.5">
+                                {/* Marked as the callout's date is, rating and all. */}
+                                <ConfidenceMark confidence={merger.pre_notification_summary.confidence}>
+                                  Estimated
+                                </ConfidenceMark>
+                              </p>
                             </div>
                           </div>
                         </div>

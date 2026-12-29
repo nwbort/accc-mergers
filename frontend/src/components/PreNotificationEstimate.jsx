@@ -50,7 +50,7 @@ const CONFIDENCE_LABELS = {
  * rating rides in the accessible name too, since neither hovering nor reading a
  * colour is available to everyone.
  */
-function ConfidenceMark({ confidence, children }) {
+export function ConfidenceMark({ confidence, children }) {
   const [shown, setShown] = useState(false);
   const label = CONFIDENCE_LABELS[confidence];
 
